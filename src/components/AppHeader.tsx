@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { loadPrefs, savePrefs } from "@/lib/iztro-service";
+import { AuthButton } from "./AuthButton";
 
 type Theme = "light" | "dark" | "system";
 
@@ -60,8 +61,9 @@ export function AppHeader({ title, onTitleClick, rightSlot }: HeaderProps) {
       >
         {title}
       </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "flex-end" }}>
         {rightSlot}
+        <AuthButton />
         <button
           onClick={cycle}
           style={{
