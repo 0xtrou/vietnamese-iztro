@@ -344,7 +344,7 @@ function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, i
         <div>
           <div className="label-eyebrow" style={{ marginBottom: 4 }}>
             {FRAME_LABELS[frame]} · {LAYER_LABELS_BY_FRAME[frame][layer]}
-            {fromCache && done && <span style={{ marginLeft: 8, fontSize: 10, color: "var(--ink-3)" }} title="Lấy từ cache">↩ cache</span>}
+            {fromCache && done && <span style={{ marginLeft: 8, fontSize: 10, color: "var(--ink-3)" }} title="Đã lưu, tải lại nhanh">↩ đã lưu</span>}
           </div>
           <h2 style={{ fontFamily: "var(--serif)", fontSize: 20, margin: 0, fontWeight: 500 }}>
             {DOMAIN_LABELS[domain]}
@@ -363,7 +363,7 @@ function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, i
       </p>
       {!isOwner ? (
         <div style={{ padding: "12px 14px", border: "1px solid var(--line)", borderRadius: 8, background: "var(--paper-2)", fontSize: 13, color: "var(--ink-2)", lineHeight: 1.6 }}>
-          🔒 Luận giải chi tiết khía cạnh này chỉ dành cho <strong style={{ color: "var(--ink)" }}>chủ lá số</strong>. Bạn vẫn xem được tất cả cung, sao, brightness, phi hóa qua link chia sẻ.
+          🔒 Luận giải chi tiết khía cạnh này chỉ dành cho <strong style={{ color: "var(--ink)" }}>chủ lá số</strong>. Bạn vẫn xem được tất cả cung, sao, độ sáng, phi hóa qua đường dẫn chia sẻ.
         </div>
       ) : error ? (
         <div style={{ color: "var(--crimson)", fontSize: 13, padding: "10px 12px", border: "1px solid var(--crimson)", borderRadius: 8 }}>

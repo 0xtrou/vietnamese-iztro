@@ -57,7 +57,7 @@ export default function SignInPage() {
             Lưu lá số <em style={{ fontStyle: "italic", color: "var(--accent)" }}>của bạn</em>
           </h1>
           <p style={{ marginTop: 12, fontSize: 14, color: "var(--ink-2)", lineHeight: 1.6 }}>
-            Đăng nhập để lưu lá số + chia sẻ qua link. Không cần mật khẩu.
+            Đăng nhập để lưu lá số + chia sẻ qua đường dẫn. Không cần mật khẩu.
           </p>
         </div>
 
@@ -67,7 +67,7 @@ export default function SignInPage() {
               ✉ Đã gửi email
             </div>
             <p style={{ fontSize: 13, color: "var(--ink-2)", lineHeight: 1.6 }}>
-              Em đã gửi magic link đến <strong>{email}</strong>. Mở email và bấm vào link để đăng nhập.
+              Em đã gửi đường dẫn xác thực đến <strong>{email}</strong>. Mở email và bấm vào liên kết để đăng nhập.
             </p>
             <button
               onClick={() => setStatus({ kind: "idle" })}
@@ -97,7 +97,7 @@ export default function SignInPage() {
               <div style={{ flex: 1, height: 1, background: "var(--rule-soft)" }} />
             </div>
 
-            {/* Email magic link */}
+            {/* Email — đường dẫn xác thực */}
             <form onSubmit={sendMagicLink} style={{ display: "grid", gap: 12 }}>
               <input
                 type="email"
@@ -114,7 +114,7 @@ export default function SignInPage() {
                 className="btn btn-accent"
                 style={{ justifyContent: "center", padding: "12px 16px", fontSize: 14, fontWeight: 500 }}
               >
-                {status.kind === "loading" ? "Đang gửi..." : "Gửi magic link"}
+                {status.kind === "loading" ? "Đang gửi..." : "Gửi đường dẫn xác thực"}
               </button>
             </form>
 

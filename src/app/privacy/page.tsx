@@ -29,7 +29,7 @@ export default function PrivacyPage() {
 
           <Section title="2. Dữ liệu thu thập">
             <ul>
-              <li><strong>Tài khoản</strong>: email (qua magic link OTP hoặc Google OAuth). Không lưu mật khẩu.</li>
+              <li><strong>Tài khoản</strong>: email (qua đường dẫn xác thực email một lần hoặc Google OAuth). Không lưu mật khẩu.</li>
               <li><strong>Hồ sơ OAuth</strong>: tên, ảnh đại diện do Google trả về (nếu đăng nhập bằng Google).</li>
               <li><strong>Lá số</strong>: tên, giới tính, ngày-giờ-loại lịch sinh, nơi sinh (tuỳ chọn) — lưu dạng JSON trong CSDL.</li>
               <li><strong>Tương tác AI</strong>: nội dung diễn giải đã sinh được lưu cache (text + thời gian + chart_id).</li>
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
               <li><strong>Xem + xoá lá số</strong>: bất cứ lúc nào, từ trang home (đăng nhập).</li>
               <li><strong>Xoá tài khoản</strong>: liên hệ qua email bên dưới — chúng tôi xoá email + mọi lá số + cache + audit log liên quan trong 7 ngày.</li>
               <li><strong>Xuất dữ liệu</strong>: yêu cầu xuất JSON các lá số bạn sở hữu — phản hồi trong 7 ngày.</li>
-              <li><strong>Ngưng nhận email</strong>: chỉ gửi magic link signin, không có email marketing.</li>
+              <li><strong>Ngưng nhận email</strong>: chỉ gửi đường dẫn xác thực khi đăng nhập, không có email marketing.</li>
             </ul>
           </Section>
 

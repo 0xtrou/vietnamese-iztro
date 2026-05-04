@@ -153,7 +153,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
 
         {!signedIn && (
           <div style={{ marginBottom: 24, padding: "12px 16px", border: "1px solid var(--accent)", borderRadius: 8, background: "var(--paper-2)", fontSize: 13, color: "var(--ink-2)", lineHeight: 1.5 }}>
-            <strong style={{ color: "var(--ink)" }}>Tip:</strong> đăng nhập để lưu lá số vào tài khoản và chia sẻ qua link.{" "}
+            <strong style={{ color: "var(--ink)" }}>Mẹo:</strong> đăng nhập để lưu lá số vào tài khoản và chia sẻ qua đường dẫn.{" "}
             <a href="/auth/signin" style={{ color: "var(--accent)", textDecoration: "underline" }}>Đăng nhập</a>
           </div>
         )}
@@ -212,8 +212,8 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
           <div style={{ marginTop: 20, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
             <div style={{ fontSize: 12, color: "var(--ink-3)", maxWidth: 360 }}>
               {signedIn
-                ? "Lá số sẽ lưu vào tài khoản + 1 link chia sẻ riêng."
-                : "Tip: đăng nhập để lưu lá số dài hạn + có link chia sẻ."}
+                ? "Lá số sẽ lưu vào tài khoản + 1 đường dẫn chia sẻ riêng."
+                : "Mẹo: đăng nhập để lưu lá số dài hạn + có đường dẫn chia sẻ."}
             </div>
             <button type="submit" className="btn btn-accent" disabled={submitting}>
               {submitting ? "Đang lập..." : "Lập lá số"}

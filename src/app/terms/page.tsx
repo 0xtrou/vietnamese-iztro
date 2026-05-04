@@ -47,7 +47,7 @@ export default function TermsPage() {
 
           <Section title="3. Tài khoản + trách nhiệm">
             <ul>
-              <li>Đăng nhập miễn phí qua email magic link hoặc Google OAuth.</li>
+              <li>Đăng nhập miễn phí qua đường dẫn xác thực email hoặc tài khoản Google.</li>
               <li>Bạn chịu trách nhiệm bảo mật email + thiết bị đăng nhập.</li>
               <li>Mỗi user có quota: 30 yêu cầu LLM/giờ, 100/ngày (cache hits không tính).</li>
               <li>Không tạo tài khoản giả, không spam, không reverse-engineer prompt LLM.</li>

@@ -462,7 +462,7 @@ function StarReportPanel({
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8, fontSize: 11, color: "var(--ink-3)", fontFamily: "var(--sans)" }}>
         <span>
           {!done && !error && "đang soạn báo cáo bài học…"}
-          {fromCache && done && <span title="Lấy từ cache">↩ cache</span>}
+          {fromCache && done && <span title="Đã lưu, tải lại nhanh">↩ đã lưu</span>}
           {!fromCache && done && !error && "✓ hoàn tất"}
         </span>
         {(done || error) && (
@@ -1074,7 +1074,7 @@ export function PalaceScreen({ astrolabe, input, branch, period, chartId, isOwne
                 🔒 Luận giải chi tiết chỉ dành cho <strong style={{ color: "var(--ink)" }}>chủ lá số</strong>.
               </div>
               <div style={{ fontSize: 11, color: "var(--ink-3)", marginTop: 6, lineHeight: 1.5 }}>
-                Bạn đang xem qua link chia sẻ — vẫn thấy đầy đủ chart, sao, brightness, phi hóa và cách cục.
+                Bạn đang xem qua đường dẫn chia sẻ — vẫn thấy đầy đủ lá số, sao, độ sáng, phi hóa và cách cục.
               </div>
             </div>
           )}
@@ -1234,7 +1234,7 @@ function LLMDrawer({
           <div>
             <div className="label-eyebrow">
               {FRAME_LABELS[payload.frame]} — {LAYER_LABELS_BY_FRAME[payload.frame][payload.layer]}
-              {fromCache && done && <span style={{ marginLeft: 8, fontSize: 10, color: "var(--ink-3)", textTransform: "none", letterSpacing: 0 }} title="Lấy từ cache">↩ cache</span>}
+              {fromCache && done && <span style={{ marginLeft: 8, fontSize: 10, color: "var(--ink-3)", textTransform: "none", letterSpacing: 0 }} title="Đã lưu, tải lại nhanh">↩ đã lưu</span>}
             </div>
             <div style={{ fontFamily: "var(--serif)", fontSize: 17, marginTop: 2 }}>
               {payload.palaceName} <span style={{ color: "var(--ink-3)" }}>· {payload.palaceBranch}</span>
