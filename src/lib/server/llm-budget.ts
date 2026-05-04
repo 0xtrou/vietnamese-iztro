@@ -1,5 +1,5 @@
 import { adminClient } from "@/lib/supabase/admin";
-import { invalidateConfigCache, type AppConfig } from "./config";
+import type { AppConfig } from "./config";
 
 export interface BudgetCheckResult {
   allowed: boolean;
@@ -9,11 +9,9 @@ export interface BudgetCheckResult {
 }
 
 /**
- * Org-level daily fresh-request budget. Tracked in app_config row 'budget_state'.
- * Auto-resets at midnight UTC.
- *
- * Race condition note: if two requests check + increment concurrently, both may
- * pass at boundary. Acceptable — budget is soft cap, not strict billing gate.
+ * Atomic org-wide daily budget check + increment via Postgres function `consume_budget`.
+ * Reads + increments in a single SQL transaction (FOR UPDATE on app_config row),
+ * so concurrent requests across multi-instance deploys still respect the cap.
  */
 export async function checkAndConsumeBudget(
   config: AppConfig,
@@ -22,43 +20,25 @@ export async function checkAndConsumeBudget(
     return { allowed: true, count: 0, limit: config.budget.daily_max_requests, resetAt: "" };
   }
 
-  const supabase = adminClient();
-  const now = new Date();
-  const todayUtcMidnight = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1));
+  const { data, error } = await adminClient().rpc("consume_budget", {
+    p_daily_max: config.budget.daily_max_requests,
+  });
 
-  const state = config.budget_state;
-  let count = state.daily_count ?? 0;
-  let resetAt = state.daily_reset_at ? new Date(state.daily_reset_at) : todayUtcMidnight;
-
-  // Day rollover → reset
-  if (now.getTime() >= resetAt.getTime()) {
-    count = 0;
-    resetAt = todayUtcMidnight;
-  }
-
-  if (count >= config.budget.daily_max_requests) {
+  if (error || !data || data.length === 0) {
+    // RPC failure — fail closed
     return {
       allowed: false,
-      count,
+      count: 0,
       limit: config.budget.daily_max_requests,
-      resetAt: resetAt.toISOString(),
+      resetAt: "",
     };
   }
 
-  // Increment
-  count += 1;
-  await supabase
-    .from("app_config")
-    .upsert({
-      key: "budget_state",
-      value: { daily_count: count, daily_reset_at: resetAt.toISOString() },
-    }, { onConflict: "key" });
-  invalidateConfigCache();
-
+  const row = data[0] as { status: string; daily_count: number; daily_reset_at: string };
   return {
-    allowed: true,
-    count,
+    allowed: row.status === "ok",
+    count: row.daily_count,
     limit: config.budget.daily_max_requests,
-    resetAt: resetAt.toISOString(),
+    resetAt: row.daily_reset_at,
   };
 }

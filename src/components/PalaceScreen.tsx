@@ -307,6 +307,8 @@ function RingStarLine({
         <StarReportPanel
           starPayload={payload}
           cacheKey={cacheKey}
+          periodKind={context.period.kind}
+          refYear={context.period.refYear}
           fallbackEssence={desc?.essence}
           fallbackTendencies={desc?.tendencies}
         />
@@ -380,11 +382,15 @@ function buildStarPayload(opts: {
 function StarReportPanel({
   starPayload,
   cacheKey,
+  periodKind,
+  refYear,
   fallbackEssence,
   fallbackTendencies,
 }: {
   starPayload: StarLLMPayload;
   cacheKey: string;
+  periodKind: string;
+  refYear: number;
   fallbackEssence?: string;
   fallbackTendencies?: string;
 }) {
@@ -409,7 +415,19 @@ function StarReportPanel({
         const res = await fetch("/api/interpret", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ scope: "star", cacheKey, force, payload: starPayload }),
+          body: JSON.stringify({
+            scope: "star",
+            chartId: starPayload.chartId,
+            branch: starPayload.palace.branch,
+            starName: starPayload.star.name,
+            starType: starPayload.star.type,
+            ringName: starPayload.star.ringName,
+            frame: starPayload.frame,
+            layer: "tamly", // star ignores layer; server derives star:type
+            periodKind,
+            refYear,
+            force,
+          }),
           signal: ctrl.signal,
         });
         if (!res.ok || !res.body) {
@@ -562,6 +580,8 @@ function StarLine({
         <StarReportPanel
           starPayload={payload}
           cacheKey={cacheKey}
+          periodKind={context.period.kind}
+          refYear={context.period.refYear}
           fallbackEssence={desc?.essence}
           fallbackTendencies={desc?.tendencies}
         />
@@ -1092,6 +1112,8 @@ export function PalaceScreen({ astrolabe, input, branch, period, chartId, isOwne
             branch,
             periodKey: `${period.kind}:${period.label}`,
           })}
+          periodKind={period.kind}
+          refYear={period.refYear}
           onClose={() => setShowLLM(false)}
         />
       )}
@@ -1136,9 +1158,13 @@ function LLMDrawer({
   payload,
   cacheKey,
   onClose,
+  periodKind,
+  refYear,
 }: {
   payload: LLMRequestPayload;
   cacheKey: string;
+  periodKind: string;
+  refYear: number;
   onClose: () => void;
 }) {
   const [text, setText] = useState("");
@@ -1162,7 +1188,16 @@ function LLMDrawer({
         const res = await fetch("/api/interpret", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ scope: "palace", cacheKey, force, payload }),
+          body: JSON.stringify({
+            scope: "palace",
+            chartId: payload.chartId,
+            branch: payload.palaceBranch,
+            frame: payload.frame,
+            layer: payload.layer,
+            periodKind,
+            refYear,
+            force,
+          }),
           signal: ctrl.signal,
         });
         if (!res.ok || !res.body) {

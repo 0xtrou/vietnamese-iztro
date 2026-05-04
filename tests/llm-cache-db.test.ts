@@ -9,27 +9,41 @@ vi.mock("@/lib/supabase/admin", () => ({
   adminClient: () => mockState.supabase,
 }));
 
-import { getCachedText, saveCachedText } from "@/lib/server/llm-cache-db";
+import { getCachedText, saveCachedText, deleteCachedText } from "@/lib/server/llm-cache-db";
 
-describe("llm-cache-db", () => {
-  it("getCachedText returns hit + text on row exists", async () => {
+describe("llm-cache-db (chartId-bound)", () => {
+  it("getCachedText returns hit + text when row matches both keys", async () => {
     mockState.supabase = makeMockSupabase({
       llm_cache: { data: { text: "cached output" }, error: null },
     }).supabase;
 
-    const result = await getCachedText("key1");
+    const result = await getCachedText("key1", "chart-1");
     expect(result.hit).toBe(true);
     expect(result.text).toBe("cached output");
   });
 
-  it("getCachedText returns hit=false on missing row", async () => {
-    mockState.supabase = makeMockSupabase({
+  it("getCachedText filters by BOTH cache_key AND chart_id (cross-tenant guard)", async () => {
+    const m = makeMockSupabase({
       llm_cache: { data: null, error: null },
+    });
+    mockState.supabase = m.supabase;
+
+    await getCachedText("victims-key", "attackers-chart-id");
+
+    const chain = m.tableChains["llm_cache"];
+    // Must call .eq twice — once for cache_key, once for chart_id
+    expect(chain.eq).toHaveBeenCalledTimes(2);
+    expect(chain.eq).toHaveBeenCalledWith("cache_key", "victims-key");
+    expect(chain.eq).toHaveBeenCalledWith("chart_id", "attackers-chart-id");
+  });
+
+  it("getCachedText returns miss when chart_id doesn't match (cross-tenant blocked)", async () => {
+    mockState.supabase = makeMockSupabase({
+      llm_cache: { data: null, error: null }, // RLS-equivalent: row exists but for different chart_id
     }).supabase;
 
-    const result = await getCachedText("missing");
+    const result = await getCachedText("victims-key", "attackers-chart-id");
     expect(result.hit).toBe(false);
-    expect(result.text).toBeUndefined();
   });
 
   it("saveCachedText skips if text under 50 chars (stub guard)", async () => {
@@ -55,18 +69,22 @@ describe("llm-cache-db", () => {
       promptVersion: "p3.3", text: longText,
     });
 
-    expect(m.supabase.from).toHaveBeenCalledWith("llm_cache");
     const upsertCall = m.tableChains["llm_cache"].upsert.mock.calls[0];
     expect(upsertCall[0]).toMatchObject({
-      cache_key: "k1",
-      chart_id: "c1",
-      scope: "palace",
-      layer: "tamly",
-      frame: "nature",
-      branch: "Dần",
-      prompt_version: "p3.3",
-      text: longText,
+      cache_key: "k1", chart_id: "c1", scope: "palace",
+      layer: "tamly", frame: "nature", branch: "Dần",
+      prompt_version: "p3.3", text: longText,
     });
-    expect(upsertCall[1]).toEqual({ onConflict: "cache_key" });
+  });
+
+  it("deleteCachedText filters by BOTH cache_key AND chart_id (force=true cross-tenant guard)", async () => {
+    const m = makeMockSupabase({ llm_cache: { data: null, error: null } });
+    mockState.supabase = m.supabase;
+
+    await deleteCachedText("victims-key", "attackers-chart-id");
+
+    const chain = m.tableChains["llm_cache"];
+    expect(chain.eq).toHaveBeenCalledWith("cache_key", "victims-key");
+    expect(chain.eq).toHaveBeenCalledWith("chart_id", "attackers-chart-id");
   });
 });

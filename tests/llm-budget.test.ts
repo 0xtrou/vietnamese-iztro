@@ -1,12 +1,10 @@
 import { describe, it, expect, vi } from "vitest";
-import { makeMockSupabase } from "./_helpers";
 
-const mockState: { supabase: ReturnType<typeof makeMockSupabase>["supabase"] } = {
-  supabase: makeMockSupabase().supabase,
-};
+const rpcMock = vi.fn();
+const supabaseMock = { rpc: rpcMock };
 
 vi.mock("@/lib/supabase/admin", () => ({
-  adminClient: () => mockState.supabase,
+  adminClient: () => supabaseMock,
 }));
 
 import { checkAndConsumeBudget } from "@/lib/server/llm-budget";
@@ -19,67 +17,44 @@ const baseConfig: AppConfig = {
   budget_state: { daily_count: 0, daily_reset_at: null },
 };
 
-describe("checkAndConsumeBudget", () => {
-  it("budget disabled: always allowed, no DB write", async () => {
-    const m = makeMockSupabase({ app_config: { data: null, error: null } });
-    mockState.supabase = m.supabase;
-
+describe("checkAndConsumeBudget (atomic SQL via RPC)", () => {
+  it("budget disabled: bypass, no RPC call", async () => {
+    rpcMock.mockClear();
     const cfg = { ...baseConfig, budget: { ...baseConfig.budget, enabled: false } };
     const result = await checkAndConsumeBudget(cfg);
     expect(result.allowed).toBe(true);
-    expect(m.supabase.from).not.toHaveBeenCalled();
+    expect(rpcMock).not.toHaveBeenCalled();
   });
 
-  it("within limit: increments + allowed", async () => {
-    const m = makeMockSupabase({ app_config: { data: null, error: null } });
-    mockState.supabase = m.supabase;
+  it("calls consume_budget RPC with correct param", async () => {
+    rpcMock.mockResolvedValueOnce({
+      data: [{ status: "ok", daily_count: 101, daily_reset_at: "2026-01-02T00:00:00Z" }],
+      error: null,
+    });
 
-    const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
-    const cfg: AppConfig = {
-      ...baseConfig,
-      budget_state: { daily_count: 100, daily_reset_at: tomorrow },
-    };
-
-    const result = await checkAndConsumeBudget(cfg);
+    const result = await checkAndConsumeBudget(baseConfig);
     expect(result.allowed).toBe(true);
     expect(result.count).toBe(101);
-
-    const upsert = m.tableChains["app_config"].upsert.mock.calls[0][0];
-    expect(upsert.key).toBe("budget_state");
-    expect((upsert.value as { daily_count: number }).daily_count).toBe(101);
+    expect(rpcMock).toHaveBeenCalledWith("consume_budget", {
+      p_daily_max: 1000,
+    });
   });
 
-  it("at limit: rejects, no increment", async () => {
-    const m = makeMockSupabase({ app_config: { data: null, error: null } });
-    mockState.supabase = m.supabase;
+  it("returns allowed=false on exceeded", async () => {
+    rpcMock.mockResolvedValueOnce({
+      data: [{ status: "exceeded", daily_count: 1000, daily_reset_at: "2026-01-02T00:00:00Z" }],
+      error: null,
+    });
 
-    const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
-    const cfg: AppConfig = {
-      ...baseConfig,
-      budget: { ...baseConfig.budget, daily_max_requests: 100 },
-      budget_state: { daily_count: 100, daily_reset_at: tomorrow },
-    };
-
-    const result = await checkAndConsumeBudget(cfg);
+    const result = await checkAndConsumeBudget(baseConfig);
     expect(result.allowed).toBe(false);
-    expect(result.count).toBe(100);
-    expect(result.limit).toBe(100);
-    expect(m.tableChains["app_config"].upsert).not.toHaveBeenCalled();
+    expect(result.count).toBe(1000);
+    expect(result.limit).toBe(1000);
   });
 
-  it("day rollover (reset_at expired): resets count to 1", async () => {
-    const m = makeMockSupabase({ app_config: { data: null, error: null } });
-    mockState.supabase = m.supabase;
-
-    const yesterday = new Date(Date.now() - 1000).toISOString();
-    const cfg: AppConfig = {
-      ...baseConfig,
-      budget: { ...baseConfig.budget, daily_max_requests: 100 },
-      budget_state: { daily_count: 100, daily_reset_at: yesterday },
-    };
-
-    const result = await checkAndConsumeBudget(cfg);
-    expect(result.allowed).toBe(true);
-    expect(result.count).toBe(1);
+  it("fail-closed on RPC error", async () => {
+    rpcMock.mockResolvedValueOnce({ data: null, error: { message: "db down" } });
+    const result = await checkAndConsumeBudget(baseConfig);
+    expect(result.allowed).toBe(false);
   });
 });

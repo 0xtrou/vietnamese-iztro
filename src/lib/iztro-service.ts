@@ -210,6 +210,7 @@ export type PeriodKind = "natal" | "decadal" | "yearly" | "ageYearly";
 export interface PeriodInfo {
   kind: PeriodKind;
   label: string;
+  refYear: number;
   palaceNamesByBranchIndex: string[];
   startBranch: string | null;
   heavenlyStem: string | null;
@@ -237,6 +238,7 @@ export function resolvePeriod(
     return {
       kind,
       label: "Bản Mệnh",
+      refYear: refDate.getFullYear(),
       palaceNamesByBranchIndex: names,
       startBranch: astrolabe.earthlyBranchOfSoulPalace ?? null,
       heavenlyStem: null,
@@ -276,6 +278,7 @@ export function resolvePeriod(
   return {
     kind,
     label,
+    refYear: refDate.getFullYear(),
     palaceNamesByBranchIndex,
     startBranch,
     heavenlyStem: scope.heavenlyStem,

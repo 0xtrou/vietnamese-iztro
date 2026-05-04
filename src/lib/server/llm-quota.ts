@@ -1,81 +1,71 @@
 import { adminClient } from "@/lib/supabase/admin";
 
+export type QuotaReason = "hourly_exceeded" | "daily_exceeded" | "concurrency_exceeded";
+
 export interface QuotaResult {
   allowed: boolean;
-  reason?: "hourly_exceeded" | "daily_exceeded";
+  reason?: QuotaReason;
   hourly: { count: number; limit: number; resetAt: string };
   daily: { count: number; limit: number; resetAt: string };
+  inFlight: number;
 }
 
 /**
- * Fixed-window rate limit. Increments counter atomically via upsert + reset
- * on window expiry. Returns allowed=false if either window exhausted.
+ * Atomic check + reset + increment via Postgres function `consume_quota`.
+ * Race-safe under concurrency (row-level FOR UPDATE).
  *
- * Cache hits do NOT call this — only fresh LLM requests count.
+ * Cache hits do NOT call this. Only fresh LLM requests count.
  */
 export async function checkAndConsumeQuota(
   userId: string,
   hourlyLimit: number,
   dailyLimit: number,
+  concurrencyMax: number = 5,
 ): Promise<QuotaResult> {
-  const supabase = adminClient();
-  const now = new Date();
+  const { data, error } = await adminClient().rpc("consume_quota", {
+    p_user_id: userId,
+    p_hourly_limit: hourlyLimit,
+    p_daily_limit: dailyLimit,
+    p_concurrency_max: concurrencyMax,
+  });
 
-  const { data: existing } = await supabase
-    .from("llm_quota")
-    .select("*")
-    .eq("user_id", userId)
-    .maybeSingle();
-
-  let hourlyCount = 0;
-  let hourlyResetAt = new Date(now.getTime() + 60 * 60 * 1000);
-  let dailyCount = 0;
-  let dailyResetAt = new Date(now.getTime() + 24 * 60 * 60 * 1000);
-
-  if (existing) {
-    const hourlyExpired = new Date(existing.hourly_reset_at).getTime() <= now.getTime();
-    const dailyExpired = new Date(existing.daily_reset_at).getTime() <= now.getTime();
-    hourlyCount = hourlyExpired ? 0 : existing.hourly_count;
-    hourlyResetAt = hourlyExpired ? new Date(now.getTime() + 60 * 60 * 1000) : new Date(existing.hourly_reset_at);
-    dailyCount = dailyExpired ? 0 : existing.daily_count;
-    dailyResetAt = dailyExpired ? new Date(now.getTime() + 24 * 60 * 60 * 1000) : new Date(existing.daily_reset_at);
-  }
-
-  // Check before incrementing
-  if (hourlyCount >= hourlyLimit) {
+  if (error || !data || data.length === 0) {
+    // RPC failure — fail closed
     return {
       allowed: false,
       reason: "hourly_exceeded",
-      hourly: { count: hourlyCount, limit: hourlyLimit, resetAt: hourlyResetAt.toISOString() },
-      daily: { count: dailyCount, limit: dailyLimit, resetAt: dailyResetAt.toISOString() },
-    };
-  }
-  if (dailyCount >= dailyLimit) {
-    return {
-      allowed: false,
-      reason: "daily_exceeded",
-      hourly: { count: hourlyCount, limit: hourlyLimit, resetAt: hourlyResetAt.toISOString() },
-      daily: { count: dailyCount, limit: dailyLimit, resetAt: dailyResetAt.toISOString() },
+      hourly: { count: 0, limit: hourlyLimit, resetAt: "" },
+      daily: { count: 0, limit: dailyLimit, resetAt: "" },
+      inFlight: 0,
     };
   }
 
-  // Increment + persist
-  hourlyCount += 1;
-  dailyCount += 1;
-
-  await supabase
-    .from("llm_quota")
-    .upsert({
-      user_id: userId,
-      hourly_count: hourlyCount,
-      hourly_reset_at: hourlyResetAt.toISOString(),
-      daily_count: dailyCount,
-      daily_reset_at: dailyResetAt.toISOString(),
-    }, { onConflict: "user_id" });
+  const row = data[0] as {
+    status: string;
+    hourly_count: number;
+    hourly_reset_at: string;
+    daily_count: number;
+    daily_reset_at: string;
+    in_flight: number;
+  };
 
   return {
-    allowed: true,
-    hourly: { count: hourlyCount, limit: hourlyLimit, resetAt: hourlyResetAt.toISOString() },
-    daily: { count: dailyCount, limit: dailyLimit, resetAt: dailyResetAt.toISOString() },
+    allowed: row.status === "ok",
+    reason: row.status === "ok" ? undefined : (row.status as QuotaReason),
+    hourly: { count: row.hourly_count, limit: hourlyLimit, resetAt: row.hourly_reset_at },
+    daily: { count: row.daily_count, limit: dailyLimit, resetAt: row.daily_reset_at },
+    inFlight: row.in_flight,
   };
+}
+
+/**
+ * Decrement in_flight counter when stream completes (success or error).
+ * Must be called even on abort to avoid leaking concurrency slots.
+ */
+export async function releaseInFlight(userId: string): Promise<void> {
+  try {
+    await adminClient().rpc("release_in_flight", { p_user_id: userId });
+  } catch {
+    // swallow — release is best-effort; counter has greatest(0, x-1) safety net
+  }
 }

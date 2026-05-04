@@ -1,150 +1,95 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import { makeMockSupabase } from "./_helpers";
+import { describe, it, expect, vi } from "vitest";
 
-const mockState: { supabase: ReturnType<typeof makeMockSupabase>["supabase"] } = {
-  supabase: makeMockSupabase().supabase,
-};
+const rpcMock = vi.fn();
+const supabaseMock = { rpc: rpcMock };
 
 vi.mock("@/lib/supabase/admin", () => ({
-  adminClient: () => mockState.supabase,
+  adminClient: () => supabaseMock,
 }));
 
-import { checkAndConsumeQuota } from "@/lib/server/llm-quota";
+import { checkAndConsumeQuota, releaseInFlight } from "@/lib/server/llm-quota";
 
-const USER = "user-uuid";
-const HOUR_MS = 60 * 60 * 1000;
-const DAY_MS = 24 * HOUR_MS;
-
-describe("checkAndConsumeQuota", () => {
-  beforeEach(() => {
-    vi.useRealTimers();
-  });
-
-  it("first call creates fresh window, allowed, count=1", async () => {
-    const m = makeMockSupabase({
-      llm_quota: { data: null, error: null },
+describe("llm-quota (atomic SQL via RPC)", () => {
+  it("calls consume_quota RPC with correct params + concurrency", async () => {
+    rpcMock.mockResolvedValueOnce({
+      data: [{
+        status: "ok",
+        hourly_count: 1, hourly_reset_at: "2026-01-01T01:00:00Z",
+        daily_count: 1, daily_reset_at: "2026-01-02T00:00:00Z",
+        in_flight: 1,
+      }],
+      error: null,
     });
-    mockState.supabase = m.supabase;
 
-    const result = await checkAndConsumeQuota(USER, 30, 100);
+    const result = await checkAndConsumeQuota("user-1", 30, 100, 5);
     expect(result.allowed).toBe(true);
-    expect(result.hourly.count).toBe(1);
-    expect(result.daily.count).toBe(1);
-
-    const upsert = m.tableChains["llm_quota"].upsert.mock.calls[0][0];
-    expect(upsert.user_id).toBe(USER);
-    expect(upsert.hourly_count).toBe(1);
-    expect(upsert.daily_count).toBe(1);
+    expect(rpcMock).toHaveBeenCalledWith("consume_quota", {
+      p_user_id: "user-1",
+      p_hourly_limit: 30,
+      p_daily_limit: 100,
+      p_concurrency_max: 5,
+    });
   });
 
-  it("within limit: increments existing counter", async () => {
-    const now = new Date();
-    const m = makeMockSupabase({
-      llm_quota: {
-        data: {
-          user_id: USER,
-          hourly_count: 5,
-          hourly_reset_at: new Date(now.getTime() + HOUR_MS / 2).toISOString(),
-          daily_count: 5,
-          daily_reset_at: new Date(now.getTime() + DAY_MS / 2).toISOString(),
-        },
-        error: null,
-      },
+  it("returns allowed=false on hourly_exceeded", async () => {
+    rpcMock.mockResolvedValueOnce({
+      data: [{
+        status: "hourly_exceeded",
+        hourly_count: 30, hourly_reset_at: "2026-01-01T01:00:00Z",
+        daily_count: 50, daily_reset_at: "2026-01-02T00:00:00Z",
+        in_flight: 0,
+      }],
+      error: null,
     });
-    mockState.supabase = m.supabase;
 
-    const result = await checkAndConsumeQuota(USER, 30, 100);
-    expect(result.allowed).toBe(true);
-    expect(result.hourly.count).toBe(6);
-    expect(result.daily.count).toBe(6);
-  });
-
-  it("at hourly limit: rejects with hourly_exceeded", async () => {
-    const now = new Date();
-    const m = makeMockSupabase({
-      llm_quota: {
-        data: {
-          user_id: USER,
-          hourly_count: 30,
-          hourly_reset_at: new Date(now.getTime() + HOUR_MS / 2).toISOString(),
-          daily_count: 50,
-          daily_reset_at: new Date(now.getTime() + DAY_MS / 2).toISOString(),
-        },
-        error: null,
-      },
-    });
-    mockState.supabase = m.supabase;
-
-    const result = await checkAndConsumeQuota(USER, 30, 100);
+    const result = await checkAndConsumeQuota("user-1", 30, 100);
     expect(result.allowed).toBe(false);
     expect(result.reason).toBe("hourly_exceeded");
-    // Did NOT increment
-    expect(m.tableChains["llm_quota"].upsert).not.toHaveBeenCalled();
   });
 
-  it("at daily limit: rejects with daily_exceeded", async () => {
-    const now = new Date();
-    const m = makeMockSupabase({
-      llm_quota: {
-        data: {
-          user_id: USER,
-          hourly_count: 5,
-          hourly_reset_at: new Date(now.getTime() + HOUR_MS / 2).toISOString(),
-          daily_count: 100,
-          daily_reset_at: new Date(now.getTime() + DAY_MS / 2).toISOString(),
-        },
-        error: null,
-      },
+  it("returns allowed=false on daily_exceeded", async () => {
+    rpcMock.mockResolvedValueOnce({
+      data: [{
+        status: "daily_exceeded",
+        hourly_count: 5, hourly_reset_at: "2026-01-01T01:00:00Z",
+        daily_count: 100, daily_reset_at: "2026-01-02T00:00:00Z",
+        in_flight: 0,
+      }],
+      error: null,
     });
-    mockState.supabase = m.supabase;
 
-    const result = await checkAndConsumeQuota(USER, 30, 100);
+    const result = await checkAndConsumeQuota("user-1", 30, 100);
     expect(result.allowed).toBe(false);
     expect(result.reason).toBe("daily_exceeded");
-    expect(m.tableChains["llm_quota"].upsert).not.toHaveBeenCalled();
   });
 
-  it("hourly window expired: resets count to 1", async () => {
-    const now = new Date();
-    const m = makeMockSupabase({
-      llm_quota: {
-        data: {
-          user_id: USER,
-          hourly_count: 30,
-          hourly_reset_at: new Date(now.getTime() - 1000).toISOString(), // expired
-          daily_count: 50,
-          daily_reset_at: new Date(now.getTime() + DAY_MS / 2).toISOString(),
-        },
-        error: null,
-      },
+  it("returns allowed=false on concurrency_exceeded", async () => {
+    rpcMock.mockResolvedValueOnce({
+      data: [{
+        status: "concurrency_exceeded",
+        hourly_count: 5, hourly_reset_at: "2026-01-01T01:00:00Z",
+        daily_count: 5, daily_reset_at: "2026-01-02T00:00:00Z",
+        in_flight: 5,
+      }],
+      error: null,
     });
-    mockState.supabase = m.supabase;
 
-    const result = await checkAndConsumeQuota(USER, 30, 100);
-    expect(result.allowed).toBe(true);
-    expect(result.hourly.count).toBe(1); // reset
-    expect(result.daily.count).toBe(51); // continues
+    const result = await checkAndConsumeQuota("user-1", 30, 100, 5);
+    expect(result.allowed).toBe(false);
+    expect(result.reason).toBe("concurrency_exceeded");
+    expect(result.inFlight).toBe(5);
   });
 
-  it("daily window expired: resets daily, hourly continues", async () => {
-    const now = new Date();
-    const m = makeMockSupabase({
-      llm_quota: {
-        data: {
-          user_id: USER,
-          hourly_count: 5,
-          hourly_reset_at: new Date(now.getTime() + HOUR_MS / 2).toISOString(),
-          daily_count: 100,
-          daily_reset_at: new Date(now.getTime() - 1000).toISOString(), // expired
-        },
-        error: null,
-      },
-    });
-    mockState.supabase = m.supabase;
+  it("fail-closed on RPC error", async () => {
+    rpcMock.mockResolvedValueOnce({ data: null, error: { message: "db down" } });
 
-    const result = await checkAndConsumeQuota(USER, 30, 100);
-    expect(result.allowed).toBe(true);
-    expect(result.hourly.count).toBe(6);
-    expect(result.daily.count).toBe(1); // reset
+    const result = await checkAndConsumeQuota("user-1", 30, 100);
+    expect(result.allowed).toBe(false);
+  });
+
+  it("releaseInFlight calls RPC + swallows errors", async () => {
+    rpcMock.mockRejectedValueOnce(new Error("transient"));
+    await expect(releaseInFlight("user-1")).resolves.toBeUndefined();
+    expect(rpcMock).toHaveBeenCalledWith("release_in_flight", { p_user_id: "user-1" });
   });
 });
