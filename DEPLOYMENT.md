@@ -101,7 +101,7 @@ sudo chmod 750 /opt/tuvi-app
 
 ## Update production (redeploy procedure)
 
-Pipeline đầy đủ từ code change → live trên `iztro.solo.engineer`:
+Pipeline đầy đủ từ code change → live trên `iztro.solo.engineer` qua **git pull**:
 
 ### 1. Local — verify + push
 
@@ -117,79 +117,34 @@ git commit -m "<message>"
 git push origin main
 ```
 
-### 2. Local — bundle zip
+### 2. Server — git pull + build + reload
 
-```bash
-ZIP=/tmp/tuvi-app-deploy.zip
-rm -f "$ZIP"
-zip -rq "$ZIP" . \
-  -x 'node_modules/*' '.next/*' '.git/*' '.env.local' '.claude/*' '*.tsbuildinfo' '.DS_Store' 'next-env.d.ts'
-ls -lh "$ZIP"   # ~150-200KB
-```
-
-**Excludes** quan trọng:
-- `.env.local` — secrets ở server đã có, không overwrite.
-- `node_modules` + `.next` — cài/build lại trên server.
-- `.git` + `.claude` — không cần production.
-
-### 3. Upload qua gumpbox MCP
-
-```bash
-URL="http://127.0.0.1:7792/global/mcp/<session-token>"
-SERVER="0DDE5068-7716-4EBE-AB78-0D2A3154AD38"   # omniroute
-SESSION="<session-id from request_session>"
-
-curl -s -X POST "$URL" -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
-    "name":"invoke_resource_action",
-    "arguments":{
-      "resource":"sessions","action":"upload_file",
-      "params":{
-        "server_id":"'$SERVER'","session_id":"'$SESSION'",
-        "local_path":"/tmp/tuvi-app-deploy.zip",
-        "remote_path":"/tmp/tuvi-app-deploy.zip"
-      }
-    }
-  }}'
-```
-
-Nếu local path chưa được authorize trước đó — call `request_access_to_path` với `path: /tmp/tuvi-app-deploy.zip` trước.
-
-### 4. Server — unzip + build + reload
-
-Run qua gumpbox `execute_command` (hoặc SSH nếu có alias):
+`/opt/tuvi-app` là git clone trên server, dùng SSH deploy key (`~/.ssh/tuvi_deploy`)
+đã add vào GitHub repo Deploy Keys (read-only). Chạy qua gumpbox `execute_command`:
 
 ```bash
 set -e
 cd /opt/tuvi-app
 
-# Unzip overwrite (-o); .env.local không trong zip nên giữ nguyên
-unzip -oq /tmp/tuvi-app-deploy.zip
-rm /tmp/tuvi-app-deploy.zip
+# Pull mới nhất (fast-forward only, fail nếu local diverge)
+git pull --ff-only
 
-# Verify .env.local intact
-ls -la .env.local   # phải còn perm 600 ubuntu:ubuntu
+# .env.local trên server gitignored → không bị overwrite
 
-# Cài deps mới (skip nếu package-lock không đổi)
+# Cài deps (skip nếu package-lock không đổi — npm ci sẽ tự detect)
 npm ci
 
 # Production build
 npm run build
 
-# Zero-downtime reload (graceful — giữ connection cũ tới khi xong)
+# Zero-downtime reload (graceful)
 pm2 reload tuvi-app
-sleep 3
-
-# Verify
-pm2 list
-curl -s -o /dev/null -w "127.0.0.1:3000 -> HTTP %{http_code}\n" http://127.0.0.1:3000/
-curl -s -o /dev/null -w "https://iztro.solo.engineer -> HTTP %{http_code}\n" https://iztro.solo.engineer/
 ```
 
-### 5. Local — cleanup
-
+Verify:
 ```bash
-rm -f /tmp/tuvi-app-deploy.zip
+pm2 list
+curl -s -o /dev/null -w "%{http_code}\n" https://iztro.solo.engineer/
 ```
 
 ### Choosing reload vs restart vs hard restart
