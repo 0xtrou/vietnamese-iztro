@@ -100,7 +100,7 @@ function PartnerStars({ label, major, minor }: { label: string; major: string[];
 }
 
 function FrameWheel({ frame, onChange }: { frame: Frame; onChange: (f: Frame) => void }) {
-  const frames: Frame[] = ["lesson", "nature"];
+  const frames: Frame[] = ["nature", "lesson"];
   return (
     <div style={{
       border: "1px solid var(--line)",
@@ -587,7 +587,7 @@ export function PalaceScreen({ astrolabe, input, branch, period, chartId, onBack
   const tptc = useMemo(() => palace ? tamPhuongTuChinh(astrolabe, branch) : null, [astrolabe, branch, palace]);
 
   const [layer, setLayer] = useState<Layer>("tamly");
-  const [frame, setFrame] = useState<Frame>("lesson");
+  const [frame, setFrame] = useState<Frame>("nature");
 
   const starContext: StarContext = useMemo(
     () => ({ chartId, astrolabe, branch, period, input, frame }),

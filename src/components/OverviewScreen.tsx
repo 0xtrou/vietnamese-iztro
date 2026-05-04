@@ -38,7 +38,7 @@ const DOMAIN_ORDER: OverviewDomain[] = ["spiritual", "social", "career-family", 
 
 export function OverviewScreen({ astrolabe, input, chartId, period, onBack }: OverviewProps) {
   const [layer, setLayer] = useState<Layer>("tamly");
-  const [frame, setFrame] = useState<Frame>("lesson");
+  const [frame, setFrame] = useState<Frame>("nature");
   const phiHoa = useMemo(() => resolvePhiHoa(astrolabe, period), [astrolabe, period]);
   const highlights = useMemo(() => gatherChartHighlights(astrolabe, period), [astrolabe, period]);
 
@@ -150,7 +150,7 @@ export function OverviewScreen({ astrolabe, input, chartId, period, onBack }: Ov
 }
 
 function FrameWheel({ frame, onChange }: { frame: Frame; onChange: (f: Frame) => void }) {
-  const frames: Frame[] = ["lesson", "nature"];
+  const frames: Frame[] = ["nature", "lesson"];
   return (
     <div style={{
       border: "1px solid var(--line)",
