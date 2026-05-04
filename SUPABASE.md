@@ -83,11 +83,14 @@ NEXT_PUBLIC_SUPABASE_URL=https://hsdcwzbcqiaxzrcvqgcm.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_<token>
 
 # Server-only — bypasses RLS for system tables (llm_cache, llm_quota, audit, config)
-# Lấy từ Dashboard → Settings → API → service_role key
-SUPABASE_SERVICE_ROLE_KEY=<service-role-key>
+# Lấy từ Dashboard → Settings → API Keys → Secret keys → sb_secret_*
+# (Đây là new API key system, replaces legacy service_role key)
+SUPABASE_SECRET_KEY=sb_secret_<token>
 ```
 
-⚠ `SUPABASE_SERVICE_ROLE_KEY` KHÔNG prefix `NEXT_PUBLIC_` — exposed = full DB access bypass mọi RLS. Chỉ dùng server-side, không log.
+⚠ `SUPABASE_SECRET_KEY` KHÔNG prefix `NEXT_PUBLIC_` — exposed = full DB access bypass mọi RLS. Chỉ dùng server-side, không log.
+
+**Backward compat**: code fall back to `SUPABASE_SERVICE_ROLE_KEY` nếu `SUPABASE_SECRET_KEY` không set, nhưng nên migrate sang key mới (legacy service_role outdated).
 
 ## Migrations
 
