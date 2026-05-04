@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { AppHeader } from "@/components/AppHeader";
-import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Chính sách bảo mật",
@@ -107,7 +106,6 @@ export default function PrivacyPage() {
           </Section>
         </article>
       </main>
-      <Footer />
     </div>
   );
 }
