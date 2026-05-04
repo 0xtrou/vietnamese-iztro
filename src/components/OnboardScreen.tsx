@@ -75,10 +75,10 @@ export function OnboardScreen({ onSubmit }: OnboardProps) {
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
       <AppHeader title="Tử Vi Đẩu Số" />
 
-      <main style={{ maxWidth: 720, margin: "0 auto", padding: "48px 24px 80px" }}>
+      <main className="screen-main" style={{ maxWidth: 720 }}>
         <div style={{ marginBottom: 40 }}>
           <div className="label-eyebrow" style={{ marginBottom: 8 }}>Khởi đầu</div>
-          <h1 style={{ fontFamily: "var(--serif)", fontSize: 38, fontWeight: 400, lineHeight: 1.15, margin: 0, letterSpacing: -0.3 }}>
+          <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(26px, 6vw, 38px)", fontWeight: 400, lineHeight: 1.15, margin: 0, letterSpacing: -0.3 }}>
             Lập lá số <em style={{ fontStyle: "italic", color: "var(--accent)" }}>Tử Vi</em>
           </h1>
           <p style={{ marginTop: 16, fontSize: 16, color: "var(--ink-2)", maxWidth: 520 }}>

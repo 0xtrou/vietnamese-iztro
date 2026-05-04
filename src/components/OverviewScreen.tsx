@@ -46,7 +46,7 @@ export function OverviewScreen({ astrolabe, input, chartId, period, onBack }: Ov
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
       <AppHeader title="Tử Vi Đẩu Số" />
 
-      <main style={{ maxWidth: 920, margin: "0 auto", padding: "32px 24px 80px" }}>
+      <main className="screen-main" style={{ maxWidth: 920 }}>
         <button
           onClick={onBack}
           style={{
@@ -59,7 +59,7 @@ export function OverviewScreen({ astrolabe, input, chartId, period, onBack }: Ov
           <div className="label-eyebrow" style={{ marginBottom: 6 }}>
             Luận giải chung · {input.name} · {period.label}
           </div>
-          <h1 style={{ fontFamily: "var(--serif)", fontSize: 30, fontWeight: 400, margin: 0, letterSpacing: -0.3, lineHeight: 1.15 }}>
+          <h1 className="h2-screen" style={{ fontFamily: "var(--serif)" }}>
             Bốn khía cạnh — đọc theo tầng <span style={{ color: "var(--accent)" }}>{LAYER_LABELS_BY_FRAME[frame][layer]}</span>
           </h1>
         </div>

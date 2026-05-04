@@ -11,7 +11,7 @@ export function ScienceScreen({ onBack }: ScienceProps) {
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
       <AppHeader title="Tử Vi Đẩu Số" />
 
-      <main style={{ maxWidth: 720, margin: "0 auto", padding: "32px 24px 80px" }}>
+      <main className="screen-main" style={{ maxWidth: 720 }}>
         <button
           onClick={onBack}
           style={{

@@ -1,14 +1,123 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const SITE_URL = "https://iztro.solo.engineer";
+const SITE_NAME = "Tử Vi Đẩu Số";
+const TAGLINE = "Đọc lá số theo bản chất + bài học";
+const DESCRIPTION =
+  "Ứng dụng diễn giải lá số Tử Vi Đẩu Số tiếng Việt theo frame Bản chất × Bài học × 3 tầng (đời thường / tâm lý / linh hồn). LLM-driven, multi-dim, phái Trung Châu. Phản chiếu, không phải bói.";
+
 export const metadata: Metadata = {
-  title: "Tử Vi Đẩu Số · phản chiếu, không phải bói",
-  description: "Lá số Tử Vi với khung phản chiếu khoa học. Tách phép tính khỏi diễn giải.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} — ${TAGLINE}`,
+    template: `%s · ${SITE_NAME}`,
+  },
+  description: DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "tử vi", "tử vi đẩu số", "lá số tử vi", "tử vi việt nam",
+    "tử vi online", "đọc lá số", "phái trung châu", "phái việt nam",
+    "tử vi đương đại", "vietnamese astrology", "ziwei doushu",
+    "karmic curriculum", "phản chiếu", "bản chất linh hồn", "bài học karmic",
+  ],
+  authors: [{ name: "0xtrou", url: "https://github.com/0xtrou" }],
+  creator: "0xtrou",
+  publisher: "0xtrou",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
+  alternates: {
+    canonical: "/",
+    languages: { "vi-VN": "/" },
+  },
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} — ${TAGLINE}`,
+    description: DESCRIPTION,
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — ${TAGLINE}`,
+        type: "image/png",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} — ${TAGLINE}`,
+    description: DESCRIPTION,
+    images: ["/og.png"],
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/logo.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/manifest.webmanifest",
+  category: "lifestyle",
+  formatDetection: {
+    telephone: false,
+    date: false,
+    address: false,
+    email: false,
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F5EFE3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F0D0B" },
+  ],
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // JSON-LD — WebApplication structured data
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: SITE_NAME,
+    url: SITE_URL,
+    description: DESCRIPTION,
+    applicationCategory: "LifestyleApplication",
+    operatingSystem: "Any (Web)",
+    inLanguage: "vi-VN",
+    image: `${SITE_URL}/og.png`,
+    author: { "@type": "Person", name: "0xtrou", url: "https://github.com/0xtrou" },
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  };
+
   return (
     <html lang="vi" className="theme-auto">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

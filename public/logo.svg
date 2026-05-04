@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <title>Tử Vi Đẩu Số</title>
+  <!-- Background: deep charcoal -->
+  <rect width="256" height="256" rx="56" fill="#0F0D0B"/>
+
+  <!-- Inner rounded frame (4×4 chart hint) -->
+  <rect x="36" y="36" width="184" height="184" rx="20" stroke="#3A2918" stroke-width="1"/>
+
+  <!-- Concentric subtle rings -->
+  <g stroke="#5A3A20" stroke-width="0.7" opacity="0.6">
+    <circle cx="128" cy="128" r="84"/>
+    <circle cx="128" cy="128" r="62"/>
+  </g>
+
+  <!-- 12 palace markers around outer ring (radius 90, every 30°) -->
+  <g fill="#993C1D">
+    <circle cx="128" cy="38" r="2.6"/>
+    <circle cx="173" cy="50.06" r="2.6"/>
+    <circle cx="206" cy="83" r="2.6"/>
+    <circle cx="218" cy="128" r="2.6"/>
+    <circle cx="206" cy="173" r="2.6"/>
+    <circle cx="173" cy="205.94" r="2.6"/>
+    <circle cx="128" cy="218" r="2.6"/>
+    <circle cx="83" cy="205.94" r="2.6"/>
+    <circle cx="50" cy="173" r="2.6"/>
+    <circle cx="38" cy="128" r="2.6"/>
+    <circle cx="50" cy="83" r="2.6"/>
+    <circle cx="83" cy="50.06" r="2.6"/>
+  </g>
+
+  <!-- Cardinal direction accents (4 brighter dots: N E S W) -->
+  <g fill="#E68954">
+    <circle cx="128" cy="38" r="3.8"/>
+    <circle cx="218" cy="128" r="3.8"/>
+    <circle cx="128" cy="218" r="3.8"/>
+    <circle cx="38" cy="128" r="3.8"/>
+  </g>
+
+  <!-- Central 8-pointed star (Tử Vi — Purple Star) -->
+  <g transform="translate(128 128)">
+    <!-- Major spikes (4 long) + minor spikes (4 short) -->
+    <path d="M 0,-58 L 13,-13 L 58,0 L 13,13 L 0,58 L -13,13 L -58,0 L -13,-13 Z"
+          fill="#E68954"/>
+    <!-- Inner highlight diamond -->
+    <path d="M 0,-22 L 22,0 L 0,22 L -22,0 Z"
+          fill="#F4A574"/>
+    <!-- Center dot -->
+    <circle r="4" fill="#0F0D0B"/>
+  </g>
+</svg>

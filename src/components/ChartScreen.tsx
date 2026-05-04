@@ -107,7 +107,7 @@ export function ChartScreen({ astrolabe, input, onPalaceClick, onOverview, onBac
         }
       />
 
-      <main style={{ maxWidth: 1100, margin: "0 auto", padding: "24px 24px 48px" }}>
+      <main className="screen-main" style={{ maxWidth: 1100, paddingBottom: 48 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20, flexWrap: "wrap", gap: 12 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             <button onClick={onBack} style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, fontFamily: "var(--sans)" }}>← Lá số khác</button>
@@ -131,7 +131,8 @@ export function ChartScreen({ astrolabe, input, onPalaceClick, onOverview, onBac
           }}
         />
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gridTemplateRows: "repeat(4, minmax(160px, 1fr))", gap: 4, marginTop: 20, border: "1px solid var(--line)", background: "var(--line)" }}>
+        <div className="chart-grid-scroll">
+        <div className="chart-grid">
           {Object.entries(BRANCH_GRID).map(([branch, [row, col]]) => {
             const palace = astrolabe.palaces.find((p) => p.earthlyBranch === branch);
             if (!palace) return null;
@@ -304,6 +305,7 @@ export function ChartScreen({ astrolabe, input, onPalaceClick, onOverview, onBac
           })}
 
           <CenterCard astrolabe={astrolabe} input={input} period={period} phiHoa={phiHoa} />
+        </div>
         </div>
       </main>
     </div>

@@ -140,3 +140,57 @@ html, body {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--ink-faint); }
+
+/* ────────────────────────────────────────────────────────────────────────
+   Responsive utilities — mobile-first via clamp() + breakpoints
+   ────────────────────────────────────────────────────────────────────── */
+
+/* Screen container — replaces inline padding for <main> elements */
+.screen-main {
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 32px) clamp(14px, 4vw, 24px) 80px;
+}
+
+/* 4×4 chart grid — fixed min-width so on mobile it scrolls horizontally */
+.chart-grid-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-left: calc(-1 * clamp(14px, 4vw, 24px));
+  margin-right: calc(-1 * clamp(14px, 4vw, 24px));
+  padding-left: clamp(14px, 4vw, 24px);
+  padding-right: clamp(14px, 4vw, 24px);
+}
+.chart-grid {
+  min-width: 680px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, minmax(160px, 1fr));
+  gap: 4px;
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+/* Headlines — fluid scaling */
+.h1-screen { font-size: clamp(22px, 5vw, 34px); line-height: 1.15; letter-spacing: -0.3px; font-weight: 400; margin: 0; }
+.h2-screen { font-size: clamp(20px, 4.5vw, 30px); line-height: 1.15; letter-spacing: -0.2px; font-weight: 400; margin: 0; }
+
+/* Mobile-only adjustments for fixed inline styles we can't easily make fluid */
+@media (max-width: 640px) {
+  /* Form 2-col grid → stack */
+  .form-2col { grid-template-columns: 1fr !important; }
+  /* Hide non-essential secondary text on tight screens */
+  .hide-sm { display: none !important; }
+  /* Reduce decorative whitespace */
+  .label-eyebrow { letter-spacing: 0.08em; }
+}
+
+/* Tap targets — ensure 44px on touch devices for buttons/links */
+@media (hover: none) and (pointer: coarse) {
+  .btn { min-height: 40px; }
+}
+
+/* LLM drawer full-width on mobile */
+@media (max-width: 640px) {
+  .llm-drawer { width: 100% !important; }
+}

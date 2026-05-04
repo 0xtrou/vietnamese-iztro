@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0F0D0B"/>
+
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#E68954" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0F0D0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- Logo on left -->
+  <g transform="translate(80 195) scale(0.94)">
+    <rect width="256" height="256" rx="56" fill="#1A1714"/>
+    <rect x="36" y="36" width="184" height="184" rx="20" fill="none" stroke="#3A2918" stroke-width="1"/>
+    <g stroke="#5A3A20" stroke-width="0.7" opacity="0.6" fill="none">
+      <circle cx="128" cy="128" r="84"/>
+      <circle cx="128" cy="128" r="62"/>
+    </g>
+    <g fill="#993C1D">
+      <circle cx="128" cy="38" r="2.6"/><circle cx="173" cy="50.06" r="2.6"/>
+      <circle cx="206" cy="83" r="2.6"/><circle cx="218" cy="128" r="2.6"/>
+      <circle cx="206" cy="173" r="2.6"/><circle cx="173" cy="205.94" r="2.6"/>
+      <circle cx="128" cy="218" r="2.6"/><circle cx="83" cy="205.94" r="2.6"/>
+      <circle cx="50" cy="173" r="2.6"/><circle cx="38" cy="128" r="2.6"/>
+      <circle cx="50" cy="83" r="2.6"/><circle cx="83" cy="50.06" r="2.6"/>
+    </g>
+    <g fill="#E68954">
+      <circle cx="128" cy="38" r="3.8"/><circle cx="218" cy="128" r="3.8"/>
+      <circle cx="128" cy="218" r="3.8"/><circle cx="38" cy="128" r="3.8"/>
+    </g>
+    <g transform="translate(128 128)">
+      <path d="M 0,-58 L 13,-13 L 58,0 L 13,13 L 0,58 L -13,13 L -58,0 L -13,-13 Z" fill="#E68954"/>
+      <path d="M 0,-22 L 22,0 L 0,22 L -22,0 Z" fill="#F4A574"/>
+      <circle r="4" fill="#1A1714"/>
+    </g>
+  </g>
+
+  <!-- Title (single text element, Helvetica handles Vietnamese natively) -->
+  <text x="420" y="270" font-family="Helvetica" font-size="78" font-weight="500" fill="#F0E8D8">Tử Vi Đẩu Số</text>
+
+  <!-- Subtitle accent -->
+  <text x="420" y="335" font-family="Helvetica" font-size="30" font-style="italic" fill="#E68954">đọc lá số theo bản chất + bài học</text>
+
+  <!-- Captions -->
+  <text x="420" y="430" font-family="Helvetica" font-size="22" fill="#C5BBA8">12 cung × 3 tầng × 2 góc nhìn</text>
+  <text x="420" y="465" font-family="Helvetica" font-size="22" fill="#C5BBA8">Phản chiếu, không phải bói.</text>
+
+  <!-- Bottom URL -->
+  <text x="80" y="585" font-family="Helvetica" font-size="18" fill="#8B8579" letter-spacing="2">IZTRO.SOLO.ENGINEER</text>
+</svg>

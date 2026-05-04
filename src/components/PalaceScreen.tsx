@@ -696,7 +696,7 @@ export function PalaceScreen({ astrolabe, input, branch, period, chartId, onBack
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
       <AppHeader title="Tử Vi Đẩu Số" />
 
-      <main style={{ maxWidth: 760, margin: "0 auto", padding: "32px 24px 80px" }}>
+      <main className="screen-main" style={{ maxWidth: 760 }}>
         <button
           onClick={onBack}
           style={{
@@ -710,11 +710,11 @@ export function PalaceScreen({ astrolabe, input, branch, period, chartId, onBack
           <div className="label-eyebrow" style={{ marginBottom: 6 }}>
             Cung {periodPalaceName} · {palace.heavenlyStem} {branch} · {period.label}
           </div>
-          <h1 style={{ fontFamily: "var(--serif)", fontSize: 34, fontWeight: 400, margin: 0, letterSpacing: -0.3, lineHeight: 1.1 }}>
+          <h1 className="h1-screen" style={{ fontFamily: "var(--serif)" }}>
             {primaryStar ? (
               <>
                 <span style={{ color: starColor(primaryStar.name) }}>{primaryStar.name}</span>
-                <span style={{ color: "var(--ink-3)", fontSize: 22, marginLeft: 12 }}>ở {periodPalaceName}</span>
+                <span style={{ color: "var(--ink-3)", fontSize: "clamp(16px, 3.5vw, 22px)", marginLeft: 12 }}>ở {periodPalaceName}</span>
               </>
             ) : (
               <span style={{ color: "var(--ink-3)" }}>Cung không có chính tinh</span>
