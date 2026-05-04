@@ -25,7 +25,6 @@ export function ChartShell({ chart }: { chart: ChartRow }) {
         );
       }}
       onBack={() => router.push("/")}
-      onScience={() => router.push("/science")}
     />
   );
 }
