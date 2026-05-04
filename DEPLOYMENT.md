@@ -99,25 +99,163 @@ sudo systemctl reload caddy
 sudo chmod 750 /opt/tuvi-app
 ```
 
-## Redeploy (sau khi sửa code)
+## Update production (redeploy procedure)
+
+Pipeline đầy đủ từ code change → live trên `iztro.solo.engineer`:
+
+### 1. Local — verify + push
 
 ```bash
-# Local — bundle mới
 cd ~/Workspace/Cabin/tuvi-app
-zip -rq /tmp/tuvi-app-deploy.zip . \
-  -x 'node_modules/*' '.next/*' '.git/*' '.env.local' '.claude/*' '*.tsbuildinfo' '.DS_Store' 'next-env.d.ts'
-# Upload qua gumpbox → /tmp/tuvi-app-deploy.zip
 
-# Server
-cd /opt/tuvi-app
-unzip -oq /tmp/tuvi-app-deploy.zip   # -o overwrite without prompt
-rm /tmp/tuvi-app-deploy.zip
-npm ci                                # nếu package-lock thay đổi
-npm run build
-pm2 reload tuvi-app                   # zero-downtime
+# Type check (block deploy nếu fail)
+npx tsc --noEmit
+
+# Commit + push
+git add <changed-files>
+git commit -m "<message>"
+git push origin main
 ```
 
-**Lưu ý**: `.env.local` không có trong zip → file trên server giữ nguyên, không bị overwrite. Nếu cần update secrets, edit `/opt/tuvi-app/.env.local` rồi `pm2 restart tuvi-app` (không dùng `reload` vì restart cần re-read env).
+### 2. Local — bundle zip
+
+```bash
+ZIP=/tmp/tuvi-app-deploy.zip
+rm -f "$ZIP"
+zip -rq "$ZIP" . \
+  -x 'node_modules/*' '.next/*' '.git/*' '.env.local' '.claude/*' '*.tsbuildinfo' '.DS_Store' 'next-env.d.ts'
+ls -lh "$ZIP"   # ~150-200KB
+```
+
+**Excludes** quan trọng:
+- `.env.local` — secrets ở server đã có, không overwrite.
+- `node_modules` + `.next` — cài/build lại trên server.
+- `.git` + `.claude` — không cần production.
+
+### 3. Upload qua gumpbox MCP
+
+```bash
+URL="http://127.0.0.1:7792/global/mcp/<session-token>"
+SERVER="0DDE5068-7716-4EBE-AB78-0D2A3154AD38"   # omniroute
+SESSION="<session-id from request_session>"
+
+curl -s -X POST "$URL" -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{
+    "name":"invoke_resource_action",
+    "arguments":{
+      "resource":"sessions","action":"upload_file",
+      "params":{
+        "server_id":"'$SERVER'","session_id":"'$SESSION'",
+        "local_path":"/tmp/tuvi-app-deploy.zip",
+        "remote_path":"/tmp/tuvi-app-deploy.zip"
+      }
+    }
+  }}'
+```
+
+Nếu local path chưa được authorize trước đó — call `request_access_to_path` với `path: /tmp/tuvi-app-deploy.zip` trước.
+
+### 4. Server — unzip + build + reload
+
+Run qua gumpbox `execute_command` (hoặc SSH nếu có alias):
+
+```bash
+set -e
+cd /opt/tuvi-app
+
+# Unzip overwrite (-o); .env.local không trong zip nên giữ nguyên
+unzip -oq /tmp/tuvi-app-deploy.zip
+rm /tmp/tuvi-app-deploy.zip
+
+# Verify .env.local intact
+ls -la .env.local   # phải còn perm 600 ubuntu:ubuntu
+
+# Cài deps mới (skip nếu package-lock không đổi)
+npm ci
+
+# Production build
+npm run build
+
+# Zero-downtime reload (graceful — giữ connection cũ tới khi xong)
+pm2 reload tuvi-app
+sleep 3
+
+# Verify
+pm2 list
+curl -s -o /dev/null -w "127.0.0.1:3000 -> HTTP %{http_code}\n" http://127.0.0.1:3000/
+curl -s -o /dev/null -w "https://iztro.solo.engineer -> HTTP %{http_code}\n" https://iztro.solo.engineer/
+```
+
+### 5. Local — cleanup
+
+```bash
+rm -f /tmp/tuvi-app-deploy.zip
+```
+
+### Choosing reload vs restart vs hard restart
+
+| Command | Khi dùng | Behavior |
+|---|---|---|
+| `pm2 reload tuvi-app` | Code-only changes (mặc định) | Zero-downtime — drain connections cũ trước khi swap process |
+| `pm2 restart tuvi-app` | Khi update `.env.local` (secrets) | Hard restart — kill + start lại để re-read env |
+| `pm2 stop && pm2 start ecosystem.config.js` | Đổi ecosystem config | Full re-init |
+
+### One-shot script
+
+Có sẵn `scripts/deploy.sh` ở repo. Setup 1 lần:
+
+```bash
+mkdir -p ~/.config/tuvi-app
+cp scripts/deploy.env.example ~/.config/tuvi-app/deploy.env
+chmod 600 ~/.config/tuvi-app/deploy.env
+# Edit fill in GUMPBOX_URL + GUMPBOX_SESSION (xem comments trong file)
+```
+
+Sau đó mỗi lần update:
+
+```bash
+./scripts/deploy.sh                # full: bundle + upload + ci + build + reload
+./scripts/deploy.sh --no-build     # chỉ upload + reload (khi rebuild không cần)
+./scripts/deploy.sh --restart      # dùng pm2 restart (re-read env) thay reload
+```
+
+Script tự làm bước 2-5 (bundle + upload + server-side commands + cleanup). Bạn vẫn nên `git push` trước (bước 1) để repo và server đồng bộ.
+
+**Setup gumpbox session lần đầu** (chỉ cần làm 1 lần):
+
+1. `claude mcp add` đã có (xem comments trong `deploy.env.example`)
+2. List servers để tìm `server_id` của omniroute:
+   ```
+   invoke_resource_action(resource=servers, action=list)
+   ```
+3. Request session:
+   ```
+   invoke_resource_action(resource=sessions, action=request_session,
+     params={server_id: "<from-step-2>", client_name: "tuvi-app deploy"})
+   ```
+4. Copy `session_id` từ response → paste vào `deploy.env`. Session lasts cho đến khi bị xóa thủ công trong gumpbox UI.
+
+**Gotcha — SSH idle disconnect**:
+
+Gumpbox tự đóng SSH connection sau idle timeout. Khi script báo:
+```
+Error: Session not authorized. Use request_session action first to get user approval.
+```
+hoặc
+```
+Error: Server not connected. Use connect_and_open_feature on servers resource first.
+```
+
+**Cách fix**: mở gumpbox UI → omniroute → click "Connect". Sau đó retry script (session_id cũ vẫn dùng được). Hoặc gọi `invoke_resource_action(resource=servers, action=connect_and_open_feature, params={server_id, feature:"general"})` để bật UI cho user click.
+
+### Lưu ý quan trọng
+
+- **`.env.local`** không có trong zip → file trên server giữ nguyên. Nếu cần update secrets:
+  1. Edit `/opt/tuvi-app/.env.local` trên server (qua gumpbox `execute_command` với heredoc)
+  2. `chmod 600 /opt/tuvi-app/.env.local`
+  3. `pm2 restart tuvi-app` (NOT reload — cần re-read env)
+- **PROMPT_VERSION** trong `src/lib/llm-cache.ts` — bump khi thay đổi system prompt LLM. Cache cũ trên client (localStorage) tự invalidate; user lần đọc tới sẽ regenerate.
+- **Build failures** → pm2 vẫn chạy code cũ (vì `pm2 reload` chỉ swap khi process mới ready). Fix lỗi rồi build lại.
 
 ## PM2 ecosystem config
 
