@@ -1,0 +1,249 @@
+# DEPLOYMENT.md
+
+Production deployment cho `tuvi-app` — Next.js 14 + iztro + LLM streaming.
+
+## Architecture
+
+```
+Internet → Cloudflare DNS (A iztro.solo.engineer → 172.93.218.221, DNS-only)
+        → Caddy (omniroute:443, auto Let's Encrypt cert)
+        → reverse_proxy localhost:3000 (flush_interval -1 cho SSE)
+        → next-server (pm2-managed, bind 127.0.0.1:3000 only)
+        → Next.js dotenv reads /opt/tuvi-app/.env.local at boot
+```
+
+**Cloudflare DNS-only (gray cloud)** — không proxy vì SSE/streaming bị buffer ở Cloudflare free tier. Nếu cần bật proxy → Enterprise plan với "Disable Buffering" hoặc dùng workaround chunked-encoding.
+
+## Server
+
+| Field | Value |
+|---|---|
+| Host | `omniroute` (172.93.218.221) |
+| OS | Ubuntu 24.04.4 LTS |
+| User | `ubuntu` (passwordless sudo) |
+| Access | qua gumpbox MCP — server_id `0DDE5068-7716-4EBE-AB78-0D2A3154AD38` |
+
+## Paths
+
+| Path | Notes |
+|---|---|
+| `/opt/tuvi-app/` | Project root (perms `750 ubuntu:ubuntu`) |
+| `/opt/tuvi-app/.env.local` | Secrets (perms `600 ubuntu:ubuntu`) — KHÔNG commit |
+| `/opt/tuvi-app/ecosystem.config.js` | PM2 deployment config |
+| `/home/ubuntu/.pm2/dump.pm2` | PM2 process list (resurrect on reboot) |
+| `/home/ubuntu/.pm2/logs/tuvi-app-{out,error}.log` | Runtime logs |
+| `/etc/caddy/Caddyfile` | Reverse proxy config (root only) |
+| `/etc/systemd/system/pm2-ubuntu.service` | systemd unit for pm2 daemon |
+
+## Stack versions
+
+```
+Node     20.20.2  (NodeSource apt repo)
+npm      10.8.2
+pm2      7.0.1
+Caddy    via apt
+Next.js  14.2.15  (project)
+iztro    2.5.x    (project)
+```
+
+## Initial deployment (đã làm — reference)
+
+```bash
+# 1. Provision (one-time, on server)
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt-get install -y nodejs unzip
+sudo npm install -g pm2
+sudo mkdir -p /opt/tuvi-app && sudo chown ubuntu:ubuntu /opt/tuvi-app
+
+# 2. Upload code (zip from local — repo private, không clone từ github được)
+# Local:
+cd ~/Workspace/Cabin/tuvi-app
+zip -rq /tmp/tuvi-app-deploy.zip . \
+  -x 'node_modules/*' '.next/*' '.git/*' '.env.local' '.claude/*' '*.tsbuildinfo' '.DS_Store' 'next-env.d.ts'
+# (Upload qua gumpbox upload_file → /tmp/tuvi-app-deploy.zip)
+
+# Server:
+cd /opt/tuvi-app && unzip -q /tmp/tuvi-app-deploy.zip
+rm /tmp/tuvi-app-deploy.zip
+
+# 3. Secrets (server)
+cat > /opt/tuvi-app/.env.local <<EOF
+LLM_BASE_URL=https://llm.solo.engineer/v1
+LLM_API_KEY=<redacted>
+LLM_MODEL=mastermind
+EOF
+chmod 600 /opt/tuvi-app/.env.local
+
+# 4. Build + start
+cd /opt/tuvi-app
+npm ci
+npm run build
+sudo systemctl start pm2-ubuntu  # kick the systemd-managed pm2 daemon
+pm2 start ecosystem.config.js
+pm2 save --force
+
+# 5. Caddy reverse proxy (append to /etc/caddy/Caddyfile)
+sudo tee -a /etc/caddy/Caddyfile <<'EOF'
+
+iztro.solo.engineer {
+    reverse_proxy localhost:3000 {
+        flush_interval -1
+    }
+}
+EOF
+sudo caddy validate --config /etc/caddy/Caddyfile
+sudo systemctl reload caddy
+# Cert auto-obtain via tls-alpn-01 trên request đầu tiên
+
+# 6. Tighten dir perms
+sudo chmod 750 /opt/tuvi-app
+```
+
+## Redeploy (sau khi sửa code)
+
+```bash
+# Local — bundle mới
+cd ~/Workspace/Cabin/tuvi-app
+zip -rq /tmp/tuvi-app-deploy.zip . \
+  -x 'node_modules/*' '.next/*' '.git/*' '.env.local' '.claude/*' '*.tsbuildinfo' '.DS_Store' 'next-env.d.ts'
+# Upload qua gumpbox → /tmp/tuvi-app-deploy.zip
+
+# Server
+cd /opt/tuvi-app
+unzip -oq /tmp/tuvi-app-deploy.zip   # -o overwrite without prompt
+rm /tmp/tuvi-app-deploy.zip
+npm ci                                # nếu package-lock thay đổi
+npm run build
+pm2 reload tuvi-app                   # zero-downtime
+```
+
+**Lưu ý**: `.env.local` không có trong zip → file trên server giữ nguyên, không bị overwrite. Nếu cần update secrets, edit `/opt/tuvi-app/.env.local` rồi `pm2 restart tuvi-app` (không dùng `reload` vì restart cần re-read env).
+
+## PM2 ecosystem config
+
+File `/opt/tuvi-app/ecosystem.config.js`:
+
+```js
+module.exports = {
+  apps: [{
+    name: "tuvi-app",
+    script: "./node_modules/.bin/next",
+    args: "start -H 127.0.0.1 -p 3000",
+    cwd: "/opt/tuvi-app",
+    exec_mode: "fork",
+    instances: 1,
+    autorestart: true,
+    max_memory_restart: "500M",
+    max_restarts: 10,
+    min_uptime: "30s",
+    env: { NODE_ENV: "production" },
+    error_file: "/home/ubuntu/.pm2/logs/tuvi-app-error.log",
+    out_file: "/home/ubuntu/.pm2/logs/tuvi-app-out.log",
+    log_date_format: "YYYY-MM-DD HH:mm:ss",
+    merge_logs: true,
+  }],
+};
+```
+
+**Key decisions**:
+- `script: "./node_modules/.bin/next"` (không qua `npm start`) — pm2 args pass thẳng vào next binary, không bị npm nuốt.
+- `args: "-H 127.0.0.1"` — bind loopback, expose qua Caddy thôi.
+- `max_memory_restart: 500M` — phòng leak; Next.js prod thường ~80-150MB.
+
+## Persistence (reboot survival)
+
+```
+systemd pm2-ubuntu.service (enabled)
+  → on boot: pm2 resurrect
+    → reads /home/ubuntu/.pm2/dump.pm2
+      → starts từ ecosystem config đã save
+```
+
+Để verify enable: `systemctl is-enabled pm2-ubuntu` → `enabled`.
+
+**Nếu cần re-setup**:
+```bash
+sudo env PATH=$PATH pm2 startup systemd -u ubuntu --hp /home/ubuntu
+pm2 save --force
+```
+
+## Common ops
+
+```bash
+# Status
+pm2 list
+pm2 info tuvi-app
+
+# Logs
+pm2 logs tuvi-app             # tail live
+pm2 logs tuvi-app --lines 100 --nostream   # last 100, exit
+tail -f /home/ubuntu/.pm2/logs/tuvi-app-error.log
+
+# Restart variants
+pm2 reload tuvi-app           # zero-downtime (graceful)
+pm2 restart tuvi-app          # hard restart (re-reads env)
+pm2 stop tuvi-app             # stop process
+pm2 delete tuvi-app           # remove from list
+
+# Caddy
+sudo caddy validate --config /etc/caddy/Caddyfile
+sudo systemctl reload caddy   # apply Caddyfile changes
+sudo journalctl -u caddy -f   # live logs
+
+# Health
+curl -s -o /dev/null -w "HTTP %{http_code}\n" http://127.0.0.1:3000/
+curl -s -o /dev/null -w "HTTP %{http_code}\n" https://iztro.solo.engineer/
+```
+
+## Security audit (verified ngày deploy)
+
+| Item | Status |
+|---|---|
+| `.env.local` perms | `600 ubuntu:ubuntu` ✓ |
+| `/opt/tuvi-app` perms | `750 ubuntu:ubuntu` ✓ |
+| `LLM_API_KEY` trong dump.pm2 | KHÔNG có ✓ (Next.js dotenv loads runtime, không qua pm2 spawn env) |
+| `pm2 env <id>` expose secret | KHÔNG ✓ (chỉ NODE_ENV, USER, HOME) |
+| pm2 logs leak secret | KHÔNG ✓ (grep `sk-` → 0 matches) |
+| systemd unit reference secret | KHÔNG ✓ |
+| `/tmp/*.zip` cleanup | Đã xóa ✓ |
+| App bind public | KHÔNG ✓ (chỉ `127.0.0.1:3000`) |
+
+**Mô hình**: secret chỉ tồn tại 1 chỗ trên server (`/opt/tuvi-app/.env.local` chmod 600) → load vào process memory bởi Next.js → không leak qua pm2/logs/dump.
+
+## Update secrets
+
+```bash
+# Edit file (trên server)
+sudo nano /opt/tuvi-app/.env.local
+# hoặc upload file mới qua gumpbox upload_file rồi mv
+
+chmod 600 /opt/tuvi-app/.env.local
+chown ubuntu:ubuntu /opt/tuvi-app/.env.local
+
+# Restart để re-read env
+pm2 restart tuvi-app
+```
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| 502 from domain | `pm2 list` (online?), `curl http://127.0.0.1:3000/` (app reachable?) |
+| 503/timeout | Caddy logs `journalctl -u caddy -n 50` |
+| App start fail | `pm2 logs tuvi-app --err --lines 50` |
+| Cert error | Caddy logs filter `tls.obtain` — Let's Encrypt rate limit hay DNS issue |
+| SSE bị buffer | Verify Caddy block có `flush_interval -1`; verify Cloudflare DNS-only (gray) |
+| OOM | `pm2 info tuvi-app` xem memory; tăng `max_memory_restart` trong ecosystem |
+| Reboot không tự up | `systemctl status pm2-ubuntu`; `pm2 save --force` lại |
+
+## Live URL
+
+- **Production**: https://iztro.solo.engineer
+- **Internal**: http://127.0.0.1:3000 (loopback only, Caddy front)
+
+## Repo
+
+- Git: `git@github.com:0xtrou/iztro.git` (private?)
+- Local working copy: `~/Workspace/Cabin/tuvi-app`
+
+`.env.local` KHÔNG commit (gitignore pattern `.env*.local`).
