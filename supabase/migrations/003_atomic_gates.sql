@@ -113,11 +113,14 @@ security definer
 as $$
 declare
   v_now           timestamptz := now();
-  v_tomorrow_utc  timestamptz := date_trunc('day', v_now at time zone 'UTC') + interval '1 day' at time zone 'UTC';
+  v_tomorrow_utc  timestamptz;
   v_state         jsonb;
   v_count         integer;
   v_reset_at      timestamptz;
 begin
+  -- Compute tomorrow UTC midnight (parenthesize before `at time zone`)
+  v_tomorrow_utc := (date_trunc('day', v_now at time zone 'UTC') + interval '1 day') at time zone 'UTC';
+
   -- Lock the budget_state row
   select value into v_state
   from public.app_config
