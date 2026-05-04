@@ -73,22 +73,36 @@ thay vì `iztro.solo.engineer/auth/callback?code=...`. Code exchange fail, user 
 `?code=` xuống `/auth/callback` để session vẫn set được. Nhưng vẫn nên fix Site URL
 trong dashboard để flow đúng.
 
-## Env vars (client)
+## Env vars
 
 Trong `.env.local`:
 
 ```bash
+# Public (exposed to browser via NEXT_PUBLIC_*) — read-only access via RLS
 NEXT_PUBLIC_SUPABASE_URL=https://hsdcwzbcqiaxzrcvqgcm.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_<token>
+
+# Server-only — bypasses RLS for system tables (llm_cache, llm_quota, audit, config)
+# Lấy từ Dashboard → Settings → API → service_role key
+SUPABASE_SERVICE_ROLE_KEY=<service-role-key>
 ```
 
-`NEXT_PUBLIC_*` prefix → exposed to browser, an toàn vì là publishable key (read-only via RLS).
+⚠ `SUPABASE_SERVICE_ROLE_KEY` KHÔNG prefix `NEXT_PUBLIC_` — exposed = full DB access bypass mọi RLS. Chỉ dùng server-side, không log.
 
-**Server-side env** (sau, khi cần admin operations bypass RLS):
-```bash
-SUPABASE_SERVICE_ROLE_KEY=<from Dashboard → Settings → API → service_role>
-```
-KHÔNG prefix `NEXT_PUBLIC_` — chỉ server đọc.
+## Migrations
+
+Run theo thứ tự trong Dashboard SQL Editor:
+
+1. `supabase/migrations/001_init.sql` — charts + entitlements
+2. `supabase/migrations/002_llm_infra.sql` — llm_cache + llm_quota + llm_requests + app_config
+
+Migration 002 tạo:
+- `llm_cache` — server-side L2 cache (cross-device, permanent, keyed bằng PROMPT_VERSION)
+- `llm_quota` — per-user hourly + daily counters (fixed-window)
+- `llm_requests` — audit log mọi request (cached or fresh)
+- `app_config` — runtime config table với 4 rows initial: rate_limits, budget, features, budget_state
+
+Tất cả 4 bảng này có RLS deny-all → chỉ service role đọc/ghi được.
 
 ## Schema overview
 

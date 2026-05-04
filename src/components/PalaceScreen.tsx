@@ -409,7 +409,7 @@ function StarReportPanel({
         const res = await fetch("/api/interpret", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ scope: "star", payload: starPayload }),
+          body: JSON.stringify({ scope: "star", cacheKey, payload: starPayload }),
           signal: ctrl.signal,
         });
         if (!res.ok || !res.body) {
@@ -1171,7 +1171,7 @@ function LLMDrawer({
         const res = await fetch("/api/interpret", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ scope: "palace", payload }),
+          body: JSON.stringify({ scope: "palace", cacheKey, payload }),
           signal: ctrl.signal,
         });
         if (!res.ok || !res.body) {

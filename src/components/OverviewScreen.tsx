@@ -283,7 +283,7 @@ function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, i
         const res = await fetch("/api/interpret", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ scope: "overview", payload }),
+          body: JSON.stringify({ scope: "overview", cacheKey, payload }),
           signal: ctrl.signal,
         });
         if (!res.ok || !res.body) {
