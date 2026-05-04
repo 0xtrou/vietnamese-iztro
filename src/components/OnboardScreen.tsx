@@ -81,7 +81,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader title="Tử Vi Đẩu Số" />
+      <AppHeader title="Tra Cứu Tử Vi AI" />
 
       <main className="screen-main" style={{ maxWidth: 720 }}>
         <div style={{ marginBottom: 40 }}>

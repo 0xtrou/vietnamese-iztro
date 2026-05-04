@@ -28,14 +28,17 @@ export function AppHeader({ title, onTitleClick, rightSlot }: HeaderProps) {
     html.classList.add(t === "system" ? "theme-auto" : `theme-${t}`);
   }
 
-  function cycle() {
-    const next: Theme = theme === "light" ? "dark" : theme === "dark" ? "system" : "light";
-    setTheme(next);
-    applyTheme(next);
-    savePrefs({ theme: next });
+  function pickTheme(t: Theme) {
+    setTheme(t);
+    applyTheme(t);
+    savePrefs({ theme: t });
   }
 
-  const themeLabel = theme === "light" ? "☀ Sáng" : theme === "dark" ? "☾ Tối" : "◐ Tự động";
+  const THEMES: { value: Theme; icon: string; label: string }[] = [
+    { value: "light", icon: "☀", label: "Sáng" },
+    { value: "dark", icon: "☾", label: "Tối" },
+    { value: "system", icon: "◐", label: "Tự động" },
+  ];
 
   return (
     <header
@@ -88,23 +91,40 @@ export function AppHeader({ title, onTitleClick, rightSlot }: HeaderProps) {
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "flex-end" }}>
         {rightSlot}
         <AuthButton />
-        <button
-          onClick={cycle}
+        <div
+          role="group"
+          aria-label="Giao diện"
           style={{
-            fontFamily: "var(--sans)",
-            fontSize: 11,
-            letterSpacing: 1,
-            textTransform: "uppercase",
-            color: "var(--ink-3)",
-            background: "transparent",
+            display: "inline-flex",
             border: "1px solid var(--line)",
-            padding: "6px 10px",
-            cursor: "pointer",
+            borderRadius: 6,
+            overflow: "hidden",
           }}
-          title="Đổi giao diện"
         >
-          {themeLabel}
-        </button>
+          {THEMES.map((t, i) => (
+            <button
+              key={t.value}
+              onClick={() => pickTheme(t.value)}
+              title={t.label}
+              aria-label={t.label}
+              aria-pressed={theme === t.value}
+              style={{
+                background: theme === t.value ? "var(--accent)" : "transparent",
+                color: theme === t.value ? "var(--paper)" : "var(--ink-3)",
+                border: "none",
+                borderLeft: i > 0 ? "1px solid var(--line)" : "none",
+                padding: "6px 10px",
+                fontSize: 13,
+                cursor: "pointer",
+                fontFamily: "var(--sans)",
+                lineHeight: 1,
+                minWidth: 32,
+              }}
+            >
+              {t.icon}
+            </button>
+          ))}
+        </div>
       </div>
     </header>
   );

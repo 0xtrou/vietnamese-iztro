@@ -84,7 +84,7 @@ export function ChartScreen({ astrolabe, input, onPalaceClick, onOverview, onBac
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
       <AppHeader
-        title="Tử Vi Đẩu Số"
+        title="Tra Cứu Tử Vi AI"
         rightSlot={
           <div style={{ display: "flex", gap: 8 }}>
             <button

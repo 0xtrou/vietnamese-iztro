@@ -1,7 +1,7 @@
 {
-  "name": "Tử Vi Đẩu Số — Đọc lá số theo bản chất + bài học",
-  "short_name": "Tử Vi",
-  "description": "Diễn giải lá số Tử Vi tiếng Việt theo frame Bản chất × Bài học. Phản chiếu, không phải bói.",
+  "name": "Tra Cứu Tử Vi AI — Đọc lá số theo bản chất + bài học",
+  "short_name": "Tử Vi AI",
+  "description": "Tra cứu lá số Tử Vi tiếng Việt với AI — frame Bản chất × Bài học. Phản chiếu, không phải bói.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

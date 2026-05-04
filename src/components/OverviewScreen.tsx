@@ -45,7 +45,7 @@ export function OverviewScreen({ astrolabe, input, chartId, period, isOwner, onB
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader title="Tử Vi Đẩu Số" />
+      <AppHeader title="Tra Cứu Tử Vi AI" />
 
       <main className="screen-main" style={{ maxWidth: 920 }}>
         <button

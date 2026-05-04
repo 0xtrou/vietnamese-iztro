@@ -48,7 +48,7 @@ export default function SignInPage() {
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader title="Tử Vi Đẩu Số" />
+      <AppHeader title="Tra Cứu Tử Vi AI" />
 
       <main className="screen-main" style={{ maxWidth: 420 }}>
         <div style={{ marginBottom: 28 }}>

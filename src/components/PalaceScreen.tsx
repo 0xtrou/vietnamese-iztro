@@ -702,7 +702,7 @@ export function PalaceScreen({ astrolabe, input, branch, period, chartId, isOwne
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader title="Tử Vi Đẩu Số" />
+      <AppHeader title="Tra Cứu Tử Vi AI" />
 
       <main className="screen-main" style={{ maxWidth: 760 }}>
         <button

@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { OnboardScreen } from "@/components/OnboardScreen";
+import { Footer } from "@/components/Footer";
 import { createChart, importLocalCharts, type ChartRow } from "@/lib/actions/chart";
 import { loadCharts as loadLocalCharts, deleteChart as deleteLocalChart } from "@/lib/iztro-service";
 import type { BirthInput } from "@/lib/iztro-service";
@@ -69,6 +70,7 @@ export function HomeShell({ userEmail, userId, dbCharts }: Props) {
         signedIn={!!userEmail}
         submitting={creating}
       />
+      <Footer />
     </>
   );
 }

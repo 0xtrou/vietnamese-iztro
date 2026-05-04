@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const SITE_URL = "https://iztro.solo.engineer";
-const SITE_NAME = "Tử Vi Đẩu Số";
+const SITE_NAME = "Tra Cứu Tử Vi AI";
 const TAGLINE = "Đọc lá số theo bản chất + bài học";
 const DESCRIPTION =
-  "Ứng dụng diễn giải lá số Tử Vi Đẩu Số tiếng Việt theo frame Bản chất × Bài học × 3 tầng (đời thường / tâm lý / linh hồn). LLM-driven, multi-dim, phái Trung Châu. Phản chiếu, không phải bói.";
+  "Ứng dụng tra cứu lá số Tử Vi Đẩu Số tiếng Việt với AI — frame Bản chất × Bài học × 3 tầng (đời thường / tâm lý / linh hồn). LLM-driven, multi-dim, phái Trung Châu. Phản chiếu, không phải bói.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
