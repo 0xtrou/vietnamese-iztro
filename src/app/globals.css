@@ -107,6 +107,29 @@ html, body {
 .input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 .input-error { border-color: var(--crimson); }
 
+/* Select — match input styling, with custom chevron (avoid white native dropdown bg) */
+.select {
+  width: 100%;
+  padding: 9px 36px 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-family: inherit;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23888780' stroke-width='1.5'><path d='M2.5 4.5l3.5 3.5 3.5-3.5'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+  cursor: pointer;
+}
+.select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+/* Native option list — try to override OS-chrome white. Browsers limit this; this is best-effort. */
+.select option { background: var(--paper); color: var(--ink); }
+
 .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); font-weight: 500; margin-bottom: 4px; display: block; }
 .label-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-faint); font-weight: 600; }
 .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-faint); font-weight: 600; }

@@ -49,18 +49,42 @@ export function AppHeader({ title, onTitleClick, rightSlot }: HeaderProps) {
         gap: 16,
       }}
     >
-      <div
-        onClick={onTitleClick}
+      <a
+        href="/"
+        onClick={(e) => {
+          if (onTitleClick) {
+            e.preventDefault();
+            onTitleClick();
+          }
+        }}
         style={{
-          cursor: onTitleClick ? "pointer" : "default",
-          fontFamily: "var(--serif)",
-          fontWeight: 500,
-          fontSize: 17,
-          letterSpacing: 0.3,
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+          textDecoration: "none",
+          color: "inherit",
         }}
       >
-        {title}
-      </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/logo.svg"
+          alt=""
+          width={32}
+          height={32}
+          style={{ display: "block", borderRadius: 7 }}
+        />
+        <span
+          style={{
+            fontFamily: "var(--serif)",
+            fontWeight: 500,
+            fontSize: 17,
+            letterSpacing: 0.3,
+            color: "var(--ink)",
+          }}
+        >
+          {title}
+        </span>
+      </a>
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "flex-end" }}>
         {rightSlot}
         <AuthButton />
