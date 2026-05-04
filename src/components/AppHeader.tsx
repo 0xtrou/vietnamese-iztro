@@ -1,0 +1,85 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { loadPrefs, savePrefs } from "@/lib/iztro-service";
+
+type Theme = "light" | "dark" | "system";
+
+interface HeaderProps {
+  title: string;
+  onTitleClick?: () => void;
+  rightSlot?: React.ReactNode;
+}
+
+export function AppHeader({ title, onTitleClick, rightSlot }: HeaderProps) {
+  const [theme, setTheme] = useState<Theme>("system");
+
+  useEffect(() => {
+    const prefs = loadPrefs();
+    const initial: Theme = (prefs.theme as Theme) ?? "system";
+    setTheme(initial);
+    applyTheme(initial);
+  }, []);
+
+  function applyTheme(t: Theme) {
+    const html = document.documentElement;
+    html.classList.remove("theme-light", "theme-dark", "theme-auto");
+    html.classList.add(t === "system" ? "theme-auto" : `theme-${t}`);
+  }
+
+  function cycle() {
+    const next: Theme = theme === "light" ? "dark" : theme === "dark" ? "system" : "light";
+    setTheme(next);
+    applyTheme(next);
+    savePrefs({ theme: next });
+  }
+
+  const themeLabel = theme === "light" ? "☀ Sáng" : theme === "dark" ? "☾ Tối" : "◐ Tự động";
+
+  return (
+    <header
+      style={{
+        borderBottom: "1px solid var(--line)",
+        background: "var(--paper)",
+        padding: "16px 24px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 16,
+      }}
+    >
+      <div
+        onClick={onTitleClick}
+        style={{
+          cursor: onTitleClick ? "pointer" : "default",
+          fontFamily: "var(--serif)",
+          fontWeight: 500,
+          fontSize: 17,
+          letterSpacing: 0.3,
+        }}
+      >
+        {title}
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        {rightSlot}
+        <button
+          onClick={cycle}
+          style={{
+            fontFamily: "var(--sans)",
+            fontSize: 11,
+            letterSpacing: 1,
+            textTransform: "uppercase",
+            color: "var(--ink-3)",
+            background: "transparent",
+            border: "1px solid var(--line)",
+            padding: "6px 10px",
+            cursor: "pointer",
+          }}
+          title="Đổi giao diện"
+        >
+          {themeLabel}
+        </button>
+      </div>
+    </header>
+  );
+}

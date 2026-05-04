@@ -1,0 +1,150 @@
+# CLAUDE.md
+
+Hướng dẫn cho Claude Code khi làm việc trong project này.
+
+## Project là gì
+
+**tuvi** — ứng dụng web Next.js 14 hiển thị lá số Tử Vi Đẩu Số tiếng Việt với khung **phản chiếu, không phải bói**.
+
+Triết lý cốt lõi: tách rigorous calendar math (iztro library) khỏi diễn giải hành vi (archetypes như MBTI, không phải tiên đoán). Frame là "phản chiếu, không phải bói" — không bao giờ predict, luôn ask questions.
+
+## Stack
+
+- Next.js 14.2.15 App Router + TypeScript
+- iztro 2.5.4 với locale `vi-VN`
+- Tailwind CSS (config có nhưng dùng inline styles + CSS vars chính)
+- localStorage persistence cho charts + journal + prefs
+- **Backend tối thiểu**: 1 API route `/api/interpret` để gọi LLM (OpenAI-compatible). Static narrative compose 100% client-side; chỉ deep-dive mới gọi LLM. Không DB.
+
+## Architecture
+
+State machine 4 màn hình ở `src/app/page.tsx`:
+```
+onboard → chart ⇄ palace
+              ↓
+           science
+```
+
+```
+src/
+  app/
+    layout.tsx                # Root, html lang="vi", theme-auto class
+    page.tsx                  # State machine 4 màn hình
+    globals.css               # Design tokens (light + dark + 5 ngũ hành colors)
+    api/
+      interpret/route.ts      # POST endpoint, stream LLM SSE
+  components/
+    AppHeader.tsx             # Header + theme cycle button (light/dark/auto)
+    OnboardScreen.tsx         # Form + saved charts picker
+    ChartScreen.tsx           # 12-palace 4×4 grid + period selector + phi hóa
+    PalaceScreen.tsx          # 3-layer narrative + LLM drawer + journal
+    OverviewScreen.tsx        # Luận giải chung — 4 khía cạnh × 3 tầng, parallel LLM streaming
+    ScienceScreen.tsx         # 4 nguyên tắc + 3 lăng kính
+  lib/
+    iztro-service.ts          # Façade: validate, compute, periods, phi hóa, persistence
+    star-elements.ts          # Star → ngũ hành (kim/mộc/thủy/hỏa/thổ) mapping
+    archetypes.ts              # Legacy archetypes (still used khi composer fallback)
+    palace-questions.ts        # 12 cung × 3 câu hỏi base
+    interpretation/
+      types.ts                # Layer, NarrativeBlock, ClusterMatch, etc.
+      clusters.ts             # ~20 cụm sao + brightness-aware narratives × 3 layer
+      axes.ts                 # 6 trục đối + narratives × 3 layer
+      triangles.ts            # 4 vòng tam hợp + narratives × 3 layer
+      special-patterns.ts     # La Võng / Tứ Linh / Tử Phủ Vũ Tướng Liêm / Triệt-key / phi hoá hội tụ
+      composer.ts             # Compose NarrativeSet for a palace
+      overview.ts             # Chart-level overview (4 domains: spiritual / social / career-family / legacy)
+      llm-prompt.ts           # System + user prompt builder (palace + overview)
+```
+
+## Decisions đã chốt — không reopen trừ khi user yêu cầu
+
+1. **Phi hóa hiển thị**: chỉ giai đoạn đang xem (active period only), KHÔNG overlay nhiều giai đoạn. Lý do: dễ học, tránh nhầm hóa natal vs hóa phi tinh.
+2. **Periods support**: Bản Mệnh / Đại Hạn / Lưu Niên / Tiểu Hạn. Cố tình SKIP lưu nguyệt/lưu nhật để tránh daily-horoscope thinking.
+3. **Interpretation depth**: visual markers + plain-language reading. Không full natal-vs-period interaction (đó là v2).
+4. **Reading style**: archetype patterns viết như behavioral observations, có cả mặt sáng và shadow side. KHÔNG predictive language.
+5. **Storage + privacy**: charts + journal + prefs vẫn 100% localStorage. Khi user bấm "Đọc sâu hơn" trong PalaceScreen, app gửi cấu trúc lá số (palace + sao + brightness + period + detected patterns + birth info) lên `/api/interpret`, từ đó proxy lên LLM endpoint trong `.env.local`. **KHÔNG gửi journal entries**. Đây là update so với v1 ban đầu (vốn 100% offline) — boundary mới được document trong `INTERPRETATION.md`.
+6. **Theme**: light/dark/auto cycle, persisted in localStorage.
+7. **Interpretation tiers**: 3 tầng đọc — Truyền thống / Tâm lý / Tâm linh — toggle qua tab. Default là Tâm lý. Tầng Tâm linh dùng frame "Người Chứng Kiến / Tín hiệu vs Màn hình 3D" — opt-in, không default.
+8. **LLM frame**: system prompt encode nguyên tắc "phản chiếu, không phải bói" — KHÔNG predictive ("sẽ giàu/ốm/cưới"), KHÔNG khẳng định bản chất linh hồn ("bạn LÀ Old Soul"), kết bằng câu hỏi mở.
+9. **Luận giải chung**: 4 khía cạnh — Tâm linh (Mệnh+Phúc+Tật) / Xã hội (Mệnh+Di+Quan+Nô) / Sự nghiệp-Gia đình (tam hợp Bản thể + trục Phu-Thê + Phụ + Huynh + Tử + Điền) / Di sản (vòng Phụ-Tử-Nô + Điền). Mỗi domain stream LLM song song, share 1 layer toggle. Truy cập qua nút "Luận giải chung" trên ChartScreen header.
+
+## iztro API — findings quan trọng
+
+### `astro.bySolar(date, hour, gender, fixLeap, locale)` và `astro.byLunar()`
+Returns Astrolabe với: solarDate, lunarDate, chineseDate, time, gender, fiveElementsClass, earthlyBranchOfSoulPalace, earthlyBranchOfBodyPalace, palaces[12].
+
+### Palace structure
+M��i palace có: name, earthlyBranch, heavenlyStem, majorStars[], minorStars[], adjectiveStars[], decadal.range [start, end], decadal.heavenlyStem, ages[].
+
+### `astrolabe.horoscope(date)` — quan trọng nhất
+Returns: decadal, yearly, monthly, daily, age (tiểu hạn). Mỗi scope có:
+- `heavenlyStem`, `earthlyBranch` (where Mệnh giai đoạn sits)
+- `palaceNames[12]` — palace names for that scope
+- `mutagen[4]` — 4 stars in [Lộc, Quyền, Khoa, Kỵ] order
+
+### CRITICAL — palace ordering alignment
+**`scope.palaceNames[i]` aligns 1:1 với `astrolabe.palaces[i]`** — both indexed by chart's natal palace order starting at Dần. Mapping đơn giản:
+```ts
+astrolabe.palaces.forEach((p, i) => {
+  names[branchIndex(p.earthlyBranch)] = scope.palaceNames[i];
+});
+```
+
+**KHÔNG dùng counterclockwise loop từ scope's Mệnh** — đã verify bằng node test, sai. Code trong `resolvePeriod()` ở `iztro-service.ts` đã làm đúng.
+
+### Phi tinh native methods
+Palace có: `fliesTo`, `fliesOneOfTo`, `notFlyTo`, `selfMutaged`, `mutagedPlaces`. iztro fully supports tự hóa. Hiện chưa dùng — sẽ cần khi implement tự hóa ở v2.
+
+## Conventions
+
+- **Tên file/folder/component**: tiếng Anh (PalaceScreen, ChartScreen)
+- **Tên biến code**: tiếng Anh (palace, branch, periodKind)
+- **UI text/comments giải thích Tử Vi concepts**: tiếng Việt (Mệnh, Phụ Mẫu, Phi Hóa Lộc)
+- **Locale string truyền vào iztro**: `"vi-VN"` (mọi chỗ)
+- **Styling**: inline styles với CSS vars (`var(--paper)`, `var(--ink)`, etc.) — không Tailwind classes trừ khi cần utility
+- **Không dùng emoji** trong UI text trừ khi user yêu cầu
+
+## Design tokens (globals.css)
+
+Light mode: warm paper (`#F5EFE0`), deep ink (`#1A1916`), accent đỏ-cam (`#993C1D`).
+Dark mode: graphite (`#1A1816`) với paper-cream ink — không pure black.
+Phi hóa colors: Lộc xanh lá (`#3B6D11`), Quyền xanh dương (`#185FA5`), Khoa amber (`#BA7517`), Kỵ đỏ (`#A32D2D`).
+
+## Pitfalls đã gặp
+
+1. **Palace ordering**: dễ nhầm direction (clockwise vs counterclockwise). Verify với node test trước khi modify `resolvePeriod()`.
+2. **iztro mutagen strings**: có thể là `"Lộc"`/`"Quyền"`/`"Khoa"`/`"Kỵ"` (vi-VN) hoặc `"禄"`/`"权"`/`"科"`/`"忌"` (zh-CN). Function `mutagenToKey()` handle cả hai.
+3. **Tiểu hạn = age horoscope**: gọi `h.age` không phải `h.tieuhan`.
+4. **chineseDate type**: là string trong vi-VN locale, dùng `String(astrolabe.chineseDate)` cho an toàn.
+
+## Commands
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npx tsc --noEmit # type check
+```
+
+## Env vars
+
+`.env.local` (gitignored):
+```
+LLM_BASE_URL=https://llm.solo.engineer/v1
+LLM_API_KEY=sk-...
+LLM_MODEL=mastermind
+```
+
+Server-side only. Never read trên client. Endpoint là OpenAI-compatible (chat/completions, SSE streaming).
+
+## Pending v2 features (theo thứ tự ưu tiên)
+
+1. **Tự hóa visualization** — dùng `palace.selfMutaged` từ iztro
+2. **Natal-vs-period interaction** — hiển thị khi nào hóa giai đoạn trùng với cung quan trọng natal
+3. **Compare 2 charts side-by-side** — hữu ích cho coaching, đối chiếu vợ chồng
+4. **PDF export** — lá số + journal entries
+5. **Lưu nguyệt / lưu nhật** — chỉ thêm nếu user explicitly request, mặc định avoid
+
+## Tone khi làm việc
+
+User là indie dev người Việt, thinking-first, communication thẳng. Trả lời ngắn gọn, nói thẳng, không waffle. Khi disagree với approach của user thì nói rõ. Khi không chắc thì verify bằng test code, không guess. Nếu phải refactor lớn, propose trước rồi mới làm.

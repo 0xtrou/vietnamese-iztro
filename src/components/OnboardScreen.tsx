@@ -1,0 +1,196 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import {
+  BirthInput,
+  CalendarType,
+  Gender,
+  TIME_BRANCHES,
+  validateBirthInput,
+  loadCharts,
+  saveChart,
+  deleteChart,
+  SavedChart,
+} from "@/lib/iztro-service";
+import { AppHeader } from "./AppHeader";
+
+interface OnboardProps {
+  onSubmit: (input: BirthInput, chartId: string) => void;
+}
+
+export function OnboardScreen({ onSubmit }: OnboardProps) {
+  const [name, setName] = useState("");
+  const [gender, setGender] = useState<Gender>("male");
+  const [calendar, setCalendar] = useState<CalendarType>("solar");
+  const [year, setYear] = useState("1995");
+  const [month, setMonth] = useState("8");
+  const [day, setDay] = useState("16");
+  const [timeIndex, setTimeIndex] = useState(2);
+  const [isLeapMonth, setIsLeapMonth] = useState(false);
+  const [birthPlace, setBirthPlace] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [savedCharts, setSavedCharts] = useState<SavedChart[]>([]);
+
+  useEffect(() => {
+    setSavedCharts(loadCharts());
+  }, []);
+
+  function buildInput(): BirthInput {
+    return {
+      name: name.trim(),
+      gender,
+      calendar,
+      date: `${year}-${month}-${day}`,
+      timeIndex,
+      isLeapMonth: calendar === "lunar" ? isLeapMonth : undefined,
+      birthPlace: birthPlace.trim() || undefined,
+    };
+  }
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const input = buildInput();
+    const v = validateBirthInput(input);
+    if (!v.ok) {
+      setErrors(v.errors);
+      return;
+    }
+    setErrors({});
+    const saved = saveChart(input);
+    onSubmit(input, saved.id);
+  }
+
+  function loadSaved(chart: SavedChart) {
+    onSubmit(chart.input, chart.id);
+  }
+
+  function removeSaved(id: string, e: React.MouseEvent) {
+    e.stopPropagation();
+    if (!confirm("Xoá lá số này?")) return;
+    deleteChart(id);
+    setSavedCharts(loadCharts());
+  }
+
+  return (
+    <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
+      <AppHeader title="Tử Vi Đẩu Số" />
+
+      <main style={{ maxWidth: 720, margin: "0 auto", padding: "48px 24px 80px" }}>
+        <div style={{ marginBottom: 40 }}>
+          <div className="label-eyebrow" style={{ marginBottom: 8 }}>Khởi đầu</div>
+          <h1 style={{ fontFamily: "var(--serif)", fontSize: 38, fontWeight: 400, lineHeight: 1.15, margin: 0, letterSpacing: -0.3 }}>
+            Lập lá số <em style={{ fontStyle: "italic", color: "var(--accent)" }}>Tử Vi</em>
+          </h1>
+          <p style={{ marginTop: 16, fontSize: 16, color: "var(--ink-2)", maxWidth: 520 }}>
+            Phép tính dựa trên thư viện <code style={{ fontFamily: "var(--sans)", fontSize: 13 }}>iztro</code>{" "}
+            (rigorous calendar math). Diễn giải là <strong>khung phản chiếu</strong>, không phải tiên đoán.
+          </p>
+        </div>
+
+        {savedCharts.length > 0 && (
+          <section style={{ marginBottom: 36 }}>
+            <div className="label-eyebrow" style={{ marginBottom: 12 }}>Lá số đã lưu</div>
+            <div style={{ display: "grid", gap: 8 }}>
+              {savedCharts.map((c) => (
+                <div
+                  key={c.id}
+                  onClick={() => loadSaved(c)}
+                  className="surface"
+                  style={{ padding: "12px 16px", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}
+                >
+                  <div>
+                    <div style={{ fontSize: 15, fontWeight: 500 }}>{c.input.name}</div>
+                    <div style={{ fontSize: 13, color: "var(--ink-3)", marginTop: 2 }}>
+                      {c.input.calendar === "solar" ? "DL" : "AL"} {c.input.date}
+                      {" · "}{TIME_BRANCHES[c.input.timeIndex]?.label}
+                      {" · "}{c.input.gender === "male" ? "Nam" : "Nữ"}
+                      {c.input.birthPlace && ` · ${c.input.birthPlace}`}
+                    </div>
+                  </div>
+                  <button
+                    onClick={(e) => removeSaved(c.id, e)}
+                    style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, padding: 6 }}
+                    title="Xoá"
+                  >✕</button>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <form onSubmit={handleSubmit} className="surface" style={{ padding: 24 }}>
+          <div className="label-eyebrow" style={{ marginBottom: 18 }}>Lá số mới</div>
+
+          <Field label="Họ và tên" error={errors.name}>
+            <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Vd. Trần Văn A" />
+          </Field>
+
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+            <Field label="Giới tính">
+              <select className="select" value={gender} onChange={(e) => setGender(e.target.value as Gender)}>
+                <option value="male">Nam</option>
+                <option value="female">Nữ</option>
+              </select>
+            </Field>
+            <Field label="Loại lịch">
+              <select className="select" value={calendar} onChange={(e) => setCalendar(e.target.value as CalendarType)}>
+                <option value="solar">Dương lịch</option>
+                <option value="lunar">Âm lịch</option>
+              </select>
+            </Field>
+          </div>
+
+          <Field label="Ngày sinh" error={errors.date}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
+              <input className="input" type="number" value={year} onChange={(e) => setYear(e.target.value)} placeholder="Năm" />
+              <input className="input" type="number" value={month} onChange={(e) => setMonth(e.target.value)} placeholder="Tháng" min={1} max={12} />
+              <input className="input" type="number" value={day} onChange={(e) => setDay(e.target.value)} placeholder="Ngày" min={1} max={31} />
+            </div>
+          </Field>
+
+          {calendar === "lunar" && (
+            <Field label="">
+              <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14 }}>
+                <input type="checkbox" checked={isLeapMonth} onChange={(e) => setIsLeapMonth(e.target.checked)} />
+                Tháng nhuận
+              </label>
+            </Field>
+          )}
+
+          <Field label="Giờ sinh" error={errors.time}>
+            <select className="select" value={timeIndex} onChange={(e) => setTimeIndex(Number(e.target.value))}>
+              {TIME_BRANCHES.map((b) => (
+                <option key={b.idx} value={b.idx}>Giờ {b.label}</option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="Nơi sinh (tuỳ chọn)">
+            <input className="input" value={birthPlace} onChange={(e) => setBirthPlace(e.target.value)} placeholder="Vd. TP.HCM, Việt Nam" />
+          </Field>
+
+          <div style={{ marginTop: 20, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div style={{ fontSize: 12, color: "var(--ink-3)", maxWidth: 360 }}>
+              Lá số được lưu cục bộ trên thiết bị. Không gửi lên server.
+            </div>
+            <button type="submit" className="btn">Lập lá số</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  );
+}
+
+function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
+  return (
+    <div style={{ marginBottom: 16 }}>
+      {label && (
+        <label style={{ display: "block", fontFamily: "var(--sans)", fontSize: 12, letterSpacing: 0.5, textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 6 }}>
+          {label}
+        </label>
+      )}
+      {children}
+      {error && <div style={{ marginTop: 6, fontSize: 13, color: "var(--crimson)" }}>{error}</div>}
+    </div>
+  );
+}

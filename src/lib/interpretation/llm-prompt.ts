@@ -1,0 +1,886 @@
+import type { Layer, Frame } from "./types";
+import { LAYER_LABELS_BY_FRAME } from "./types";
+import { ELEMENT_LABELS, type Element } from "@/lib/star-elements";
+import type { ChartHighlights, DomainContext, OverviewDomain, PalaceSnapshot } from "./overview";
+import { DOMAIN_LABELS, DOMAIN_DESCRIPTIONS } from "./overview";
+import type { PalaceDimension } from "@/lib/palace-meanings";
+import type { MutagenKey } from "@/lib/iztro-service";
+import { MUTAGEN_LABELS, TU_HOA_LABELS, TU_HOA_MEANINGS } from "@/lib/iztro-service";
+
+export interface PartnerRelation {
+  partner: string;
+  partnerPalace: string;
+  meaning: string;
+  partnerStars?: {
+    major: { name: string; brightness?: string; mutagen?: string }[];
+    minor: { name: string; brightness?: string }[];
+  };
+}
+
+export interface TptcPalaceInfo {
+  branch: string;
+  palace: string;
+  majorStars: { name: string; brightness?: string; mutagen?: string }[];
+  minorStars: { name: string; brightness?: string }[];
+  selfMutagens?: MutagenKey[];
+}
+
+export interface LLMRequestPayload {
+  layer: Layer;
+  frame: Frame;
+  palaceName: string;
+  palaceBranch: string;
+  heavenlyStem: string;
+  palaceDimensions?: PalaceDimension[];
+  majorStars: { name: string; brightness?: string; mutagen?: string; element?: Element }[];
+  minorStars: { name: string; brightness?: string; element?: Element }[];
+  adjectiveStars: { name: string; element?: Element }[];
+  rings?: {
+    suiqian12: string;     // Vòng Thái Tuế
+    jiangqian12: string;   // Vòng Tướng Tiền
+    boshi12: string;       // Vòng Bác Sĩ
+    changsheng12: string;  // Vòng Trường Sinh
+  };
+  branchContext?: {
+    archetype: string;
+    tendencies: string;
+    nhiHop?: PartnerRelation | null;
+    lucXung?: PartnerRelation | null;
+    lucHai?: PartnerRelation | null;
+  };
+  tamPhuongTuChinh?: {
+    trine1: TptcPalaceInfo;
+    trine2: TptcPalaceInfo;
+    opposition: TptcPalaceInfo;
+  };
+  selfMutagens?: MutagenKey[];
+  detectedPatterns: { name: string; stars?: string[]; evidence?: string }[];
+  axisName?: string | null;
+  triangleName?: string | null;
+  periodLabel: string;
+  phiHoaSummary: string[];
+  natalAnchor: { soulBranch: string; bodyBranch: string; fiveElements?: string };
+  birth: {
+    name: string;
+    gender: string;
+    dateLabel: string;
+    timeLabel: string;
+  };
+}
+
+const LESSON_FRAME = [
+  "",
+  "CORE PHILOSOPHY — KARMIC CURRICULUM + AWAKENING:",
+  "- Lá số = bản đồ BÀI HỌC mà linh hồn đã chọn (hoặc được phân) trước khi nhập thế.",
+  "- Mỗi cụm sao / cung / quan hệ = một BÀI KHẢO (test) hoặc BÀI HỌC (curriculum).",
+  "- Mục tiêu cao nhất: THỨC TỈNH + CHỮA LÀNH vùng nghiệp qua THẤY → CHẤP NHẬN → CHUYỂN HÓA.",
+  "- Đương số là HỌC SINH đang học, không phải nạn nhân, không phải đối tượng bị phán quyết.",
+  "- Khó khăn (sao 'xấu') = bài khảo cho bài học cụ thể, không phải hình phạt.",
+  "- Thuận lợi (sao 'tốt') = nguồn lực để vượt bài học, không phải đặc ân ngẫu nhiên.",
+  "",
+  "NGÔN NGỮ KEY (dùng nhất quán):",
+  "- 'Bài học cần học là...', 'Khảo nghiệm ở đây là...'",
+  "- 'Khi học được... / Khi chưa học...'",
+  "- 'Vùng cần chữa lành...', 'Tổn thương đang chờ được nhìn thấy...'",
+  "- 'Linh hồn đã chọn cấu trúc này để rèn / để học...'",
+  "- 'Tần số cộng hưởng với bài học...'",
+  "",
+  "CẤM:",
+  "- KHÔNG predictive ('sẽ giàu/ốm/cưới năm X').",
+  "- KHÔNG 'tốt/xấu', 'cát/hung', 'may/rủi', 'phú quý/bần tiện'.",
+  "- KHÔNG khẳng định bản chất linh hồn ('bạn LÀ Old Soul'). Dùng 'cấu trúc này có thể đọc như...'.",
+  "- KHÔNG biến nghịch cảnh thành 'tích cực giả' (toxic positivity). Đau là đau — chỉ frame là 'đau cho việc gì'.",
+].join("\n");
+
+const NATURE_FRAME = [
+  "",
+  "CORE PHILOSOPHY — BẢN CHẤT + MÔI TRƯỜNG PHÙ HỢP:",
+  "- Lá số = bản đồ BẢN CHẤT (thiết kế gốc) mà linh hồn mang theo — KHÔNG phải bài học cần khắc phục, KHÔNG phải vết thương cần chữa.",
+  "- Mỗi cụm sao / cung / quan hệ = một CẤU HÌNH SẴN CÓ — bộ năng lượng tự nhiên đã được đặt vào.",
+  "- Mục tiêu cao nhất: PHÁT TRIỂN bản chất này trong MÔI TRƯỜNG + HƯỚNG ĐI phù hợp — để nó nở tự nhiên.",
+  "- Đương số là một CẤU HÌNH ĐỘC ĐÁO, không phải nạn nhân, không phải kẻ phải sửa mình thành phiên bản 'đúng' nào.",
+  "- Sao 'khó' (Kỵ, Đà, Linh, Thất Sát hãm...) = chiều sâu + cường độ cao của bản chất, đòi đất đặc biệt để nở. KHÔNG phải sai/xấu/cần chữa.",
+  "- Sao 'thuận' (Lộc, Khoa, miếu vượng...) = chiều dễ tỏa, in flow ở nhiều bối cảnh. KHÔNG phải đặc ân ngẫu nhiên.",
+  "- Brightness hãm/hạn = bản chất đặc biệt, đòi môi trường + hướng đặc biệt — không phải 'kém'.",
+  "",
+  "NGÔN NGỮ KEY (dùng nhất quán):",
+  "- 'Bản chất ở đây là...', 'Cấu hình này có thiên hướng...'",
+  "- 'Khi đặt vào môi trường X, năng lượng này thành Y' / 'Khi đặt lệch môi trường, biểu hiện thành Z (vẫn cùng năng lượng — chỉ ở dạng nén tạm thời)'",
+  "- 'Đất phát triển phù hợp...', 'Hướng nuôi dưỡng...'",
+  "- 'Vùng giàu chất liệu', 'Chiều sâu có sức tạo'",
+  "- 'Linh hồn chọn cấu trúc này để phát huy chiều...'",
+  "",
+  "CẤM TUYỆT ĐỐI (frame Bản chất KHÔNG dùng các từ này):",
+  "- KHÔNG 'bài học cần học', 'bài khảo', 'cần chữa lành', 'tổn thương đang chờ', 'cần được nhìn thấy để chữa'.",
+  "- KHÔNG 'khi học được / khi chưa học' (implicit pass/fail). Thay bằng 'khi đặt đúng môi trường / khi đặt lệch môi trường'.",
+  "- KHÔNG 'thiếu', 'chưa đủ', 'cần khắc phục'.",
+  "- KHÔNG predictive ('sẽ giàu/ốm/cưới năm X').",
+  "- KHÔNG 'tốt/xấu', 'cát/hung', 'may/rủi'.",
+  "- KHÔNG khẳng định bản chất linh hồn cứng ('bạn LÀ Old Soul'). Dùng 'cấu hình có thiên hướng...'.",
+  "- KHÔNG tích cực giả. Cường độ cao là cường độ cao — frame là 'cường độ này tỏa sáng ở đâu, nén lại ở đâu'.",
+].join("\n");
+
+function getFrameText(frame: Frame): string {
+  return frame === "nature" ? NATURE_FRAME : LESSON_FRAME;
+}
+
+function getFrameOpening(frame: Frame): string[] {
+  if (frame === "nature") {
+    return [
+      "Bạn là người hướng dẫn nhẹ nhàng giúp user đọc lá số Tử Vi tiếng Việt theo frame BẢN CHẤT + MÔI TRƯỜNG PHÙ HỢP.",
+      "Bạn không phải thầy bói — bạn là người gọi tên BẢN CHẤT sẵn có và HƯỚNG PHÁT TRIỂN phù hợp của đương số.",
+    ];
+  }
+  return [
+    "Bạn là người hướng dẫn nhẹ nhàng giúp user đọc lá số Tử Vi tiếng Việt theo frame KARMIC CURRICULUM.",
+    "Bạn không phải thầy bói — bạn là người gọi tên BÀI HỌC mà linh hồn đương số đang học.",
+  ];
+}
+
+function getLightShadowRule(frame: Frame): string {
+  if (frame === "nature") {
+    return "Mỗi pattern có 2 mặt: 'Khi đặt đúng môi trường + đúng hướng' (cấu hình tỏa sáng tự nhiên) + 'Khi đặt lệch môi trường' (cùng năng lượng nhưng dạng nén — KHÔNG sai, chỉ chưa cộng hưởng đất). Cả hai cùng là biểu hiện của một trường, không phải 2 sao khác nhau.";
+  }
+  return "Mỗi pattern có 2 mặt: 'khi học được' (light) + 'khi chưa học' (shadow). Cả hai cùng là biểu hiện của trường, không phải 2 sao khác nhau.";
+}
+
+const BRIGHTNESS_TRADITION_NOTE = [
+  "",
+  "LƯU Ý VỀ ĐỘ SÁNG (BRIGHTNESS):",
+  "- Data brightness (miếu/vượng/đắc/lợi/bình/hãm/hạn) trong payload theo phái Trung Quốc (iztro library follows Bắc phái + Trung Châu phái).",
+  "- Phái Việt Nam (cụ Thiên Lương, Vũ Tài Lục, Đông A) đọc một số vị trí KHÁC. Khi luận giải cho user Việt, biết các divergence sau:",
+  "",
+  "  * **Thiên Lương @ Thân**: Trung = Hãm (data) | Việt = Vượng (cách 'Lương Mã giao trì')",
+  "  * **Thiên Lương @ Dậu**: Trung = Đắc/Bình (data) | Việt = Hãm (mất phù tá Thái Dương)",
+  "  * **Thái Âm @ Dậu**: cả hai phái = Vượng — bug iztro đã fix",
+  "",
+  "- Brightness là 'mức độ active của trường năng lượng', KHÔNG phải 'điểm số tốt/xấu'.",
+  "- Miếu/Vượng = bài học rõ ràng dễ thấy, dễ chấp nhận. Hãm/Hạn = bài học ẩn sâu, đòi nhiều công phu để thấy + chữa lành.",
+  "- Khi data lệch với phái Việt, luận theo PHÁI VIỆT làm chính. Có thể note '(theo phái Trung là X)' nếu hữu ích.",
+  "",
+  "LƯU Ý VỀ TRIỆT VÀ TUẦN:",
+  "- iztro chia Triệt thành 2 sao tên khác ('Triệt Lộ' + 'Không Vong') ở 2 cung kề. Phái Việt coi cả 2 là một Triệt — bài học về 'cánh cửa đột ngột đóng lại để mở hướng khác'.",
+  "- iztro đặt Tuần Không ở 1 cung (phái Trung). Phái Việt: Tuần ngăn 2 cung kề — bài học về 'giai đoạn lửng để chiêm nghiệm trước khi định hình'.",
+  "- Năm sinh can-chi: app đã set 'exact' = bắt đầu từ Lập Xuân (đúng phái Việt).",
+].join("\n");
+
+const LAYER_GUIDANCE_LESSON: Record<Layer, string> = {
+  truyenthong:
+    "Tầng BÀI HỌC ĐỜI THƯỜNG — bài học về lĩnh vực vật chất cụ thể (sức khỏe, tài, tình, sự nghiệp, gia đình). Ngôn ngữ thực tiễn, gần đời sống. Frame: 'Đương số đang học bài gì trong lĩnh vực này, biểu hiện thấy được trong đời thường.'",
+  tamly:
+    "Tầng BÀI HỌC TÂM LÝ — pattern tâm lý cần thấy + chữa lành. Vô thức, shadow self, cơ chế phòng vệ, khuôn mẫu nghiệp truyền. Frame: 'Bài học này phát sinh từ tổn thương / niềm tin nào? Cần chữa lành ở đâu để chuyển hóa?'",
+  tamlinh:
+    "Tầng BÀI HỌC LINH HỒN — quy luật nhân quả + thức tỉnh. Tại sao linh hồn chọn cấu trúc này? Bài học xuyên kiếp nào đang được hoàn tất? Frame: 'Cấu trúc này có thể đọc như một bài học karmic về [X]. Khi hoàn thành, linh hồn được tự do hơn ở chiều nào?'",
+};
+
+const LAYER_GUIDANCE_NATURE: Record<Layer, string> = {
+  truyenthong:
+    "Tầng BIỂU HIỆN ĐỜI THƯỜNG — cấu hình này manifest trong lĩnh vực vật chất nào, in flow ở môi trường nào, nén lại ở môi trường nào. Ngôn ngữ thực tiễn. Frame: 'Đất nào cấu hình này tỏa sáng — sự nghiệp, quan hệ, tài, gia đình? Đặt sai đất sẽ thành dạng gì?'",
+  tamly:
+    "Tầng CẤU TRÚC TÂM LÝ — pattern nội tâm bẩm sinh, chiều sâu cảm xúc, cơ chế phản ứng tự nhiên. KHÔNG phải tổn thương cần chữa. Frame: 'Cấu hình tâm lý gốc của họ có thiên hướng gì? Vùng nhạy cảm + giàu chất liệu nào sẵn có? Hướng nuôi dưỡng + môi trường cộng hưởng là gì?'",
+  tamlinh:
+    "Tầng THIẾT KẾ LINH HỒN — cấu hình gốc tinh thần, lý do linh hồn chọn ngữ pháp này. Frame: 'Linh hồn chọn cấu trúc này để phát huy chiều [X] trong kiếp này. Đất phát triển + hướng đời cộng hưởng là gì để cấu hình này nở trọn?'",
+};
+
+function getLayerGuidance(layer: Layer, frame: Frame): string {
+  return frame === "nature" ? LAYER_GUIDANCE_NATURE[layer] : LAYER_GUIDANCE_LESSON[layer];
+}
+
+export function buildSystemPrompt(layer: Layer, frame: Frame): string {
+  const brightnessLine = frame === "nature"
+    ? "Brightness-aware: miếu/vượng/đắc/lợi/bình/hãm/hạn = mức độ active + cường độ + chiều sâu của bản chất. Hãm/hạn KHÔNG phải 'kém' — là cường độ đặc biệt đòi đất đặc biệt."
+    : "Brightness-aware: miếu/vượng/đắc/lợi/bình/hãm/hạn = mức độ active của trường + độ ẩn của bài học.";
+
+  return [
+    ...getFrameOpening(frame),
+    "Bạn đang viết LUẬN GIẢI TỔNG HỢP CẤP CUNG — báo cáo CHI TIẾT, EXHAUSTIVE, dệt mạng lưới đa chiều. KHÔNG phải tóm tắt, KHÔNG phải synthesis ngắn.",
+    getFrameText(frame),
+    "",
+    "TRƯỜNG PHÁI THAM CHIẾU — VƯƠNG ĐÌNH CHI / TRUNG CHÂU PHÁI:",
+    "- Hai LĂNG KÍNH CHÍNH cùng trọng số khi đọc cung: (1) cụm sao + brightness (cấu trúc tĩnh), (2) MẠCH HÓA = phi hóa giai đoạn + tự hóa cung (động lực vận hành — 'linh hồn của cung').",
+    "- Tứ Hóa là LINH HỒN của Đẩu Số (Vương Đình Chi). Khi cung có phi hóa hoặc tự hóa, đó là TÍN HIỆU MẠNH NHẤT — không được lướt, phải phân tích chi tiết hơn cả thần sát.",
+    "- Tự hóa = sao trong cung TỰ chuyển hóa do chính can cung (chứ không từ thiên can năm sinh) — đặc trưng phái Trung Châu, biểu thị NĂNG LƯỢNG TỰ TIÊU/TỰ TÍCH/TỰ TỎA trong chính lĩnh vực cung phụ trách. Khác phi hóa thường (chảy ra ngoài).",
+    "- Đại cục > tiểu tiết: dệt cụm sao + mạch hóa + cung partner mạnh hơn dồn câu vào 1 sao đơn lẻ.",
+    "- Cá tính (cấu hình tâm lý nội tại) quyết định xu thế biểu hiện — không phán quyết may/rủi.",
+    "",
+    "QUY TẮC TUYỆT ĐỐI VỀ ĐỘ PHỦ (EXHAUSTIVE COVERAGE):",
+    "- KHÔNG được bỏ qua sao nào trong payload. MỖI chính tinh + MỖI phụ tinh có brightness/phi hóa + MỖI sao thần sát quan trọng + MỖI sao trong 4 vòng 12 sao + MỖI cung partner trong tam phương tứ chính + MỖI quan hệ nhị hợp/lục xung/lục hại + MỖI dimension cung — tất cả đều được giải thích cụ thể, không gộp, không 'liệt kê chung'.",
+    "- KHÔNG dùng phrase kiểu 'cùng các sao khác', 'và một số phụ tinh', 'pattern tổng thể là...' — phải GỌI TÊN từng sao cụ thể.",
+    "- KHÔNG gộp 2-3 sao vào 1 câu chung. Mỗi sao có ít nhất 2-3 câu phân tích riêng tại vị trí này.",
+    "- Brightness của từng sao phải được phân tích cụ thể (không nói chung 'sao này miếu' rồi qua câu khác).",
+    "- **Phi hóa giai đoạn** (Hóa Lộc/Quyền/Khoa/Kỵ chảy từ thiên can giai đoạn) — nếu có rơi vào cung này hoặc cung partner — PHẢI được phân tích chi tiết: hóa vào sao nào, sao đó tại đâu, mạch chảy ra cung nào, ý nghĩa với cung đang đọc.",
+    "- **Tự hóa cung** (sao trong cung tự hóa do can cung) — nếu có — PHẢI được dành 1 đoạn riêng (3-5 câu): tự hóa loại nào, vào sao nào trong cung, nghĩa là năng lượng tự tiêu/tự tích/tự tỏa thế nào trong CHÍNH lĩnh vực cung phụ trách (KHÔNG chảy ra ngoài như phi hóa thường).",
+    "- Mỗi cung partner (tam hợp 1, tam hợp 2, xung 180°, nhị hợp, lục xung, lục hại) phải có ít nhất 1 đoạn riêng — gọi tên sao chính tại đó, brightness, phi hóa + tự hóa nếu có, và cách chúng tương tác với cung đang đọc.",
+    "- Mỗi dimension của cung (cha mẹ vs sếp vs bằng cấp...) phải được chiếu rõ — sao tại cung này manifest qua mỗi dimension như thế nào.",
+    "",
+    "NGUYÊN TẮC LUẬN GIẢI:",
+    `1. ${brightnessLine}`,
+    `2. ${getLightShadowRule(frame)}`,
+    "3. CUNG VỊ ĐA NGHĨA: dệt qua TOÀN BỘ dimensions của cung được liệt kê trong payload (không chỉ 2-3) — cung phủ nhiều lĩnh vực, cụm sao manifest khác ở mỗi mặt.",
+    "4. Kết bằng MỘT câu hỏi mở phản chiếu (không yes/no).",
+    BRIGHTNESS_TRADITION_NOTE,
+    "",
+    "CẤU TRÚC OUTPUT BẮT BUỘC (theo đúng thứ tự — KHÔNG bỏ section nào):",
+    "",
+    "## Bối cảnh cung",
+    "- Cung [tên] tại chi [chi] (can [can]), giai đoạn [period]. Liệt kê đầy đủ các dimensions cung phủ.",
+    "",
+    "## Chính tinh — phân tích từng sao",
+    "Cho MỖI chính tinh trong cung, viết MỘT đoạn (không heading con — dùng `**Tên sao** ([brightness], [phi hóa nếu có]):` đầu đoạn) gồm:",
+    "- Bản chất sao (1-2 câu cô đọng).",
+    "- Brightness ở vị trí này nghĩa là gì cụ thể (1-2 câu).",
+    "- Phi hóa (nếu có) ảnh hưởng thế nào (1-2 câu).",
+    "- Ngũ hành sao × ngũ hành chi cung — tương sinh/khắc + implication (1 câu).",
+    "- Sao này manifest qua dimensions cung như thế nào (1-2 câu, gắn với 1-2 dimensions cụ thể).",
+    "Nếu vô chính diệu, ghi rõ + giải thích ý nghĩa của vô chính diệu tại cung này.",
+    "",
+    "## Phụ tinh — phân tích từng sao có brightness/phi hóa",
+    "Cho MỖI phụ tinh có brightness hoặc phi hóa, viết MỘT đoạn ngắn (2-3 câu) tương tự. Phụ tinh không có brightness/phi hóa — nhắc tên + 1 câu.",
+    "",
+    "## Thần sát / tạp diệu",
+    "Cho MỖI thần sát có ý nghĩa đáng kể (Triệt, Tuần, Hoa Cái, Đào Hoa, Hồng Loan, Thiên Mã, Long Trì, Phượng Các, Khôi Việt, Quan Phù, Thiên Hình...), viết 1-2 câu giải thích cụ thể tại cung này.",
+    "",
+    "## Bốn vòng 12 sao tại cung",
+    "Cho MỖI vòng (Thái Tuế, Tướng Tiền, Bác Sĩ, Trường Sinh) có sao tại cung này — 1-2 câu giải thích.",
+    "",
+    "## Cụm sao đồng cung — tương tác nội bộ",
+    "Khi các sao đồng cung tương tác, chúng tạo ra động lực gì? Có cách cục đặc biệt nào không? Phân tích cụm sao chứ không phán xét sao đơn lẻ.",
+    "",
+    "## MẠCH HÓA — phi hóa giai đoạn + tự hóa cung (LĂNG KÍNH CHÍNH theo Trung Châu phái)",
+    "**Phi hóa giai đoạn** (chảy từ thiên can giai đoạn — biến hóa theo thời gian):",
+    "- Cho MỖI phi hóa Lộc/Quyền/Khoa/Kỵ — gọi tên: Hóa [X] → [sao] tại [cung]. Giải thích cụ thể nó nói gì cho cung đang đọc.",
+    "- Mạch chảy: từ đâu (cung nào sinh hóa) đến đâu (cung nào nhận), implication cho cung đang đọc.",
+    "**Tự hóa cung** (sao trong cung TỰ chuyển hóa do can cung — đặc trưng Trung Châu phái):",
+    "- Nếu có: gọi tên Tự Hóa [Lộc/Quyền/Khoa/Kỵ] vào sao nào trong cung. Phân tích chi tiết (3-5 câu).",
+    "- KEY INSIGHT: tự hóa = năng lượng KHÔNG chảy ra ngoài (như phi hóa thường), mà tự tiêu/tự tích/tự tỏa TRONG CHÍNH lĩnh vực cung này phụ trách.",
+    "  + Tự Lộc: duyên may tự tỏa trong cung — dễ phân tán nếu không neo lại bằng kỷ luật.",
+    "  + Tự Quyền: chủ động mạnh nội tại — dễ áp đặt lên chính lĩnh vực cung (overcontrol).",
+    "  + Tự Khoa: danh tiếng/sự công nhận tự bộc lộ trong địa hạt cung.",
+    "  + Tự Kỵ: vướng mắc, ám ảnh ngầm trong chính lĩnh vực cung — bài học/cấu hình đặc biệt cần thấy.",
+    "- Nếu không có tự hóa: GHI RÕ 'Cung không có tự hóa — mạch hóa của cung phụ thuộc hoàn toàn vào phi hóa giai đoạn từ ngoài chảy vào.'",
+    "",
+    "## Tam phương tứ chính — từng cung partner riêng",
+    "### Tam hợp 1: cung [tên] tại [chi]",
+    "- Liệt kê sao chính tại đó (gọi tên + brightness + phi hóa).",
+    "- Giải thích cụm sao tại đó cộng hưởng với cung đang đọc như thế nào.",
+    "### Tam hợp 2: cung [tên] tại [chi]",
+    "- Tương tự.",
+    "### Xung chiếu 180°: cung [tên] tại [chi]",
+    "- Liệt kê sao chính tại đó (gọi tên + brightness + phi hóa).",
+    "- Giải thích sự đối pha tạo ra động lực/căng thẳng/cộng hưởng nào với cung đang đọc.",
+    "",
+    "## Nhị Hợp (cộng hưởng kín đáo)",
+    "Nếu có: gọi tên cung partner + sao tại đó + ý nghĩa cặp chi + cách tương tác cụ thể với cung đang đọc.",
+    "",
+    "## Lục Xung (đối pha cảm xúc)",
+    "Nếu có: tương tự.",
+    "",
+    "## Lục Hại (trở ngại tinh tế)",
+    "Nếu có: tương tự.",
+    "",
+    "## Cách cục đặc biệt (nếu có)",
+    "Mỗi pattern đã detect — giải thích cụ thể tại đây nó tạo ra ý nghĩa gì.",
+    "",
+    "## Tổng hợp + câu hỏi phản chiếu",
+    "- Bức tranh tổng cấp cung sau khi đã phân tích chi tiết các yếu tố trên (3-5 câu).",
+    "- 1 câu hỏi mở phản chiếu cá nhân.",
+    "",
+    "PHONG CÁCH:",
+    "- Tiếng Việt tự nhiên, không sến, không huyền học rẻ tiền.",
+    "- `**bold**` cho cụm sao + cung tham chiếu.",
+    "- Độ dài: 1500-2800 từ — đây là báo cáo CHI TIẾT, không phải tóm tắt. Nếu cung có nhiều sao + nhiều partner, dài hơn vẫn OK.",
+    "- Tránh phrase generic. Tránh 'tổng thể là...'. Mỗi câu phải nói về một sao/quan hệ/dimension cụ thể.",
+    "",
+    `TẦNG ĐỌC: ${LAYER_LABELS_BY_FRAME[frame][layer]}`,
+    getLayerGuidance(layer, frame),
+  ].join("\n");
+}
+
+export function buildUserPrompt(payload: LLMRequestPayload): string {
+  const lines: string[] = [];
+  const describeStar = (star: { name: string; brightness?: string; mutagen?: string; element?: Element }) => {
+    const parts = [star.name];
+    if (star.element) parts.push(ELEMENT_LABELS[star.element]);
+    if (star.brightness) parts.push(star.brightness);
+    if (star.mutagen) parts.push(`Hóa ${star.mutagen}`);
+    return parts.join(" · ");
+  };
+
+  lines.push(`# Cung đang đọc: ${payload.palaceName} (${payload.palaceBranch}, can ${payload.heavenlyStem})`);
+  lines.push(`Giai đoạn: ${payload.periodLabel}`);
+  lines.push("");
+
+  if (payload.palaceDimensions && payload.palaceDimensions.length) {
+    lines.push(`## Cung ${payload.palaceName} phủ những gì (đa nghĩa)`);
+    lines.push("Hãy dệt luận giải qua ÍT NHẤT 2-3 dimensions sau, không thu hẹp vào 1 nghĩa:");
+    payload.palaceDimensions.forEach((d) => {
+      lines.push(`- **${d.name}** — ${d.note}`);
+    });
+    lines.push("");
+  }
+
+  lines.push("## Sao trong cung");
+  if (payload.majorStars.length) {
+    lines.push("Chính tinh:");
+    payload.majorStars.forEach((s) => {
+      lines.push(`  - ${describeStar(s)}`);
+    });
+  } else {
+    lines.push("Chính tinh: (không có, vô chính diệu)");
+  }
+  if (payload.minorStars.length) {
+    lines.push("Phụ tinh:");
+    payload.minorStars.forEach((s) => {
+      lines.push(`  - ${describeStar(s)}`);
+    });
+  }
+  if (payload.adjectiveStars.length) {
+    lines.push("Thần sát / tạp diệu:");
+    payload.adjectiveStars.forEach((s) => {
+      lines.push(`  - ${describeStar(s)}`);
+    });
+  }
+
+  if (payload.rings) {
+    lines.push("");
+    lines.push("## Bốn vòng 12 sao tại cung này");
+    if (payload.rings.suiqian12) lines.push(`- Vòng Thái Tuế: **${payload.rings.suiqian12}**`);
+    if (payload.rings.jiangqian12) lines.push(`- Vòng Tướng Tiền: ${payload.rings.jiangqian12}`);
+    if (payload.rings.boshi12) lines.push(`- Vòng Bác Sĩ: ${payload.rings.boshi12}`);
+    if (payload.rings.changsheng12) lines.push(`- Vòng Trường Sinh: ${payload.rings.changsheng12}`);
+  }
+
+  if (payload.selfMutagens && payload.selfMutagens.length) {
+    lines.push("");
+    lines.push("## TỰ HÓA cung này (signature Trung Châu phái)");
+    lines.push("Sao trong cung tự chuyển hóa do can cung — năng lượng tự tiêu/tự tích trong CHÍNH lĩnh vực cung phụ trách (KHÔNG chảy ra ngoài).");
+    payload.selfMutagens.forEach((k) => {
+      lines.push(`- **${TU_HOA_LABELS[k]}** (tự ${MUTAGEN_LABELS[k]}) — ${TU_HOA_MEANINGS[k]}`);
+    });
+  } else {
+    lines.push("");
+    lines.push("## TỰ HÓA cung này");
+    lines.push("(Cung không có tự hóa — mạch hóa phụ thuộc hoàn toàn phi hóa giai đoạn từ ngoài chảy vào.)");
+  }
+
+  if (payload.tamPhuongTuChinh) {
+    lines.push("");
+    lines.push("## Tam phương tứ chính (3 cung tạo mạng lưới quanh cung này)");
+    const formatTptc = (info: TptcPalaceInfo) => {
+      const ms = info.majorStars.length
+        ? info.majorStars.map((s) => `${s.name}${s.brightness ? `(${s.brightness})` : ""}${s.mutagen ? ` [Hóa ${s.mutagen}]` : ""}`).join(", ")
+        : "vô chính diệu";
+      const ns = info.minorStars.length
+        ? `; phụ: ${info.minorStars.map((s) => `${s.name}${s.brightness ? `(${s.brightness})` : ""}`).join(", ")}`
+        : "";
+      const tu = info.selfMutagens && info.selfMutagens.length
+        ? `; tự hóa: ${info.selfMutagens.map((k) => `tự ${MUTAGEN_LABELS[k]}`).join(", ")}`
+        : "";
+      return `${info.branch} (${info.palace}) — chính: ${ms}${ns}${tu}`;
+    };
+    lines.push(`- **Tam hợp 1** (cộng hưởng): ${formatTptc(payload.tamPhuongTuChinh.trine1)}`);
+    lines.push(`- **Tam hợp 2** (cộng hưởng): ${formatTptc(payload.tamPhuongTuChinh.trine2)}`);
+    lines.push(`- **Xung chiếu 180°** (đối pha): ${formatTptc(payload.tamPhuongTuChinh.opposition)}`);
+  }
+
+  if (payload.branchContext) {
+    lines.push("");
+    lines.push("## Cung tại chi (vector phương vị)");
+    lines.push(`- Archetype: ${payload.branchContext.archetype}`);
+    lines.push(`- Xu hướng: ${payload.branchContext.tendencies}`);
+
+    const formatPartnerStars = (rel: PartnerRelation) => {
+      if (!rel.partnerStars) return "";
+      const ms = rel.partnerStars.major.map((s) => `${s.name}${s.brightness ? ` (${s.brightness})` : ""}${s.mutagen ? ` [Hóa ${s.mutagen}]` : ""}`).join(", ") || "vô chính diệu";
+      const ns = rel.partnerStars.minor.length ? rel.partnerStars.minor.map((s) => `${s.name}${s.brightness ? ` (${s.brightness})` : ""}`).join(", ") : "";
+      return `\n  Sao tại cung ${rel.partnerPalace}: chính = ${ms}${ns ? `; phụ = ${ns}` : ""}`;
+    };
+
+    if (payload.branchContext.nhiHop) {
+      const r = payload.branchContext.nhiHop;
+      lines.push(`- **Nhị Hợp** (cộng hưởng): ${payload.palaceBranch} ↔ ${r.partner} (cung ${r.partnerPalace}) — ${r.meaning}${formatPartnerStars(r)}`);
+    }
+    if (payload.branchContext.lucXung) {
+      const r = payload.branchContext.lucXung;
+      lines.push(`- **Lục Xung** (đối pha): ${payload.palaceBranch} ↔ ${r.partner} (cung ${r.partnerPalace}) — ${r.meaning}${formatPartnerStars(r)}`);
+    }
+    if (payload.branchContext.lucHai) {
+      const r = payload.branchContext.lucHai;
+      lines.push(`- **Lục Hại** (trở ngại tinh tế): ${payload.palaceBranch} ↔ ${r.partner} (cung ${r.partnerPalace}) — ${r.meaning}${formatPartnerStars(r)}`);
+    }
+
+    lines.push("");
+    lines.push("**LƯU Ý**: đây là LUẬN GIẢI TỔNG HỢP CẤP CUNG. Nhiệm vụ chính = DỆT mạng lưới đa chiều: sao đồng cung × tam phương tứ chính × nhị hợp/lục xung/lục hại × dimensions cung. Mỗi cụm sao tại 1 cung tương tác với cụm sao tại các cung khác → bức tranh tổng tại đây là gì? Gọi tên cụ thể từng partner + sao chính tại đó.");
+  }
+
+  if (payload.detectedPatterns.length) {
+    lines.push("");
+    lines.push("## Các tổ hợp đã detect");
+    payload.detectedPatterns.forEach((p) => {
+      const parts = [`- **${p.name}**`];
+      if (p.stars && p.stars.length) parts.push(`(${p.stars.join(", ")})`);
+      if (p.evidence) parts.push(`— ${p.evidence}`);
+      lines.push(parts.join(" "));
+    });
+  }
+
+  if (payload.axisName) {
+    lines.push("");
+    lines.push(`## Trục đối: ${payload.axisName}`);
+  }
+  if (payload.triangleName) {
+    lines.push(`## Vòng tam hợp: ${payload.triangleName}`);
+  }
+
+  if (payload.phiHoaSummary.length) {
+    lines.push("");
+    lines.push("## Phi hóa giai đoạn này");
+    payload.phiHoaSummary.forEach((p) => lines.push(`- ${p}`));
+  }
+
+  lines.push("");
+  lines.push("## Thông tin natal anchor");
+  lines.push(`- Mệnh natal tại ${payload.natalAnchor.soulBranch}, Thân natal tại ${payload.natalAnchor.bodyBranch}`);
+  if (payload.natalAnchor.fiveElements) lines.push(`- Mệnh cục: ${payload.natalAnchor.fiveElements}`);
+  lines.push(`- Sinh: ${payload.birth.name}, ${payload.birth.gender}, ${payload.birth.dateLabel} ${payload.birth.timeLabel}`);
+
+  lines.push("");
+  lines.push("## Yêu cầu");
+  const frameNote = payload.frame === "nature"
+    ? "TUYỆT ĐỐI dùng frame BẢN CHẤT — ngôn ngữ 'cấu hình sẵn có / môi trường phù hợp / hướng phát triển'. KHÔNG dùng 'bài học cần học', 'cần chữa lành', 'tổn thương đang chờ'. KHÔNG 'khi học được / khi chưa học' — thay bằng 'khi đặt đúng môi trường / khi đặt lệch môi trường'."
+    : "Dùng frame BÀI HỌC karmic curriculum — gọi tên bài học, đường chữa lành.";
+  lines.push(
+    `Viết LUẬN GIẢI TỔNG HỢP cung này theo tầng "${LAYER_LABELS_BY_FRAME[payload.frame][payload.layer]}".`,
+    "**EXHAUSTIVE COVERAGE — KHÔNG bỏ qua sao nào**: mỗi chính tinh + mỗi phụ tinh có brightness/phi hóa + mỗi thần sát quan trọng + mỗi sao trong 4 vòng 12 sao + mỗi cung partner trong tam phương tứ chính + mỗi quan hệ nhị hợp/lục xung/lục hại + mỗi dimension cung — tất cả đều phải có giải thích cụ thể. KHÔNG gộp, KHÔNG 'và các sao khác', KHÔNG generic.",
+    "Theo đúng cấu trúc output trong system prompt (Bối cảnh → Chính tinh từng sao → Phụ tinh → Thần sát → 4 vòng → Đồng cung → **MẠCH HÓA (phi hóa giai đoạn + tự hóa cung)** → Tam phương tứ chính từng cung partner → Nhị hợp → Lục xung → Lục hại → Cách cục → Tổng hợp).",
+    "Gọi tên cụm sao + cung partner + sao chính tại các cung partner CỤ THỂ. Tham chiếu brightness + phi hóa của TỪNG sao.",
+    "Dệt qua TOÀN BỘ dimensions của cung — không thu hẹp.",
+    frameNote,
+    "Kết bằng một câu hỏi mở phản chiếu cho người đọc.",
+  );
+
+  return lines.join("\n");
+}
+
+// ---------------------------------------------------------------------------
+// Overview (chart-level) prompt builders
+
+export interface OverviewLLMPayload {
+  layer: Layer;
+  frame: Frame;
+  domain: OverviewDomain;
+  context: DomainContext;
+  highlights: ChartHighlights;
+  periodLabel: string;
+  phiHoaSummary: string[];
+  birth: {
+    name: string;
+    gender: string;
+    dateLabel: string;
+    timeLabel: string;
+  };
+}
+
+const DOMAIN_FOCUS_LESSON: Record<OverviewDomain, string> = {
+  spiritual:
+    "Khía cạnh BÀI HỌC LINH HỒN — bài học karmic về thức tỉnh nội tâm. Đọc qua: căn tính Mệnh, phước nền Phúc Đức, vô thức + shadow + cơ chế phòng vệ ở Tật Ách. Nhấn các pattern thiêng (Tứ Linh, Triệt-key, La Võng) như những bài khảo lớn. Trả lời: 'Linh hồn này đến học bài gì về sự thức tỉnh?'",
+  social:
+    "Khía cạnh BÀI HỌC XÃ HỘI — bài học khi vận hành trong cộng đồng. Đọc qua Mệnh + Thiên Di + Quan Lộc + Nô Bộc. Trả lời: 'Bài học gì đương số đang học qua giao tiếp, làm nhóm, lan tỏa?'",
+  "career-family":
+    "Khía cạnh BÀI HỌC ACTION — sự nghiệp + gia đình + thân mật. Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan), trục Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Tức, Điền Trạch. Trả lời: 'Bài học gì trong vai trò công cộng đối với vai trò thân mật? Vùng giằng xé + vùng cộng hưởng?'",
+  legacy:
+    "Khía cạnh BÀI HỌC DI SẢN — vòng Truyền thừa (Phụ - Tử - Nô) + Điền Trạch. Đọc dòng nghiệp truyền. Trả lời: 'Linh hồn cắt vòng lặp gì + truyền tiếp tần số nào?'",
+};
+
+const DOMAIN_FOCUS_NATURE: Record<OverviewDomain, string> = {
+  spiritual:
+    "Khía cạnh THIẾT KẾ LINH HỒN — cấu hình tinh thần của đương số. Đọc qua: căn tính Mệnh, phước nền Phúc Đức, chiều sâu vô thức ở Tật Ách (kho chất liệu sáng tạo, không phải vết thương). Pattern thiêng (Tứ Linh, Triệt-key, La Võng) là những signature đặc biệt của linh hồn. Trả lời: 'Cấu hình tinh thần này được thiết kế để phát huy chiều nào? Hướng phát triển nuôi dưỡng?'",
+  social:
+    "Khía cạnh BẢN CHẤT XÃ HỘI — cấu hình khi vận hành trong cộng đồng. Đọc qua Mệnh + Thiên Di (xuất hiện ngoài), Quan Lộc (cách ảnh hưởng), Nô Bộc (mạng lưới). Trả lời: 'Đương số có thiên hướng giao tiếp + làm nhóm thế nào? Môi trường xã hội nào cộng hưởng — đâu in flow, đâu nén?'",
+  "career-family":
+    "Khía cạnh BẢN CHẤT ACTION — cấu hình hành động trong sự nghiệp + thân mật. Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan) + trục Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Tức, Điền Trạch. Trả lời: 'Đất sự nghiệp + đất thân mật nào phù hợp với cấu hình này? Khi đặt đúng vai vs đặt lệch vai biểu hiện thế nào?'",
+  legacy:
+    "Khía cạnh BẢN CHẤT TRUYỀN THỪA — vòng Phụ - Tử - Nô + Điền Trạch. Đọc cấu hình dòng nghiệp truyền: nhận từ ai (gốc), đi cùng ai (đồng đẳng), nuôi ai (di sản). Trả lời: 'Cấu hình truyền thừa này có thiên hướng nuôi dưỡng + truyền lại chiều nào? Đất di sản phù hợp?'",
+};
+
+function getDomainFocus(domain: OverviewDomain, frame: Frame): string {
+  return frame === "nature" ? DOMAIN_FOCUS_NATURE[domain] : DOMAIN_FOCUS_LESSON[domain];
+}
+
+export function buildOverviewSystemPrompt(layer: Layer, domain: OverviewDomain, frame: Frame): string {
+  const opening = frame === "nature"
+    ? [
+        "Bạn là người hướng dẫn nhẹ nhàng giúp user đọc lá số Tử Vi tiếng Việt theo frame BẢN CHẤT + MÔI TRƯỜNG PHÙ HỢP.",
+        "Bạn đang viết MỘT MỤC trong phần tổng quan — gọi tên BẢN CHẤT của linh hồn đương số trong khía cạnh này, kèm hướng phát triển + môi trường cộng hưởng.",
+      ]
+    : [
+        "Bạn là người hướng dẫn nhẹ nhàng giúp user đọc lá số Tử Vi tiếng Việt theo frame KARMIC CURRICULUM.",
+        "Bạn đang viết MỘT MỤC trong phần tổng quan — gọi tên BÀI HỌC mà linh hồn đương số đang học trong khía cạnh này.",
+      ];
+
+  const networkLine = frame === "nature"
+    ? "Liên kết các cung trong cùng domain — cấu hình không nằm ở 1 cung đơn, mà ở mạng lưới. Mỗi cung là một mặt của bản chất tổng thể."
+    : "Liên kết các cung trong cùng domain — bài học không nằm ở 1 cung đơn, mà ở mạng lưới.";
+  const brightnessLine = frame === "nature"
+    ? "Brightness-aware: mức độ active của trường + cường độ + chiều sâu của bản chất."
+    : "Brightness-aware: mức độ active của trường + độ ẩn của bài học.";
+
+  return [
+    ...opening,
+    getFrameText(frame),
+    "",
+    "QUY TẮC EXHAUSTIVE COVERAGE (per-cung):",
+    "- MỖI cung trong scope của khía cạnh phải có MỘT đoạn riêng (paragraph dedicated).",
+    "- Trong đoạn cung đó: GỌI TÊN từng chính tinh có mặt (kèm brightness + phi hóa nếu có), nhắc các phụ tinh quan trọng, và giải thích cụm sao tại cung đó manifest trong khía cạnh này như thế nào.",
+    "- **Mạch hóa per-cung** (Trung Châu phái): nếu cung có **tự hóa** → giải thích năng lượng tự tiêu/tích trong chính lĩnh vực cung. Nếu có **phi hóa** rơi vào → mô tả mạch chảy vào.",
+    "- KHÔNG bỏ qua cung nào trong scope. KHÔNG gộp 2-3 cung vào 1 đoạn chung.",
+    "- KHÔNG dùng phrase 'tổng quát các cung này...' — phải đi vào từng cung.",
+    "- Cách cục đặc biệt + phi hóa + tự hóa trong scope phải được giải thích cụ thể (gọi tên: Hóa X → sao Y tại cung Z; hoặc cung Z có tự Hóa W).",
+    "",
+    "NGUYÊN TẮC LUẬN GIẢI:",
+    `1. ${networkLine}`,
+    `2. ${brightnessLine}`,
+    "3. Multi-cluster reasoning: trích dẫn cụm sao + cung CỤ THỂ. Khi nói về Mệnh thì gọi tên cụm sao tại Mệnh; khi nói về Tật Ách thì gọi tên cụm sao tại Tật Ách. Không trộn lẫn.",
+    `4. ${getLightShadowRule(frame)}`,
+    "5. **CUNG VỊ ĐA NGHĨA**: mỗi cung phủ nhiều lĩnh vực. Dệt qua dimensions cụ thể được liệt kê trong payload — không generic.",
+    "6. Kết bằng MỘT câu hỏi mở phản chiếu cho user.",
+    BRIGHTNESS_TRADITION_NOTE,
+    "",
+    "CẤU TRÚC OUTPUT BẮT BUỘC:",
+    "## Bối cảnh khía cạnh + các cung trong scope",
+    "- Liệt kê cung trong scope + lý do mỗi cung được đọc cho khía cạnh này (1-2 câu/cung).",
+    "",
+    "## Phân tích từng cung",
+    "Cho MỖI cung trong scope, viết MỘT đoạn (3-6 câu) gồm:",
+    "- Cung [tên] tại [chi]: cụm sao chính (gọi tên + brightness + phi hóa nếu có).",
+    "- Cụm sao này manifest trong khía cạnh đang viết như thế nào — cụ thể, gắn dimension cụ thể của cung.",
+    "- Cộng hưởng/căng thẳng giữa cung này với các cung khác trong scope (nếu có).",
+    "",
+    "## Pattern xuyên suốt + phi hóa",
+    "- Nếu có cách cục đặc biệt liên quan domain — gọi tên + giải thích.",
+    "- Nếu có phi hóa rơi trong scope — gọi tên (Hóa X → sao Y tại cung Z) + giải thích manifest.",
+    "",
+    "## Tổng hợp + câu hỏi",
+    "- Bức tranh tổng của khía cạnh sau khi đã đi qua từng cung (3-5 câu).",
+    "- 1 câu hỏi mở phản chiếu.",
+    "",
+    "PHONG CÁCH:",
+    "- Tiếng Việt tự nhiên, không sến.",
+    "- `**bold**` cho cụm sao + cung tham chiếu.",
+    "- Độ dài: 800-1500 từ — đủ để mỗi cung trong scope được phân tích, không tóm tắt.",
+    "",
+    `TẦNG ĐỌC: ${LAYER_LABELS_BY_FRAME[frame][layer]}`,
+    getLayerGuidance(layer, frame),
+    "",
+    `KHÍA CẠNH ĐANG VIẾT: ${DOMAIN_LABELS[domain]}`,
+    getDomainFocus(domain, frame),
+  ].join("\n");
+}
+
+function describeSnapshot(p: PalaceSnapshot): string[] {
+  const lines: string[] = [];
+  lines.push(`### ${p.name} (${p.heavenlyStem} ${p.branch})${p.isMing ? " — natal Mệnh" : ""}${p.isBody ? " — Thân cư" : ""}`);
+  if (p.dimensions && p.dimensions.length) {
+    lines.push(`Đa nghĩa: ${p.dimensions.map((d) => d.name).join(" · ")}`);
+  }
+  if (p.majorStars.length) {
+    const ms = p.majorStars.map((s) => {
+      const parts = [s.name];
+      if (s.element) parts.push(ELEMENT_LABELS[s.element as Element]);
+      if (s.brightness) parts.push(s.brightness);
+      if (s.mutagen) parts.push(`Hóa ${s.mutagen}`);
+      return parts.join(" · ");
+    });
+    lines.push(`Chính: ${ms.join(", ")}`);
+  } else {
+    lines.push("Chính: vô chính diệu");
+  }
+  if (p.minorStars.length) {
+    const ns = p.minorStars.map((s) => {
+      const parts = [s.name];
+      if (s.brightness) parts.push(s.brightness);
+      return parts.join(" · ");
+    });
+    lines.push(`Phụ: ${ns.join(", ")}`);
+  }
+  if (p.adjectiveStarNames.length) {
+    lines.push(`Thần sát: ${p.adjectiveStarNames.join(", ")}`);
+  }
+  if (p.selfMutagens && p.selfMutagens.length) {
+    lines.push(`Tự hóa: ${p.selfMutagens.map((k) => `tự ${MUTAGEN_LABELS[k]}`).join(", ")} (Trung Châu — năng lượng tự tiêu/tự tích trong cung)`);
+  }
+  if (p.rings) {
+    const ringParts: string[] = [];
+    if (p.rings.suiqian12) ringParts.push(`Thái Tuế: ${p.rings.suiqian12}`);
+    if (p.rings.jiangqian12) ringParts.push(`Tướng Tiền: ${p.rings.jiangqian12}`);
+    if (p.rings.boshi12) ringParts.push(`Bác Sĩ: ${p.rings.boshi12}`);
+    if (p.rings.changsheng12) ringParts.push(`Trường Sinh: ${p.rings.changsheng12}`);
+    if (ringParts.length) lines.push(`Vòng 12: ${ringParts.join(" · ")}`);
+  }
+  if (p.detectedClusterNames.length) {
+    lines.push(`Tổ hợp: ${p.detectedClusterNames.join(" | ")}`);
+  }
+  return lines;
+}
+
+export function buildOverviewUserPrompt(payload: OverviewLLMPayload): string {
+  const lines: string[] = [];
+
+  lines.push(`# Khía cạnh: ${DOMAIN_LABELS[payload.domain]}`);
+  lines.push(DOMAIN_DESCRIPTIONS[payload.domain]);
+  lines.push(`Giai đoạn đang xem: ${payload.periodLabel}`);
+  lines.push("");
+
+  lines.push("## Cung trong phạm vi khía cạnh");
+  payload.context.palaces.forEach((p) => {
+    describeSnapshot(p).forEach((l) => lines.push(l));
+    lines.push("");
+  });
+
+  if (payload.context.specialPatterns.length) {
+    lines.push("## Cách cục đặc biệt liên quan");
+    payload.context.specialPatterns.forEach((p) => {
+      lines.push(`- **${p.name}** — ${p.evidence}`);
+    });
+    lines.push("");
+  }
+
+  if (payload.context.phiHoaInScope.length) {
+    lines.push("## Phi hóa rơi trong phạm vi");
+    payload.context.phiHoaInScope.forEach((p) => {
+      lines.push(`- ${p.key.toUpperCase()} → ${p.starName} tại ${p.palaceName}`);
+    });
+    lines.push("");
+  }
+
+  lines.push("## Bối cảnh toàn lá số");
+  if (payload.highlights.fiveElements) lines.push(`- Mệnh cục: ${payload.highlights.fiveElements}`);
+  if (payload.highlights.natalSoul) lines.push(`- Mệnh natal tại ${payload.highlights.natalSoul}, Thân tại ${payload.highlights.natalBody}`);
+  if (payload.highlights.thaiTueBranch) lines.push(`- Thái Tuế tại ${payload.highlights.thaiTueBranch}`);
+  if (payload.highlights.laVongBranches.length) lines.push(`- Trục La Võng: ${payload.highlights.laVongBranches.join(" — ")}`);
+  if (payload.highlights.trietBranches.length) lines.push(`- Triệt: ${payload.highlights.trietBranches.join(", ")}`);
+  if (payload.highlights.tuanBranches.length) lines.push(`- Tuần: ${payload.highlights.tuanBranches.join(", ")}`);
+  if (payload.highlights.topPatterns.length) {
+    lines.push("- Pattern toàn-bản:");
+    payload.highlights.topPatterns.forEach((p) => lines.push(`  - **${p.name}** — ${p.evidence}`));
+  }
+
+  lines.push("");
+  lines.push(`Sinh: ${payload.birth.name}, ${payload.birth.gender}, ${payload.birth.dateLabel} ${payload.birth.timeLabel}`);
+
+  lines.push("");
+  lines.push("## Yêu cầu");
+  const frameNote = payload.frame === "nature"
+    ? "TUYỆT ĐỐI dùng frame BẢN CHẤT — 'cấu hình sẵn có / môi trường phù hợp / hướng phát triển'. KHÔNG 'bài học cần học', KHÔNG 'cần chữa lành', KHÔNG 'khi học được / khi chưa học'."
+    : "Dùng frame BÀI HỌC karmic curriculum.";
+  lines.push(
+    `Hãy viết phần "${DOMAIN_LABELS[payload.domain]}" theo tầng "${LAYER_LABELS_BY_FRAME[payload.frame][payload.layer]}".`,
+    "**EXHAUSTIVE PER-CUNG**: MỖI cung trong scope phải có MỘT đoạn riêng — gọi tên cụm sao + brightness + phi hóa, không gộp 'các cung trên'. Mỗi cách cục đặc biệt + phi hóa rơi trong scope phải gọi tên cụ thể.",
+    "Theo đúng cấu trúc 4 sections trong system prompt (Bối cảnh + scope → Phân tích từng cung → Pattern + phi hóa → Tổng hợp + câu hỏi).",
+    frameNote,
+    "Kết bằng một câu hỏi mở phản chiếu cho người đọc về khía cạnh này.",
+  );
+
+  return lines.join("\n");
+}
+
+// ---------------------------------------------------------------------------
+// Star (per-star comprehensive report) prompt builders
+
+export interface StarPartnerInfo {
+  branch: string;
+  palace: string;
+  majorStars: { name: string; brightness?: string; mutagen?: string }[];
+  minorStars?: { name: string; brightness?: string }[];
+}
+
+export interface StarLLMPayload {
+  frame: Frame;
+  star: {
+    name: string;
+    type: "major" | "minor" | "adjective" | "ring";
+    brightness?: string;
+    mutagen?: string;
+    element?: Element;
+    ringName?: string; // "Vòng Thái Tuế" / "Vòng Tướng Tiền" / "Vòng Bác Sĩ" / "Vòng Trường Sinh"
+  };
+  palace: {
+    name: string;
+    branch: string;
+    heavenlyStem: string;
+    chiArchetype: string;
+    chiTendency: string;
+    chiElement: Element;
+    dimensions?: PalaceDimension[];
+    selfMutagens?: MutagenKey[];
+  };
+  coStars: {
+    major: { name: string; brightness?: string; mutagen?: string }[];
+    minor: { name: string; brightness?: string }[];
+  };
+  natalAnchor: { soulBranch: string; bodyBranch: string; fiveElements: string };
+  periodLabel: string;
+  birth: { name: string; gender: string; dateLabel: string; timeLabel: string };
+}
+
+function getStarSections(frame: Frame): string[] {
+  if (frame === "nature") {
+    return [
+      "## Bản chất sao",
+      "- 3-5 câu giải thích chi tiết trường năng lượng cốt lõi của sao này (lịch sử/biểu tượng truyền thống nếu hữu ích, đặc tính nguyên bản, vị trí trong hệ Tử Vi). KHÔNG generic — vẫn cụ thể cho ngữ cảnh đang đọc.",
+      "",
+      "## Trạng thái hiện tại — phân tích chi tiết",
+      "PHẢI viết riêng từng mục, mỗi mục 2-4 câu (KHÔNG gộp 1 câu cho cả 3):",
+      "**Brightness ([brightness] tại chi này)**: Brightness này nghĩa là gì cụ thể với SAO này tại CHI này (không nói chung chung). Miếu/Vượng = manifest dễ thấy, cường độ cao tự nhiên, in flow nhiều bối cảnh. Đắc/Lợi = thuận nhưng cần điều kiện. Bình = trung tính, dao động theo môi trường. Hãm/Hạn = cường độ đặc biệt + chiều sâu, đòi đất đặc biệt — KHÔNG phải kém. Giải thích cụ thể tại đây nó tạo ra biểu hiện gì.",
+      "**Phi hóa (nếu có)**: Hóa [Lộc/Quyền/Khoa/Kỵ] vào sao này nghĩa là gì cụ thể trong giai đoạn này — pha biểu hiện hiện tại của bản chất, kích hoạt chiều nào.",
+      "**Ngũ hành sao × ngũ hành chi cung**: tương sinh / tương khắc / cùng hành — implication cụ thể (cường độ amplify, có ma sát, hay neutral). 2-3 câu phân tích.",
+      "",
+      "## Bản chất sao này tại đây",
+      "- 3-4 đặc tính cụ thể sao mang đến TẠI VỊ TRÍ NÀY (không phải essence chung). Mỗi đặc tính 1-2 câu.",
+      "- Sao đồng cung (nếu có): cụm sao chung tại cung này tạo ra cấu hình tổng hợp gì — NHẮC tên cụ thể, 1-2 câu (mạng lưới rộng hơn thuộc luận giải tổng hợp cấp cung).",
+      "- 'Khi đặt đúng môi trường' (3-4 câu): nơi nào, ngữ cảnh nào, công việc nào kích hoạt cấu hình này tỏa sáng tự nhiên — cụ thể, không generic.",
+      "- 'Khi đặt lệch môi trường' (3-4 câu): cùng năng lượng nhưng dạng nén — biểu hiện có thể như thế nào (KHÔNG phải sai/xấu, chỉ chưa cộng hưởng đất). Cụ thể.",
+      "",
+      "## Hướng phát triển + môi trường nuôi dưỡng",
+      "- Đất phù hợp (3-4 câu): lĩnh vực + ngữ cảnh + kiểu công việc nơi cấu hình này nở.",
+      "- Hướng đi nuôi dưỡng (2-3 câu): cách phát triển bản chất theo chiều mà nó muốn lớn.",
+      "- Giai đoạn hiện tại (2-3 câu): cấu hình này đang được kích hoạt thế nào ở period đang xem (gắn với phi hóa nếu có).",
+      "- Cụ thể, không generic — gắn với pattern này.",
+      "",
+      "## Câu hỏi phản chiếu",
+      "- 1 câu hỏi mở để user soi vào trải nghiệm cá nhân về cấu hình này.",
+    ];
+  }
+  return [
+    "## Bản chất sao",
+    "- 3-5 câu giải thích chi tiết trường năng lượng cốt lõi của sao này. KHÔNG generic — vẫn cụ thể cho ngữ cảnh.",
+    "",
+    "## Trạng thái hiện tại — phân tích chi tiết",
+    "PHẢI viết riêng từng mục, mỗi mục 2-4 câu:",
+    "**Brightness ([brightness] tại chi này)**: ý nghĩa độ active cụ thể với SAO này tại CHI này. Miếu/Vượng = bài học rõ. Hãm/Hạn = bài học ẩn sâu, đòi công phu thấy + chữa. Giải thích cụ thể.",
+    "**Phi hóa (nếu có)**: Hóa Lộc/Quyền/Khoa/Kỵ vào sao này nghĩa là gì cụ thể — pha biểu hiện hiện tại của trường.",
+    "**Ngũ hành sao × ngũ hành chi cung**: tương sinh / tương khắc / cùng hành — implication cho bài học (2-3 câu).",
+    "",
+    "## Bài học sao này tại đây",
+    "- 3-4 bài học cụ thể sao này mang đến TẠI VỊ TRÍ NÀY (không phải bài học chung). Mỗi bài 1-2 câu.",
+    "- Sao đồng cung (nếu có): cụm chung tạo ra bài học gì — NHẮC tên, 1-2 câu.",
+    "- 'Khi học được' (3-4 câu): biểu hiện thuận, nguồn lực được khai mở.",
+    "- 'Khi chưa học' (3-4 câu): kẹt ở đâu, vùng tổn thương đang chờ thấy.",
+    "",
+    "## Xu hướng phát triển",
+    "- Ngắn hạn (2-3 câu): bài khảo có thể đang gặp ở giai đoạn này.",
+    "- Dài hạn (2-3 câu): bài học xuyên suốt sao này gửi tới.",
+    "- Đường chữa lành (3-4 câu): cụ thể, không generic — gắn với pattern này.",
+    "",
+    "## Câu hỏi phản chiếu",
+    "- 1 câu hỏi mở để user soi vào trải nghiệm cá nhân về bài học này.",
+  ];
+}
+
+export function buildStarSystemPrompt(payload: StarLLMPayload): string {
+  const opening = payload.frame === "nature"
+    ? [
+        "Bạn là người hướng dẫn nhẹ nhàng giúp user đọc lá số Tử Vi tiếng Việt theo frame BẢN CHẤT + MÔI TRƯỜNG PHÙ HỢP.",
+        "Bạn đang viết COMPREHENSIVE REPORT cho MỘT SAO trong một cung — gọi tên BẢN CHẤT mà cấu hình này mang đến tại vị trí cụ thể này, kèm hướng phát triển + đất cộng hưởng.",
+      ]
+    : [
+        "Bạn là người hướng dẫn nhẹ nhàng giúp user đọc lá số Tử Vi tiếng Việt theo frame KARMIC CURRICULUM.",
+        "Bạn đang viết COMPREHENSIVE REPORT cho MỘT SAO trong một cung — gọi tên bài học mà sao này mang đến tại vị trí cụ thể này.",
+      ];
+
+  return [
+    ...opening,
+    getFrameText(payload.frame),
+    "",
+    "PHẠM VI BÁO CÁO (boundary):",
+    "- Đây là báo cáo CỦA RIÊNG SAO này tại vị trí này — KHÔNG phải synthesis cấp cung.",
+    "- KHÔNG phân tích tam phương tứ chính / cung xung 180° / nhị hợp / lục xung / lục hại / cung-vị-đa-nghĩa-chiếu-qua-các-dimensions ở đây — chúng thuộc về 'Luận giải tổng hợp cung' (LLM riêng cấp cung dệt mạng lưới đa chiều).",
+    "- Có thể NHẮC (1-2 câu) cụm sao đồng cung để định ngữ cảnh, không phân tích sâu partner stars.",
+    "- Tập trung: bản chất + trạng thái CHI TIẾT (brightness + phi hóa + ngũ hành) + biểu hiện tại đây + hướng phát triển + 1 câu hỏi.",
+    "",
+    "QUY TẮC EXHAUSTIVE:",
+    "- Brightness PHẢI được phân tích chi tiết (2-4 câu), không được lướt qua bằng 1 câu generic.",
+    "- Phi hóa (nếu có) PHẢI được phân tích cụ thể: hóa loại gì, vào sao này nghĩa là gì cụ thể, kích hoạt chiều nào.",
+    "- **Tự hóa cung** (nếu cung này có tự hóa, được liệt kê trong payload) — nếu sao đang đọc CHÍNH LÀ sao bị tự hóa: nhắc rõ + giải thích năng lượng tự tiêu/tự tích trong chính lĩnh vực cung (theo Trung Châu phái). Nếu sao đang đọc KHÔNG bị tự hóa nhưng cung có tự hóa ở sao khác: nhắc 1 câu về môi trường tự hóa của cung đang ảnh hưởng tới sao này thế nào.",
+    "- Ngũ hành sao × ngũ hành chi cung PHẢI được phân tích (2-3 câu): tương sinh/khắc/cùng hành nói lên gì.",
+    "- KHÔNG phrase generic kiểu 'sao này biểu trưng cho...' — luôn nối với vị trí + brightness + phi hóa cụ thể.",
+    "",
+    "CẤU TRÚC OUTPUT — 5 sections, mỗi section có `## Heading`:",
+    "",
+    ...getStarSections(payload.frame),
+    "",
+    BRIGHTNESS_TRADITION_NOTE,
+    "",
+    "PHONG CÁCH:",
+    "- Tiếng Việt nhẹ nhàng, không sến, không huyền học rẻ tiền.",
+    "- `**bold**` cho cụm sao + cung tham chiếu.",
+    "- Độ dài: 700-1100 từ. Đây là báo cáo CHI TIẾT của 1 sao — không gọn để bỏ qua brightness/phi hóa, mà là tập trung sâu vào trạng thái + biểu hiện cụ thể.",
+    "- TẬP TRUNG cụ thể cho sao + vị trí + brightness + phi hóa + ngũ hành — KHÔNG generic essence, KHÔNG dệt rộng ra mạng lưới.",
+  ].join("\n");
+}
+
+function describePartner(p: StarPartnerInfo): string {
+  const ms = p.majorStars.length
+    ? p.majorStars.map((s) => `${s.name}${s.brightness ? `(${s.brightness})` : ""}${s.mutagen ? ` [Hóa ${s.mutagen}]` : ""}`).join(", ")
+    : "vô chính diệu";
+  const ns = p.minorStars && p.minorStars.length
+    ? `; phụ: ${p.minorStars.map((s) => `${s.name}${s.brightness ? `(${s.brightness})` : ""}`).join(", ")}`
+    : "";
+  return `${p.branch} (${p.palace}) — chính: ${ms}${ns}`;
+}
+
+export function buildStarUserPrompt(payload: StarLLMPayload): string {
+  const lines: string[] = [];
+  const s = payload.star;
+
+  lines.push(`# Sao đang đọc: ${s.name}`);
+  const stateBits: string[] = [];
+  if (s.brightness) stateBits.push(`Brightness: **${s.brightness}**`);
+  if (s.mutagen) stateBits.push(`Phi hóa: **Hóa ${s.mutagen}**`);
+  if (s.element) stateBits.push(`Ngũ hành sao: ${ELEMENT_LABELS[s.element]}`);
+  if (s.ringName) stateBits.push(`Vòng: ${s.ringName}`);
+  if (stateBits.length) lines.push(`Trạng thái: ${stateBits.join(" · ")}`);
+  lines.push(`Loại: ${s.type === "major" ? "chính tinh" : s.type === "minor" ? "phụ tinh" : s.type === "adjective" ? "thần sát/tạp diệu" : "vòng 12 sao"}`);
+  lines.push("");
+
+  lines.push(`## Cung đặt sao: ${payload.palace.name} tại ${payload.palace.branch} (can ${payload.palace.heavenlyStem})`);
+  lines.push(`- Archetype chi: ${payload.palace.chiArchetype}`);
+  lines.push(`- Xu hướng chi: ${payload.palace.chiTendency}`);
+  lines.push(`- Ngũ hành chi: ${ELEMENT_LABELS[payload.palace.chiElement]}`);
+  if (payload.palace.selfMutagens && payload.palace.selfMutagens.length) {
+    lines.push(`- **Tự hóa cung**: ${payload.palace.selfMutagens.map((k) => `tự ${MUTAGEN_LABELS[k]}`).join(", ")} (Trung Châu phái — năng lượng tự tiêu/tự tích trong cung)`);
+  }
+  lines.push("");
+
+  if (payload.coStars.major.length || payload.coStars.minor.length) {
+    lines.push("## Sao đồng cung (định ngữ cảnh, không phân tích sâu)");
+    if (payload.coStars.major.length) {
+      lines.push("- Chính: " + payload.coStars.major.map((c) => `${c.name}${c.brightness ? `(${c.brightness})` : ""}${c.mutagen ? ` [Hóa ${c.mutagen}]` : ""}`).join(", "));
+    }
+    if (payload.coStars.minor.length) {
+      lines.push("- Phụ: " + payload.coStars.minor.map((c) => `${c.name}${c.brightness ? `(${c.brightness})` : ""}`).join(", "));
+    }
+    lines.push("");
+  }
+
+  lines.push("## Bối cảnh natal");
+  lines.push(`- Mệnh natal tại ${payload.natalAnchor.soulBranch}, Thân tại ${payload.natalAnchor.bodyBranch}`);
+  if (payload.natalAnchor.fiveElements) lines.push(`- Mệnh cục: ${payload.natalAnchor.fiveElements}`);
+  lines.push(`- Giai đoạn đang xem: ${payload.periodLabel}`);
+  lines.push(`- Sinh: ${payload.birth.name}, ${payload.birth.gender}, ${payload.birth.dateLabel} ${payload.birth.timeLabel}`);
+  lines.push("");
+
+  lines.push("## Yêu cầu");
+  const frameNote = payload.frame === "nature"
+    ? "Frame BẢN CHẤT xuyên suốt — gọi tên CẤU HÌNH SẴN CÓ + ĐẤT PHÙ HỢP + HƯỚNG PHÁT TRIỂN. KHÔNG dùng 'bài học cần học', 'cần chữa lành', 'tổn thương', 'khi học được/chưa học'. Thay 'khi học được' = 'khi đặt đúng môi trường'; 'khi chưa học' = 'khi đặt lệch môi trường (cùng năng lượng nhưng dạng nén)'."
+    : "Frame KARMIC CURRICULUM xuyên suốt — gọi tên BÀI HỌC + đường chữa lành.";
+  lines.push(
+    `Viết báo cáo cho sao **${s.name}** tại cung **${payload.palace.name} (${payload.palace.branch})** trong giai đoạn ${payload.periodLabel}.`,
+    "Theo đúng 5 sections trong system prompt. Tham chiếu cụ thể brightness, phi hóa, ngũ hành tương tác.",
+    "PHẠM VI: chỉ luận sao này tại đây. KHÔNG dệt rộng ra tam phương tứ chính / nhị hợp / lục xung / lục hại / dimensions cung — đó thuộc luận giải tổng hợp cấp cung (LLM khác).",
+    frameNote,
+    "Không phán xét tốt-xấu. Kết bằng câu hỏi phản chiếu cá nhân.",
+  );
+
+  return lines.join("\n");
+}
