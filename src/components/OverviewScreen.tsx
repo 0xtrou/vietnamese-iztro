@@ -31,12 +31,13 @@ interface OverviewProps {
   input: BirthInput;
   chartId: string;
   period: PeriodInfo;
+  isOwner: boolean;
   onBack: () => void;
 }
 
 const DOMAIN_ORDER: OverviewDomain[] = ["spiritual", "social", "career-family", "legacy"];
 
-export function OverviewScreen({ astrolabe, input, chartId, period, onBack }: OverviewProps) {
+export function OverviewScreen({ astrolabe, input, chartId, period, isOwner, onBack }: OverviewProps) {
   const [layer, setLayer] = useState<Layer>("tamly");
   const [frame, setFrame] = useState<Frame>("nature");
   const phiHoa = useMemo(() => resolvePhiHoa(astrolabe, period), [astrolabe, period]);
@@ -139,6 +140,7 @@ export function OverviewScreen({ astrolabe, input, chartId, period, onBack }: Ov
               astrolabe={astrolabe}
               input={input}
               period={period}
+              isOwner={isOwner}
               highlights={highlights}
               phiHoa={phiHoa}
             />
@@ -223,11 +225,12 @@ interface DomainCardProps {
   astrolabe: Astrolabe;
   input: BirthInput;
   period: PeriodInfo;
+  isOwner: boolean;
   highlights: ReturnType<typeof gatherChartHighlights>;
   phiHoa: ReturnType<typeof resolvePhiHoa>;
 }
 
-function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, highlights, phiHoa }: DomainCardProps) {
+function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, isOwner, highlights, phiHoa }: DomainCardProps) {
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -240,6 +243,7 @@ function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, h
   );
 
   const payload: OverviewLLMPayload = useMemo(() => ({
+    chartId,
     layer,
     frame,
     domain,
@@ -321,6 +325,10 @@ function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, h
 
   useEffect(() => {
     abortRef.current?.abort();
+    if (!isOwner) {
+      // Non-owner — never auto-fetch LLM. Gate UI handles display.
+      return;
+    }
     const cached = getCached(cacheKey);
     if (cached) {
       setText(cached.text);
@@ -332,7 +340,7 @@ function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, h
     fetchAndStream();
     return () => abortRef.current?.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cacheKey]);
+  }, [cacheKey, isOwner]);
 
   function refresh() {
     clearCached(cacheKey);
@@ -362,12 +370,15 @@ function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, h
       <p style={{ fontSize: 12, color: "var(--ink-3)", margin: "0 0 12px", lineHeight: 1.5 }}>
         {DOMAIN_DESCRIPTIONS[domain]}
       </p>
-      {error && (
+      {!isOwner ? (
+        <div style={{ padding: "12px 14px", border: "1px solid var(--line)", borderRadius: 8, background: "var(--paper-2)", fontSize: 13, color: "var(--ink-2)", lineHeight: 1.6 }}>
+          🔒 Luận giải chi tiết khía cạnh này chỉ dành cho <strong style={{ color: "var(--ink)" }}>chủ lá số</strong>. Bạn vẫn xem được tất cả cung, sao, brightness, phi hóa qua link chia sẻ.
+        </div>
+      ) : error ? (
         <div style={{ color: "var(--crimson)", fontSize: 13, padding: "10px 12px", border: "1px solid var(--crimson)", borderRadius: 8 }}>
           Lỗi: {error}
         </div>
-      )}
-      {!error && (
+      ) : (
         <div className="prose-llm">
           <Markdown text={text} />
           {!done && text && <span className="streaming-cursor" />}

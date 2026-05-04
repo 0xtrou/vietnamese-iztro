@@ -8,17 +8,26 @@ import {
   TIME_BRANCHES,
   validateBirthInput,
   loadCharts,
-  saveChart,
   deleteChart,
   SavedChart,
 } from "@/lib/iztro-service";
+import type { ChartRow } from "@/lib/actions/chart";
 import { AppHeader } from "./AppHeader";
 
 interface OnboardProps {
-  onSubmit: (input: BirthInput, chartId: string) => void;
+  /** Receive validated input. Parent decides where to persist (DB / localStorage) + nav. */
+  onSubmit: (input: BirthInput) => void;
+  /** Optional pre-loaded DB charts (when signed in). Listed above localStorage charts. */
+  dbCharts?: ChartRow[];
+  /** Click DB chart → navigate (router.push("/chart/[id]")). */
+  onPickDb?: (id: string) => void;
+  /** Show CTA hint if not signed in. */
+  signedIn?: boolean;
+  /** Disable submit while server action runs. */
+  submitting?: boolean;
 }
 
-export function OnboardScreen({ onSubmit }: OnboardProps) {
+export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitting }: OnboardProps) {
   const [name, setName] = useState("");
   const [gender, setGender] = useState<Gender>("male");
   const [calendar, setCalendar] = useState<CalendarType>("solar");
@@ -56,12 +65,11 @@ export function OnboardScreen({ onSubmit }: OnboardProps) {
       return;
     }
     setErrors({});
-    const saved = saveChart(input);
-    onSubmit(input, saved.id);
+    onSubmit(input);
   }
 
   function loadSaved(chart: SavedChart) {
-    onSubmit(chart.input, chart.id);
+    onSubmit(chart.input);
   }
 
   function removeSaved(id: string, e: React.MouseEvent) {
@@ -87,9 +95,34 @@ export function OnboardScreen({ onSubmit }: OnboardProps) {
           </p>
         </div>
 
+        {dbCharts && dbCharts.length > 0 && (
+          <section style={{ marginBottom: 36 }}>
+            <div className="label-eyebrow" style={{ marginBottom: 12 }}>Lá số trong tài khoản</div>
+            <div style={{ display: "grid", gap: 8 }}>
+              {dbCharts.map((c) => (
+                <div
+                  key={c.id}
+                  onClick={() => onPickDb?.(c.id)}
+                  className="surface"
+                  style={{ padding: "12px 16px", cursor: "pointer" }}
+                >
+                  <div style={{ fontSize: 15, fontWeight: 500 }}>{c.name || c.input.name}</div>
+                  <div style={{ fontSize: 13, color: "var(--ink-3)", marginTop: 2 }}>
+                    {c.input.calendar === "solar" ? "DL" : "AL"} {c.input.date}
+                    {" · "}{TIME_BRANCHES[c.input.timeIndex]?.label}
+                    {" · "}{c.input.gender === "male" ? "Nam" : "Nữ"}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {savedCharts.length > 0 && (
           <section style={{ marginBottom: 36 }}>
-            <div className="label-eyebrow" style={{ marginBottom: 12 }}>Lá số đã lưu</div>
+            <div className="label-eyebrow" style={{ marginBottom: 12 }}>
+              {signedIn ? "Lá số trên trình duyệt (đang chuyển vào tài khoản)" : "Lá số đã lưu trên trình duyệt"}
+            </div>
             <div style={{ display: "grid", gap: 8 }}>
               {savedCharts.map((c) => (
                 <div
@@ -116,6 +149,13 @@ export function OnboardScreen({ onSubmit }: OnboardProps) {
               ))}
             </div>
           </section>
+        )}
+
+        {!signedIn && (
+          <div style={{ marginBottom: 24, padding: "12px 16px", border: "1px solid var(--accent)", borderRadius: 8, background: "var(--paper-2)", fontSize: 13, color: "var(--ink-2)", lineHeight: 1.5 }}>
+            <strong style={{ color: "var(--ink)" }}>Tip:</strong> đăng nhập để lưu lá số vào tài khoản và chia sẻ qua link.{" "}
+            <a href="/auth/signin" style={{ color: "var(--accent)", textDecoration: "underline" }}>Đăng nhập</a>
+          </div>
         )}
 
         <form onSubmit={handleSubmit} className="surface" style={{ padding: 24 }}>
@@ -169,11 +209,15 @@ export function OnboardScreen({ onSubmit }: OnboardProps) {
             <input className="input" value={birthPlace} onChange={(e) => setBirthPlace(e.target.value)} placeholder="Vd. TP.HCM, Việt Nam" />
           </Field>
 
-          <div style={{ marginTop: 20, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ marginTop: 20, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
             <div style={{ fontSize: 12, color: "var(--ink-3)", maxWidth: 360 }}>
-              Lá số được lưu cục bộ trên thiết bị. Không gửi lên server.
+              {signedIn
+                ? "Lá số sẽ lưu vào tài khoản + 1 link chia sẻ riêng."
+                : "Tip: đăng nhập để lưu lá số dài hạn + có link chia sẻ."}
             </div>
-            <button type="submit" className="btn">Lập lá số</button>
+            <button type="submit" className="btn btn-accent" disabled={submitting}>
+              {submitting ? "Đang lập..." : "Lập lá số"}
+            </button>
           </div>
         </form>
       </main>

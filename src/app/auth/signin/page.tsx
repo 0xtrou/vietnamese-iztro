@@ -4,7 +4,7 @@ import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { AppHeader } from "@/components/AppHeader";
 
-type Provider = "google" | "facebook";
+type Provider = "google";
 
 export default function SignInPage() {
   const [email, setEmail] = useState("");
@@ -87,15 +87,6 @@ export default function SignInPage() {
               >
                 <span style={{ fontSize: 16 }}>G</span>
                 Tiếp tục với Google
-              </button>
-              <button
-                onClick={() => signInWithProvider("facebook")}
-                disabled={status.kind === "loading"}
-                className="btn btn-ghost"
-                style={{ justifyContent: "center", padding: "12px 16px", fontSize: 14, fontWeight: 500 }}
-              >
-                <span style={{ fontSize: 16 }}>f</span>
-                Tiếp tục với Facebook
               </button>
             </div>
 

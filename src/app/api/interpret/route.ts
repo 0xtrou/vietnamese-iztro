@@ -10,6 +10,7 @@ import {
   type OverviewLLMPayload,
   type StarLLMPayload,
 } from "@/lib/interpretation/llm-prompt";
+import { createClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -41,6 +42,43 @@ export async function POST(req: NextRequest) {
       status: 400,
       headers: { "Content-Type": "application/json" },
     });
+  }
+
+  // ────────────────────────────────────────────────────────────────────────
+  // Ownership gate — chỉ owner của chart mới được generate LLM detail
+  // ────────────────────────────────────────────────────────────────────────
+  const payload = (body.payload ?? body) as { chartId?: string };
+  const chartId = payload.chartId;
+  if (!chartId) {
+    return new Response(JSON.stringify({ error: "Missing chartId in payload" }), {
+      status: 400,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) {
+    return new Response(
+      JSON.stringify({ error: "Bạn cần đăng nhập để đọc luận giải chi tiết" }),
+      { status: 401, headers: { "Content-Type": "application/json" } },
+    );
+  }
+  const { data: chart } = await supabase
+    .from("charts")
+    .select("user_id")
+    .eq("id", chartId)
+    .maybeSingle();
+  if (!chart) {
+    return new Response(JSON.stringify({ error: "Lá số không tồn tại" }), {
+      status: 404, headers: { "Content-Type": "application/json" },
+    });
+  }
+  if (chart.user_id !== user.id) {
+    return new Response(
+      JSON.stringify({ error: "Chỉ chủ lá số mới được đọc luận giải chi tiết" }),
+      { status: 403, headers: { "Content-Type": "application/json" } },
+    );
   }
 
   let systemPrompt: string;

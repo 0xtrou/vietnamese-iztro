@@ -37,6 +37,8 @@ interface PalaceProps {
   branch: string;
   period: PeriodInfo;
   chartId: string;
+  /** Only owner sees LLM detail buttons + can hit /api/interpret. Non-owners get general view only. */
+  isOwner: boolean;
   onBack: () => void;
 }
 
@@ -283,23 +285,25 @@ function RingStarLine({
     periodKey: `${context.period.kind}:${context.period.label}`,
   }), [context, star, ringLabel]);
 
+  const interactive = context.isOwner;
   return (
     <div style={{ borderBottom: "1px solid rgba(120, 98, 54, 0.12)" }}>
       <div
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => interactive && setOpen((o) => !o)}
         style={{
           display: "grid", gridTemplateColumns: "20px minmax(120px, 1fr) auto",
           gap: 10, alignItems: "baseline", padding: "4px 0", fontSize: 13,
-          cursor: "pointer",
+          cursor: interactive ? "pointer" : "default",
+          opacity: interactive ? 1 : 0.92,
         }}
       >
         <span style={{ color: "var(--ink-3)", fontSize: 11, fontFamily: "var(--sans)", userSelect: "none" }}>
-          {open ? "▾" : "▸"}
+          {interactive ? (open ? "▾" : "▸") : "·"}
         </span>
         <span style={{ color: starColor(star) }}>{star}</span>
         <span style={{ color: "var(--ink-3)", fontSize: 11, fontFamily: "var(--sans)" }}>{ringLabel}</span>
       </div>
-      {open && (
+      {open && interactive && (
         <StarReportPanel
           starPayload={payload}
           cacheKey={cacheKey}
@@ -321,6 +325,7 @@ interface StarContext {
   period: PeriodInfo;
   input: BirthInput;
   frame: Frame;
+  isOwner: boolean;
 }
 
 function buildStarPayload(opts: {
@@ -343,6 +348,7 @@ function buildStarPayload(opts: {
   };
 
   return {
+    chartId: opts.chartId,
     frame,
     star,
     palace: {
@@ -543,24 +549,25 @@ function StarLine({
     periodKey: `${context.period.kind}:${context.period.label}`,
   }), [context, star.name, type]);
 
+  const interactive = context.isOwner;
   return (
     <div style={{ borderBottom: "1px solid rgba(120, 98, 54, 0.18)" }}>
       <div
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => interactive && setOpen((o) => !o)}
         style={{
           display: "grid", gridTemplateColumns: "20px minmax(120px, 1fr) 64px 64px",
           gap: 10, alignItems: "baseline", padding: "6px 0",
-          cursor: "pointer",
+          cursor: interactive ? "pointer" : "default",
         }}
       >
         <span style={{ color: "var(--ink-3)", fontSize: 11, fontFamily: "var(--sans)", userSelect: "none" }}>
-          {open ? "▾" : "▸"}
+          {interactive ? (open ? "▾" : "▸") : "·"}
         </span>
         <span style={{ color: starColor(star.name), fontWeight: 500 }}>{star.name}</span>
         <span style={{ color: "var(--ink-3)", fontSize: 12 }}>{meta.elementLabel}</span>
         <span style={{ color: "var(--ink-3)", fontSize: 12 }}>{showBrightness ? meta.brightnessLabel : "—"}</span>
       </div>
-      {open && (
+      {open && interactive && (
         <StarReportPanel
           starPayload={payload}
           cacheKey={cacheKey}
@@ -572,7 +579,7 @@ function StarLine({
   );
 }
 
-export function PalaceScreen({ astrolabe, input, branch, period, chartId, onBack }: PalaceProps) {
+export function PalaceScreen({ astrolabe, input, branch, period, chartId, isOwner, onBack }: PalaceProps) {
   const palace = astrolabe.palaces.find((p) => p.earthlyBranch === branch);
   const idx = branchIndex(branch);
   const periodPalaceName = palace ? (period.palaceNamesByBranchIndex[idx] || palace.name) : "";
@@ -590,8 +597,8 @@ export function PalaceScreen({ astrolabe, input, branch, period, chartId, onBack
   const [frame, setFrame] = useState<Frame>("nature");
 
   const starContext: StarContext = useMemo(
-    () => ({ chartId, astrolabe, branch, period, input, frame }),
-    [chartId, astrolabe, branch, period, input, frame],
+    () => ({ chartId, astrolabe, branch, period, input, frame, isOwner }),
+    [chartId, astrolabe, branch, period, input, frame, isOwner],
   );
 
   const [showLLM, setShowLLM] = useState(false);
@@ -600,6 +607,7 @@ export function PalaceScreen({ astrolabe, input, branch, period, chartId, onBack
 
   // Build LLM payload (used when drawer opens)
   const llmPayload: LLMRequestPayload = {
+    chartId,
     layer,
     frame,
     palaceName: narrative.palace.name,
@@ -1056,16 +1064,29 @@ export function PalaceScreen({ astrolabe, input, branch, period, chartId, onBack
 
         <section style={{ marginTop: 32 }}>
           <div className="label-eyebrow" style={{ marginBottom: 10 }}>Luận giải AI</div>
-          <button
-            onClick={() => setShowLLM(true)}
-            className="btn btn-accent"
-            style={{ width: "100%", justifyContent: "center", padding: "14px 20px", fontSize: 14, fontWeight: 500 }}
-          >
-            Đọc cung này — góc "{FRAME_LABELS[frame]}", tầng "{LAYER_LABELS_BY_FRAME[frame][layer]}"
-          </button>
-          <p style={{ fontSize: 11, color: "var(--ink-3)", marginTop: 8, lineHeight: 1.5, textAlign: "center" }}>
-            Sẽ gửi đầy đủ chính tinh, phụ tinh, tạp diệu, ngũ hành, độ sáng, cung và giai đoạn lên LLM. Cache localStorage — lần sau mở instant.
-          </p>
+          {isOwner ? (
+            <>
+              <button
+                onClick={() => setShowLLM(true)}
+                className="btn btn-accent"
+                style={{ width: "100%", justifyContent: "center", padding: "14px 20px", fontSize: 14, fontWeight: 500 }}
+              >
+                Đọc cung này — góc "{FRAME_LABELS[frame]}", tầng "{LAYER_LABELS_BY_FRAME[frame][layer]}"
+              </button>
+              <p style={{ fontSize: 11, color: "var(--ink-3)", marginTop: 8, lineHeight: 1.5, textAlign: "center" }}>
+                Sẽ gửi đầy đủ chính tinh, phụ tinh, tạp diệu, ngũ hành, độ sáng, cung và giai đoạn lên LLM. Cache localStorage — lần sau mở instant.
+              </p>
+            </>
+          ) : (
+            <div style={{ padding: "16px 20px", border: "1px solid var(--line)", borderRadius: 8, background: "var(--paper-2)", textAlign: "center" }}>
+              <div style={{ fontSize: 13, color: "var(--ink-2)", lineHeight: 1.6 }}>
+                🔒 Luận giải chi tiết chỉ dành cho <strong style={{ color: "var(--ink)" }}>chủ lá số</strong>.
+              </div>
+              <div style={{ fontSize: 11, color: "var(--ink-3)", marginTop: 6, lineHeight: 1.5 }}>
+                Bạn đang xem qua link chia sẻ — vẫn thấy đầy đủ chart, sao, brightness, phi hóa và cách cục.
+              </div>
+            </div>
+          )}
         </section>
       </main>
 

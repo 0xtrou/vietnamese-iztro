@@ -26,6 +26,7 @@ export interface TptcPalaceInfo {
 }
 
 export interface LLMRequestPayload {
+  chartId: string;
   layer: Layer;
   frame: Frame;
   palaceName: string;
@@ -466,6 +467,7 @@ export function buildUserPrompt(payload: LLMRequestPayload): string {
 // Overview (chart-level) prompt builders
 
 export interface OverviewLLMPayload {
+  chartId: string;
   layer: Layer;
   frame: Frame;
   domain: OverviewDomain;
@@ -695,6 +697,7 @@ export interface StarPartnerInfo {
 }
 
 export interface StarLLMPayload {
+  chartId: string;
   frame: Frame;
   star: {
     name: string;

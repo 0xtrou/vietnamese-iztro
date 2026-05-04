@@ -36,8 +36,8 @@ function fadedStarColor(name: string): string {
 interface ChartProps {
   astrolabe: Astrolabe;
   input: BirthInput;
-  onPalaceClick: (branch: string, periodInfo: PeriodInfo) => void;
-  onOverview: (periodInfo: PeriodInfo) => void;
+  onPalaceClick: (branch: string, periodInfo: PeriodInfo, refYear: number) => void;
+  onOverview: (periodInfo: PeriodInfo, refYear: number) => void;
   onBack: () => void;
   onScience: () => void;
 }
@@ -88,7 +88,7 @@ export function ChartScreen({ astrolabe, input, onPalaceClick, onOverview, onBac
         rightSlot={
           <div style={{ display: "flex", gap: 8 }}>
             <button
-              onClick={() => onOverview(period)}
+              onClick={() => onOverview(period, refYear)}
               style={{
                 fontFamily: "var(--sans)", fontSize: 11, letterSpacing: 1, textTransform: "uppercase",
                 color: "#FFF8EE", background: "var(--accent)", border: "1px solid var(--accent)",
@@ -145,7 +145,7 @@ export function ChartScreen({ astrolabe, input, onPalaceClick, onOverview, onBac
             return (
               <div
                 key={branch}
-                onClick={() => onPalaceClick(branch, period)}
+                onClick={() => onPalaceClick(branch, period, refYear)}
                 style={{
                   gridRow: row + 1, gridColumn: col + 1, background: "var(--paper-2)",
                   padding: "10px 12px", cursor: "pointer", position: "relative",
