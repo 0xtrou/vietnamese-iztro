@@ -39,7 +39,6 @@ interface ChartProps {
   onPalaceClick: (branch: string, periodInfo: PeriodInfo, refYear: number) => void;
   onOverview: (periodInfo: PeriodInfo, refYear: number) => void;
   onBack: () => void;
-  onScience: () => void;
 }
 
 const BRANCH_GRID: Record<string, [number, number]> = {
@@ -49,7 +48,7 @@ const BRANCH_GRID: Record<string, [number, number]> = {
   "Dần": [3, 0], "Sửu": [3, 1], "Tý": [3, 2], "Hợi": [3, 3],
 };
 
-export function ChartScreen({ astrolabe, input, onPalaceClick, onOverview, onBack, onScience }: ChartProps) {
+export function ChartScreen({ astrolabe, input, onPalaceClick, onOverview, onBack }: ChartProps) {
   const [periodKind, setPeriodKind] = useState<PeriodKind>("natal");
   const [refYear, setRefYear] = useState<number>(new Date().getFullYear());
 
@@ -86,24 +85,14 @@ export function ChartScreen({ astrolabe, input, onPalaceClick, onOverview, onBac
       <AppHeader
         title="Tra Cứu Tử Vi AI"
         rightSlot={
-          <div style={{ display: "flex", gap: 8 }}>
-            <button
-              onClick={() => onOverview(period, refYear)}
-              style={{
-                fontFamily: "var(--sans)", fontSize: 11, letterSpacing: 1, textTransform: "uppercase",
-                color: "#FFF8EE", background: "var(--accent)", border: "1px solid var(--accent)",
-                padding: "6px 10px", cursor: "pointer",
-              }}
-            >Luận giải chung</button>
-            <button
-              onClick={onScience}
-              style={{
-                fontFamily: "var(--sans)", fontSize: 11, letterSpacing: 1, textTransform: "uppercase",
-                color: "var(--ink-3)", background: "transparent", border: "1px solid var(--line)",
-                padding: "6px 10px", cursor: "pointer",
-              }}
-            >Khoa học</button>
-          </div>
+          <button
+            onClick={() => onOverview(period, refYear)}
+            style={{
+              fontFamily: "var(--sans)", fontSize: 11, letterSpacing: 1, textTransform: "uppercase",
+              color: "#FFF8EE", background: "var(--accent)", border: "1px solid var(--accent)",
+              padding: "6px 10px", cursor: "pointer",
+            }}
+          >Luận giải chung</button>
         }
       />
 
