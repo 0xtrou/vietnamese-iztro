@@ -28,7 +28,7 @@ import { descriptionOf } from "@/lib/star-descriptions";
 import { resolveBranchRelations } from "@/lib/branch-relations";
 import { meaningOf, dimensionsOf } from "@/lib/palace-meanings";
 import { explain } from "@/lib/concept-glossary";
-import { buildCacheKey, getCached, setCached, clearCached } from "@/lib/llm-cache";
+import { buildCacheKey } from "@/lib/llm-cache";
 import { AppHeader } from "./AppHeader";
 
 interface PalaceProps {
@@ -394,7 +394,7 @@ function StarReportPanel({
   const [fromCache, setFromCache] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
-  function fetchAndStream() {
+  function fetchAndStream(force = false) {
     abortRef.current?.abort();
     const ctrl = new AbortController();
     abortRef.current = ctrl;
@@ -409,13 +409,14 @@ function StarReportPanel({
         const res = await fetch("/api/interpret", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ scope: "star", cacheKey, payload: starPayload }),
+          body: JSON.stringify({ scope: "star", cacheKey, force, payload: starPayload }),
           signal: ctrl.signal,
         });
         if (!res.ok || !res.body) {
           const msg = await res.text().catch(() => "");
           throw new Error(`API ${res.status}: ${msg.slice(0, 200)}`);
         }
+        if (res.headers.get("x-cache") === "HIT") setFromCache(true);
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
         let buf = "";
@@ -438,7 +439,6 @@ function StarReportPanel({
           }
         }
         setDone(true);
-        if (acc) setCached(cacheKey, acc);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         setError((e as Error).message);
@@ -448,22 +448,13 @@ function StarReportPanel({
 
   useEffect(() => {
     abortRef.current?.abort();
-    const cached = getCached(cacheKey);
-    if (cached) {
-      setText(cached.text);
-      setDone(true);
-      setError(null);
-      setFromCache(true);
-      return;
-    }
     fetchAndStream();
     return () => abortRef.current?.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cacheKey]);
 
   function refresh() {
-    clearCached(cacheKey);
-    fetchAndStream();
+    fetchAndStream(true);
   }
 
   return (
@@ -1156,7 +1147,7 @@ function LLMDrawer({
   const [fromCache, setFromCache] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
-  function fetchAndStream() {
+  function fetchAndStream(force = false) {
     abortRef.current?.abort();
     const ctrl = new AbortController();
     abortRef.current = ctrl;
@@ -1171,13 +1162,14 @@ function LLMDrawer({
         const res = await fetch("/api/interpret", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ scope: "palace", cacheKey, payload }),
+          body: JSON.stringify({ scope: "palace", cacheKey, force, payload }),
           signal: ctrl.signal,
         });
         if (!res.ok || !res.body) {
           const msg = await res.text().catch(() => "");
           throw new Error(`API ${res.status}: ${msg.slice(0, 200)}`);
         }
+        if (res.headers.get("x-cache") === "HIT") setFromCache(true);
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
         let buf = "";
@@ -1203,7 +1195,6 @@ function LLMDrawer({
           }
         }
         setDone(true);
-        if (acc) setCached(cacheKey, acc);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         setError((e as Error).message);
@@ -1213,22 +1204,13 @@ function LLMDrawer({
 
   useEffect(() => {
     abortRef.current?.abort();
-    const cached = getCached(cacheKey);
-    if (cached) {
-      setText(cached.text);
-      setDone(true);
-      setError(null);
-      setFromCache(true);
-      return;
-    }
     fetchAndStream();
     return () => abortRef.current?.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cacheKey]);
 
   function refresh() {
-    clearCached(cacheKey);
-    fetchAndStream();
+    fetchAndStream(true);
   }
 
   return (

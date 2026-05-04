@@ -23,7 +23,7 @@ import {
   FRAME_DESCRIPTIONS,
 } from "@/lib/interpretation/types";
 import type { OverviewLLMPayload } from "@/lib/interpretation/llm-prompt";
-import { buildCacheKey, getCached, setCached, clearCached } from "@/lib/llm-cache";
+import { buildCacheKey } from "@/lib/llm-cache";
 import { AppHeader } from "./AppHeader";
 
 interface OverviewProps {
@@ -268,7 +268,7 @@ function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, i
     periodKey: `${period.kind}:${period.label}`,
   }), [chartId, frame, layer, domain, period]);
 
-  function fetchAndStream() {
+  function fetchAndStream(force = false) {
     abortRef.current?.abort();
     const ctrl = new AbortController();
     abortRef.current = ctrl;
@@ -283,13 +283,14 @@ function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, i
         const res = await fetch("/api/interpret", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ scope: "overview", cacheKey, payload }),
+          body: JSON.stringify({ scope: "overview", cacheKey, force, payload }),
           signal: ctrl.signal,
         });
         if (!res.ok || !res.body) {
           const msg = await res.text().catch(() => "");
           throw new Error(`API ${res.status}: ${msg.slice(0, 200)}`);
         }
+        if (res.headers.get("x-cache") === "HIT") setFromCache(true);
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
         let buf = "";
@@ -315,7 +316,6 @@ function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, i
           }
         }
         setDone(true);
-        if (acc) setCached(cacheKey, acc);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         setError((e as Error).message);
@@ -329,22 +329,13 @@ function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, i
       // Non-owner — never auto-fetch LLM. Gate UI handles display.
       return;
     }
-    const cached = getCached(cacheKey);
-    if (cached) {
-      setText(cached.text);
-      setDone(true);
-      setError(null);
-      setFromCache(true);
-      return;
-    }
     fetchAndStream();
     return () => abortRef.current?.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cacheKey, isOwner]);
 
   function refresh() {
-    clearCached(cacheKey);
-    fetchAndStream();
+    fetchAndStream(true);
   }
 
   return (
