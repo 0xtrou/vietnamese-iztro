@@ -304,7 +304,7 @@ export async function POST(req: NextRequest) {
       const pack = buildPalaceKnowledgePack({ astrolabe, palace, period, index });
       const labels = resolveFrameLayerLabels(index, params.frame, params.layer);
       systemPrompt = buildPalaceSynthesisSystemPrompt(params.layer, params.frame, labels);
-      userPrompt = buildPalaceSynthesisUserPrompt(pack);
+      userPrompt = buildPalaceSynthesisUserPrompt(pack, astrolabe, period);
       payloadForCache = { branch: params.branch, periodKey: `${params.periodKind}:${period.label}` };
     } else if (params.scope === "period-synthesis") {
       const dump = await loadKnowledgeDump();
@@ -312,7 +312,7 @@ export async function POST(req: NextRequest) {
       const labels = resolveFrameLayerLabels(index, params.frame, params.layer);
       const pack = buildPeriodKnowledgePack({ astrolabe, period });
       systemPrompt = buildPeriodSynthesisSystemPrompt(params.layer, params.frame, params.periodKind, labels);
-      userPrompt = buildPeriodSynthesisUserPrompt(pack);
+      userPrompt = buildPeriodSynthesisUserPrompt(pack, astrolabe, period);
       payloadForCache = { periodKey: `${params.periodKind}:${period.label}` };
     } else if (params.scope === "chart-frame-synthesis") {
       const dump = await loadKnowledgeDump();
@@ -321,7 +321,7 @@ export async function POST(req: NextRequest) {
       const centerInfo = buildChartCenterInfo(astrolabe);
       if (!centerInfo) throw new Error("Không xây dựng được khung lá số");
       systemPrompt = buildChartFrameSynthesisSystemPrompt(params.layer, params.frame, labels);
-      userPrompt = buildChartFrameSynthesisUserPrompt(centerInfo);
+      userPrompt = buildChartFrameSynthesisUserPrompt(centerInfo, astrolabe, period);
       payloadForCache = { periodKey: `${params.periodKind}:${period.label}` };
     } else if (params.scope === "overview-synthesis") {
       if (!params.domain) throw new Error("Thiếu domain");
@@ -332,7 +332,7 @@ export async function POST(req: NextRequest) {
       const labels = resolveFrameLayerLabels(index, params.frame, params.layer);
       const centerInfo = buildChartCenterInfo(astrolabe);
       systemPrompt = buildOverviewSynthesisSystemPrompt(params.layer, params.domain, params.frame, labels);
-      userPrompt = buildOverviewSynthesisUserPrompt(pack, centerInfo);
+      userPrompt = buildOverviewSynthesisUserPrompt(pack, centerInfo, astrolabe, period);
       payloadForCache = { domain: params.domain, periodKey: `${params.periodKind}:${period.label}` };
     } else {
       const payload = buildPalacePayload(chart, params, astrolabe, period);

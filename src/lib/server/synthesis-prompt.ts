@@ -16,6 +16,17 @@ import type {
 import { DOMAIN_LABELS, DOMAIN_DESCRIPTIONS } from "@/lib/interpretation/domain-pack";
 import type { Frame, Layer } from "@/lib/interpretation/types";
 import type { ChartCenterInfo } from "@/lib/chart-center-info";
+import type { Astrolabe, PeriodInfo } from "@/lib/iztro-service";
+import {
+  COMPACT_LEGEND,
+  CITATION_RULES,
+  ANTI_FABRICATION,
+  buildCompactStarMap,
+  buildCompactPhiHoaOutMap,
+  buildCompactTamPhuong,
+  buildCompactPhiHoaIn,
+  buildCitationChecklist,
+} from "./compact-format";
 
 /** Labels resolved từ DB qua resolveFrameLayerLabels(). Truyền vào builder để tránh
  *  prompt builder phải biết về Supabase. */
@@ -159,103 +170,96 @@ function fmtStarLine(s: {
   return parts.join(" ");
 }
 
-export function buildPalaceSynthesisUserPrompt(pack: PalaceKnowledgePack): string {
+export function buildPalaceSynthesisUserPrompt(
+  pack: PalaceKnowledgePack,
+  astrolabe: Astrolabe,
+  period: PeriodInfo,
+): string {
   const lines: string[] = [];
 
-  lines.push(`# Cách cục cung ${pack.palaceName}`);
-  lines.push(
-    `Chi: ${pack.branch} · Can: ${pack.stem} · Giai đoạn: ${pack.period.label}`,
-  );
+  lines.push(`# Luận giải cách cục cung ${pack.palaceName}`);
+  lines.push(`Chi: ${pack.branch} · Can: ${pack.stem} · Giai đoạn: ${pack.period.label}`);
   if (pack.natalPalaceName !== pack.palaceName) {
     lines.push(`(Cung natal: ${pack.natalPalaceName})`);
   }
   lines.push("");
 
-  // Palace info
+  // Quy ước rút gọn
+  lines.push(COMPACT_LEGEND);
+  lines.push("");
+
+  // Bản chất cung + chi (ngắn gọn — DB context)
   if (pack.palaceInfo) {
-    lines.push("## Cung này là gì");
+    lines.push(`═══ CUNG [${pack.palaceName}] LÀ GÌ ═══`);
     lines.push(`Bản chất: ${pack.palaceInfo.essence}`);
     lines.push(`Đời thường: ${pack.palaceInfo.domain}`);
     lines.push(`Tâm lý: ${pack.palaceInfo.psychological}`);
     lines.push(`Linh hồn: ${pack.palaceInfo.spiritual}`);
-    if (pack.palaceInfo.dimensions.length > 0) {
-      lines.push(
-        `Khía cạnh phủ: ${pack.palaceInfo.dimensions.map((d) => d.name).join(" · ")}`,
-      );
-    }
     lines.push("");
   }
-
-  // Branch info
   if (pack.branchInfo) {
-    lines.push("## Chi đặt cung");
+    lines.push(`═══ CHI ${pack.branch} ═══`);
     lines.push(`${pack.branchInfo.archetype} — ${pack.branchInfo.tendencies}`);
     if (pack.branchInfo.nhi_hop_partner) {
-      lines.push(`Nhị hợp: ${pack.branchInfo.nhi_hop_partner} (${pack.branchInfo.nhi_hop_meaning ?? ""})`);
+      lines.push(`Nhị hợp ${pack.branchInfo.nhi_hop_partner}: ${pack.branchInfo.nhi_hop_meaning ?? ""}`);
     }
     if (pack.branchInfo.luc_xung_partner) {
-      lines.push(`Lục xung: ${pack.branchInfo.luc_xung_partner} (${pack.branchInfo.luc_xung_meaning ?? ""})`);
+      lines.push(`Lục xung ${pack.branchInfo.luc_xung_partner}: ${pack.branchInfo.luc_xung_meaning ?? ""}`);
     }
     if (pack.branchInfo.luc_hai_partner) {
-      lines.push(`Lục hại: ${pack.branchInfo.luc_hai_partner} (${pack.branchInfo.luc_hai_meaning ?? ""})`);
+      lines.push(`Lục hại ${pack.branchInfo.luc_hai_partner}: ${pack.branchInfo.luc_hai_meaning ?? ""}`);
     }
     lines.push("");
   }
 
-  // Stars
-  lines.push("## Sao trong cung");
-  if (pack.stars.major.length > 0) {
-    lines.push(`Chính tinh: ${pack.stars.major.map(fmtStarLine).join("; ")}`);
-  }
-  if (pack.stars.minor.length > 0) {
-    lines.push(`Phụ tinh: ${pack.stars.minor.map(fmtStarLine).join("; ")}`);
-  }
-  if (pack.stars.adjective.length > 0) {
-    lines.push(`Thần sát · tạp diệu: ${pack.stars.adjective.map(fmtStarLine).join("; ")}`);
-  }
+  // Compact map
+  lines.push(buildCompactStarMap(astrolabe));
+  lines.push("");
+  lines.push(buildCompactPhiHoaOutMap(astrolabe, period));
+  lines.push("");
+  lines.push(buildCompactTamPhuong(astrolabe, pack.palaceName));
+  lines.push("");
+  lines.push(buildCompactPhiHoaIn(astrolabe, pack.palaceName, period));
   lines.push("");
 
-  // Phi hóa OUT
+  // Meaning text — full cho phi hóa của focal
+  lines.push(`═══ Ý NGHĨA PHI HÓA — chi tiết cung [${pack.palaceName}] ═══`);
+  lines.push("");
   if (pack.phiHoaOut.length > 0) {
-    lines.push("## Phi hóa xuất");
+    lines.push(`## Phi hóa xuất từ ${pack.palaceName}`);
     pack.phiHoaOut.forEach((o) => {
-      const label = o.isSelf
-        ? "tự hóa"
-        : o.targetPalace
-          ? `→ cung ${o.targetPalace}`
-          : "(không hiện)";
-      lines.push(`- Hóa ${o.key} (${o.starName}) ${label}`);
-      if (o.isSelf && o.selfMeaning) lines.push(`  Tự hóa: ${o.selfMeaning}`);
-      else if (o.emitMeaning) lines.push(`  Ý nghĩa: ${o.emitMeaning}`);
+      const tgt = o.isSelf ? pack.palaceName : (o.targetPalace ?? "?");
+      lines.push(`### Hóa ${o.key} → ${tgt} via ${o.starName}${o.isSelf ? " (TỰ HÓA)" : ""}`);
+      if (o.isSelf && o.selfMeaning) lines.push(o.selfMeaning);
+      else if (o.emitMeaning) lines.push(o.emitMeaning);
+      else lines.push("(chưa có nội dung)");
+      lines.push("");
     });
-    lines.push("");
   }
-
-  // Phi hóa IN
   if (pack.phiHoaIn.length > 0) {
-    lines.push("## Phi hóa nhập");
+    lines.push(`## Phi hóa nhập vào ${pack.palaceName}`);
     pack.phiHoaIn.forEach((i) => {
-      const src = i.sourcePalaceName ? `← từ cung ${i.sourcePalaceName}` : "(natal)";
-      lines.push(`- Hóa ${i.key} (${i.starName}) ${src}`);
-      if (i.receiveMeaning) lines.push(`  Ý nghĩa: ${i.receiveMeaning}`);
+      const src = i.sourcePalaceName ?? "(natal)";
+      lines.push(`### Hóa ${i.key} ⟵ ${src} via ${i.starName}`);
+      if (i.receiveMeaning) lines.push(i.receiveMeaning);
+      else lines.push("(chưa có nội dung)");
+      lines.push("");
     });
-    lines.push("");
   }
 
-  // Tam phương tứ chính
-  lines.push("## Tam phương tứ chính");
-  pack.related.forEach((r) => {
-    const stars = r.stars
-      .map((s) => {
-        const bp = s.brightnessLabel ? `(${s.brightnessLabel})` : "";
-        const mp = s.mutagen ? `[Hóa ${s.mutagen}]` : "";
-        return `${s.name} ${bp}${mp}`.trim();
-      })
-      .join(", ");
-    lines.push(`- ${r.role}: ${r.palaceName} (${r.branch}) — ${stars || "không có sao"}`);
-  });
+  // Citation rules
+  lines.push(CITATION_RULES);
   lines.push("");
-
+  lines.push(buildCitationChecklist([
+    `TẤT CẢ chính tinh trong cung ${pack.palaceName}`,
+    "TẤT CẢ chính tinh + sát/cát tại 3 cung tam phương tứ chính (Đối + Tam-3 + Tam-9)",
+    `${pack.phiHoaOut.length}/4 mũi tên Phi hóa OUT từ ${pack.palaceName}`,
+    `TẤT CẢ ${pack.phiHoaIn.length} Phi hóa IN vào ${pack.palaceName}`,
+    "Triệt/Tuần nếu có ở cung này hoặc cung tam phương",
+  ]));
+  lines.push("");
+  lines.push(ANTI_FABRICATION);
+  lines.push("");
   lines.push("---");
   lines.push("Hãy phân tích cách cục theo OUTPUT FORMAT đã quy định trong system prompt.");
 
@@ -344,84 +348,96 @@ function fmtPalaceShort(p: PalaceKnowledgePack): string {
 export function buildOverviewSynthesisUserPrompt(
   pack: DomainKnowledgePack,
   centerInfo: ChartCenterInfo | null,
+  astrolabe: Astrolabe,
+  period: PeriodInfo,
 ): string {
   const lines: string[] = [];
 
-  lines.push(`# Khía cạnh: ${DOMAIN_LABELS[pack.domain]}`);
+  lines.push(`# Luận giải khía cạnh: ${DOMAIN_LABELS[pack.domain]}`);
+  lines.push(`Cung trong khía cạnh: ${pack.palaces.map((p) => p.palaceName).join(" · ")}`);
   lines.push("");
 
+  // Quy ước rút gọn
+  lines.push(COMPACT_LEGEND);
+  lines.push("");
+
+  // Khung lá số ngắn gọn
   if (centerInfo) {
-    lines.push("## Khung lá số (chart-level context)");
-    lines.push(`- Năm sinh: ${centerInfo.hoaGiapYear}`);
+    lines.push("═══ KHUNG LÁ SỐ ═══");
     lines.push(
-      `- Âm Dương Giới Tính: ${centerInfo.amDuongGioiTinh}${centerInfo.amDuongNghichLy ? " (nghịch lý)" : ""}`,
+      `Năm sinh ${centerInfo.hoaGiapYear} · ${centerInfo.amDuongGioiTinh}${centerInfo.amDuongNghichLy ? "(nghịch)" : "(thuận)"} · Mệnh ${centerInfo.menhNapAm}(${centerInfo.menhNapAmElement}) · Cục ${centerInfo.cuc} · ${centerInfo.menhCucRelation}`,
     );
     lines.push(
-      `- Mệnh nạp âm: ${centerInfo.menhNapAm} (${centerInfo.menhNapAmElement})`,
+      `Thân: ${centerInfo.thanCuMenh ? "cư Mệnh" : `cư ${centerInfo.thanPalaceName}(${centerInfo.bodyBranch})`} · Mệnh chủ: ${centerInfo.menhChu} · Thân chủ: ${centerInfo.thanChu}`,
     );
-    lines.push(`- Cục: ${centerInfo.cuc}`);
-    lines.push(`- Quan hệ Mệnh-Cục: ${centerInfo.menhCucRelation}`);
-    lines.push(
-      `- Thân: ${centerInfo.thanCuMenh ? "cư Mệnh" : `cư cung ${centerInfo.thanPalaceName ?? "?"} (chi ${centerInfo.bodyBranch})`}`,
-    );
-    lines.push(`- Mệnh chủ: ${centerInfo.menhChu}`);
-    lines.push(`- Thân chủ: ${centerInfo.thanChu}`);
     lines.push("");
   }
 
-  lines.push("## Các cung trong khía cạnh");
+  // Compact star map + phi hóa flow toàn lá số
+  lines.push(buildCompactStarMap(astrolabe));
+  lines.push("");
+  lines.push(buildCompactPhiHoaOutMap(astrolabe, period));
+  lines.push("");
+
+  // Bài học từng cung trong domain (chỉ essence — meta context)
+  lines.push("═══ BÀI HỌC TỪNG CUNG TRONG KHÍA CẠNH ═══");
   pack.palaces.forEach((p) => {
-    lines.push(`- ${fmtPalaceShort(p)}`);
     if (p.palaceInfo) {
-      lines.push(`  Bài học: ${p.palaceInfo.essence}`);
+      lines.push(`- [${p.palaceName}]: ${p.palaceInfo.essence}`);
     }
   });
   lines.push("");
 
-  // Phi hóa OUT của từng cung trong domain
-  lines.push("## Phi hóa xuất từ các cung");
-  pack.palaces.forEach((p) => {
-    p.phiHoaOut.forEach((o) => {
-      const target = o.isSelf
-        ? "tự hóa"
-        : o.targetPalace
-          ? `→ cung ${o.targetPalace}`
-          : "(không hiện)";
-      lines.push(
-        `- ${p.palaceName}: Hóa ${o.key} (${o.starName}) ${target}`,
-      );
-      if (o.isSelf && o.selfMeaning) {
-        lines.push(`  ${o.selfMeaning}`);
-      } else if (o.emitMeaning) {
-        lines.push(`  ${o.emitMeaning}`);
-      }
-    });
-  });
-  lines.push("");
-
-  // Phi hóa nội bộ — flows giữa các cung trong domain
+  // Phi hóa nội bộ — quan trọng cho đan xen domain
   if (pack.internalFlows.length > 0) {
-    lines.push("## Phi hóa nội bộ trong khía cạnh");
-    lines.push("(Đặc biệt quan trọng — đây là dòng chảy giữa các cung của chính khía cạnh này)");
+    lines.push("═══ PHI HÓA NỘI BỘ TRONG KHÍA CẠNH ═══");
+    lines.push("(Dòng chảy giữa các cung của chính khía cạnh này — quan trọng để thấy đan xen)");
     pack.internalFlows.forEach((f) => {
-      lines.push(`- ${f.fromPalace} → ${f.toPalace}: Hóa ${f.key} (${f.starName})`);
+      lines.push(`[${f.fromPalace}→${f.toPalace}]+${f.key} via ${f.starName}`);
     });
     lines.push("");
   }
 
-  // Phi hóa IN của từng cung
-  lines.push("## Phi hóa nhập vào các cung");
-  pack.palaces.forEach((p) => {
-    p.phiHoaIn.forEach((i) => {
-      const src = i.sourcePalaceName ? `← từ cung ${i.sourcePalaceName}` : "(natal)";
-      lines.push(
-        `- ${p.palaceName}: Hóa ${i.key} (${i.starName}) ${src}`,
-      );
-      if (i.receiveMeaning) lines.push(`  ${i.receiveMeaning}`);
-    });
-  });
+  // Meaning text — full cho từng cung trong domain
+  lines.push(`═══ Ý NGHĨA PHI HÓA — chi tiết các cung trong khía cạnh ═══`);
   lines.push("");
+  pack.palaces.forEach((p) => {
+    if (p.phiHoaOut.length === 0 && p.phiHoaIn.length === 0) return;
+    lines.push(`## [${p.palaceName}]`);
+    if (p.phiHoaOut.length > 0) {
+      lines.push(`### Phi hóa xuất từ ${p.palaceName}`);
+      p.phiHoaOut.forEach((o) => {
+        const tgt = o.isSelf ? p.palaceName : (o.targetPalace ?? "?");
+        lines.push(`#### Hóa ${o.key} → ${tgt} via ${o.starName}${o.isSelf ? " (TỰ HÓA)" : ""}`);
+        if (o.isSelf && o.selfMeaning) lines.push(o.selfMeaning);
+        else if (o.emitMeaning) lines.push(o.emitMeaning);
+        lines.push("");
+      });
+    }
+    if (p.phiHoaIn.length > 0) {
+      lines.push(`### Phi hóa nhập vào ${p.palaceName}`);
+      p.phiHoaIn.forEach((i) => {
+        const src = i.sourcePalaceName ?? "(natal)";
+        lines.push(`#### Hóa ${i.key} ⟵ ${src} via ${i.starName}`);
+        if (i.receiveMeaning) lines.push(i.receiveMeaning);
+        lines.push("");
+      });
+    }
+  });
 
+  // Citation rules
+  lines.push(CITATION_RULES);
+  lines.push("");
+  lines.push(buildCitationChecklist([
+    `TẤT CẢ chính tinh tại ${pack.palaces.length} cung trong khía cạnh`,
+    `Tứ Sát + Tứ Cát + Lộc Tồn nếu xuất hiện trong các cung này`,
+    `Phi hóa xuất từ ${pack.palaces.length} cung domain (${pack.palaces.length * 4} mũi tên)`,
+    `${pack.internalFlows.length} mũi tên Phi hóa nội bộ trong khía cạnh (nếu có)`,
+    "Triệt/Tuần ở các cung domain hoặc cung đối/tam hợp của chúng",
+  ]));
+  lines.push("");
+  lines.push(ANTI_FABRICATION);
+  lines.push("");
   lines.push("---");
   lines.push("Hãy tổng hợp khía cạnh theo OUTPUT FORMAT đã quy định.");
 
@@ -498,25 +514,50 @@ export function buildChartFrameSynthesisSystemPrompt(
 
 export function buildChartFrameSynthesisUserPrompt(
   centerInfo: ChartCenterInfo,
+  astrolabe: Astrolabe,
+  period: PeriodInfo,
 ): string {
   const lines: string[] = [];
-  lines.push("# Khung lá số");
+  lines.push("# Luận giải khung lá số");
   lines.push("");
-  lines.push("## Yếu tố");
-  lines.push(`- Năm sinh (Hoa Giáp): ${centerInfo.hoaGiapYear}`);
+
+  // Quy ước rút gọn
+  lines.push(COMPACT_LEGEND);
+  lines.push("");
+
+  lines.push("═══ YẾU TỐ KHUNG ═══");
+  lines.push(`Năm sinh (Hoa Giáp): ${centerInfo.hoaGiapYear}`);
   lines.push(
-    `- Âm Dương Giới Tính: ${centerInfo.amDuongGioiTinh}${centerInfo.amDuongNghichLy ? " — NGHỊCH LÝ (vận hành đảo chiều)" : " — THUẬN LÝ"}`,
+    `Âm Dương Giới Tính: ${centerInfo.amDuongGioiTinh}${centerInfo.amDuongNghichLy ? " — NGHỊCH LÝ (đảo chiều quy ước)" : " — THUẬN LÝ"}`,
   );
+  lines.push(`Mệnh nạp âm: ${centerInfo.menhNapAm} (hành ${centerInfo.menhNapAmElement})`);
+  lines.push(`Cục: ${centerInfo.cuc}`);
+  lines.push(`Quan hệ Mệnh-Cục: ${centerInfo.menhCucRelation}`);
   lines.push(
-    `- Mệnh nạp âm: ${centerInfo.menhNapAm} (hành ${centerInfo.menhNapAmElement})`,
+    `Thân: ${centerInfo.thanCuMenh ? "cư Mệnh (bản thể + hành trình đồng quy)" : `cư cung ${centerInfo.thanPalaceName ?? "?"} (chi ${centerInfo.bodyBranch}) — bản thể và hành trình tách hai vùng`}`,
   );
-  lines.push(`- Cục: ${centerInfo.cuc}`);
-  lines.push(`- Quan hệ Mệnh-Cục: ${centerInfo.menhCucRelation}`);
-  lines.push(
-    `- Thân: ${centerInfo.thanCuMenh ? "cư Mệnh (bản thể + hành trình đồng quy)" : `cư cung ${centerInfo.thanPalaceName ?? "?"} (chi ${centerInfo.bodyBranch}) — bản thể và hành trình tách hai vùng`}`,
-  );
-  lines.push(`- Mệnh chủ: ${centerInfo.menhChu}`);
-  lines.push(`- Thân chủ: ${centerInfo.thanChu}`);
+  lines.push(`Mệnh chủ: ${centerInfo.menhChu}`);
+  lines.push(`Thân chủ: ${centerInfo.thanChu}`);
+  lines.push("");
+
+  // Compact star map — để LLM nhìn được Mệnh chủ + Thân chủ ở vị trí nào, brightness ra sao
+  lines.push(buildCompactStarMap(astrolabe));
+  lines.push("");
+  lines.push(buildCompactPhiHoaOutMap(astrolabe, period));
+  lines.push("");
+
+  // Citation rules — chart-frame ít data hơn nhưng vẫn cần discipline
+  lines.push(CITATION_RULES);
+  lines.push("");
+  lines.push(buildCitationChecklist([
+    `Cite Mệnh nạp âm + Cục + quan hệ Mệnh-Cục`,
+    `Cite Mệnh chủ ${centerInfo.menhChu} (vị trí trong lá số nếu xuất hiện)`,
+    `Cite Thân chủ ${centerInfo.thanChu} (vị trí trong lá số nếu xuất hiện)`,
+    `Cite vị trí Thân ${centerInfo.thanCuMenh ? "(cư Mệnh)" : `(cư ${centerInfo.thanPalaceName})`}`,
+    `Cite Triệt/Tuần ở Mệnh hoặc cung tam hợp Mệnh nếu có`,
+  ]));
+  lines.push("");
+  lines.push(ANTI_FABRICATION);
   lines.push("");
   lines.push("---");
   lines.push("Hãy luận giải khung lá số theo OUTPUT FORMAT đã quy định.");
@@ -610,76 +651,84 @@ export function buildPeriodSynthesisSystemPrompt(
 
 export function buildPeriodSynthesisUserPrompt(
   pack: PeriodKnowledgePack,
+  astrolabe: Astrolabe,
+  period: PeriodInfo,
 ): string {
   const lines: string[] = [];
-  lines.push(`# ${PERIOD_KIND_LABEL[pack.kind]}: ${pack.label}`);
-  if (pack.ageRange) {
-    lines.push(`Tuổi: ${pack.ageRange[0]}-${pack.ageRange[1]}`);
-  }
+  lines.push(`# Luận giải ${PERIOD_KIND_LABEL[pack.kind]}: ${pack.label}`);
+  if (pack.ageRange) lines.push(`Tuổi: ${pack.ageRange[0]}-${pack.ageRange[1]}`);
   lines.push(`Năm tham chiếu: ${pack.refYear}`);
-  if (pack.periodStem) {
-    lines.push(`Thiên can giai đoạn: ${pack.periodStem}`);
-  }
+  if (pack.periodStem) lines.push(`Thiên can giai đoạn: ${pack.periodStem}`);
+  lines.push("");
+
+  // Quy ước rút gọn
+  lines.push(COMPACT_LEGEND);
   lines.push("");
 
   // Chart center context
   if (pack.chartCenter) {
-    lines.push("## Khung lá số (chart-level)");
-    lines.push(`- Năm sinh: ${pack.chartCenter.hoaGiapYear}`);
+    lines.push("═══ KHUNG LÁ SỐ ═══");
     lines.push(
-      `- Âm Dương: ${pack.chartCenter.amDuongGioiTinh}${pack.chartCenter.amDuongNghichLy ? " (nghịch lý)" : ""}`,
+      `Năm sinh ${pack.chartCenter.hoaGiapYear} · ${pack.chartCenter.amDuongGioiTinh}${pack.chartCenter.amDuongNghichLy ? "(nghịch)" : "(thuận)"} · Mệnh ${pack.chartCenter.menhNapAm}(${pack.chartCenter.menhNapAmElement}) · Cục ${pack.chartCenter.cuc} · ${pack.chartCenter.menhCucRelation}`,
     );
-    lines.push(
-      `- Mệnh nạp âm: ${pack.chartCenter.menhNapAm} (${pack.chartCenter.menhNapAmElement})`,
-    );
-    lines.push(`- Cục: ${pack.chartCenter.cuc} — ${pack.chartCenter.menhCucRelation}`);
-    lines.push(`- Mệnh chủ: ${pack.chartCenter.menhChu} · Thân chủ: ${pack.chartCenter.thanChu}`);
+    lines.push(`Mệnh chủ: ${pack.chartCenter.menhChu} · Thân chủ: ${pack.chartCenter.thanChu}`);
     lines.push("");
   }
 
-  // Period Mệnh
-  lines.push("## Mệnh giai đoạn");
-  if (pack.periodMingPalaceName && pack.periodMingBranch) {
-    const natalAtSamePosition = pack.shiftedPalaces.find(
-      (s) => s.branch === pack.periodMingBranch,
-    );
-    lines.push(
-      `- Cung Mệnh giai đoạn: ${pack.periodMingPalaceName} (chi ${pack.periodMingBranch})`,
-    );
-    if (natalAtSamePosition) {
-      lines.push(
-        `- Vị trí natal tại đây: ${natalAtSamePosition.natalName} → trong giai đoạn này khoác vai Mệnh`,
-      );
-    }
-  }
+  // Compact map natal
+  lines.push(buildCompactStarMap(astrolabe));
+  lines.push("");
+  lines.push(buildCompactPhiHoaOutMap(astrolabe, period));
   lines.push("");
 
-  // Palace shifts (chỉ liệt kê những cung shifted thực sự)
+  // Mệnh giai đoạn
+  if (pack.periodMingPalaceName && pack.periodMingBranch) {
+    lines.push(`═══ MỆNH GIAI ĐOẠN [${PERIOD_KIND_LABEL[pack.kind]}] ═══`);
+    const natalAtSame = pack.shiftedPalaces.find((s) => s.branch === pack.periodMingBranch);
+    lines.push(`Mệnh giai đoạn: [${pack.periodMingPalaceName}|${pack.periodMingBranch}]`);
+    if (natalAtSame) {
+      lines.push(`Vị trí natal tại đây: ${natalAtSame.natalName} → trong giai đoạn khoác vai Mệnh`);
+    }
+    lines.push("");
+  }
+
+  // Palace shifts compact
   const shiftedOnly = pack.shiftedPalaces.filter((s) => s.shifted);
   if (shiftedOnly.length > 0) {
-    lines.push("## Palace shifts (cung dịch chuyển)");
+    lines.push("═══ PALACE SHIFTS (cung dịch chuyển) ═══");
     shiftedOnly.forEach((s) => {
-      lines.push(`- Chi ${s.branch}: natal ${s.natalName} → giai đoạn ${s.periodName}`);
+      lines.push(`Chi ${s.branch}: natal ${s.natalName} → giai đoạn ${s.periodName}`);
     });
     lines.push("");
   }
 
   // Flying mutagens
   if (pack.flyingMutagens.length > 0) {
-    lines.push("## 4 Hóa phi tinh giai đoạn");
+    lines.push(`═══ 4 HÓA PHI TINH ${PERIOD_KIND_LABEL[pack.kind].toUpperCase()} ═══`);
     pack.flyingMutagens.forEach((m) => {
-      const target = m.periodPalaceName
-        ? `${m.periodPalaceName} (chi ${m.branch})`
-        : "(không hiện trên lá số)";
+      const target = m.periodPalaceName ? `[${m.periodPalaceName}|${m.branch}]` : "(không hiện)";
       const natal = m.natalPalaceName && m.natalPalaceName !== m.periodPalaceName
-        ? ` [vị trí natal: ${m.natalPalaceName}]`
+        ? ` [natal: ${m.natalPalaceName}]`
         : "";
-      lines.push(`- Hóa ${m.key} → ${m.starName} → đáp xuống ${target}${natal}`);
+      lines.push(`Hóa ${m.key} → ${m.starName} → đáp xuống ${target}${natal}`);
     });
     lines.push("");
   }
 
+  // Citation rules
+  lines.push(CITATION_RULES);
+  lines.push("");
+  lines.push(buildCitationChecklist([
+    `Cite Mệnh giai đoạn ${pack.periodMingPalaceName ?? "?"}`,
+    `Cite vị trí natal tại đó (cung gì khoác vai Mệnh giai đoạn)`,
+    `4/4 mũi tên Hóa phi tinh giai đoạn — kèm vị trí đáp + sao mang Hóa`,
+    `Cite ít nhất 3 cung shifted quan trọng (Mệnh + 2 cung khác)`,
+    `Cite các sao chính tinh tại các vùng đáp Hóa giai đoạn`,
+  ]));
+  lines.push("");
+  lines.push(ANTI_FABRICATION);
+  lines.push("");
   lines.push("---");
-  lines.push("Hãy luận giải giai đoạn theo OUTPUT FORMAT đã quy định.");
+  lines.push(`Hãy luận giải ${PERIOD_KIND_LABEL[pack.kind].toLowerCase()} theo OUTPUT FORMAT đã quy định.`);
   return lines.join("\n");
 }
