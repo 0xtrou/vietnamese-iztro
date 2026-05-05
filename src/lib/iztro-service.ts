@@ -393,6 +393,55 @@ export function resolveSelfMutagensWithStars(
   return result;
 }
 
+/**
+ * "Phi hóa đi ra" của cung — 4 mũi tên từ can cung tới các sao tứ hóa,
+ * mỗi mũi tên báo cáo: cung đích + có phải tự hóa (sao đó nằm trong cung này) không.
+ *
+ * Mỗi cung có đúng 4 mũi tên: Lộc / Quyền / Khoa / Kỵ.
+ */
+export interface OutgoingMutagen {
+  key: MutagenKey;
+  starName: string;
+  isSelf: boolean;       // target star nằm trong CHÍNH cung này (tự hóa)
+  targetBranch?: string;
+  targetPalace?: string; // tên cung đích (theo period palace names nếu có)
+}
+
+export function resolveOutgoingPhiHoa(
+  astrolabe: Astrolabe,
+  palace: Palace,
+  periodPalaceNamesByBranchIndex?: string[],
+): OutgoingMutagen[] {
+  const stem = palace.heavenlyStem;
+  const mapping = STEM_TO_MUTAGEN_STARS[stem];
+  if (!mapping) return [];
+
+  return MUTAGEN_ORDER.map((key) => {
+    const starName = mapping[key];
+    // Tìm cung chứa sao đích
+    const target = astrolabe.palaces.find((p) =>
+      p.majorStars.some((s: { name: string }) => s.name === starName) ||
+      p.minorStars.some((s: { name: string }) => s.name === starName),
+    );
+    if (!target) {
+      // Sao không có trên lá số (hiếm — vd Tả Phụ/Hữu Bật/Văn Xương khi không hiển thị)
+      return { key, starName, isSelf: false };
+    }
+    if (target.earthlyBranch === palace.earthlyBranch) {
+      return { key, starName, isSelf: true };
+    }
+    const targetIdx = branchIndex(target.earthlyBranch);
+    const palaceName = periodPalaceNamesByBranchIndex?.[targetIdx] || target.name;
+    return {
+      key,
+      starName,
+      isSelf: false,
+      targetBranch: target.earthlyBranch,
+      targetPalace: palaceName,
+    };
+  });
+}
+
 export const TU_HOA_LABELS: Record<MutagenKey, string> = {
   loc: "Tự Hóa Lộc",
   quyen: "Tự Hóa Quyền",

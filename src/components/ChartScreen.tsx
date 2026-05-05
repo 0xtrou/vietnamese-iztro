@@ -19,6 +19,7 @@ import {
   getPalaceRings,
   resolveTrietTuanPairs,
   resolveSelfMutagensWithStars,
+  resolveOutgoingPhiHoa,
 } from "@/lib/iztro-service";
 import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
 import { AppHeader } from "./AppHeader";
@@ -234,46 +235,48 @@ export function ChartScreen({ astrolabe, input, onPalaceClick, onOverview, onBac
                       </div>
                     );
                   })()}
-                  {phiHoaHere.length > 0 && (
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 4 }}>
-                      {phiHoaHere.map((ph, i) => (
-                        <span
-                          key={i}
-                          style={{
-                            fontFamily: "var(--sans)", fontSize: 9, letterSpacing: 0.5,
-                            padding: "2px 6px", background: MUTAGEN_COLORS[ph.key],
-                            color: "white", borderRadius: 2,
-                          }}
-                          title={`${PHI_HOA_LABELS[ph.key]} -> ${ph.starName}`}
-                        >
-                          {MUTAGEN_LABELS[ph.key]} {ph.starName.slice(0, 2)}
-                        </span>
-                      ))}
-                    </div>
-                  )}
                   {(() => {
-                    const tuHoa = resolveSelfMutagensWithStars(palace);
-                    if (tuHoa.length === 0) return null;
+                    const outgoing = resolveOutgoingPhiHoa(astrolabe, palace, period.palaceNamesByBranchIndex);
+                    if (outgoing.length === 0) return null;
                     return (
-                      <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 4 }}>
-                        {tuHoa.map((th, i) => (
-                          <span
-                            key={i}
-                            style={{
-                              fontFamily: "var(--sans)", fontSize: 9, letterSpacing: 0.5,
-                              padding: "1px 5px", background: "transparent",
-                              color: MUTAGEN_COLORS[th.key],
-                              border: `1px dashed ${MUTAGEN_COLORS[th.key]}`,
-                              borderRadius: 2,
-                            }}
-                            title={`${TU_HOA_LABELS[th.key]} — ${th.starName} (theo can cung ${palace.heavenlyStem}). ${TU_HOA_MEANINGS[th.key]}`}
+                      <div style={{ marginBottom: 4, fontFamily: "var(--sans)", fontSize: 10, lineHeight: 1.4 }}>
+                        {outgoing.map((m) => (
+                          <div
+                            key={m.key}
+                            title={
+                              m.isSelf
+                                ? `Tự hóa ${MUTAGEN_LABELS[m.key]} — sao ${m.starName} (theo can ${palace.heavenlyStem})`
+                                : `Hóa ${MUTAGEN_LABELS[m.key]} → ${m.starName} tại cung ${m.targetPalace} (${m.targetBranch})`
+                            }
+                            style={{ color: MUTAGEN_COLORS[m.key], whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}
                           >
-                            ⟳{MUTAGEN_LABELS[th.key]} {th.starName.slice(0, 2)}
-                          </span>
+                            <strong>{MUTAGEN_LABELS[m.key]}</strong>
+                            {m.isSelf
+                              ? <span style={{ color: "var(--ink-3)" }}> tự hóa</span>
+                              : <span style={{ color: "var(--ink-3)" }}> → {m.targetPalace}</span>
+                            }
+                          </div>
                         ))}
                       </div>
                     );
                   })()}
+                  {phiHoaHere.length > 0 && (
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 3, marginBottom: 4 }}>
+                      {phiHoaHere.map((ph, i) => (
+                        <span
+                          key={i}
+                          style={{
+                            fontFamily: "var(--sans)", fontSize: 8, letterSpacing: 0.3,
+                            padding: "1px 4px", background: MUTAGEN_COLORS[ph.key],
+                            color: "white", borderRadius: 2,
+                          }}
+                          title={`Phi hóa giai đoạn: ${PHI_HOA_LABELS[ph.key]} → ${ph.starName} (đáp xuống cung này)`}
+                        >
+                          ↓{MUTAGEN_LABELS[ph.key]} {ph.starName.slice(0, 2)}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                   {palace.decadal?.range && (
                     <div style={{ fontSize: 10, color: "var(--ink-3)", fontFamily: "var(--sans)" }}>
                       {(palace.decadal.range as [number, number])[0]}-{(palace.decadal.range as [number, number])[1]}t

@@ -6,7 +6,7 @@
  * exports the key shape + version so client + server agree on key format.
  */
 
-const PROMPT_VERSION = "p3.3-trungchau"; // Bump khi thay đổi system prompts → DB cache rows tự bị bỏ qua (key gồm version)
+const PROMPT_VERSION = "p3.4-thuanviet"; // bumped: stricter VN-only rule + cover all phụ tinh — invalidate old cache
 
 export interface CacheKeyParts {
   chartId: string;
