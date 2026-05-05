@@ -193,16 +193,11 @@ export function OverviewScreen({
           gap: 24px;
           align-items: start;
         }
-        :global(.overview-screen-sidebar) {
-          position: sticky;
-          top: 16px;
-        }
         @media (max-width: 1024px) {
           :global(.overview-screen-grid) {
             grid-template-columns: 1fr !important;
           }
           :global(.overview-screen-sidebar) {
-            position: static !important;
             order: -1;
           }
         }
@@ -237,14 +232,15 @@ function FrameLayerControls({
         background: "var(--paper-deep)",
         border: "1px solid var(--rule)",
         borderRadius: 10,
-        padding: "12px 14px",
+        padding: "14px 16px",
         marginBottom: 18,
         display: "flex",
         flexDirection: "column",
-        gap: 10,
+        gap: 16,
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+      {/* Khung group */}
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <span
           style={{
             fontSize: 10,
@@ -254,11 +250,11 @@ function FrameLayerControls({
             fontWeight: 600,
           }}
         >
-          Khung
+          Khung diễn giải
         </span>
         <div
           style={{
-            display: "inline-flex",
+            display: "flex",
             background: "var(--paper)",
             border: "1px solid var(--rule)",
             borderRadius: 999,
@@ -271,11 +267,12 @@ function FrameLayerControls({
               key={f}
               onClick={() => onFrame(f)}
               style={{
+                flex: 1,
                 background: frame === f ? "var(--accent)" : "transparent",
                 color: frame === f ? "var(--paper)" : "var(--ink-soft)",
                 border: "none",
                 borderRadius: 999,
-                padding: "5px 14px",
+                padding: "6px 10px",
                 fontSize: 12,
                 fontWeight: frame === f ? 600 : 500,
                 cursor: "pointer",
@@ -286,11 +283,21 @@ function FrameLayerControls({
             </button>
           ))}
         </div>
-        <span style={{ fontSize: 12, color: "var(--ink-soft)", flex: 1 }}>
-          {frameRow?.description ?? ""}
-        </span>
+        {frameRow?.description && (
+          <span
+            style={{
+              fontSize: 12,
+              color: "var(--ink-soft)",
+              lineHeight: 1.5,
+            }}
+          >
+            {frameRow.description}
+          </span>
+        )}
       </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+
+      {/* Tầng group */}
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <span
           style={{
             fontSize: 10,
@@ -300,14 +307,15 @@ function FrameLayerControls({
             fontWeight: 600,
           }}
         >
-          Tầng
+          Tầng đọc
         </span>
         <div
           style={{
-            display: "inline-flex",
+            display: "flex",
+            flexDirection: "column",
             background: "var(--paper)",
             border: "1px solid var(--rule)",
-            borderRadius: 999,
+            borderRadius: 8,
             padding: 2,
             gap: 2,
           }}
@@ -320,28 +328,29 @@ function FrameLayerControls({
                 background: layer === l ? "var(--ink)" : "transparent",
                 color: layer === l ? "var(--paper)" : "var(--ink-soft)",
                 border: "none",
-                borderRadius: 999,
-                padding: "5px 12px",
+                borderRadius: 6,
+                padding: "7px 10px",
                 fontSize: 12,
                 fontWeight: layer === l ? 600 : 500,
                 cursor: "pointer",
                 fontFamily: "inherit",
+                textAlign: "left",
               }}
             >
               {index.layerFrameByCombo.get(`${frame}|${l}`)?.vi_label ?? l}
             </button>
           ))}
         </div>
-      </div>
-      <div
-        style={{
-          fontSize: 12,
-          color: "var(--ink-faint)",
-          fontStyle: "italic",
-          lineHeight: 1.5,
-        }}
-      >
-        {layerRow?.description ?? ""}
+        <div
+          style={{
+            fontSize: 12,
+            color: "var(--ink-faint)",
+            fontStyle: "italic",
+            lineHeight: 1.5,
+          }}
+        >
+          {layerRow?.description ?? ""}
+        </div>
       </div>
     </div>
   );
