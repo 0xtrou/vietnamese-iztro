@@ -177,11 +177,16 @@ export function buildChartCenterInfo(
 ): ChartCenterInfo | null {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const a = astrolabe as any;
-  // rawDates.chineseDate là structured object; astrolabe.chineseDate top-level là string
-  const yearly = a.rawDates?.chineseDate?.yearly as [string, string] | undefined;
-  if (!yearly) return null;
-
-  const [yearStem, yearBranch] = yearly;
+  // iztro vi-VN: chineseDate (top-level) là string "Bính Tý - Đinh Dậu - Tân Dậu - Mậu Tý".
+  // rawDates.chineseDate.yearly trả Chinese chars (`["丙","子"]`) — không dùng được trực tiếp với
+  // bảng nạp âm Hán-Việt. Parse string formatted thay vào.
+  const formatted = String(a.chineseDate ?? "");
+  const yearChunk = formatted.split(/\s*[-—–]\s*/)[0]?.trim();
+  if (!yearChunk) return null;
+  const tokens = yearChunk.split(/\s+/).filter(Boolean);
+  if (tokens.length < 2) return null;
+  const yearStem = tokens[0];
+  const yearBranch = tokens[1];
   const hoaGiapKey = `${yearStem}${yearBranch}`;
   const naYin = NAYIN_TABLE[hoaGiapKey];
   if (!naYin) return null;
