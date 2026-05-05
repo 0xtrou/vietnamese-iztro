@@ -22,6 +22,12 @@ export function adminClient(): SupabaseClient {
   }
   _admin = createSupabaseClient(url, key, {
     auth: { autoRefreshToken: false, persistSession: false },
+    global: {
+      // Tránh Next.js auto-cache fetch responses ở .next/cache/fetch-cache/.
+      // supabase-js dùng fetch() nội bộ; nếu không pass `cache: "no-store"`,
+      // Next.js sẽ cache snapshot DB cũ và mọi update sau đó không tới user.
+      fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }),
+    },
   });
   return _admin;
 }
