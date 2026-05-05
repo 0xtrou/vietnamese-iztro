@@ -418,13 +418,15 @@ export function resolveOutgoingPhiHoa(
 
   return MUTAGEN_ORDER.map((key) => {
     const starName = mapping[key];
-    // Tìm cung chứa sao đích
+    // Tìm cung chứa sao đích — search MAJOR + MINOR + ADJECTIVE để bao được
+    // Tả Phụ/Hữu Bật/Văn Xương/Văn Khúc (iztro xếp ở adjectiveStars trong vi-VN)
     const target = astrolabe.palaces.find((p) =>
       p.majorStars.some((s: { name: string }) => s.name === starName) ||
-      p.minorStars.some((s: { name: string }) => s.name === starName),
+      p.minorStars.some((s: { name: string }) => s.name === starName) ||
+      p.adjectiveStars.some((s: { name: string }) => s.name === starName),
     );
     if (!target) {
-      // Sao không có trên lá số (hiếm — vd Tả Phụ/Hữu Bật/Văn Xương khi không hiển thị)
+      // Sao không xuất hiện trên lá số (rất hiếm — chỉ khi iztro filter mất)
       return { key, starName, isSelf: false };
     }
     if (target.earthlyBranch === palace.earthlyBranch) {

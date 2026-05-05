@@ -240,23 +240,35 @@ export function ChartScreen({ astrolabe, input, onPalaceClick, onOverview, onBac
                     if (outgoing.length === 0) return null;
                     return (
                       <div style={{ marginBottom: 4, fontFamily: "var(--sans)", fontSize: 10, lineHeight: 1.4 }}>
-                        {outgoing.map((m) => (
-                          <div
-                            key={m.key}
-                            title={
-                              m.isSelf
-                                ? `Tự hóa ${MUTAGEN_LABELS[m.key]} — sao ${m.starName} (theo can ${palace.heavenlyStem})`
-                                : `Hóa ${MUTAGEN_LABELS[m.key]} → ${m.starName} tại cung ${m.targetPalace} (${m.targetBranch})`
-                            }
-                            style={{ color: MUTAGEN_COLORS[m.key], whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}
-                          >
-                            <strong>{MUTAGEN_LABELS[m.key]}</strong>
-                            {m.isSelf
-                              ? <span style={{ color: "var(--ink-3)" }}> tự hóa</span>
-                              : <span style={{ color: "var(--ink-3)" }}> → {m.targetPalace}</span>
-                            }
-                          </div>
-                        ))}
+                        {outgoing.map((m) => {
+                          const label = m.isSelf
+                            ? "tự hóa"
+                            : m.targetPalace
+                              ? `→ ${m.targetPalace}`
+                              : "(không hiện)";
+                          const tooltip = m.isSelf
+                            ? `Tự hóa ${MUTAGEN_LABELS[m.key]} — ${m.starName} (theo can ${palace.heavenlyStem})`
+                            : m.targetPalace
+                              ? `Hóa ${MUTAGEN_LABELS[m.key]} → ${m.starName} tại cung ${m.targetPalace} (${m.targetBranch})`
+                              : `Sao ${m.starName} không hiện trên lá số`;
+                          return (
+                            <div
+                              key={m.key}
+                              title={tooltip}
+                              style={{ color: MUTAGEN_COLORS[m.key], whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}
+                            >
+                              <strong>{MUTAGEN_LABELS[m.key]}</strong>
+                              <span style={{
+                                color: m.isSelf ? MUTAGEN_COLORS[m.key] : "var(--ink-3)",
+                                fontStyle: m.isSelf ? "italic" : "normal",
+                                fontWeight: m.isSelf ? 600 : 400,
+                                opacity: !m.targetPalace && !m.isSelf ? 0.5 : 1,
+                              }}>
+                                {" "}{label}
+                              </span>
+                            </div>
+                          );
+                        })}
                       </div>
                     );
                   })()}
