@@ -20,6 +20,8 @@ import {
   resolveTrietTuanPairs,
   resolveSelfMutagensWithStars,
   resolveOutgoingPhiHoa,
+  mutagenToKey,
+  type MutagenKey,
 } from "@/lib/iztro-service";
 import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
@@ -168,6 +170,31 @@ export function ChartScreen({ astrolabe, input, onPalaceClick, onOverview, onBac
                       )}
                     </div>
                   ))}
+                  {/* Tứ Hóa nội cung — Hóa Lộc/Quyền/Khoa/Kỵ như sao riêng biệt */}
+                  {(() => {
+                    const natalHoa: Array<{ key: MutagenKey; carrier: string }> = [];
+                    [...palace.majorStars, ...palace.minorStars].forEach((s) => {
+                      const m = (s as { mutagen?: string }).mutagen;
+                      const key = m ? mutagenToKey(m) : null;
+                      if (key) natalHoa.push({ key, carrier: String(s.name) });
+                    });
+                    return natalHoa.map((h, i) => (
+                      <div
+                        key={`hoa-${i}`}
+                        style={{
+                          fontSize: 11,
+                          color: MUTAGEN_COLORS[h.key],
+                          fontWeight: 600,
+                          lineHeight: 1.35,
+                        }}
+                      >
+                        Hóa {MUTAGEN_LABELS[h.key]}
+                        <span style={{ fontSize: 10, color: "var(--ink-3)", fontWeight: 400, marginLeft: 4 }}>
+                          · {h.carrier}
+                        </span>
+                      </div>
+                    ));
+                  })()}
                   {(() => {
                     const rings = getPalaceRings(palace);
                     const ringStarSet = new Set([rings.suiqian12, rings.jiangqian12, rings.boshi12, rings.changsheng12].filter(Boolean));

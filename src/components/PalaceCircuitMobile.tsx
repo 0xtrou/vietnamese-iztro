@@ -573,6 +573,58 @@ export default function PalaceCircuitMobile({
                 ))}
               </Section>
             )}
+            {(() => {
+              const natalHoa = [...pack.stars.major, ...pack.stars.minor]
+                .filter((s) => s.natalMutagen)
+                .map((s) => ({ key: s.natalMutagen as MutagenKey, carrier: s.name }));
+              if (natalHoa.length === 0) return null;
+              return (
+                <Section title={`Tứ Hóa nội cung (${natalHoa.length})`}>
+                  {natalHoa.map((h, i) => {
+                    const mutagenInfo =
+                      pack.phiHoaOut.find((o) => o.key === h.key)?.mutagenInfo
+                      ?? pack.phiHoaIn.find((p) => p.key === h.key)?.mutagenInfo
+                      ?? null;
+                    return (
+                      <div
+                        key={i}
+                        style={{
+                          padding: "10px 0",
+                          borderBottom: "1px dashed var(--rule-soft)",
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: 4,
+                        }}
+                      >
+                        <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
+                          <span
+                            style={{
+                              fontSize: 16,
+                              fontWeight: 600,
+                              color: MUTAGEN_COLORS[h.key],
+                              fontFamily: "var(--serif)",
+                            }}
+                          >
+                            Hóa {MUTAGEN_LABELS[h.key]}
+                          </span>
+                          <span style={{ fontSize: 12, color: "var(--ink-faint)" }}>
+                            gắn vào{" "}
+                            <span style={{ color: starColor(h.carrier), fontWeight: 500 }}>
+                              {h.carrier}
+                            </span>
+                          </span>
+                        </div>
+                        {mutagenInfo && (
+                          <div style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.6 }}>
+                            {mutagenInfo.description}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </Section>
+              );
+            })()}
             {pack.stars.major.length === 0 &&
               pack.stars.minor.length === 0 &&
               pack.stars.adjective.length === 0 &&
