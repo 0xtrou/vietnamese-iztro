@@ -18,7 +18,7 @@ import {
   TIME_BRANCHES,
   getPalaceRings,
   resolveTrietTuanPairs,
-  resolveSelfMutagens,
+  resolveSelfMutagensWithStars,
 } from "@/lib/iztro-service";
 import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
 import { AppHeader } from "./AppHeader";
@@ -252,23 +252,23 @@ export function ChartScreen({ astrolabe, input, onPalaceClick, onOverview, onBac
                     </div>
                   )}
                   {(() => {
-                    const tuHoa = resolveSelfMutagens(palace);
+                    const tuHoa = resolveSelfMutagensWithStars(palace);
                     if (tuHoa.length === 0) return null;
                     return (
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 4 }}>
-                        {tuHoa.map((key) => (
+                        {tuHoa.map((th, i) => (
                           <span
-                            key={key}
+                            key={i}
                             style={{
                               fontFamily: "var(--sans)", fontSize: 9, letterSpacing: 0.5,
                               padding: "1px 5px", background: "transparent",
-                              color: MUTAGEN_COLORS[key],
-                              border: `1px dashed ${MUTAGEN_COLORS[key]}`,
+                              color: MUTAGEN_COLORS[th.key],
+                              border: `1px dashed ${MUTAGEN_COLORS[th.key]}`,
                               borderRadius: 2,
                             }}
-                            title={`${TU_HOA_LABELS[key]} — ${TU_HOA_MEANINGS[key]}`}
+                            title={`${TU_HOA_LABELS[th.key]} — ${th.starName} (theo can cung ${palace.heavenlyStem}). ${TU_HOA_MEANINGS[th.key]}`}
                           >
-                            tự {MUTAGEN_LABELS[key]}
+                            ⟳{MUTAGEN_LABELS[th.key]} {th.starName.slice(0, 2)}
                           </span>
                         ))}
                       </div>

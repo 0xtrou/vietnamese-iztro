@@ -350,6 +350,49 @@ export function resolveSelfMutagens(palace: Palace): MutagenKey[] {
   return result;
 }
 
+/**
+ * Mapping thiên can → 4 sao tứ hóa (Lộc/Quyền/Khoa/Kỵ).
+ * Dùng để xác định chính xác sao nào trong cung được "tự hóa" theo can của cung đó.
+ * Phái Trung Châu / Vương Đình Chi standard.
+ */
+const STEM_TO_MUTAGEN_STARS: Record<string, Record<MutagenKey, string>> = {
+  "Giáp": { loc: "Liêm Trinh", quyen: "Phá Quân", khoa: "Vũ Khúc", ki: "Thái Dương" },
+  "Ất":   { loc: "Thiên Cơ",   quyen: "Thiên Lương", khoa: "Tử Vi",     ki: "Thái Âm" },
+  "Bính": { loc: "Thiên Đồng", quyen: "Thiên Cơ",   khoa: "Văn Xương", ki: "Liêm Trinh" },
+  "Đinh": { loc: "Thái Âm",    quyen: "Thiên Đồng", khoa: "Thiên Cơ",  ki: "Cự Môn" },
+  "Mậu":  { loc: "Tham Lang",  quyen: "Thái Âm",    khoa: "Hữu Bật",   ki: "Thiên Cơ" },
+  "Kỷ":   { loc: "Vũ Khúc",    quyen: "Tham Lang",  khoa: "Thiên Lương", ki: "Văn Khúc" },
+  "Canh": { loc: "Thái Dương", quyen: "Vũ Khúc",    khoa: "Thiên Phủ", ki: "Thiên Đồng" },
+  "Tân":  { loc: "Cự Môn",     quyen: "Thái Dương", khoa: "Văn Khúc",  ki: "Văn Xương" },
+  "Nhâm": { loc: "Thiên Lương", quyen: "Tử Vi",     khoa: "Tả Phụ",    ki: "Vũ Khúc" },
+  "Quý":  { loc: "Phá Quân",   quyen: "Cự Môn",     khoa: "Thái Âm",   ki: "Tham Lang" },
+};
+
+/**
+ * Tự hóa với tên sao cụ thể. Trả về mảng { key, starName } cho từng sao trong cung
+ * được tự hóa theo can của cung đó.
+ */
+export function resolveSelfMutagensWithStars(
+  palace: Palace,
+): Array<{ key: MutagenKey; starName: string }> {
+  const stem = palace.heavenlyStem;
+  const mapping = STEM_TO_MUTAGEN_STARS[stem];
+  if (!mapping) return [];
+
+  const palaceStarNames = new Set<string>();
+  palace.majorStars.forEach((s: { name: string }) => palaceStarNames.add(s.name));
+  palace.minorStars.forEach((s: { name: string }) => palaceStarNames.add(s.name));
+
+  const result: Array<{ key: MutagenKey; starName: string }> = [];
+  MUTAGEN_ORDER.forEach((key) => {
+    const star = mapping[key];
+    if (palaceStarNames.has(star)) {
+      result.push({ key, starName: star });
+    }
+  });
+  return result;
+}
+
 export const TU_HOA_LABELS: Record<MutagenKey, string> = {
   loc: "Tự Hóa Lộc",
   quyen: "Tự Hóa Quyền",
