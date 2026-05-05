@@ -13,13 +13,14 @@ import type {
   MutagenRow,
   BrightnessRow,
   BranchRelationRow,
-  PalaceMutagenRow,
+  PhiHoaEmitRow,
+  PhiHoaReceiveRow,
   FrameRow,
   LayerFrameRow,
 } from "@/lib/interpretation/knowledge-types";
 
 /** Bump khi shape table thay đổi (kèm migration). */
-export const KNOWLEDGE_VERSION = "k2"; // k2: thêm tuvi_frames + tuvi_layer_frames
+export const KNOWLEDGE_VERSION = "k3"; // k3: tuvi_phi_hoa_emit/receive directed (source × target × mutagen)
 
 interface CacheEntry {
   dump: KnowledgeDump;
@@ -42,8 +43,8 @@ export async function loadKnowledgeDump(): Promise<KnowledgeDump> {
     sb.from("tuvi_mutagens").select("key, vi_label, description, outgoing_meaning, self_meaning, landing_meaning, light_side, shadow_side"),
     sb.from("tuvi_brightness").select("key, vi_label, energy_level, description, meaning"),
     sb.from("tuvi_branch_relations").select("branch, archetype, tendencies, ngu_hanh, yang_yin, season, nhi_hop_partner, nhi_hop_meaning, luc_xung_partner, luc_xung_meaning, luc_hai_partner, luc_hai_meaning"),
-    sb.from("tuvi_palace_mutagen_emit").select("palace_name, mutagen_key, meaning"),
-    sb.from("tuvi_palace_mutagen_receive").select("palace_name, mutagen_key, meaning"),
+    sb.from("tuvi_phi_hoa_emit").select("source_palace, target_palace, mutagen_key, meaning"),
+    sb.from("tuvi_phi_hoa_receive").select("target_palace, source_palace, mutagen_key, meaning"),
     sb.from("tuvi_frames").select("key, vi_label, description"),
     sb.from("tuvi_layer_frames").select("frame_key, layer_key, vi_label, description"),
   ]);
@@ -53,8 +54,8 @@ export async function loadKnowledgeDump(): Promise<KnowledgeDump> {
   if (mutagens.error) throw new Error(`tuvi_mutagens: ${mutagens.error.message}`);
   if (brightness.error) throw new Error(`tuvi_brightness: ${brightness.error.message}`);
   if (branchRel.error) throw new Error(`tuvi_branch_relations: ${branchRel.error.message}`);
-  if (emit.error) throw new Error(`tuvi_palace_mutagen_emit: ${emit.error.message}`);
-  if (receive.error) throw new Error(`tuvi_palace_mutagen_receive: ${receive.error.message}`);
+  if (emit.error) throw new Error(`tuvi_phi_hoa_emit: ${emit.error.message}`);
+  if (receive.error) throw new Error(`tuvi_phi_hoa_receive: ${receive.error.message}`);
   if (frames.error) throw new Error(`tuvi_frames: ${frames.error.message}`);
   if (layerFrames.error) throw new Error(`tuvi_layer_frames: ${layerFrames.error.message}`);
 
@@ -65,8 +66,8 @@ export async function loadKnowledgeDump(): Promise<KnowledgeDump> {
     mutagens: (mutagens.data ?? []) as MutagenRow[],
     brightness: (brightness.data ?? []) as BrightnessRow[],
     branchRelations: (branchRel.data ?? []) as BranchRelationRow[],
-    palaceMutagenEmit: (emit.data ?? []) as PalaceMutagenRow[],
-    palaceMutagenReceive: (receive.data ?? []) as PalaceMutagenRow[],
+    phiHoaEmit: (emit.data ?? []) as PhiHoaEmitRow[],
+    phiHoaReceive: (receive.data ?? []) as PhiHoaReceiveRow[],
     frames: (frames.data ?? []) as FrameRow[],
     layerFrames: (layerFrames.data ?? []) as LayerFrameRow[],
   };

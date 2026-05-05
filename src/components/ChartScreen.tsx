@@ -283,6 +283,18 @@ export function ChartScreen({ astrolabe, input, chartId, onPalaceClick, onOvervi
                               ))}
                             </div>
                           )}
+                          {extras.extraStars.length > 0 && (
+                            <div style={{ marginBottom: 2, lineHeight: 1.5 }}>
+                              {extras.extraStars.map((s, i) => (
+                                <span key={i}>
+                                  {i > 0 && <span style={{ color: "var(--ink-3)" }}> · </span>}
+                                  <span style={{ color: fadedStarColor(s.name), fontWeight: 500 }}>
+                                    {s.name}
+                                  </span>
+                                </span>
+                              ))}
+                            </div>
+                          )}
                           {extras.suiqianStar && (
                             <span style={{ marginRight: 6 }}>
                               Lưu <span style={{ color: fadedStarColor(extras.suiqianStar) }}>{extras.suiqianStar}</span>

@@ -73,6 +73,21 @@ export interface PalaceMutagenRow {
   meaning: string;
 }
 
+/** Directed phi hóa: source × target × mutagen — 576 rows mỗi bảng. */
+export interface PhiHoaEmitRow {
+  source_palace: string;
+  target_palace: string;
+  mutagen_key: MutagenKey;
+  meaning: string;
+}
+
+export interface PhiHoaReceiveRow {
+  target_palace: string;
+  source_palace: string;
+  mutagen_key: MutagenKey;
+  meaning: string;
+}
+
 export type FrameKey = "nature" | "lesson";
 export type LayerKey = "truyenthong" | "tamly" | "tamlinh";
 
@@ -99,8 +114,9 @@ export interface KnowledgeDump {
   mutagens: MutagenRow[];
   brightness: BrightnessRow[];
   branchRelations: BranchRelationRow[];
-  palaceMutagenEmit: PalaceMutagenRow[];
-  palaceMutagenReceive: PalaceMutagenRow[];
+  /** Directed: source × target × mutagen. */
+  phiHoaEmit: PhiHoaEmitRow[];
+  phiHoaReceive: PhiHoaReceiveRow[];
   frames: FrameRow[];
   layerFrames: LayerFrameRow[];
   /** Schema version — bump khi migration thay đổi shape. */
@@ -116,8 +132,9 @@ export interface KnowledgeIndex {
   mutagenByKey: Map<MutagenKey, MutagenRow>;
   brightnessByKey: Map<string, BrightnessRow>;
   branchByName: Map<string, BranchRelationRow>;
-  emitByPalaceMutagen: Map<string, string>;    // key: `${palace}|${mutagen}` → meaning
-  receiveByPalaceMutagen: Map<string, string>; // same shape
+  /** Directed lookup. key: `${source}|${target}|${mutagen}` → meaning. */
+  emitDirected: Map<string, string>;
+  receiveDirected: Map<string, string>;
   frameByKey: Map<FrameKey, FrameRow>;
   layerFrameByCombo: Map<string, LayerFrameRow>; // key: `${frame}|${layer}`
 }
@@ -129,11 +146,17 @@ export function buildKnowledgeIndex(dump: KnowledgeDump): KnowledgeIndex {
     mutagenByKey: new Map(dump.mutagens.map((m) => [m.key, m])),
     brightnessByKey: new Map(dump.brightness.map((b) => [b.key, b])),
     branchByName: new Map(dump.branchRelations.map((b) => [b.branch, b])),
-    emitByPalaceMutagen: new Map(
-      dump.palaceMutagenEmit.map((r) => [`${r.palace_name}|${r.mutagen_key}`, r.meaning]),
+    emitDirected: new Map(
+      dump.phiHoaEmit.map((r) => [
+        `${r.source_palace}|${r.target_palace}|${r.mutagen_key}`,
+        r.meaning,
+      ]),
     ),
-    receiveByPalaceMutagen: new Map(
-      dump.palaceMutagenReceive.map((r) => [`${r.palace_name}|${r.mutagen_key}`, r.meaning]),
+    receiveDirected: new Map(
+      dump.phiHoaReceive.map((r) => [
+        `${r.target_palace}|${r.source_palace}|${r.mutagen_key}`,
+        r.meaning,
+      ]),
     ),
     frameByKey: new Map(dump.frames.map((f) => [f.key, f])),
     layerFrameByCombo: new Map(

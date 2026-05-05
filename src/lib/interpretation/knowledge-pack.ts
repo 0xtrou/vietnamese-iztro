@@ -268,15 +268,16 @@ export function buildPalaceKnowledgePack({
     const mutagenInfo = index.mutagenByKey.get(o.key) ?? null;
     let emitMeaning: string | null = null;
     let selfMeaning: string | null = null;
+    // Directed lookup: source × target × mutagen.
+    // Self-emit: target = source palace name.
+    const targetForLookup = o.isSelf
+      ? palaceNameInScope
+      : (o.targetPalace ?? "");
+    const emitKey = `${palaceNameInScope}|${targetForLookup}|${o.key}`;
+    emitMeaning = index.emitDirected.get(emitKey) ?? null;
     if (o.isSelf) {
-      // Tự hóa — dùng self_meaning chung từ mutagens
+      // Tự hóa fallback — generic self_meaning từ mutagens
       selfMeaning = mutagenInfo?.self_meaning ?? null;
-      // Cũng có thể emit về chính cung (palace_mutagen_emit khi target = self)
-      const emitKey = `${palaceNameInScope}|${o.key}`;
-      emitMeaning = index.emitByPalaceMutagen.get(emitKey) ?? null;
-    } else {
-      const emitKey = `${palaceNameInScope}|${o.key}`;
-      emitMeaning = index.emitByPalaceMutagen.get(emitKey) ?? null;
     }
     return {
       key: o.key,
@@ -300,8 +301,9 @@ export function buildPalaceKnowledgePack({
     .filter((l) => l.branch === branch)
     .forEach((l) => {
       const mutagenInfo = index.mutagenByKey.get(l.key) ?? null;
-      const receiveKey = `${palaceNameInScope}|${l.key}`;
-      const receiveMeaning = index.receiveByPalaceMutagen.get(receiveKey) ?? null;
+      // Landing source unknown — fallback to self-receive meaning (target = source).
+      const receiveKey = `${palaceNameInScope}|${palaceNameInScope}|${l.key}`;
+      const receiveMeaning = index.receiveDirected.get(receiveKey) ?? null;
       phiHoaIn.push({
         key: l.key,
         starName: l.starName,
@@ -323,12 +325,12 @@ export function buildPalaceKnowledgePack({
       .filter((o) => o.targetBranch === branch && !o.isSelf)
       .forEach((o) => {
         const mutagenInfo = index.mutagenByKey.get(o.key) ?? null;
-        const receiveKey = `${palaceNameInScope}|${o.key}`;
-        const receiveMeaning =
-          index.receiveByPalaceMutagen.get(receiveKey) ?? null;
         const srcIdx = branchIndex(src.earthlyBranch);
         const sourceName =
           period.palaceNamesByBranchIndex[srcIdx] || src.name;
+        // Directed lookup: target × source × mutagen
+        const receiveKey = `${palaceNameInScope}|${sourceName}|${o.key}`;
+        const receiveMeaning = index.receiveDirected.get(receiveKey) ?? null;
         // Tránh trùng nếu đã có entry từ landing (cùng key + starName)
         const dup = phiHoaIn.some(
           (p) => p.key === o.key && p.starName === o.starName,

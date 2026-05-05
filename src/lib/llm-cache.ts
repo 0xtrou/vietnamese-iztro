@@ -6,7 +6,7 @@
  * exports the key shape + version so client + server agree on key format.
  */
 
-const PROMPT_VERSION = "p4.2-period"; // bumped: thêm period-synthesis (đại hạn / lưu niên / tiểu hạn)
+const PROMPT_VERSION = "p4.3-directed"; // bumped: phi hóa directed (source × target × mutagen) thay generic
 
 export interface CacheKeyParts {
   chartId: string;

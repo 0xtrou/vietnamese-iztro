@@ -221,6 +221,8 @@ export interface YearlyExtras {
   jiangqianStar: string | null;
   /** 4 Hóa lưu — sao natal đang được Hóa lưu năm này (subset of cell stars). */
   yearlyMutagens: { key: MutagenKey; starName: string }[];
+  /** Lưu sao linh tinh per cung (Lưu Lộc, Lưu Mã, Lưu Hỷ, Lưu Loan, Lưu Khôi/Việt/Xương/Khúc/Đà/Dương). */
+  extraStars: { name: string; type: string }[];
 }
 
 export function resolveYearlyExtras(
@@ -252,11 +254,18 @@ export function resolveYearlyExtras(
     palaceMutagens.set(target.earthlyBranch, list);
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const yearlyStars: any[][] = yearly.stars ?? [];
+
   astrolabe.palaces.forEach((p, i) => {
+    const extraStars = (yearlyStars[i] ?? [])
+      .filter((s) => s && typeof s.name === "string")
+      .map((s) => ({ name: String(s.name), type: String(s.type ?? "") }));
     result.set(p.earthlyBranch, {
       suiqianStar: suiqian12[i] ?? null,
       jiangqianStar: jiangqian12[i] ?? null,
       yearlyMutagens: palaceMutagens.get(p.earthlyBranch) ?? [],
+      extraStars,
     });
   });
 
