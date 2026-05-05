@@ -11,6 +11,7 @@ import { useSettings } from "@/lib/settings-context";
 import { buildPalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
 import PalaceCircuitResponsive from "./PalaceCircuitResponsive";
 import { AppHeader } from "./AppHeader";
+import { ActiveSettingsBanner } from "./ActiveSettingsBanner";
 import { Markdown } from "./Markdown";
 import type { Frame, Layer } from "@/lib/interpretation/types";
 import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
@@ -68,12 +69,9 @@ export function PalaceScreen({
           </button>
         }
       />
-      <main
-        className="screen-main palace-screen-grid"
-        style={{ maxWidth: 1280 }}
-      >
-        {/* Left column — content */}
-        <div style={{ minWidth: 0 }}>
+      <ActiveSettingsBanner />
+      <main className="screen-main" style={{ maxWidth: 1024 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           {knowledgeStatus === "loading" && <SkeletonCircuit />}
           {knowledgeStatus === "error" && (
             <div
@@ -95,7 +93,6 @@ export function PalaceScreen({
           {!isOwner && knowledgeStatus === "ready" && (
             <div
               style={{
-                marginTop: 16,
                 padding: "12px 16px",
                 border: "1px solid var(--rule)",
                 borderRadius: 8,
@@ -109,19 +106,8 @@ export function PalaceScreen({
               cấu trúc bên trên.
             </div>
           )}
-        </div>
 
-        {/* Right column — sidebar (controls + inline synthesis panel) */}
-        {isOwner && index && pack && (
-          <aside
-            className="palace-screen-sidebar"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 14,
-            }}
-          >
-            <ActiveSettingsBadge frame={frame} layer={layer} index={index} />
+          {isOwner && index && pack && (
             <SynthesisPanel
               pack={pack}
               frame={frame}
@@ -130,76 +116,13 @@ export function PalaceScreen({
               period={period}
               index={index}
             />
-          </aside>
-        )}
+          )}
+        </div>
       </main>
-
-      <style jsx>{`
-        :global(.palace-screen-grid) {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) 320px;
-          gap: 24px;
-          align-items: start;
-        }
-        @media (max-width: 1024px) {
-          :global(.palace-screen-grid) {
-            grid-template-columns: 1fr !important;
-          }
-          :global(.palace-screen-sidebar) {
-            order: -1;
-          }
-        }
-        @media (max-width: 768px) {
-          /* Mobile circuit có bottom sticky CTA riêng — ẩn button trong sidebar */
-          :global(.palace-screen-analyze-btn) {
-            display: none !important;
-          }
-        }
-      `}</style>
-
     </div>
   );
 }
 
-// ---------------------------------------------------------------------------
-// Active settings badge — read-only hint, click vào mở Settings drawer ở header
-
-function ActiveSettingsBadge({
-  frame,
-  layer,
-  index,
-}: {
-  frame: Frame;
-  layer: Layer;
-  index: KnowledgeIndex;
-}) {
-  const frameLabel = index.frameByKey.get(frame)?.vi_label ?? frame;
-  const layerLabel = index.layerFrameByCombo.get(`${frame}|${layer}`)?.vi_label ?? layer;
-  return (
-    <div
-      style={{
-        background: "var(--paper-deep)",
-        border: "1px solid var(--rule)",
-        borderRadius: 10,
-        padding: "10px 14px",
-        marginBottom: 4,
-        fontSize: 11,
-        color: "var(--ink-faint)",
-        lineHeight: 1.5,
-      }}
-    >
-      <span style={{ textTransform: "uppercase", letterSpacing: 0.6, marginRight: 6 }}>
-        Đang áp dụng
-      </span>
-      <span style={{ color: "var(--ink-2)", fontWeight: 500 }}>{frameLabel}</span>
-      <span style={{ margin: "0 6px", color: "var(--ink-faint)" }}>·</span>
-      <span style={{ color: "var(--ink-2)", fontWeight: 500 }}>{layerLabel}</span>
-      <span style={{ marginLeft: 8, color: "var(--ink-faint)", fontStyle: "italic" }}>
-        — đổi ở ⚙ Cài đặt
-      </span>
-    </div>
-  );
-}
 
 // ---------------------------------------------------------------------------
 // Skeleton

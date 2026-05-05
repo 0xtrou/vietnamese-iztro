@@ -29,6 +29,7 @@ import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import { ChartCenterInfoCard } from "./ChartCenterInfoCard";
 import { AppHeader } from "./AppHeader";
+import { ActiveSettingsBanner } from "./ActiveSettingsBanner";
 import { Markdown } from "./Markdown";
 import { useSettings } from "@/lib/settings-context";
 
@@ -100,6 +101,7 @@ export function ChartScreen({ astrolabe, input, chartId, onPalaceClick, onOvervi
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
       <AppHeader title="Tra Cứu Tử Vi AI" />
+      <ActiveSettingsBanner />
 
       <main className="screen-main" style={{ maxWidth: 1100, paddingBottom: 48 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20, flexWrap: "wrap", gap: 12 }}>

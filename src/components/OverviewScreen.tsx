@@ -27,6 +27,7 @@ import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import { Markdown } from "./Markdown";
 import { ChartCenterInfoCard } from "./ChartCenterInfoCard";
 import { AppHeader } from "./AppHeader";
+import { ActiveSettingsBanner } from "./ActiveSettingsBanner";
 
 const DOMAIN_ORDER: OverviewDomain[] = [
   "spiritual",
@@ -97,12 +98,9 @@ export function OverviewScreen({
           </button>
         }
       />
+      <ActiveSettingsBanner />
 
-      <main
-        className="screen-main overview-screen-grid"
-        style={{ maxWidth: 1280 }}
-      >
-        {/* Left column — content */}
+      <main className="screen-main" style={{ maxWidth: 1024 }}>
         <div style={{ minWidth: 0 }}>
           <div
             style={{
@@ -189,77 +187,7 @@ export function OverviewScreen({
           )}
         </div>
 
-        {/* Right column — sidebar */}
-        {index && (
-          <aside
-            className="overview-screen-sidebar"
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 12,
-            }}
-          >
-            <ActiveSettingsBadge frame={frame} layer={layer} index={index} />
-          </aside>
-        )}
       </main>
-
-      <style jsx>{`
-        :global(.overview-screen-grid) {
-          display: grid;
-          grid-template-columns: minmax(0, 1fr) 320px;
-          gap: 24px;
-          align-items: start;
-        }
-        @media (max-width: 1024px) {
-          :global(.overview-screen-grid) {
-            grid-template-columns: 1fr !important;
-          }
-          :global(.overview-screen-sidebar) {
-            order: -1;
-          }
-        }
-      `}</style>
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Active settings badge — read-only, đổi qua ⚙ trên header
-
-function ActiveSettingsBadge({
-  frame,
-  layer,
-  index,
-}: {
-  frame: Frame;
-  layer: Layer;
-  index: KnowledgeIndex;
-}) {
-  const frameLabel = index.frameByKey.get(frame)?.vi_label ?? frame;
-  const layerLabel = index.layerFrameByCombo.get(`${frame}|${layer}`)?.vi_label ?? layer;
-  return (
-    <div
-      style={{
-        background: "var(--paper-deep)",
-        border: "1px solid var(--rule)",
-        borderRadius: 10,
-        padding: "10px 14px",
-        marginBottom: 4,
-        fontSize: 11,
-        color: "var(--ink-faint)",
-        lineHeight: 1.5,
-      }}
-    >
-      <span style={{ textTransform: "uppercase", letterSpacing: 0.6, marginRight: 6 }}>
-        Đang áp dụng
-      </span>
-      <span style={{ color: "var(--ink-2)", fontWeight: 500 }}>{frameLabel}</span>
-      <span style={{ margin: "0 6px", color: "var(--ink-faint)" }}>·</span>
-      <span style={{ color: "var(--ink-2)", fontWeight: 500 }}>{layerLabel}</span>
-      <span style={{ marginLeft: 8, color: "var(--ink-faint)", fontStyle: "italic" }}>
-        — đổi ở ⚙ Cài đặt
-      </span>
     </div>
   );
 }

@@ -24,6 +24,13 @@ export function AppHeader({ title, onTitleClick, rightSlot }: HeaderProps) {
     applyTheme(initial);
   }, []);
 
+  // Custom event listener — banner ngoài có thể trigger mở settings
+  useEffect(() => {
+    function open() { setSettingsOpen(true); }
+    window.addEventListener("tuvi:open-settings", open);
+    return () => window.removeEventListener("tuvi:open-settings", open);
+  }, []);
+
   function applyTheme(t: Theme) {
     const html = document.documentElement;
     html.classList.remove("theme-light", "theme-dark", "theme-auto");
