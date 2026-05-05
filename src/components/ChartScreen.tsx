@@ -29,6 +29,7 @@ import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import { ChartCenterInfoCard } from "./ChartCenterInfoCard";
 import { AppHeader } from "./AppHeader";
+import { Markdown } from "./Markdown";
 
 function starColor(name: string): string {
   const el = elementOf(name);
@@ -276,9 +277,9 @@ export function ChartScreen({ astrolabe, input, chartId, onPalaceClick, onOvervi
                                     borderRadius: 2,
                                     letterSpacing: 0.3,
                                   }}
-                                  title={`Lưu ${MUTAGEN_LABELS[m.key]} năm này gắn vào ${m.starName}`}
+                                  title={`Lưu Hóa ${MUTAGEN_LABELS[m.key]} năm này gắn vào ${m.starName}`}
                                 >
-                                  Lưu {MUTAGEN_LABELS[m.key]}
+                                  Lưu Hóa {MUTAGEN_LABELS[m.key]}
                                 </span>
                               ))}
                             </div>
@@ -395,7 +396,7 @@ export function ChartScreen({ astrolabe, input, chartId, onPalaceClick, onOvervi
                           }}
                           title={`Phi hóa giai đoạn: ${PHI_HOA_LABELS[ph.key]} → ${ph.starName} (đáp xuống cung này)`}
                         >
-                          ↓{MUTAGEN_LABELS[ph.key]} {ph.starName.slice(0, 2)}
+                          ↓Hóa {MUTAGEN_LABELS[ph.key]} {ph.starName}
                         </span>
                       ))}
                     </div>
@@ -864,7 +865,7 @@ function PeriodSynthesisCard({
             borderTop: "1px solid var(--rule-soft)",
           }}
         >
-          <PeriodMarkdown text={text} />
+          <Markdown text={text} />
           {!done && text && <span className="streaming-cursor" />}
           {!done && !text && (
             <div style={{ color: "var(--ink-3)", fontSize: 13 }}>
@@ -877,32 +878,3 @@ function PeriodSynthesisCard({
   );
 }
 
-// Minimal markdown renderer — same pattern as PalaceScreen
-function PeriodMarkdown({ text }: { text: string }) {
-  const lines = text.split("\n");
-  const out: React.ReactNode[] = [];
-  let buf: string[] = [];
-  function flushParagraph(key: number) {
-    if (buf.length === 0) return;
-    const joined = buf.join(" ").trim();
-    buf = [];
-    if (!joined) return;
-    out.push(<p key={`p-${key}`}>{joined}</p>);
-  }
-  lines.forEach((line, i) => {
-    const trimmed = line.trim();
-    if (trimmed.startsWith("## ")) {
-      flushParagraph(i);
-      out.push(<h3 key={`h3-${i}`}>{trimmed.slice(3)}</h3>);
-    } else if (trimmed.startsWith("- ")) {
-      flushParagraph(i);
-      out.push(<li key={`li-${i}`} style={{ marginLeft: 16 }}>{trimmed.slice(2)}</li>);
-    } else if (trimmed === "") {
-      flushParagraph(i);
-    } else {
-      buf.push(trimmed);
-    }
-  });
-  flushParagraph(lines.length);
-  return <>{out}</>;
-}

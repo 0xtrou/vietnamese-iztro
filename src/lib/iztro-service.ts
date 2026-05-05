@@ -214,6 +214,27 @@ export type PeriodKind = "natal" | "decadal" | "yearly" | "ageYearly";
  * Trả Map<branch, { suiqianStar, jiangqianStar, yearlyMutagens[] }>.
  * Chỉ có giá trị khi kind === "yearly".
  */
+/**
+ * iztro vi-VN dùng tên rút gọn cho lưu sao trong yearly.stars[]
+ * (vd "Lưu Lộc" thay "Lưu Lộc Tồn"). Bảng mapping về tên đầy đủ Hán-Việt.
+ */
+const LUU_STAR_FULL_NAME: Record<string, string> = {
+  "Lưu Lộc":  "Lưu Lộc Tồn",
+  "Lưu Mã":   "Lưu Thiên Mã",
+  "Lưu Khôi": "Lưu Thiên Khôi",
+  "Lưu Việt": "Lưu Thiên Việt",
+  "Lưu Xương":"Lưu Văn Xương",
+  "Lưu Khúc": "Lưu Văn Khúc",
+  "Lưu Đà":   "Lưu Đà La",
+  "Lưu Dương":"Lưu Kình Dương",
+  "Lưu Loan": "Lưu Hồng Loan",
+  "Lưu Hỷ":   "Lưu Hỉ Thần",
+};
+
+export function expandLuuStarName(name: string): string {
+  return LUU_STAR_FULL_NAME[name] ?? name;
+}
+
 export interface YearlyExtras {
   /** Lưu sao theo vòng Thái Tuế (1 sao per branch). */
   suiqianStar: string | null;
@@ -260,7 +281,10 @@ export function resolveYearlyExtras(
   astrolabe.palaces.forEach((p, i) => {
     const extraStars = (yearlyStars[i] ?? [])
       .filter((s) => s && typeof s.name === "string")
-      .map((s) => ({ name: String(s.name), type: String(s.type ?? "") }));
+      .map((s) => ({
+        name: expandLuuStarName(String(s.name)),
+        type: String(s.type ?? ""),
+      }));
     result.set(p.earthlyBranch, {
       suiqianStar: suiqian12[i] ?? null,
       jiangqianStar: jiangqian12[i] ?? null,

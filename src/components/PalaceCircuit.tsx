@@ -19,6 +19,7 @@ import type {
 import { MUTAGEN_LABELS, MUTAGEN_COLORS } from "@/lib/iztro-service";
 import type { MutagenKey } from "@/lib/iztro-service";
 import { elementOf, ELEMENT_VARS, ELEMENT_LABELS } from "@/lib/star-elements";
+import { Markdown } from "./Markdown";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -147,14 +148,17 @@ function StarRow({ star }: { star: StarPack }) {
             marginTop: 4,
           }}
         >
-          <span style={{ color: "var(--ink)", fontWeight: 500 }}>
-            {star.info.archetype}
+          <span className="md-inline" style={{ color: "var(--ink)", fontWeight: 500 }}>
+            <Markdown text={star.info.archetype} inline />
           </span>
-          <span style={{ color: "var(--ink-soft)" }}> {star.info.description}</span>
+          <span className="md-inline" style={{ color: "var(--ink-soft)" }}>
+            {" "}<Markdown text={star.info.description} inline />
+          </span>
         </div>
       )}
       {star.brightness && (
         <div
+          className="md-inline"
           style={{
             fontSize: 12,
             color: "var(--ink-faint)",
@@ -163,7 +167,7 @@ function StarRow({ star }: { star: StarPack }) {
             fontStyle: "italic",
           }}
         >
-          {star.brightness.meaning}
+          <Markdown text={star.brightness.meaning} inline />
         </div>
       )}
     </div>
@@ -189,8 +193,8 @@ function RingRow({ ring }: { ring: PalaceKnowledgePack["rings"][number] }) {
         {ring.labels.join(" · ")}
       </span>
       {ring.info && (
-        <span style={{ fontSize: 12, color: "var(--ink-soft)" }}>
-          — {ring.info.archetype}
+        <span className="md-inline" style={{ fontSize: 12, color: "var(--ink-soft)" }}>
+          — <Markdown text={ring.info.archetype} inline />
         </span>
       )}
     </div>
@@ -219,8 +223,8 @@ function CompactStarRow({ star }: { star: StarPack }) {
       )}
       {star.natalMutagen && <MutagenPill k={star.natalMutagen} />}
       {star.info && (
-        <span style={{ fontSize: 12, color: "var(--ink-soft)" }}>
-          — {star.info.archetype}
+        <span className="md-inline" style={{ fontSize: 12, color: "var(--ink-soft)" }}>
+          — <Markdown text={star.info.archetype} inline />
         </span>
       )}
     </div>
@@ -260,6 +264,7 @@ function PhiHoaOutItem({ item }: { item: PhiHoaOutPack }) {
       </div>
       {(item.emitMeaning || item.selfMeaning) && (
         <div
+          className="md-inline"
           style={{
             fontSize: 13,
             color: "var(--ink-soft)",
@@ -272,10 +277,10 @@ function PhiHoaOutItem({ item }: { item: PhiHoaOutPack }) {
               <span style={{ fontStyle: "italic", color: "var(--ink-faint)" }}>
                 Tự hóa:{" "}
               </span>
-              {item.selfMeaning}
+              <Markdown text={item.selfMeaning} inline />
             </>
           ) : (
-            item.emitMeaning
+            <Markdown text={item.emitMeaning ?? ""} inline />
           )}
         </div>
       )}
@@ -312,6 +317,7 @@ function PhiHoaInItem({ item }: { item: PhiHoaInPack }) {
       </div>
       {item.receiveMeaning && (
         <div
+          className="md-inline"
           style={{
             fontSize: 13,
             color: "var(--ink-soft)",
@@ -319,7 +325,7 @@ function PhiHoaInItem({ item }: { item: PhiHoaInPack }) {
             marginTop: 6,
           }}
         >
-          {item.receiveMeaning}
+          <Markdown text={item.receiveMeaning} inline />
         </div>
       )}
     </div>
@@ -461,6 +467,7 @@ export default function PalaceCircuit({ pack }: PalaceCircuitProps) {
         </div>
         {pack.palaceInfo && (
           <div
+            className="md-inline"
             style={{
               fontSize: 14,
               color: "var(--ink-soft)",
@@ -469,7 +476,7 @@ export default function PalaceCircuit({ pack }: PalaceCircuitProps) {
               lineHeight: 1.55,
             }}
           >
-            {pack.palaceInfo.essence}
+            <Markdown text={pack.palaceInfo.essence} inline />
           </div>
         )}
       </div>
@@ -494,11 +501,11 @@ export default function PalaceCircuit({ pack }: PalaceCircuitProps) {
           )}
           {pack.branchInfo && (
             <Section title={`Chi ${pack.branchInfo.branch}`}>
-              <div style={{ fontSize: 13, color: "var(--ink)", fontWeight: 500, marginBottom: 4 }}>
-                {pack.branchInfo.archetype}
+              <div className="md-inline" style={{ fontSize: 13, color: "var(--ink)", fontWeight: 500, marginBottom: 4 }}>
+                <Markdown text={pack.branchInfo.archetype} inline />
               </div>
-              <div style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.55, marginBottom: 8 }}>
-                {pack.branchInfo.tendencies}
+              <div className="md-inline" style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.55, marginBottom: 8 }}>
+                <Markdown text={pack.branchInfo.tendencies} inline />
               </div>
               <div
                 style={{
@@ -530,6 +537,7 @@ export default function PalaceCircuit({ pack }: PalaceCircuitProps) {
                 {pack.palaceInfo.dimensions.map((d, i) => (
                   <div
                     key={i}
+                    className="md-inline"
                     style={{
                       fontSize: 12,
                       color: "var(--ink-soft)",
@@ -539,7 +547,7 @@ export default function PalaceCircuit({ pack }: PalaceCircuitProps) {
                     }}
                   >
                     <span style={{ color: "var(--ink)", fontWeight: 500 }}>{d.name}</span>
-                    {d.note ? <span> — {d.note}</span> : null}
+                    {d.note ? <span> — <Markdown text={d.note} inline /></span> : null}
                   </div>
                 ))}
               </div>
@@ -618,8 +626,8 @@ export default function PalaceCircuit({ pack }: PalaceCircuitProps) {
                         </span>
                       </div>
                       {mutagenInfo && (
-                        <div style={{ fontSize: 12, color: "var(--ink-soft)", lineHeight: 1.5 }}>
-                          {mutagenInfo.description}
+                        <div className="md-inline" style={{ fontSize: 12, color: "var(--ink-soft)", lineHeight: 1.5 }}>
+                          <Markdown text={mutagenInfo.description} inline />
                         </div>
                       )}
                     </div>
@@ -688,9 +696,9 @@ export default function PalaceCircuit({ pack }: PalaceCircuitProps) {
                 )}
               </div>
               {t.row && (
-                <div style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.6, marginTop: 6 }}>
+                <div className="md-inline" style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.6, marginTop: 6 }}>
                   <span style={{ color: "var(--ink)", fontWeight: 500 }}>{t.row.archetype}</span>{" "}
-                  {t.row.description}
+                  <Markdown text={t.row.description} inline />
                 </div>
               )}
             </div>
@@ -777,7 +785,9 @@ function BlockField({ label, body }: { label: string; body: string }) {
       >
         {label}
       </div>
-      <div style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.55 }}>{body}</div>
+      <div className="md-inline" style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.55 }}>
+        <Markdown text={body} inline />
+      </div>
     </div>
   );
 }
@@ -788,7 +798,9 @@ function KvRow({ k, v }: { k: string; v: string }) {
       <span style={{ color: "var(--ink-faint)", fontSize: 10, textTransform: "uppercase", letterSpacing: 0.4 }}>
         {k}
       </span>
-      <span style={{ color: "var(--ink-soft)", fontSize: 12, lineHeight: 1.4 }}>{v}</span>
+      <span className="md-inline" style={{ color: "var(--ink-soft)", fontSize: 12, lineHeight: 1.4 }}>
+        <Markdown text={v} inline />
+      </span>
     </div>
   );
 }

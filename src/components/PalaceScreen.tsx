@@ -10,6 +10,7 @@ import { useKnowledge } from "@/lib/knowledge-context";
 import { buildPalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
 import PalaceCircuitResponsive from "./PalaceCircuitResponsive";
 import { AppHeader } from "./AppHeader";
+import { Markdown } from "./Markdown";
 import type { Frame, Layer } from "@/lib/interpretation/types";
 import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import { buildCacheKey } from "@/lib/llm-cache";
@@ -246,13 +247,14 @@ function FrameLayerControls({
         </div>
         {frameRow?.description && (
           <span
+            className="md-inline"
             style={{
               fontSize: 12,
               color: "var(--ink-soft)",
               lineHeight: 1.5,
             }}
           >
-            {frameRow.description}
+            <Markdown text={frameRow.description} inline />
           </span>
         )}
       </div>
@@ -303,6 +305,7 @@ function FrameLayerControls({
           ))}
         </div>
         <div
+          className="md-inline"
           style={{
             fontSize: 12,
             color: "var(--ink-faint)",
@@ -310,7 +313,7 @@ function FrameLayerControls({
             lineHeight: 1.5,
           }}
         >
-          {layerRow?.description ?? ""}
+          {layerRow?.description ? <Markdown text={layerRow.description} inline /> : ""}
         </div>
       </div>
     </div>
@@ -562,57 +565,3 @@ function SynthesisPanel({
   );
 }
 
-// ---------------------------------------------------------------------------
-// Minimal markdown renderer (## h3 + **bold** + - bullets)
-
-function Markdown({ text }: { text: string }) {
-  const lines = text.split("\n");
-  const out: React.ReactNode[] = [];
-  let buf: string[] = [];
-
-  function flushParagraph(key: number) {
-    if (buf.length === 0) return;
-    const joined = buf.join(" ").trim();
-    buf = [];
-    if (!joined) return;
-    out.push(<p key={`p-${key}`}>{renderInline(joined)}</p>);
-  }
-
-  lines.forEach((line, i) => {
-    const trimmed = line.trim();
-    if (trimmed.startsWith("## ")) {
-      flushParagraph(i);
-      out.push(<h3 key={`h3-${i}`}>{renderInline(trimmed.slice(3))}</h3>);
-    } else if (trimmed.startsWith("# ")) {
-      flushParagraph(i);
-      out.push(<h2 key={`h2-${i}`}>{renderInline(trimmed.slice(2))}</h2>);
-    } else if (trimmed.startsWith("- ")) {
-      flushParagraph(i);
-      out.push(
-        <li key={`li-${i}`} style={{ marginLeft: 16 }}>
-          {renderInline(trimmed.slice(2))}
-        </li>,
-      );
-    } else if (trimmed === "") {
-      flushParagraph(i);
-    } else {
-      buf.push(trimmed);
-    }
-  });
-  flushParagraph(lines.length);
-
-  return <>{out}</>;
-}
-
-function renderInline(s: string): React.ReactNode {
-  const parts = s.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
-  return parts.map((p, i) => {
-    if (p.startsWith("**") && p.endsWith("**")) {
-      return <strong key={i}>{p.slice(2, -2)}</strong>;
-    }
-    if (p.startsWith("*") && p.endsWith("*") && p.length > 2) {
-      return <em key={i}>{p.slice(1, -1)}</em>;
-    }
-    return <span key={i}>{p}</span>;
-  });
-}
