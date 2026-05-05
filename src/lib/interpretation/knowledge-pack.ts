@@ -360,17 +360,41 @@ export function buildPalaceKnowledgePack({
     if (!target) return;
     const idx = branchIndex(target.earthlyBranch);
     const palaceNameRel = period.palaceNamesByBranchIndex[idx] || target.name;
+    const targetRings = getPalaceRings(target);
+    const ringNames = new Set<string>();
+    [
+      targetRings.suiqian12,
+      targetRings.jiangqian12,
+      targetRings.boshi12,
+      targetRings.changsheng12,
+    ]
+      .filter((n) => Boolean(n))
+      .forEach((n) => ringNames.add(n));
+    const seen = new Set<string>();
     const stars = [
       ...target.majorStars,
       ...target.minorStars,
       ...target.adjectiveStars,
-    ].map((s) => {
-      const star = s as { name: string; brightness?: string; mutagen?: string };
-      return {
-        name: star.name,
-        brightnessLabel: star.brightness ?? null,
-        mutagen: star.mutagen ? mutagenToKey(star.mutagen) : null,
-      };
+    ]
+      .map((s) => {
+        const star = s as { name: string; brightness?: string; mutagen?: string };
+        return {
+          name: star.name,
+          brightnessLabel: star.brightness ?? null,
+          mutagen: star.mutagen ? mutagenToKey(star.mutagen) : null,
+        };
+      })
+      .filter((s) => {
+        if (seen.has(s.name)) return false;
+        seen.add(s.name);
+        return true;
+      });
+    // Append ring stars chưa có trong stars list
+    ringNames.forEach((name) => {
+      if (!seen.has(name)) {
+        seen.add(name);
+        stars.push({ name, brightnessLabel: null, mutagen: null });
+      }
     });
     related.push({
       role,
