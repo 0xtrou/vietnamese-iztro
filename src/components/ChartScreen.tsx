@@ -21,6 +21,7 @@ import {
   resolveTrietTuanPairs,
   resolveSelfMutagensWithStars,
   resolveOutgoingPhiHoa,
+  resolveYearlyExtras,
   mutagenToKey,
   type MutagenKey,
 } from "@/lib/iztro-service";
@@ -86,6 +87,13 @@ export function ChartScreen({ astrolabe, input, chartId, onPalaceClick, onOvervi
   const natalSoulBranch = astrolabe.earthlyBranchOfSoulPalace;
   const periodMingBranch = period.startBranch;
   const trietTuan = useMemo(() => resolveTrietTuanPairs(astrolabe), [astrolabe]);
+
+  // Lưu stars cho yearly mode (Lưu Thái Tuế ring + Lưu Tướng Tiền ring + 4 Hóa lưu)
+  const yearlyExtras = useMemo(
+    () =>
+      periodKind === "yearly" ? resolveYearlyExtras(astrolabe, refDate) : null,
+    [astrolabe, refDate, periodKind],
+  );
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
@@ -232,6 +240,62 @@ export function ChartScreen({ astrolabe, input, chartId, onPalaceClick, onOvervi
                       </>
                     );
                   })()}
+                  {/* Lưu stars (yearly mode) — Lưu Thái Tuế ring + Lưu Tướng Tiền ring + Lưu Hóa */}
+                  {yearlyExtras &&
+                    (() => {
+                      const extras = yearlyExtras.get(branch);
+                      if (!extras) return null;
+                      const hasContent =
+                        extras.suiqianStar ||
+                        extras.jiangqianStar ||
+                        extras.yearlyMutagens.length > 0;
+                      if (!hasContent) return null;
+                      return (
+                        <div
+                          style={{
+                            marginTop: 4,
+                            paddingTop: 4,
+                            borderTop: "1px dashed var(--rule)",
+                            fontSize: 9,
+                            color: "var(--ink-3)",
+                            lineHeight: 1.4,
+                            fontFamily: "var(--sans)",
+                          }}
+                        >
+                          {extras.yearlyMutagens.length > 0 && (
+                            <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginBottom: 2 }}>
+                              {extras.yearlyMutagens.map((m, i) => (
+                                <span
+                                  key={i}
+                                  style={{
+                                    fontSize: 9,
+                                    fontWeight: 600,
+                                    padding: "1px 5px",
+                                    background: MUTAGEN_COLORS[m.key],
+                                    color: "white",
+                                    borderRadius: 2,
+                                    letterSpacing: 0.3,
+                                  }}
+                                  title={`Lưu ${MUTAGEN_LABELS[m.key]} năm này gắn vào ${m.starName}`}
+                                >
+                                  Lưu {MUTAGEN_LABELS[m.key]}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                          {extras.suiqianStar && (
+                            <span style={{ marginRight: 6 }}>
+                              Lưu <span style={{ color: fadedStarColor(extras.suiqianStar) }}>{extras.suiqianStar}</span>
+                            </span>
+                          )}
+                          {extras.jiangqianStar && (
+                            <span>
+                              Lưu <span style={{ color: fadedStarColor(extras.jiangqianStar) }}>{extras.jiangqianStar}</span>
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })()}
                 </div>
 
                 <div style={{ marginTop: "auto", paddingTop: 6 }}>
@@ -711,7 +775,7 @@ function PeriodSynthesisCard({
       >
         <div>
           <div className="label-eyebrow">
-            Luận giải {label}
+            Luận giải
             {fromCache && done && (
               <span
                 style={{
@@ -736,7 +800,7 @@ function PeriodSynthesisCard({
             className="btn btn-accent"
             style={{ padding: "8px 16px", fontSize: 13 }}
           >
-            Luận giải {label}
+            Luận giải
           </button>
         )}
         {(done || error) && (

@@ -207,6 +207,62 @@ export function mutagenToKey(m: string): MutagenKey | null {
 
 export type PeriodKind = "natal" | "decadal" | "yearly" | "ageYearly";
 
+/**
+ * Lưu stars per palace cho lưu niên — Lưu Thái Tuế ring (suiqian12) +
+ * Lưu Tướng Tiền ring (jiangqian12) + 4 Hóa lưu attached to natal stars.
+ *
+ * Trả Map<branch, { suiqianStar, jiangqianStar, yearlyMutagens[] }>.
+ * Chỉ có giá trị khi kind === "yearly".
+ */
+export interface YearlyExtras {
+  /** Lưu sao theo vòng Thái Tuế (1 sao per branch). */
+  suiqianStar: string | null;
+  /** Lưu sao theo vòng Tướng Tiền (1 sao per branch). */
+  jiangqianStar: string | null;
+  /** 4 Hóa lưu — sao natal đang được Hóa lưu năm này (subset of cell stars). */
+  yearlyMutagens: { key: MutagenKey; starName: string }[];
+}
+
+export function resolveYearlyExtras(
+  astrolabe: Astrolabe,
+  refDate: Date,
+): Map<string, YearlyExtras> {
+  const result = new Map<string, YearlyExtras>();
+  const h = astrolabe.horoscope(refDate);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const yearly = h.yearly as any;
+  if (!yearly?.yearlyDecStar) return result;
+
+  const suiqian12: string[] = yearly.yearlyDecStar.suiqian12 ?? [];
+  const jiangqian12: string[] = yearly.yearlyDecStar.jiangqian12 ?? [];
+  const mutagenStars: string[] = yearly.mutagen ?? [];
+
+  // Per-palace mutagens: find which palace contains each mutagen star
+  const palaceMutagens = new Map<string, { key: MutagenKey; starName: string }[]>();
+  mutagenStars.forEach((starName, i) => {
+    if (!starName) return;
+    const target = astrolabe.palaces.find((p) =>
+      p.majorStars.some((s: { name: string }) => s.name === starName) ||
+      p.minorStars.some((s: { name: string }) => s.name === starName) ||
+      p.adjectiveStars.some((s: { name: string }) => s.name === starName),
+    );
+    if (!target) return;
+    const list = palaceMutagens.get(target.earthlyBranch) ?? [];
+    list.push({ key: MUTAGEN_ORDER[i], starName });
+    palaceMutagens.set(target.earthlyBranch, list);
+  });
+
+  astrolabe.palaces.forEach((p, i) => {
+    result.set(p.earthlyBranch, {
+      suiqianStar: suiqian12[i] ?? null,
+      jiangqianStar: jiangqian12[i] ?? null,
+      yearlyMutagens: palaceMutagens.get(p.earthlyBranch) ?? [],
+    });
+  });
+
+  return result;
+}
+
 export interface PeriodInfo {
   kind: PeriodKind;
   label: string;
