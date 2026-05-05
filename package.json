@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "reset-rate-limit": "npx tsx scripts/reset-rate-limit.ts",
+    "audit-phi-hoa": "npx tsx scripts/audit-phi-hoa.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.10.2",

@@ -7,6 +7,7 @@ import {
   PeriodInfo,
 } from "@/lib/iztro-service";
 import { useKnowledge } from "@/lib/knowledge-context";
+import { useSettings } from "@/lib/settings-context";
 import { buildPalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
 import PalaceCircuitResponsive from "./PalaceCircuitResponsive";
 import { AppHeader } from "./AppHeader";
@@ -41,9 +42,7 @@ export function PalaceScreen({
   );
 
   const { status: knowledgeStatus, index, error: knowledgeError } = useKnowledge();
-
-  const [frame, setFrame] = useState<Frame>("nature");
-  const [layer, setLayer] = useState<Layer>("tuvi");
+  const { frame, layer } = useSettings();
 
   const pack = useMemo(() => {
     if (!palace || !index) return null;
@@ -122,13 +121,7 @@ export function PalaceScreen({
               gap: 14,
             }}
           >
-            <FrameLayerControls
-              frame={frame}
-              onFrame={setFrame}
-              layer={layer}
-              onLayer={setLayer}
-              index={index}
-            />
+            <ActiveSettingsBadge frame={frame} layer={layer} index={index} />
             <SynthesisPanel
               pack={pack}
               frame={frame}
@@ -169,153 +162,41 @@ export function PalaceScreen({
 }
 
 // ---------------------------------------------------------------------------
-// Frame / Layer toggles
+// Active settings badge — read-only hint, click vào mở Settings drawer ở header
 
-function FrameLayerControls({
+function ActiveSettingsBadge({
   frame,
-  onFrame,
   layer,
-  onLayer,
   index,
 }: {
   frame: Frame;
-  onFrame: (f: Frame) => void;
   layer: Layer;
-  onLayer: (l: Layer) => void;
   index: KnowledgeIndex;
 }) {
-  const frames: Frame[] = ["nature", "lesson"];
-  const layers: Layer[] = ["tuvi", "truyenthong", "tamly", "tamlinh"];
-  const frameRow = index.frameByKey.get(frame);
-  const layerRow = index.layerFrameByCombo.get(`${frame}|${layer}`);
+  const frameLabel = index.frameByKey.get(frame)?.vi_label ?? frame;
+  const layerLabel = index.layerFrameByCombo.get(`${frame}|${layer}`)?.vi_label ?? layer;
   return (
     <div
       style={{
         background: "var(--paper-deep)",
         border: "1px solid var(--rule)",
         borderRadius: 10,
-        padding: "14px 16px",
-        marginBottom: 16,
-        display: "flex",
-        flexDirection: "column",
-        gap: 16,
+        padding: "10px 14px",
+        marginBottom: 4,
+        fontSize: 11,
+        color: "var(--ink-faint)",
+        lineHeight: 1.5,
       }}
     >
-      {/* Khung group */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <span
-          style={{
-            fontSize: 10,
-            textTransform: "uppercase",
-            letterSpacing: 0.8,
-            color: "var(--ink-faint)",
-            fontWeight: 600,
-          }}
-        >
-          Khung diễn giải
-        </span>
-        <div
-          style={{
-            display: "flex",
-            background: "var(--paper)",
-            border: "1px solid var(--rule)",
-            borderRadius: 999,
-            padding: 2,
-            gap: 2,
-          }}
-        >
-          {frames.map((f) => (
-            <button
-              key={f}
-              onClick={() => onFrame(f)}
-              style={{
-                flex: 1,
-                background: frame === f ? "var(--accent)" : "transparent",
-                color: frame === f ? "var(--paper)" : "var(--ink-soft)",
-                border: "none",
-                borderRadius: 999,
-                padding: "6px 10px",
-                fontSize: 12,
-                fontWeight: frame === f ? 600 : 500,
-                cursor: "pointer",
-                fontFamily: "inherit",
-              }}
-            >
-              {index.frameByKey.get(f)?.vi_label ?? f}
-            </button>
-          ))}
-        </div>
-        {frameRow?.description && (
-          <span
-            className="md-inline"
-            style={{
-              fontSize: 12,
-              color: "var(--ink-soft)",
-              lineHeight: 1.5,
-            }}
-          >
-            <Markdown text={frameRow.description} inline />
-          </span>
-        )}
-      </div>
-
-      {/* Tầng group */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <span
-          style={{
-            fontSize: 10,
-            textTransform: "uppercase",
-            letterSpacing: 0.8,
-            color: "var(--ink-faint)",
-            fontWeight: 600,
-          }}
-        >
-          Tầng đọc
-        </span>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            background: "var(--paper)",
-            border: "1px solid var(--rule)",
-            borderRadius: 8,
-            padding: 2,
-            gap: 2,
-          }}
-        >
-          {layers.map((l) => (
-            <button
-              key={l}
-              onClick={() => onLayer(l)}
-              style={{
-                background: layer === l ? "var(--ink)" : "transparent",
-                color: layer === l ? "var(--paper)" : "var(--ink-soft)",
-                border: "none",
-                borderRadius: 6,
-                padding: "7px 10px",
-                fontSize: 12,
-                fontWeight: layer === l ? 600 : 500,
-                cursor: "pointer",
-                fontFamily: "inherit",
-                textAlign: "left",
-              }}
-            >
-              {index.layerFrameByCombo.get(`${frame}|${l}`)?.vi_label ?? l}
-            </button>
-          ))}
-        </div>
-        <div
-          className="md-inline"
-          style={{
-            fontSize: 12,
-            color: "var(--ink-faint)",
-            fontStyle: "italic",
-            lineHeight: 1.5,
-          }}
-        >
-          {layerRow?.description ? <Markdown text={layerRow.description} inline /> : ""}
-        </div>
-      </div>
+      <span style={{ textTransform: "uppercase", letterSpacing: 0.6, marginRight: 6 }}>
+        Đang áp dụng
+      </span>
+      <span style={{ color: "var(--ink-2)", fontWeight: 500 }}>{frameLabel}</span>
+      <span style={{ margin: "0 6px", color: "var(--ink-faint)" }}>·</span>
+      <span style={{ color: "var(--ink-2)", fontWeight: 500 }}>{layerLabel}</span>
+      <span style={{ marginLeft: 8, color: "var(--ink-faint)", fontStyle: "italic" }}>
+        — đổi ở ⚙ Cài đặt
+      </span>
     </div>
   );
 }

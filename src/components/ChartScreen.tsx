@@ -30,6 +30,7 @@ import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import { ChartCenterInfoCard } from "./ChartCenterInfoCard";
 import { AppHeader } from "./AppHeader";
 import { Markdown } from "./Markdown";
+import { useSettings } from "@/lib/settings-context";
 
 function starColor(name: string): string {
   const el = elementOf(name);
@@ -673,18 +674,19 @@ function PeriodSynthesisCard({
   const [fromCache, setFromCache] = useState(false);
   const [loading, setLoading] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
+  const { frame, layer } = useSettings();
 
   const cacheKey = useMemo(
     () =>
       buildCacheKey({
         chartId,
         scope: "overview",
-        frame: "nature",
-        layer: "tamly",
+        frame,
+        layer,
         domain: "period",
         periodKey: `${periodKind}:${period.label}`,
       }),
-    [chartId, periodKind, period.label],
+    [chartId, frame, layer, periodKind, period.label],
   );
 
   function fetchAndStream(force = false, probe = false) {
@@ -706,8 +708,8 @@ function PeriodSynthesisCard({
           body: JSON.stringify({
             scope: "period-synthesis",
             chartId,
-            frame: "nature",
-            layer: "tamly",
+            frame,
+            layer,
             periodKind,
             refYear,
             force,

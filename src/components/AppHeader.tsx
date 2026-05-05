@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { loadPrefs, savePrefs } from "@/lib/iztro-service";
 import { AuthButton } from "./AuthButton";
+import { SettingsDrawer, SettingsButton } from "./SettingsDrawer";
 
 type Theme = "light" | "dark" | "system";
 
@@ -14,6 +15,7 @@ interface HeaderProps {
 
 export function AppHeader({ title, onTitleClick, rightSlot }: HeaderProps) {
   const [theme, setTheme] = useState<Theme>("system");
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   useEffect(() => {
     const prefs = loadPrefs();
@@ -90,6 +92,8 @@ export function AppHeader({ title, onTitleClick, rightSlot }: HeaderProps) {
       </a>
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "flex-end" }}>
         {rightSlot}
+        <SettingsButton onClick={() => setSettingsOpen(true)} />
+        <SettingsDrawer open={settingsOpen} onClose={() => setSettingsOpen(false)} />
         <AuthButton />
         <div
           role="group"
