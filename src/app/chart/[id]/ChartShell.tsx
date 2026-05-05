@@ -14,6 +14,7 @@ export function ChartShell({ chart }: { chart: ChartRow }) {
     <ChartScreen
       astrolabe={astrolabe}
       input={chart.input}
+      chartId={chart.id}
       onPalaceClick={(branch, period, refYear) => {
         router.push(
           `/chart/${chart.id}/palace/${encodeURIComponent(branch)}?periodKind=${period.kind}&refYear=${refYear}`,

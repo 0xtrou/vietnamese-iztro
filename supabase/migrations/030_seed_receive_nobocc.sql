@@ -28,11 +28,11 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 -- 2. Nô Bộc ← Phụ Mẫu (Lộc)
 ($p$Nô Bộc$p$, $p$Phụ Mẫu$p$, $p$loc$p$,
- $p$**Phi Lộc nhập Nô Bộc ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Nô Bộc. Vùng quyền uy + dòng truyền dạy rót dòng chảy về vùng mạng lưới dụng-lợi — cha mẹ, mentor, người trên thành kênh dẫn đối tác và quý nhân; chiếu chỉ và bảo chứng từ trục dọc lan ra mạng vận hành.
+ $p$**Phi Lộc nhập Nô Bộc ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Nô Bộc. Vùng quyền uy + dòng truyền dạy rót dòng chảy về vùng mạng lưới dụng-lợi — cha mẹ, người dạy, người trên thành kênh dẫn đối tác và quý nhân; chiếu chỉ và bảo chứng từ trục dọc lan ra mạng vận hành.
 
-**Cách đắc khí**: lộc khí từ vùng người trên thấm vào Nô Bộc thành mạng có gốc chính danh — chủ thể vào vòng đối tác qua giới thiệu của mentor, được sếp cũ giới thiệu khách hàng, tổ chức cấp trên mở cửa cộng đồng nghề. Vai diễn người-có-bảo-chứng-từ-trên đắc khí qua tin cậy thầm lặng tích dài, vốn quan hệ mở qua phẩm dòng truyền chứ qua sức tự gõ cửa.
+**Cách đắc khí**: lộc khí từ vùng người trên thấm vào Nô Bộc thành mạng có gốc chính danh — chủ thể vào vòng đối tác qua giới thiệu của người dạy, được sếp cũ giới thiệu khách hàng, tổ chức cấp trên mở cửa cộng đồng nghề. Vai diễn người-có-bảo-chứng-từ-trên đắc khí qua tin cậy thầm lặng tích dài, vốn quan hệ mở qua phẩm dòng truyền chứ qua sức tự gõ cửa.
 
-**Cách lệch hướng**: lộc khí từ Phụ Mẫu lan vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu chỉ-vào-vòng-có-người-trên-giới-thiệu, neo bản thể vào kênh chính thống. Khi mentor đổi đường hoặc tổ chức rạn, mạng dụng-lợi tan theo; chủ thể không tự dựng được kênh ngang vai, lộc chảy qua mạng mượn không thành vốn riêng — đối tác đến qua chiếu chỉ rồi đi khi chiếu chỉ hết hạn.
+**Cách lệch hướng**: lộc khí từ Phụ Mẫu lan vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu chỉ-vào-vòng-có-người-trên-giới-thiệu, neo bản thể vào kênh chính thống. Khi người dạy đổi đường hoặc tổ chức rạn, mạng dụng-lợi tan theo; chủ thể không tự dựng được kênh ngang vai, lộc chảy qua mạng mượn không thành vốn riêng — đối tác đến qua chiếu chỉ rồi đi khi chiếu chỉ hết hạn.
 
 **Tự xét**: mạng vận hành mở qua bảo chứng người trên đang dạy chủ thể tự tạo kênh, hay đang là phần kéo dài của uy quyền cha mẹ? Khi không còn ai trên giới thiệu, vòng dụng-lợi có tự đứng được không?$p$),
 
@@ -82,7 +82,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 **Cách đắc khí**: lộc khí từ Thiên Di thấm vào Nô Bộc thành mạng trải rộng — chủ thể đi đâu cũng có người mới đáng giao dịch, quý nhân ngoài vùng quen tới qua chính chuyển động. Vai diễn người-có-vòng-quanh-thế-giới đắc khí qua phẩm di động, vốn quan hệ tích qua từng địa phương đi qua; mạng dụng-lợi nở qua chiều rộng, đối tác đa tầng, không bị giới hạn bởi vùng quê.
 
-**Cách lệch hướng**: lộc khí từ Thiên Di vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu chuyển động mãi không dừng: phải đi mới có người, ngồi yên là mạng cạn. Chủ thể thu vòng quanh qua hành trình mà không neo được ai vào dài hạn, vốn quan hệ dài bằng số kilomet đi mà không sâu bằng năm; lộc chảy qua các điểm dừng thành chuỗi gặp gỡ thoáng, không thành đối tác đứng cùng.
+**Cách lệch hướng**: lộc khí từ Thiên Di vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu chuyển động mãi không dừng: phải đi mới có người, ngồi yên là mạng cạn. Chủ thể thu vòng quanh qua hành trình mà không neo được ai vào dài hạn, vốn quan hệ dài bằng số dặm đi mà không sâu bằng năm; lộc chảy qua các điểm dừng thành chuỗi gặp gỡ thoáng, không thành đối tác đứng cùng.
 
 **Tự xét**: mạng vận hành mở qua dịch chuyển đang dưỡng vốn quan hệ có chiều sâu, hay chỉ tích số liên hệ rộng mà mỏng? Khi dừng lại không đi nữa, ai vẫn đứng đó như đối tác thật?$p$),
 
@@ -92,7 +92,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 **Cách đắc khí**: lộc khí từ Tật thấm vào Nô Bộc thành mạng có chiều sâu chữa lành — chủ thể thu hút đối tác qua chính phần đã đi qua, người làm cùng đến vì chiêm nghiệm chứ không vì hào nhoáng. Vai diễn người-có-bóng-được-nhận-diện đắc khí qua phẩm tin cậy thầm lặng, vòng dụng-lợi neo trên gốc cùng đã chữa — đối tác tới qua chiều thấu hiểu, không qua trao đổi bề mặt.
 
-**Cách lệch hướng**: lộc khí từ Tật vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu lấy đau làm thẻ vào vòng, neo bản thể vào vai người-có-câu-chuyện-sâu. Chủ thể chia sẻ shadow để có người ở lại, vòng dụng-lợi mở qua đồng cảm nhưng cả nể trong vùng dụng làm ranh giới mờ; đối tác đến vì xót thương rồi đi khi chủ thể khỏe lại — mạng dệt trên vết thương không bền.
+**Cách lệch hướng**: lộc khí từ Tật vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu lấy đau làm thẻ vào vòng, neo bản thể vào vai người-có-câu-chuyện-sâu. Chủ thể chia sẻ mặt khuất để có người ở lại, vòng dụng-lợi mở qua đồng cảm nhưng cả nể trong vùng dụng làm ranh giới mờ; đối tác đến vì xót thương rồi đi khi chủ thể khỏe lại — mạng dệt trên vết thương không bền.
 
 **Tự xét**: mạng vận hành mở qua bóng tâm lý đang dạy kết nối thật, hay đang dùng đau cũ làm chất kết dính tạm? Khi vết thương lành, vòng quanh có còn lý do ở lại không?$p$),
 
@@ -118,13 +118,13 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 -- 11. Nô Bộc ← Phu Thê (Lộc)
 ($p$Nô Bộc$p$, $p$Phu Thê$p$, $p$loc$p$,
- $p$**Phi Lộc nhập Nô Bộc ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Nô Bộc. Vùng thân mật + partner cam kết rót dòng chảy về vùng mạng lưới dụng-lợi — bạn đời và quan hệ thân mật mở cửa vòng đối tác, vốn cộng hưởng đôi mở rộng thành mạng vận hành chung.
+ $p$**Phi Lộc nhập Nô Bộc ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Nô Bộc. Vùng thân mật + bạn đời cam kết rót dòng chảy về vùng mạng lưới dụng-lợi — bạn đời và quan hệ thân mật mở cửa vòng đối tác, vốn cộng hưởng đôi mở rộng thành mạng vận hành chung.
 
-**Cách đắc khí**: lộc khí từ Phu Thê thấm vào Nô Bộc thành mạng có gốc đôi — chủ thể được partner giới thiệu vào vòng riêng của họ, vợ chồng hoặc bạn đời thành cặp được mời chung, mạng dụng-lợi nở qua chính sự cộng hưởng thân mật. Vai diễn người-có-bạn-đời-mở-vòng đắc khí qua phẩm quan hệ đôi, vốn quan hệ tích qua kênh hai người — đối tác đến qua tin cậy thầm lặng vào cặp.
+**Cách đắc khí**: lộc khí từ Phu Thê thấm vào Nô Bộc thành mạng có gốc đôi — chủ thể được bạn đời giới thiệu vào vòng riêng của họ, vợ chồng hoặc bạn đời thành cặp được mời chung, mạng dụng-lợi nở qua chính sự cộng hưởng thân mật. Vai diễn người-có-bạn-đời-mở-vòng đắc khí qua phẩm quan hệ đôi, vốn quan hệ tích qua kênh hai người — đối tác đến qua tin cậy thầm lặng vào cặp.
 
-**Cách lệch hướng**: lộc khí từ Phu Thê vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu vòng dụng phụ thuộc vào quan hệ đôi: mất partner là mất luôn vòng đối tác đi cùng. Chủ thể không tự dựng được mạng riêng, mọi kênh dụng-lợi đều qua cầu thân mật; khi quan hệ rạn, mạng tan theo, vốn quan hệ tích trong tư cách "vợ/chồng của" chứ không trong tư cách bản thể tự đứng.
+**Cách lệch hướng**: lộc khí từ Phu Thê vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu vòng dụng phụ thuộc vào quan hệ đôi: mất bạn đời là mất luôn vòng đối tác đi cùng. Chủ thể không tự dựng được mạng riêng, mọi kênh dụng-lợi đều qua cầu thân mật; khi quan hệ rạn, mạng tan theo, vốn quan hệ tích trong tư cách "vợ/chồng của" chứ không trong tư cách bản thể tự đứng.
 
-**Tự xét**: mạng vận hành mở qua bạn đời đang là kênh chung có thật, hay đang là phần kéo dài của quan hệ thân mật? Nếu không còn partner, vòng dụng-lợi này có ai trong đó vẫn nhận chủ thể không?$p$),
+**Tự xét**: mạng vận hành mở qua bạn đời đang là kênh chung có thật, hay đang là phần kéo dài của quan hệ thân mật? Nếu không còn bạn đời, vòng dụng-lợi này có ai trong đó vẫn nhận chủ thể không?$p$),
 
 -- 12. Nô Bộc ← Huynh Đệ (Lộc)
 ($p$Nô Bộc$p$, $p$Huynh Đệ$p$, $p$loc$p$,
@@ -152,11 +152,11 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 -- 14. Nô Bộc ← Phụ Mẫu (Quyền)
 ($p$Nô Bộc$p$, $p$Phụ Mẫu$p$, $p$quyen$p$,
- $p$**Phi Quyền nhập Nô Bộc ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Nô Bộc. Vùng quyền uy + dòng truyền dạy đẩy sức nắm vào mạng lưới dụng-lợi — cha mẹ, mentor, tổ chức cấp trên đặt khung lên cách chủ thể vận hành vòng đối tác và cộng đồng.
+ $p$**Phi Quyền nhập Nô Bộc ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Nô Bộc. Vùng quyền uy + dòng truyền dạy đẩy sức nắm vào mạng lưới dụng-lợi — cha mẹ, người dạy, tổ chức cấp trên đặt khung lên cách chủ thể vận hành vòng đối tác và cộng đồng.
 
-**Cách đắc khí**: quyền khí từ Phụ Mẫu nhập Nô Bộc thành cấu trúc có chuẩn — chủ thể vào vòng có quy tắc rõ, được mentor đặt yêu cầu cho cách dùng người, tổ chức nghề dạy chuẩn đàm phán với đối tác. Vai diễn người-điều-phối-mạng-có-khung-từ-trên đắc khí qua tin cậy thầm lặng vào dòng truyền, vòng dụng-lợi có kỷ luật vì có quyền uy đứng phía sau làm trục — sức nắm có gốc chính danh.
+**Cách đắc khí**: quyền khí từ Phụ Mẫu nhập Nô Bộc thành cấu trúc có chuẩn — chủ thể vào vòng có quy tắc rõ, được người dạy đặt yêu cầu cho cách dùng người, tổ chức nghề dạy chuẩn đàm phán với đối tác. Vai diễn người-điều-phối-mạng-có-khung-từ-trên đắc khí qua tin cậy thầm lặng vào dòng truyền, vòng dụng-lợi có kỷ luật vì có quyền uy đứng phía sau làm trục — sức nắm có gốc chính danh.
 
-**Cách lệch hướng**: quyền khí từ Phụ Mẫu vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu mượn uy người trên ép vòng: chủ thể dùng danh mentor để chỉ đạo đối tác, lấy chuẩn tổ chức đè cộng đồng. Vòng dụng-lợi tuân theo vì sợ uy cha mẹ chứ không vì phẩm bản thể; khi mượn uy hết, mạng phản ứng dội ngược — sức nắm không phải của chủ thể, lực điều phối thành tiếng vọng người trên.
+**Cách lệch hướng**: quyền khí từ Phụ Mẫu vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu mượn uy người trên ép vòng: chủ thể dùng danh người dạy để chỉ đạo đối tác, lấy chuẩn tổ chức đè cộng đồng. Vòng dụng-lợi tuân theo vì sợ uy cha mẹ chứ không vì phẩm bản thể; khi mượn uy hết, mạng phản ứng dội ngược — sức nắm không phải của chủ thể, lực điều phối thành tiếng vọng người trên.
 
 **Tự xét**: khung từ Phụ Mẫu nén vào mạng đang dạy chủ thể tự dựng cấu trúc, hay đang là cánh tay nối dài của uy quyền cha mẹ? Khi không mượn được uy người trên, mạng có chịu nghe tiếng riêng của chủ thể không?$p$),
 
@@ -214,7 +214,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 ($p$Nô Bộc$p$, $p$Tật Ách$p$, $p$quyen$p$,
  $p$**Phi Quyền nhập Nô Bộc ← Tật Ách** — Tật Ách thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Nô Bộc. Vùng vô thức + cơ thể + bóng tâm lý đẩy sức nắm vào mạng lưới dụng-lợi — chính phòng vệ ngầm và chấn thương cũ thành lực vô thức định hình cách chủ thể nắm vòng, kiểm soát đối tác.
 
-**Cách đắc khí**: quyền khí từ Tật nhập Nô Bộc thành lực có chiều sâu chữa — chủ thể nhận diện được pattern phòng vệ trong cách dùng người, dùng chính chiêm nghiệm về bóng làm khung điều phối mạng có nhân tính. Vai diễn người-điều-phối-vòng-có-tự-tri đắc khí qua phẩm thấu hiểu shadow, sức nắm có gốc nội quan — vòng dụng-lợi vận hành trong khung được lọc qua nhận thức về cơ chế tự bảo vệ, không bị phòng vệ vô thức điều khiển.
+**Cách đắc khí**: quyền khí từ Tật nhập Nô Bộc thành lực có chiều sâu chữa — chủ thể nhận diện được cách cục phòng vệ trong cách dùng người, dùng chính chiêm nghiệm về bóng làm khung điều phối mạng có nhân tính. Vai diễn người-điều-phối-vòng-có-tự-tri đắc khí qua phẩm thấu hiểu mặt khuất, sức nắm có gốc nội quan — vòng dụng-lợi vận hành trong khung được lọc qua nhận thức về cơ chế tự bảo vệ, không bị phòng vệ vô thức điều khiển.
 
 **Cách lệch hướng**: quyền khí từ Tật vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu kiểm soát từ chấn thương: chủ thể siết vòng vì sợ bị phản bội, neo cái tôi vào nỗi cảnh giác. Chiến lược nắm mạng được điều khiển bởi vết thương cũ, đối tác cảm được sự đề phòng và rút; vòng dụng-lợi co lại quanh ám ảnh kiểm tra — sức nắm hóa lưới giam chính chủ thể.
 
@@ -242,13 +242,13 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 -- 23. Nô Bộc ← Phu Thê (Quyền)
 ($p$Nô Bộc$p$, $p$Phu Thê$p$, $p$quyen$p$,
- $p$**Phi Quyền nhập Nô Bộc ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Nô Bộc. Vùng thân mật + partner cam kết đẩy sức nắm vào mạng lưới dụng-lợi — bạn đời thành lực định hình cách chủ thể chọn đối tác, kiểm soát vòng vận hành chung của hai người.
+ $p$**Phi Quyền nhập Nô Bộc ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Nô Bộc. Vùng thân mật + bạn đời cam kết đẩy sức nắm vào mạng lưới dụng-lợi — bạn đời thành lực định hình cách chủ thể chọn đối tác, kiểm soát vòng vận hành chung của hai người.
 
-**Cách đắc khí**: quyền khí từ Phu Thê nhập Nô Bộc thành lực điều phối có gốc đôi — chủ thể và partner cùng đặt khung cho vòng đối tác chung, hai tiếng nói cộng hưởng làm khung lọc người vào mạng. Vai diễn cặp-điều-phối-vòng đắc khí qua phẩm cộng hưởng, vòng dụng-lợi vận hành theo chuẩn đôi — sức nắm trên mạng có gốc đối thoại lành, đối tác vào vòng biết phải làm việc với cả hai chứ không chia rẽ.
+**Cách đắc khí**: quyền khí từ Phu Thê nhập Nô Bộc thành lực điều phối có gốc đôi — chủ thể và bạn đời cùng đặt khung cho vòng đối tác chung, hai tiếng nói cộng hưởng làm khung lọc người vào mạng. Vai diễn cặp-điều-phối-vòng đắc khí qua phẩm cộng hưởng, vòng dụng-lợi vận hành theo chuẩn đôi — sức nắm trên mạng có gốc đối thoại lành, đối tác vào vòng biết phải làm việc với cả hai chứ không chia rẽ.
 
-**Cách lệch hướng**: quyền khí từ Phu Thê vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu để partner trị vòng thay: chủ thể mượn tiếng bạn đời để áp đặt đối tác, neo cái tôi vào lực của partner. Hoặc ngược lại — partner kiểm soát vòng dụng-lợi của chủ thể, mạng vận hành theo ý người bạn đời. Sức nắm bị san đôi không lành, vòng dụng-lợi dao theo nhịp xung đột vợ chồng.
+**Cách lệch hướng**: quyền khí từ Phu Thê vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu để bạn đời trị vòng thay: chủ thể mượn tiếng bạn đời để áp đặt đối tác, neo cái tôi vào lực của bạn đời. Hoặc ngược lại — bạn đời kiểm soát vòng dụng-lợi của chủ thể, mạng vận hành theo ý người bạn đời. Sức nắm bị san đôi không lành, vòng dụng-lợi dao theo nhịp xung đột vợ chồng.
 
-**Tự xét**: lực điều phối qua trục đôi đang dựng mạng cộng hưởng, hay đang là cuộc tranh quyền giữa hai người trên đầu đối tác? Khi tách khỏi sức nắm của partner, mạng có còn nghe tiếng riêng của chủ thể không?$p$),
+**Tự xét**: lực điều phối qua trục đôi đang dựng mạng cộng hưởng, hay đang là cuộc tranh quyền giữa hai người trên đầu đối tác? Khi tách khỏi sức nắm của bạn đời, mạng có còn nghe tiếng riêng của chủ thể không?$p$),
 
 -- 24. Nô Bộc ← Huynh Đệ (Quyền)
 ($p$Nô Bộc$p$, $p$Huynh Đệ$p$, $p$quyen$p$,
@@ -270,17 +270,17 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 **Cách đắc khí**: khoa khí từ Mệnh nhập Nô Bộc thành phẩm có ánh trong mạng — chủ thể được vòng đối tác nhắc tên qua phẩm cốt cách, danh trong cộng đồng tới qua chính tần số bản thể. Vai diễn người-có-thanh-trong-vòng đắc khí qua tin cậy thầm lặng vào phẩm cá nhân, vốn quan hệ tích qua việc được nhớ đúng tên đúng phẩm — danh nhẹ mà bền, mạng dụng-lợi nhận diện chủ thể qua chân dung lặng.
 
-**Cách lệch hướng**: khoa khí từ Mệnh vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu sống vì ánh nhìn vòng quanh, neo tự ngã vào hình ảnh-trong-cộng-đồng. Chủ thể đo cốt cách qua số follower, qua lời khen của đối tác, qua việc được nhắc trong vòng; danh trong mạng thành thước đo bản thể, mất danh là mất gốc — phẩm tan khi không có vòng quanh xác nhận.
+**Cách lệch hướng**: khoa khí từ Mệnh vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu sống vì ánh nhìn vòng quanh, neo tự ngã vào hình ảnh-trong-cộng-đồng. Chủ thể đo cốt cách qua số người theo dõi, qua lời khen của đối tác, qua việc được nhắc trong vòng; danh trong mạng thành thước đo bản thể, mất danh là mất gốc — phẩm tan khi không có vòng quanh xác nhận.
 
 **Tự xét**: danh trong mạng dụng-lợi đang phản chiếu phẩm cốt cách, hay đang là tấm gương bản thể đứng nhìn để thấy mình tồn tại? Khi không ai trong vòng nhắc tên, cốt cách bản mệnh có còn nguyên không?$p$),
 
 -- 26. Nô Bộc ← Phụ Mẫu (Khoa)
 ($p$Nô Bộc$p$, $p$Phụ Mẫu$p$, $p$khoa$p$,
- $p$**Phi Khoa nhập Nô Bộc ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Nô Bộc. Vùng quyền uy + dòng truyền dạy tỏa sự hiển lộ vào mạng lưới dụng-lợi — bằng cấp, học vị, mentor có tiếng, tổ chức chính thống thành dấu chính danh trong vòng đối tác.
+ $p$**Phi Khoa nhập Nô Bộc ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Nô Bộc. Vùng quyền uy + dòng truyền dạy tỏa sự hiển lộ vào mạng lưới dụng-lợi — bằng cấp, học vị, người dạy có tiếng, tổ chức chính thống thành dấu chính danh trong vòng đối tác.
 
-**Cách đắc khí**: khoa khí từ Phụ Mẫu nhập Nô Bộc thành mạng có chứng — chủ thể được giới thiệu qua bằng cấp, mentor có tên đứng phía sau làm bảo chứng, tổ chức cấp trên trao danh hiệu vào vòng dụng-lợi. Vai diễn người-có-tên-có-tuổi-từ-trên đắc khí qua phẩm chính danh, đối tác tin cậy thầm lặng vì có dấu xác thực từ trục dọc — mạng vận hành nhận diện chủ thể qua nhãn được chuẩn hóa.
+**Cách đắc khí**: khoa khí từ Phụ Mẫu nhập Nô Bộc thành mạng có chứng — chủ thể được giới thiệu qua bằng cấp, người dạy có tên đứng phía sau làm bảo chứng, tổ chức cấp trên trao danh hiệu vào vòng dụng-lợi. Vai diễn người-có-tên-có-tuổi-từ-trên đắc khí qua phẩm chính danh, đối tác tin cậy thầm lặng vì có dấu xác thực từ trục dọc — mạng vận hành nhận diện chủ thể qua nhãn được chuẩn hóa.
 
-**Cách lệch hướng**: khoa khí từ Phụ Mẫu vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu sống bằng nhãn: chủ thể mượn tên mentor, treo bằng cấp làm cốt, neo tự ngã vào dấu chứng từ người trên. Khi nhãn cũ không còn hiệu lực hoặc mentor đổi đường, danh trong mạng tan; vòng dụng-lợi đối xử với chủ thể như tấm bằng chứ không như con người — phẩm thật bị che bởi vỏ chứng nhận.
+**Cách lệch hướng**: khoa khí từ Phụ Mẫu vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu sống bằng nhãn: chủ thể mượn tên người dạy, treo bằng cấp làm cốt, neo tự ngã vào dấu chứng từ người trên. Khi nhãn cũ không còn hiệu lực hoặc người dạy đổi đường, danh trong mạng tan; vòng dụng-lợi đối xử với chủ thể như tấm bằng chứ không như con người — phẩm thật bị che bởi vỏ chứng nhận.
 
 **Tự xét**: danh trong mạng qua chứng nhận người trên đang là phẩm thật, hay là tấm áo mượn từ trục dọc? Khi gỡ hết nhãn từ Phụ Mẫu, vòng quanh có còn nhận ra phẩm cốt cách bản thể không?$p$),
 
@@ -300,7 +300,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 **Cách đắc khí**: khoa khí từ Điền nhập Nô Bộc thành phẩm có gu trong mạng — chủ thể có không gian được nhắc đến trong vòng, văn phòng đẹp thành biểu tượng, lãnh địa mang dấu ấn riêng được đối tác nhớ. Vai diễn chủ-không-gian-có-thanh đắc khí qua phẩm sắp đặt, mạng dụng-lợi nhận diện chủ thể qua tần số nơi chốn sạch — danh đi qua không gian, lan vào vòng qua phẩm thẩm mỹ lãnh địa.
 
-**Cách lệch hướng**: khoa khí từ Điền vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu mượn vỏ vật chất làm danh thiếp: phải có nội thất đẹp mới được vòng để ý, neo tự ngã vào hình ảnh nhà-được-chụp. Chủ thể đo phẩm trong mạng qua decor, đối tác đến vì không gian rồi đi khi tìm chỗ đẹp hơn; danh dệt trên vỏ vật chất tan khi vỏ cũ — phẩm cốt cách bị che bởi lớp trang trí.
+**Cách lệch hướng**: khoa khí từ Điền vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu mượn vỏ vật chất làm danh thiếp: phải có nội thất đẹp mới được vòng để ý, neo tự ngã vào hình ảnh nhà-được-chụp. Chủ thể đo phẩm trong mạng qua trang trí, đối tác đến vì không gian rồi đi khi tìm chỗ đẹp hơn; danh dệt trên vỏ vật chất tan khi vỏ cũ — phẩm cốt cách bị che bởi lớp trang trí.
 
 **Tự xét**: danh trong mạng qua lãnh địa đang phản chiếu phẩm sắp đặt thật, hay đang dùng vỏ vật chất làm thước đo cốt cách? Khi không gian xấu đi, vòng quanh có còn nhận ra phẩm thật của chủ thể không?$p$),
 
@@ -310,7 +310,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 **Cách đắc khí**: khoa khí từ Quan nhập Nô Bộc thành mạng có danh nghề — chủ thể được vòng dụng-lợi biết qua phẩm chuyên môn, đồng nghiệp nhắc tên qua sản phẩm có chất, đối tác tìm đến qua tiếng nghề tích lâu. Vai diễn người-có-tên-trong-ngành đắc khí qua phẩm hành động, vốn quan hệ tích qua tin cậy thầm lặng vào năng lực — danh trong mạng có gốc thực, không phải tin đồn.
 
-**Cách lệch hướng**: khoa khí từ Quan vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu sống bằng chức danh: neo tự ngã vào title trên danh thiếp, đo phẩm trong vòng qua bậc nghề. Khi rời chức hoặc đổi nghề, danh trong mạng tan; chủ thể không có cốt cách rời vai diễn, đối tác đến qua chức và đi khi chức đổi — phẩm thật bị nhập vào nhãn nghề.
+**Cách lệch hướng**: khoa khí từ Quan vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu sống bằng chức danh: neo tự ngã vào danh xưng trên danh thiếp, đo phẩm trong vòng qua bậc nghề. Khi rời chức hoặc đổi nghề, danh trong mạng tan; chủ thể không có cốt cách rời vai diễn, đối tác đến qua chức và đi khi chức đổi — phẩm thật bị nhập vào nhãn nghề.
 
 **Tự xét**: danh trong mạng qua sự nghiệp đang phản chiếu phẩm hành động, hay đang là tấm áo chức vụ chủ thể đeo để được vòng nhận ra? Khi tháo nhãn nghề, vòng quanh có còn nhận ra cốt cách không?$p$),
 
@@ -336,11 +336,11 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 -- 32. Nô Bộc ← Tật Ách (Khoa)
 ($p$Nô Bộc$p$, $p$Tật Ách$p$, $p$khoa$p$,
- $p$**Phi Khoa nhập Nô Bộc ← Tật Ách** — Tật Ách thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Nô Bộc. Vùng vô thức + cơ thể + bóng tâm lý tỏa sự hiển lộ vào mạng lưới dụng-lợi — chính phần đã chữa và chiêm nghiệm shadow thành dấu nhận diện trong vòng đối tác và cộng đồng.
+ $p$**Phi Khoa nhập Nô Bộc ← Tật Ách** — Tật Ách thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Nô Bộc. Vùng vô thức + cơ thể + bóng tâm lý tỏa sự hiển lộ vào mạng lưới dụng-lợi — chính phần đã chữa và chiêm nghiệm mặt khuất thành dấu nhận diện trong vòng đối tác và cộng đồng.
 
-**Cách đắc khí**: khoa khí từ Tật nhập Nô Bộc thành phẩm có chiều sâu chữa lành trong mạng — chủ thể được vòng quanh nhắc đến qua câu chuyện đã đi qua, danh trong cộng đồng tới qua phẩm thấu hiểu shadow, đối tác tin cậy thầm lặng vì có gốc tự tri. Vai diễn người-có-bóng-được-soi đắc khí qua chân dung lặng có đáy, vốn quan hệ tích qua sự thật người khác cảm được — danh trong mạng có gốc nội quan, không phải mài bóng.
+**Cách đắc khí**: khoa khí từ Tật nhập Nô Bộc thành phẩm có chiều sâu chữa lành trong mạng — chủ thể được vòng quanh nhắc đến qua câu chuyện đã đi qua, danh trong cộng đồng tới qua phẩm thấu hiểu mặt khuất, đối tác tin cậy thầm lặng vì có gốc tự tri. Vai diễn người-có-bóng-được-soi đắc khí qua chân dung lặng có đáy, vốn quan hệ tích qua sự thật người khác cảm được — danh trong mạng có gốc nội quan, không phải mài bóng.
 
-**Cách lệch hướng**: khoa khí từ Tật vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu lấy đau làm thẻ danh: neo tự ngã vào câu chuyện chữa lành đã kể, đo phẩm trong vòng qua việc được nể vì đã đi qua. Chủ thể trình diễn shadow để có chỗ trong cộng đồng, mạng dụng-lợi đón nhận chiếc mặt nạ tổn thương; danh dệt trên vết thương cũ tan khi chủ thể khỏe lại — phẩm thật bị che bởi vai nạn nhân được ngưỡng mộ.
+**Cách lệch hướng**: khoa khí từ Tật vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu lấy đau làm thẻ danh: neo tự ngã vào câu chuyện chữa lành đã kể, đo phẩm trong vòng qua việc được nể vì đã đi qua. Chủ thể trình diễn mặt khuất để có chỗ trong cộng đồng, mạng dụng-lợi đón nhận chiếc mặt nạ tổn thương; danh dệt trên vết thương cũ tan khi chủ thể khỏe lại — phẩm thật bị che bởi vai nạn nhân được ngưỡng mộ.
 
 **Tự xét**: danh trong mạng qua bóng đã chữa đang là phẩm thật, hay đang dùng đau cũ làm dấu để được nhớ trong vòng? Khi không kể câu chuyện nữa, vòng quanh có còn nhận ra cốt cách không?$p$),
 
@@ -366,13 +366,13 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 -- 35. Nô Bộc ← Phu Thê (Khoa)
 ($p$Nô Bộc$p$, $p$Phu Thê$p$, $p$khoa$p$,
- $p$**Phi Khoa nhập Nô Bộc ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Nô Bộc. Vùng thân mật + partner cam kết tỏa sự hiển lộ vào mạng lưới dụng-lợi — bạn đời, quan hệ đôi đẹp, sự ăn ý cộng hưởng thành dấu nhận diện trong vòng đối tác và cộng đồng.
+ $p$**Phi Khoa nhập Nô Bộc ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Nô Bộc. Vùng thân mật + bạn đời cam kết tỏa sự hiển lộ vào mạng lưới dụng-lợi — bạn đời, quan hệ đôi đẹp, sự ăn ý cộng hưởng thành dấu nhận diện trong vòng đối tác và cộng đồng.
 
-**Cách đắc khí**: khoa khí từ Phu Thê nhập Nô Bộc thành phẩm có gốc đôi trong mạng — chủ thể và partner được vòng dụng-lợi nhắc đến như cặp có cộng hưởng, danh trong cộng đồng tới qua phẩm quan hệ thân mật lành. Vai diễn cặp-có-thanh-trong-vòng đắc khí qua tin cậy thầm lặng vào phẩm đôi, vốn quan hệ tích qua việc được mời chung — danh trong mạng có nền cộng hưởng thật, đối tác đón nhận như đơn vị hai người.
+**Cách đắc khí**: khoa khí từ Phu Thê nhập Nô Bộc thành phẩm có gốc đôi trong mạng — chủ thể và bạn đời được vòng dụng-lợi nhắc đến như cặp có cộng hưởng, danh trong cộng đồng tới qua phẩm quan hệ thân mật lành. Vai diễn cặp-có-thanh-trong-vòng đắc khí qua tin cậy thầm lặng vào phẩm đôi, vốn quan hệ tích qua việc được mời chung — danh trong mạng có nền cộng hưởng thật, đối tác đón nhận như đơn vị hai người.
 
-**Cách lệch hướng**: khoa khí từ Phu Thê vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu trưng cặp để có danh: neo tự ngã vào hình ảnh power couple trong cộng đồng, phải xuất hiện cặp đôi mới có chỗ. Chủ thể đo phẩm trong vòng qua việc được nể vì có partner đẹp, mạng dụng-lợi nhận diện chủ thể qua tư cách "vợ/chồng của"; danh dệt trên hình ảnh cặp tan khi quan hệ rạn — phẩm thật bị che bởi vai diễn đôi.
+**Cách lệch hướng**: khoa khí từ Phu Thê vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu trưng cặp để có danh: neo tự ngã vào hình ảnh cặp đôi quyền danh trong cộng đồng, phải xuất hiện cặp đôi mới có chỗ. Chủ thể đo phẩm trong vòng qua việc được nể vì có bạn đời đẹp, mạng dụng-lợi nhận diện chủ thể qua tư cách "vợ/chồng của"; danh dệt trên hình ảnh cặp tan khi quan hệ rạn — phẩm thật bị che bởi vai diễn đôi.
 
-**Tự xét**: danh trong mạng qua bạn đời đang phản chiếu phẩm cộng hưởng thật, hay đang dùng quan hệ đôi làm trang phục? Khi đứng riêng không có partner, cốt cách trong mạng có còn được nhìn không?$p$),
+**Tự xét**: danh trong mạng qua bạn đời đang phản chiếu phẩm cộng hưởng thật, hay đang dùng quan hệ đôi làm trang phục? Khi đứng riêng không có bạn đời, cốt cách trong mạng có còn được nhìn không?$p$),
 
 -- 36. Nô Bộc ← Huynh Đệ (Khoa)
 ($p$Nô Bộc$p$, $p$Huynh Đệ$p$, $p$khoa$p$,
@@ -400,11 +400,11 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 -- 38. Nô Bộc ← Phụ Mẫu (Kỵ)
 ($p$Nô Bộc$p$, $p$Phụ Mẫu$p$, $p$ki$p$,
- $p$**Phi Kỵ nhập Nô Bộc ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Nô Bộc. Vùng quyền uy + dòng truyền dạy nén trọng tâm cảm xúc vào mạng lưới dụng-lợi — khuôn mẫu cha mẹ và mentor cũ đè lên cách chủ thể đối xử với vòng đối tác và cộng đồng.
+ $p$**Phi Kỵ nhập Nô Bộc ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Nô Bộc. Vùng quyền uy + dòng truyền dạy nén trọng tâm cảm xúc vào mạng lưới dụng-lợi — khuôn mẫu cha mẹ và người dạy cũ đè lên cách chủ thể đối xử với vòng đối tác và cộng đồng.
 
-**Cách đắc khí**: kỵ khí từ Phụ Mẫu nhập Nô Bộc thành chiều sâu kế thừa — chủ thể có khả năng gắn bó dài với mentor cũ làm đối tác sau này, bền với tổ chức cũ qua nhiều biến cố. Vai diễn người-trung-thành-với-dòng-truyền-vào-mạng đắc khí qua phẩm dòng nghiệp truyền, vốn quan hệ tích qua nhiều thế hệ thầy trò chuyển thành đối tác — kỵ khí thành lực neo vòng dụng-lợi vào trục dọc.
+**Cách đắc khí**: kỵ khí từ Phụ Mẫu nhập Nô Bộc thành chiều sâu kế thừa — chủ thể có khả năng gắn bó dài với người dạy cũ làm đối tác sau này, bền với tổ chức cũ qua nhiều biến cố. Vai diễn người-trung-thành-với-dòng-truyền-vào-mạng đắc khí qua phẩm dòng nghiệp truyền, vốn quan hệ tích qua nhiều thế hệ thầy trò chuyển thành đối tác — kỵ khí thành lực neo vòng dụng-lợi vào trục dọc.
 
-**Cách lệch hướng**: kỵ khí từ Phụ Mẫu vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu lặp khuôn cha mẹ trong vòng: chủ thể đối xử với đối tác như con với cha, hoặc lặp lại pattern phục tùng/phản kháng với người trong vòng có dáng quyền uy. Chấn thương về thẩm quyền nén lại trong cách dùng người, vòng dụng-lợi thành sàn diễn lại của trục dọc cũ — không tự do chọn người ngang vai.
+**Cách lệch hướng**: kỵ khí từ Phụ Mẫu vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu lặp khuôn cha mẹ trong vòng: chủ thể đối xử với đối tác như con với cha, hoặc lặp lại cách cục phục tùng/phản kháng với người trong vòng có dáng quyền uy. Chấn thương về thẩm quyền nén lại trong cách dùng người, vòng dụng-lợi thành sàn diễn lại của trục dọc cũ — không tự do chọn người ngang vai.
 
 **Tự xét**: kỵ khí từ Phụ Mẫu đeo vào mạng đang dạy chữa lành dòng truyền, hay đang biến vòng dụng-lợi thành sân khấu lặp lại quan hệ với cha mẹ? Khi gỡ khuôn cũ, ai trong vòng được nhìn như con người ngang vai?$p$),
 
@@ -462,7 +462,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 ($p$Nô Bộc$p$, $p$Tật Ách$p$, $p$ki$p$,
  $p$**Phi Kỵ nhập Nô Bộc ← Tật Ách** — Tật Ách thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Nô Bộc. Vùng vô thức + cơ thể + bóng tâm lý nén trọng tâm cảm xúc vào mạng lưới dụng-lợi — chấn thương ngầm về phản bội, bị bỏ rơi, bị chiếm công đè lên cách chủ thể tin và buông đối tác.
 
-**Cách đắc khí**: kỵ khí từ Tật nhập Nô Bộc thành chiều sâu chữa qua vòng — chủ thể nhận diện được pattern phòng vệ trong cách dùng người, dùng chính chiêm nghiệm shadow để hiểu vì sao mình giữ chặt một số đối tác. Vai diễn người-chữa-qua-mạng đắc khí qua phẩm tự tri sâu, vòng dụng-lợi thành phòng thí nghiệm soi vô thức — kỵ khí thành lực đào sâu hiểu mình qua việc tương tác với cộng đồng.
+**Cách đắc khí**: kỵ khí từ Tật nhập Nô Bộc thành chiều sâu chữa qua vòng — chủ thể nhận diện được cách cục phòng vệ trong cách dùng người, dùng chính chiêm nghiệm mặt khuất để hiểu vì sao mình giữ chặt một số đối tác. Vai diễn người-chữa-qua-mạng đắc khí qua phẩm tự tri sâu, vòng dụng-lợi thành phòng thí nghiệm soi vô thức — kỵ khí thành lực đào sâu hiểu mình qua việc tương tác với cộng đồng.
 
 **Cách lệch hướng**: kỵ khí từ Tật vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu cảnh giác tột độ: chủ thể lo bị phản bội đến mức kiểm tra liên tục lòng trung của đối tác, neo bản thể vào nỗi sợ bị chiếm công. Mỗi đối tác mới đều bị soi qua vết thương cũ, vòng dụng-lợi co lại quanh ám ảnh "ai sẽ phản tôi tiếp"; chủ thể tự tạo sự phản bội bằng chính sự đề phòng — bóng nén thành lưới giam mạng.
 
@@ -482,7 +482,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 ($p$Nô Bộc$p$, $p$Tử Tức$p$, $p$ki$p$,
  $p$**Phi Kỵ nhập Nô Bộc ← Tử Tức** — Tử Tức thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Nô Bộc. Vùng kế thừa + nuôi dưỡng + đứa con tinh thần nén trọng tâm cảm xúc vào mạng lưới dụng-lợi — sản phẩm chung, học trò cũ, dự án lớn thành sức nặng neo lên cách chủ thể giữ đối tác và cộng sự.
 
-**Cách đắc khí**: kỵ khí từ Tử nhập Nô Bộc thành chiều sâu qua việc nuôi chung — chủ thể bền với cộng sự cùng nuôi dự án qua nhiều năm, giữ học trò cũ thành đối tác lâu, không bỏ rơi đứa con tinh thần khi nó khó. Vai diễn người-không-buông-co-creator đắc khí qua phẩm trung thành kế thừa, mạng dụng-lợi neo trên gốc cùng sinh ra cái gì đó — kỵ khí thành lực giữ vòng qua chính việc đã nuôi cùng.
+**Cách đắc khí**: kỵ khí từ Tử nhập Nô Bộc thành chiều sâu qua việc nuôi chung — chủ thể bền với cộng sự cùng nuôi dự án qua nhiều năm, giữ học trò cũ thành đối tác lâu, không bỏ rơi đứa con tinh thần khi nó khó. Vai diễn người-không-buông-co-người sáng tạo đắc khí qua phẩm trung thành kế thừa, mạng dụng-lợi neo trên gốc cùng sinh ra cái gì đó — kỵ khí thành lực giữ vòng qua chính việc đã nuôi cùng.
 
 **Cách lệch hướng**: kỵ khí từ Tử vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu không buông cộng sự cũ vì đã đẻ chung dự án: chủ thể giữ đối tác kém phẩm vì "chúng tôi đã làm sản phẩm này cùng nhau". Đứa con tinh thần thành xích neo vòng vận hành đã hỏng, ám về việc phá dự án nén kín, kẹt trong cảm giác tội lỗi khi nghĩ chuyển sang cộng tác mới — vòng dụng-lợi cũ hóa lưới giam vì kỷ niệm chung.
 
@@ -490,13 +490,13 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 -- 47. Nô Bộc ← Phu Thê (Kỵ)
 ($p$Nô Bộc$p$, $p$Phu Thê$p$, $p$ki$p$,
- $p$**Phi Kỵ nhập Nô Bộc ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Nô Bộc. Vùng thân mật + partner cam kết nén trọng tâm cảm xúc vào mạng lưới dụng-lợi — bạn đời cũ, ex-partner còn liên quan công việc, mâu thuẫn vợ chồng tràn vào vòng đối tác thành sức nặng đè lên mạng.
+ $p$**Phi Kỵ nhập Nô Bộc ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Nô Bộc. Vùng thân mật + bạn đời cam kết nén trọng tâm cảm xúc vào mạng lưới dụng-lợi — bạn đời cũ, ex-bạn đời còn liên quan công việc, mâu thuẫn vợ chồng tràn vào vòng đối tác thành sức nặng đè lên mạng.
 
-**Cách đắc khí**: kỵ khí từ Phu Thê nhập Nô Bộc thành chiều sâu xuyên trục đôi — chủ thể giữ được đối tác chung với partner qua biến động quan hệ, có khả năng phân tách kênh tình và kênh dụng để vòng dụng-lợi không tan theo sóng vợ chồng. Vai diễn người-giữ-vòng-dù-trục-đôi-rạn đắc khí qua phẩm bản lĩnh phân kênh, mạng dụng-lợi có nền vì có chủ thể làm trục neo tách biệt — kỵ khí thành lực giữ phẩm chuyên môn qua khúc khó thân mật.
+**Cách đắc khí**: kỵ khí từ Phu Thê nhập Nô Bộc thành chiều sâu xuyên trục đôi — chủ thể giữ được đối tác chung với bạn đời qua biến động quan hệ, có khả năng phân tách kênh tình và kênh dụng để vòng dụng-lợi không tan theo sóng vợ chồng. Vai diễn người-giữ-vòng-dù-trục-đôi-rạn đắc khí qua phẩm bản lĩnh phân kênh, mạng dụng-lợi có nền vì có chủ thể làm trục neo tách biệt — kỵ khí thành lực giữ phẩm chuyên môn qua khúc khó thân mật.
 
-**Cách lệch hướng**: kỵ khí từ Phu Thê vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu mang xung đột vợ chồng vào vòng: chủ thể không phân được kênh, kéo đối tác chung vào việc đứng phe trong mâu thuẫn đôi. Cả nể chéo kênh giữa vùng dụng và vùng tình thân mật, vòng dụng-lợi thành sàn diễn lại quan hệ với partner; mạng tan theo ex hoặc thành chiến trường giành phe — đối tác mất chỗ đứng riêng.
+**Cách lệch hướng**: kỵ khí từ Phu Thê vào Nô Bộc nhưng mạng vốn biến động — phòng vệ kiểu mang xung đột vợ chồng vào vòng: chủ thể không phân được kênh, kéo đối tác chung vào việc đứng phe trong mâu thuẫn đôi. Cả nể chéo kênh giữa vùng dụng và vùng tình thân mật, vòng dụng-lợi thành sàn diễn lại quan hệ với bạn đời; mạng tan theo ex hoặc thành chiến trường giành phe — đối tác mất chỗ đứng riêng.
 
-**Tự xét**: kỵ khí đeo về mạng qua trục đôi đang dạy phân kênh tình-dụng, hay đang biến vòng dụng-lợi thành phần kéo dài của xung đột vợ chồng? Khi đứng riêng ngoài quan hệ partner, vòng có thở được như mạng riêng không?$p$),
+**Tự xét**: kỵ khí đeo về mạng qua trục đôi đang dạy phân kênh tình-dụng, hay đang biến vòng dụng-lợi thành phần kéo dài của xung đột vợ chồng? Khi đứng riêng ngoài quan hệ bạn đời, vòng có thở được như mạng riêng không?$p$),
 
 -- 48. Nô Bộc ← Huynh Đệ (Kỵ)
 ($p$Nô Bộc$p$, $p$Huynh Đệ$p$, $p$ki$p$,

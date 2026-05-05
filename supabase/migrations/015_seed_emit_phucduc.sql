@@ -53,7 +53,7 @@ Tự xét: sức nặng tinh thần đang vào chiều sâu của bản thể, h
 -- ════════════════════════════════════════════════════════════════════════
 
 ($p$Phúc Đức$p$, $p$Phụ Mẫu$p$, $p$loc$p$,
- $p$Phúc Đức phi Lộc → Phụ Mẫu — Phúc cung hóa Lộc, lộc khí phi xuất nhập cung Phụ Mẫu. Dòng phước nền chảy về cha mẹ, mentor, thẩm quyền — quan hệ với người trên được tô khí an cội nguồn.
+ $p$Phúc Đức phi Lộc → Phụ Mẫu — Phúc cung hóa Lộc, lộc khí phi xuất nhập cung Phụ Mẫu. Dòng phước nền chảy về cha mẹ, người dạy, thẩm quyền — quan hệ với người trên được tô khí an cội nguồn.
 
 Cách đắc khí: Phúc lưu khí về Phụ, bản nhân tự nhiên có duyên dịu với bậc trên, gặp thầy đúng lúc, được hậu thuẫn không phải xin. Lộc khí thấm vào kênh truyền dạy, tin cậy thầm lặng giữa mình và người dìu dắt — di sản tinh thần được nhận mượt, không gồng để xứng.
 

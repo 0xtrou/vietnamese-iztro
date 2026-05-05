@@ -59,9 +59,9 @@ $p$**Mệnh tự hóa Kỵ** — Mệnh thiên can hóa tinh diệu chủ Kỵ, 
 
 -- 2.1 Mệnh phi Lộc → Phụ Mẫu
 ($p$Mệnh$p$, $p$Phụ Mẫu$p$, $p$loc$p$,
-$p$**Mệnh phi Lộc → Phụ Mẫu** — Mệnh thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Phụ Mẫu. Bản thể ngầm dẫn dòng chảy về vùng quyền uy, cha mẹ và mentor — chủ thể tỏa khí thuận về phía người trên, lộc tới qua kênh tiếp nhận chứ không qua đối kháng.
+$p$**Mệnh phi Lộc → Phụ Mẫu** — Mệnh thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Phụ Mẫu. Bản thể ngầm dẫn dòng chảy về vùng quyền uy, cha mẹ và người dạy — chủ thể tỏa khí thuận về phía người trên, lộc tới qua kênh tiếp nhận chứ không qua đối kháng.
 
-**Cách đắc khí**: Bản mệnh mềm với người trên một cách tự nhiên, tiếp nhận quyền uy không gồng; lộc khí lan vào quan hệ với cha mẹ, sếp, người dạy bảo. Chủ thể đứng vai người được dìu, được trao gửi, có duyên với mentor — lộc tới qua chiều thâu nhận, vốn dày dần qua từng lớp người dẫn đường.
+**Cách đắc khí**: Bản mệnh mềm với người trên một cách tự nhiên, tiếp nhận quyền uy không gồng; lộc khí lan vào quan hệ với cha mẹ, sếp, người dạy bảo. Chủ thể đứng vai người được dìu, được trao gửi, có duyên với người dạy — lộc tới qua chiều thâu nhận, vốn dày dần qua từng lớp người dẫn đường.
 
 **Cách lệch hướng**: Lộc khí đổ về trên hóa thành chiều một phía — phòng vệ kiểu con ngoan, neo bản thể vào kỳ vọng người trên, cho đi sự dễ chịu mà quên giữ phần cho mình. Bản thể tan vào vai diễn được ưu ái, đồng nhất tự ngã với cái nhìn của cha mẹ, không phân biệt ai đang chọn.
 
@@ -69,7 +69,7 @@ $p$**Mệnh phi Lộc → Phụ Mẫu** — Mệnh thiên can hóa tinh diệu c
 
 -- 2.2 Mệnh phi Quyền → Phụ Mẫu
 ($p$Mệnh$p$, $p$Phụ Mẫu$p$, $p$quyen$p$,
-$p$**Mệnh phi Quyền → Phụ Mẫu** — Mệnh thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Phụ Mẫu. Bản thể đẩy sức nắm về vùng quyền uy — chủ thể ngầm muốn định hình lại tương quan với cha mẹ, mentor, cơ quan thẩm quyền; không nhận khuôn cũ thụ động, mà có ý dựng lại.
+$p$**Mệnh phi Quyền → Phụ Mẫu** — Mệnh thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Phụ Mẫu. Bản thể đẩy sức nắm về vùng quyền uy — chủ thể ngầm muốn định hình lại tương quan với cha mẹ, người dạy, cơ quan thẩm quyền; không nhận khuôn cũ thụ động, mà có ý dựng lại.
 
 **Cách đắc khí**: Bản mệnh có lực đối thoại với người trên, không khúm núm cũng không phá; chủ thể đặt được ranh giới với cha mẹ, đề xuất được với sếp, dụng quyền của mình một cách có cấu trúc. Tự ngã đứng ngang với uy quyền, vai diễn xã hội có cốt — quyền khí thành lực dựng lại quan hệ trục trên.
 
@@ -79,9 +79,9 @@ $p$**Mệnh phi Quyền → Phụ Mẫu** — Mệnh thiên can hóa tinh diệu
 
 -- 2.3 Mệnh phi Khoa → Phụ Mẫu
 ($p$Mệnh$p$, $p$Phụ Mẫu$p$, $p$khoa$p$,
-$p$**Mệnh phi Khoa → Phụ Mẫu** — Mệnh thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Phụ Mẫu. Bản thể tỏa sự hiển lộ về vùng quyền uy — chủ thể ngầm muốn được người trên nhìn thấy, được công nhận chính thức, mang tên mang tuổi qua kênh học vị, mentor, tổ chức.
+$p$**Mệnh phi Khoa → Phụ Mẫu** — Mệnh thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Phụ Mẫu. Bản thể tỏa sự hiển lộ về vùng quyền uy — chủ thể ngầm muốn được người trên nhìn thấy, được công nhận chính thức, mang tên mang tuổi qua kênh học vị, người dạy, tổ chức.
 
-**Cách đắc khí**: Bản mệnh có duyên với người dạy, được nhắc tên ở những vùng có thẩm quyền; chủ thể nhận bằng cấp, công nhận chính danh, có vai trò sạch trong mắt người trên. Vai người được mentor tin cậy thầm lặng, danh không cầu mà có — khoa khí lan vào vùng quyền uy thành phẩm có chứng.
+**Cách đắc khí**: Bản mệnh có duyên với người dạy, được nhắc tên ở những vùng có thẩm quyền; chủ thể nhận bằng cấp, công nhận chính danh, có vai trò sạch trong mắt người trên. Vai người được người dạy tin cậy thầm lặng, danh không cầu mà có — khoa khí lan vào vùng quyền uy thành phẩm có chứng.
 
 **Cách lệch hướng**: Khoa khí treo lên trên hóa thành sống vì ánh nhìn người trên — phòng vệ kiểu đứa con xuất sắc, neo tự ngã vào sự công nhận của cha mẹ và sếp. Bản thể đo cốt cách qua con dấu, đồng nhất với tấm bằng và lời khen; không có duyệt từ trên, tự ngã hụt một khoảng không lấp.
 
@@ -91,7 +91,7 @@ $p$**Mệnh phi Khoa → Phụ Mẫu** — Mệnh thiên can hóa tinh diệu ch
 ($p$Mệnh$p$, $p$Phụ Mẫu$p$, $p$ki$p$,
 $p$**Mệnh phi Kỵ → Phụ Mẫu** — Mệnh thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Phụ Mẫu. Bản thể nén trọng tâm cảm xúc về vùng quyền uy — chủ thể không buông được mối quan hệ với cha mẹ, sếp, người dạy; vùng người trên thành nơi neo nặng nhất trong cấu trúc đời sống.
 
-**Cách đắc khí**: Bản mệnh ở lại lâu với chủ đề cha mẹ và quyền uy, không lướt qua, không cắt vội; có khả năng làm việc sâu với khuôn mẫu thẩm quyền nội tại. Chủ thể bền với mentor qua khúc khó, trung thành có gốc — kỵ khí về vùng trên thành chiều sâu dòng nghiệp truyền được nhìn thấy.
+**Cách đắc khí**: Bản mệnh ở lại lâu với chủ đề cha mẹ và quyền uy, không lướt qua, không cắt vội; có khả năng làm việc sâu với khuôn mẫu thẩm quyền nội tại. Chủ thể bền với người dạy qua khúc khó, trung thành có gốc — kỵ khí về vùng trên thành chiều sâu dòng nghiệp truyền được nhìn thấy.
 
 **Cách lệch hướng**: Kỵ khí dồn lên trên hóa thành dây neo nặng — phòng vệ kiểu con cái không lớn, neo bản thể vào tổn thương sớm với cha mẹ. Bản thể đi đâu cũng mang khuôn cũ áp lên người có quyền, lặp lại vòng phục tùng-phản kháng, chấn thương nguyên thủy nén kín trong tự ngã.
 
@@ -171,7 +171,7 @@ $p$**Mệnh phi Khoa → Điền Trạch** — Mệnh thiên can hóa tinh diệ
 
 **Cách đắc khí**: Bản mệnh có thẩm mỹ trong sắp đặt, tần số không gian sạch, nhà mang dấu ấn riêng; khoa khí lan vào kho thành phẩm có thanh. Chủ thể đứng vai người có nơi chốn được người nhắc đến, không gian sống là chân dung lặng — danh nhẹ mà bền, lãnh địa phản chiếu phẩm của bản thể.
 
-**Cách lệch hướng**: Khoa khí trưng lãnh địa hóa thành sống vì cái nhìn vào nhà mình — phòng vệ kiểu nội thất phải đẹp với khách, neo tự ngã vào không gian được chụp ảnh. Bản thể đo cốt cách qua decor, đồng nhất với hình ảnh tổ ấm; nhà thật sống trong đó hụt dần khi mọi vật phải giữ vai trình diễn.
+**Cách lệch hướng**: Khoa khí trưng lãnh địa hóa thành sống vì cái nhìn vào nhà mình — phòng vệ kiểu nội thất phải đẹp với khách, neo tự ngã vào không gian được chụp ảnh. Bản thể đo cốt cách qua trang trí, đồng nhất với hình ảnh tổ ấm; nhà thật sống trong đó hụt dần khi mọi vật phải giữ vai trình diễn.
 
 **Tự xét**: khoa khí phóng về lãnh địa — chủ thể đang sống trong không gian của mình, hay đang dựng sân khấu cho cốt cách? Tần số nhà này còn cho mình thở, hay đã thành phần trưng?$p$),
 
@@ -193,7 +193,7 @@ $p$**Mệnh phi Kỵ → Điền Trạch** — Mệnh thiên can hóa tinh diệ
 ($p$Mệnh$p$, $p$Quan Lộc$p$, $p$loc$p$,
 $p$**Mệnh phi Lộc → Quan Lộc** — Mệnh thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Quan Lộc. Bản thể tỏa dòng chảy về vùng vai trò công cộng — chủ thể ngầm dẫn khí gốc vào sự nghiệp, vào sân khấu xã hội; lộc thấm vào việc làm chứ không qua áp lực, vai diễn tới mà không cầu.
 
-**Cách đắc khí**: Bản mệnh in flow trong công việc đúng phẩm, sự nghiệp tới qua kênh tự nhiên không gồng; lộc khí lan vào vai trò thành chất lượng đóng góp dày. Chủ thể đứng vai người làm có duyên, được giao việc dài, tin cậy thầm lặng trong tổ chức — lộc tới qua phẩm của hành động, qua dụng tài chứ không qua phô.
+**Cách đắc khí**: Bản mệnh thuận dòng trong công việc đúng phẩm, sự nghiệp tới qua kênh tự nhiên không gồng; lộc khí lan vào vai trò thành chất lượng đóng góp dày. Chủ thể đứng vai người làm có duyên, được giao việc dài, tin cậy thầm lặng trong tổ chức — lộc tới qua phẩm của hành động, qua dụng tài chứ không qua phô.
 
 **Cách lệch hướng**: Lộc khí trôi vào vai diễn hóa thành cuốn theo công việc — phòng vệ kiểu người tốt việc ở mọi vị trí, neo bản thể vào sự bận rộn dễ chịu. Bản thể chảy mãi qua các vai mà không tích cốt riêng, đồng nhất tự ngã với việc đang làm; khi vai mất thì cái tôi cũng hụt một khoảng.
 
@@ -205,7 +205,7 @@ $p$**Mệnh phi Quyền → Quan Lộc** — Mệnh thiên can hóa tinh diệu 
 
 **Cách đắc khí**: Bản mệnh có cốt cho vai trò, dẫn dắt được, đặt được khung cho công việc; quyền khí lan vào sự nghiệp thành lực điều phối có hướng. Chủ thể đứng vai người dựng được sân chơi của mình, có khả năng đóng vai chính trong cấu trúc xã hội — tự ngã có sức kéo dài dự án, vai diễn có cốt vận hành.
 
-**Cách lệch hướng**: Quyền khí siết vai diễn hóa thành cứng với vị trí — phòng vệ kiểu phải-là-chủ, neo cái tôi vào title và cấp bậc. Bản thể không nhả chỗ, không tin người khác làm được, vòng lặp tự gánh-không-buông; sân khấu công cộng thành nơi gồng liên tục, đo cốt cách bằng quyền hạn nắm trong tay.
+**Cách lệch hướng**: Quyền khí siết vai diễn hóa thành cứng với vị trí — phòng vệ kiểu phải-là-chủ, neo cái tôi vào danh xưng và cấp bậc. Bản thể không nhả chỗ, không tin người khác làm được, vòng lặp tự gánh-không-buông; sân khấu công cộng thành nơi gồng liên tục, đo cốt cách bằng quyền hạn nắm trong tay.
 
 **Tự xét**: quyền khí phóng về vai trò — chủ thể đang dựng đóng góp thật, hay đang dùng vị trí làm khung giữ cốt cách? Cái tôi này tự đứng, hay đang dựa vào ghế?$p$),
 
@@ -215,7 +215,7 @@ $p$**Mệnh phi Khoa → Quan Lộc** — Mệnh thiên can hóa tinh diệu ch�
 
 **Cách đắc khí**: Bản mệnh có thanh danh sạch trong nghề, được công nhận xứng đáng, không cầu mà có ánh; khoa khí lan vào vai trò thành phẩm có chứng. Chủ thể đứng vai người được nhắc đến vì việc làm tinh tế, danh lan qua kênh chuyên môn, không phô — khoa khí thành sức ảnh hưởng nhẹ mà bền trong cấu trúc xã hội.
 
-**Cách lệch hướng**: Khoa khí treo lên vai diễn hóa thành sống vì title và lời khen — phòng vệ kiểu phải-được-công-nhận, neo tự ngã vào hồ sơ và bằng cấp. Bản thể đo cốt cách qua chức danh, đồng nhất tự ngã với vai đang đóng; mất title thì hụt một khoảng cốt không lấp được.
+**Cách lệch hướng**: Khoa khí treo lên vai diễn hóa thành sống vì danh xưng và lời khen — phòng vệ kiểu phải-được-công-nhận, neo tự ngã vào hồ sơ và bằng cấp. Bản thể đo cốt cách qua chức danh, đồng nhất tự ngã với vai đang đóng; mất danh xưng thì hụt một khoảng cốt không lấp được.
 
 **Tự xét**: khoa khí phóng về vai trò — chủ thể đang đóng góp xứng phẩm, hay đang sống cho mắt nhìn của khán giả? Cốt cách bản mệnh có còn nguyên khi không ai gọi tên chức danh?$p$),
 
@@ -225,7 +225,7 @@ $p$**Mệnh phi Kỵ → Quan Lộc** — Mệnh thiên can hóa tinh diệu ch�
 
 **Cách đắc khí**: Bản mệnh có chiều sâu kiên trì với một con đường nghề, ở lại lâu qua khúc khó, không nhảy việc lướt qua. Kỵ khí về vai trò thành lực bền — chủ thể có khả năng đào sâu một lĩnh vực, không buông cho mình dễ dãi; bài học buông sâu nằm trong cách định nghĩa thành công, vai diễn có khối lâu năm.
 
-**Cách lệch hướng**: Kỵ khí đeo vai diễn hóa thành ám ảnh sự nghiệp — phòng vệ kiểu workaholic có triết lý, neo cái tôi vào việc làm, đồng nhất tự ngã với vai đang đóng. Vòng lặp kiểm tra-không-đủ-tốt, bản thể không cho mình nghỉ; chấn thương về xứng đáng nén lại trong áp lực phải đạt.
+**Cách lệch hướng**: Kỵ khí đeo vai diễn hóa thành ám ảnh sự nghiệp — phòng vệ kiểu nghiện việc có triết lý, neo cái tôi vào việc làm, đồng nhất tự ngã với vai đang đóng. Vòng lặp kiểm tra-không-đủ-tốt, bản thể không cho mình nghỉ; chấn thương về xứng đáng nén lại trong áp lực phải đạt.
 
 **Tự xét**: kỵ khí đeo về vai trò — chủ thể đang đào sâu sứ mệnh, hay đang cày để khỏi phải nhìn vào trong? Cái ai bên trong vẫn quan sát có còn thấy mình ngoài bộ đồ công sở?$p$),
 
@@ -323,31 +323,31 @@ $p$**Mệnh phi Kỵ → Thiên Di** — Mệnh thiên can hóa tinh diệu ch�
 
 -- 8.1 Mệnh phi Lộc → Tật Ách
 ($p$Mệnh$p$, $p$Tật Ách$p$, $p$loc$p$,
-$p$**Mệnh phi Lộc → Tật Ách** — Mệnh thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Tật Ách. Bản thể tỏa dòng chảy về vùng vô thức và thân — chủ thể ngầm dẫn khí gốc xuống lưu vực dưới, lộc thấm vào cơ thể, vào shadow, vào phần ẩn của tâm trí; dòng nuôi đi vào trong chứ không tỏa ra.
+$p$**Mệnh phi Lộc → Tật Ách** — Mệnh thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Tật Ách. Bản thể tỏa dòng chảy về vùng vô thức và thân — chủ thể ngầm dẫn khí gốc xuống lưu vực dưới, lộc thấm vào cơ thể, vào mặt khuất, vào phần ẩn của tâm trí; dòng nuôi đi vào trong chứ không tỏa ra.
 
 **Cách đắc khí**: Bản mệnh có duyên với chính cơ thể, cảm được tín hiệu từ thân, khí lan vào vô thức thành sức chữa lành tự nhiên; lộc khí về Tật Ách thành kênh nội quan êm. Chủ thể đứng vai người làm việc với chính bóng tối mình bằng sự tử tế, sinh khí dày dần qua mỗi lần ngồi với phần ẩn — đây là cửa thiền nội tại được mở nhẹ.
 
-**Cách lệch hướng**: Lộc khí đổ vào vô thức hóa thành nuông chiều shadow — phòng vệ kiểu tự thương có triết lý, neo bản thể vào việc lý giải cơ chế phòng vệ thay vì đổi. Bản thể tử tế với chính tổn thương đến mức không động được, dòng chảy thành vùng đệm cho khuôn mẫu phản ứng cũ tiếp tục chạy.
+**Cách lệch hướng**: Lộc khí đổ vào vô thức hóa thành nuông chiều mặt khuất — phòng vệ kiểu tự thương có triết lý, neo bản thể vào việc lý giải cơ chế phòng vệ thay vì đổi. Bản thể tử tế với chính tổn thương đến mức không động được, dòng chảy thành vùng đệm cho khuôn mẫu phản ứng cũ tiếp tục chạy.
 
-**Tự xét**: lộc khí về tới lưu vực dưới — chủ thể đang dìu shadow đi vào ánh, hay đang nuôi dưỡng chính phần đáng được chuyển hóa? Cái tử tế với mình này còn là chữa lành, hay đã thành chỗ trú cho khuôn cũ?$p$),
+**Tự xét**: lộc khí về tới lưu vực dưới — chủ thể đang dìu mặt khuất đi vào ánh, hay đang nuôi dưỡng chính phần đáng được chuyển hóa? Cái tử tế với mình này còn là chữa lành, hay đã thành chỗ trú cho khuôn cũ?$p$),
 
 -- 8.2 Mệnh phi Quyền → Tật Ách
 ($p$Mệnh$p$, $p$Tật Ách$p$, $p$quyen$p$,
-$p$**Mệnh phi Quyền → Tật Ách** — Mệnh thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Tật Ách. Bản thể đẩy sức nắm về vùng vô thức và thân — chủ thể ngầm muốn chủ động với cơ thể, định hình lại shadow, đặt khung cho phần ẩn; quyền khí phóng vào lưu vực dưới thành lực kiểm soát cái không thấy.
+$p$**Mệnh phi Quyền → Tật Ách** — Mệnh thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Tật Ách. Bản thể đẩy sức nắm về vùng vô thức và thân — chủ thể ngầm muốn chủ động với cơ thể, định hình lại mặt khuất, đặt khung cho phần ẩn; quyền khí phóng vào lưu vực dưới thành lực kiểm soát cái không thấy.
 
 **Cách đắc khí**: Bản mệnh có kỷ luật với thân, có khung cho thực hành chữa lành, không thả trôi khuôn mẫu phản ứng; quyền khí lan vào Tật Ách thành lực dựng lại tương quan với chính cơ thể. Chủ thể đứng vai người làm chủ phòng vệ của mình, có khả năng đặt giới hạn cho chính cơn cuộn nội tại — tự ngã có sức điều phối tầng dưới.
 
-**Cách lệch hướng**: Quyền khí siết vùng vô thức hóa thành đè nén shadow — phòng vệ kiểu tâm trí cứng phải thắng cơ thể, neo cái tôi vào việc kiểm soát cảm xúc. Bản thể coi tín hiệu thân là kẻ phá rối, vòng lặp ép-rồi-bùng; cơ thể thành chiến trường thay vì người cố vấn, áp lực dồn lại biểu hiện qua kênh không kiểm soát được.
+**Cách lệch hướng**: Quyền khí siết vùng vô thức hóa thành đè nén mặt khuất — phòng vệ kiểu tâm trí cứng phải thắng cơ thể, neo cái tôi vào việc kiểm soát cảm xúc. Bản thể coi tín hiệu thân là kẻ phá rối, vòng lặp ép-rồi-bùng; cơ thể thành chiến trường thay vì người cố vấn, áp lực dồn lại biểu hiện qua kênh không kiểm soát được.
 
 **Tự xét**: quyền khí phóng về lưu vực dưới — chủ thể đang chủ động chữa lành, hay đang dùng ý chí đè cái không vừa khung? Cơ thể này còn là đồng minh, hay đã thành kẻ phải trị?$p$),
 
 -- 8.3 Mệnh phi Khoa → Tật Ách
 ($p$Mệnh$p$, $p$Tật Ách$p$, $p$khoa$p$,
-$p$**Mệnh phi Khoa → Tật Ách** — Mệnh thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Tật Ách. Bản thể tỏa sự hiển lộ về vùng vô thức và thân — chủ thể ngầm muốn phần ẩn được nhìn thấy, có ngôn ngữ cho shadow, mang phẩm vào cách nói về tổn thương.
+$p$**Mệnh phi Khoa → Tật Ách** — Mệnh thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Tật Ách. Bản thể tỏa sự hiển lộ về vùng vô thức và thân — chủ thể ngầm muốn phần ẩn được nhìn thấy, có ngôn ngữ cho mặt khuất, mang phẩm vào cách nói về tổn thương.
 
-**Cách đắc khí**: Bản mệnh có ngôn ngữ tinh tế cho chiều sâu nội tâm, nói được về vô thức mà không sáo; khoa khí lan vào Tật Ách thành phẩm trong cách kể câu chuyện chữa lành. Chủ thể đứng vai người làm việc với shadow một cách có thẩm mỹ, sức ảnh hưởng nhẹ qua việc mở chính phần ẩn của mình — danh đến qua chân thật có thanh.
+**Cách đắc khí**: Bản mệnh có ngôn ngữ tinh tế cho chiều sâu nội tâm, nói được về vô thức mà không sáo; khoa khí lan vào Tật Ách thành phẩm trong cách kể câu chuyện chữa lành. Chủ thể đứng vai người làm việc với mặt khuất một cách có thẩm mỹ, sức ảnh hưởng nhẹ qua việc mở chính phần ẩn của mình — danh đến qua chân thật có thanh.
 
-**Cách lệch hướng**: Khoa khí treo lên vô thức hóa thành kể chuyện vết thương cho người ngắm — phòng vệ kiểu trauma có phong cách, neo tự ngã vào hình ảnh người đã trải qua. Bản thể đo cốt cách qua câu chuyện đau đẹp, đồng nhất tự ngã với vết thương đã được kể lại; chữa lành thật chìm sau lớp ngôn từ trình diễn.
+**Cách lệch hướng**: Khoa khí treo lên vô thức hóa thành kể chuyện vết thương cho người ngắm — phòng vệ kiểu sang chấn có phong cách, neo tự ngã vào hình ảnh người đã trải qua. Bản thể đo cốt cách qua câu chuyện đau đẹp, đồng nhất tự ngã với vết thương đã được kể lại; chữa lành thật chìm sau lớp ngôn từ trình diễn.
 
 **Tự xét**: khoa khí phóng về lưu vực dưới — chủ thể đang để phần ẩn thật hiển ra, hay đang dùng câu chuyện đau để xây thanh? Cốt cách bản mệnh có còn nguyên khi không ai biết về vết thương?$p$),
 
@@ -355,11 +355,11 @@ $p$**Mệnh phi Khoa → Tật Ách** — Mệnh thiên can hóa tinh diệu ch�
 ($p$Mệnh$p$, $p$Tật Ách$p$, $p$ki$p$,
 $p$**Mệnh phi Kỵ → Tật Ách** — Mệnh thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Tật Ách. Bản thể nén trọng tâm cảm xúc về vùng vô thức và thân — chủ thể không buông được tổn thương cũ, không lướt qua tín hiệu cơ thể; lưu vực dưới thành nơi neo nặng nhất, cũng là cửa thiền sâu nhất.
 
-**Cách đắc khí**: Bản mệnh có chiều sâu kiên trì với chính shadow, ở lại với phần ẩn qua khúc khó, không trốn vào bận rộn. Kỵ khí về Tật Ách thành lực đào — chủ thể có khả năng làm việc dài hạn với một khuôn mẫu phòng vệ, một vết thương gốc; bài học buông sâu đặt ngay trong cấu trúc, cửa thiền nội tại được mời đi vào.
+**Cách đắc khí**: Bản mệnh có chiều sâu kiên trì với chính mặt khuất, ở lại với phần ẩn qua khúc khó, không trốn vào bận rộn. Kỵ khí về Tật Ách thành lực đào — chủ thể có khả năng làm việc dài hạn với một khuôn mẫu phòng vệ, một vết thương gốc; bài học buông sâu đặt ngay trong cấu trúc, cửa thiền nội tại được mời đi vào.
 
 **Cách lệch hướng**: Kỵ khí đeo lưu vực dưới hóa thành ám ảnh tự đào — phòng vệ kiểu tự phán xét, neo bản thể vào tổn thương như căn tính. Vòng lặp tra hỏi cùng một vết thương, đồng nhất tự ngã với cái bị tổn; thân thành nơi nén dồn, dấu hiệu kéo dài là tiếng kêu của bài học bị đào mãi không cho lành.
 
-**Tự xét**: kỵ khí đeo về lưu vực dưới — chủ thể đang ngồi với shadow để chuyển hóa, hay đang giữ tổn thương vì nó đã quá thân với cốt cách? Cái ai bên trong vẫn quan sát có còn thấy mình ngoài vết thương?$p$),
+**Tự xét**: kỵ khí đeo về lưu vực dưới — chủ thể đang ngồi với mặt khuất để chuyển hóa, hay đang giữ tổn thương vì nó đã quá thân với cốt cách? Cái ai bên trong vẫn quan sát có còn thấy mình ngoài vết thương?$p$),
 
 -- =====================================================================
 -- 9. Mệnh → Tài Bạch
@@ -379,7 +379,7 @@ $p$**Mệnh phi Lộc → Tài Bạch** — Mệnh thiên can hóa tinh diệu c
 ($p$Mệnh$p$, $p$Tài Bạch$p$, $p$quyen$p$,
 $p$**Mệnh phi Quyền → Tài Bạch** — Mệnh thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Tài Bạch. Bản thể đẩy sức nắm về vùng dòng tài — chủ thể ngầm muốn chủ động với tiền, định hình lại quan hệ với vật chất; quyền khí phóng vào tài tinh thành lực dựng cấu trúc tài chính.
 
-**Cách đắc khí**: Bản mệnh có cốt với tiền, dụng tài có khung, kỷ luật trong thu chi không khô; quyền khí lan vào Tài Bạch thành lực điều phối tài chính có hướng. Chủ thể đứng vai người tự định nghĩa cái đủ, có khả năng dựng kênh thu nhập theo phẩm mình muốn — tự ngã có sức nắm dòng, money mindset chủ động.
+**Cách đắc khí**: Bản mệnh có cốt với tiền, dụng tài có khung, kỷ luật trong thu chi không khô; quyền khí lan vào Tài Bạch thành lực điều phối tài chính có hướng. Chủ thể đứng vai người tự định nghĩa cái đủ, có khả năng dựng kênh thu nhập theo phẩm mình muốn — tự ngã có sức nắm dòng, tâm thức tài chủ động.
 
 **Cách lệch hướng**: Quyền khí siết vùng tài hóa thành kiểm soát chi li — phòng vệ kiểu phải-là-chủ-mọi-đồng, neo cái tôi vào việc không bị phụ thuộc tài chính. Bản thể không tin dòng tự chảy, vòng lặp gồng-không-buông; tiền thành sàn diễn cho ý chí, dụng tài hóa cuộc đối đầu thay vì kênh tự nhiên.
 
@@ -399,11 +399,11 @@ $p$**Mệnh phi Khoa → Tài Bạch** — Mệnh thiên can hóa tinh diệu ch
 ($p$Mệnh$p$, $p$Tài Bạch$p$, $p$ki$p$,
 $p$**Mệnh phi Kỵ → Tài Bạch** — Mệnh thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Tài Bạch. Bản thể nén trọng tâm cảm xúc về vùng dòng tài — chủ thể không buông được chủ đề tiền, đo giá trị bản thân qua vật chất; vùng tài bạch thành nơi neo nặng, dây ràng tâm lý sâu.
 
-**Cách đắc khí**: Bản mệnh có chiều sâu kiên trì với việc xây tài, ở lại lâu với một kênh thu nhập, không lướt qua khúc khó; kỵ khí về Tài Bạch thành lực bền trong dụng tài. Chủ thể có khả năng làm việc dài hạn với money story, đào sâu money mindset — bài học buông sâu nằm trong cách định nghĩa cái đủ, vai người ở lại với khó khăn tài chính.
+**Cách đắc khí**: Bản mệnh có chiều sâu kiên trì với việc xây tài, ở lại lâu với một kênh thu nhập, không lướt qua khúc khó; kỵ khí về Tài Bạch thành lực bền trong dụng tài. Chủ thể có khả năng làm việc dài hạn với câu chuyện tài, đào sâu tâm thức tài — bài học buông sâu nằm trong cách định nghĩa cái đủ, vai người ở lại với khó khăn tài chính.
 
 **Cách lệch hướng**: Kỵ khí đeo vùng tài hóa thành lo tiền không nguôi — phòng vệ kiểu khan hiếm có triết lý, neo bản thể vào số dư tài khoản. Bản thể đồng nhất tự ngã với mức thu nhập, vòng lặp kiểm tra-không-đủ; chấn thương về xứng đáng nén lại trong vùng tiền, đối tượng tan thì cái tôi cũng tan theo con số.
 
-**Tự xét**: kỵ khí đeo về vùng tài — chủ thể đang đào sâu money mindset, hay đang để con số đo lại cốt cách mỗi ngày? Cái ai bên trong vẫn quan sát có còn nguyên khi tài khoản về không?$p$),
+**Tự xét**: kỵ khí đeo về vùng tài — chủ thể đang đào sâu tâm thức tài, hay đang để con số đo lại cốt cách mỗi ngày? Cái ai bên trong vẫn quan sát có còn nguyên khi tài khoản về không?$p$),
 
 -- =====================================================================
 -- 10. Mệnh → Tử Tức
@@ -413,7 +413,7 @@ $p$**Mệnh phi Kỵ → Tài Bạch** — Mệnh thiên can hóa tinh diệu ch
 ($p$Mệnh$p$, $p$Tử Tức$p$, $p$loc$p$,
 $p$**Mệnh phi Lộc → Tử Tức** — Mệnh thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Tử Tức. Bản thể tỏa dòng chảy về vùng kế thừa — chủ thể ngầm dẫn khí gốc vào con cái, học trò, sản phẩm, sáng tạo; lộc thấm vào những gì sinh ra từ mình, sinh lực lan ra qua kênh tạo sinh.
 
-**Cách đắc khí**: Bản mệnh có duyên với việc nuôi dưỡng, sinh ra được nhiều thứ một cách tự nhiên; lộc khí lan vào Tử Tức thành sức sáng tạo dày, mentee tới qua kênh tự đến. Chủ thể đứng vai người truyền tần số mềm cho thế hệ sau — đứa con tinh thần, dự án, cuốn sách đến mà không gồng, sinh khí chảy ra qua phẩm chứ không qua ép.
+**Cách đắc khí**: Bản mệnh có duyên với việc nuôi dưỡng, sinh ra được nhiều thứ một cách tự nhiên; lộc khí lan vào Tử Tức thành sức sáng tạo dày, học trò tới qua kênh tự đến. Chủ thể đứng vai người truyền tần số mềm cho thế hệ sau — đứa con tinh thần, dự án, cuốn sách đến mà không gồng, sinh khí chảy ra qua phẩm chứ không qua ép.
 
 **Cách lệch hướng**: Lộc khí đổ vào kế thừa hóa thành cho con/sản phẩm tất cả — phòng vệ kiểu cha mẹ-người-tạo dễ chịu quá tay, neo bản thể vào việc nuôi. Bản thể chảy hết vào những thứ sinh ra từ mình, đồng nhất tự ngã với đứa con đứa dự án; kiệt khí ngầm vì không giữ phần cho cốt cách gốc.
 
@@ -421,7 +421,7 @@ $p$**Mệnh phi Lộc → Tử Tức** — Mệnh thiên can hóa tinh diệu ch
 
 -- 10.2 Mệnh phi Quyền → Tử Tức
 ($p$Mệnh$p$, $p$Tử Tức$p$, $p$quyen$p$,
-$p$**Mệnh phi Quyền → Tử Tức** — Mệnh thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Tử Tức. Bản thể đẩy sức nắm về vùng kế thừa — chủ thể ngầm muốn định hình con cái, mentee, sản phẩm theo khung mình thấy đúng; quyền khí phóng vào những gì sinh ra thành lực kiến tạo dài.
+$p$**Mệnh phi Quyền → Tử Tức** — Mệnh thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Tử Tức. Bản thể đẩy sức nắm về vùng kế thừa — chủ thể ngầm muốn định hình con cái, học trò, sản phẩm theo khung mình thấy đúng; quyền khí phóng vào những gì sinh ra thành lực kiến tạo dài.
 
 **Cách đắc khí**: Bản mệnh có lực dựng được sản phẩm, dạy được học trò, đặt khung cho dự án dài hạn; quyền khí lan vào Tử Tức thành sức điều phối quá trình tạo sinh. Chủ thể đứng vai người dẫn dắt thế hệ sau có cấu trúc, vai diễn cha mẹ/người tạo có cốt — tự ngã có khả năng truyền lực cho cái mình sinh ra.
 
@@ -433,7 +433,7 @@ $p$**Mệnh phi Quyền → Tử Tức** — Mệnh thiên can hóa tinh diệu 
 ($p$Mệnh$p$, $p$Tử Tức$p$, $p$khoa$p$,
 $p$**Mệnh phi Khoa → Tử Tức** — Mệnh thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Tử Tức. Bản thể tỏa sự hiển lộ về vùng kế thừa — chủ thể ngầm muốn những gì sinh ra mang phẩm, được nhìn thấy có gu; danh đến qua đứa con/sản phẩm/học trò, qua kênh tạo sinh.
 
-**Cách đắc khí**: Bản mệnh có thẩm mỹ trong cách tạo, đứa con tinh thần ra đời với phẩm; khoa khí lan vào Tử Tức thành sức ảnh hưởng nhẹ qua chính sản phẩm, học trò, con cái. Chủ thể đứng vai người để lại tần số sạch trong những gì sinh ra — danh không cầu mà có ánh, mentee/đứa con mang được phẩm của người tạo ra ngoài.
+**Cách đắc khí**: Bản mệnh có thẩm mỹ trong cách tạo, đứa con tinh thần ra đời với phẩm; khoa khí lan vào Tử Tức thành sức ảnh hưởng nhẹ qua chính sản phẩm, học trò, con cái. Chủ thể đứng vai người để lại tần số sạch trong những gì sinh ra — danh không cầu mà có ánh, học trò/đứa con mang được phẩm của người tạo ra ngoài.
 
 **Cách lệch hướng**: Khoa khí treo lên kế thừa hóa thành sống vì danh con/sản phẩm — phòng vệ kiểu phải-có-đứa-con-đẹp, neo tự ngã vào thành tựu đứa con/dự án/học trò. Bản thể đo cốt cách qua thành công cái sinh ra, đồng nhất tự ngã với chúng; chúng phải mang vai trình diễn cho người tạo ra, phẩm thật bị che bởi áp lực hiển.
 
@@ -445,7 +445,7 @@ $p$**Mệnh phi Kỵ → Tử Tức** — Mệnh thiên can hóa tinh diệu ch�
 
 **Cách đắc khí**: Bản mệnh có chiều sâu kiên trì với cái mình tạo, ở lại với dự án qua khúc khó, không bỏ rơi đứa con/học trò khi gập ghềnh; kỵ khí về Tử Tức thành lòng bền có gốc trong vai nuôi dưỡng. Chủ thể có khả năng làm việc dài hạn với một sản phẩm, một thế hệ kế tiếp — bài học buông sâu nằm trong việc cho cái sinh ra được rời ra đường riêng.
 
-**Cách lệch hướng**: Kỵ khí đeo kế thừa hóa thành lo về con/dự án không nguôi — phòng vệ kiểu phải-giữ-cái-sinh-ra, neo bản thể vào sự tồn tại của chúng. Bản thể đồng nhất tự ngã với đứa con/sản phẩm, vòng lặp kiểm tra-không-yên về tương lai chúng; lặp lại pattern cha mẹ qua đứa con mình, đối tượng tan thì cái tôi cũng tan.
+**Cách lệch hướng**: Kỵ khí đeo kế thừa hóa thành lo về con/dự án không nguôi — phòng vệ kiểu phải-giữ-cái-sinh-ra, neo bản thể vào sự tồn tại của chúng. Bản thể đồng nhất tự ngã với đứa con/sản phẩm, vòng lặp kiểm tra-không-yên về tương lai chúng; lặp lại cách cục cha mẹ qua đứa con mình, đối tượng tan thì cái tôi cũng tan.
 
 **Tự xét**: kỵ khí đeo về kế thừa — chủ thể đang nuôi dưỡng có gốc, hay đang giữ cái sinh ra để khỏi đối diện sự rời? Cái ai bên trong còn nguyên khi đứa con/sản phẩm không cần mình nữa?$p$),
 
@@ -457,41 +457,41 @@ $p$**Mệnh phi Kỵ → Tử Tức** — Mệnh thiên can hóa tinh diệu ch�
 ($p$Mệnh$p$, $p$Phu Thê$p$, $p$loc$p$,
 $p$**Mệnh phi Lộc → Phu Thê** — Mệnh thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Phu Thê. Bản thể tỏa dòng chảy về vùng thân mật — chủ thể ngầm dẫn khí gốc vào quan hệ vợ chồng, người yêu, đối tác cam kết sâu; lộc thấm vào kết nối 1:1, tới mà không gọi.
 
-**Cách đắc khí**: Bản mệnh có duyên với người bạn đời đúng tần số, partner đến qua kênh tự nhiên không gồng; lộc khí lan vào Phu Thê thành chất lượng kết nối thân mật mềm. Chủ thể đứng vai người yêu được, được yêu lại không sợ, mở lòng có gu — lộc tới qua chiều cộng hưởng, vốn quan hệ thân mật bồi đắp dài qua tin cậy thầm lặng.
+**Cách đắc khí**: Bản mệnh có duyên với người bạn đời đúng tần số, bạn đời đến qua kênh tự nhiên không gồng; lộc khí lan vào Phu Thê thành chất lượng kết nối thân mật mềm. Chủ thể đứng vai người yêu được, được yêu lại không sợ, mở lòng có gu — lộc tới qua chiều cộng hưởng, vốn quan hệ thân mật bồi đắp dài qua tin cậy thầm lặng.
 
-**Cách lệch hướng**: Lộc khí đổ vào thân mật hóa thành tan vào partner — phòng vệ kiểu cho hết để được giữ, neo bản thể vào sự được yêu. Bản thể chảy hết khí gốc vào người kia, đồng nhất tự ngã với vai người bạn đời; partner tan thì cốt cách hụt một khoảng, dòng phước thân mật hóa lệ thuộc dễ chịu.
+**Cách lệch hướng**: Lộc khí đổ vào thân mật hóa thành tan vào bạn đời — phòng vệ kiểu cho hết để được giữ, neo bản thể vào sự được yêu. Bản thể chảy hết khí gốc vào người kia, đồng nhất tự ngã với vai người bạn đời; bạn đời tan thì cốt cách hụt một khoảng, dòng phước thân mật hóa lệ thuộc dễ chịu.
 
-**Tự xét**: lộc khí về tới thân mật — chủ thể đang cộng hưởng với một tần số khác, hay đang dùng partner làm dòng tự nuôi cái thiếu trong mình? Cốt cách còn nguyên khi đứng riêng ngoài quan hệ?$p$),
+**Tự xét**: lộc khí về tới thân mật — chủ thể đang cộng hưởng với một tần số khác, hay đang dùng bạn đời làm dòng tự nuôi cái thiếu trong mình? Cốt cách còn nguyên khi đứng riêng ngoài quan hệ?$p$),
 
 -- 11.2 Mệnh phi Quyền → Phu Thê
 ($p$Mệnh$p$, $p$Phu Thê$p$, $p$quyen$p$,
 $p$**Mệnh phi Quyền → Phu Thê** — Mệnh thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Phu Thê. Bản thể đẩy sức nắm về vùng thân mật — chủ thể ngầm muốn chủ động trong quan hệ vợ chồng/người yêu, định hình lại tương quan thân mật, có tiếng nói trong cam kết sâu.
 
-**Cách đắc khí**: Bản mệnh có lực đối thoại với partner, không khúm núm cũng không phá; chủ thể đặt được ranh giới trong quan hệ, dựng được cấu trúc cho cam kết. Tự ngã đứng ngang với người yêu, vai diễn vợ/chồng có cốt — quyền khí thành lực dựng partnership có khung, không nuốt nhau cũng không né.
+**Cách đắc khí**: Bản mệnh có lực đối thoại với bạn đời, không khúm núm cũng không phá; chủ thể đặt được ranh giới trong quan hệ, dựng được cấu trúc cho cam kết. Tự ngã đứng ngang với người yêu, vai diễn vợ/chồng có cốt — quyền khí thành lực dựng cộng tác có khung, không nuốt nhau cũng không né.
 
-**Cách lệch hướng**: Quyền khí siết thân mật hóa thành kiểm soát partner — phòng vệ kiểu phải-định-hình-quan-hệ, neo cái tôi vào việc nắm tay lái cảm xúc người kia. Bản thể không cho partner được khác mình, vòng lặp đòi-hỏi-không-thỏa; thân mật mệt vì luôn phải xoay quanh ý mình, "the other" bị buộc vào khuôn cốt cách chủ thể.
+**Cách lệch hướng**: Quyền khí siết thân mật hóa thành kiểm soát bạn đời — phòng vệ kiểu phải-định-hình-quan-hệ, neo cái tôi vào việc nắm tay lái cảm xúc người kia. Bản thể không cho bạn đời được khác mình, vòng lặp đòi-hỏi-không-thỏa; thân mật mệt vì luôn phải xoay quanh ý mình, "người-khác" bị buộc vào khuôn cốt cách chủ thể.
 
 **Tự xét**: quyền khí phóng về thân mật — chủ thể đang dựng quan hệ trưởng thành, hay đang dùng người yêu làm sàn cho cốt cách? Cái khung này còn cho hai tần số riêng được tồn tại, hay đã hóa độc thoại có hai người?$p$),
 
 -- 11.3 Mệnh phi Khoa → Phu Thê
 ($p$Mệnh$p$, $p$Phu Thê$p$, $p$khoa$p$,
-$p$**Mệnh phi Khoa → Phu Thê** — Mệnh thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Phu Thê. Bản thể tỏa sự hiển lộ về vùng thân mật — chủ thể ngầm muốn quan hệ với partner mang phẩm, được nhìn thấy có gu, mang tên qua kênh đối tác cam kết sâu.
+$p$**Mệnh phi Khoa → Phu Thê** — Mệnh thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Phu Thê. Bản thể tỏa sự hiển lộ về vùng thân mật — chủ thể ngầm muốn quan hệ với bạn đời mang phẩm, được nhìn thấy có gu, mang tên qua kênh đối tác cam kết sâu.
 
-**Cách đắc khí**: Bản mệnh có thẩm mỹ trong cách yêu, partner đến với phẩm tinh tế; khoa khí lan vào Phu Thê thành chất lượng kết nối có thanh. Chủ thể đứng vai người yêu có gu, quan hệ thân mật mang dấu ấn riêng, tin cậy thầm lặng giữa hai người — danh nhẹ trong vùng tình cảm, phẩm cộng hưởng không phô.
+**Cách đắc khí**: Bản mệnh có thẩm mỹ trong cách yêu, bạn đời đến với phẩm tinh tế; khoa khí lan vào Phu Thê thành chất lượng kết nối có thanh. Chủ thể đứng vai người yêu có gu, quan hệ thân mật mang dấu ấn riêng, tin cậy thầm lặng giữa hai người — danh nhẹ trong vùng tình cảm, phẩm cộng hưởng không phô.
 
-**Cách lệch hướng**: Khoa khí trưng thân mật hóa thành sống vì hình ảnh đôi bên — phòng vệ kiểu phải-có-cuộc-tình-đẹp, neo tự ngã vào ấn tượng quan hệ trong mắt người ngoài. Bản thể đo cốt cách qua phong cách yêu, đồng nhất tự ngã với hình ảnh cặp đôi; partner phải mang vai phụ cho danh chủ thể, kết nối thật chìm sau lớp trình diễn.
+**Cách lệch hướng**: Khoa khí trưng thân mật hóa thành sống vì hình ảnh đôi bên — phòng vệ kiểu phải-có-cuộc-tình-đẹp, neo tự ngã vào ấn tượng quan hệ trong mắt người ngoài. Bản thể đo cốt cách qua phong cách yêu, đồng nhất tự ngã với hình ảnh cặp đôi; bạn đời phải mang vai phụ cho danh chủ thể, kết nối thật chìm sau lớp trình diễn.
 
-**Tự xét**: khoa khí phóng về thân mật — chủ thể đang yêu thật có phẩm, hay đang dựng cặp đôi cho khán giả ngắm? Cái có gu này còn từ cốt cách, hay đã thành album sống?$p$),
+**Tự xét**: khoa khí phóng về thân mật — chủ thể đang yêu thật có phẩm, hay đang dựng cặp đôi cho khán giả ngắm? Cái có gu này còn từ cốt cách, hay đã thành tập ảnh sống?$p$),
 
 -- 11.4 Mệnh phi Kỵ → Phu Thê
 ($p$Mệnh$p$, $p$Phu Thê$p$, $p$ki$p$,
-$p$**Mệnh phi Kỵ → Phu Thê** — Mệnh thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Phu Thê. Bản thể nén trọng tâm cảm xúc về vùng thân mật — chủ thể không buông được partner, không lướt qua chủ đề tình cảm; vùng quan hệ 1:1 thành nơi neo nặng nhất, gương sắc nhất phản chiếu phần ẩn.
+$p$**Mệnh phi Kỵ → Phu Thê** — Mệnh thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Phu Thê. Bản thể nén trọng tâm cảm xúc về vùng thân mật — chủ thể không buông được bạn đời, không lướt qua chủ đề tình cảm; vùng quan hệ 1:1 thành nơi neo nặng nhất, gương sắc nhất phản chiếu phần ẩn.
 
-**Cách đắc khí**: Bản mệnh có chiều sâu kiên trì với một partner, ở lại qua khúc khó, không bỏ chạy khi quan hệ vào vùng phải mài giũa lẫn nhau; kỵ khí về Phu Thê thành lực chữa lành qua kết nối thân mật. Chủ thể có khả năng làm việc dài hạn với projection của mình, bài học buông sâu nằm chính trong việc thấy partner như chính họ thay vì gương phóng chiếu.
+**Cách đắc khí**: Bản mệnh có chiều sâu kiên trì với một bạn đời, ở lại qua khúc khó, không bỏ chạy khi quan hệ vào vùng phải mài giũa lẫn nhau; kỵ khí về Phu Thê thành lực chữa lành qua kết nối thân mật. Chủ thể có khả năng làm việc dài hạn với phóng chiếu của mình, bài học buông sâu nằm chính trong việc thấy bạn đời như chính họ thay vì gương phóng chiếu.
 
-**Cách lệch hướng**: Kỵ khí đeo thân mật hóa thành ám ảnh partner — phòng vệ kiểu sợ mất người yêu, neo bản thể vào sự được giữ. Vòng lặp kiểm tra-không-yên về tình cảm, đồng nhất tự ngã với vai trong quan hệ; chấn thương về thuộc-về nén lại trong tình trường, đối tượng tan thì cốt cách cũng tan theo.
+**Cách lệch hướng**: Kỵ khí đeo thân mật hóa thành ám ảnh bạn đời — phòng vệ kiểu sợ mất người yêu, neo bản thể vào sự được giữ. Vòng lặp kiểm tra-không-yên về tình cảm, đồng nhất tự ngã với vai trong quan hệ; chấn thương về thuộc-về nén lại trong tình trường, đối tượng tan thì cốt cách cũng tan theo.
 
-**Tự xét**: kỵ khí đeo về thân mật — chủ thể đang ở sâu trong cộng hưởng, hay đang giữ partner để khỏi đối diện chính mình? Cái ai bên trong vẫn quan sát có còn nguyên ngoài vai người yêu/người được yêu?$p$),
+**Tự xét**: kỵ khí đeo về thân mật — chủ thể đang ở sâu trong cộng hưởng, hay đang giữ bạn đời để khỏi đối diện chính mình? Cái ai bên trong vẫn quan sát có còn nguyên ngoài vai người yêu/người được yêu?$p$),
 
 -- =====================================================================
 -- 12. Mệnh → Huynh Đệ
@@ -511,9 +511,9 @@ $p$**Mệnh phi Lộc → Huynh Đệ** — Mệnh thiên can hóa tinh diệu c
 ($p$Mệnh$p$, $p$Huynh Đệ$p$, $p$quyen$p$,
 $p$**Mệnh phi Quyền → Huynh Đệ** — Mệnh thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Huynh Đệ. Bản thể đẩy sức nắm về vùng đồng đẳng gốc — chủ thể ngầm muốn chủ động trong quan hệ với anh chị em, bạn cốt cán cùng tầng; có tiếng nói trong vòng đồng đẳng đầu đời.
 
-**Cách đắc khí**: Bản mệnh có lực giữ vai trong vòng cốt, không thụ động cũng không phá; chủ thể dựng được sự hợp tác ngang hàng có cấu trúc, co-founder quan hệ vững. Tự ngã đứng được giữa anh chị em mà không phục tùng, vai diễn người ngang vai có cốt — quyền khí lan vào Huynh Đệ thành sức xây nhóm cốt có khung.
+**Cách đắc khí**: Bản mệnh có lực giữ vai trong vòng cốt, không thụ động cũng không phá; chủ thể dựng được sự hợp tác ngang hàng có cấu trúc, người đồng sáng lập quan hệ vững. Tự ngã đứng được giữa anh chị em mà không phục tùng, vai diễn người ngang vai có cốt — quyền khí lan vào Huynh Đệ thành sức xây nhóm cốt có khung.
 
-**Cách lệch hướng**: Quyền khí siết vòng cốt hóa thành cạnh tranh ngầm với anh em — phòng vệ kiểu phải-hơn-vòng-trong, neo cái tôi vào vị trí trong đồng đẳng gốc. Bản thể không cho người ngang được làm khác mình, vòng lặp đua-không-buông; pattern anh em hóa khuôn áp lên mọi quan hệ ngang hàng sau, "tình" mỏng dần dưới sức nắm.
+**Cách lệch hướng**: Quyền khí siết vòng cốt hóa thành cạnh tranh ngầm với anh em — phòng vệ kiểu phải-hơn-vòng-trong, neo cái tôi vào vị trí trong đồng đẳng gốc. Bản thể không cho người ngang được làm khác mình, vòng lặp đua-không-buông; cách cục anh em hóa khuôn áp lên mọi quan hệ ngang hàng sau, "tình" mỏng dần dưới sức nắm.
 
 **Tự xét**: quyền khí phóng về đồng đẳng gốc — chủ thể đang dựng hợp tác ngang hàng, hay đang đua với vòng cốt để khẳng định cốt cách? Cái sức nắm này còn cho người ngang được khác, hay tất cả phải vừa khuôn?$p$),
 
@@ -521,7 +521,7 @@ $p$**Mệnh phi Quyền → Huynh Đệ** — Mệnh thiên can hóa tinh diệu
 ($p$Mệnh$p$, $p$Huynh Đệ$p$, $p$khoa$p$,
 $p$**Mệnh phi Khoa → Huynh Đệ** — Mệnh thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Huynh Đệ. Bản thể tỏa sự hiển lộ về vùng đồng đẳng gốc — chủ thể ngầm muốn được anh chị em/bạn cốt nhìn thấy có phẩm, có thanh trong vòng cốt cán; danh nhẹ qua kênh ngang hàng đầu đời.
 
-**Cách đắc khí**: Bản mệnh có phẩm trong vai anh/chị/em, được vòng cốt nhắc đến với thiện cảm; khoa khí lan vào Huynh Đệ thành tin cậy thầm lặng giữa người ngang. Chủ thể đứng vai người mang ánh nhẹ giữa đồng đẳng — co-founder mang thanh, bạn cốt cán có gu; danh đến qua sự đứng đúng vai trong vòng tình nghĩa, không qua phô.
+**Cách đắc khí**: Bản mệnh có phẩm trong vai anh/chị/em, được vòng cốt nhắc đến với thiện cảm; khoa khí lan vào Huynh Đệ thành tin cậy thầm lặng giữa người ngang. Chủ thể đứng vai người mang ánh nhẹ giữa đồng đẳng — người đồng sáng lập mang thanh, bạn cốt cán có gu; danh đến qua sự đứng đúng vai trong vòng tình nghĩa, không qua phô.
 
 **Cách lệch hướng**: Khoa khí trưng vòng cốt hóa thành so phẩm với anh em — phòng vệ kiểu phải-được-nhắc-tốt-trong-nhà, neo tự ngã vào vị trí danh dự ở vòng cốt. Bản thể đo cốt cách qua mắt nhìn của người ngang đầu đời, đồng nhất tự ngã với vai "đứa con xuất sắc của vòng tròn"; phẩm thật chìm sau lớp so sánh ngầm.
 
@@ -531,11 +531,11 @@ $p$**Mệnh phi Khoa → Huynh Đệ** — Mệnh thiên can hóa tinh diệu ch
 ($p$Mệnh$p$, $p$Huynh Đệ$p$, $p$ki$p$,
 $p$**Mệnh phi Kỵ → Huynh Đệ** — Mệnh thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Huynh Đệ. Bản thể nén trọng tâm cảm xúc về vùng đồng đẳng gốc — chủ thể không buông được chủ đề anh chị em/bạn cốt; vùng vòng cốt cán thành nơi neo nặng nhất, dây ràng từ thuở sớm còn nguyên.
 
-**Cách đắc khí**: Bản mệnh có chiều sâu kiên trì với người ngang hàng từ gốc, không bỏ rơi anh em qua khúc khó, gắn bó với vòng cốt qua thời gian. Kỵ khí về Huynh Đệ thành lòng trung thành có gốc trong vùng "tình" — chủ thể bền với bạn cốt cán, ở lại với pattern đầu đời để chữa lành; bài học buông sâu nằm trong việc thấy được khuôn cũ thay vì lặp lại.
+**Cách đắc khí**: Bản mệnh có chiều sâu kiên trì với người ngang hàng từ gốc, không bỏ rơi anh em qua khúc khó, gắn bó với vòng cốt qua thời gian. Kỵ khí về Huynh Đệ thành lòng trung thành có gốc trong vùng "tình" — chủ thể bền với bạn cốt cán, ở lại với cách cục đầu đời để chữa lành; bài học buông sâu nằm trong việc thấy được khuôn cũ thay vì lặp lại.
 
-**Cách lệch hướng**: Kỵ khí đeo vòng cốt hóa thành dây ràng cảm xúc đầu đời — phòng vệ kiểu sợ bị bỏ rơi bởi anh em, neo bản thể vào pattern cộng tác/cạnh tranh thuở nhỏ. Bản thể mang khuôn vòng cốt áp lên mọi quan hệ ngang hàng sau, vòng lặp so bì-không-yên; chấn thương nguyên thủy về chỗ dựa kín nén lại trong cảm giác cô đơn ngay giữa nhóm rộng.
+**Cách lệch hướng**: Kỵ khí đeo vòng cốt hóa thành dây ràng cảm xúc đầu đời — phòng vệ kiểu sợ bị bỏ rơi bởi anh em, neo bản thể vào cách cục cộng tác/cạnh tranh thuở nhỏ. Bản thể mang khuôn vòng cốt áp lên mọi quan hệ ngang hàng sau, vòng lặp so bì-không-yên; chấn thương nguyên thủy về chỗ dựa kín nén lại trong cảm giác cô đơn ngay giữa nhóm rộng.
 
-**Tự xét**: kỵ khí đeo về đồng đẳng gốc — chủ thể đang chữa lành pattern thuở nhỏ, hay đang đem vòng cốt cán cũ ra so với mọi người ngang hàng sau? Cái ai bên trong vẫn quan sát có còn thấy mình ngoài vai trong nhà?$p$)
+**Tự xét**: kỵ khí đeo về đồng đẳng gốc — chủ thể đang chữa lành cách cục thuở nhỏ, hay đang đem vòng cốt cán cũ ra so với mọi người ngang hàng sau? Cái ai bên trong vẫn quan sát có còn thấy mình ngoài vai trong nhà?$p$)
 
 on conflict (source_palace, target_palace, mutagen_key) do update set
   meaning    = excluded.meaning,

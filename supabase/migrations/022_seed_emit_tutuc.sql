@@ -37,7 +37,7 @@ $p$**Tử Tức phi Quyền → Mệnh** — Tử Tức thiên can hóa tinh di�
 ($p$Tử Tức$p$, $p$Mệnh$p$, $p$khoa$p$,
 $p$**Tử Tức phi Khoa → Mệnh** — Tử Tức thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Mệnh. Vùng kế thừa tỏa hiển lộ về bản thể — con cái, học trò, sản phẩm thành kênh khiến cốt cách được nhìn thấy, danh chủ thể sáng lên qua dấu vết những gì mình sinh ra.
 
-**Cách đắc khí**: Bản mệnh có thanh qua tác phẩm và thế hệ kế cận; chủ thể được nhận diện không qua tự khoe mà qua chất lượng đứa con tinh thần. Vai người ẩn lặng có gu, mentor được học trò nhắc tên, danh tới qua phẩm chứ không qua sức — khoa khí từ vùng sinh thành tô sáng cốt cách một cách tự nhiên.
+**Cách đắc khí**: Bản mệnh có thanh qua tác phẩm và thế hệ kế cận; chủ thể được nhận diện không qua tự khoe mà qua chất lượng đứa con tinh thần. Vai người ẩn lặng có gu, người dạy được học trò nhắc tên, danh tới qua phẩm chứ không qua sức — khoa khí từ vùng sinh thành tô sáng cốt cách một cách tự nhiên.
 
 **Cách lệch hướng**: Khoa khí ngược về bản thể hóa thành mượn ánh sáng đứa con tinh thần — phòng vệ kiểu giữ thể diện qua thành tích con/sản phẩm, neo tự ngã vào việc khoe đệ tử. Bản thể đo cốt cách qua giải thưởng tác phẩm, đồng nhất với vai cha-mẹ-có-con-giỏi; con vấp một cái thì tự ngã hụt một khoảng không lấp.
 
@@ -59,7 +59,7 @@ $p$**Tử Tức phi Kỵ → Mệnh** — Tử Tức thiên can hóa tinh diệu
 
 -- 2.1 Tử Tức phi Lộc → Phụ Mẫu
 ($p$Tử Tức$p$, $p$Phụ Mẫu$p$, $p$loc$p$,
-$p$**Tử Tức phi Lộc → Phụ Mẫu** — Tử Tức thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Phụ Mẫu. Vùng kế thừa rót dòng chảy về vùng quyền uy — con cái, học trò, sản phẩm thành cầu nối làm dịu quan hệ với cha mẹ và mentor, dấu vết sinh thành tỏa khí thuận lên trục người trên.
+$p$**Tử Tức phi Lộc → Phụ Mẫu** — Tử Tức thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Phụ Mẫu. Vùng kế thừa rót dòng chảy về vùng quyền uy — con cái, học trò, sản phẩm thành cầu nối làm dịu quan hệ với cha mẹ và người dạy, dấu vết sinh thành tỏa khí thuận lên trục người trên.
 
 **Cách đắc khí**: Việc làm cha-mẹ hoặc tạo ra tác phẩm khiến chủ thể hiểu cha mẹ mình rõ hơn, lộc khí thấm vào vùng quyền uy qua chiều đồng cảm thế hệ. Vai người con đã trưởng thành qua nuôi dạy, vốn quan hệ với người trên dày dần qua từng đứa con tinh thần — quan hệ trục trên chữa lành qua trải nghiệm tự sinh dưỡng.
 
@@ -79,9 +79,9 @@ $p$**Tử Tức phi Quyền → Phụ Mẫu** — Tử Tức thiên can hóa tin
 
 -- 2.3 Tử Tức phi Khoa → Phụ Mẫu
 ($p$Tử Tức$p$, $p$Phụ Mẫu$p$, $p$khoa$p$,
-$p$**Tử Tức phi Khoa → Phụ Mẫu** — Tử Tức thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Phụ Mẫu. Vùng kế thừa tỏa hiển lộ về vùng quyền uy — con cái, học trò, tác phẩm thành kênh khiến chủ thể được người trên nhìn thấy, danh sinh thành sáng lên trong mắt cha mẹ và mentor.
+$p$**Tử Tức phi Khoa → Phụ Mẫu** — Tử Tức thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Phụ Mẫu. Vùng kế thừa tỏa hiển lộ về vùng quyền uy — con cái, học trò, tác phẩm thành kênh khiến chủ thể được người trên nhìn thấy, danh sinh thành sáng lên trong mắt cha mẹ và người dạy.
 
-**Cách đắc khí**: Cha mẹ thấy chủ thể đã thành người dạy được, người sinh thành được; mentor công nhận vai trò qua chất lượng đệ tử kế thừa. Khoa khí lan vào vùng quyền uy thành sự công nhận có chứng — chủ thể được trao tư cách thế hệ kế tiếp, vai người ẩn lặng đã biết truyền lại, danh đến qua phẩm sinh dưỡng.
+**Cách đắc khí**: Cha mẹ thấy chủ thể đã thành người dạy được, người sinh thành được; người dạy công nhận vai trò qua chất lượng đệ tử kế thừa. Khoa khí lan vào vùng quyền uy thành sự công nhận có chứng — chủ thể được trao tư cách thế hệ kế tiếp, vai người ẩn lặng đã biết truyền lại, danh đến qua phẩm sinh dưỡng.
 
 **Cách lệch hướng**: Khoa khí lên trên hóa thành phô con/sản phẩm để cha mẹ mừng — phòng vệ kiểu đứa-con-thành-đạt-có-cháu-ngoan, neo tự ngã vào sự gật đầu của người trên qua trung gian thế hệ sau. Bản thể đo vai sinh thành qua lời khen của phụ huynh, đồng nhất danh mình với việc đứa con tinh thần được cha mẹ duyệt.
 
@@ -205,7 +205,7 @@ $p$**Tử Tức phi Quyền → Quan Lộc** — Tử Tức thiên can hóa tinh
 
 **Cách đắc khí**: Sản phẩm và đệ tử buộc chủ thể nâng cấp tay nghề, đặt chuẩn cho công việc — quyền khí từ vai sáng tạo thành lực dựng phương pháp luận, dấu chuyên gia. Chủ thể có cốt khi điều phối dự án, kỷ luật nghề qua khúc khó, vai người gánh dấu — sự nghiệp được dựng có chủ đích nhờ trách nhiệm với đứa con tinh thần.
 
-**Cách lệch hướng**: Quyền khí về sự nghiệp hóa thành áp khung lên cộng sự qua danh nghĩa người tạo — phòng vệ kiểu founder-không-buông-tay, neo vai sinh thành vào việc kiểm soát mọi quyết định nghề. Vòng lặp tự ôm hết, không tin người khác làm với đứa con tinh thần, sự nghiệp hóa lãnh địa cá nhân siết chặt thay vì cấu trúc mở.
+**Cách lệch hướng**: Quyền khí về sự nghiệp hóa thành áp khung lên cộng sự qua danh nghĩa người tạo — phòng vệ kiểu người sáng lập-không-buông-tay, neo vai sinh thành vào việc kiểm soát mọi quyết định nghề. Vòng lặp tự ôm hết, không tin người khác làm với đứa con tinh thần, sự nghiệp hóa lãnh địa cá nhân siết chặt thay vì cấu trúc mở.
 
 **Tự xét**: quyền khí từ vùng sinh thành đặt lên nghề — chủ thể đang dựng cấu trúc chuyên môn có cốt, hay đang siết để sản phẩm phải đi đúng khuôn mình muốn? Sự nghiệp này có thở khi mình không nắm hết?$p$),
 
@@ -249,7 +249,7 @@ $p$**Tử Tức phi Quyền → Nô Bộc** — Tử Tức thiên can hóa tinh 
 
 **Cách đắc khí**: Đứa con tinh thần buộc chủ thể tổ chức lại đội ngũ, đặt vai trò cho người cộng tác — quyền khí từ vai sáng tạo thành lực dựng cộng đồng có cốt. Chủ thể có lực mời gọi, phân vai trong nhóm dự án, kỷ luật quan hệ ngang qua khúc khó — vai trưởng nhóm có chiều, dụng quyền lên tập thể qua trung gian sản phẩm chung.
 
-**Cách lệch hướng**: Quyền khí về Nô Bộc hóa thành áp khung lên bạn bè qua danh nghĩa người tạo — phòng vệ kiểu founder-quản-cộng-đồng, neo cái tôi vào vai dẫn dắt nhóm. Vòng lặp đặt luật cho mọi cộng tác, đứa con tinh thần thành cớ kiểm soát người ngang, quan hệ bạn bè hóa cấu trúc trên-dưới ngầm vì mình là người sinh ra dự án.
+**Cách lệch hướng**: Quyền khí về Nô Bộc hóa thành áp khung lên bạn bè qua danh nghĩa người tạo — phòng vệ kiểu người sáng lập-quản-cộng-đồng, neo cái tôi vào vai dẫn dắt nhóm. Vòng lặp đặt luật cho mọi cộng tác, đứa con tinh thần thành cớ kiểm soát người ngang, quan hệ bạn bè hóa cấu trúc trên-dưới ngầm vì mình là người sinh ra dự án.
 
 **Tự xét**: quyền khí từ vùng sinh thành đặt lên bạn bè — chủ thể đang dựng cộng đồng có cấu trúc, hay đang dùng vai người tạo để siết người ngang? Cộng đồng này có thở khi mình không là người duy nhất nắm sản phẩm?$p$),
 
@@ -257,7 +257,7 @@ $p$**Tử Tức phi Quyền → Nô Bộc** — Tử Tức thiên can hóa tinh 
 ($p$Tử Tức$p$, $p$Nô Bộc$p$, $p$khoa$p$,
 $p$**Tử Tức phi Khoa → Nô Bộc** — Tử Tức thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Nô Bộc. Vùng kế thừa tỏa hiển lộ về vùng bạn bè — sản phẩm, đệ tử, đứa con tinh thần làm cho chủ thể được cộng đồng nhận diện, vai sinh thành thành thanh danh trong vòng đồng đội.
 
-**Cách đắc khí**: Bạn bè và cộng đồng nghề thấy chủ thể qua chất lượng đứa con tinh thần; đệ tử kế cận thành chứng cho vai mentor trong nhóm. Khoa khí từ vai sinh thành lan vào Nô Bộc thành tin cậy thầm lặng — vai người ẩn lặng có gu, được mời vào vòng đồng đẳng vì phẩm việc mình truyền lại, danh ngang tới qua dấu nuôi dưỡng.
+**Cách đắc khí**: Bạn bè và cộng đồng nghề thấy chủ thể qua chất lượng đứa con tinh thần; đệ tử kế cận thành chứng cho vai người dạy trong nhóm. Khoa khí từ vai sinh thành lan vào Nô Bộc thành tin cậy thầm lặng — vai người ẩn lặng có gu, được mời vào vòng đồng đẳng vì phẩm việc mình truyền lại, danh ngang tới qua dấu nuôi dưỡng.
 
 **Cách lệch hướng**: Khoa khí về Nô Bộc hóa thành phô đứa con tinh thần để lấy vị thế trong bạn bè — phòng vệ kiểu khoe-tác-phẩm-trong-nhóm, neo vai ngang vào sự công nhận từ đồng đội. Bản thể đo vị trí xã hội qua việc nhóm có nhắc tên sản phẩm mình không, đồng nhất tự ngã ngang với hình ảnh người tạo dấu trong cộng đồng.
 

@@ -61,9 +61,9 @@ $p$**Phi Kỵ nhập Tài Bạch ← Mệnh** — Mệnh thiên can hóa tinh di
 
 -- 2.1 Phi Lộc nhập Tài Bạch ← Phụ Mẫu
 ($p$Tài Bạch$p$, $p$Phụ Mẫu$p$, $p$loc$p$,
-$p$**Phi Lộc nhập Tài Bạch ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng quyền uy đáp xuống tài cung. Dòng chảy từ cha mẹ, mentor, tổ chức rót vào vùng tiền tài — tiền tới qua kênh người trên, dòng tài thấm khí ấm của dòng nghiệp truyền và bằng cấp chính danh.
+$p$**Phi Lộc nhập Tài Bạch ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng quyền uy đáp xuống tài cung. Dòng chảy từ cha mẹ, người dạy, tổ chức rót vào vùng tiền tài — tiền tới qua kênh người trên, dòng tài thấm khí ấm của dòng nghiệp truyền và bằng cấp chính danh.
 
-**Cách đắc khí**: Tài Bạch nhận lộc từ Phụ Mẫu, dòng tài có nền sớm — tiền đến qua hỗ trợ cha mẹ, qua mentor giới thiệu việc, qua kênh chính danh có giấy. Tâm thức tài có chất an: chủ thể tin tiền đi cùng việc đúng phép, vai người làm có hệ thống đỡ lưng, vốn quan hệ trục trên bồi đắp tài dài; dụng tài qua phẩm, không qua liều, lộc về qua dòng truyền.
+**Cách đắc khí**: Tài Bạch nhận lộc từ Phụ Mẫu, dòng tài có nền sớm — tiền đến qua hỗ trợ cha mẹ, qua người dạy giới thiệu việc, qua kênh chính danh có giấy. Tâm thức tài có chất an: chủ thể tin tiền đi cùng việc đúng phép, vai người làm có hệ thống đỡ lưng, vốn quan hệ trục trên bồi đắp tài dài; dụng tài qua phẩm, không qua liều, lộc về qua dòng truyền.
 
 **Cách lệch hướng**: Lộc khí từ Phụ Mẫu thấm quá sâu vào tài, hóa thành dòng tài phụ thuộc người trên — phòng vệ kiểu chờ người trên rót vốn, neo bản thể vào kênh hỗ trợ bên ngoài. Chủ thể không tự dựng được dòng riêng, mỗi khúc khó tài là quay về xin cha mẹ; đầu tư bản năng vào việc giữ lòng người trên thay vì xây kênh tự lực, dòng tài chảy theo ý họ.
 
@@ -71,7 +71,7 @@ $p$**Phi Lộc nhập Tài Bạch ← Phụ Mẫu** — Phụ Mẫu thiên can h
 
 -- 2.2 Phi Quyền nhập Tài Bạch ← Phụ Mẫu
 ($p$Tài Bạch$p$, $p$Phụ Mẫu$p$, $p$quyen$p$,
-$p$**Phi Quyền nhập Tài Bạch ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng quyền uy đáp xuống tài cung. Sức nắm từ cha mẹ, mentor, cơ quan thẩm quyền nén vào dòng tài — tài cung được dựng khung sớm bởi luật của người trên, tâm thức tài thấm cấu trúc thừa hưởng.
+$p$**Phi Quyền nhập Tài Bạch ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng quyền uy đáp xuống tài cung. Sức nắm từ cha mẹ, người dạy, cơ quan thẩm quyền nén vào dòng tài — tài cung được dựng khung sớm bởi luật của người trên, tâm thức tài thấm cấu trúc thừa hưởng.
 
 **Cách đắc khí**: Tài Bạch nhận quyền từ Phụ Mẫu, dòng tài có cấu trúc thừa hưởng — chủ thể được dạy kỷ luật tài chính từ sớm, biết hạch toán, có khung quản lý vững. Vai người làm tiền có hệ thống, dụng được quy chuẩn truyền lại của dòng nghiệp; tâm thức tài có cốt: tài là trật tự, không tùy hứng, có khả năng vận hành tiền trong khuôn khổ chính danh, đo cân bằng qua nguyên tắc đã thấm.
 
@@ -81,9 +81,9 @@ $p$**Phi Quyền nhập Tài Bạch ← Phụ Mẫu** — Phụ Mẫu thiên can
 
 -- 2.3 Phi Khoa nhập Tài Bạch ← Phụ Mẫu
 ($p$Tài Bạch$p$, $p$Phụ Mẫu$p$, $p$khoa$p$,
-$p$**Phi Khoa nhập Tài Bạch ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng quyền uy đáp xuống tài cung. Sự hiển lộ từ học vị, mentor, tổ chức tỏa lên dòng tài — tiền tới qua kênh có giấy, có bằng, có bảo chứng từ trên; tài cung mang lớp danh sạch thừa hưởng.
+$p$**Phi Khoa nhập Tài Bạch ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng quyền uy đáp xuống tài cung. Sự hiển lộ từ học vị, người dạy, tổ chức tỏa lên dòng tài — tiền tới qua kênh có giấy, có bằng, có bảo chứng từ trên; tài cung mang lớp danh sạch thừa hưởng.
 
-**Cách đắc khí**: Tài Bạch nhận khoa từ Phụ Mẫu, dòng tài có thanh chính danh — chủ thể kiếm tiền qua kênh có công nhận, được mentor giới thiệu vào vai có phẩm. Tâm thức tài có chất tinh tế: tài đến qua bằng cấp, qua tên tổ chức đứng sau, vai người làm được người trên bảo chứng; dụng tiền lịch thiệp, tin cậy thầm lặng vì cách kiếm sạch và có dấu duyệt từ dòng dạy bảo.
+**Cách đắc khí**: Tài Bạch nhận khoa từ Phụ Mẫu, dòng tài có thanh chính danh — chủ thể kiếm tiền qua kênh có công nhận, được người dạy giới thiệu vào vai có phẩm. Tâm thức tài có chất tinh tế: tài đến qua bằng cấp, qua tên tổ chức đứng sau, vai người làm được người trên bảo chứng; dụng tiền lịch thiệp, tin cậy thầm lặng vì cách kiếm sạch và có dấu duyệt từ dòng dạy bảo.
 
 **Cách lệch hướng**: Khoa khí từ Phụ Mẫu rọi tài cung quá kỹ, hóa thành kiếm tiền vì danh người trên — phòng vệ kiểu đứa con xuất sắc kinh tế, neo tự ngã vào việc cha mẹ-sếp khen mức thu. Chủ thể đo dòng tài qua việc người trên có nhắc đến không, đồng nhất tự ngã với "con có thu nhập đáng kể"; chấn thương về xứng đáng nén dưới lớp lương đẹp ghi sổ gia đình.
 
@@ -91,7 +91,7 @@ $p$**Phi Khoa nhập Tài Bạch ← Phụ Mẫu** — Phụ Mẫu thiên can h�
 
 -- 2.4 Phi Kỵ nhập Tài Bạch ← Phụ Mẫu
 ($p$Tài Bạch$p$, $p$Phụ Mẫu$p$, $p$ki$p$,
-$p$**Phi Kỵ nhập Tài Bạch ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng quyền uy đáp xuống tài cung. Trọng lượng cảm xúc từ cha mẹ, mentor, dòng nghiệp truyền neo vào dòng tài — tài cung mang dây nặng từ trên, câu chuyện tài hằn dấu của khuôn cũ chưa giải.
+$p$**Phi Kỵ nhập Tài Bạch ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng quyền uy đáp xuống tài cung. Trọng lượng cảm xúc từ cha mẹ, người dạy, dòng nghiệp truyền neo vào dòng tài — tài cung mang dây nặng từ trên, câu chuyện tài hằn dấu của khuôn cũ chưa giải.
 
 **Cách đắc khí**: Tài Bạch nhận kỵ từ Phụ Mẫu, dòng tài có chiều sâu xuyên thế hệ — chủ thể không lướt qua câu chuyện tiền của cha mẹ, có khả năng làm việc bền với khuôn câu chuyện tài di truyền. Vai người chữa nghiệp tài qua chính dòng tài đời mình, dụng tiền thành lực hóa giải khuôn thiếu của dòng họ; bền với một con đường kiếm dài, không nhảy hệ, vì gốc đã neo vào bài học buông sâu.
 
@@ -159,7 +159,7 @@ $p$**Phi Lộc nhập Tài Bạch ← Điền Trạch** — Điền Trạch thi�
 
 -- 4.2 Phi Quyền nhập Tài Bạch ← Điền Trạch
 ($p$Tài Bạch$p$, $p$Điền Trạch$p$, $p$quyen$p$,
-$p$**Phi Quyền nhập Tài Bạch ← Điền Trạch** — Điền Trạch thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng kiến tạo lãnh địa đáp xuống tài cung. Sức nắm từ nhà cửa, đất đai, kho tài sản nén vào dòng tài — tâm thức tài được dựng khung bởi luật của lãnh địa, tài cung vận hành theo logic kho.
+$p$**Phi Quyền nhập Tài Bạch ← Điền Trạch** — Điền Trạch thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng kiến tạo lãnh địa đáp xuống tài cung. Sức nắm từ nhà cửa, đất đai, kho tài sản nén vào dòng tài — tâm thức tài được dựng khung bởi luật của lãnh địa, tài cung vận hành theo lý lẽ kho.
 
 **Cách đắc khí**: Tài Bạch nhận quyền từ Điền Trạch, dòng tài có cấu trúc kho — chủ thể đặt khung phân bổ rõ giữa dòng và tích, biết bao nhiêu để chảy bao nhiêu để giữ. Vai người làm chủ tài chính có lãnh địa, dụng kho thành đòn cân dòng; tâm thức tài có cốt: tài là kết quả của kỷ luật tích lũy, đo cân bằng qua tỷ lệ thu-chi-tiết kiệm, có lực vận hành tiền theo trật tự dài hạn.
 
@@ -173,7 +173,7 @@ $p$**Phi Khoa nhập Tài Bạch ← Điền Trạch** — Điền Trạch thiê
 
 **Cách đắc khí**: Tài Bạch nhận khoa từ Điền Trạch, dòng tài có thanh nền tảng — chủ thể được trả công vì có cơ sở vật chất uy tín, vì lãnh địa nói thay năng lực. Tâm thức tài có chất bền: tài đến qua tài sản có thẩm mỹ, vai người dụng tiền có gốc đất, tin cậy thầm lặng vì người khác cảm được nền sau mỗi giao dịch; danh tài hiển nhẹ nhờ phẩm của không gian.
 
-**Cách lệch hướng**: Khoa khí từ Điền Trạch tô tài cung quá kỹ, hóa thành tiêu cho ấn tượng lãnh địa — phòng vệ kiểu "phải có nhà đẹp mới được tin", neo tự ngã vào địa chỉ và decor. Chủ thể đo dòng tài qua mức người khen lãnh địa, đồng nhất tự ngã với hình ảnh chủ nhà có gu; chấn thương về xứng đáng nén dưới lớp tài sản trưng, dòng chảy theo nhịp giữ vẻ ngoài kho.
+**Cách lệch hướng**: Khoa khí từ Điền Trạch tô tài cung quá kỹ, hóa thành tiêu cho ấn tượng lãnh địa — phòng vệ kiểu "phải có nhà đẹp mới được tin", neo tự ngã vào địa chỉ và trang trí. Chủ thể đo dòng tài qua mức người khen lãnh địa, đồng nhất tự ngã với hình ảnh chủ nhà có gu; chấn thương về xứng đáng nén dưới lớp tài sản trưng, dòng chảy theo nhịp giữ vẻ ngoài kho.
 
 **Tự xét**: khoa khí từ lãnh địa tô danh tài — chủ thể đang có phẩm thật trong cách kiếm-tiêu, hay đang dùng nhà cửa tô danh dòng tài? Cốt cách có còn nguyên khi không ai thấy lãnh địa?$p$),
 
@@ -197,17 +197,17 @@ $p$**Phi Lộc nhập Tài Bạch ← Quan Lộc** — Quan Lộc thiên can hó
 
 **Cách đắc khí**: Tài Bạch nhận lộc từ Quan Lộc, dòng tài có nền nghề — tiền đến qua việc làm thuận khí, qua vai trò chủ thể đứng đúng phẩm. Tâm thức tài có chất ung dung: chủ thể tin nghề nuôi tài, không phải tài tách rời nghề; vai người làm có thu, lộc về qua đóng góp tự nhiên không gồng, tin cậy thầm lặng vào tay nghề, dòng tài bồi đắp dày qua từng vai đảm nhận đúng chỗ.
 
-**Cách lệch hướng**: Lộc khí từ Quan Lộc thấm quá đầy vào tài, hóa thành dòng tài lệ thuộc title — phòng vệ kiểu "có vai mới có tiền", neo bản thể vào việc giữ chức. Chủ thể không tách được tài chính khỏi sự nghiệp, mất vai là hụt dòng; đồng nhất khả năng kiếm với một loại công việc duy nhất, đầu tư bản năng vào việc bám title thay vì xây kỹ năng độc lập.
+**Cách lệch hướng**: Lộc khí từ Quan Lộc thấm quá đầy vào tài, hóa thành dòng tài lệ thuộc danh xưng — phòng vệ kiểu "có vai mới có tiền", neo bản thể vào việc giữ chức. Chủ thể không tách được tài chính khỏi sự nghiệp, mất vai là hụt dòng; đồng nhất khả năng kiếm với một loại công việc duy nhất, đầu tư bản năng vào việc bám danh xưng thay vì xây kỹ năng độc lập.
 
-**Tự xét**: lộc khí từ vai trò nhuộm dòng tài — chủ thể đang dụng nghề có ý thức, hay đang để title định nghĩa thu nhập? Tài này còn nguyên khi vai mất, hay sẽ tan theo?$p$),
+**Tự xét**: lộc khí từ vai trò nhuộm dòng tài — chủ thể đang dụng nghề có ý thức, hay đang để danh xưng định nghĩa thu nhập? Tài này còn nguyên khi vai mất, hay sẽ tan theo?$p$),
 
 -- 5.2 Phi Quyền nhập Tài Bạch ← Quan Lộc
 ($p$Tài Bạch$p$, $p$Quan Lộc$p$, $p$quyen$p$,
-$p$**Phi Quyền nhập Tài Bạch ← Quan Lộc** — Quan Lộc thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng vai trò công cộng đáp xuống tài cung. Sức nắm từ sự nghiệp, chức vụ, vai diễn xã hội nén vào dòng tài — nghề biến thành đòn cân tài, tâm thức tài được dựng khung bởi logic của sân khấu xã hội.
+$p$**Phi Quyền nhập Tài Bạch ← Quan Lộc** — Quan Lộc thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng vai trò công cộng đáp xuống tài cung. Sức nắm từ sự nghiệp, chức vụ, vai diễn xã hội nén vào dòng tài — nghề biến thành đòn cân tài, tâm thức tài được dựng khung bởi lý lẽ của sân khấu xã hội.
 
 **Cách đắc khí**: Tài Bạch nhận quyền từ Quan Lộc, dòng tài có cấu trúc nghề — chủ thể đặt được khung thu chi gắn chặt với chức năng đảm nhận, biết kiếm bao nhiêu vì làm việc gì. Vai người làm chủ tài chính qua sự nghiệp, dụng nghề thành đòn bẩy tài; tâm thức tài có cốt: tài là phần thưởng định lượng được của vai trò, có lực thương lượng mức công, đo cân bằng qua tỷ giá nghề-tiền nội tại.
 
-**Cách lệch hướng**: Quyền khí từ Quan Lộc siết tài cung quá tay, hóa thành kiếm tiền theo logic chức vụ — phòng vệ kiểu "phải lên bậc mới đáng có thêm", neo cái tôi vào nấc thang sự nghiệp. Chủ thể vòng lặp so chức-so lương, cứng với mọi cơ hội không có title đẹp; chấn thương về xứng đáng nén dưới lớp đếm bậc, dòng tài chao theo việc thăng giáng trong tổ chức.
+**Cách lệch hướng**: Quyền khí từ Quan Lộc siết tài cung quá tay, hóa thành kiếm tiền theo lý lẽ chức vụ — phòng vệ kiểu "phải lên bậc mới đáng có thêm", neo cái tôi vào nấc thang sự nghiệp. Chủ thể vòng lặp so chức-so lương, cứng với mọi cơ hội không có danh xưng đẹp; chấn thương về xứng đáng nén dưới lớp đếm bậc, dòng tài chao theo việc thăng giáng trong tổ chức.
 
 **Tự xét**: quyền khí từ vai trò định khung tài — chủ thể đang dụng nghề có lực, hay đang siết tiền theo nấc thang? Khung tài này còn cho cốt cách thở, hay đã thành thước đo bằng chức?$p$),
 
@@ -247,7 +247,7 @@ $p$**Phi Lộc nhập Tài Bạch ← Nô Bộc** — Nô Bộc thiên can hóa 
 
 -- 6.2 Phi Quyền nhập Tài Bạch ← Nô Bộc
 ($p$Tài Bạch$p$, $p$Nô Bộc$p$, $p$quyen$p$,
-$p$**Phi Quyền nhập Tài Bạch ← Nô Bộc** — Nô Bộc thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng mạng dụng-lợi đáp xuống tài cung. Sức nắm từ đối tác, khách hàng, cấp dưới, cộng đồng nén vào dòng tài — tâm thức tài được dựng khung bởi logic vận hành mạng, tài cung biến thành kết quả của lực điều phối người.
+$p$**Phi Quyền nhập Tài Bạch ← Nô Bộc** — Nô Bộc thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng mạng dụng-lợi đáp xuống tài cung. Sức nắm từ đối tác, khách hàng, cấp dưới, cộng đồng nén vào dòng tài — tâm thức tài được dựng khung bởi lý lẽ vận hành mạng, tài cung biến thành kết quả của lực điều phối người.
 
 **Cách đắc khí**: Tài Bạch nhận quyền từ Nô Bộc, dòng tài có cấu trúc đội — chủ thể đặt được khung phân chia thu chi với đối tác, biết dụng người để sinh tài. Vai người làm chủ tài chính qua mạng lưới, dụng cộng sự thành đòn bẩy dòng; tâm thức tài có cốt: tài là kết quả của hệ thống vận hành con người, có lực đàm phán-thương lượng, đo cân bằng qua tỷ giá đóng góp giữa các bên.
 
@@ -291,7 +291,7 @@ $p$**Phi Lộc nhập Tài Bạch ← Thiên Di** — Thiên Di thiên can hóa 
 
 -- 7.2 Phi Quyền nhập Tài Bạch ← Thiên Di
 ($p$Tài Bạch$p$, $p$Thiên Di$p$, $p$quyen$p$,
-$p$**Phi Quyền nhập Tài Bạch ← Thiên Di** — Thiên Di thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng dịch chuyển đáp xuống tài cung. Sức nắm từ môi trường ngoài, người lạ, các bối cảnh xa quen nén vào dòng tài — tâm thức tài được dựng khung bởi logic của vùng giao dịch mở, tài cung vận hành theo lực chiếm lĩnh không gian.
+$p$**Phi Quyền nhập Tài Bạch ← Thiên Di** — Thiên Di thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng dịch chuyển đáp xuống tài cung. Sức nắm từ môi trường ngoài, người lạ, các bối cảnh xa quen nén vào dòng tài — tâm thức tài được dựng khung bởi lý lẽ của vùng giao dịch mở, tài cung vận hành theo lực chiếm lĩnh không gian.
 
 **Cách đắc khí**: Tài Bạch nhận quyền từ Thiên Di, dòng tài có cấu trúc mở rộng — chủ thể đặt được khung kiếm tiền qua nhiều bối cảnh, biết dụng môi trường ngoài làm đòn bẩy. Vai người làm chủ tài qua khả năng dịch chuyển, có lực đàm phán xuyên vùng; tâm thức tài có cốt: tài là kết quả của khả năng đặt mình đúng vùng giao dịch, đo cân bằng qua tỷ giá địa-bối cảnh, dụng sự mở thành lực điều phối tài.
 
@@ -335,7 +335,7 @@ $p$**Phi Lộc nhập Tài Bạch ← Tật Ách** — Tật Ách thiên can hó
 
 -- 8.2 Phi Quyền nhập Tài Bạch ← Tật Ách
 ($p$Tài Bạch$p$, $p$Tật Ách$p$, $p$quyen$p$,
-$p$**Phi Quyền nhập Tài Bạch ← Tật Ách** — Tật Ách thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng vô thức và cơ thể đáp xuống tài cung. Sức nắm từ phần khuất, cơ chế phòng vệ, niềm tin sâu mặc định nén vào dòng tài — tâm thức tài được dựng khung bởi logic của vết thương sớm, tài cung vận hành theo lực kiểm soát ngầm.
+$p$**Phi Quyền nhập Tài Bạch ← Tật Ách** — Tật Ách thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng vô thức và cơ thể đáp xuống tài cung. Sức nắm từ phần khuất, cơ chế phòng vệ, niềm tin sâu mặc định nén vào dòng tài — tâm thức tài được dựng khung bởi lý lẽ của vết thương sớm, tài cung vận hành theo lực kiểm soát ngầm.
 
 **Cách đắc khí**: Tài Bạch nhận quyền từ Tật Ách, dòng tài có cấu trúc trầm — chủ thể đặt được khung tài chính từ chính việc đối diện phần khuất, biết dụng nỗi lo thành lực kỷ luật. Vai người làm việc với câu chuyện tài ngầm, dụng phần tối thành đòn bẩy quản tiền; có khả năng vận hành tài qua các giai đoạn căng thẳng nhờ trục nội tại đã được luyện qua vết thương cũ.
 
@@ -379,7 +379,7 @@ $p$**Tài Bạch tự hóa Lộc** — lộc khí phát từ chính tài cung r�
 
 -- 9.2 Tài Bạch tự hóa Quyền
 ($p$Tài Bạch$p$, $p$Tài Bạch$p$, $p$quyen$p$,
-$p$**Tài Bạch tự hóa Quyền** — quyền khí phát từ chính tài cung rồi quay về nén lại trong dòng tài, sức nắm không tỏa sang cung khác mà dồn vào logic tiền. Vùng tài tự dựng khung cho chính nó, tâm thức tài tự đặt luật từ bên trong — chủ thể tự kỷ luật tài chính mà không có ngoại cảnh đòi hỏi.
+$p$**Tài Bạch tự hóa Quyền** — quyền khí phát từ chính tài cung rồi quay về nén lại trong dòng tài, sức nắm không tỏa sang cung khác mà dồn vào lý lẽ tiền. Vùng tài tự dựng khung cho chính nó, tâm thức tài tự đặt luật từ bên trong — chủ thể tự kỷ luật tài chính mà không có ngoại cảnh đòi hỏi.
 
 **Cách đắc khí**: Tài Bạch có cấu trúc tự dựng, dòng tài có cốt có khung; chủ thể tự đặt nguyên tắc thu chi, tự ra ngân sách, có khả năng làm chủ tiền mà không cần ai dạy. Vai người dụng tài tự lực, đo cân bằng qua trục nội tại của chính dòng tiền; tâm thức tài có cốt riêng, kỷ luật mà không khô, dụng tiền thành đòn cân chính mình mà không phô.
 
@@ -423,7 +423,7 @@ $p$**Phi Lộc nhập Tài Bạch ← Tử Tức** — Tử Tức thiên can hó
 
 -- 10.2 Phi Quyền nhập Tài Bạch ← Tử Tức
 ($p$Tài Bạch$p$, $p$Tử Tức$p$, $p$quyen$p$,
-$p$**Phi Quyền nhập Tài Bạch ← Tử Tức** — Tử Tức thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng kế thừa đáp xuống tài cung. Sức nắm từ con cái, học trò, sản phẩm sinh ra nén vào dòng tài — tâm thức tài được dựng khung bởi logic của việc nuôi dưỡng, tài cung vận hành theo lực điều phối thứ mình tạo.
+$p$**Phi Quyền nhập Tài Bạch ← Tử Tức** — Tử Tức thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng kế thừa đáp xuống tài cung. Sức nắm từ con cái, học trò, sản phẩm sinh ra nén vào dòng tài — tâm thức tài được dựng khung bởi lý lẽ của việc nuôi dưỡng, tài cung vận hành theo lực điều phối thứ mình tạo.
 
 **Cách đắc khí**: Tài Bạch nhận quyền từ Tử Tức, dòng tài có cấu trúc của người chủ trương sáng tạo — chủ thể đặt được khung tài chính cho dự án mình sinh ra, biết dụng tiền vào việc nuôi sản phẩm dài hạn. Vai người làm chủ tài qua chính những thứ mình tạo, dụng năng lượng sinh thành đòn bẩy dòng; có lực định giá đứa con tinh thần, tâm thức tài có cốt qua việc làm chủ vòng đời sản phẩm.
 
@@ -503,7 +503,7 @@ $p$**Phi Kỵ nhập Tài Bạch ← Phu Thê** — Phu Thê thiên can hóa tin
 ($p$Tài Bạch$p$, $p$Huynh Đệ$p$, $p$loc$p$,
 $p$**Phi Lộc nhập Tài Bạch ← Huynh Đệ** — Huynh Đệ thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng đồng đẳng gốc đáp xuống tài cung. Dòng chảy từ anh chị em ruột, bạn cốt, đồng đẳng cùng tầng rót vào dòng tài — tiền tới qua kênh tình-nghĩa, tài cung thấm khí ấm của vòng trong cốt lõi.
 
-**Cách đắc khí**: Tài Bạch nhận lộc từ Huynh Đệ, dòng tài có nền tình nghĩa — tiền đến qua việc cộng tác với anh em ruột, qua bạn cốt giới thiệu cơ hội, qua co-founder ngang vai. Tâm thức tài có chất ấm: chủ thể tin tài chảy qua mạng tình nghĩa, vai người dụng tài có gốc từ vòng trong cùng tầng, tin cậy thầm lặng vào người ngang hàng đã đi cùng từ sớm; lộc về qua chiều bền, vốn dày dần qua tình nghĩa cùng tầng.
+**Cách đắc khí**: Tài Bạch nhận lộc từ Huynh Đệ, dòng tài có nền tình nghĩa — tiền đến qua việc cộng tác với anh em ruột, qua bạn cốt giới thiệu cơ hội, qua người đồng sáng lập ngang vai. Tâm thức tài có chất ấm: chủ thể tin tài chảy qua mạng tình nghĩa, vai người dụng tài có gốc từ vòng trong cùng tầng, tin cậy thầm lặng vào người ngang hàng đã đi cùng từ sớm; lộc về qua chiều bền, vốn dày dần qua tình nghĩa cùng tầng.
 
 **Cách lệch hướng**: Lộc khí từ Huynh Đệ thấm quá đầy vào tài, hóa thành dòng tài chỉ chảy trong vòng quen — phòng vệ kiểu "chỉ làm với người ruột", neo bản thể vào sự ấm của bạn cốt. Chủ thể không mở được dòng ngoài vòng tình, đồng nhất khả năng kiếm với việc giữ quan hệ thân ban đầu; vùng tài bồi đắp hẹp vì cả nể trong vòng tình kéo dòng tài chao.
 
@@ -511,9 +511,9 @@ $p$**Phi Lộc nhập Tài Bạch ← Huynh Đệ** — Huynh Đệ thiên can h
 
 -- 12.2 Phi Quyền nhập Tài Bạch ← Huynh Đệ
 ($p$Tài Bạch$p$, $p$Huynh Đệ$p$, $p$quyen$p$,
-$p$**Phi Quyền nhập Tài Bạch ← Huynh Đệ** — Huynh Đệ thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng đồng đẳng gốc đáp xuống tài cung. Sức nắm từ anh chị em ruột, bạn cốt, đồng đẳng cùng tầng nén vào dòng tài — tâm thức tài được dựng khung bởi logic của tương quan ngang hàng, tài cung vận hành theo lực thương lượng giữa người đồng tầng.
+$p$**Phi Quyền nhập Tài Bạch ← Huynh Đệ** — Huynh Đệ thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng đồng đẳng gốc đáp xuống tài cung. Sức nắm từ anh chị em ruột, bạn cốt, đồng đẳng cùng tầng nén vào dòng tài — tâm thức tài được dựng khung bởi lý lẽ của tương quan ngang hàng, tài cung vận hành theo lực thương lượng giữa người đồng tầng.
 
-**Cách đắc khí**: Tài Bạch nhận quyền từ Huynh Đệ, dòng tài có cấu trúc anh em — chủ thể đặt được khung tài chính trong dự án với người ngang vai, biết phân vai kinh tế giữa các co-founder. Vai người làm chủ tài qua sự đồng thuận đồng đẳng, dụng anh em làm đòn bẩy dòng; tâm thức tài có cốt: tài là kết quả của thương lượng giữa người cùng tầng, đo cân bằng qua nguyên tắc bình đẳng, dụng tình nghĩa thành lực điều phối tài có hệ thống.
+**Cách đắc khí**: Tài Bạch nhận quyền từ Huynh Đệ, dòng tài có cấu trúc anh em — chủ thể đặt được khung tài chính trong dự án với người ngang vai, biết phân vai kinh tế giữa các người đồng sáng lập. Vai người làm chủ tài qua sự đồng thuận đồng đẳng, dụng anh em làm đòn bẩy dòng; tâm thức tài có cốt: tài là kết quả của thương lượng giữa người cùng tầng, đo cân bằng qua nguyên tắc bình đẳng, dụng tình nghĩa thành lực điều phối tài có hệ thống.
 
 **Cách lệch hướng**: Quyền khí từ Huynh Đệ siết tài cung quá tay, hóa thành tranh giành tiền với anh em — phòng vệ kiểu "phải nắm phần mình mới yên", neo cái tôi vào việc kiểm soát ví chung. Chủ thể vòng lặp đếm phần đóng góp-không-yên, cứng với mọi khoản chia với bạn cốt; chấn thương về cạnh tranh ngầm trong nhà nén dưới lớp luật chia chác, dòng tài thành sàn diễn quyền lực ngang hàng.
 

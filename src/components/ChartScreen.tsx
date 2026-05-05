@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { buildCacheKey } from "@/lib/llm-cache";
 import {
   Astrolabe,
   PeriodKind,
@@ -41,6 +42,7 @@ function fadedStarColor(name: string): string {
 interface ChartProps {
   astrolabe: Astrolabe;
   input: BirthInput;
+  chartId: string;
   onPalaceClick: (branch: string, periodInfo: PeriodInfo, refYear: number) => void;
   onOverview: (periodInfo: PeriodInfo, refYear: number) => void;
   onBack: () => void;
@@ -53,7 +55,7 @@ const BRANCH_GRID: Record<string, [number, number]> = {
   "Dần": [3, 0], "Sửu": [3, 1], "Tý": [3, 2], "Hợi": [3, 3],
 };
 
-export function ChartScreen({ astrolabe, input, onPalaceClick, onOverview, onBack }: ChartProps) {
+export function ChartScreen({ astrolabe, input, chartId, onPalaceClick, onOverview, onBack }: ChartProps) {
   const [periodKind, setPeriodKind] = useState<PeriodKind>("natal");
   const [refYear, setRefYear] = useState<number>(new Date().getFullYear());
 
@@ -124,6 +126,16 @@ export function ChartScreen({ astrolabe, input, onPalaceClick, onOverview, onBac
             setPeriodKind("decadal");
           }}
         />
+
+        {/* Period synthesis card — chỉ khi không phải natal */}
+        {periodKind !== "natal" && (
+          <PeriodSynthesisCard
+            chartId={chartId}
+            period={period}
+            periodKind={periodKind}
+            refYear={refYear}
+          />
+        )}
 
         <div className="chart-grid-scroll">
         <div className="chart-grid">
@@ -504,4 +516,266 @@ function CenterInfoBlock({ astrolabe }: { astrolabe: Astrolabe }) {
     );
   }
   return <ChartCenterInfoCard info={info} variant="compact" />;
+}
+
+// ---------------------------------------------------------------------------
+// Period synthesis card — đại hạn / lưu niên / tiểu hạn
+// Button-trigger LLM stream, không auto-fetch.
+
+const PERIOD_KIND_LABEL: Record<string, string> = {
+  decadal: "Đại Hạn",
+  yearly: "Lưu Niên",
+  ageYearly: "Tiểu Hạn",
+};
+
+function PeriodSynthesisCard({
+  chartId,
+  period,
+  periodKind,
+  refYear,
+}: {
+  chartId: string;
+  period: PeriodInfo;
+  periodKind: PeriodKind;
+  refYear: number;
+}) {
+  const [text, setText] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  const [fromCache, setFromCache] = useState(false);
+  const abortRef = useRef<AbortController | null>(null);
+
+  const cacheKey = useMemo(
+    () =>
+      buildCacheKey({
+        chartId,
+        scope: "overview",
+        frame: "nature",
+        layer: "tamly",
+        domain: "period",
+        periodKey: `${periodKind}:${period.label}`,
+      }),
+    [chartId, periodKind, period.label],
+  );
+
+  function fetchAndStream(force = false) {
+    abortRef.current?.abort();
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
+    setText("");
+    setError(null);
+    setDone(false);
+    setFromCache(false);
+    (async () => {
+      let acc = "";
+      try {
+        const res = await fetch("/api/interpret", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            scope: "period-synthesis",
+            chartId,
+            frame: "nature",
+            layer: "tamly",
+            periodKind,
+            refYear,
+            force,
+          }),
+          signal: ctrl.signal,
+        });
+        if (!res.ok || !res.body) {
+          const msg = await res.text().catch(() => "");
+          throw new Error(`API ${res.status}: ${msg.slice(0, 200)}`);
+        }
+        if (res.headers.get("x-cache")?.startsWith("HIT")) setFromCache(true);
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buf = "";
+        while (true) {
+          const { done: rdone, value } = await reader.read();
+          if (rdone) break;
+          buf += decoder.decode(value, { stream: true });
+          const lines = buf.split("\n");
+          buf = lines.pop() ?? "";
+          for (const raw of lines) {
+            const line = raw.trim();
+            if (!line.startsWith("data:")) continue;
+            const data = line.slice(5).trim();
+            if (data === "[DONE]") {
+              setDone(true);
+              continue;
+            }
+            try {
+              const j = JSON.parse(data);
+              if (j.error) throw new Error(j.error);
+              if (typeof j.delta === "string") {
+                acc += j.delta;
+                setText(acc);
+              }
+            } catch {
+              /* ignore */
+            }
+          }
+        }
+        setDone(true);
+      } catch (e) {
+        if ((e as Error).name === "AbortError") return;
+        setError((e as Error).message);
+      }
+    })();
+  }
+
+  // Reset khi cacheKey đổi (period change). KHÔNG auto-fetch — đợi button.
+  useEffect(() => {
+    abortRef.current?.abort();
+    setText("");
+    setError(null);
+    setDone(false);
+    setFromCache(false);
+    return () => abortRef.current?.abort();
+  }, [cacheKey]);
+
+  const started = text.length > 0 || done || error !== null;
+  const label = PERIOD_KIND_LABEL[periodKind] ?? periodKind;
+
+  return (
+    <div
+      style={{
+        background: "var(--paper-deep)",
+        border: "1px solid var(--rule)",
+        borderRadius: 12,
+        padding: "14px 18px",
+        marginBottom: 18,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "baseline",
+          justifyContent: "space-between",
+          gap: 12,
+          flexWrap: "wrap",
+          marginBottom: started ? 12 : 8,
+        }}
+      >
+        <div>
+          <div className="label-eyebrow">
+            Luận giải {label}
+            {fromCache && done && (
+              <span
+                style={{
+                  marginLeft: 8,
+                  fontSize: 10,
+                  color: "var(--ink-3)",
+                  textTransform: "none",
+                  letterSpacing: 0,
+                }}
+              >
+                ↩ đã lưu
+              </span>
+            )}
+          </div>
+          <div style={{ fontFamily: "var(--serif)", fontSize: 17, marginTop: 2 }}>
+            {period.label}
+          </div>
+        </div>
+        {!started && (
+          <button
+            onClick={() => fetchAndStream()}
+            className="btn btn-accent"
+            style={{ padding: "8px 16px", fontSize: 13 }}
+          >
+            Luận giải {label}
+          </button>
+        )}
+        {(done || error) && (
+          <button
+            onClick={() => fetchAndStream(true)}
+            className="btn btn-ghost"
+            style={{ padding: "4px 10px", fontSize: 12 }}
+          >
+            Đọc lại
+          </button>
+        )}
+      </div>
+      {!started ? (
+        <div
+          style={{
+            padding: "12px 14px",
+            border: "1px dashed var(--rule)",
+            borderRadius: 8,
+            background: "var(--paper)",
+            fontSize: 12,
+            color: "var(--ink-3)",
+            lineHeight: 1.55,
+            fontStyle: "italic",
+          }}
+        >
+          Bấm để LLM phân tích chiều khí giai đoạn {label.toLowerCase()} —
+          Mệnh giai đoạn dịch về đâu, 4 Hóa phi tinh đáp xuống vùng đời sống nào,
+          tương tác với bản mệnh gốc.
+        </div>
+      ) : error ? (
+        <div
+          style={{
+            color: "var(--crimson)",
+            fontSize: 13,
+            padding: "10px 12px",
+            border: "1px solid var(--crimson)",
+            borderRadius: 8,
+          }}
+        >
+          Lỗi: {error}
+        </div>
+      ) : (
+        <article
+          className="prose-llm"
+          style={{
+            maxHeight: 500,
+            overflowY: "auto",
+            paddingTop: 4,
+            borderTop: "1px solid var(--rule-soft)",
+          }}
+        >
+          <PeriodMarkdown text={text} />
+          {!done && text && <span className="streaming-cursor" />}
+          {!done && !text && (
+            <div style={{ color: "var(--ink-3)", fontSize: 13 }}>
+              Đang luận giải {label.toLowerCase()}…
+            </div>
+          )}
+        </article>
+      )}
+    </div>
+  );
+}
+
+// Minimal markdown renderer — same pattern as PalaceScreen
+function PeriodMarkdown({ text }: { text: string }) {
+  const lines = text.split("\n");
+  const out: React.ReactNode[] = [];
+  let buf: string[] = [];
+  function flushParagraph(key: number) {
+    if (buf.length === 0) return;
+    const joined = buf.join(" ").trim();
+    buf = [];
+    if (!joined) return;
+    out.push(<p key={`p-${key}`}>{joined}</p>);
+  }
+  lines.forEach((line, i) => {
+    const trimmed = line.trim();
+    if (trimmed.startsWith("## ")) {
+      flushParagraph(i);
+      out.push(<h3 key={`h3-${i}`}>{trimmed.slice(3)}</h3>);
+    } else if (trimmed.startsWith("- ")) {
+      flushParagraph(i);
+      out.push(<li key={`li-${i}`} style={{ marginLeft: 16 }}>{trimmed.slice(2)}</li>);
+    } else if (trimmed === "") {
+      flushParagraph(i);
+    } else {
+      buf.push(trimmed);
+    }
+  });
+  flushParagraph(lines.length);
+  return <>{out}</>;
 }

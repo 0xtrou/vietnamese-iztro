@@ -61,9 +61,9 @@ $p$**Phi Kỵ nhập Thiên Di ← Mệnh** — Mệnh thiên can hóa tinh di�
 
 -- 2.1 Phi Lộc nhập Thiên Di ← Phụ Mẫu
 ($p$Thiên Di$p$, $p$Phụ Mẫu$p$, $p$loc$p$,
-$p$**Phi Lộc nhập Thiên Di ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng quyền uy đáp xuống vùng dịch chuyển. Dòng phước từ cha mẹ, mentor, người dẫn đường rót vào vùng ngoại giới — chủ thể được người trên mở đường ra thế giới rộng, lộc tới qua kênh bảo chứng dòng truyền chứ không qua tự gõ cửa.
+$p$**Phi Lộc nhập Thiên Di ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng quyền uy đáp xuống vùng dịch chuyển. Dòng phước từ cha mẹ, người dạy, người dẫn đường rót vào vùng ngoại giới — chủ thể được người trên mở đường ra thế giới rộng, lộc tới qua kênh bảo chứng dòng truyền chứ không qua tự gõ cửa.
 
-**Cách đắc khí**: Có duyên với mentor ngoại quốc, được cha mẹ hoặc tổ chức cấp trên dìu vào hành trình xa; chuyến du học, công tác, di cư mở qua giới thiệu chính danh từ trục trên. Chủ thể đứng vai người-có-bảo-chứng-từ-gốc khi đi xa, tin cậy thầm lặng tích qua từng vùng văn hóa — vốn ngoại giới có chứng, không phải dựng từ con số 0, lộc khí lan vào dịch chuyển qua phẩm dòng dạy.
+**Cách đắc khí**: Có duyên với người dạy ngoại quốc, được cha mẹ hoặc tổ chức cấp trên dìu vào hành trình xa; chuyến du học, công tác, di cư mở qua giới thiệu chính danh từ trục trên. Chủ thể đứng vai người-có-bảo-chứng-từ-gốc khi đi xa, tin cậy thầm lặng tích qua từng vùng văn hóa — vốn ngoại giới có chứng, không phải dựng từ con số 0, lộc khí lan vào dịch chuyển qua phẩm dòng dạy.
 
 **Cách lệch hướng**: Lộc khí từ người trên rót vào ngoại giới hóa thành chỉ-đi-được-khi-có-bảo-chứng — phòng vệ kiểu phải-có-thư-giới-thiệu-mới-tự-tin, neo vùng dịch chuyển vào uy quyền dòng nghiệp. Chủ thể không tự dựng được kênh đi riêng, mỗi chuyến phải qua người trên duyệt; lộc chảy qua kênh mượn không thành vốn ngoại giới riêng, mất bảo chứng thì chuyến đi hụt nền.
 
@@ -71,7 +71,7 @@ $p$**Phi Lộc nhập Thiên Di ← Phụ Mẫu** — Phụ Mẫu thiên can hó
 
 -- 2.2 Phi Quyền nhập Thiên Di ← Phụ Mẫu
 ($p$Thiên Di$p$, $p$Phụ Mẫu$p$, $p$quyen$p$,
-$p$**Phi Quyền nhập Thiên Di ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng quyền uy đáp xuống vùng dịch chuyển. Sức nắm từ cha mẹ, mentor, cơ quan thẩm quyền nén vào vùng ngoại giới — chủ thể đi xa với khung sẵn từ trục trên, lộ trình được dòng nghiệp truyền định hình từ trước khi rời nhà.
+$p$**Phi Quyền nhập Thiên Di ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng quyền uy đáp xuống vùng dịch chuyển. Sức nắm từ cha mẹ, người dạy, cơ quan thẩm quyền nén vào vùng ngoại giới — chủ thể đi xa với khung sẵn từ trục trên, lộ trình được dòng nghiệp truyền định hình từ trước khi rời nhà.
 
 **Cách đắc khí**: Vùng dịch chuyển có cấu trúc rõ vì người trên đã dựng khung trước, chủ thể đi xa với hệ tổ chức đỡ phía sau; tự ngã có lực đứng giữa môi trường lạ vì đã thấm kỷ luật dòng truyền. Vai diễn ngoại giới rõ phẩm có chứng, dụng được uy của tổ chức cũ khi đặt chân vùng mới — quyền khí lan vào dịch chuyển thành lực có gốc, biết dụng cấu trúc thừa hưởng để tái dựng ở nơi xa.
 
@@ -81,9 +81,9 @@ $p$**Phi Quyền nhập Thiên Di ← Phụ Mẫu** — Phụ Mẫu thiên can h
 
 -- 2.3 Phi Khoa nhập Thiên Di ← Phụ Mẫu
 ($p$Thiên Di$p$, $p$Phụ Mẫu$p$, $p$khoa$p$,
-$p$**Phi Khoa nhập Thiên Di ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng quyền uy đáp xuống vùng dịch chuyển. Sự hiển lộ của cha mẹ, mentor, học vị tỏa lên vùng ngoại giới — chủ thể được nhìn ở vùng đất xa qua chính bảo chứng từ trục trên, danh đi cùng người trong hành trình.
+$p$**Phi Khoa nhập Thiên Di ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng quyền uy đáp xuống vùng dịch chuyển. Sự hiển lộ của cha mẹ, người dạy, học vị tỏa lên vùng ngoại giới — chủ thể được nhìn ở vùng đất xa qua chính bảo chứng từ trục trên, danh đi cùng người trong hành trình.
 
-**Cách đắc khí**: Vùng dịch chuyển có lớp danh từ sớm vì gốc dòng truyền đã có thanh, chủ thể tới vùng mới với học vị/danh hiệu/giới thiệu từ mentor đi trước; tự ngã có phẩm có chứng khắp các vùng đất. Vai diễn ngoại giới sạch trong mắt người sở tại vì có dòng dạy bảo lãnh, danh tới qua kênh chính thống — bản thể đắc khoa qua phẩm dòng truyền lan ra môi trường rộng, tin cậy thầm lặng tích qua thẩm quyền từ gốc.
+**Cách đắc khí**: Vùng dịch chuyển có lớp danh từ sớm vì gốc dòng truyền đã có thanh, chủ thể tới vùng mới với học vị/danh hiệu/giới thiệu từ người dạy đi trước; tự ngã có phẩm có chứng khắp các vùng đất. Vai diễn ngoại giới sạch trong mắt người sở tại vì có dòng dạy bảo lãnh, danh tới qua kênh chính thống — bản thể đắc khoa qua phẩm dòng truyền lan ra môi trường rộng, tin cậy thầm lặng tích qua thẩm quyền từ gốc.
 
 **Cách lệch hướng**: Khoa khí từ người trên rọi vào ngoại giới hóa thành chỉ-được-nhìn-qua-tên-họ-cũ — phòng vệ kiểu mang con dấu cha mẹ đi khắp nơi, neo vùng dịch chuyển vào ánh nhìn của trục trên. Chủ thể đo phẩm ngoại giới qua việc người sở tại có biết tên dòng truyền không, đồng nhất tự ngã đi xa với tấm bằng cũ; rời khỏi vùng có biết gốc, danh ngoài hụt một khoảng.
 
@@ -91,7 +91,7 @@ $p$**Phi Khoa nhập Thiên Di ← Phụ Mẫu** — Phụ Mẫu thiên can hóa
 
 -- 2.4 Phi Kỵ nhập Thiên Di ← Phụ Mẫu
 ($p$Thiên Di$p$, $p$Phụ Mẫu$p$, $p$ki$p$,
-$p$**Phi Kỵ nhập Thiên Di ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng quyền uy đáp xuống vùng dịch chuyển. Trọng lượng cảm xúc của cha mẹ, mentor, cơ quan thẩm quyền neo vào vùng ngoại giới — chủ thể đi xa mà vẫn mang nguyên dây nặng từ trục trên, mỗi chuyến là một lớp khuôn cũ đè xuống hành trình.
+$p$**Phi Kỵ nhập Thiên Di ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng quyền uy đáp xuống vùng dịch chuyển. Trọng lượng cảm xúc của cha mẹ, người dạy, cơ quan thẩm quyền neo vào vùng ngoại giới — chủ thể đi xa mà vẫn mang nguyên dây nặng từ trục trên, mỗi chuyến là một lớp khuôn cũ đè xuống hành trình.
 
 **Cách đắc khí**: Vùng dịch chuyển có chiều sâu với chủ đề dòng nghiệp truyền, chủ thể không lướt qua câu hỏi đi-xa-có-thật-sự-rời-cha-mẹ; có khả năng ở lại lâu với hành trình tách gốc, không trốn vào dễ dãi. Tự ngã có khối khi đối diện vùng đất mới mà không phủ nhận khuôn cũ — bản thể nhận kỵ từ Phụ Mẫu thành kiên trì chữa trục trên qua khoảng cách, vai diễn ngoại giới bền vì đã đối diện được lực hút từ gốc.
 
@@ -173,7 +173,7 @@ $p$**Phi Khoa nhập Thiên Di ← Điền Trạch** — Điền Trạch thiên 
 
 **Cách đắc khí**: Vùng dịch chuyển có thần thái sạch nhờ tần số nơi ở thanh, chủ thể được người sở tại cảm là có gu qua chính cách dựng không gian sống ở vùng đất mới; tự ngã ngoại giới có phẩm thấm vào từng chi tiết lãnh địa tạm. Vai người có nơi-ở-đẹp-lặng-lẽ ở mỗi vùng đặt chân, tin cậy thầm lặng vì lãnh địa nói thay — bản thể đắc khoa ngoại giới qua phẩm không gian, danh đến qua cách kiến tạo nơi chốn chứ không qua phô đường đi.
 
-**Cách lệch hướng**: Khoa khí từ Điền Trạch tô vào ngoại giới hóa thành chỉ-tỏa-được-qua-nhà-trên-đường — phòng vệ kiểu trưng bày không gian Airbnb, neo tự ngã ngoại giới vào sự công nhận về lãnh địa tạm mình tạo. Chủ thể đo phẩm chuyến đi qua việc khách vào có khen nơi ở không, đồng nhất tự ngã đi xa với vẻ ngoài nhà tạm; chấn thương về xứng đáng nén dưới lớp decor đường dài.
+**Cách lệch hướng**: Khoa khí từ Điền Trạch tô vào ngoại giới hóa thành chỉ-tỏa-được-qua-nhà-trên-đường — phòng vệ kiểu trưng bày nhà cho thuê ngắn, neo tự ngã ngoại giới vào sự công nhận về lãnh địa tạm mình tạo. Chủ thể đo phẩm chuyến đi qua việc khách vào có khen nơi ở không, đồng nhất tự ngã đi xa với vẻ ngoài nhà tạm; chấn thương về xứng đáng nén dưới lớp trang trí đường dài.
 
 **Tự xét**: khoa khí từ vùng lãnh địa tô lên vùng dịch chuyển — chủ thể đang có phẩm thật khắp nơi đặt chân, hay đang để không gian tạm nói thay cốt cách ngoại giới? Mất nơi chốn đẹp ở vùng xa thì cốt cách còn hiển?$p$),
 
@@ -197,7 +197,7 @@ $p$**Phi Lộc nhập Thiên Di ← Quan Lộc** — Quan Lộc thiên can hóa 
 
 **Cách đắc khí**: Vùng dịch chuyển có chất thuận vì công việc tự đẩy chủ thể ra ngoài, đi công tác, tu nghiệp, chuyển vai qua các vùng đất khác nhau; tự ngã ngoại giới được nuôi qua chính chức năng đảm trách. Vai diễn xã hội nhẹ ở chỗ xa vì có vị trí làm bệ phóng, dụng vai thành cách kết nối với vùng đất mới — lộc ngoại giới tới qua sự nghiệp lan rộng, vốn quan hệ trục công việc bồi đắp qua từng vùng đặt chân.
 
-**Cách lệch hướng**: Lộc khí từ Quan Lộc rót vào ngoại giới hóa thành chỉ-đi-được-khi-có-vai — phòng vệ kiểu phải-mang-name-card-mới-rời-quen, neo vùng dịch chuyển vào title đang có. Chủ thể đo độ tỏa của chuyến đi qua chức vụ giới thiệu, không tự đi được nếu thiếu vai; vốn ngoại giới chảy mãi không tích, mất chức là mất luôn cách đặt chân vùng xa.
+**Cách lệch hướng**: Lộc khí từ Quan Lộc rót vào ngoại giới hóa thành chỉ-đi-được-khi-có-vai — phòng vệ kiểu phải-mang-danh-thiếp-mới-rời-quen, neo vùng dịch chuyển vào danh xưng đang có. Chủ thể đo độ tỏa của chuyến đi qua chức vụ giới thiệu, không tự đi được nếu thiếu vai; vốn ngoại giới chảy mãi không tích, mất chức là mất luôn cách đặt chân vùng xa.
 
 **Tự xét**: lộc khí từ vai diễn nuôi vùng dịch chuyển — chủ thể đang dụng sự nghiệp để mở thế giới thật, hay đang để vai làm cớ cho mỗi chuyến đi? Tự ngã ngoại giới còn nguyên khi không có chức gì để mang theo?$p$),
 
@@ -207,7 +207,7 @@ $p$**Phi Quyền nhập Thiên Di ← Quan Lộc** — Quan Lộc thiên can hó
 
 **Cách đắc khí**: Vùng dịch chuyển có cốt vì có sứ mệnh làm trục, chủ thể đứng vững ở vùng đất lạ vì biết mình tới đó để làm gì; tự ngã ngoại giới có khung từ trách nhiệm rõ. Vai diễn xã hội có lực ở mỗi nơi đặt chân, dẫn dắt được dù không quen sở tại — quyền khí lan vào dịch chuyển thành bản lĩnh có chứng, dụng vai thành cách định hình hành trình có cấu trúc, đo cân bằng nội tại chứ không bằng chuẩn nơi đến.
 
-**Cách lệch hướng**: Quyền khí từ Quan Lộc siết vùng ngoại giới hóa thành đi-đâu-cũng-phải-có-năng-suất — phòng vệ kiểu workaholic xuyên biên giới, neo cốt cách dịch chuyển vào KPI công việc. Chủ thể không cho chuyến đi là chuyến đi, mọi vùng đất phải có deliverable; vòng lặp kiểm tra-không-yên với hiệu suất ngoại giới, chấn thương về xứng đáng nén dưới lớp luôn-phải-làm-được-ở-bất-cứ-đâu.
+**Cách lệch hướng**: Quyền khí từ Quan Lộc siết vùng ngoại giới hóa thành đi-đâu-cũng-phải-có-năng-suất — phòng vệ kiểu nghiện việc xuyên biên giới, neo cốt cách dịch chuyển vào chỉ tiêu công việc. Chủ thể không cho chuyến đi là chuyến đi, mọi vùng đất phải có thành phẩm bàn giao; vòng lặp kiểm tra-không-yên với hiệu suất ngoại giới, chấn thương về xứng đáng nén dưới lớp luôn-phải-làm-được-ở-bất-cứ-đâu.
 
 **Tự xét**: quyền khí từ vai diễn dựng vùng dịch chuyển — chủ thể đang dụng sứ mệnh để mở rộng, hay đang dùng vai để khỏi đối mặt với mình ở chỗ xa? Khung này còn là chỗ đứng giữa vùng đất mới, hay đã thành ngục lao động di động?$p$),
 
@@ -217,7 +217,7 @@ $p$**Phi Khoa nhập Thiên Di ← Quan Lộc** — Quan Lộc thiên can hóa t
 
 **Cách đắc khí**: Vùng dịch chuyển có thần thái sạch nhờ vai diễn có chất, chủ thể được người sở tại công nhận xứng đáng qua chính việc đang làm; tự ngã ngoại giới có phẩm vì sự nghiệp có thanh khắp các vùng đất. Vai người-có-vị-trí-được-biết-quốc-tế, danh không cầu mà có vì công việc nói thay — bản thể đắc khoa ngoại giới qua kênh hợp tác đa-vùng, được tin cậy thầm lặng có chứng từ sự nghiệp lan rộng.
 
-**Cách lệch hướng**: Khoa khí từ Quan Lộc tô vào ngoại giới hóa thành chỉ-được-nhìn-qua-title — phòng vệ kiểu mang danh thiếp đi khắp nơi, neo tự ngã ngoại giới vào lời khen công khai ở vùng xa. Chủ thể đo phẩm chuyến đi qua việc bao nhiêu người sở tại biết tên, đồng nhất với chức vụ xuyên quốc gia; không có công nhận xã hội ở vùng mới, tự ngã hụt một khoảng, sống vì thể diện vai diễn đường dài.
+**Cách lệch hướng**: Khoa khí từ Quan Lộc tô vào ngoại giới hóa thành chỉ-được-nhìn-qua-danh xưng — phòng vệ kiểu mang danh thiếp đi khắp nơi, neo tự ngã ngoại giới vào lời khen công khai ở vùng xa. Chủ thể đo phẩm chuyến đi qua việc bao nhiêu người sở tại biết tên, đồng nhất với chức vụ xuyên quốc gia; không có công nhận xã hội ở vùng mới, tự ngã hụt một khoảng, sống vì thể diện vai diễn đường dài.
 
 **Tự xét**: khoa khí từ vai diễn tô lên vùng dịch chuyển — chủ thể đang xứng đáng được nhìn khắp nơi, hay đang sống cho ánh đèn sân khấu xuyên biên giới? Cái ai bên trong vẫn quan sát có thấy mình ngoài tên gọi ở vùng đất xa?$p$),
 
@@ -227,7 +227,7 @@ $p$**Phi Kỵ nhập Thiên Di ← Quan Lộc** — Quan Lộc thiên can hóa t
 
 **Cách đắc khí**: Vùng dịch chuyển có chiều sâu với chủ đề vai diễn xã hội, chủ thể không lướt qua câu hỏi mình đứng vai gì khi đi xa; có khả năng ở lại lâu với công việc khó ở vùng đất mới, không bỏ giữa chừng dù xa quen. Tự ngã ngoại giới có khối từ trách nhiệm xuyên vùng đã chịu — bản thể nhận kỵ từ Quan Lộc thành kiên trì với sứ mệnh trên đường, vai diễn ngoại giới bền vì đã đối diện được phần khó của lao động xa.
 
-**Cách lệch hướng**: Kỵ khí từ Quan Lộc đeo về ngoại giới hóa thành đi-đâu-cũng-không-thoát-được-công-việc — phòng vệ kiểu mang laptop trên mọi chuyến, neo vùng dịch chuyển vào sợ rớt vai khi rời quen. Chủ thể không cho mình rời sự nghiệp dù đã đặt chân vùng xa, vòng lặp công việc-không-buông xuyên múi giờ; chấn thương về giá trị bản thân nén kín dưới lớp trách nhiệm theo người ra ngoài.
+**Cách lệch hướng**: Kỵ khí từ Quan Lộc đeo về ngoại giới hóa thành đi-đâu-cũng-không-thoát-được-công-việc — phòng vệ kiểu mang máy tính trên mọi chuyến, neo vùng dịch chuyển vào sợ rớt vai khi rời quen. Chủ thể không cho mình rời sự nghiệp dù đã đặt chân vùng xa, vòng lặp công việc-không-buông xuyên múi giờ; chấn thương về giá trị bản thân nén kín dưới lớp trách nhiệm theo người ra ngoài.
 
 **Tự xét**: kỵ khí từ vai diễn đeo vào vùng dịch chuyển — chủ thể đang đào sâu sứ mệnh khắp các vùng đất, hay đang để công việc nuốt mỗi chuyến đi? Cái ai bên trong vẫn quan sát có còn thấy mình ngoài việc khi đứng ở chỗ lạ?$p$),
 
@@ -329,7 +329,7 @@ $p$**Phi Lộc nhập Thiên Di ← Tật Ách** — Tật Ách thiên can hóa 
 
 **Cách đắc khí**: Vùng dịch chuyển có chất an từ thân, chủ thể đi tới đâu cơ thể cũng dễ thở, có duyên với khí hậu và nhịp sinh học vùng đất mới; tự ngã ngoại giới được nuôi qua chính cảm thức thân được giải tỏa khi rời quen. Các chuyến đi mở qua trực giác cơ thể, dụng cảm tinh tế thân thành la bàn chọn vùng — lộc ngoại giới tới qua kênh thân-được-lành, vai diễn người-đi-để-chữa thấm chiều dài, không qua phô.
 
-**Cách lệch hướng**: Lộc khí từ Tật Ách thấm vào ngoại giới hóa thành phải-rời-nhà-mới-thấy-thân-dễ-chịu — phòng vệ kiểu du-lịch-chữa-lành thành cớ, neo vùng dịch chuyển vào cảm giác êm cơ thể chỉ có khi đi. Chủ thể đo chuyến đi qua mức thân thoải mái, đồng nhất tự ngã ngoại giới với trạng thái spa; về vùng quen thì thân lại căng, vốn ngoại giới rộng mà không tích thành chữa lành thật.
+**Cách lệch hướng**: Lộc khí từ Tật Ách thấm vào ngoại giới hóa thành phải-rời-nhà-mới-thấy-thân-dễ-chịu — phòng vệ kiểu du-lịch-chữa-lành thành cớ, neo vùng dịch chuyển vào cảm giác êm cơ thể chỉ có khi đi. Chủ thể đo chuyến đi qua mức thân thoải mái, đồng nhất tự ngã ngoại giới với trạng thái điểm dưỡng; về vùng quen thì thân lại căng, vốn ngoại giới rộng mà không tích thành chữa lành thật.
 
 **Tự xét**: lộc khí từ vùng thân nuôi vùng dịch chuyển — chủ thể đang để hành trình chữa thân thật, hay đang dùng đi xa để khỏi nhìn chỗ đau lúc đứng yên? Tự ngã ngoại giới còn nguyên khi thân không dễ chịu ở vùng mới?$p$),
 
@@ -383,7 +383,7 @@ $p$**Phi Quyền nhập Thiên Di ← Tài Bạch** — Tài Bạch thiên can h
 
 **Cách đắc khí**: Vùng dịch chuyển có cốt vì có quyền với tiền ở bất cứ đâu, chủ thể đứng vững ở vùng đất lạ vì biết quản dòng tài đa-tệ; tự ngã ngoại giới có khung từ việc dụng tiền có cấu trúc trên đường, không thả trôi chi tiêu. Vai diễn ngoại giới có lực vì gốc tài chắc khắp các vùng, dẫn được câu chuyện chi tiêu xuyên múi giờ — quyền khí lan vào dịch chuyển thành bản lĩnh có gốc, dụng tài thành cách định nghĩa hành trình có chủ.
 
-**Cách lệch hướng**: Quyền khí từ Tài Bạch siết vùng ngoại giới hóa thành đo-mỗi-chuyến-bằng-số — phòng vệ kiểu kế toán nội tâm xuyên biên giới, neo cốt cách dịch chuyển vào con số chi tiêu đường dài. Chủ thể đo phẩm chuyến đi qua tỷ giá và ROI, vòng lặp kiểm tra-không-yên với mức tiêu ở vùng lạ; chấn thương về xứng đáng nén dưới lớp luôn-phải-đủ-tài-để-đi, tiền hóa thước đo thay cho ngoại giới.
+**Cách lệch hướng**: Quyền khí từ Tài Bạch siết vùng ngoại giới hóa thành đo-mỗi-chuyến-bằng-số — phòng vệ kiểu kế toán nội tâm xuyên biên giới, neo cốt cách dịch chuyển vào con số chi tiêu đường dài. Chủ thể đo phẩm chuyến đi qua tỷ giá và hiệu suất, vòng lặp kiểm tra-không-yên với mức tiêu ở vùng lạ; chấn thương về xứng đáng nén dưới lớp luôn-phải-đủ-tài-để-đi, tiền hóa thước đo thay cho ngoại giới.
 
 **Tự xét**: quyền khí từ vùng tài định hình vùng dịch chuyển — chủ thể đang dựng tự chủ trên gốc tài lành xuyên vùng, hay đang dùng số đo để khỏi nhìn mình ở vùng đất mới? Khung này còn là chỗ đứng đường dài, hay đã thành ngục tiền xuyên biên giới?$p$),
 
@@ -393,7 +393,7 @@ $p$**Phi Khoa nhập Thiên Di ← Tài Bạch** — Tài Bạch thiên can hóa
 
 **Cách đắc khí**: Vùng dịch chuyển có thần thái sạch trong chuyện tiền ở vùng đất lạ, chủ thể được tin cậy thầm lặng về tài chính khắp các nơi đặt chân; tự ngã ngoại giới có phẩm vì gu kiếm và tiêu có chất xuyên biên giới. Vai người dụng tài có gu khắp các vùng, không phô — bản thể đắc khoa ngoại giới qua chính cách xử lý tiền có thẩm mỹ ở chỗ xa, tài tinh chạy qua kênh tinh tế đa-vùng chứ không qua đánh bóng số chi tiêu.
 
-**Cách lệch hướng**: Khoa khí từ Tài Bạch tô vào ngoại giới hóa thành chỉ-được-nhìn-qua-mức-chi-trên-đường — phòng vệ kiểu lifestyle xuyên biên giới có sàn, neo tự ngã ngoại giới vào việc được nhìn là người biết dụng tài ở vùng xa. Chủ thể đo phẩm chuyến đi qua mức chi tiêu được người sở tại cảm, đồng nhất với gu vật chất đường dài; không có ánh nhìn đó ở vùng kế, tự ngã hụt một khoảng.
+**Cách lệch hướng**: Khoa khí từ Tài Bạch tô vào ngoại giới hóa thành chỉ-được-nhìn-qua-mức-chi-trên-đường — phòng vệ kiểu lối sống xuyên biên giới có sàn, neo tự ngã ngoại giới vào việc được nhìn là người biết dụng tài ở vùng xa. Chủ thể đo phẩm chuyến đi qua mức chi tiêu được người sở tại cảm, đồng nhất với gu vật chất đường dài; không có ánh nhìn đó ở vùng kế, tự ngã hụt một khoảng.
 
 **Tự xét**: khoa khí từ vùng tài tô lên vùng dịch chuyển — chủ thể đang có gu tài thật khắp nơi, hay đang giữ vẻ sang cho người vùng mới cảm? Cốt cách ngoại giới còn nguyên khi không trưng được chi tiêu trên đường?$p$),
 

@@ -61,9 +61,9 @@ $p$**Phi Kỵ nhập Phúc Đức ← Mệnh** — Mệnh thiên can hóa tinh d
 
 -- 2.1 Phi Lộc nhập Phúc Đức ← Phụ Mẫu
 ($p$Phúc Đức$p$, $p$Phụ Mẫu$p$, $p$loc$p$,
-$p$**Phi Lộc nhập Phúc Đức ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Lộc, lộc khí đáp xuống cung Phúc Đức. Vùng phước nền nhận dòng chảy thuận từ trục quyền uy — cha mẹ, mentor, dòng họ rót phước qua tinh thần, tín ngưỡng được trao gửi mềm, gốc tâm linh được tưới từ bên trên xuống.
+$p$**Phi Lộc nhập Phúc Đức ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Lộc, lộc khí đáp xuống cung Phúc Đức. Vùng phước nền nhận dòng chảy thuận từ trục quyền uy — cha mẹ, người dạy, dòng họ rót phước qua tinh thần, tín ngưỡng được trao gửi mềm, gốc tâm linh được tưới từ bên trên xuống.
 
-**Cách đắc khí**: Phúc Đức được vùng người trên nuôi tự nhiên — chủ thể thừa hưởng nề nếp tâm linh từ cha mẹ, dòng họ có truyền thống thực hành, mentor để lại sách-lối-niệm cho. Sinh khí dồi qua kênh huyết thống và lớp dạy bảo, vai người được dìu vào đạo, kết nối tổ tiên có dòng — lộc khí thấm vào nội an qua phước báu truyền lại.
+**Cách đắc khí**: Phúc Đức được vùng người trên nuôi tự nhiên — chủ thể thừa hưởng nề nếp tâm linh từ cha mẹ, dòng họ có truyền thống thực hành, người dạy để lại sách-lối-niệm cho. Sinh khí dồi qua kênh huyết thống và lớp dạy bảo, vai người được dìu vào đạo, kết nối tổ tiên có dòng — lộc khí thấm vào nội an qua phước báu truyền lại.
 
 **Cách lệch hướng**: Lộc khí từ trên đổ xuống phước hóa thành nội an mượn — phòng vệ kiểu giữ niềm tin của cha mẹ vì sợ làm người trên buồn, neo phước báu vào việc tuân khuôn dòng họ. Chủ thể an được vì có người dạy bảo lớp trên, nhưng chưa kiểm chứng đạo của riêng mình; cảm giác đủ chảy đến không gồng mà cũng không phải gốc.
 
@@ -81,9 +81,9 @@ $p$**Phi Quyền nhập Phúc Đức ← Phụ Mẫu** — Phụ Mẫu thiên ca
 
 -- 2.3 Phi Khoa nhập Phúc Đức ← Phụ Mẫu
 ($p$Phúc Đức$p$, $p$Phụ Mẫu$p$, $p$khoa$p$,
-$p$**Phi Khoa nhập Phúc Đức ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Khoa, khoa khí đáp xuống cung Phúc Đức. Vùng phước nền nhận sự hiển lộ từ trục quyền uy — cha mẹ, mentor, gia tộc tỏa thanh phẩm vào đời sống tâm linh của chủ thể, niềm tin có lớp ngôn ngữ tinh tế truyền xuống.
+$p$**Phi Khoa nhập Phúc Đức ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Khoa, khoa khí đáp xuống cung Phúc Đức. Vùng phước nền nhận sự hiển lộ từ trục quyền uy — cha mẹ, người dạy, gia tộc tỏa thanh phẩm vào đời sống tâm linh của chủ thể, niềm tin có lớp ngôn ngữ tinh tế truyền xuống.
 
-**Cách đắc khí**: Phúc Đức được người trên trao thanh phẩm — chủ thể có gu trong thực hành tâm linh nhờ thừa hưởng từ thầy, từ cha mẹ, từ dòng học có gốc. Vai người ẩn lặng có gu trong đạo, được mentor tin cậy thầm lặng trao sách trao pháp; danh nội tâm đến qua kết nối với người dạy, lan vào cội nguồn theo lớp ngôn ngữ sạch — khoa khí thành phẩm có chứng cho phước.
+**Cách đắc khí**: Phúc Đức được người trên trao thanh phẩm — chủ thể có gu trong thực hành tâm linh nhờ thừa hưởng từ thầy, từ cha mẹ, từ dòng học có gốc. Vai người ẩn lặng có gu trong đạo, được người dạy tin cậy thầm lặng trao sách trao pháp; danh nội tâm đến qua kết nối với người dạy, lan vào cội nguồn theo lớp ngôn ngữ sạch — khoa khí thành phẩm có chứng cho phước.
 
 **Cách lệch hướng**: Khoa khí từ trên treo vào phước hóa thành sống vì hình ảnh "đứa con có chiều sâu" — phòng vệ kiểu khoe gu tâm linh nhận từ thầy, neo tự ngã vào nhãn được dòng họ công nhận thanh nhã. Chủ thể đo cốt cách qua mắt nhìn người trên về đạo mình, đồng nhất tự ngã với hình ảnh được truyền thừa thay vì với trải nghiệm thật.
 
@@ -93,7 +93,7 @@ $p$**Phi Khoa nhập Phúc Đức ← Phụ Mẫu** — Phụ Mẫu thiên can h
 ($p$Phúc Đức$p$, $p$Phụ Mẫu$p$, $p$ki$p$,
 $p$**Phi Kỵ nhập Phúc Đức ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Kỵ, kỵ khí đáp xuống cung Phúc Đức. Vùng phước nền nhận trọng lượng cảm xúc từ trục quyền uy — chủ đề cha mẹ, dòng họ, niềm tin truyền thừa neo nặng vào nội an, vùng tâm linh thành nơi gánh dòng nghiệp gia tộc.
 
-**Cách đắc khí**: Phúc Đức được người trên trao chiều sâu — chủ thể bền với câu hỏi về cội nguồn, không lướt qua dòng nghiệp truyền, ở lại với khuôn tâm linh cũ đủ lâu để thấy được pattern. Vai người gánh dòng tổ tiên có cốt, kỵ khí về phước thành chiều buông có gốc — bài học chữa lành liên thế hệ nằm sẵn trong cấu trúc nội tại.
+**Cách đắc khí**: Phúc Đức được người trên trao chiều sâu — chủ thể bền với câu hỏi về cội nguồn, không lướt qua dòng nghiệp truyền, ở lại với khuôn tâm linh cũ đủ lâu để thấy được cách cục. Vai người gánh dòng tổ tiên có cốt, kỵ khí về phước thành chiều buông có gốc — bài học chữa lành liên thế hệ nằm sẵn trong cấu trúc nội tại.
 
 **Cách lệch hướng**: Kỵ khí từ trên đè phước hóa thành dây ràng tâm linh — phòng vệ kiểu mang nỗi đau dòng họ, neo nội an vào tổn thương của cha mẹ, không cho mình an khi người trên còn khổ. Chủ thể đồng nhất tự ngã với vai "người gánh nghiệp gia tộc", chấn thương nguyên thủy với người trên nén kín thành câu hỏi tâm linh không giải; an lạc bị treo vô hạn.
 
@@ -173,7 +173,7 @@ $p$**Phi Khoa nhập Phúc Đức ← Điền Trạch** — Điền Trạch thi�
 
 **Cách đắc khí**: Phúc Đức được lãnh địa tỏa thanh — chủ thể có chỗ ở mang phẩm, không gian sạch nuôi gu tâm linh, "chốn riêng có hồn" được người tin cậy thầm lặng đến nương. Vai người giữ nơi có thanh khí, danh nội an đến qua chính tần số chốn ở; khoa khí thành phẩm cho phước qua kênh không gian — đạo có lớp vỏ tinh tế nhờ nơi chốn.
 
-**Cách lệch hướng**: Khoa khí từ Điền Trạch treo vào phước hóa thành sống vì gu chốn riêng — phòng vệ kiểu trưng bày không gian tu, neo tự ngã vào hình ảnh "người có chốn đẹp tâm linh". Chủ thể đo phẩm tâm linh qua thẩm mỹ chỗ ở, đồng nhất tự ngã với decor đạo; phẩm nội thật chìm sau lớp phong cảnh tinh thần được dựng cho mắt nhìn.
+**Cách lệch hướng**: Khoa khí từ Điền Trạch treo vào phước hóa thành sống vì gu chốn riêng — phòng vệ kiểu trưng bày không gian tu, neo tự ngã vào hình ảnh "người có chốn đẹp tâm linh". Chủ thể đo phẩm tâm linh qua thẩm mỹ chỗ ở, đồng nhất tự ngã với trang trí đạo; phẩm nội thật chìm sau lớp phong cảnh tinh thần được dựng cho mắt nhìn.
 
 **Tự xét**: phước nền đang tỏa thanh qua lãnh địa — chủ thể có phẩm thật bên trong, hay đang dùng không gian làm vỏ cho danh tâm linh? Cốt cách bản mệnh có còn nguyên khi tách khỏi tần số chốn ở quen?$p$),
 
@@ -207,7 +207,7 @@ $p$**Phi Quyền nhập Phúc Đức ← Quan Lộc** — Quan Lộc thiên can 
 
 **Cách đắc khí**: Phúc Đức được vai diễn dựng khung — chủ thể có nghề kéo mình vào kỷ luật tu (giáo thọ, người hành đạo, vai có chiều tinh thần), sự nghiệp thành cấu trúc nuôi nội an. Vai người chủ động lấy công việc làm bệ tu dưỡng, có khả năng nắn sự nghiệp theo dòng tâm linh; quyền khí thành sức dựng đạo qua chính kênh đóng góp công cộng.
 
-**Cách lệch hướng**: Quyền khí từ Quan Lộc siết phước hóa thành lấy thành tựu để ép tu — phòng vệ kiểu kỷ luật tinh thần dựa vào KPI, neo nội an vào cảm giác "đang làm đủ". Chủ thể không cho mình nghỉ vì sợ trống tâm, vòng lặp đạt-không-yên trong chính vùng đáng lẽ buông; an lạc bị thay bằng nghĩa vụ vai diễn, tu hóa hạng mục nghề.
+**Cách lệch hướng**: Quyền khí từ Quan Lộc siết phước hóa thành lấy thành tựu để ép tu — phòng vệ kiểu kỷ luật tinh thần dựa vào chỉ tiêu, neo nội an vào cảm giác "đang làm đủ". Chủ thể không cho mình nghỉ vì sợ trống tâm, vòng lặp đạt-không-yên trong chính vùng đáng lẽ buông; an lạc bị thay bằng nghĩa vụ vai diễn, tu hóa hạng mục nghề.
 
 **Tự xét**: phước nền đang đặt khung qua vai diễn — chủ thể đang nắn đạo qua nghề, hay đang dùng công việc để tránh trống nội tâm? Cái khung sự nghiệp này còn nâng tâm, hay đã hóa cớ né chỗ buông?$p$),
 
@@ -217,7 +217,7 @@ $p$**Phi Khoa nhập Phúc Đức ← Quan Lộc** — Quan Lộc thiên can hó
 
 **Cách đắc khí**: Phúc Đức được vai diễn tỏa thanh — chủ thể có nghề mang phẩm tinh thần, được công nhận trong vai có chiều sâu (giáo thọ, người dẫn đường, người mang gu đạo). Vai người ẩn lặng có thanh trong vùng đóng góp, danh đến qua chính phẩm tâm linh thể hiện qua công việc; khoa khí thành phẩm cho phước qua kênh thanh danh — nghề nuôi tâm linh có ánh nhẹ mà bền.
 
-**Cách lệch hướng**: Khoa khí từ Quan Lộc treo vào phước hóa thành sống vì hình ảnh "người có nghề có đạo" — phòng vệ kiểu trưng vai diễn tinh thần, neo tự ngã vào nhãn người-tâm-linh-có-thanh-danh. Chủ thể đo phẩm nội tâm qua sự công nhận nghề, đồng nhất tự ngã với title đạo; phẩm thật chìm sau lớp danh được trao cho vai diễn.
+**Cách lệch hướng**: Khoa khí từ Quan Lộc treo vào phước hóa thành sống vì hình ảnh "người có nghề có đạo" — phòng vệ kiểu trưng vai diễn tinh thần, neo tự ngã vào nhãn người-tâm-linh-có-thanh-danh. Chủ thể đo phẩm nội tâm qua sự công nhận nghề, đồng nhất tự ngã với danh xưng đạo; phẩm thật chìm sau lớp danh được trao cho vai diễn.
 
 **Tự xét**: phước nền đang tỏa thanh qua vai diễn — chủ thể có phẩm tâm linh thật, hay đang giữ vai "người có chiều sâu" cho mắt nhìn xã hội? Cốt cách bản mệnh có còn nguyên khi tách khỏi danh nghề?$p$),
 
@@ -229,7 +229,7 @@ $p$**Phi Kỵ nhập Phúc Đức ← Quan Lộc** — Quan Lộc thiên can hó
 
 **Cách lệch hướng**: Kỵ khí từ Quan Lộc đè phước hóa thành dây ràng nội tâm với vai diễn — phòng vệ kiểu không-có-thành-tựu-thì-không-an, neo nội an vào việc liên tục chứng minh đóng góp. Chủ thể đồng nhất tự ngã với "người chưa làm đủ", chấn thương về xứng đáng trong vai trò công cộng nén kín thành câu hỏi tâm linh không giải; an lạc bị treo theo bậc thăng tiến.
 
-**Tự xét**: phước nền đang đeo nặng vùng vai diễn — chủ thể đang chuyển hóa câu hỏi nghề thành đạo, hay đang giam nội an trong KPI vô hình? Cái ai bên trong vẫn quan sát có thấy mình ngoài vai đang đóng?$p$),
+**Tự xét**: phước nền đang đeo nặng vùng vai diễn — chủ thể đang chuyển hóa câu hỏi nghề thành đạo, hay đang giam nội an trong chỉ tiêu vô hình? Cái ai bên trong vẫn quan sát có thấy mình ngoài vai đang đóng?$p$),
 
 -- =====================================================================
 -- 6. Phúc Đức ← Nô Bộc
@@ -239,41 +239,41 @@ $p$**Phi Kỵ nhập Phúc Đức ← Quan Lộc** — Quan Lộc thiên can hó
 ($p$Phúc Đức$p$, $p$Nô Bộc$p$, $p$loc$p$,
 $p$**Phi Lộc nhập Phúc Đức ← Nô Bộc** — Nô Bộc thiên can hóa tinh diệu chủ Lộc, lộc khí đáp xuống cung Phúc Đức. Vùng phước nền nhận dòng chảy thuận từ vùng bạn bè và cộng đồng — vòng người ngang hàng rộng rót khí dưỡng vào nội an, mạng lưới tinh thần thành kênh nuôi tâm linh.
 
-**Cách đắc khí**: Phúc Đức được cộng đồng nuôi — chủ thể có vòng bạn cùng đạo, sangha thầm lặng nâng cốt cách; nội an được tưới qua kết nối ngang hàng, đồng tu thành dòng phước. Vai người ẩn lặng trong nhóm có chiều sâu, vốn quan hệ bồi đắp dài thành sinh khí; lộc khí lan vào phước qua kênh tinh thần chung — tu cùng người ngang, đạo có sự tin cậy thầm lặng.
+**Cách đắc khí**: Phúc Đức được cộng đồng nuôi — chủ thể có vòng bạn cùng đạo, tăng đoàn thầm lặng nâng cốt cách; nội an được tưới qua kết nối ngang hàng, đồng tu thành dòng phước. Vai người ẩn lặng trong nhóm có chiều sâu, vốn quan hệ bồi đắp dài thành sinh khí; lộc khí lan vào phước qua kênh tinh thần chung — tu cùng người ngang, đạo có sự tin cậy thầm lặng.
 
-**Cách lệch hướng**: Lộc khí từ Nô Bộc đổ vào phước hóa thành đạo dựa vào nhóm — phòng vệ kiểu chỉ-an-khi-có-bạn-cùng-tu, neo nội an vào sự đồng thuận của vòng tinh thần. Chủ thể không tu được một mình, vòng lặp tìm sangha-không-yên; cảm giác đủ thấm qua kênh cộng đồng nhưng dễ thành ràng buộc — vắng nhóm thì đạo cũng nhạt.
+**Cách lệch hướng**: Lộc khí từ Nô Bộc đổ vào phước hóa thành đạo dựa vào nhóm — phòng vệ kiểu chỉ-an-khi-có-bạn-cùng-tu, neo nội an vào sự đồng thuận của vòng tinh thần. Chủ thể không tu được một mình, vòng lặp tìm tăng đoàn-không-yên; cảm giác đủ thấm qua kênh cộng đồng nhưng dễ thành ràng buộc — vắng nhóm thì đạo cũng nhạt.
 
 **Tự xét**: phước nền đang nhận khí từ cộng đồng — đạo của chủ thể đứng được một mình, hay phải có vòng người ngang chứng giám mới thành? Cái ai bên trong vẫn quan sát có thấy nội an còn nguyên khi rời nhóm?$p$),
 
 -- 6.2 Phi Quyền nhập Phúc Đức ← Nô Bộc
 ($p$Phúc Đức$p$, $p$Nô Bộc$p$, $p$quyen$p$,
-$p$**Phi Quyền nhập Phúc Đức ← Nô Bộc** — Nô Bộc thiên can hóa tinh diệu chủ Quyền, quyền khí đáp xuống cung Phúc Đức. Vùng phước nền nhận sức nắm từ vùng cộng đồng — chủ thể đặt khung cho đời sống tâm linh qua việc dẫn nhóm, dựng sangha, định hình tần số tinh thần chung của vòng người ngang.
+$p$**Phi Quyền nhập Phúc Đức ← Nô Bộc** — Nô Bộc thiên can hóa tinh diệu chủ Quyền, quyền khí đáp xuống cung Phúc Đức. Vùng phước nền nhận sức nắm từ vùng cộng đồng — chủ thể đặt khung cho đời sống tâm linh qua việc dẫn nhóm, dựng tăng đoàn, định hình tần số tinh thần chung của vòng người ngang.
 
-**Cách đắc khí**: Phúc Đức được cộng đồng dựng khung — chủ thể có vai dẫn dắt tinh thần trong vòng bạn, mở nhóm tu, dựng cấu trúc thực hành chung. Vai người chủ động bồi phước cho sangha có cốt, kỷ luật cá nhân nâng kỷ luật nhóm; quyền khí thành sức nắn đạo qua chính kênh người ngang — đạo có chỗ đứng trong cộng đồng, có khung cùng tu.
+**Cách đắc khí**: Phúc Đức được cộng đồng dựng khung — chủ thể có vai dẫn dắt tinh thần trong vòng bạn, mở nhóm tu, dựng cấu trúc thực hành chung. Vai người chủ động bồi phước cho tăng đoàn có cốt, kỷ luật cá nhân nâng kỷ luật nhóm; quyền khí thành sức nắn đạo qua chính kênh người ngang — đạo có chỗ đứng trong cộng đồng, có khung cùng tu.
 
 **Cách lệch hướng**: Quyền khí từ Nô Bộc siết phước hóa thành kiểm soát đạo của nhóm — phòng vệ kiểu phải-điều-phối-tinh-thần-cả-vòng, neo cái tôi vào vai người dẫn đạo của bạn bè. Chủ thể không cho người ngang được đi lệch khuôn tâm linh mình dựng, vòng lặp duyệt-bạn-tu-không-yên; an lạc cá nhân bị siết bởi gánh khung cho cộng đồng.
 
-**Tự xét**: phước nền đang đặt khung qua cộng đồng — chủ thể đang dựng sangha thật, hay đang dùng nhóm để khẳng định đạo riêng? Cái khung tinh thần chung này còn cho mỗi người được khác, hay tất cả phải vừa khuôn?$p$),
+**Tự xét**: phước nền đang đặt khung qua cộng đồng — chủ thể đang dựng tăng đoàn thật, hay đang dùng nhóm để khẳng định đạo riêng? Cái khung tinh thần chung này còn cho mỗi người được khác, hay tất cả phải vừa khuôn?$p$),
 
 -- 6.3 Phi Khoa nhập Phúc Đức ← Nô Bộc
 ($p$Phúc Đức$p$, $p$Nô Bộc$p$, $p$khoa$p$,
-$p$**Phi Khoa nhập Phúc Đức ← Nô Bộc** — Nô Bộc thiên can hóa tinh diệu chủ Khoa, khoa khí đáp xuống cung Phúc Đức. Vùng phước nền nhận sự hiển lộ từ vùng cộng đồng — bạn bè, sangha, vòng tinh thần tỏa thanh phẩm vào nội an; chủ thể được nhìn thấy có chiều sâu giữa người ngang, danh tâm linh đến qua kênh đồng đẳng.
+$p$**Phi Khoa nhập Phúc Đức ← Nô Bộc** — Nô Bộc thiên can hóa tinh diệu chủ Khoa, khoa khí đáp xuống cung Phúc Đức. Vùng phước nền nhận sự hiển lộ từ vùng cộng đồng — bạn bè, tăng đoàn, vòng tinh thần tỏa thanh phẩm vào nội an; chủ thể được nhìn thấy có chiều sâu giữa người ngang, danh tâm linh đến qua kênh đồng đẳng.
 
-**Cách đắc khí**: Phúc Đức được cộng đồng tỏa thanh — chủ thể có gu trong vòng bạn cùng đạo, được người ngang tin cậy thầm lặng trong vùng tinh thần. Vai người ẩn lặng có chiều giữa sangha, danh nội an đến qua sự công nhận lẫn nhau ở vòng tu chung; khoa khí thành phẩm cho phước qua kênh người ngang — đạo có thanh nhờ chứng kiến đồng đẳng.
+**Cách đắc khí**: Phúc Đức được cộng đồng tỏa thanh — chủ thể có gu trong vòng bạn cùng đạo, được người ngang tin cậy thầm lặng trong vùng tinh thần. Vai người ẩn lặng có chiều giữa tăng đoàn, danh nội an đến qua sự công nhận lẫn nhau ở vòng tu chung; khoa khí thành phẩm cho phước qua kênh người ngang — đạo có thanh nhờ chứng kiến đồng đẳng.
 
-**Cách lệch hướng**: Khoa khí từ Nô Bộc treo vào phước hóa thành sống vì hình ảnh "người có chiều trong nhóm tu" — phòng vệ kiểu trưng phẩm tâm linh trước bạn cùng đạo, neo tự ngã vào vai "đạo hữu được nể". Chủ thể đo phẩm nội qua mắt nhìn của sangha, đồng nhất tự ngã với danh trong vòng; phẩm thật chìm sau lớp so sánh thầm lặng giữa người tu.
+**Cách lệch hướng**: Khoa khí từ Nô Bộc treo vào phước hóa thành sống vì hình ảnh "người có chiều trong nhóm tu" — phòng vệ kiểu trưng phẩm tâm linh trước bạn cùng đạo, neo tự ngã vào vai "đạo hữu được nể". Chủ thể đo phẩm nội qua mắt nhìn của tăng đoàn, đồng nhất tự ngã với danh trong vòng; phẩm thật chìm sau lớp so sánh thầm lặng giữa người tu.
 
-**Tự xét**: phước nền đang tỏa thanh qua cộng đồng — chủ thể có phẩm thật bên trong, hay đang giữ vai "người sâu sắc" trước bạn cùng đạo? Cốt cách bản mệnh có còn nguyên khi không có sangha chứng giám?$p$),
+**Tự xét**: phước nền đang tỏa thanh qua cộng đồng — chủ thể có phẩm thật bên trong, hay đang giữ vai "người sâu sắc" trước bạn cùng đạo? Cốt cách bản mệnh có còn nguyên khi không có tăng đoàn chứng giám?$p$),
 
 -- 6.4 Phi Kỵ nhập Phúc Đức ← Nô Bộc
 ($p$Phúc Đức$p$, $p$Nô Bộc$p$, $p$ki$p$,
-$p$**Phi Kỵ nhập Phúc Đức ← Nô Bộc** — Nô Bộc thiên can hóa tinh diệu chủ Kỵ, kỵ khí đáp xuống cung Phúc Đức. Vùng phước nền nhận trọng lượng cảm xúc từ vùng cộng đồng — chủ đề bạn bè, sangha, vòng tinh thần neo nặng vào nội an, vùng tâm linh gánh dây ràng với người ngang làm trọng tâm sâu.
+$p$**Phi Kỵ nhập Phúc Đức ← Nô Bộc** — Nô Bộc thiên can hóa tinh diệu chủ Kỵ, kỵ khí đáp xuống cung Phúc Đức. Vùng phước nền nhận trọng lượng cảm xúc từ vùng cộng đồng — chủ đề bạn bè, tăng đoàn, vòng tinh thần neo nặng vào nội an, vùng tâm linh gánh dây ràng với người ngang làm trọng tâm sâu.
 
-**Cách đắc khí**: Phúc Đức được cộng đồng trao chiều sâu — chủ thể bền với chủ đề bạn cùng đạo, ở lại với khúc khó của sangha, không lướt qua những đứt gãy trong vòng tinh thần. Kỵ khí về phước thành chiều buông neo vào dây bạn tu, vai người gánh tình đồng đẳng có cốt; bài học chữa lành qua mối quan hệ cùng đạo nằm sẵn trong cấu trúc.
+**Cách đắc khí**: Phúc Đức được cộng đồng trao chiều sâu — chủ thể bền với chủ đề bạn cùng đạo, ở lại với khúc khó của tăng đoàn, không lướt qua những đứt gãy trong vòng tinh thần. Kỵ khí về phước thành chiều buông neo vào dây bạn tu, vai người gánh tình đồng đẳng có cốt; bài học chữa lành qua mối quan hệ cùng đạo nằm sẵn trong cấu trúc.
 
-**Cách lệch hướng**: Kỵ khí từ Nô Bộc đè phước hóa thành dây ràng tinh thần với nhóm cũ — phòng vệ kiểu sợ bị bỏ rơi bởi sangha, neo nội an vào việc giữ vòng tinh thần nguyên vẹn. Chủ thể không an khi bạn cùng đạo lệch, vòng lặp lo-mất-vòng-không-yên; chấn thương về thuộc-về trong cộng đồng nén kín thành câu hỏi tâm linh không giải.
+**Cách lệch hướng**: Kỵ khí từ Nô Bộc đè phước hóa thành dây ràng tinh thần với nhóm cũ — phòng vệ kiểu sợ bị bỏ rơi bởi tăng đoàn, neo nội an vào việc giữ vòng tinh thần nguyên vẹn. Chủ thể không an khi bạn cùng đạo lệch, vòng lặp lo-mất-vòng-không-yên; chấn thương về thuộc-về trong cộng đồng nén kín thành câu hỏi tâm linh không giải.
 
-**Tự xét**: phước nền đang đeo nặng vùng cộng đồng — chủ thể đang chữa dây ràng đồng đẳng, hay đang lấy sangha làm chỗ neo cho nỗi sợ một mình? Cái ai bên trong vẫn quan sát có còn thấy đạo riêng ngoài vòng đang giữ?$p$),
+**Tự xét**: phước nền đang đeo nặng vùng cộng đồng — chủ thể đang chữa dây ràng đồng đẳng, hay đang lấy tăng đoàn làm chỗ neo cho nỗi sợ một mình? Cái ai bên trong vẫn quan sát có còn thấy đạo riêng ngoài vòng đang giữ?$p$),
 
 -- =====================================================================
 -- 7. Phúc Đức ← Thiên Di
@@ -401,11 +401,11 @@ $p$**Phi Khoa nhập Phúc Đức ← Tài Bạch** — Tài Bạch thiên can h
 ($p$Phúc Đức$p$, $p$Tài Bạch$p$, $p$ki$p$,
 $p$**Phi Kỵ nhập Phúc Đức ← Tài Bạch** — Tài Bạch thiên can hóa tinh diệu chủ Kỵ, kỵ khí đáp xuống cung Phúc Đức. Vùng phước nền nhận trọng lượng cảm xúc từ vùng tài tinh — chủ đề tiền, đủ-thiếu, dòng tài lưu chuyển neo nặng vào nội an, vùng tâm linh gánh câu hỏi "có đủ không" làm trọng tâm sâu.
 
-**Cách đắc khí**: Phúc Đức được tài tinh trao chiều sâu — chủ thể bền với câu hỏi về đủ và tham, không lướt qua mối quan hệ với vật chất, có khả năng làm việc lâu với pattern khan-hiếm để mở đạo. Kỵ khí về phước thành chiều buông neo vào dòng tài, vai người gánh dòng tiền có cốt; bài học chuyển hóa từ tích tham sang đủ-bên-trong nằm sẵn trong cấu trúc nội tại.
+**Cách đắc khí**: Phúc Đức được tài tinh trao chiều sâu — chủ thể bền với câu hỏi về đủ và tham, không lướt qua mối quan hệ với vật chất, có khả năng làm việc lâu với cách cục khan-hiếm để mở đạo. Kỵ khí về phước thành chiều buông neo vào dòng tài, vai người gánh dòng tiền có cốt; bài học chuyển hóa từ tích tham sang đủ-bên-trong nằm sẵn trong cấu trúc nội tại.
 
 **Cách lệch hướng**: Kỵ khí từ Tài Bạch đè phước hóa thành dây ràng nội tâm với tiền — phòng vệ kiểu không-đủ-thì-không-an, neo nội an vào con số tài khoản. Chủ thể đồng nhất tự ngã với "người sợ thiếu", chấn thương về xứng đáng qua kênh vật chất nén kín thành câu hỏi tâm linh không giải; an lạc bị treo cho đến mốc tài đủ luôn lùi xa.
 
-**Tự xét**: phước nền đang đeo nặng vùng tài tinh — chủ thể đang chuyển hóa pattern khan-hiếm thành đạo, hay đang giam nội an trong nỗi sợ thiếu? Cái ai bên trong vẫn quan sát có còn thấy đủ ngoài con số đang đếm?$p$),
+**Tự xét**: phước nền đang đeo nặng vùng tài tinh — chủ thể đang chuyển hóa cách cục khan-hiếm thành đạo, hay đang giam nội an trong nỗi sợ thiếu? Cái ai bên trong vẫn quan sát có còn thấy đủ ngoài con số đang đếm?$p$),
 
 -- =====================================================================
 -- 10. Phúc Đức ← Tử Tức
@@ -467,17 +467,17 @@ $p$**Phi Lộc nhập Phúc Đức ← Phu Thê** — Phu Thê thiên can hóa t
 
 -- 11.2 Phi Quyền nhập Phúc Đức ← Phu Thê
 ($p$Phúc Đức$p$, $p$Phu Thê$p$, $p$quyen$p$,
-$p$**Phi Quyền nhập Phúc Đức ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Quyền, quyền khí đáp xuống cung Phúc Đức. Vùng phước nền nhận sức nắm từ vùng bạn đời — chủ thể đặt khung cho đời sống tâm linh qua quan hệ một-một, dùng đối ngẫu làm cấu trúc nắn đạo, partnership thành kỷ luật tu dưỡng.
+$p$**Phi Quyền nhập Phúc Đức ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Quyền, quyền khí đáp xuống cung Phúc Đức. Vùng phước nền nhận sức nắm từ vùng bạn đời — chủ thể đặt khung cho đời sống tâm linh qua quan hệ một-một, dùng đối ngẫu làm cấu trúc nắn đạo, cộng tác thành kỷ luật tu dưỡng.
 
-**Cách đắc khí**: Phúc Đức được Phu Thê dựng khung — chủ thể có lộ trình tu cùng bạn đời, ranh giới tinh thần rõ trong quan hệ thân mật, dùng gương đôi để soi và nắn nội tâm. Vai người chủ động xây phước qua partnership có cốt, có khả năng biến quan hệ một-một thành bệ kỷ luật; quyền khí thành sức dựng đạo qua chính kênh đối ngẫu — sống chung có khung, đạo có chỗ đứng trong tình thân.
+**Cách đắc khí**: Phúc Đức được Phu Thê dựng khung — chủ thể có lộ trình tu cùng bạn đời, ranh giới tinh thần rõ trong quan hệ thân mật, dùng gương đôi để soi và nắn nội tâm. Vai người chủ động xây phước qua cộng tác có cốt, có khả năng biến quan hệ một-một thành bệ kỷ luật; quyền khí thành sức dựng đạo qua chính kênh đối ngẫu — sống chung có khung, đạo có chỗ đứng trong tình thân.
 
 **Cách lệch hướng**: Quyền khí từ Phu Thê siết phước hóa thành điều phối đạo của bạn đời — phòng vệ kiểu phải-cùng-tu-một-cách, neo cái tôi vào việc người kia phải đi đúng khuôn tâm linh mình. Chủ thể không an khi đối ngẫu lệch đạo, vòng lặp duyệt-bạn-đời-không-yên; an lạc cá nhân bị siết bởi gánh khung cho người gần nhất.
 
-**Tự xét**: phước nền đang đặt khung qua Phu Thê — chủ thể đang dựng partnership tinh thần thật, hay đang dùng bạn đời làm chỗ thử quyền tu? Cái khung này còn cho người kia được khác, hay tất cả phải vừa khuôn mình?$p$),
+**Tự xét**: phước nền đang đặt khung qua Phu Thê — chủ thể đang dựng cộng tác tinh thần thật, hay đang dùng bạn đời làm chỗ thử quyền tu? Cái khung này còn cho người kia được khác, hay tất cả phải vừa khuôn mình?$p$),
 
 -- 11.3 Phi Khoa nhập Phúc Đức ← Phu Thê
 ($p$Phúc Đức$p$, $p$Phu Thê$p$, $p$khoa$p$,
-$p$**Phi Khoa nhập Phúc Đức ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Khoa, khoa khí đáp xuống cung Phúc Đức. Vùng phước nền nhận sự hiển lộ từ vùng bạn đời — đối ngẫu, partnership, gương đôi tỏa thanh phẩm vào nội an; chủ thể được nhìn thấy có chiều sâu qua chính cách hiện diện trong quan hệ thân mật, danh tâm linh đến qua kênh đôi.
+$p$**Phi Khoa nhập Phúc Đức ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Khoa, khoa khí đáp xuống cung Phúc Đức. Vùng phước nền nhận sự hiển lộ từ vùng bạn đời — đối ngẫu, cộng tác, gương đôi tỏa thanh phẩm vào nội an; chủ thể được nhìn thấy có chiều sâu qua chính cách hiện diện trong quan hệ thân mật, danh tâm linh đến qua kênh đôi.
 
 **Cách đắc khí**: Phúc Đức được Phu Thê tỏa thanh — chủ thể có gu trong cách yêu, mang phẩm tinh thần trong quan hệ một-một, được tin cậy thầm lặng nhờ phẩm trong tình thân. Vai người ẩn lặng có thanh trong vai bạn đời, danh nội an đến qua chính cách giữ phẩm trong cặp đôi; khoa khí thành phẩm cho phước qua kênh gương đôi — tình thân có thanh khí, đạo có ánh nhẹ qua người gần nhất.
 
@@ -487,7 +487,7 @@ $p$**Phi Khoa nhập Phúc Đức ← Phu Thê** — Phu Thê thiên can hóa ti
 
 -- 11.4 Phi Kỵ nhập Phúc Đức ← Phu Thê
 ($p$Phúc Đức$p$, $p$Phu Thê$p$, $p$ki$p$,
-$p$**Phi Kỵ nhập Phúc Đức ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Kỵ, kỵ khí đáp xuống cung Phúc Đức. Vùng phước nền nhận trọng lượng cảm xúc từ vùng bạn đời — chủ đề đối ngẫu, gắn bó thân mật, partnership neo nặng vào nội an, vùng tâm linh gánh dây ràng với người gần nhất làm trọng tâm sâu.
+$p$**Phi Kỵ nhập Phúc Đức ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Kỵ, kỵ khí đáp xuống cung Phúc Đức. Vùng phước nền nhận trọng lượng cảm xúc từ vùng bạn đời — chủ đề đối ngẫu, gắn bó thân mật, cộng tác neo nặng vào nội an, vùng tâm linh gánh dây ràng với người gần nhất làm trọng tâm sâu.
 
 **Cách đắc khí**: Phúc Đức được Phu Thê trao chiều sâu — chủ thể bền với chủ đề người đối ngẫu, không lướt qua khúc khó trong quan hệ một-một, có khả năng làm việc lâu với khuôn gắn bó nội tại. Kỵ khí về phước thành chiều buông neo vào tình thân, vai người gánh dòng đôi có cốt; bài học chữa lành qua chính việc ở lại với bạn đời qua khúc khó nằm sẵn trong cấu trúc.
 
@@ -505,7 +505,7 @@ $p$**Phi Lộc nhập Phúc Đức ← Huynh Đệ** — Huynh Đệ thiên can 
 
 **Cách đắc khí**: Phúc Đức được vòng cốt nuôi — chủ thể có duyên với anh chị em hoặc bạn cốt cán mang đạo, vòng tinh thần đầu đời nâng cốt cách. Vai người ẩn lặng được vòng cốt thầm lặng tin cậy trong vùng tâm linh, sinh khí dồi qua chính tình ngang gốc; lộc khí lan vào phước qua kênh đồng đẳng đầu đời — anh em là phước, vòng cốt là đạo.
 
-**Cách lệch hướng**: Lộc khí từ Huynh Đệ đổ vào phước hóa thành đạo dựa vào vòng cốt cũ — phòng vệ kiểu chỉ-an-khi-anh-em-vẫn-bên-cạnh, neo nội an vào sự nguyên vẹn của vòng tinh thần đầu đời. Chủ thể không tu được khi vòng cốt rạn, vòng lặp giữ-tình-cũ-không-yên; cảm giác đủ thấm qua kênh đồng đẳng nhưng dễ thành ràng buộc với pattern thuở đầu.
+**Cách lệch hướng**: Lộc khí từ Huynh Đệ đổ vào phước hóa thành đạo dựa vào vòng cốt cũ — phòng vệ kiểu chỉ-an-khi-anh-em-vẫn-bên-cạnh, neo nội an vào sự nguyên vẹn của vòng tinh thần đầu đời. Chủ thể không tu được khi vòng cốt rạn, vòng lặp giữ-tình-cũ-không-yên; cảm giác đủ thấm qua kênh đồng đẳng nhưng dễ thành ràng buộc với cách cục thuở đầu.
 
 **Tự xét**: phước nền đang nhận khí từ vòng cốt — đạo của chủ thể đứng được khi tách khỏi anh em/bạn cốt cán, hay phải có vòng cũ chứng giám mới thành? Cái nội an này còn cốt cách bản mệnh, hay đang dựa vào tần số vòng đầu đời?$p$),
 
@@ -533,11 +533,11 @@ $p$**Phi Khoa nhập Phúc Đức ← Huynh Đệ** — Huynh Đệ thiên can h
 ($p$Phúc Đức$p$, $p$Huynh Đệ$p$, $p$ki$p$,
 $p$**Phi Kỵ nhập Phúc Đức ← Huynh Đệ** — Huynh Đệ thiên can hóa tinh diệu chủ Kỵ, kỵ khí đáp xuống cung Phúc Đức. Vùng phước nền nhận trọng lượng cảm xúc từ vùng đồng đẳng gốc — chủ đề anh chị em, bạn cốt cán, vòng đầu đời neo nặng vào nội an, vùng tâm linh gánh dây ràng với người ngang gốc làm trọng tâm sâu.
 
-**Cách đắc khí**: Phúc Đức được vòng cốt trao chiều sâu — chủ thể bền với chủ đề anh em/bạn cốt cán, không lướt qua đứt gãy trong vòng đầu đời, có khả năng làm việc lâu với khuôn cộng tác/cạnh tranh thuở đầu để mở đạo. Kỵ khí về phước thành chiều buông neo vào tình ngang gốc, vai người gánh dòng đồng đẳng có cốt; bài học chữa lành pattern thuở nhỏ qua chính nội an nằm sẵn trong cấu trúc.
+**Cách đắc khí**: Phúc Đức được vòng cốt trao chiều sâu — chủ thể bền với chủ đề anh em/bạn cốt cán, không lướt qua đứt gãy trong vòng đầu đời, có khả năng làm việc lâu với khuôn cộng tác/cạnh tranh thuở đầu để mở đạo. Kỵ khí về phước thành chiều buông neo vào tình ngang gốc, vai người gánh dòng đồng đẳng có cốt; bài học chữa lành cách cục thuở nhỏ qua chính nội an nằm sẵn trong cấu trúc.
 
 **Cách lệch hướng**: Kỵ khí từ Huynh Đệ đè phước hóa thành dây ràng nội tâm với vòng cốt — phòng vệ kiểu sợ bị bỏ rơi bởi anh em, neo nội an vào việc giữ vòng đầu đời nguyên vẹn. Chủ thể đồng nhất tự ngã với vai "người trong nhóm cốt", chấn thương về thuộc-về thuở nhỏ nén kín thành câu hỏi tâm linh không giải; an lạc bị treo theo trạng thái vòng cũ.
 
-**Tự xét**: phước nền đang đeo nặng vùng vòng cốt — chủ thể đang chữa pattern đầu đời, hay đang lấy đồng đẳng gốc làm chỗ neo cho nỗi sợ cô đơn nội tại? Cái ai bên trong vẫn quan sát có còn thấy đạo riêng ngoài tình ngang gốc?$p$)
+**Tự xét**: phước nền đang đeo nặng vùng vòng cốt — chủ thể đang chữa cách cục đầu đời, hay đang lấy đồng đẳng gốc làm chỗ neo cho nỗi sợ cô đơn nội tại? Cái ai bên trong vẫn quan sát có còn thấy đạo riêng ngoài tình ngang gốc?$p$)
 
 on conflict (target_palace, source_palace, mutagen_key) do update set
   meaning    = excluded.meaning,

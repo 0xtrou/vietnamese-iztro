@@ -61,19 +61,19 @@ $p$**Thiên Di phi Kỵ → Mệnh** — Thiên Di thiên can hóa tinh diệu c
 
 -- 2.1 Thiên Di phi Lộc → Phụ Mẫu
 ($p$Thiên Di$p$, $p$Phụ Mẫu$p$, $p$loc$p$,
-$p$**Thiên Di phi Lộc → Phụ Mẫu** — Thiên Di thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Phụ Mẫu. Vùng dịch chuyển ngầm rót dòng chảy về vùng quyền uy — chủ thể gặp được người trên ở chỗ xa, mentor đến qua kênh ngoại giới, lộc với cha mẹ thấm khi đã rời quê chứ không trong vòng tay quen.
+$p$**Thiên Di phi Lộc → Phụ Mẫu** — Thiên Di thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Phụ Mẫu. Vùng dịch chuyển ngầm rót dòng chảy về vùng quyền uy — chủ thể gặp được người trên ở chỗ xa, người dạy đến qua kênh ngoại giới, lộc với cha mẹ thấm khi đã rời quê chứ không trong vòng tay quen.
 
-**Cách đắc khí**: Có duyên với thầy ngoại tỉnh/ngoại quốc, được người trên xa lạ dìu dắt một cách tự nhiên; lộc khí lan vào quan hệ với cha mẹ qua khoảng cách, đi xa rồi mới hiểu khuôn cũ, mềm với gốc qua tầm nhìn rộng. Chủ thể đứng vai người được mentor đường dài tin cậy, vốn quan hệ trục trên dày dần qua từng vùng đặt chân.
+**Cách đắc khí**: Có duyên với thầy ngoại tỉnh/ngoại quốc, được người trên xa lạ dìu dắt một cách tự nhiên; lộc khí lan vào quan hệ với cha mẹ qua khoảng cách, đi xa rồi mới hiểu khuôn cũ, mềm với gốc qua tầm nhìn rộng. Chủ thể đứng vai người được người dạy đường dài tin cậy, vốn quan hệ trục trên dày dần qua từng vùng đặt chân.
 
-**Cách lệch hướng**: Lộc khí đổ về vùng người trên qua kênh xa hóa thành phải-rời-quê-mới-tốt-với-cha-mẹ — phòng vệ kiểu mềm-từ-xa, neo bản thể vào khoảng cách như điều kiện cho lộc khí. Bản thể không gần được người trên trong vùng quen, chỉ ấm khi cách nửa địa cầu; vòng quan hệ mentor-cha-mẹ chảy mãi không tích, có mà không thấm vào đời thường.
+**Cách lệch hướng**: Lộc khí đổ về vùng người trên qua kênh xa hóa thành phải-rời-quê-mới-tốt-với-cha-mẹ — phòng vệ kiểu mềm-từ-xa, neo bản thể vào khoảng cách như điều kiện cho lộc khí. Bản thể không gần được người trên trong vùng quen, chỉ ấm khi cách nửa địa cầu; vòng quan hệ người dạy-cha-mẹ chảy mãi không tích, có mà không thấm vào đời thường.
 
 **Tự xét**: lộc khí chảy về người trên qua khoảng cách — chủ thể đang được dìu thật, hay đang dùng xa-quê làm cách giữ ấm với người trên mà không phải chạm? Cái duyên này còn vào chiều sâu khi không có khoảng cách che?$p$),
 
 -- 2.2 Thiên Di phi Quyền → Phụ Mẫu
 ($p$Thiên Di$p$, $p$Phụ Mẫu$p$, $p$quyen$p$,
-$p$**Thiên Di phi Quyền → Phụ Mẫu** — Thiên Di thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Phụ Mẫu. Vùng dịch chuyển đẩy sức nắm về vùng quyền uy — chủ thể dùng kinh nghiệm ngoại giới để đối thoại với cha mẹ, mentor; tầm nhìn rộng thành lực tái định hình tương quan với người trên cũ.
+$p$**Thiên Di phi Quyền → Phụ Mẫu** — Thiên Di thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Phụ Mẫu. Vùng dịch chuyển đẩy sức nắm về vùng quyền uy — chủ thể dùng kinh nghiệm ngoại giới để đối thoại với cha mẹ, người dạy; tầm nhìn rộng thành lực tái định hình tương quan với người trên cũ.
 
-**Cách đắc khí**: Có lực đặt ranh giới với cha mẹ vì đã thấy thế giới khác; quyền khí lan vào trục trên thành đối thoại có cấu trúc, không khúm núm cũng không phá. Chủ thể dụng được vai người-đã-đi-xa để dựng lại quan hệ với gốc, đề xuất được với mentor xa quốc tịch, đứng ngang được giữa các hệ thống thẩm quyền thuộc nhiều vùng văn hóa khác nhau.
+**Cách đắc khí**: Có lực đặt ranh giới với cha mẹ vì đã thấy thế giới khác; quyền khí lan vào trục trên thành đối thoại có cấu trúc, không khúm núm cũng không phá. Chủ thể dụng được vai người-đã-đi-xa để dựng lại quan hệ với gốc, đề xuất được với người dạy xa quốc tịch, đứng ngang được giữa các hệ thống thẩm quyền thuộc nhiều vùng văn hóa khác nhau.
 
 **Cách lệch hướng**: Quyền khí phóng về người trên từ ngoại giới hóa thành kẻ-cả-vì-đã-đi-xa — phòng vệ kiểu mang-chuẩn-nước-ngoài-về-dạy-cha-mẹ, neo cái tôi vào tầm nhìn rộng. Vòng lặp đối đầu tinh tế: chê khuôn cũ bằng ngôn ngữ chuẩn ngoài, bản thể tốn lực để chứng minh mình-đã-thoát; tương quan với gốc cứng dần dưới sức nắm của trải nghiệm ngoại lai.
 
@@ -81,7 +81,7 @@ $p$**Thiên Di phi Quyền → Phụ Mẫu** — Thiên Di thiên can hóa tinh 
 
 -- 2.3 Thiên Di phi Khoa → Phụ Mẫu
 ($p$Thiên Di$p$, $p$Phụ Mẫu$p$, $p$khoa$p$,
-$p$**Thiên Di phi Khoa → Phụ Mẫu** — Thiên Di thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Phụ Mẫu. Vùng dịch chuyển tỏa sự hiển lộ về vùng quyền uy — chủ thể được người trên nhìn thấy qua kênh đi xa: bằng cấp ngoại quốc, học vấn xứ lạ, mentor bên kia biên giới; danh trục trên đến qua hành trình dịch chuyển.
+$p$**Thiên Di phi Khoa → Phụ Mẫu** — Thiên Di thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Phụ Mẫu. Vùng dịch chuyển tỏa sự hiển lộ về vùng quyền uy — chủ thể được người trên nhìn thấy qua kênh đi xa: bằng cấp ngoại quốc, học vấn xứ lạ, người dạy bên kia biên giới; danh trục trên đến qua hành trình dịch chuyển.
 
 **Cách đắc khí**: Có duyên với học vị ngoại tỉnh/ngoại quốc, được công nhận chính danh ở vùng người trên xa lạ; khoa khí lan vào trục thẩm quyền qua kênh đường dài. Chủ thể mang phẩm về quê qua con dấu của hệ thống xa, vai diễn xã hội có thanh trong mắt cha mẹ vì tổ chức ngoại giới đã duyệt — danh tới qua phẩm tích từ va chạm rộng, không qua bệ đỡ trong nhà.
 
@@ -107,9 +107,9 @@ $p$**Thiên Di phi Kỵ → Phụ Mẫu** — Thiên Di thiên can hóa tinh di�
 ($p$Thiên Di$p$, $p$Phúc Đức$p$, $p$loc$p$,
 $p$**Thiên Di phi Lộc → Phúc Đức** — Thiên Di thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Phúc Đức. Vùng dịch chuyển rót dòng chảy về vùng phước nền và an lạc nội tâm — chủ thể nuôi tinh thần qua hành trình xa, kinh nghiệm ngoại giới thấm vào cội nguồn tâm linh, lộc đến qua kênh đường dài.
 
-**Cách đắc khí**: Có duyên với hành hương, retreat ngoại tỉnh, đường tu đến từ vùng văn hóa khác; lộc khí lan vào phước nền qua mỗi chuyến đi, an không cần kích thích vì đã thấy đủ rộng. Chủ thể đứng vai người yên lặng có gốc đường dài, sinh khí dồi qua dịch chuyển — phước báu tích qua va chạm thế giới rộng, lộc tới qua chiều sâu ngoại lai không cầu.
+**Cách đắc khí**: Có duyên với hành hương, khóa tu ngoại tỉnh, đường tu đến từ vùng văn hóa khác; lộc khí lan vào phước nền qua mỗi chuyến đi, an không cần kích thích vì đã thấy đủ rộng. Chủ thể đứng vai người yên lặng có gốc đường dài, sinh khí dồi qua dịch chuyển — phước báu tích qua va chạm thế giới rộng, lộc tới qua chiều sâu ngoại lai không cầu.
 
-**Cách lệch hướng**: Lộc khí chìm vào phước qua kênh đi-xa hóa thành nghiện-hành-trình-tâm-linh — phòng vệ kiểu chỉ-an-được-khi-rời-vùng-quen, neo bản thể vào retreat không dứt. Chủ thể chảy mãi không tích, đi để tìm đủ mà không bao giờ về đủ; vòng lặp đường tu-rời-vùng-quen hóa cái cớ tránh đời thực, an lạc xứ lạ tan ngay khi đáp xuống nhà.
+**Cách lệch hướng**: Lộc khí chìm vào phước qua kênh đi-xa hóa thành nghiện-hành-trình-tâm-linh — phòng vệ kiểu chỉ-an-được-khi-rời-vùng-quen, neo bản thể vào khóa tu không dứt. Chủ thể chảy mãi không tích, đi để tìm đủ mà không bao giờ về đủ; vòng lặp đường tu-rời-vùng-quen hóa cái cớ tránh đời thực, an lạc xứ lạ tan ngay khi đáp xuống nhà.
 
 **Tự xét**: lộc khí về tới phước nền qua hành trình xa — chủ thể đang nuôi cốt cách bằng chiều sâu ngoại giới, hay đang dùng đi-xa-tâm-linh làm tấm rèm che việc cần làm tại chỗ? Đủ này còn nguyên khi không có chuyến đi tiếp?$p$),
 
@@ -119,7 +119,7 @@ $p$**Thiên Di phi Quyền → Phúc Đức** — Thiên Di thiên can hóa tinh
 
 **Cách đắc khí**: Có cấu trúc cho thực hành nội tâm vì đã đối chiếu nhiều hệ niềm tin; quyền khí lan vào phước thành kỷ luật tu dưỡng có gốc đa-văn-hóa. Chủ thể tự dựng được lộ trình tâm linh không bị cuốn theo trào lưu, đứng giữa các đạo tràng xứ lạ mà không lạc; tự ngã có lực tự định nghĩa cái đủ qua chiều rộng kinh nghiệm.
 
-**Cách lệch hướng**: Quyền khí siết vùng phước qua kênh ngoại giới hóa thành tự-ép-tu-theo-chuẩn-xa — phòng vệ kiểu kỷ luật tâm linh nhập khẩu, neo cái tôi vào hình ảnh người tỉnh thức kiểu phương xa. Bản thể đo phẩm bằng số chuyến retreat, kiểm tra-không-yên trong chính vùng đáng lẽ là chỗ buông; an lạc bị sức nắm ngoại lai bóp lại thành nghĩa vụ trình diễn.
+**Cách lệch hướng**: Quyền khí siết vùng phước qua kênh ngoại giới hóa thành tự-ép-tu-theo-chuẩn-xa — phòng vệ kiểu kỷ luật tâm linh nhập khẩu, neo cái tôi vào hình ảnh người tỉnh thức kiểu phương xa. Bản thể đo phẩm bằng số chuyến khóa tu, kiểm tra-không-yên trong chính vùng đáng lẽ là chỗ buông; an lạc bị sức nắm ngoại lai bóp lại thành nghĩa vụ trình diễn.
 
 **Tự xét**: quyền khí phóng về phước nền qua kinh nghiệm xa — chủ thể đang dựng đời sống tinh thần có gốc, hay đang nhập khẩu khuôn tu để khỏi đối diện vùng quen? Cái khung này còn cho an lạc thở, hay đã hóa kỷ luật?$p$),
 
@@ -205,11 +205,11 @@ $p$**Thiên Di phi Lộc → Quan Lộc** — Thiên Di thiên can hóa tinh di�
 ($p$Thiên Di$p$, $p$Quan Lộc$p$, $p$quyen$p$,
 $p$**Thiên Di phi Quyền → Quan Lộc** — Thiên Di thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Quan Lộc. Vùng dịch chuyển đẩy sức nắm về vùng sự nghiệp — chủ thể có lực dẫn vai ở môi trường lạ, dụng quyền qua biên giới văn hóa, dựng cấu trúc nghề từ kinh nghiệm đa-vùng. Sự nghiệp được tôi luyện trong va chạm rộng.
 
-**Cách đắc khí**: Có lực điều phối ở môi trường ngoại tỉnh/ngoại quốc, đặt khung cho dự án vận hành đa-địa-bàn; quyền khí lan vào nghề thành sức dẫn xuyên-vùng. Chủ thể tự định nghĩa được vai trong các hệ thống lạ mà không bị cuốn, đứng được giữa team đa văn hóa với khung rõ — vai diễn xã hội có cốt qua nhiều bối cảnh, quyền tới qua phẩm thích nghi sâu.
+**Cách đắc khí**: Có lực điều phối ở môi trường ngoại tỉnh/ngoại quốc, đặt khung cho dự án vận hành đa-địa-bàn; quyền khí lan vào nghề thành sức dẫn xuyên-vùng. Chủ thể tự định nghĩa được vai trong các hệ thống lạ mà không bị cuốn, đứng được giữa nhóm đa văn hóa với khung rõ — vai diễn xã hội có cốt qua nhiều bối cảnh, quyền tới qua phẩm thích nghi sâu.
 
-**Cách lệch hướng**: Quyền khí phóng về nghề qua kênh ngoại giới hóa thành áp-chuẩn-xa-lên-team-tại-chỗ — phòng vệ kiểu phải-vận-hành-kiểu-nước-ngoài, neo cái tôi vào tầm nhìn nhập khẩu. Bản thể không cho người tại chỗ làm theo nếp riêng, vòng lặp kiểm tra-không-yên với khung quốc tế; sự nghiệp cứng dưới sức nắm mượn từ xa, đồng đội ngộp dần dưới khuôn ngoại nhập.
+**Cách lệch hướng**: Quyền khí phóng về nghề qua kênh ngoại giới hóa thành áp-chuẩn-xa-lên-nhóm-tại-chỗ — phòng vệ kiểu phải-vận-hành-kiểu-nước-ngoài, neo cái tôi vào tầm nhìn nhập khẩu. Bản thể không cho người tại chỗ làm theo nếp riêng, vòng lặp kiểm tra-không-yên với khung quốc tế; sự nghiệp cứng dưới sức nắm mượn từ xa, đồng đội ngộp dần dưới khuôn ngoại nhập.
 
-**Tự xét**: quyền khí phóng về sự nghiệp qua tầm nhìn xa — chủ thể đang dựng vai có cấu trúc, hay đang dùng chuẩn ngoại lai để siết môi trường tại chỗ? Cái khung này còn cho team thở, hay phải tất cả vận hành kiểu xa?$p$),
+**Tự xét**: quyền khí phóng về sự nghiệp qua tầm nhìn xa — chủ thể đang dựng vai có cấu trúc, hay đang dùng chuẩn ngoại lai để siết môi trường tại chỗ? Cái khung này còn cho nhóm thở, hay phải tất cả vận hành kiểu xa?$p$),
 
 -- 5.3 Thiên Di phi Khoa → Quan Lộc
 ($p$Thiên Di$p$, $p$Quan Lộc$p$, $p$khoa$p$,
@@ -227,9 +227,9 @@ $p$**Thiên Di phi Kỵ → Quan Lộc** — Thiên Di thiên can hóa tinh di�
 
 **Cách đắc khí**: Bản mệnh ở lại lâu với chủ đề vai trong môi trường ngoại giới, không lướt qua những lần lạc-vai ở chỗ lạ. Chủ thể bền với nghề có chiều dịch chuyển, kiên trì với câu hỏi "tôi vận hành thế nào ở chỗ không quen"; kỵ khí về sự nghiệp qua kênh đi-xa thành chiều sâu của người đã trầy nhiều bối cảnh, vai diễn có khối vì đã trống nhiều lần.
 
-**Cách lệch hướng**: Kỵ khí đeo từ ngoại giới về nghề hóa thành mặc cảm người-không-thuộc-về-team-này — phòng vệ kiểu đi-đâu-cũng-thấy-vai-mình-lệch, neo bản thể vào trạng thái nhân sự lưu vong. Bản thể đồng nhất tự ngã với vai kẻ-luôn-mới, vòng lặp đổi-công-ty-rồi-thấy-trống; chấn thương về thuộc-về-tổ-chức nén kín trong sự nghiệp, dịch chuyển nghề hóa cách trốn nỗi không-có-bàn-của-mình.
+**Cách lệch hướng**: Kỵ khí đeo từ ngoại giới về nghề hóa thành mặc cảm người-không-thuộc-về-nhóm-này — phòng vệ kiểu đi-đâu-cũng-thấy-vai-mình-lệch, neo bản thể vào trạng thái nhân sự lưu vong. Bản thể đồng nhất tự ngã với vai kẻ-luôn-mới, vòng lặp đổi-công-ty-rồi-thấy-trống; chấn thương về thuộc-về-tổ-chức nén kín trong sự nghiệp, dịch chuyển nghề hóa cách trốn nỗi không-có-bàn-của-mình.
 
-**Tự xét**: kỵ khí đeo về sự nghiệp qua hành trình xa — chủ thể đang chữa lành chuyện thuộc-về-team qua dịch chuyển, hay đang dùng đổi chỗ làm để khỏi ở lại với một vai? Cái ai bên trong vẫn quan sát có còn thấy chỗ ngồi của mình?$p$),
+**Tự xét**: kỵ khí đeo về sự nghiệp qua hành trình xa — chủ thể đang chữa lành chuyện thuộc-về-nhóm qua dịch chuyển, hay đang dùng đổi chỗ làm để khỏi ở lại với một vai? Cái ai bên trong vẫn quan sát có còn thấy chỗ ngồi của mình?$p$),
 
 -- =====================================================================
 -- 6. Thiên Di → Nô Bộc
@@ -325,43 +325,43 @@ $p$**Thiên Di tự hóa Kỵ** — Thiên Di thiên can hóa tinh diệu chủ 
 
 -- 8.1 Thiên Di phi Lộc → Tật Ách
 ($p$Thiên Di$p$, $p$Tật Ách$p$, $p$loc$p$,
-$p$**Thiên Di phi Lộc → Tật Ách** — Thiên Di thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Tật Ách. Vùng dịch chuyển rót dòng chảy về vùng thân thể và vô thức — chủ thể được chữa lành qua đi xa, cơ thể nở ra trong môi trường mới, lớp shadow được nới qua kinh nghiệm ngoại giới; lộc tới qua kênh dịch chuyển thấm vào tầng dưới.
+$p$**Thiên Di phi Lộc → Tật Ách** — Thiên Di thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Tật Ách. Vùng dịch chuyển rót dòng chảy về vùng thân thể và vô thức — chủ thể được chữa lành qua đi xa, cơ thể nở ra trong môi trường mới, lớp mặt khuất được nới qua kinh nghiệm ngoại giới; lộc tới qua kênh dịch chuyển thấm vào tầng dưới.
 
 **Cách đắc khí**: Cơ thể có hơi thở khi rời vùng quen, năng lượng sống lên qua thay đổi cảnh; lộc khí lan vào Tật Ách qua kênh đi xa, vô thức được nới ra ở chỗ không có khuôn cũ áp lên. Chủ thể đứng vai người tự chữa qua hành trình, sức khỏe bồi đắp qua chuyển động — bài học lưu vực dưới có duyên lộ ra nhẹ nhàng khi vùng quen ngừng trói tầng vô thức.
 
-**Cách lệch hướng**: Lộc khí đổ về thân-vô-thức qua kênh ngoại giới hóa thành chỉ-thấy-khỏe-khi-đi-xa — phòng vệ kiểu né-shadow-bằng-vé-máy-bay, neo bản thể vào chuyển động như cách thoát khỏi tầng dưới. Vòng lặp dịch chuyển để khỏi đối diện cơ thể tại chỗ, lộc thân chảy mãi không tích vào nếp sống đời thường; có sức ở chỗ lạ mà về quê thì xẹp.
+**Cách lệch hướng**: Lộc khí đổ về thân-vô-thức qua kênh ngoại giới hóa thành chỉ-thấy-khỏe-khi-đi-xa — phòng vệ kiểu né-mặt khuất-bằng-vé-máy-bay, neo bản thể vào chuyển động như cách thoát khỏi tầng dưới. Vòng lặp dịch chuyển để khỏi đối diện cơ thể tại chỗ, lộc thân chảy mãi không tích vào nếp sống đời thường; có sức ở chỗ lạ mà về quê thì xẹp.
 
-**Tự xét**: lộc khí về tới thân-vô-thức qua kênh đi-xa — chủ thể đang thật sự được nới shadow, hay đang dùng dịch chuyển làm cách trốn tầng dưới? Cái nhẹ này còn nguyên khi đứng yên với chính cơ thể mình?$p$),
+**Tự xét**: lộc khí về tới thân-vô-thức qua kênh đi-xa — chủ thể đang thật sự được nới mặt khuất, hay đang dùng dịch chuyển làm cách trốn tầng dưới? Cái nhẹ này còn nguyên khi đứng yên với chính cơ thể mình?$p$),
 
 -- 8.2 Thiên Di phi Quyền → Tật Ách
 ($p$Thiên Di$p$, $p$Tật Ách$p$, $p$quyen$p$,
-$p$**Thiên Di phi Quyền → Tật Ách** — Thiên Di thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Tật Ách. Vùng dịch chuyển đẩy sức nắm về vùng thân thể và vô thức — chủ thể có lực dựng cấu trúc cho thân và shadow qua kinh nghiệm ngoại giới: kỷ luật cơ thể tích từ va chạm rộng, quy tắc sống tự định nghĩa từ tầm nhìn xa.
+$p$**Thiên Di phi Quyền → Tật Ách** — Thiên Di thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Tật Ách. Vùng dịch chuyển đẩy sức nắm về vùng thân thể và vô thức — chủ thể có lực dựng cấu trúc cho thân và mặt khuất qua kinh nghiệm ngoại giới: kỷ luật cơ thể tích từ va chạm rộng, quy tắc sống tự định nghĩa từ tầm nhìn xa.
 
-**Cách đắc khí**: Có cấu trúc cho cơ thể qua việc đối chiếu nhiều nếp sống: dinh dưỡng có khung, vận động có nhịp, làm việc với shadow có phương pháp tích từ kinh nghiệm đa-văn-hóa. Quyền khí lan vào Tật Ách thành sức tự định nghĩa lành-mạnh không bị cuốn theo trào lưu, chủ thể tự dựng được lộ trình thân-tâm có gốc đa-nguồn.
+**Cách đắc khí**: Có cấu trúc cho cơ thể qua việc đối chiếu nhiều nếp sống: dinh dưỡng có khung, vận động có nhịp, làm việc với mặt khuất có phương pháp tích từ kinh nghiệm đa-văn-hóa. Quyền khí lan vào Tật Ách thành sức tự định nghĩa lành-mạnh không bị cuốn theo trào lưu, chủ thể tự dựng được lộ trình thân-tâm có gốc đa-nguồn.
 
-**Cách lệch hướng**: Quyền khí siết vùng thân-vô-thức qua kênh ngoại giới hóa thành tự ép cơ thể theo chuẩn-nhập-khẩu — phòng vệ kiểu kỷ luật thân nhập từ xa, neo cái tôi vào hình ảnh người-tự-quản-thân-kiểu-quốc-tế. Vòng lặp kiểm tra-không-yên với chỉ số sức khỏe theo chuẩn xa, shadow không được nghe vì khung cứng; thân thể ngộp dưới sức nắm mượn từ ngoài.
+**Cách lệch hướng**: Quyền khí siết vùng thân-vô-thức qua kênh ngoại giới hóa thành tự ép cơ thể theo chuẩn-nhập-khẩu — phòng vệ kiểu kỷ luật thân nhập từ xa, neo cái tôi vào hình ảnh người-tự-quản-thân-kiểu-quốc-tế. Vòng lặp kiểm tra-không-yên với chỉ số sức khỏe theo chuẩn xa, mặt khuất không được nghe vì khung cứng; thân thể ngộp dưới sức nắm mượn từ ngoài.
 
 **Tự xét**: quyền khí phóng về thân-vô-thức qua tầm nhìn xa — chủ thể đang dựng kỷ luật thân-tâm có gốc, hay đang đem chuẩn ngoại lai siết cơ thể mình? Cái khung này còn cho cơ thể thở, hay phải vận hành như máy?$p$),
 
 -- 8.3 Thiên Di phi Khoa → Tật Ách
 ($p$Thiên Di$p$, $p$Tật Ách$p$, $p$khoa$p$,
-$p$**Thiên Di phi Khoa → Tật Ách** — Thiên Di thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Tật Ách. Vùng dịch chuyển tỏa sự hiển lộ về vùng thân thể và vô thức — chủ thể có phẩm trong cách giữ thân và làm việc với shadow đến qua kênh đi-xa; được nhìn thấy là người cân bằng nhờ kinh nghiệm rộng, danh thân-tâm tích từ va chạm đa văn hóa.
+$p$**Thiên Di phi Khoa → Tật Ách** — Thiên Di thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Tật Ách. Vùng dịch chuyển tỏa sự hiển lộ về vùng thân thể và vô thức — chủ thể có phẩm trong cách giữ thân và làm việc với mặt khuất đến qua kênh đi-xa; được nhìn thấy là người cân bằng nhờ kinh nghiệm rộng, danh thân-tâm tích từ va chạm đa văn hóa.
 
 **Cách đắc khí**: Có thanh trong vùng thân-tâm vì đã đi qua nhiều phương pháp; khoa khí lan vào Tật Ách thành phẩm sống có chiều, chủ thể đứng vai người mang ánh nhẹ trong cách chăm thân và đối mặt vô thức. Vai người dung dị có gu trong nhịp sống, danh tới qua phẩm thân-tâm tích qua đường dài — không qua phô, mà người tự nhận ra cốt cách lành.
 
-**Cách lệch hướng**: Khoa khí trưng vùng thân-vô-thức qua kênh ngoại giới hóa thành sống-vì-vai-người-có-lifestyle-quốc-tế — phòng vệ kiểu dùng cách-chăm-thân nhập-khẩu làm trang trí, neo tự ngã vào hình ảnh người-cân-bằng-vì-đã-đi-nhiều. Bản thể đo phẩm bằng nếp sống trông-có-gu của người ở xa, đồng nhất tự ngã với vai mẫu mực nhập-khẩu; shadow thật chìm sau lớp lifestyle.
+**Cách lệch hướng**: Khoa khí trưng vùng thân-vô-thức qua kênh ngoại giới hóa thành sống-vì-vai-người-có-lối sống-quốc-tế — phòng vệ kiểu dùng cách-chăm-thân nhập-khẩu làm trang trí, neo tự ngã vào hình ảnh người-cân-bằng-vì-đã-đi-nhiều. Bản thể đo phẩm bằng nếp sống trông-có-gu của người ở xa, đồng nhất tự ngã với vai mẫu mực nhập-khẩu; mặt khuất thật chìm sau lớp lối sống.
 
 **Tự xét**: khoa khí phóng về thân-vô-thức qua kênh đi-xa — chủ thể đang có phẩm thân-tâm thật, hay đang dùng nếp sống ngoại lai làm sân khấu cho vai người-cân-bằng? Cốt cách bản mệnh có còn nguyên khi không ai nhìn cách mình sống?$p$),
 
 -- 8.4 Thiên Di phi Kỵ → Tật Ách
 ($p$Thiên Di$p$, $p$Tật Ách$p$, $p$ki$p$,
-$p$**Thiên Di phi Kỵ → Tật Ách** — Thiên Di thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Tật Ách. Vùng dịch chuyển nén trọng tâm cảm xúc về vùng thân thể và vô thức — chủ thể không buông được căng thẳng từ dịch chuyển; cơ thể giữ lại dấu vết của mỗi chuyến đi, shadow đeo theo cảm thức kẻ lạ, đường dài hằn vào tầng dưới.
+$p$**Thiên Di phi Kỵ → Tật Ách** — Thiên Di thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Tật Ách. Vùng dịch chuyển nén trọng tâm cảm xúc về vùng thân thể và vô thức — chủ thể không buông được căng thẳng từ dịch chuyển; cơ thể giữ lại dấu vết của mỗi chuyến đi, mặt khuất đeo theo cảm thức kẻ lạ, đường dài hằn vào tầng dưới.
 
-**Cách đắc khí**: Bản mệnh ở lại lâu với tín hiệu cơ thể trong dịch chuyển, không lướt qua mệt-do-đi. Chủ thể bền với việc lắng nghe thân qua hành trình, kiên trì với chủ đề shadow lộ ra ở chỗ lạ; kỵ khí về Tật Ách qua kênh đi-xa thành chiều sâu của người đã đối thoại lâu với cơ thể mình ngoài vùng quen, vai chăm thân có khối vì đã trầy đường.
+**Cách đắc khí**: Bản mệnh ở lại lâu với tín hiệu cơ thể trong dịch chuyển, không lướt qua mệt-do-đi. Chủ thể bền với việc lắng nghe thân qua hành trình, kiên trì với chủ đề mặt khuất lộ ra ở chỗ lạ; kỵ khí về Tật Ách qua kênh đi-xa thành chiều sâu của người đã đối thoại lâu với cơ thể mình ngoài vùng quen, vai chăm thân có khối vì đã trầy đường.
 
-**Cách lệch hướng**: Kỵ khí đeo từ ngoại giới về thân-vô-thức hóa thành mệt mỏi mãn tính của người-đi-mãi — phòng vệ kiểu thân kẹt theo dấu hành trình, neo bản thể vào trạng thái jet-lag tinh thần thường trực. Bản thể đồng nhất tự ngã với cơ thể vắt-kiệt-vì-dịch-chuyển, vòng lặp đi-rồi-ốm; chấn thương về cội nén kín trong tầng dưới, thân thành nơi gánh nỗi không-có-chỗ-về.
+**Cách lệch hướng**: Kỵ khí đeo từ ngoại giới về thân-vô-thức hóa thành mệt mỏi mãn tính của người-đi-mãi — phòng vệ kiểu thân kẹt theo dấu hành trình, neo bản thể vào trạng thái lệch nhịp tinh thần thường trực. Bản thể đồng nhất tự ngã với cơ thể vắt-kiệt-vì-dịch-chuyển, vòng lặp đi-rồi-ốm; chấn thương về cội nén kín trong tầng dưới, thân thành nơi gánh nỗi không-có-chỗ-về.
 
-**Tự xét**: kỵ khí đeo về thân-vô-thức qua hành trình xa — chủ thể đang lắng nghe shadow qua dịch chuyển, hay đang để cơ thể gánh việc đi-mãi để khỏi đối diện cội? Cái ai bên trong vẫn quan sát có còn thấy thân là nhà?$p$),
+**Tự xét**: kỵ khí đeo về thân-vô-thức qua hành trình xa — chủ thể đang lắng nghe mặt khuất qua dịch chuyển, hay đang để cơ thể gánh việc đi-mãi để khỏi đối diện cội? Cái ai bên trong vẫn quan sát có còn thấy thân là nhà?$p$),
 
 -- =====================================================================
 -- 9. Thiên Di → Tài Bạch
@@ -467,7 +467,7 @@ $p$**Thiên Di phi Lộc → Phu Thê** — Thiên Di thiên can hóa tinh diệ
 
 -- 11.2 Thiên Di phi Quyền → Phu Thê
 ($p$Thiên Di$p$, $p$Phu Thê$p$, $p$quyen$p$,
-$p$**Thiên Di phi Quyền → Phu Thê** — Thiên Di thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Phu Thê. Vùng dịch chuyển đẩy sức nắm về vùng bạn đời — chủ thể có lực dựng quan hệ đôi qua tầm nhìn xa, đặt khung cho cuộc sống chung từ kinh nghiệm đa-văn-hóa, định hình lại pattern ghép đôi từ va chạm rộng.
+$p$**Thiên Di phi Quyền → Phu Thê** — Thiên Di thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Phu Thê. Vùng dịch chuyển đẩy sức nắm về vùng bạn đời — chủ thể có lực dựng quan hệ đôi qua tầm nhìn xa, đặt khung cho cuộc sống chung từ kinh nghiệm đa-văn-hóa, định hình lại cách cục ghép đôi từ va chạm rộng.
 
 **Cách đắc khí**: Có lực dựng cấu trúc đời đôi qua kinh nghiệm đa-vùng, đặt khung cho cách hai người vận hành cùng nhau từ tầm nhìn rộng; quyền khí lan vào Phu Thê thành sức xây quan hệ đôi có chiều. Chủ thể tự định nghĩa được luật chơi đôi không bị cuốn theo nếp địa phương, vai bạn đời có cốt qua nhiều bối cảnh — quyền tới qua phẩm dẫn dắt đôi có gốc đa-nguồn.
 
@@ -513,7 +513,7 @@ $p$**Thiên Di phi Lộc → Huynh Đệ** — Thiên Di thiên can hóa tinh di
 ($p$Thiên Di$p$, $p$Huynh Đệ$p$, $p$quyen$p$,
 $p$**Thiên Di phi Quyền → Huynh Đệ** — Thiên Di thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Huynh Đệ. Vùng dịch chuyển đẩy sức nắm về vùng đồng đẳng gốc — chủ thể có lực dựng hợp tác ngang hàng qua biên giới, định hình lại tương quan với anh chị em/bạn cốt từ tầm nhìn xa, đặt khung cộng tác đa-vùng cho vòng cốt cán.
 
-**Cách đắc khí**: Có lực điều phối nhóm cốt cán xuyên biên giới, đặt cấu trúc cho hợp tác ngang hàng đa-địa-bàn; quyền khí lan vào Huynh Đệ thành sức xây vòng cốt có khung. Chủ thể tự định nghĩa được vai trong nhóm anh em/co-founder qua tầm nhìn rộng, vai đồng đội có cốt qua nhiều bối cảnh — quyền tới qua phẩm dẫn dắt vòng ngang có gốc đa-nguồn.
+**Cách đắc khí**: Có lực điều phối nhóm cốt cán xuyên biên giới, đặt cấu trúc cho hợp tác ngang hàng đa-địa-bàn; quyền khí lan vào Huynh Đệ thành sức xây vòng cốt có khung. Chủ thể tự định nghĩa được vai trong nhóm anh em/người đồng sáng lập qua tầm nhìn rộng, vai đồng đội có cốt qua nhiều bối cảnh — quyền tới qua phẩm dẫn dắt vòng ngang có gốc đa-nguồn.
 
 **Cách lệch hướng**: Quyền khí phóng về vòng cốt qua kênh ngoại giới hóa thành áp-chuẩn-cộng-tác-xa-lên-anh-em-tại-chỗ — phòng vệ kiểu phải-làm-việc-với-vòng-cốt-kiểu-quốc-tế, neo cái tôi vào tầm nhìn nhập khẩu. Bản thể không cho anh em/đồng đội giữ nếp riêng, vòng lặp kiểm tra-không-yên với khung mượn từ xa; tình ngang hàng cứng dưới sức nắm ngoại lai.
 
@@ -523,7 +523,7 @@ $p$**Thiên Di phi Quyền → Huynh Đệ** — Thiên Di thiên can hóa tinh 
 ($p$Thiên Di$p$, $p$Huynh Đệ$p$, $p$khoa$p$,
 $p$**Thiên Di phi Khoa → Huynh Đệ** — Thiên Di thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Huynh Đệ. Vùng dịch chuyển tỏa sự hiển lộ về vùng đồng đẳng gốc — chủ thể có phẩm trong vai anh/chị/em đến qua kênh đi-xa; được vòng cốt nhìn thấy là người mang tầm nhìn rộng, danh ngang hàng tích từ kinh nghiệm xuyên biên giới.
 
-**Cách đắc khí**: Có thanh trong vai người ngang hàng đường-dài, được anh em/co-founder nhắc tên với thiện cảm sau những lần đi xa; khoa khí lan vào Huynh Đệ thành tin cậy thầm lặng giữa người ngang qua chiều rộng. Chủ thể đứng vai người mang ánh nhẹ giữa vòng cốt nhờ kinh nghiệm đa-văn-hóa — danh ngang hàng tới qua phẩm dung dị tích từ va chạm xa, không qua phô vai trí thức trong nhà.
+**Cách đắc khí**: Có thanh trong vai người ngang hàng đường-dài, được anh em/người đồng sáng lập nhắc tên với thiện cảm sau những lần đi xa; khoa khí lan vào Huynh Đệ thành tin cậy thầm lặng giữa người ngang qua chiều rộng. Chủ thể đứng vai người mang ánh nhẹ giữa vòng cốt nhờ kinh nghiệm đa-văn-hóa — danh ngang hàng tới qua phẩm dung dị tích từ va chạm xa, không qua phô vai trí thức trong nhà.
 
 **Cách lệch hướng**: Khoa khí trưng vòng cốt qua kênh ngoại giới hóa thành sống-vì-được-anh-em-coi-là-người-mở-mang — phòng vệ kiểu phải-có-vai-người-đã-đi-nhiều-trong-vòng-cốt, neo tự ngã vào ánh nhìn của vòng cốt với vai người-tầm-nhìn-rộng. Bản thể đo cốt cách bằng cách anh em nhìn mình so với họ, đồng nhất tự ngã với vai người-rời-vòng-thành-công; phẩm thật giữa người ngang hàng chìm sau lớp danh xuyên-vùng.
 
@@ -533,11 +533,11 @@ $p$**Thiên Di phi Khoa → Huynh Đệ** — Thiên Di thiên can hóa tinh di�
 ($p$Thiên Di$p$, $p$Huynh Đệ$p$, $p$ki$p$,
 $p$**Thiên Di phi Kỵ → Huynh Đệ** — Thiên Di thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Huynh Đệ. Vùng dịch chuyển nén trọng tâm cảm xúc về vùng đồng đẳng gốc — chủ thể không buông được chủ đề anh chị em/bạn cốt qua khoảng cách; mỗi lần dịch chuyển kéo dây ràng với vòng cốt căng thêm, đồng đẳng gốc thành nơi neo nặng qua biên giới.
 
-**Cách đắc khí**: Bản mệnh ở lại lâu với chủ đề vòng cốt qua khoảng cách, không lướt qua nỗi day với anh em/bạn cốt ở vùng đã rời. Chủ thể bền với người ngang hàng qua đường dài, kiên trì với pattern vòng cốt dù cách thời gian; kỵ khí về Huynh Đệ qua kênh đi-xa thành lòng trung thành có gốc với vòng cốt cũ, vai đồng đội có khối qua khúc trống.
+**Cách đắc khí**: Bản mệnh ở lại lâu với chủ đề vòng cốt qua khoảng cách, không lướt qua nỗi day với anh em/bạn cốt ở vùng đã rời. Chủ thể bền với người ngang hàng qua đường dài, kiên trì với cách cục vòng cốt dù cách thời gian; kỵ khí về Huynh Đệ qua kênh đi-xa thành lòng trung thành có gốc với vòng cốt cũ, vai đồng đội có khối qua khúc trống.
 
 **Cách lệch hướng**: Kỵ khí đeo từ ngoại giới về vòng cốt hóa thành mặc cảm bỏ-rơi-anh-em-khi-mình-đi — phòng vệ kiểu rời-quê-mà-day-vì-không-đứng-bên-vòng-cốt-ngày-thường, neo bản thể vào tổn thương khoảng cách đồng đẳng gốc. Bản thể đem khuôn vòng cốt cũ áp lên mọi quan hệ ngang hàng sau, vòng lặp so-rồi-day; chấn thương về chỗ-dựa-thuở-nhỏ nén kín, dịch chuyển hóa cách trốn việc đối diện với anh em đang già đi không có mình.
 
-**Tự xét**: kỵ khí đeo về vòng cốt qua hành trình xa — chủ thể đang chữa lành pattern thuở nhỏ qua dịch chuyển, hay đang dùng đi-xa để khỏi đối diện vòng cốt đang già đi? Cái ai bên trong vẫn quan sát có còn thấy mình ngoài vai người-đã-rời-vòng?$p$)
+**Tự xét**: kỵ khí đeo về vòng cốt qua hành trình xa — chủ thể đang chữa lành cách cục thuở nhỏ qua dịch chuyển, hay đang dùng đi-xa để khỏi đối diện vòng cốt đang già đi? Cái ai bên trong vẫn quan sát có còn thấy mình ngoài vai người-đã-rời-vòng?$p$)
 
 on conflict (source_palace, target_palace, mutagen_key) do update set
   meaning    = excluded.meaning,

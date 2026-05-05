@@ -30,9 +30,9 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 -- 2. Tử Tức ← Phụ Mẫu (Lộc)
 ($p$Tử Tức$p$, $p$Phụ Mẫu$p$, $p$loc$p$,
- $p$**Phi Lộc nhập Tử Tức ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Tử Tức. Vùng quyền uy + dòng truyền dạy rót dòng chảy về vùng kế thừa — cách dạy của cha mẹ, mentor, thầy cũ thấm xuống cách chủ thể nuôi con và truyền lại cho thế hệ sau, dòng nghiệp truyền lan thuận xuyên ba thế hệ.
+ $p$**Phi Lộc nhập Tử Tức ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Tử Tức. Vùng quyền uy + dòng truyền dạy rót dòng chảy về vùng kế thừa — cách dạy của cha mẹ, người dạy, thầy cũ thấm xuống cách chủ thể nuôi con và truyền lại cho thế hệ sau, dòng nghiệp truyền lan thuận xuyên ba thế hệ.
 
-**Cách đắc khí**: lộc khí từ vùng người trên thấm vào Tử Tức thành nuôi dưỡng có gốc — chủ thể thừa hưởng được phần lành trong cách cha mẹ dạy mình, đem ra dùng lại với con và học trò; mentor cũ thành mạch ngầm dẫn cách ươm dự án. Vai diễn người-truyền-lại-có-gốc đắc khí qua tin cậy thầm lặng vào dòng dạy đã nhận, vốn nuôi dưỡng dày dần qua từng đợt sinh thành — ba thế hệ liền mạch.
+**Cách đắc khí**: lộc khí từ vùng người trên thấm vào Tử Tức thành nuôi dưỡng có gốc — chủ thể thừa hưởng được phần lành trong cách cha mẹ dạy mình, đem ra dùng lại với con và học trò; người dạy cũ thành mạch ngầm dẫn cách ươm dự án. Vai diễn người-truyền-lại-có-gốc đắc khí qua tin cậy thầm lặng vào dòng dạy đã nhận, vốn nuôi dưỡng dày dần qua từng đợt sinh thành — ba thế hệ liền mạch.
 
 **Cách lệch hướng**: lộc từ Phụ Mẫu vào Tử Tức nhưng vùng tạo tác cần dòng riêng — phòng vệ kiểu lặp khuôn cha mẹ vô thức, neo cách nuôi vào những gì mình từng được trao. Chủ thể thấm cách dạy của người trên đến mức không tách được ra, đứa con và đệ tử nhận lại nguyên khuôn chưa lọc; lộc chảy mượt nhưng theo lối mòn cũ, dòng truyền dạy không có chỗ cho người thừa hưởng tự định hình.
 
@@ -72,7 +72,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 ($p$Tử Tức$p$, $p$Nô Bộc$p$, $p$loc$p$,
  $p$**Phi Lộc nhập Tử Tức ← Nô Bộc** — Nô Bộc thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Tử Tức. Vùng mạng lưới dụng-lợi rót dòng chảy về vùng kế thừa — bạn bè, đồng nghiệp, đối tác, quý nhân thành cộng đồng nuôi giúp con cái, học trò, sản phẩm; vòng vận hành tỏa khí thuận xuống thế hệ kế cận.
 
-**Cách đắc khí**: lộc khí từ Nô Bộc thấm vào Tử Tức thành sinh thành có làng nuôi — đứa con được vòng quanh thương như cháu chung, đệ tử có nhiều quý nhân ngoài mentor chính, sản phẩm sinh ra có cộng đồng đỡ đầu. Vai diễn người-có-làng-quanh-điều-mình-ươm đắc khí qua tin cậy thầm lặng của vòng dụng-lợi, vùng kế thừa mở qua việc nhiều người chia tay nuôi — sinh thành không cô độc.
+**Cách đắc khí**: lộc khí từ Nô Bộc thấm vào Tử Tức thành sinh thành có làng nuôi — đứa con được vòng quanh thương như cháu chung, đệ tử có nhiều quý nhân ngoài người dạy chính, sản phẩm sinh ra có cộng đồng đỡ đầu. Vai diễn người-có-làng-quanh-điều-mình-ươm đắc khí qua tin cậy thầm lặng của vòng dụng-lợi, vùng kế thừa mở qua việc nhiều người chia tay nuôi — sinh thành không cô độc.
 
 **Cách lệch hướng**: lộc từ Nô vào Tử Tức nhưng vùng tạo tác cần biên giới — phòng vệ kiểu giao con cho làng, neo việc nuôi dạy vào ý kiến vòng quanh. Đứa con tinh thần bị nuôi bởi quá nhiều bàn tay, mất dòng riêng vì ai cũng góp một phần; sản phẩm sinh ra có quá nhiều giọng đầu vào, lộc chảy qua mạng nhưng đứa con không biết cha-mẹ-cốt là ai — biên ranh sinh thành mờ.
 
@@ -112,7 +112,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 ($p$Tử Tức$p$, $p$Tử Tức$p$, $p$loc$p$,
  $p$**Tử Tức tự hóa Lộc** — lộc khí phát từ vùng kế thừa rồi quay về tô lại chính vùng sáng tạo, dòng phước không xuất ra cung khác mà tự thấm vào điều mình ươm. Việc nuôi dạy con cái, học trò, sản phẩm tự dưỡng chính nó — chủ thể sinh thành rồi cảm khí thuận quay lại bồi vào việc sinh thành tiếp.
 
-**Cách đắc khí**: vùng kế thừa tự đầy, mỗi đứa con tinh thần ra đời lại nuôi sức cho đứa kế tiếp; chủ thể không phải cầu nguồn ngoài, dòng sinh dưỡng quay vòng nội tại. Vai diễn người-có-mạch-sáng-tạo-tự-tái-tạo đắc khí qua phẩm tự sinh, vùng tạo tác mở qua chính chuyển động ươm — sản phẩm trước nuôi sản phẩm sau, học trò trước trở thành mentor cho học trò mới, sinh thành thấm chứ không phô.
+**Cách đắc khí**: vùng kế thừa tự đầy, mỗi đứa con tinh thần ra đời lại nuôi sức cho đứa kế tiếp; chủ thể không phải cầu nguồn ngoài, dòng sinh dưỡng quay vòng nội tại. Vai diễn người-có-mạch-sáng-tạo-tự-tái-tạo đắc khí qua phẩm tự sinh, vùng tạo tác mở qua chính chuyển động ươm — sản phẩm trước nuôi sản phẩm sau, học trò trước trở thành người dạy cho học trò mới, sinh thành thấm chứ không phô.
 
 **Cách lệch hướng**: lộc khí về tới vùng kế thừa rồi quẩn, hóa thành vòng lặp tự sinh khép kín — phòng vệ kiểu nuôi-mãi-không-thả, neo cảm thức bản thân vào trạng thái đang-sáng-tạo. Chủ thể không buông được điều mình ươm để chúng đi vào đời, đứa con tinh thần lớn rồi vẫn quay về vùng nuôi cũ; vòng kế thừa tự đầy nhưng không lan ra các vùng khác, sáng tạo không chạm xã hội.
 
@@ -120,13 +120,13 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 -- 11. Tử Tức ← Phu Thê (Lộc)
 ($p$Tử Tức$p$, $p$Phu Thê$p$, $p$loc$p$,
- $p$**Phi Lộc nhập Tử Tức ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Tử Tức. Vùng bạn đời + quan hệ thân mật rót dòng chảy về vùng kế thừa — partner cam kết, đối tác sâu, tương quan đôi thấm xuống cách chủ thể nuôi con và sinh dự án; tình thân mật tỏa khí thuận xuống điều mình ươm.
+ $p$**Phi Lộc nhập Tử Tức ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Tử Tức. Vùng bạn đời + quan hệ thân mật rót dòng chảy về vùng kế thừa — bạn đời cam kết, đối tác sâu, tương quan đôi thấm xuống cách chủ thể nuôi con và sinh dự án; tình thân mật tỏa khí thuận xuống điều mình ươm.
 
 **Cách đắc khí**: lộc khí từ Phu Thê thấm vào Tử Tức thành sinh thành có hai trục — đứa con được nuôi bởi cả cha lẫn mẹ thấm chiều ấm, đệ tử cảm được không gian đôi vững làm nền dạy, sản phẩm sinh ra có hai giọng góp tạo dáng. Chủ thể không nuôi một mình, dụng tin cậy lứa đôi làm chất liệu sinh dưỡng — vùng kế thừa đắc khí qua phẩm tương quan kề, vốn nuôi dày dần qua từng đợt cùng nhau ươm.
 
-**Cách lệch hướng**: lộc từ Phu vào Tử Tức nhưng vùng tạo tác cần dòng riêng — phòng vệ kiểu đẻ con để gắn kết cặp đôi, neo việc sinh thành vào việc cứu tương quan. Đứa con tinh thần thành cầu nối thay cho đối thoại trực tiếp giữa hai partner, sản phẩm sinh ra để có lý do ở cùng nhau; lộc chảy qua tương quan thành dòng dưỡng, nhưng đứa con tinh thần gánh trọng lượng không phải của nó — sinh thành mang vai cứu trợ.
+**Cách lệch hướng**: lộc từ Phu vào Tử Tức nhưng vùng tạo tác cần dòng riêng — phòng vệ kiểu đẻ con để gắn kết cặp đôi, neo việc sinh thành vào việc cứu tương quan. Đứa con tinh thần thành cầu nối thay cho đối thoại trực tiếp giữa hai bạn đời, sản phẩm sinh ra để có lý do ở cùng nhau; lộc chảy qua tương quan thành dòng dưỡng, nhưng đứa con tinh thần gánh trọng lượng không phải của nó — sinh thành mang vai cứu trợ.
 
-**Tự xét**: dòng lộc từ vùng bạn đời nuôi vùng sáng tạo có chiều thật, hay đang dùng việc ươm để giữ partner ở lại? Đứa con tinh thần này được sinh ra vì chính nó, hay vì khoảng trống giữa hai người?$p$),
+**Tự xét**: dòng lộc từ vùng bạn đời nuôi vùng sáng tạo có chiều thật, hay đang dùng việc ươm để giữ bạn đời ở lại? Đứa con tinh thần này được sinh ra vì chính nó, hay vì khoảng trống giữa hai người?$p$),
 
 -- 12. Tử Tức ← Huynh Đệ (Lộc)
 ($p$Tử Tức$p$, $p$Huynh Đệ$p$, $p$loc$p$,
@@ -154,7 +154,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 -- 14. Tử Tức ← Phụ Mẫu (Quyền)
 ($p$Tử Tức$p$, $p$Phụ Mẫu$p$, $p$quyen$p$,
- $p$**Phi Quyền nhập Tử Tức ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Tử Tức. Vùng quyền uy + dòng truyền dạy nén sức nắm vào vùng kế thừa — kỷ luật của cha mẹ, mentor, hệ thống thẩm quyền truyền xuống thành cách chủ thể nắm con và đệ tử; khuôn dạy ba thế hệ đặt khung lên việc sinh thành.
+ $p$**Phi Quyền nhập Tử Tức ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Tử Tức. Vùng quyền uy + dòng truyền dạy nén sức nắm vào vùng kế thừa — kỷ luật của cha mẹ, người dạy, hệ thống thẩm quyền truyền xuống thành cách chủ thể nắm con và đệ tử; khuôn dạy ba thế hệ đặt khung lên việc sinh thành.
 
 **Cách đắc khí**: quyền khí từ vùng người trên thấm vào Tử Tức thành nuôi dưỡng có cấu trúc thừa hưởng — chủ thể có sẵn phương pháp dạy đã được kiểm chứng qua dòng nghiệp truyền, dụng kỷ luật cha mẹ làm trục, biến hệ thống thầy cũ thành nền dạy đệ tử. Vai diễn người-truyền-khung-có-gốc đắc khí qua phẩm dòng truyền, sinh thành có cốt vì có ba thế hệ làm chứng — không phải tự bịa khuôn, có khuôn thừa hưởng.
 
@@ -188,7 +188,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 **Cách đắc khí**: quyền khí từ Quan thấm vào Tử Tức thành nuôi dưỡng có chuẩn nghề — chủ thể truyền lại đường nghề cho đệ tử bằng kỷ luật chuyên môn, dạy con qua vai diễn vai mẫu trong việc, dựng dự án theo cách quản đã được kiểm chứng. Vai diễn người-truyền-vai-có-cốt đắc khí qua phẩm nghề có cấu trúc, sinh thành có cốt vì có chuẩn nghề làm trục — kỷ luật chuyên môn thấm xuống điều mình ươm.
 
-**Cách lệch hướng**: quyền từ Quan vào Tử Tức nhưng vùng tạo tác cần dòng riêng — phòng vệ kiểu ép con theo nghề mình, neo việc nuôi dạy vào chuẩn vai diễn công cộng. Đứa con tinh thần bị đo bằng thước chỉ số nghề chủ thể, đệ tử phải đi đúng đường mentor đã đi, sản phẩm sinh ra mang ách chức danh; vòng lặp kiểm tra-không-yên với việc đệ tử/con đạt được vai trò gì, chấn thương về xứng đáng truyền xuống qua khuôn nghề — sinh thành thành sàn thi đấu chuyên môn.
+**Cách lệch hướng**: quyền từ Quan vào Tử Tức nhưng vùng tạo tác cần dòng riêng — phòng vệ kiểu ép con theo nghề mình, neo việc nuôi dạy vào chuẩn vai diễn công cộng. Đứa con tinh thần bị đo bằng thước chỉ số nghề chủ thể, đệ tử phải đi đúng đường người dạy đã đi, sản phẩm sinh ra mang ách chức danh; vòng lặp kiểm tra-không-yên với việc đệ tử/con đạt được vai trò gì, chấn thương về xứng đáng truyền xuống qua khuôn nghề — sinh thành thành sàn thi đấu chuyên môn.
 
 **Tự xét**: quyền khí từ vai diễn công cộng đặt khung vùng sáng tạo có chiều truyền thật, hay đang biến việc sinh thành thành chiến trường nghề? Đứa con tinh thần có chỗ thoát khỏi chuẩn nghề chủ thể, hay phải mãi đi vào vai mẫu này?$p$),
 
@@ -244,13 +244,13 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 -- 23. Tử Tức ← Phu Thê (Quyền)
 ($p$Tử Tức$p$, $p$Phu Thê$p$, $p$quyen$p$,
- $p$**Phi Quyền nhập Tử Tức ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Tử Tức. Vùng bạn đời + quan hệ thân mật nén sức nắm vào vùng kế thừa — partner cam kết, đối tác lứa đôi đặt khung lên cách chủ thể nuôi con và sinh dự án; tương quan đôi biến thành cấu trúc dụng cho việc sinh thành.
+ $p$**Phi Quyền nhập Tử Tức ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Tử Tức. Vùng bạn đời + quan hệ thân mật nén sức nắm vào vùng kế thừa — bạn đời cam kết, đối tác lứa đôi đặt khung lên cách chủ thể nuôi con và sinh dự án; tương quan đôi biến thành cấu trúc dụng cho việc sinh thành.
 
-**Cách đắc khí**: quyền khí từ Phu Thê thấm vào Tử Tức thành nuôi dưỡng có hai trục đối thoại — đứa con được nuôi qua đối thoại sâu giữa hai partner, đệ tử vào khung cùng dựng bởi cặp đôi, sản phẩm sinh ra có hai giọng góp định khung. Vai diễn người-cùng-bạn-đời-rèn-điều-mình-ươm đắc khí qua phẩm tương quan có cấu trúc, sinh thành có cốt vì có hai người làm trục đặt khung — không độc thoại trong việc nuôi.
+**Cách đắc khí**: quyền khí từ Phu Thê thấm vào Tử Tức thành nuôi dưỡng có hai trục đối thoại — đứa con được nuôi qua đối thoại sâu giữa hai bạn đời, đệ tử vào khung cùng dựng bởi cặp đôi, sản phẩm sinh ra có hai giọng góp định khung. Vai diễn người-cùng-bạn-đời-rèn-điều-mình-ươm đắc khí qua phẩm tương quan có cấu trúc, sinh thành có cốt vì có hai người làm trục đặt khung — không độc thoại trong việc nuôi.
 
-**Cách lệch hướng**: quyền từ Phu vào Tử Tức nhưng vùng tạo tác cần dòng riêng — phòng vệ kiểu hai partner tranh quyền nuôi con, neo việc sinh thành vào cuộc giằng co lứa đôi. Đứa con tinh thần thành chiến trường định hình giữa hai bên, sản phẩm sinh ra mang đứt gãy quan điểm partner; vòng lặp kiểm tra ai đúng trong việc nuôi, chấn thương về tự chủ trong cặp đôi nén dưới việc dạy con — sinh thành mang ách hai khung va nhau.
+**Cách lệch hướng**: quyền từ Phu vào Tử Tức nhưng vùng tạo tác cần dòng riêng — phòng vệ kiểu hai bạn đời tranh quyền nuôi con, neo việc sinh thành vào cuộc giằng co lứa đôi. Đứa con tinh thần thành chiến trường định hình giữa hai bên, sản phẩm sinh ra mang đứt gãy quan điểm bạn đời; vòng lặp kiểm tra ai đúng trong việc nuôi, chấn thương về tự chủ trong cặp đôi nén dưới việc dạy con — sinh thành mang ách hai khung va nhau.
 
-**Tự xét**: quyền khí từ vùng bạn đời đặt khung vùng sáng tạo có chiều cùng dựng thật, hay đang biến việc nuôi thành đấu trường lứa đôi? Đứa con tinh thần đang nhận hai trục cộng tác, hay đang gánh chiến tuyến giữa hai partner?$p$),
+**Tự xét**: quyền khí từ vùng bạn đời đặt khung vùng sáng tạo có chiều cùng dựng thật, hay đang biến việc nuôi thành đấu trường lứa đôi? Đứa con tinh thần đang nhận hai trục cộng tác, hay đang gánh chiến tuyến giữa hai bạn đời?$p$),
 
 -- 24. Tử Tức ← Huynh Đệ (Quyền)
 ($p$Tử Tức$p$, $p$Huynh Đệ$p$, $p$quyen$p$,
@@ -278,7 +278,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 -- 26. Tử Tức ← Phụ Mẫu (Khoa)
 ($p$Tử Tức$p$, $p$Phụ Mẫu$p$, $p$khoa$p$,
- $p$**Phi Khoa nhập Tử Tức ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Tử Tức. Vùng quyền uy + dòng truyền dạy tỏa hiển lộ vào vùng kế thừa — danh của cha mẹ, mentor, hệ thống thẩm quyền chiếu xuống con cái, học trò, sản phẩm; bảo chứng ba thế hệ tô danh lên việc sinh thành.
+ $p$**Phi Khoa nhập Tử Tức ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Tử Tức. Vùng quyền uy + dòng truyền dạy tỏa hiển lộ vào vùng kế thừa — danh của cha mẹ, người dạy, hệ thống thẩm quyền chiếu xuống con cái, học trò, sản phẩm; bảo chứng ba thế hệ tô danh lên việc sinh thành.
 
 **Cách đắc khí**: khoa khí từ vùng người trên thấm vào Tử Tức thành nuôi dưỡng có danh thừa hưởng — đứa con được nhìn qua phẩm dòng họ, đệ tử mang ánh thầy cũ, sản phẩm sinh ra có chứng từ truyền thống. Vai diễn người-truyền-danh-có-gốc đắc khí qua tin cậy thầm lặng vào dòng dạy chính danh, vùng kế thừa được nhìn qua kênh chứng từ ba thế hệ — danh đến qua phẩm dòng truyền chứ qua sức tự khoe.
 
@@ -312,7 +312,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 **Cách đắc khí**: khoa khí từ Quan thấm vào Tử Tức thành nuôi dưỡng có chứng nghề — đứa con được nhìn qua phẩm chuyên môn chủ thể, đệ tử thừa hưởng ánh vai mẫu, sản phẩm sinh ra có nhãn nghề chính danh. Vai diễn người-tô-danh-điều-mình-sinh-qua-phẩm-nghề đắc khí qua phẩm chuyên môn lành, sinh thành được nhìn qua kênh vai diễn — đứa con tinh thần có chứng từ chính cách chủ thể đứng vai.
 
-**Cách lệch hướng**: khoa từ Quan vào Tử Tức nhưng vùng tạo tác cần dáng riêng — phòng vệ kiểu khoe con qua chức danh nghề mình, neo danh đứa con tinh thần vào sự nghiệp chủ thể. Đứa con tinh thần thành tấm bằng treo của vai diễn, đệ tử bị giới thiệu mãi qua nhãn mentor; sản phẩm sinh ra phải có ký tên chuyên môn chủ thể trên đầu, khoa khí chảy qua nghề thành ách danh — sinh thành mất quyền có tiếng tách rời nghề chủ thể.
+**Cách lệch hướng**: khoa từ Quan vào Tử Tức nhưng vùng tạo tác cần dáng riêng — phòng vệ kiểu khoe con qua chức danh nghề mình, neo danh đứa con tinh thần vào sự nghiệp chủ thể. Đứa con tinh thần thành tấm bằng treo của vai diễn, đệ tử bị giới thiệu mãi qua nhãn người dạy; sản phẩm sinh ra phải có ký tên chuyên môn chủ thể trên đầu, khoa khí chảy qua nghề thành ách danh — sinh thành mất quyền có tiếng tách rời nghề chủ thể.
 
 **Tự xét**: khoa khí từ vai diễn công cộng tô danh vùng sáng tạo có chiều thừa hưởng thật, hay đang dùng nghề chủ thể làm vỏ cho con? Đứa con tinh thần có danh đứng riêng, hay đang mãi mang nhãn vai diễn cha-mẹ-thầy?$p$),
 
@@ -370,7 +370,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 ($p$Tử Tức$p$, $p$Phu Thê$p$, $p$khoa$p$,
  $p$**Phi Khoa nhập Tử Tức ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Tử Tức. Vùng bạn đời + quan hệ thân mật tỏa hiển lộ vào vùng kế thừa — phẩm tương quan đôi, danh cặp đôi, ánh nhìn về đời sống lứa đôi chiếu lên con cái, học trò, sản phẩm; tương quan đôi tô danh cho việc sinh thành.
 
-**Cách đắc khí**: khoa khí từ Phu Thê thấm vào Tử Tức thành nuôi dưỡng có thanh tương quan — đứa con được cảm là có gốc nhà ấm vì cặp đôi có phẩm, đệ tử mang ánh tương quan partner lành của thầy, sản phẩm sinh ra có nhãn cộng tác đôi tử tế. Vai diễn người-có-bạn-đời-tô-danh-điều-mình-ươm đắc khí qua phẩm cặp đôi sạch, vùng kế thừa được nhìn qua kênh tương quan kề — danh tới qua chất lượng người chọn đứng cùng.
+**Cách đắc khí**: khoa khí từ Phu Thê thấm vào Tử Tức thành nuôi dưỡng có thanh tương quan — đứa con được cảm là có gốc nhà ấm vì cặp đôi có phẩm, đệ tử mang ánh tương quan bạn đời lành của thầy, sản phẩm sinh ra có nhãn cộng tác đôi tử tế. Vai diễn người-có-bạn-đời-tô-danh-điều-mình-ươm đắc khí qua phẩm cặp đôi sạch, vùng kế thừa được nhìn qua kênh tương quan kề — danh tới qua chất lượng người chọn đứng cùng.
 
 **Cách lệch hướng**: khoa từ Phu vào Tử Tức nhưng vùng tạo tác cần dáng riêng — phòng vệ kiểu trưng cặp đôi qua con, neo danh đứa con tinh thần vào ảnh gia đình hoàn hảo. Đứa con tinh thần thành đạo cụ chứng minh cặp đôi yên, đệ tử bị soi qua khuôn quan hệ thầy-vợ-chồng-cô; sản phẩm sinh ra phải mang dấu đẹp của lứa đôi, khoa khí chảy qua tương quan thành nhãn cặp đôi mẫu — sinh thành mang ách hình ảnh đôi.
 
@@ -494,11 +494,11 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 ($p$Tử Tức$p$, $p$Phu Thê$p$, $p$ki$p$,
  $p$**Phi Kỵ nhập Tử Tức ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Tử Tức. Vùng bạn đời + quan hệ thân mật nén trọng tâm cảm xúc vào vùng kế thừa — căng thẳng cặp đôi, vết tương quan đôi chưa giải, ám lứa đôi neo nặng vào con cái, học trò, sản phẩm; tương quan đôi chuyển dây đè lên việc sinh thành.
 
-**Cách đắc khí**: kỵ khí từ Phu Thê thấm vào Tử Tức thành nuôi dưỡng có chiều sâu xuyên trục đôi — chủ thể giữ được vai cha-mẹ qua biến động cặp đôi, có khả năng phân tách kênh tình partner và kênh nuôi con. Vai diễn người-giữ-điều-mình-ươm-dù-trục-đôi-rạn đắc khí qua phẩm bản lĩnh phân kênh, sinh thành có cốt vì có chủ thể làm trục neo tách biệt — đứa con tinh thần không phải gánh sóng vợ chồng, đệ tử không phải đứng phe.
+**Cách đắc khí**: kỵ khí từ Phu Thê thấm vào Tử Tức thành nuôi dưỡng có chiều sâu xuyên trục đôi — chủ thể giữ được vai cha-mẹ qua biến động cặp đôi, có khả năng phân tách kênh tình bạn đời và kênh nuôi con. Vai diễn người-giữ-điều-mình-ươm-dù-trục-đôi-rạn đắc khí qua phẩm bản lĩnh phân kênh, sinh thành có cốt vì có chủ thể làm trục neo tách biệt — đứa con tinh thần không phải gánh sóng vợ chồng, đệ tử không phải đứng phe.
 
-**Cách lệch hướng**: kỵ từ Phu vào Tử Tức nhưng vùng tạo tác cần dòng riêng — phòng vệ kiểu kéo con vào mâu thuẫn lứa đôi, neo việc nuôi vào căng thẳng partner. Đứa con tinh thần thành sàn diễn lại quan hệ vợ chồng, đệ tử bị kéo vào tam giác giữa hai partner; sản phẩm sinh ra mang trọng lượng tương quan đứt gãy, vòng lặp cả nể chéo kênh giữa lứa đôi và việc nuôi — sinh thành mang gánh không phải của nó.
+**Cách lệch hướng**: kỵ từ Phu vào Tử Tức nhưng vùng tạo tác cần dòng riêng — phòng vệ kiểu kéo con vào mâu thuẫn lứa đôi, neo việc nuôi vào căng thẳng bạn đời. Đứa con tinh thần thành sàn diễn lại quan hệ vợ chồng, đệ tử bị kéo vào tam giác giữa hai bạn đời; sản phẩm sinh ra mang trọng lượng tương quan đứt gãy, vòng lặp cả nể chéo kênh giữa lứa đôi và việc nuôi — sinh thành mang gánh không phải của nó.
 
-**Tự xét**: kỵ khí từ vùng bạn đời đeo vào vùng sáng tạo có chiều phân kênh thật, hay đang biến việc nuôi thành phần kéo dài của xung đột lứa đôi? Đứa con tinh thần có chỗ đứng riêng ngoài tương quan partner, hay phải mãi gánh sóng vợ chồng?$p$),
+**Tự xét**: kỵ khí từ vùng bạn đời đeo vào vùng sáng tạo có chiều phân kênh thật, hay đang biến việc nuôi thành phần kéo dài của xung đột lứa đôi? Đứa con tinh thần có chỗ đứng riêng ngoài tương quan bạn đời, hay phải mãi gánh sóng vợ chồng?$p$),
 
 -- 48. Tử Tức ← Huynh Đệ (Kỵ)
 ($p$Tử Tức$p$, $p$Huynh Đệ$p$, $p$ki$p$,

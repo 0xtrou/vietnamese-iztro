@@ -60,9 +60,9 @@ $p$**Mệnh tự hóa Kỵ** — kỵ khí phát từ bản thể rồi quay v�
 
 -- 2.1 Phi Lộc nhập Mệnh ← Phụ Mẫu
 ($p$Mệnh$p$, $p$Phụ Mẫu$p$, $p$loc$p$,
-$p$**Phi Lộc nhập Mệnh ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng quyền uy đáp xuống bản thể. Dòng phước từ cha mẹ, mentor, người dẫn đường rót vào cốt cách — bản mệnh nhận khí ấm từ trên, tự ngã được nền sẵn từ dòng nghiệp truyền.
+$p$**Phi Lộc nhập Mệnh ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng quyền uy đáp xuống bản thể. Dòng phước từ cha mẹ, người dạy, người dẫn đường rót vào cốt cách — bản mệnh nhận khí ấm từ trên, tự ngã được nền sẵn từ dòng nghiệp truyền.
 
-**Cách đắc khí**: Cốt cách bản mệnh có nền vững từ sớm, chủ thể được dìu trong khí ấm của người trên, vai diễn xã hội nhẹ vì gốc đã được nuôi. Tự ngã tin cậy thầm lặng vào người có quyền, mở lòng với mentor mà không gồng — bản thể thâu lộc từ Phụ Mẫu thành chiều an, có duyên với người dạy bảo, vốn quan hệ trục trên bồi đắp dài.
+**Cách đắc khí**: Cốt cách bản mệnh có nền vững từ sớm, chủ thể được dìu trong khí ấm của người trên, vai diễn xã hội nhẹ vì gốc đã được nuôi. Tự ngã tin cậy thầm lặng vào người có quyền, mở lòng với người dạy mà không gồng — bản thể thâu lộc từ Phụ Mẫu thành chiều an, có duyên với người dạy bảo, vốn quan hệ trục trên bồi đắp dài.
 
 **Cách lệch hướng**: Lộc khí từ trên thấm quá sâu, hóa thành cốt cách tan vào kỳ vọng — phòng vệ kiểu con ngoan có duyên, neo bản thể vào sự ấm áp người trên cho. Tự ngã đồng nhất với cái nhìn của cha mẹ, đo phẩm bằng nụ cười người dẫn đường; rời khỏi tấm chăn ấy thì hụt khí, cảm thức bản thân chao.
 
@@ -70,7 +70,7 @@ $p$**Phi Lộc nhập Mệnh ← Phụ Mẫu** — Phụ Mẫu thiên can hóa t
 
 -- 2.2 Phi Quyền nhập Mệnh ← Phụ Mẫu
 ($p$Mệnh$p$, $p$Phụ Mẫu$p$, $p$quyen$p$,
-$p$**Phi Quyền nhập Mệnh ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng quyền uy đáp xuống bản thể. Sức nắm của cha mẹ, mentor, cơ quan thẩm quyền nén vào cốt cách — bản mệnh nhận lực định hình từ trên, tự ngã được khung sớm bởi người trên dựng.
+$p$**Phi Quyền nhập Mệnh ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng quyền uy đáp xuống bản thể. Sức nắm của cha mẹ, người dạy, cơ quan thẩm quyền nén vào cốt cách — bản mệnh nhận lực định hình từ trên, tự ngã được khung sớm bởi người trên dựng.
 
 **Cách đắc khí**: Cốt cách bản mệnh có cấu trúc từ sớm, chủ thể được người trên đặt khung rõ, biết đứng ở đâu trong trật tự. Tự ngã có cốt vì đã thấm kỷ luật của dòng nghiệp truyền, vai diễn xã hội rõ ranh giới — bản thể nhận quyền từ Phụ Mẫu thành lực có gốc, biết dụng cấu trúc thừa hưởng mà không phá khung tổ tiên.
 
@@ -80,7 +80,7 @@ $p$**Phi Quyền nhập Mệnh ← Phụ Mẫu** — Phụ Mẫu thiên can hóa
 
 -- 2.3 Phi Khoa nhập Mệnh ← Phụ Mẫu
 ($p$Mệnh$p$, $p$Phụ Mẫu$p$, $p$khoa$p$,
-$p$**Phi Khoa nhập Mệnh ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng quyền uy đáp xuống bản thể. Sự hiển lộ của cha mẹ, mentor, học vị tỏa lên cốt cách — bản mệnh được người trên bảo chứng, tự ngã có lớp danh thừa hưởng từ dòng nghiệp truyền.
+$p$**Phi Khoa nhập Mệnh ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng quyền uy đáp xuống bản thể. Sự hiển lộ của cha mẹ, người dạy, học vị tỏa lên cốt cách — bản mệnh được người trên bảo chứng, tự ngã có lớp danh thừa hưởng từ dòng nghiệp truyền.
 
 **Cách đắc khí**: Cốt cách bản mệnh có thanh từ sớm, chủ thể được nhắc tên qua kênh người dạy, mang lớp tinh tế thừa hưởng. Tự ngã có phẩm vì đã được người trên công nhận trước, vai diễn xã hội sạch trong mắt người có thẩm quyền — bản thể nhận khoa từ Phụ Mẫu thành tin cậy thầm lặng có chứng, danh tới qua dòng dạy bảo chứ không qua phô.
 
@@ -90,7 +90,7 @@ $p$**Phi Khoa nhập Mệnh ← Phụ Mẫu** — Phụ Mẫu thiên can hóa ti
 
 -- 2.4 Phi Kỵ nhập Mệnh ← Phụ Mẫu
 ($p$Mệnh$p$, $p$Phụ Mẫu$p$, $p$ki$p$,
-$p$**Phi Kỵ nhập Mệnh ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng quyền uy đáp xuống bản thể. Trọng lượng cảm xúc của cha mẹ, mentor, cơ quan thẩm quyền neo vào cốt cách — bản mệnh mang dây nặng từ dòng nghiệp truyền, tự ngã hằn dấu sớm.
+$p$**Phi Kỵ nhập Mệnh ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng quyền uy đáp xuống bản thể. Trọng lượng cảm xúc của cha mẹ, người dạy, cơ quan thẩm quyền neo vào cốt cách — bản mệnh mang dây nặng từ dòng nghiệp truyền, tự ngã hằn dấu sớm.
 
 **Cách đắc khí**: Cốt cách bản mệnh có chiều sâu với chủ đề cội nguồn, chủ thể không lướt qua câu chuyện cha mẹ; có khả năng làm việc bền với khuôn mẫu thẩm quyền nội tại. Tự ngã ở lại lâu với dòng nghiệp truyền, không trốn — bản thể nhận kỵ từ Phụ Mẫu thành kiên trì chữa trục trên, vai diễn xã hội có gốc vì đã đối diện được tổn thương sớm.
 
@@ -172,7 +172,7 @@ $p$**Phi Khoa nhập Mệnh ← Điền Trạch** — Điền Trạch thiên can
 
 **Cách đắc khí**: Cốt cách bản mệnh có thần thái sạch nhờ tần số nơi ở thanh, chủ thể được người cảm là có gu qua chính không gian mình kiến tạo; tự ngã có phẩm thấm vào từng chi tiết lãnh địa. Vai người có lãnh địa đẹp lặng lẽ, tin cậy thầm lặng vì nơi chốn nói thay — bản thể nhận khoa từ Điền Trạch thành danh đến qua phẩm không gian, không qua phô.
 
-**Cách lệch hướng**: Khoa khí từ Điền Trạch tô quá kỹ, hóa thành cốt cách lệ thuộc hình ảnh nơi chốn — phòng vệ kiểu người có gu nhà cửa, neo tự ngã vào sự công nhận về không gian mình tạo. Bản thể đo phẩm qua việc khách vào có khen lãnh địa không, đồng nhất tự ngã với vẻ ngoài của nhà; chấn thương về xứng đáng nén dưới lớp decor.
+**Cách lệch hướng**: Khoa khí từ Điền Trạch tô quá kỹ, hóa thành cốt cách lệ thuộc hình ảnh nơi chốn — phòng vệ kiểu người có gu nhà cửa, neo tự ngã vào sự công nhận về không gian mình tạo. Bản thể đo phẩm qua việc khách vào có khen lãnh địa không, đồng nhất tự ngã với vẻ ngoài của nhà; chấn thương về xứng đáng nén dưới lớp trang trí.
 
 **Tự xét**: khoa khí từ vùng lãnh địa tô lên cốt cách — chủ thể đang có phẩm thật, hay đang để không gian nói thay bản thể? Mất nơi chốn thì cốt cách còn hiển?$p$),
 
@@ -194,9 +194,9 @@ $p$**Phi Kỵ nhập Mệnh ← Điền Trạch** — Điền Trạch thiên can
 ($p$Mệnh$p$, $p$Quan Lộc$p$, $p$loc$p$,
 $p$**Phi Lộc nhập Mệnh ← Quan Lộc** — Quan Lộc thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng vai trò công cộng đáp xuống bản thể. Dòng chảy từ sự nghiệp, chức vụ, vai trò xã hội rót vào cốt cách — bản mệnh nhận khí thuận từ vai diễn, tự ngã được nuôi qua chính việc đứng vai trên sân khấu xã hội.
 
-**Cách đắc khí**: Cốt cách bản mệnh có chất ổn từ vai mình đóng, chủ thể in flow trong công việc và từ đó tự ngã được củng cố; vai diễn xã hội thuận, không gồng. Tự ngã có duyên với chức năng mình đảm trách, sống trong vai mà không tan vào vai — bản thể nhận lộc từ Quan Lộc thành chiều ung dung có vị trí, đứng vai diễn được cảm là sạch và đúng chỗ.
+**Cách đắc khí**: Cốt cách bản mệnh có chất ổn từ vai mình đóng, chủ thể thuận dòng trong công việc và từ đó tự ngã được củng cố; vai diễn xã hội thuận, không gồng. Tự ngã có duyên với chức năng mình đảm trách, sống trong vai mà không tan vào vai — bản thể nhận lộc từ Quan Lộc thành chiều ung dung có vị trí, đứng vai diễn được cảm là sạch và đúng chỗ.
 
-**Cách lệch hướng**: Lộc khí từ Quan Lộc thấm quá đầy, hóa thành cốt cách dính vào title — phòng vệ kiểu người-có-chức, neo bản thể vào vai trò công khai. Tự ngã đồng nhất với danh thiếp, đo cốt cách qua chức vụ; mất vai thì hụt khí, cảm thức bản thân không đứng được nếu không có nhãn.
+**Cách lệch hướng**: Lộc khí từ Quan Lộc thấm quá đầy, hóa thành cốt cách dính vào danh xưng — phòng vệ kiểu người-có-chức, neo bản thể vào vai trò công khai. Tự ngã đồng nhất với danh thiếp, đo cốt cách qua chức vụ; mất vai thì hụt khí, cảm thức bản thân không đứng được nếu không có nhãn.
 
 **Tự xét**: lộc khí từ vai diễn nuôi cốt cách — chủ thể đang được vai phù hợp dìu, hay đang mượn vai để có cái tôi? Tự ngã còn nguyên khi không có vai gì đang đóng?$p$),
 
@@ -206,7 +206,7 @@ $p$**Phi Quyền nhập Mệnh ← Quan Lộc** — Quan Lộc thiên can hóa t
 
 **Cách đắc khí**: Cốt cách bản mệnh có cốt vì có vai làm trục, chủ thể đứng vững nhờ trách nhiệm rõ; tự ngã có khung từ việc dụng quyền trong công việc, kỷ luật mà không khô. Vai diễn xã hội có lực, dẫn dắt được — bản thể nhận quyền từ Quan Lộc thành bản lĩnh có chứng, dụng vai thành cách định nghĩa cái tôi có cấu trúc.
 
-**Cách lệch hướng**: Quyền khí từ Quan Lộc siết quá tay, hóa thành cốt cách phải-có-vai-mới-yên — phòng vệ kiểu workaholic có hệ thống, neo cái tôi vào năng suất và chức vụ. Tự ngã đo phẩm bằng KPI tự đặt, vòng lặp kiểm tra-không-yên với hiệu suất; chấn thương về xứng đáng nén dưới lớp luôn-phải-làm-được.
+**Cách lệch hướng**: Quyền khí từ Quan Lộc siết quá tay, hóa thành cốt cách phải-có-vai-mới-yên — phòng vệ kiểu nghiện việc có hệ thống, neo cái tôi vào năng suất và chức vụ. Tự ngã đo phẩm bằng chỉ tiêu tự đặt, vòng lặp kiểm tra-không-yên với hiệu suất; chấn thương về xứng đáng nén dưới lớp luôn-phải-làm-được.
 
 **Tự xét**: quyền khí từ vai diễn định hình cốt cách — chủ thể đang dựng tự ngã trên nền trách nhiệm, hay đang dùng việc để khỏi đối mặt với mình ngoài vai? Khung này còn là chỗ đứng, hay đã thành ngục lao động?$p$),
 
@@ -216,7 +216,7 @@ $p$**Phi Khoa nhập Mệnh ← Quan Lộc** — Quan Lộc thiên can hóa tinh
 
 **Cách đắc khí**: Cốt cách bản mệnh có thần thái sạch trong vai diễn, chủ thể được công nhận xứng đáng qua chức năng đảm nhận; tự ngã có phẩm vì việc làm có chất. Vai diễn xã hội thanh, không phô — bản thể nhận khoa từ Quan Lộc thành tin cậy thầm lặng có chứng, danh đến qua công việc đúng chỗ chứ không qua đánh bóng.
 
-**Cách lệch hướng**: Khoa khí từ Quan Lộc tô quá kỹ, hóa thành cốt cách lệ thuộc thanh danh — phòng vệ kiểu người-được-biết, neo tự ngã vào lời khen công khai. Bản thể đồng nhất với title, đo cốt cách qua bao nhiêu người nhắc tên; không có công nhận xã hội, tự ngã hụt một khoảng không lấp được, sống vì thể diện vai diễn.
+**Cách lệch hướng**: Khoa khí từ Quan Lộc tô quá kỹ, hóa thành cốt cách lệ thuộc thanh danh — phòng vệ kiểu người-được-biết, neo tự ngã vào lời khen công khai. Bản thể đồng nhất với danh xưng, đo cốt cách qua bao nhiêu người nhắc tên; không có công nhận xã hội, tự ngã hụt một khoảng không lấp được, sống vì thể diện vai diễn.
 
 **Tự xét**: khoa khí từ vai diễn tô lên cốt cách — chủ thể đang xứng đáng được nhìn, hay đang sống cho ánh đèn sân khấu? Cái ai bên trong vẫn quan sát có thấy mình ngoài tên?$p$),
 
@@ -282,7 +282,7 @@ $p$**Phi Kỵ nhập Mệnh ← Nô Bộc** — Nô Bộc thiên can hóa tinh d
 ($p$Mệnh$p$, $p$Thiên Di$p$, $p$loc$p$,
 $p$**Phi Lộc nhập Mệnh ← Thiên Di** — Thiên Di thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng dịch chuyển và môi trường ngoài đáp xuống bản thể. Dòng chảy từ ngoại cảnh, người ngoài, các vùng đất xa rót vào cốt cách — bản mệnh nhận khí thuận từ chuyển động, tự ngã được nuôi qua chính việc rời nhà và gặp gỡ.
 
-**Cách đắc khí**: Cốt cách bản mệnh có chất mở từ ngoại cảnh, chủ thể in flow khi ra khỏi vùng quen; tự ngã được phản chiếu qua những người không quen biết, lộc về qua kênh dịch chuyển. Vai diễn xã hội nhẹ vì gặp ai cũng có duyên ngầm — bản thể nhận lộc từ Thiên Di thành chiều ấm có gốc, đời ngoài rộng mà cốt cách không tan, biết tựa vào chuyển động để tự sinh khí.
+**Cách đắc khí**: Cốt cách bản mệnh có chất mở từ ngoại cảnh, chủ thể thuận dòng khi ra khỏi vùng quen; tự ngã được phản chiếu qua những người không quen biết, lộc về qua kênh dịch chuyển. Vai diễn xã hội nhẹ vì gặp ai cũng có duyên ngầm — bản thể nhận lộc từ Thiên Di thành chiều ấm có gốc, đời ngoài rộng mà cốt cách không tan, biết tựa vào chuyển động để tự sinh khí.
 
 **Cách lệch hướng**: Lộc khí từ Thiên Di thấm quá đầy, hóa thành cốt cách phải-đi-mới-có — phòng vệ kiểu chạy ngầm, neo bản thể vào trạng thái chuyển động. Tự ngã đồng nhất với cảm giác mới mẻ, đo cốt cách qua bao nhiêu vùng đất đã đi; dừng lại thì hụt khí, cảm thức bản thân chao khi không còn lộ trình mới.
 
@@ -304,7 +304,7 @@ $p$**Phi Khoa nhập Mệnh ← Thiên Di** — Thiên Di thiên can hóa tinh d
 
 **Cách đắc khí**: Cốt cách bản mệnh có thần thái sạch ở môi trường mới, chủ thể được người ngoài cảm là có chiều mà chính người quen có khi không thấy; tự ngã có phẩm thấm qua trải nghiệm rộng. Vai người đã đi nhiều mà không phô, tin cậy thầm lặng vì có chất từ kinh nghiệm — bản thể nhận khoa từ Thiên Di thành danh đến qua kênh người ngoài giới thiệu, hiển mà không động.
 
-**Cách lệch hướng**: Khoa khí từ Thiên Di tô quá kỹ, hóa thành cốt cách bám vai người-đi-rộng — phòng vệ kiểu kể chuyện đường xa, neo tự ngã vào hình ảnh người có trải nghiệm quốc tế. Bản thể đo phẩm qua dấu visa, đồng nhất tự ngã với danh sách nơi đã đến; không có chuyến mới, tự ngã hụt nhẹ vì cảm thức bản thân thiếu nhiên liệu.
+**Cách lệch hướng**: Khoa khí từ Thiên Di tô quá kỹ, hóa thành cốt cách bám vai người-đi-rộng — phòng vệ kiểu kể chuyện đường xa, neo tự ngã vào hình ảnh người có trải nghiệm quốc tế. Bản thể đo phẩm qua dấu thị thực, đồng nhất tự ngã với danh sách nơi đã đến; không có chuyến mới, tự ngã hụt nhẹ vì cảm thức bản thân thiếu nhiên liệu.
 
 **Tự xét**: khoa khí từ vùng dịch chuyển tô lên cốt cách — chủ thể đang có chiều thật từ trải nghiệm, hay đang giữ vai người-đã-đi cho người khác xem? Cốt cách còn nguyên khi đứng tại chỗ?$p$),
 
@@ -392,7 +392,7 @@ $p$**Phi Khoa nhập Mệnh ← Tài Bạch** — Tài Bạch thiên can hóa ti
 
 **Cách đắc khí**: Cốt cách bản mệnh có thần thái sạch trong chuyện tiền, chủ thể được tin cậy thầm lặng về tài chính; tự ngã có phẩm vì gu kiếm và tiêu có chất. Vai người dụng tài có gu, không phô — bản thể nhận khoa từ Tài Bạch thành danh đến qua chính cách xử lý tiền có thẩm mỹ, tài tinh chạy qua kênh tinh tế chứ không qua đánh bóng số.
 
-**Cách lệch hướng**: Khoa khí từ Tài Bạch tô quá kỹ, hóa thành cốt cách bám hình ảnh người-có-gu-tiền — phòng vệ kiểu lifestyle có sàn, neo tự ngã vào việc được nhìn là người biết dụng tài. Bản thể đo phẩm qua mức chi tiêu được người ngoài cảm, đồng nhất với gu vật chất; không có ánh nhìn đó, tự ngã hụt một khoảng vì cảm thức bản thân quen với vai ấy.
+**Cách lệch hướng**: Khoa khí từ Tài Bạch tô quá kỹ, hóa thành cốt cách bám hình ảnh người-có-gu-tiền — phòng vệ kiểu lối sống có sàn, neo tự ngã vào việc được nhìn là người biết dụng tài. Bản thể đo phẩm qua mức chi tiêu được người ngoài cảm, đồng nhất với gu vật chất; không có ánh nhìn đó, tự ngã hụt một khoảng vì cảm thức bản thân quen với vai ấy.
 
 **Tự xét**: khoa khí từ vùng tài tô lên cốt cách — chủ thể đang có gu tài thật, hay đang giữ vẻ sang cho người khác cảm? Cốt cách còn nguyên khi không trưng được chi tiêu?$p$),
 

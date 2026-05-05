@@ -14,7 +14,10 @@ import {
   buildOverviewSynthesisUserPrompt,
   buildChartFrameSynthesisSystemPrompt,
   buildChartFrameSynthesisUserPrompt,
+  buildPeriodSynthesisSystemPrompt,
+  buildPeriodSynthesisUserPrompt,
 } from "@/lib/server/synthesis-prompt";
+import { buildPeriodKnowledgePack } from "@/lib/interpretation/period-pack";
 import { loadKnowledgeDump } from "@/lib/server/knowledge-db";
 import {
   buildKnowledgeIndex,
@@ -292,6 +295,14 @@ export async function POST(req: NextRequest) {
       systemPrompt = buildPalaceSynthesisSystemPrompt(params.layer, params.frame, labels);
       userPrompt = buildPalaceSynthesisUserPrompt(pack);
       payloadForCache = { branch: params.branch, periodKey: `${params.periodKind}:${period.label}` };
+    } else if (params.scope === "period-synthesis") {
+      const dump = await loadKnowledgeDump();
+      const index = buildKnowledgeIndex(dump);
+      const labels = resolveFrameLayerLabels(index, params.frame, params.layer);
+      const pack = buildPeriodKnowledgePack({ astrolabe, period });
+      systemPrompt = buildPeriodSynthesisSystemPrompt(params.layer, params.frame, params.periodKind, labels);
+      userPrompt = buildPeriodSynthesisUserPrompt(pack);
+      payloadForCache = { periodKey: `${params.periodKind}:${period.label}` };
     } else if (params.scope === "chart-frame-synthesis") {
       const dump = await loadKnowledgeDump();
       const index = buildKnowledgeIndex(dump);

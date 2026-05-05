@@ -23,7 +23,7 @@ Tự xét: bản mệnh đang gửi gắm cốt cách vào kho, hay đang dùng 
 -- 2. Phi Lộc nhập Điền Trạch ← Phụ Mẫu
 ($p$Điền Trạch$p$, $p$Phụ Mẫu$p$, $p$loc$p$, $p$Phi Lộc nhập Điền Trạch ← Phụ Mẫu — Phụ Mẫu thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng quyền uy-cha mẹ đáp xuống kho và tổ ấm. Dòng nuôi dưỡng từ trên xuống tích thành nền địa lý — di sản gia tộc, đất hương hỏa, mái nhà cha mẹ trao thành chốn của con.
 
-Cách đắc khí: Phụ-Điền tương khí, người trên rót lộc qua kênh nhà cửa và bất động sản. Người mang có nền đất sẵn, hoặc được dìu vào việc tạo dựng không gian sống — cha mẹ và mentor truyền lại không chỉ tiền mà cả tần số nơi chốn. Vai người thừa kế thầm lặng, tin cậy thầm vào nếp nhà; phẩm chứ qua sức, kho dày qua dòng họ.
+Cách đắc khí: Phụ-Điền tương khí, người trên rót lộc qua kênh nhà cửa và bất động sản. Người mang có nền đất sẵn, hoặc được dìu vào việc tạo dựng không gian sống — cha mẹ và người dạy truyền lại không chỉ tiền mà cả tần số nơi chốn. Vai người thừa kế thầm lặng, tin cậy thầm vào nếp nhà; phẩm chứ qua sức, kho dày qua dòng họ.
 
 Cách lệch hướng: lộc đến qua nhà cha mẹ thành dây neo nặng — bản nhân ở trong chốn người trên dựng mà chưa làm chủ, neo tự ngã vào ơn nghĩa thừa kế. Phòng vệ kiểu con phải giữ nếp xưa, kho mở ra rồi tự đóng vì không dám sửa. Lộc đầy mà không thuộc về mình.
 
@@ -75,11 +75,11 @@ Cách lệch hướng: lộc về kho qua đường xa thành dòng rời rạc 
 Tự xét: kho đang được hành trình bồi đắp, hay đang làm cớ để không định cư đâu? Trong các chốn đã có, đâu mới là nhà thật?$p$),
 
 -- 8. Phi Lộc nhập Điền Trạch ← Tật Ách
-($p$Điền Trạch$p$, $p$Tật Ách$p$, $p$loc$p$, $p$Phi Lộc nhập Điền Trạch ← Tật Ách — Tật Ách thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng lưu vực dưới-thân thể-vô thức đáp xuống kho. Phần cơ thể và shadow rót dòng phước về tổ ấm — nhà thành nơi thân được dưỡng, không gian thành liều thuốc thầm; lộc đi qua nhịp sinh học rồi mới thấm vào nền đất.
+($p$Điền Trạch$p$, $p$Tật Ách$p$, $p$loc$p$, $p$Phi Lộc nhập Điền Trạch ← Tật Ách — Tật Ách thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng lưu vực dưới-thân thể-vô thức đáp xuống kho. Phần cơ thể và mặt khuất rót dòng phước về tổ ấm — nhà thành nơi thân được dưỡng, không gian thành liều thuốc thầm; lộc đi qua nhịp sinh học rồi mới thấm vào nền đất.
 
 Cách đắc khí: Tật-Điền tương khí, thân tự chọn chốn lành — người mang có cảm giác cơ thể về địa thế tốt, vào chỗ nào hợp khí thì ngủ ngon, ăn vào, da thở. Nhà thành nơi chữa lành thầm lặng, kho dày qua việc thân biết phục hồi; vai người tự chăm trầm lặng, tin cậy thầm vào trực giác cơ thể. Lộc tới qua kênh trầm, không qua tính.
 
-Cách lệch hướng: lộc về kho từ thân hóa dòng trốn — bản nhân biến nhà thành kén để không phải ra ngoài, neo tự ngã vào lý do sức khỏe. Phòng vệ kiểu cơ thể yếu nên phải có chốn riêng, kho mở rộng mãi để bù shadow chưa nhìn. Lộc đầy mà thân vẫn không yên thật, vì gốc nén ở chỗ khác.
+Cách lệch hướng: lộc về kho từ thân hóa dòng trốn — bản nhân biến nhà thành kén để không phải ra ngoài, neo tự ngã vào lý do sức khỏe. Phòng vệ kiểu cơ thể yếu nên phải có chốn riêng, kho mở rộng mãi để bù mặt khuất chưa nhìn. Lộc đầy mà thân vẫn không yên thật, vì gốc nén ở chỗ khác.
 
 Tự xét: kho đang nuôi thân để ra đời, hay đang là vỏ để thân khỏi đối diện vùng dưới? Khi rời nhà, cơ thể có còn biết tự đứng?$p$),
 
@@ -95,7 +95,7 @@ Tự xét: tiền đang chuyển thành chốn nuôi đời, hay đang chôn và
 -- 10. Phi Lộc nhập Điền Trạch ← Tử Tức
 ($p$Điền Trạch$p$, $p$Tử Tức$p$, $p$loc$p$, $p$Phi Lộc nhập Điền Trạch ← Tử Tức — Tử Tức thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng con cái-sáng tạo đáp xuống kho. Con cái và đứa-con-tinh-thần rót dòng phước về tổ ấm — vì có con mới có nhà, vì có dự án mới có chỗ; lộc đi qua thế hệ tiếp nối rồi tích thành địa thế.
 
-Cách đắc khí: Tử-Điền tương khí, con cái và sản phẩm sáng tạo nuôi kho. Người mang xây nhà vì gia đình, mở rộng không gian theo nhịp con lớn; hoặc dự án sáng tạo sinh ra cơ sở vật chất — studio, xưởng, văn phòng cho dự án. Vai người tạo chốn cho thế hệ sau, tin cậy thầm lặng vì có gốc cho con kế thừa. Lộc tới qua kênh truyền tiếp, không qua tích riêng.
+Cách đắc khí: Tử-Điền tương khí, con cái và sản phẩm sáng tạo nuôi kho. Người mang xây nhà vì gia đình, mở rộng không gian theo nhịp con lớn; hoặc dự án sáng tạo sinh ra cơ sở vật chất — xưởng, xưởng, văn phòng cho dự án. Vai người tạo chốn cho thế hệ sau, tin cậy thầm lặng vì có gốc cho con kế thừa. Lộc tới qua kênh truyền tiếp, không qua tích riêng.
 
 Cách lệch hướng: lộc về kho qua con thành dây neo — bản nhân biến nhà thành dự án phải làm cho con, neo tự ngã vào vai cha mẹ-cung cấp-không-gian. Phòng vệ kiểu sống vì chốn cho con, kho mở mãi không cho phần mình. Hoặc lấy đứa-con-tinh-thần làm cớ để ngày càng dồn vào địa thế mà không xuất bản.
 
@@ -133,7 +133,7 @@ Cách lệch hướng: bản mệnh siết kho quá tay — neo cái tôi vào v
 Tự xét: bản mệnh đang dựng chốn để ở, hay đang siết chốn để khỏi mất kiểm soát? Khung mình đặt cho kho còn là chỗ vận hành, hay đã thành ngục cho người trong nhà?$p$),
 
 -- 14. Phi Quyền nhập Điền Trạch ← Phụ Mẫu
-($p$Điền Trạch$p$, $p$Phụ Mẫu$p$, $p$quyen$p$, $p$Phi Quyền nhập Điền Trạch ← Phụ Mẫu — Phụ Mẫu thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng cha mẹ-quyền uy đáp xuống kho. Người trên đặt khung cho nơi chốn — cha mẹ định hình nhà, mentor có ý kiến về địa thế, dòng họ áp khung lên không gian sống của chủ thể.
+($p$Điền Trạch$p$, $p$Phụ Mẫu$p$, $p$quyen$p$, $p$Phi Quyền nhập Điền Trạch ← Phụ Mẫu — Phụ Mẫu thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng cha mẹ-quyền uy đáp xuống kho. Người trên đặt khung cho nơi chốn — cha mẹ định hình nhà, người dạy có ý kiến về địa thế, dòng họ áp khung lên không gian sống của chủ thể.
 
 Cách đắc khí: Phụ-Điền tương khí, người trên truyền lực dựng nhà — kinh nghiệm cha mẹ thành cấu trúc cho gia đạo, di sản gia tộc thành khung cho bất động sản. Người mang nhận lực điều phối từ trên một cách có cấu trúc, dựng được tổ ấm có gốc dòng họ; vai con-cháu kế thừa khung mà thêm phẩm riêng, tin cậy thầm lặng vì nếp nhà đã có nền.
 
@@ -153,7 +153,7 @@ Tự xét: phước báu đang truyền cấu trúc lành cho chốn ở, hay đ
 -- 16. Điền Trạch tự hóa Quyền
 ($p$Điền Trạch$p$, $p$Điền Trạch$p$, $p$quyen$p$, $p$Điền Trạch tự hóa Quyền — Điền can hóa tinh diệu chủ Quyền, quyền khí phát ra từ vùng lãnh địa rồi quay lại nén vào chính kho. Sức nắm không tỏa ra cung khác mà tự dồn vào trong nền đất — không gian tự đặt khung cho không gian, kho tự dựng cấu trúc cho kho, vòng tự kỷ luật về nơi chốn.
 
-Cách đắc khí: kho có cốt tự thân, gia đạo và bất động sản tự định hình rõ — nhà có nguyên tắc, kho có hệ thống, mọi thứ trong vùng địa lý có chỗ riêng. Người mang dụng quyền nội tại với chính tổ ấm: bài trí theo logic, sửa nhà theo lộ trình, tích sản theo kế hoạch. Vai chủ chốn có lực, tin cậy thầm lặng vì không gian phản chiếu kỷ luật.
+Cách đắc khí: kho có cốt tự thân, gia đạo và bất động sản tự định hình rõ — nhà có nguyên tắc, kho có hệ thống, mọi thứ trong vùng địa lý có chỗ riêng. Người mang dụng quyền nội tại với chính tổ ấm: bài trí theo lý lẽ, sửa nhà theo lộ trình, tích sản theo kế hoạch. Vai chủ chốn có lực, tin cậy thầm lặng vì không gian phản chiếu kỷ luật.
 
 Cách lệch hướng: quyền khí xoay tròn trong kho thành tự siết — bản nhân tự ép tổ ấm phải hoàn hảo, neo tự ngã vào hình ảnh nhà-có-trật-tự. Phòng vệ kiểu kiểm tra-sửa-kiểm tra trong chính bốn bức tường, vòng lặp không-bao-giờ-xong về địa thế. Kho thành ngục tự dựng, người mang gồng trong chính chốn lẽ ra để buông.
 
@@ -187,13 +187,13 @@ Cách lệch hướng: quyền khí từ Di siết kho thành áp lực so sánh
 Tự xét: ngoại cảnh đang truyền cấu trúc lành cho chốn, hay đang đặt khung khiến nơi mình ở luôn không đủ? Khung mình mang về từ xa còn phù hợp với đất gốc?$p$),
 
 -- 20. Phi Quyền nhập Điền Trạch ← Tật Ách
-($p$Điền Trạch$p$, $p$Tật Ách$p$, $p$quyen$p$, $p$Phi Quyền nhập Điền Trạch ← Tật Ách — Tật Ách thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng lưu vực dưới-thân thể-vô thức đáp xuống kho. Cơ thể và shadow đặt khung cho nơi chốn — sức khỏe quyết kiểu nhà, phản ứng cơ thể định hình bài trí, vô thức ngầm điều phối lựa chọn về địa thế.
+($p$Điền Trạch$p$, $p$Tật Ách$p$, $p$quyen$p$, $p$Phi Quyền nhập Điền Trạch ← Tật Ách — Tật Ách thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng lưu vực dưới-thân thể-vô thức đáp xuống kho. Cơ thể và mặt khuất đặt khung cho nơi chốn — sức khỏe quyết kiểu nhà, phản ứng cơ thể định hình bài trí, vô thức ngầm điều phối lựa chọn về địa thế.
 
 Cách đắc khí: Tật-Điền tương khí, thân có lực dẫn đường dựng tổ ấm. Người mang nghe được cơ thể về địa lý — chỗ nào cho ngủ ngon, chỗ nào hợp khí thở, dựng nhà theo nhu cầu thực của thân. Vai người tự chăm có cấu trúc, đặt được ranh giới về tiếng ồn-ánh sáng-mùi trong kho; gia đạo vận hành theo nhịp sinh học chứ không theo hình thức.
 
-Cách lệch hướng: quyền khí từ Tật siết kho thành ám ảnh kiểm soát môi trường — bản nhân biến nhà thành phòng vô trùng tâm lý, neo tự ngã vào việc kho phải tuyệt đối an toàn. Phòng vệ kiểu mọi yếu tố trong tổ ấm phải đúng chuẩn shadow đặt ra, vòng lặp dọn-kiểm tra-lo trong chính bốn bức tường. Kho thành nhà tù do chính vô thức dựng.
+Cách lệch hướng: quyền khí từ Tật siết kho thành ám ảnh kiểm soát môi trường — bản nhân biến nhà thành phòng vô trùng tâm lý, neo tự ngã vào việc kho phải tuyệt đối an toàn. Phòng vệ kiểu mọi yếu tố trong tổ ấm phải đúng chuẩn mặt khuất đặt ra, vòng lặp dọn-kiểm tra-lo trong chính bốn bức tường. Kho thành nhà tù do chính vô thức dựng.
 
-Tự xét: thân đang truyền cấu trúc lành cho chốn, hay shadow đang dùng kho làm vỏ bảo vệ khỏi đối diện? Cái khung này phục vụ ai bên trong vẫn quan sát?$p$),
+Tự xét: thân đang truyền cấu trúc lành cho chốn, hay mặt khuất đang dùng kho làm vỏ bảo vệ khỏi đối diện? Cái khung này phục vụ ai bên trong vẫn quan sát?$p$),
 
 -- 21. Phi Quyền nhập Điền Trạch ← Tài Bạch
 ($p$Điền Trạch$p$, $p$Tài Bạch$p$, $p$quyen$p$, $p$Phi Quyền nhập Điền Trạch ← Tài Bạch — Tài Bạch thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng dòng tiền đáp xuống kho. Tài tinh đặt khung cho nơi chốn — tiền có lực điều phối nhà cửa, dòng tiền dựng cấu trúc cho bất động sản, vốn nắm đất chứ không chỉ chảy qua.
@@ -207,7 +207,7 @@ Tự xét: tiền đang dựng cấu trúc lành cho chốn ở, hay đang siế
 -- 22. Phi Quyền nhập Điền Trạch ← Tử Tức
 ($p$Điền Trạch$p$, $p$Tử Tức$p$, $p$quyen$p$, $p$Phi Quyền nhập Điền Trạch ← Tử Tức — Tử Tức thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng con cái-sáng tạo đáp xuống kho. Con cái và đứa-con-tinh-thần đặt khung cho nơi chốn — nhu cầu con dựng cấu trúc cho nhà, dự án sáng tạo định hình không gian, thế hệ sau nắm đất qua tay cha mẹ.
 
-Cách đắc khí: Tử-Điền tương khí, con cái và sản phẩm sáng tạo truyền lực dựng tổ ấm. Người mang xây nhà có khung rõ cho con — phòng học, sân chơi, không gian phát triển; hoặc dự án sáng tạo dựng được cơ sở vật chất có cấu trúc — studio chuyên nghiệp, xưởng có quy trình. Vai cha mẹ-người tạo có lực điều phối kho qua phẩm nuôi dạy.
+Cách đắc khí: Tử-Điền tương khí, con cái và sản phẩm sáng tạo truyền lực dựng tổ ấm. Người mang xây nhà có khung rõ cho con — phòng học, sân chơi, không gian phát triển; hoặc dự án sáng tạo dựng được cơ sở vật chất có cấu trúc — xưởng chuyên nghiệp, xưởng có quy trình. Vai cha mẹ-người tạo có lực điều phối kho qua phẩm nuôi dạy.
 
 Cách lệch hướng: quyền khí từ Tử siết kho thành áp lực hy sinh — bản nhân siết tổ ấm phải vận hành quanh con, neo tự ngã vào vai cha mẹ-quản-không-gian. Phòng vệ kiểu mọi góc trong nhà phải có ích cho con, vòng lặp sắp lại-đầu tư thêm cho đứa-con-tinh-thần. Kho mất phần riêng của bản mệnh, gia đạo gồng quanh thế hệ sau.
 
@@ -245,9 +245,9 @@ Cách lệch hướng: khoa khí từ Mệnh treo lên kho thành sống vì hì
 Tự xét: bản mệnh đang để phẩm thấm vào chốn, hay đang dùng chốn để khoe phẩm? Khi không ai nhìn, ngôi nhà này còn là nơi mình muốn ở?$p$),
 
 -- 26. Phi Khoa nhập Điền Trạch ← Phụ Mẫu
-($p$Điền Trạch$p$, $p$Phụ Mẫu$p$, $p$khoa$p$, $p$Phi Khoa nhập Điền Trạch ← Phụ Mẫu — Phụ Mẫu thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng cha mẹ-quyền uy đáp xuống kho. Người trên rót danh và sự công nhận về nơi chốn — di sản dòng họ làm tên cho nhà, mentor bảo chứng cho địa thế, kho có tiếng vì có gốc dòng tộc.
+($p$Điền Trạch$p$, $p$Phụ Mẫu$p$, $p$khoa$p$, $p$Phi Khoa nhập Điền Trạch ← Phụ Mẫu — Phụ Mẫu thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng cha mẹ-quyền uy đáp xuống kho. Người trên rót danh và sự công nhận về nơi chốn — di sản dòng họ làm tên cho nhà, người dạy bảo chứng cho địa thế, kho có tiếng vì có gốc dòng tộc.
 
-Cách đắc khí: Phụ-Điền tương khí, người trên truyền danh sạch cho không gian sống — nhà có giấy tờ rõ, đất có lai lịch, di sản có sổ sách. Người mang nhận sự công nhận chính thức về bất động sản qua kênh cha mẹ-tổ chức, được mentor giới thiệu chốn lành. Vai con-cháu giữ tiếng cho gia tộc qua chính nơi ở, tin cậy thầm lặng vì tổ ấm có chứng minh sạch.
+Cách đắc khí: Phụ-Điền tương khí, người trên truyền danh sạch cho không gian sống — nhà có giấy tờ rõ, đất có lai lịch, di sản có sổ sách. Người mang nhận sự công nhận chính thức về bất động sản qua kênh cha mẹ-tổ chức, được người dạy giới thiệu chốn lành. Vai con-cháu giữ tiếng cho gia tộc qua chính nơi ở, tin cậy thầm lặng vì tổ ấm có chứng minh sạch.
 
 Cách lệch hướng: khoa khí từ Phụ treo lên kho thành sống vì danh dòng họ — bản nhân giữ nhà cha mẹ để khỏi bị chê, neo tự ngã vào việc địa thế phải xứng tên dòng. Phòng vệ kiểu sửa nhà vì sĩ diện, mua bất động sản để cha mẹ tự hào; kho hóa giấy chứng cho bậc trên, không phải chốn cho người ở.
 
@@ -258,7 +258,7 @@ Tự xét: kho đang được dòng họ truyền danh sạch, hay đang gánh t
 
 Cách đắc khí: Phúc-Điền tương khí, phước báu hiển qua chính địa thế. Người mang có duyên với chốn được xem là nơi an lành, nhà mang khí dưỡng tự nhiên — khách vào thấy nhẹ, người ở cảm yên. Vai chủ chốn ẩn lặng có gu, dụng phước qua bài trí tinh tế, danh tới qua phẩm không gian chứ không qua tuyên bố. Tin cậy thầm lặng vì khí nhà nói thay người.
 
-Cách lệch hướng: khoa khí từ Phúc treo lên kho thành thẩm mỹ tâm linh — bản nhân biến nhà thành studio thiền có ảnh đăng, neo tự ngã vào hình ảnh chốn-tỉnh-thức. Phòng vệ kiểu mua đồ tâm linh có thương hiệu, sống vì ánh nhìn của vòng tu tập; tần số nhà thành lớp vỏ, an lạc bị quy thành thẩm mỹ.
+Cách lệch hướng: khoa khí từ Phúc treo lên kho thành thẩm mỹ tâm linh — bản nhân biến nhà thành xưởng thiền có ảnh đăng, neo tự ngã vào hình ảnh chốn-tỉnh-thức. Phòng vệ kiểu mua đồ tâm linh có thương hiệu, sống vì ánh nhìn của vòng tu tập; tần số nhà thành lớp vỏ, an lạc bị quy thành thẩm mỹ.
 
 Tự xét: phước báu đang để khí lành tỏa qua chốn, hay đang biến nhà thành sân khấu của vai người tỉnh thức? Cái thanh này còn là khí thật, hay đã hóa bài trí?$p$),
 
@@ -294,18 +294,18 @@ Tự xét: mạng lưới đang để danh sạch tỏa qua nơi chốn, hay đa
 
 Cách đắc khí: Di-Điền tương khí, ngoại cảnh hiển qua chính cách chủ thể dựng chốn. Người mang có nhà mang dấu các vùng đã đi — đồ vật từ xa, kiến trúc gợi nơi từng sống, gu pha trộn có gốc trải nghiệm. Vai người dấn ra ngoài có cốt về thành cốt cách rõ, danh tới qua phẩm chọn lựa-pha trộn tinh tế. Tin cậy thầm lặng vì nhà kể được chuyện đời chủ thể.
 
-Cách lệch hướng: khoa khí từ Di treo lên kho thành phô trải nghiệm — bản nhân biến nhà thành bộ sưu tập kỷ niệm xa, neo tự ngã vào hình ảnh người-từng-đến-nhiều-nơi. Phòng vệ kiểu mọi vật phải có chuyện kể, vòng lặp mua-mang về-bài trí để chứng minh đời rộng. Kho thành album thay vì chốn ở.
+Cách lệch hướng: khoa khí từ Di treo lên kho thành phô trải nghiệm — bản nhân biến nhà thành bộ sưu tập kỷ niệm xa, neo tự ngã vào hình ảnh người-từng-đến-nhiều-nơi. Phòng vệ kiểu mọi vật phải có chuyện kể, vòng lặp mua-mang về-bài trí để chứng minh đời rộng. Kho thành tập ảnh thay vì chốn ở.
 
 Tự xét: ngoại cảnh đang để phẩm trải tỏa qua nơi chốn, hay đang dùng kho để chứng cho hành trình? Cái phẩm này có còn nguyên khi không ai hỏi đồ này từ đâu?$p$),
 
 -- 32. Phi Khoa nhập Điền Trạch ← Tật Ách
-($p$Điền Trạch$p$, $p$Tật Ách$p$, $p$khoa$p$, $p$Phi Khoa nhập Điền Trạch ← Tật Ách — Tật Ách thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng lưu vực dưới-thân thể-vô thức đáp xuống kho. Cơ thể và shadow rót sự hiển lộ về nơi chốn — sức khỏe và phản ứng thân thấm vào không gian, vô thức ngầm hiển ra qua cách bài trí, tổ ấm tỏa phẩm chữa lành mà chủ thể chưa hẳn ý thức.
+($p$Điền Trạch$p$, $p$Tật Ách$p$, $p$khoa$p$, $p$Phi Khoa nhập Điền Trạch ← Tật Ách — Tật Ách thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng lưu vực dưới-thân thể-vô thức đáp xuống kho. Cơ thể và mặt khuất rót sự hiển lộ về nơi chốn — sức khỏe và phản ứng thân thấm vào không gian, vô thức ngầm hiển ra qua cách bài trí, tổ ấm tỏa phẩm chữa lành mà chủ thể chưa hẳn ý thức.
 
 Cách đắc khí: Tật-Điền tương khí, thân tự hiển danh qua chính chốn ở — nhà có không khí dưỡng người, ai vào cũng thấy nhẹ, ngủ ngon. Người mang dụng phẩm qua việc chăm thân trong không gian: ánh sáng đúng, mùi đúng, nhịp sinh hoạt đúng; tổ ấm thành nơi được nhắc đến như chốn an thân. Vai người tự chăm trầm lặng, danh tới qua phẩm dưỡng khí không phô.
 
-Cách lệch hướng: khoa khí từ Tật treo lên kho thành sống vì hình ảnh chốn-chữa-lành — bản nhân biến nhà thành phòng wellness có ảnh đăng, neo tự ngã vào vai người-biết-chăm. Phòng vệ kiểu sức khỏe phải có vỏ thẩm mỹ, vòng lặp đầu tư đồ chữa lành để giữ ảnh đẹp về vùng dưới. Kho hóa quảng cáo cho shadow, không phải nơi thân thật được nghe.
+Cách lệch hướng: khoa khí từ Tật treo lên kho thành sống vì hình ảnh chốn-chữa-lành — bản nhân biến nhà thành phòng an lành có ảnh đăng, neo tự ngã vào vai người-biết-chăm. Phòng vệ kiểu sức khỏe phải có vỏ thẩm mỹ, vòng lặp đầu tư đồ chữa lành để giữ ảnh đẹp về vùng dưới. Kho hóa quảng cáo cho mặt khuất, không phải nơi thân thật được nghe.
 
-Tự xét: thân đang để phẩm chữa lành tỏa qua chốn, hay shadow đang dùng kho làm sân khấu cho vai chăm-mình? Cái phẩm này có còn khi không ai nhìn?$p$),
+Tự xét: thân đang để phẩm chữa lành tỏa qua chốn, hay mặt khuất đang dùng kho làm sân khấu cho vai chăm-mình? Cái phẩm này có còn khi không ai nhìn?$p$),
 
 -- 33. Phi Khoa nhập Điền Trạch ← Tài Bạch
 ($p$Điền Trạch$p$, $p$Tài Bạch$p$, $p$khoa$p$, $p$Phi Khoa nhập Điền Trạch ← Tài Bạch — Tài Bạch thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng dòng tiền đáp xuống kho. Tài tinh rót danh sạch về nơi chốn — tiền có gu chuyển hóa thành nhà, dòng tiền hiển qua phẩm bất động sản; kho có tiếng vì có nền tài chính minh bạch, sạch.
@@ -319,9 +319,9 @@ Tự xét: tiền đang để phẩm sạch hiển qua chốn, hay đang biến 
 -- 34. Phi Khoa nhập Điền Trạch ← Tử Tức
 ($p$Điền Trạch$p$, $p$Tử Tức$p$, $p$khoa$p$, $p$Phi Khoa nhập Điền Trạch ← Tử Tức — Tử Tức thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng con cái-sáng tạo đáp xuống kho. Con cái và đứa-con-tinh-thần rót danh về nơi chốn — vì có con tài làm nhà có tiếng, vì có dự án sáng tạo nên không gian được nhắc đến; tổ ấm hiển phẩm qua thế hệ tiếp nối hoặc tác phẩm sinh ra ở đó.
 
-Cách đắc khí: Tử-Điền tương khí, sản phẩm và thế hệ sau hiển danh qua chính chốn. Người mang có nhà nuôi con thành đạt được nhắc tên, hoặc studio sinh ra tác phẩm có tiếng. Tổ ấm thành chứng cho phẩm nuôi-tạo, không gian sáng tạo có gu rõ; vai cha mẹ-người tạo được công nhận thầm lặng qua chính địa thế. Khoa khí thành phẩm sạch của Tử qua nền đất.
+Cách đắc khí: Tử-Điền tương khí, sản phẩm và thế hệ sau hiển danh qua chính chốn. Người mang có nhà nuôi con thành đạt được nhắc tên, hoặc xưởng sinh ra tác phẩm có tiếng. Tổ ấm thành chứng cho phẩm nuôi-tạo, không gian sáng tạo có gu rõ; vai cha mẹ-người tạo được công nhận thầm lặng qua chính địa thế. Khoa khí thành phẩm sạch của Tử qua nền đất.
 
-Cách lệch hướng: khoa khí từ Tử treo lên kho thành sống vì danh con-dự án — bản nhân biến nhà thành sân khấu cho thế hệ sau, neo tự ngã vào vai cha mẹ-có-con-giỏi. Phòng vệ kiểu phòng con phải khoe được, studio phải có ảnh đăng, vòng lặp đầu tư địa thế để chứng minh dự án có thật. Kho hóa lớp vỏ cho cái mình tạo ra, không phải chốn cho mình.
+Cách lệch hướng: khoa khí từ Tử treo lên kho thành sống vì danh con-dự án — bản nhân biến nhà thành sân khấu cho thế hệ sau, neo tự ngã vào vai cha mẹ-có-con-giỏi. Phòng vệ kiểu phòng con phải khoe được, xưởng phải có ảnh đăng, vòng lặp đầu tư địa thế để chứng minh dự án có thật. Kho hóa lớp vỏ cho cái mình tạo ra, không phải chốn cho mình.
 
 Tự xét: con cái và sáng tạo đang để phẩm sạch tỏa qua chốn, hay đang biến tổ ấm thành chứng minh thư? Phẩm này thuộc về người ở hay thuộc về cái họ tạo?$p$),
 
@@ -330,7 +330,7 @@ Tự xét: con cái và sáng tạo đang để phẩm sạch tỏa qua chốn, 
 
 Cách đắc khí: Phu-Điền tương khí, đôi bên hiển phẩm qua không gian sống chung. Người mang có tổ ấm thành chứng cho duyên — gu pha trộn hài hòa, mỗi góc có dấu cả hai, gia đạo được nhắc đến như ví dụ về phẩm sống đôi. Vai cặp đôi có cốt riêng nhưng thấm vào chốn chung, tin cậy thầm lặng vì nhà nói thay lời đôi bên về phẩm hôn nhân. Danh tới qua tương khí phối ngẫu sạch.
 
-Cách lệch hướng: khoa khí từ Phu Thê treo lên kho thành sống vì hình ảnh cặp đôi mẫu mực — bản nhân biến nhà thành album hôn nhân, neo tự ngã vào vai vợ-chồng-có-tổ-ấm-đẹp. Phòng vệ kiểu phải có ảnh chung trên tường, vòng lặp chỉnh trang để giữ ảnh đôi đẹp. Kho hóa sân khấu cho duyên diễn, không phải chốn duyên thật được sống.
+Cách lệch hướng: khoa khí từ Phu Thê treo lên kho thành sống vì hình ảnh cặp đôi mẫu mực — bản nhân biến nhà thành tập ảnh hôn nhân, neo tự ngã vào vai vợ-chồng-có-tổ-ấm-đẹp. Phòng vệ kiểu phải có ảnh chung trên tường, vòng lặp chỉnh trang để giữ ảnh đôi đẹp. Kho hóa sân khấu cho duyên diễn, không phải chốn duyên thật được sống.
 
 Tự xét: bạn đời đang để phẩm duyên tỏa qua chốn, hay đôi bên đang dùng kho diễn vai mẫu mực? Cái phẩm này còn nguyên khi không ai chụp lại?$p$),
 
@@ -366,7 +366,7 @@ Cách lệch hướng: kỵ khí từ Phụ đeo lên kho thành dây neo nặng
 Tự xét: kỵ khí dồn về kho từ người trên — chủ thể đang chữa lành dòng nghiệp truyền qua đất, hay đang trao tổ ấm đời mình cho khuôn cha mẹ vẽ? Cái ai bên trong vẫn quan sát có còn thấy chốn riêng?$p$),
 
 -- 39. Phi Kỵ nhập Điền Trạch ← Phúc Đức
-($p$Điền Trạch$p$, $p$Phúc Đức$p$, $p$ki$p$, $p$Phi Kỵ nhập Điền Trạch ← Phúc Đức — Phúc Đức thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng phước nền-tâm linh đáp xuống kho. Đời sống nội tâm nén trọng lượng cảm xúc về nơi chốn — niềm tin và shadow tâm linh đè lên địa thế, an lạc bị neo vào điều kiện không gian, kho thành nơi gánh chiều sâu của phước nghiệp.
+($p$Điền Trạch$p$, $p$Phúc Đức$p$, $p$ki$p$, $p$Phi Kỵ nhập Điền Trạch ← Phúc Đức — Phúc Đức thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng phước nền-tâm linh đáp xuống kho. Đời sống nội tâm nén trọng lượng cảm xúc về nơi chốn — niềm tin và mặt khuất tâm linh đè lên địa thế, an lạc bị neo vào điều kiện không gian, kho thành nơi gánh chiều sâu của phước nghiệp.
 
 Cách đắc khí: Phúc-Điền tương khí, phước báu có chiều sâu thấm vào chính chốn ở. Người mang ở lại lâu với cùng tần số nhà, không lướt qua từng giai đoạn — kho thành đạo tràng riêng, mỗi góc một bài học tinh thần. Đây là vùng học buông qua chính nơi chốn: nhận ra cảm giác đủ không phụ thuộc vào địa thế, dù vẫn để chốn nuôi khí. Chiều sâu kiên trì qua khúc khó.
 
@@ -411,13 +411,13 @@ Cách lệch hướng: kỵ khí từ Di đè lên kho thành ám về nơi khô
 Tự xét: ngoại cảnh đang đào sâu câu hỏi thuộc-về qua chốn, hay đang neo kho vào nơi không tới được? Khi không so sánh với nơi cũ, đây có là nhà?$p$),
 
 -- 44. Phi Kỵ nhập Điền Trạch ← Tật Ách
-($p$Điền Trạch$p$, $p$Tật Ách$p$, $p$ki$p$, $p$Phi Kỵ nhập Điền Trạch ← Tật Ách — Tật Ách thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng lưu vực dưới-thân thể-vô thức đáp xuống kho. Cơ thể và shadow nén trọng lượng cảm xúc về nơi chốn — sức khỏe đè ám lên nhà, vô thức đeo bám địa thế, kho thành nơi gánh chiều sâu tổn thương sớm và phản ứng cơ thể.
+($p$Điền Trạch$p$, $p$Tật Ách$p$, $p$ki$p$, $p$Phi Kỵ nhập Điền Trạch ← Tật Ách — Tật Ách thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng lưu vực dưới-thân thể-vô thức đáp xuống kho. Cơ thể và mặt khuất nén trọng lượng cảm xúc về nơi chốn — sức khỏe đè ám lên nhà, vô thức đeo bám địa thế, kho thành nơi gánh chiều sâu tổn thương sớm và phản ứng cơ thể.
 
-Cách đắc khí: Tật-Điền tương khí, thân ở lại sâu với chốn — không gian sống thành nơi vô thức được nghe, mỗi góc một bài chữa lành chậm. Người mang có khả năng làm việc sâu với shadow qua chính chốn ở: nhận ra phòng vệ nào đang ngấm vào bài trí, đối diện tổn thương đeo bám trong nếp sinh hoạt. Đây là vùng học buông qua thân-trong-chốn, chiều sâu kiên trì đáng quý.
+Cách đắc khí: Tật-Điền tương khí, thân ở lại sâu với chốn — không gian sống thành nơi vô thức được nghe, mỗi góc một bài chữa lành chậm. Người mang có khả năng làm việc sâu với mặt khuất qua chính chốn ở: nhận ra phòng vệ nào đang ngấm vào bài trí, đối diện tổn thương đeo bám trong nếp sinh hoạt. Đây là vùng học buông qua thân-trong-chốn, chiều sâu kiên trì đáng quý.
 
 Cách lệch hướng: kỵ khí từ Tật đè lên kho thành ám về môi trường — bản nhân không thoát được nỗi lo về dị ứng-ô nhiễm-tần số nhà, neo cái tôi vào hình ảnh người-mong-manh-cần-vỏ. Phòng vệ kiểu kiểm tra-không yên về mọi yếu tố trong tổ ấm, chấn thương ngầm về an toàn nén kín trong địa thế. Kho hóa kén tự đan, thân không thoát ra được.
 
-Tự xét: thân đang đào sâu qua chốn để chữa lành, hay shadow đang dùng kho làm vỏ để khỏi đối diện vùng dưới? Cái ai bên trong vẫn quan sát có còn thấy đường ra khỏi vỏ?$p$),
+Tự xét: thân đang đào sâu qua chốn để chữa lành, hay mặt khuất đang dùng kho làm vỏ để khỏi đối diện vùng dưới? Cái ai bên trong vẫn quan sát có còn thấy đường ra khỏi vỏ?$p$),
 
 -- 45. Phi Kỵ nhập Điền Trạch ← Tài Bạch
 ($p$Điền Trạch$p$, $p$Tài Bạch$p$, $p$ki$p$, $p$Phi Kỵ nhập Điền Trạch ← Tài Bạch — Tài Bạch thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng dòng tiền đáp xuống kho. Tài tinh nén trọng lượng cảm xúc về nơi chốn — tiền đè ám lên nhà cửa, lo tài chính neo vào địa thế, kho thành nơi gánh chiều sâu của câu chuyện vật chất chưa giải.
@@ -431,9 +431,9 @@ Tự xét: tiền đang đào sâu qua kho để học buông, hay đang neo b�
 -- 46. Phi Kỵ nhập Điền Trạch ← Tử Tức
 ($p$Điền Trạch$p$, $p$Tử Tức$p$, $p$ki$p$, $p$Phi Kỵ nhập Điền Trạch ← Tử Tức — Tử Tức thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng con cái-sáng tạo đáp xuống kho. Con cái và đứa-con-tinh-thần nén trọng lượng cảm xúc về nơi chốn — con đè ám lên nhà, dự án sáng tạo neo vào địa thế, kho thành nơi gánh chiều sâu của bài học truyền tiếp.
 
-Cách đắc khí: Tử-Điền tương khí, người mang có chiều sâu kiên trì với chốn nuôi dạy — không bỏ tổ ấm giữa chừng vì con, không dời studio dù khó khăn. Có khả năng làm việc sâu với dòng nghiệp truyền qua chính nơi sinh-lớn-của con; địa thế thành đạo tràng nuôi thế hệ sau. Chiều sâu không bỏ rơi qua chính nền đất, bài học buông cha mẹ-nuôi-tạo qua kho.
+Cách đắc khí: Tử-Điền tương khí, người mang có chiều sâu kiên trì với chốn nuôi dạy — không bỏ tổ ấm giữa chừng vì con, không dời xưởng dù khó khăn. Có khả năng làm việc sâu với dòng nghiệp truyền qua chính nơi sinh-lớn-của con; địa thế thành đạo tràng nuôi thế hệ sau. Chiều sâu không bỏ rơi qua chính nền đất, bài học buông cha mẹ-nuôi-tạo qua kho.
 
-Cách lệch hướng: kỵ khí từ Tử đè lên kho thành ám về thế hệ sau — bản nhân không thoát được nỗi lo về phòng con-không gian dự án, neo cái tôi vào vai cha mẹ-người tạo. Phòng vệ kiểu nhà phải hoàn hảo cho con, studio phải đủ điều kiện rồi mới làm; vòng lặp đầu tư-không yên trong chính chốn nuôi-tạo. Tổ ấm gánh kỳ vọng truyền thế, gia đạo căng dưới sức nặng dự án.
+Cách lệch hướng: kỵ khí từ Tử đè lên kho thành ám về thế hệ sau — bản nhân không thoát được nỗi lo về phòng con-không gian dự án, neo cái tôi vào vai cha mẹ-người tạo. Phòng vệ kiểu nhà phải hoàn hảo cho con, xưởng phải đủ điều kiện rồi mới làm; vòng lặp đầu tư-không yên trong chính chốn nuôi-tạo. Tổ ấm gánh kỳ vọng truyền thế, gia đạo căng dưới sức nặng dự án.
 
 Tự xét: con cái và sáng tạo đang đào sâu qua chốn để truyền tiếp, hay đang dùng kho làm nơi nén nỗi lo về cái mình tạo ra? Cốt cách bản mệnh còn nguyên ngoài vai nuôi-tạo?$p$),
 

@@ -54,7 +54,7 @@ Tự xét: trọng lượng từ Quan đang neo bản mệnh vào chiều sâu n
 -- ─────────────────────────────────────────────────────────────────────────
 
 ($p$Quan Lộc$p$, $p$Phụ Mẫu$p$, $p$loc$p$,
- $p$Quan Lộc phi Lộc → Phụ Mẫu — Quan thiên can hóa tinh diệu chủ Lộc, lộc khí từ sân khấu xã hội thấm về vùng quyền uy và thẩm quyền chính thống. Dòng nghề chảy ngược tô màu quan hệ với cha mẹ, mentor, giấy tờ.
+ $p$Quan Lộc phi Lộc → Phụ Mẫu — Quan thiên can hóa tinh diệu chủ Lộc, lộc khí từ sân khấu xã hội thấm về vùng quyền uy và thẩm quyền chính thống. Dòng nghề chảy ngược tô màu quan hệ với cha mẹ, người dạy, giấy tờ.
 
 Cách đắc khí: Quan-Phụ tương khí, vai trò xã hội trở thành kênh nuôi quan hệ với người trên — sự nghiệp đem lại lý do để thưa chuyện với cha mẹ, dụng nghề làm cầu nối với thầy. Lộc khí lan vào giấy tờ, hợp đồng, bằng cấp một cách tự nhiên; chủ thể đứng vai người con có nghề khiến nhà yên, vốn quan hệ bồi đắp dài qua cách hành nghề.
 
@@ -63,7 +63,7 @@ Cách lệch hướng: lộc khí lan vào Phụ hóa dòng riêng — bản nh�
 Tự xét: dòng vai diễn đang nuôi quan hệ với người trên, hay đang thay cho quan hệ ấy? Lộc về tới Phụ Mẫu có thấm vào tình thân, hay chỉ dừng ở giấy tờ?$p$),
 
 ($p$Quan Lộc$p$, $p$Phụ Mẫu$p$, $p$quyen$p$,
- $p$Quan Lộc phi Quyền → Phụ Mẫu — Quan thiên can hóa tinh diệu chủ Quyền, lực sự nghiệp đặt khung lên vùng quyền uy và truyền dạy. Vai diễn xã hội chi phối cách bản nhân đối ứng với cha mẹ, mentor, hệ thống chính thống.
+ $p$Quan Lộc phi Quyền → Phụ Mẫu — Quan thiên can hóa tinh diệu chủ Quyền, lực sự nghiệp đặt khung lên vùng quyền uy và truyền dạy. Vai diễn xã hội chi phối cách bản nhân đối ứng với cha mẹ, người dạy, hệ thống chính thống.
 
 Cách đắc khí: Quan-Phụ tương khí, bản nhân dùng cấu trúc nghiệp vụ làm trục đối thoại với người trên — kỷ luật nghề làm khung dựng quan hệ với thẩm quyền, dụng vai trò để định hình cách giấy tờ và quy trình vận hành. Chủ thể đứng vai người con có nghề biết điều phối, tin cậy thầm lặng được người trên giao việc dài.
 
@@ -81,7 +81,7 @@ Cách lệch hướng: Khoa tinh lan vào Phụ hóa lớp vỏ — bản nhân 
 Tự xét: thanh danh từ Quan đang sáng đúng nguồn ở vùng Phụ Mẫu, hay đang được đem ra trưng bày cho cái nhìn của người trên? Cha mẹ đang nhìn thấy bản nhân, hay đang nhìn thấy chức danh?$p$),
 
 ($p$Quan Lộc$p$, $p$Phụ Mẫu$p$, $p$ki$p$,
- $p$Quan Lộc phi Kỵ → Phụ Mẫu — Quan thiên can hóa tinh diệu chủ Kỵ, trọng lượng vai diễn nén vào vùng quyền uy. Sự nghiệp đeo bám quan hệ với cha mẹ, mentor, giấy tờ — vai nghề trở thành nơi câu chuyện chưa giải xong với người trên đọng lại.
+ $p$Quan Lộc phi Kỵ → Phụ Mẫu — Quan thiên can hóa tinh diệu chủ Kỵ, trọng lượng vai diễn nén vào vùng quyền uy. Sự nghiệp đeo bám quan hệ với cha mẹ, người dạy, giấy tờ — vai nghề trở thành nơi câu chuyện chưa giải xong với người trên đọng lại.
 
 Cách đắc khí: Kỵ khí từ Quan rót vào Phụ hóa chiều sâu nghiệp gia đạo — bản nhân kiên trì gánh trách nhiệm với người trên qua nghề, giữ mạch truyền dạy không đứt. Quan-Phụ tương khí có sức kéo về tâm, chủ thể đứng vai người con không bỏ rơi gốc dù nghiệp vụ kéo đi xa.
 
@@ -107,7 +107,7 @@ Tự xét: dòng vai diễn đang tưới vào phước nền, hay đang thay ch
 
 Cách đắc khí: Quan-Phúc tương khí, bản nhân dùng kỷ luật nghề để dựng trục tinh thần — vai trò xã hội thành công cụ rèn nội tâm, dụng nghiệp vụ làm phương tiện luyện đạo. Chủ thể đứng vai người có nguyên tắc nội tại được kiểm chứng qua từng ngày hành sự, niềm tin có chỗ đứng trong đời thực, không treo lơ lửng.
 
-Cách lệch hướng: lực Quyền lan vào Phúc hóa cứng — bản nhân ép niềm tin theo logic nghề, thu hẹp ý nghĩa sống vào phạm vi nghiệp vụ. Khí trầm thành vòng lặp kiểm tra: phải làm được việc mới có quyền nghĩ về đạo, không hoàn thành chỉ tiêu là không xứng yên. Phước nền hóa trận địa, nơi bản nhân ép mình theo khung công vụ nội tâm.
+Cách lệch hướng: lực Quyền lan vào Phúc hóa cứng — bản nhân ép niềm tin theo lý lẽ nghề, thu hẹp ý nghĩa sống vào phạm vi nghiệp vụ. Khí trầm thành vòng lặp kiểm tra: phải làm được việc mới có quyền nghĩ về đạo, không hoàn thành chỉ tiêu là không xứng yên. Phước nền hóa trận địa, nơi bản nhân ép mình theo khung công vụ nội tâm.
 
 Tự xét: lực sự nghiệp đang rèn trục tinh thần, hay đang đóng khung phước nền vào một loại nghĩa duy nhất? Bản nhân có cho phép mình yên ngoài vai diễn không?$p$),
 
@@ -145,7 +145,7 @@ Tự xét: dòng vai diễn đang tưới vào lãnh địa của bản mệnh, 
 ($p$Quan Lộc$p$, $p$Điền Trạch$p$, $p$quyen$p$,
  $p$Quan Lộc phi Quyền → Điền Trạch — Quan thiên can hóa tinh diệu chủ Quyền, lực sự nghiệp đặt khung lên vùng lãnh địa và kho tài sản. Vai diễn xã hội định hình nhà cửa, không gian sống, cách sắp đặt kho.
 
-Cách đắc khí: Quan-Điền tương khí, bản nhân dùng kỷ luật nghề để tổ chức không gian thành nền vận hành — văn phòng tại gia có cấu trúc, kho tài sản được chia theo logic nghiệp vụ. Chủ thể đứng vai người dựng lãnh địa làm hậu phương cho sự nghiệp, dụng nhà làm đòn bẩy nghề, có khả năng định hình kết quả qua việc kiểm soát môi trường vật chất.
+Cách đắc khí: Quan-Điền tương khí, bản nhân dùng kỷ luật nghề để tổ chức không gian thành nền vận hành — văn phòng tại gia có cấu trúc, kho tài sản được chia theo lý lẽ nghiệp vụ. Chủ thể đứng vai người dựng lãnh địa làm hậu phương cho sự nghiệp, dụng nhà làm đòn bẩy nghề, có khả năng định hình kết quả qua việc kiểm soát môi trường vật chất.
 
 Cách lệch hướng: lực Quyền lan vào Điền hóa cứng — bản nhân áp khung công vụ lên không gian sống, biến nhà thành extension của sân khấu xã hội. Khí trầm thành vòng lặp kiểm soát: mọi đồ vật phải phục vụ một mục đích nghề, người sống cùng phải vận hành theo tiêu chuẩn nghiệp vụ. Lãnh địa hóa trận địa, không có chỗ thở ngoài vai.
 
@@ -156,7 +156,7 @@ Tự xét: lực sự nghiệp đang xây nền vật chất, hay đang biến n
 
 Cách đắc khí: Khoa khí từ Quan thấm vào Điền hóa thành thanh danh có gốc cư — bản nhân có nơi ở phản chiếu phẩm cách hành nghề, không gian sống mang dấu của vai trò xã hội một cách tinh tế. Quan-Điền tương khí, chủ thể đứng vai người được công nhận qua chính nơi mình đặt mình, vốn xã hội bồi đắp qua cách dựng môi trường vật lý có gu.
 
-Cách lệch hướng: Khoa tinh lan vào Điền hóa lớp vỏ — bản nhân bài trí nhà như studio quay, mua đồ để khoe vai trò xã hội qua không gian. Khí trầm thành phòng vệ qua hình ảnh nhà cửa: sợ khách đến thấy chưa đủ, sợ ảnh nội thất chưa khớp với chức danh. Lãnh địa biến thành sân khấu mở rộng, không còn là chỗ nghỉ.
+Cách lệch hướng: Khoa tinh lan vào Điền hóa lớp vỏ — bản nhân bài trí nhà như xưởng quay, mua đồ để khoe vai trò xã hội qua không gian. Khí trầm thành phòng vệ qua hình ảnh nhà cửa: sợ khách đến thấy chưa đủ, sợ ảnh nội thất chưa khớp với chức danh. Lãnh địa biến thành sân khấu mở rộng, không còn là chỗ nghỉ.
 
 Tự xét: thanh danh từ Quan đang sáng đúng vùng cư, hay đang biến nhà thành phụ kiện trưng bày? Không gian sống có còn là nơi bản nhân về làm chính mình không?$p$),
 
@@ -225,7 +225,7 @@ Tự xét: dòng vai diễn đang nuôi mạng lưới có chiều sâu, hay đa
 ($p$Quan Lộc$p$, $p$Nô Bộc$p$, $p$quyen$p$,
  $p$Quan Lộc phi Quyền → Nô Bộc — Quan thiên can hóa tinh diệu chủ Quyền, lực sự nghiệp đặt khung lên vùng mạng lưới dụng-lợi. Vai diễn xã hội định hình cách bản nhân điều phối đồng đẳng, đối tác, người dưới.
 
-Cách đắc khí: Quan-Nô tương khí, bản nhân dùng cấu trúc nghiệp vụ làm trục dẫn mạng lưới — kỷ luật nghề thành khung tổ chức team, dụng vai trò để định hình cách cộng đồng vận hành. Chủ thể đứng vai người điều phối có lực, dựng được liên minh dài, có khả năng định hình kết quả tập thể qua vị trí công vụ; vốn quan hệ có sức nắm.
+Cách đắc khí: Quan-Nô tương khí, bản nhân dùng cấu trúc nghiệp vụ làm trục dẫn mạng lưới — kỷ luật nghề thành khung tổ chức nhóm, dụng vai trò để định hình cách cộng đồng vận hành. Chủ thể đứng vai người điều phối có lực, dựng được liên minh dài, có khả năng định hình kết quả tập thể qua vị trí công vụ; vốn quan hệ có sức nắm.
 
 Cách lệch hướng: lực Quyền lan vào Nô hóa cứng — bản nhân áp khung cấp trên lên bạn bè, dùng giọng chức vụ với người ngang vai. Khí trầm thành vòng lặp kiểm soát mạng lưới: phải dẫn mới yên, không tin đồng đẳng tự lo được phần họ, biến quan hệ ngang thành quan hệ trên-dưới ngầm. Mạng lưới hóa cấp dưới mở rộng, không có không gian cho người khác cùng đứng vai.
 
@@ -243,9 +243,9 @@ Tự xét: thanh danh từ Quan đang sáng đúng vùng đồng đẳng, hay đ
 ($p$Quan Lộc$p$, $p$Nô Bộc$p$, $p$ki$p$,
  $p$Quan Lộc phi Kỵ → Nô Bộc — Quan thiên can hóa tinh diệu chủ Kỵ, trọng lượng vai diễn nén vào vùng mạng lưới dụng-lợi. Sự nghiệp đeo bám quan hệ với đồng đẳng, vai nghề trở thành nơi câu chuyện chưa giải xong với cộng tác viên đọng lại.
 
-Cách đắc khí: Kỵ khí từ Quan rót vào Nô hóa chiều sâu cộng tác — bản nhân ở lại lâu với một nhóm, không bỏ team giữa chừng dù khó. Quan-Nô tương khí có sức kéo về tâm, chủ thể đứng vai người gắn bó kiên trì với đồng đẳng qua nhiều dự án, năng lực ở lại lâu với cái khó của vận hành tập thể.
+Cách đắc khí: Kỵ khí từ Quan rót vào Nô hóa chiều sâu cộng tác — bản nhân ở lại lâu với một nhóm, không bỏ nhóm giữa chừng dù khó. Quan-Nô tương khí có sức kéo về tâm, chủ thể đứng vai người gắn bó kiên trì với đồng đẳng qua nhiều dự án, năng lực ở lại lâu với cái khó của vận hành tập thể.
 
-Cách lệch hướng: Kỵ tinh lan vào Nô hóa ám ảnh — bản nhân kiểm tra mãi xem mình có bị đồng nghiệp chiếm công, có bị đối tác lợi dụng. Khí trầm thành chấn thương về tin cậy nén qua vai nghề: lặp lại pattern bị bỏ rơi trong mạng lưới, mâu thuẫn cũ với cộng tác viên hằn lại trong từng dự án mới. Mạng lưới hóa nơi đeo nghi ngờ.
+Cách lệch hướng: Kỵ tinh lan vào Nô hóa ám ảnh — bản nhân kiểm tra mãi xem mình có bị đồng nghiệp chiếm công, có bị đối tác lợi dụng. Khí trầm thành chấn thương về tin cậy nén qua vai nghề: lặp lại cách cục bị bỏ rơi trong mạng lưới, mâu thuẫn cũ với cộng tác viên hằn lại trong từng dự án mới. Mạng lưới hóa nơi đeo nghi ngờ.
 
 Tự xét: trọng lượng từ Quan đang neo chiều sâu cộng tác, hay đang trói bản nhân vào những mối chưa giải? Vai nghề có buông được mạng lưới khi cần rời không?$p$),
 
@@ -274,7 +274,7 @@ Tự xét: lực sự nghiệp đang dựng cấu trúc giúp bản nhân đứn
 ($p$Quan Lộc$p$, $p$Thiên Di$p$, $p$khoa$p$,
  $p$Quan Lộc phi Khoa → Thiên Di — Quan thiên can hóa tinh diệu chủ Khoa, danh nghề hiển lộ rồi rọi vào vùng dịch chuyển và môi trường ngoài. Thanh danh từ vai trò xã hội tô màu cho cách thế giới ngoài đón nhận bản nhân.
 
-Cách đắc khí: Khoa khí từ Quan thấm vào Di hóa thành thanh danh có biên độ rộng — bản nhân được biết đến ở vùng xa qua chính cách hành nghề, tên tuổi đi trước người. Quan-Di tương khí, chủ thể đứng vai người được công nhận khi rời quê, vốn xã hội bồi đắp dài qua phản hồi từ môi trường ngoài; danh nghề trở thành passport mềm.
+Cách đắc khí: Khoa khí từ Quan thấm vào Di hóa thành thanh danh có biên độ rộng — bản nhân được biết đến ở vùng xa qua chính cách hành nghề, tên tuổi đi trước người. Quan-Di tương khí, chủ thể đứng vai người được công nhận khi rời quê, vốn xã hội bồi đắp dài qua phản hồi từ môi trường ngoài; danh nghề trở thành hộ chiếu mềm.
 
 Cách lệch hướng: Khoa tinh lan vào Di hóa lớp vỏ — bản nhân đi xa để gom danh hiệu, đo cân chuyến đi bằng số người mới biết tên. Khí trầm thành phòng vệ qua hình ảnh quốc tế: sống vai người được nhìn ở vùng ngoài, sợ về quê thì danh tan. Vùng dịch chuyển hóa sân khấu mở rộng, mỗi điểm đến là một buổi diễn.
 
@@ -325,7 +325,7 @@ Tự xét: thanh danh từ Quan đang phản chiếu thân thật, hay đang bi�
 
 Cách đắc khí: Kỵ khí từ Quan rót vào Tật hóa chiều sâu nhận diện — bản nhân nghe được tín hiệu cơ thể qua chính áp lực nghề, vai diễn xã hội trở thành tấm gương cho vùng vô thức. Quan-Tật tương khí có sức kéo về tâm, chủ thể đứng vai người không né phần khó của thân-tâm, kiên trì với cái đau ngầm như kiên trì với một con đường.
 
-Cách lệch hướng: Kỵ tinh lan vào Tật hóa ám ảnh thân — bản nhân chuyển hóa lo lắng nghề thành phản ứng cơ thể, đau dạ dày đêm trước họp, mất ngủ vì dự án chưa xong. Khí trầm thành chấn thương về xứng đáng nén vào thân: cơ thể gánh trọng lượng vai diễn, vô thức dồn về thành các pattern phản ứng tự động. Vùng Tật hóa nơi sân khấu trả nợ ngầm.
+Cách lệch hướng: Kỵ tinh lan vào Tật hóa ám ảnh thân — bản nhân chuyển hóa lo lắng nghề thành phản ứng cơ thể, đau dạ dày đêm trước họp, mất ngủ vì dự án chưa xong. Khí trầm thành chấn thương về xứng đáng nén vào thân: cơ thể gánh trọng lượng vai diễn, vô thức dồn về thành các cách cục phản ứng tự động. Vùng Tật hóa nơi sân khấu trả nợ ngầm.
 
 Tự xét: trọng lượng từ Quan đang neo bản nhân vào lắng nghe thân-tâm, hay đang biến cơ thể thành vật chứa lo nghề? Ai bên trong vẫn quan sát khi cơ thể đang nói thay cho vai diễn?$p$),
 
@@ -347,7 +347,7 @@ Tự xét: dòng vai diễn đang nuôi tài cung qua phẩm nghề, hay đang b
 
 Cách đắc khí: Quan-Tài tương khí, bản nhân dùng cấu trúc nghiệp vụ làm trục quản trị tài chính — kỷ luật nghề thành kỷ luật chi tiêu, dụng vai trò để định hình kênh thu nhập có hệ thống. Chủ thể đứng vai người dựng dòng tài có cấu trúc, đầu tư bản năng vào kênh dài, có khả năng định hình kết quả tài chính qua việc nắm chặt vai trò công vụ.
 
-Cách lệch hướng: lực Quyền lan vào Tài hóa cứng — bản nhân kiểm soát tiền chặt theo logic nghề, không cho phép dòng tài chảy ngoài kế hoạch công vụ. Khí trầm thành vòng lặp kiểm tra: phải làm bao nhiêu mới được tiêu bấy nhiêu, không nhận tiền không gắn với vai chính thức. Dòng tài hóa trận địa, tài cung không có chỗ thở ngoài khuôn nghiệp vụ.
+Cách lệch hướng: lực Quyền lan vào Tài hóa cứng — bản nhân kiểm soát tiền chặt theo lý lẽ nghề, không cho phép dòng tài chảy ngoài kế hoạch công vụ. Khí trầm thành vòng lặp kiểm tra: phải làm bao nhiêu mới được tiêu bấy nhiêu, không nhận tiền không gắn với vai chính thức. Dòng tài hóa trận địa, tài cung không có chỗ thở ngoài khuôn nghiệp vụ.
 
 Tự xét: lực sự nghiệp đang dựng cấu trúc tài bền, hay đang siết tài cung vào một kênh duy nhất? Bản nhân có cho phép dòng tài đến từ nguồn ngoài kế hoạch nghề không?$p$),
 
@@ -376,7 +376,7 @@ Tự xét: trọng lượng từ Quan đang neo chiều sâu kiếm tiền có g
 ($p$Quan Lộc$p$, $p$Tử Tức$p$, $p$loc$p$,
  $p$Quan Lộc phi Lộc → Tử Tức — Quan thiên can hóa tinh diệu chủ Lộc, lộc khí từ sân khấu xã hội thấm vào vùng kế thừa và sinh sản tinh thần. Vai diễn nghề chảy thành học trò, sản phẩm, dự án — sự nghiệp tự nhiên đẻ ra cái mới.
 
-Cách đắc khí: Quan-Tử tương khí, vai trò công cộng trở thành kênh truyền — qua nghề mà nuôi mentee, qua dự án mà sinh ra tác phẩm. Lộc khí lan vào vùng kế thừa một cách mượt, chủ thể đứng vai người làm nghề là làm sinh, dụng vai diễn để gieo mầm; vốn xã hội kết tinh thành dòng truyền dạy, tới mà không gọi cũng có học trò tìm tới.
+Cách đắc khí: Quan-Tử tương khí, vai trò công cộng trở thành kênh truyền — qua nghề mà nuôi học trò, qua dự án mà sinh ra tác phẩm. Lộc khí lan vào vùng kế thừa một cách mượt, chủ thể đứng vai người làm nghề là làm sinh, dụng vai diễn để gieo mầm; vốn xã hội kết tinh thành dòng truyền dạy, tới mà không gọi cũng có học trò tìm tới.
 
 Cách lệch hướng: lộc khí lan vào Tử hóa dòng riêng — bản nhân chỉ thấy mình đáng là người lớn khi qua đường nghề, dùng học trò làm phần thưởng vai diễn. Khí trầm thành phòng vệ qua di sản nghề: đứa con thật bị lép vế trước đứa con tinh thần là dự án, sản phẩm thay cho tình thân. Vùng kế thừa hóa kênh nối dài thanh danh nghề, không hóa nuôi dưỡng thật.
 
@@ -385,9 +385,9 @@ Tự xét: dòng vai diễn đang nuôi vùng kế thừa với tâm thế ngư�
 ($p$Quan Lộc$p$, $p$Tử Tức$p$, $p$quyen$p$,
  $p$Quan Lộc phi Quyền → Tử Tức — Quan thiên can hóa tinh diệu chủ Quyền, lực sự nghiệp đặt khung lên vùng kế thừa. Vai diễn xã hội định hình cách bản nhân nuôi học trò, dựng dự án, dạy con — sự nghiệp chi phối cách sinh sản tinh thần.
 
-Cách đắc khí: Quan-Tử tương khí, bản nhân dùng cấu trúc nghiệp vụ làm trục dạy — kỷ luật nghề thành khung dạy mentee, dụng phương pháp công vụ để xây dự án có tổ chức. Chủ thể đứng vai người truyền đạo theo đường lối, có khả năng định hình thế hệ kế tiếp qua chính cách hành nghề; di sản có cấu trúc bền.
+Cách đắc khí: Quan-Tử tương khí, bản nhân dùng cấu trúc nghiệp vụ làm trục dạy — kỷ luật nghề thành khung dạy học trò, dụng phương pháp công vụ để xây dự án có tổ chức. Chủ thể đứng vai người truyền đạo theo đường lối, có khả năng định hình thế hệ kế tiếp qua chính cách hành nghề; di sản có cấu trúc bền.
 
-Cách lệch hướng: lực Quyền lan vào Tử hóa cứng — bản nhân ép học trò, con cái, dự án theo khung nghề của mình, không cho cái mới có nhịp khác. Khí trầm thành vòng lặp lặp lại pattern: nói với con như nói với cấp dưới, dạy mentee như đào tạo nhân viên, dự án phải đúng quy trình cũ. Vùng kế thừa hóa bản sao mở rộng, không có chỗ cho cái mới thật sự khác.
+Cách lệch hướng: lực Quyền lan vào Tử hóa cứng — bản nhân ép học trò, con cái, dự án theo khung nghề của mình, không cho cái mới có nhịp khác. Khí trầm thành vòng lặp lặp lại cách cục: nói với con như nói với cấp dưới, dạy học trò như đào tạo nhân viên, dự án phải đúng quy trình cũ. Vùng kế thừa hóa bản sao mở rộng, không có chỗ cho cái mới thật sự khác.
 
 Tự xét: lực sự nghiệp đang dựng nền cho thế hệ kế tiếp đứng vững, hay đang đóng khuôn cái mới theo vai diễn cũ? Bản nhân có cho phép học trò vượt khung nghề mình không?$p$),
 
@@ -396,7 +396,7 @@ Tự xét: lực sự nghiệp đang dựng nền cho thế hệ kế tiếp đ�
 
 Cách đắc khí: Khoa khí từ Quan thấm vào Tử hóa thành thanh danh có người tiếp nối — bản nhân được công nhận qua chất lượng học trò, qua tác phẩm hiện diện trong giới nghề. Quan-Tử tương khí, chủ thể đứng vai người dạy có thanh thế, vốn xã hội bồi đắp qua những người mình từng nuôi; di sản hiển lộ một cách điềm tĩnh, không cần phô.
 
-Cách lệch hướng: Khoa tinh lan vào Tử hóa lớp vỏ — bản nhân nhận học trò để gắn tên vào CV của họ, dùng dự án làm trang trí cho profile nghề. Khí trầm thành phòng vệ thể diện qua di sản: lo học trò làm hỏng danh thầy, lo sản phẩm chưa đủ đẹp để chính danh, đo cân giá trị nuôi dưỡng bằng mắt giới chuyên môn. Vùng kế thừa hóa sân khấu thứ cấp.
+Cách lệch hướng: Khoa tinh lan vào Tử hóa lớp vỏ — bản nhân nhận học trò để gắn tên vào CV của họ, dùng dự án làm trang trí cho hồ sơ nghề. Khí trầm thành phòng vệ thể diện qua di sản: lo học trò làm hỏng danh thầy, lo sản phẩm chưa đủ đẹp để chính danh, đo cân giá trị nuôi dưỡng bằng mắt giới chuyên môn. Vùng kế thừa hóa sân khấu thứ cấp.
 
 Tự xét: thanh danh từ Quan đang sáng đúng vùng kế thừa, hay đang biến học trò và sản phẩm thành phụ kiện danh nghề? Bản nhân nuôi dưỡng vì người được nuôi, hay vì cái nhìn của giới?$p$),
 
@@ -427,7 +427,7 @@ Tự xét: dòng vai diễn đang nuôi quan hệ thân mật, hay đang biến 
 
 Cách đắc khí: Quan-Phu tương khí, bản nhân dùng cấu trúc nghiệp vụ làm trục dựng quan hệ có nhịp — kỷ luật nghề giúp dựng nề nếp gia đạo, dụng vai trò để định hình ranh giới đôi bên trong sự kết hợp. Chủ thể đứng vai người chia sẻ trách nhiệm rõ ràng với người bạn đời, có khả năng định hình kế hoạch chung qua tư duy công vụ.
 
-Cách lệch hướng: lực Quyền lan vào Phu Thê hóa cứng — bản nhân áp khung cấp trên lên người bạn đời, dùng giọng quản lý trong nhà. Khí trầm thành vòng lặp tranh quyền: phải dẫn quan hệ, phải định hình mọi quyết định gia đình theo logic nghề. Vùng Phu Thê hóa trận địa, người bạn đời hóa nhân viên không bảng lương; sự kết hợp gồng liên tục.
+Cách lệch hướng: lực Quyền lan vào Phu Thê hóa cứng — bản nhân áp khung cấp trên lên người bạn đời, dùng giọng quản lý trong nhà. Khí trầm thành vòng lặp tranh quyền: phải dẫn quan hệ, phải định hình mọi quyết định gia đình theo lý lẽ nghề. Vùng Phu Thê hóa trận địa, người bạn đời hóa nhân viên không bảng lương; sự kết hợp gồng liên tục.
 
 Tự xét: lực sự nghiệp đang dựng cấu trúc lành cho hôn nhân, hay đang biến nhà thành chi nhánh sân khấu nghề? Bản nhân có buông vai chỉ huy khi về với người bạn đời không?$p$),
 

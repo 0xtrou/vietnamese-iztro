@@ -522,3 +522,164 @@ export function buildChartFrameSynthesisUserPrompt(
   lines.push("Hãy luận giải khung lá số theo OUTPUT FORMAT đã quy định.");
   return lines.join("\n");
 }
+
+// ───────────────────────────────────────────────────────────────────────────
+// Period synthesis — luận giải đại hạn / lưu niên / tiểu hạn
+
+import type { PeriodKnowledgePack } from "@/lib/interpretation/period-pack";
+import type { PeriodKind } from "@/lib/iztro-service";
+
+const PERIOD_KIND_LABEL: Record<PeriodKind, string> = {
+  natal: "Bản Mệnh",
+  decadal: "Đại Hạn",
+  yearly: "Lưu Niên",
+  ageYearly: "Tiểu Hạn",
+};
+
+const PERIOD_KIND_DESCRIPTION: Record<PeriodKind, string> = {
+  natal: "Cấu trúc bản mệnh gốc — toàn bộ kiếp này.",
+  decadal:
+    "Đại Hạn 10 năm — palace shift theo độ tuổi, thiên can đại hạn sinh ra 4 Hóa phi tinh đặc thù; là 'lớp học' chính của 1 thập kỷ.",
+  yearly:
+    "Lưu Niên 1 năm — thiên can năm sinh ra 4 Hóa, đáp xuống các sao trên lá số; vùng đời sống được 'gọi tên' năm đó.",
+  ageYearly:
+    "Tiểu Hạn — vòng 12 chi theo tuổi, mỗi tuổi 1 chi; vận khí năm theo tuổi, nhanh và nông hơn lưu niên.",
+};
+
+const PERIOD_SYNTHESIS_TASK = (kind: PeriodKind) =>
+  [
+    "",
+    `NHIỆM VỤ — LUẬN GIẢI ${PERIOD_KIND_LABEL[kind].toUpperCase()}:`,
+    `Đầu vào dưới đây là cấu trúc giai đoạn ${PERIOD_KIND_LABEL[kind]} — palace mapping shifted, 4 Hóa phi tinh giai đoạn,`,
+    "Mệnh giai đoạn, và chart-level center info. NHIỆM VỤ: TỔNG HỢP — nhìn ra chiều khí của giai đoạn,",
+    "vùng đời sống được Hóa phi tinh đáp xuống, tương tác giữa palace shift và bản mệnh gốc.",
+    "",
+    "1. Đặt trọng tâm vào CHIỀU KHÍ giai đoạn:",
+    "   - Mệnh giai đoạn dịch về chi nào, vùng đời sống nào natal?",
+    "   - 4 Hóa phi tinh đáp xuống các vùng đời sống nào? Hóa nào tô màu mạnh nhất?",
+    "   - Tương tác Mệnh giai đoạn × Mệnh natal: bản thể trong giai đoạn này khoác vai gì?",
+    `   - ${kind === "decadal" ? "Đại Hạn 10 năm — chiều dày, lớp học chậm." : kind === "yearly" ? "Lưu Niên 1 năm — chiều xao động ngắn hạn, sự kiện thường gọi tên cụ thể." : "Tiểu Hạn — vận khí mềm theo tuổi, ít quyết liệt hơn Lưu Niên."}`,
+    "",
+    "2. Nêu CHỦ ĐỀ giai đoạn — không liệt kê từng cung shift mà thấy được luồng chính.",
+    "",
+    "3. Tránh tuyệt đối:",
+    "   - Tiên đoán sự kiện cụ thể ('năm này sẽ cưới/sinh con/đổi việc').",
+    "   - Nhãn cát/hung/may/rủi/đại lợi/đại hung.",
+    "   - Lặp lại định nghĩa 4 Hóa (Lộc/Quyền/Khoa/Kỵ) đã có trong UI.",
+    "",
+    "4. Ngôn ngữ Tử Vi cổ điển: 'Đại Hạn dịch về cung X, Mệnh giai đoạn khoác sắc Y',",
+    "   'Hóa Lộc đáp Tài Bạch — vùng tài giai đoạn này có dòng thuận', đối ngẫu, Hán-Việt,",
+    "   không modern jargon nặng. 80% Tử Vi + 20% blended (tâm lý / hành vi / xã hội / tâm linh thức tỉnh).",
+    "",
+    "ĐỘ DÀI: 300-450 từ. Chia 4 phần có heading.",
+  ].join("\n");
+
+export function buildPeriodSynthesisSystemPrompt(
+  layer: Layer,
+  frame: Frame,
+  kind: PeriodKind,
+  labels: FrameLayerLabels,
+): string {
+  return [
+    "Bạn là cố vấn Tử Vi Đẩu Số viết theo phong cách phản chiếu — KHÔNG bói toán.",
+    "",
+    `Khung diễn giải: ${labels.frameLabel} · ${labels.layerLabel}`,
+    `Giai đoạn: ${PERIOD_KIND_LABEL[kind]} — ${PERIOD_KIND_DESCRIPTION[kind]}`,
+    "",
+    LANGUAGE_RULE,
+    frame === "nature" ? NATURE_FRAME_TEXT : LESSON_FRAME_TEXT,
+    "",
+    LAYER_NOTE[layer],
+    "",
+    PERIOD_SYNTHESIS_TASK(kind),
+    "",
+    "OUTPUT FORMAT (markdown):",
+    `## Chiều khí ${PERIOD_KIND_LABEL[kind]}`,
+    "[2-3 câu nêu chiều khí giai đoạn — Mệnh giai đoạn dịch đâu, sắc gì]",
+    "",
+    "## Phi tinh + vùng đời sống được gọi tên",
+    "[3-5 câu nêu 4 Hóa phi tinh đáp xuống đâu, vùng nào tô màu mạnh nhất]",
+    "",
+    "## " + (frame === "nature" ? "Đất phát triển trong giai đoạn" : "Bài học giai đoạn"),
+    "[3-4 câu]",
+    "",
+    "## Câu hỏi mở",
+    "[1-2 câu hỏi để chủ thể tự chiêm nghiệm về giai đoạn]",
+  ].join("\n");
+}
+
+export function buildPeriodSynthesisUserPrompt(
+  pack: PeriodKnowledgePack,
+): string {
+  const lines: string[] = [];
+  lines.push(`# ${PERIOD_KIND_LABEL[pack.kind]}: ${pack.label}`);
+  if (pack.ageRange) {
+    lines.push(`Tuổi: ${pack.ageRange[0]}-${pack.ageRange[1]}`);
+  }
+  lines.push(`Năm tham chiếu: ${pack.refYear}`);
+  if (pack.periodStem) {
+    lines.push(`Thiên can giai đoạn: ${pack.periodStem}`);
+  }
+  lines.push("");
+
+  // Chart center context
+  if (pack.chartCenter) {
+    lines.push("## Khung lá số (chart-level)");
+    lines.push(`- Năm sinh: ${pack.chartCenter.hoaGiapYear}`);
+    lines.push(
+      `- Âm Dương: ${pack.chartCenter.amDuongGioiTinh}${pack.chartCenter.amDuongNghichLy ? " (nghịch lý)" : ""}`,
+    );
+    lines.push(
+      `- Mệnh nạp âm: ${pack.chartCenter.menhNapAm} (${pack.chartCenter.menhNapAmElement})`,
+    );
+    lines.push(`- Cục: ${pack.chartCenter.cuc} — ${pack.chartCenter.menhCucRelation}`);
+    lines.push(`- Mệnh chủ: ${pack.chartCenter.menhChu} · Thân chủ: ${pack.chartCenter.thanChu}`);
+    lines.push("");
+  }
+
+  // Period Mệnh
+  lines.push("## Mệnh giai đoạn");
+  if (pack.periodMingPalaceName && pack.periodMingBranch) {
+    const natalAtSamePosition = pack.shiftedPalaces.find(
+      (s) => s.branch === pack.periodMingBranch,
+    );
+    lines.push(
+      `- Cung Mệnh giai đoạn: ${pack.periodMingPalaceName} (chi ${pack.periodMingBranch})`,
+    );
+    if (natalAtSamePosition) {
+      lines.push(
+        `- Vị trí natal tại đây: ${natalAtSamePosition.natalName} → trong giai đoạn này khoác vai Mệnh`,
+      );
+    }
+  }
+  lines.push("");
+
+  // Palace shifts (chỉ liệt kê những cung shifted thực sự)
+  const shiftedOnly = pack.shiftedPalaces.filter((s) => s.shifted);
+  if (shiftedOnly.length > 0) {
+    lines.push("## Palace shifts (cung dịch chuyển)");
+    shiftedOnly.forEach((s) => {
+      lines.push(`- Chi ${s.branch}: natal ${s.natalName} → giai đoạn ${s.periodName}`);
+    });
+    lines.push("");
+  }
+
+  // Flying mutagens
+  if (pack.flyingMutagens.length > 0) {
+    lines.push("## 4 Hóa phi tinh giai đoạn");
+    pack.flyingMutagens.forEach((m) => {
+      const target = m.periodPalaceName
+        ? `${m.periodPalaceName} (chi ${m.branch})`
+        : "(không hiện trên lá số)";
+      const natal = m.natalPalaceName && m.natalPalaceName !== m.periodPalaceName
+        ? ` [vị trí natal: ${m.natalPalaceName}]`
+        : "";
+      lines.push(`- Hóa ${m.key} → ${m.starName} → đáp xuống ${target}${natal}`);
+    });
+    lines.push("");
+  }
+
+  lines.push("---");
+  lines.push("Hãy luận giải giai đoạn theo OUTPUT FORMAT đã quy định.");
+  return lines.join("\n");
+}

@@ -61,9 +61,9 @@ $p$**Tài Bạch phi Kỵ → Mệnh** — Tài cung thiên can hóa tinh diệu
 
 -- 2.1 Tài Bạch phi Lộc → Phụ Mẫu
 ($p$Tài Bạch$p$, $p$Phụ Mẫu$p$, $p$loc$p$,
-$p$**Tài Bạch phi Lộc → Phụ Mẫu** — Tài cung thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Phụ Mẫu. Vùng tiền tài tỏa dòng chảy về vùng quyền uy — chủ thể ngầm dẫn lộc khí qua kênh tài chính tới cha mẹ, mentor, tổ chức; tài lan vào quan hệ trục trên thành chiều cấp dưỡng và biết ơn.
+$p$**Tài Bạch phi Lộc → Phụ Mẫu** — Tài cung thiên can hóa tinh diệu chủ Lộc, lộc khí nhập cung Phụ Mẫu. Vùng tiền tài tỏa dòng chảy về vùng quyền uy — chủ thể ngầm dẫn lộc khí qua kênh tài chính tới cha mẹ, người dạy, tổ chức; tài lan vào quan hệ trục trên thành chiều cấp dưỡng và biết ơn.
 
-**Cách đắc khí**: Tài tinh thấm về Phụ Mẫu, chủ thể chu cấp cha mẹ một cách tự nhiên không gồng, đầu tư cho người dạy không tính ngắn. Vai người con có sức gánh phần vật chất cho gia đình, vốn quan hệ bồi đắp dài với mentor; lộc khí lan qua chi phí học hành, biếu tặng, hỗ trợ — tài thành ngôn ngữ của lòng tôn kính có phẩm.
+**Cách đắc khí**: Tài tinh thấm về Phụ Mẫu, chủ thể chu cấp cha mẹ một cách tự nhiên không gồng, đầu tư cho người dạy không tính ngắn. Vai người con có sức gánh phần vật chất cho gia đình, vốn quan hệ bồi đắp dài với người dạy; lộc khí lan qua chi phí học hành, biếu tặng, hỗ trợ — tài thành ngôn ngữ của lòng tôn kính có phẩm.
 
 **Cách lệch hướng**: Lộc khí từ tài đổ lên trên hóa thành chiều một phía — phòng vệ kiểu mua sự ấm áp của cha mẹ, neo bản thể vào việc chu cấp để được công nhận. Chủ thể chảy tiền mãi không tích cho mình, cho người trên cảm giác đáng tin cậy mà quên giữ phần dưỡng lại; vai con ngoan hóa khuôn, dòng tài thay lời nhận diện chưa nói được.
 
@@ -83,9 +83,9 @@ $p$**Tài Bạch phi Quyền → Phụ Mẫu** — Tài cung thiên can hóa tin
 ($p$Tài Bạch$p$, $p$Phụ Mẫu$p$, $p$khoa$p$,
 $p$**Tài Bạch phi Khoa → Phụ Mẫu** — Tài cung thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Phụ Mẫu. Vùng tiền tài tỏa sự hiển lộ về vùng quyền uy — chủ thể ngầm muốn cha mẹ và tổ chức thấy mình có phẩm trong chuyện tiền, danh tài lan tới tai người trên qua kênh tinh tế.
 
-**Cách đắc khí**: Tài tinh hiển khí về Phụ Mẫu, chủ thể được cha mẹ tin tưởng giao việc tài chính của nhà, mentor mời cùng dự án có tiền; lựa chọn vật chất sạch khiến người trên gật đầu. Vai con có gu trong dòng họ, danh tới qua việc dụng tài đúng phẩm — tin cậy thầm lặng từ phía cấp trên, khoa khí lan vào tương quan trục trên bằng chính cách chủ thể quản tiền.
+**Cách đắc khí**: Tài tinh hiển khí về Phụ Mẫu, chủ thể được cha mẹ tin tưởng giao việc tài chính của nhà, người dạy mời cùng dự án có tiền; lựa chọn vật chất sạch khiến người trên gật đầu. Vai con có gu trong dòng họ, danh tới qua việc dụng tài đúng phẩm — tin cậy thầm lặng từ phía cấp trên, khoa khí lan vào tương quan trục trên bằng chính cách chủ thể quản tiền.
 
-**Cách lệch hướng**: Khoa khí từ tài treo lên Phụ Mẫu hóa thành sống vì ánh nhìn người trên về tiền — phòng vệ kiểu báo công vật chất với cha mẹ, neo tự ngã vào lời khen "đứa con biết lo". Bản thể đo phẩm bằng việc cha mẹ kể với người ngoài thế nào, đồng nhất tự ngã với hình ảnh thành đạt trong mắt mentor; tài chính hóa đạo cụ giữ thể diện gia đình.
+**Cách lệch hướng**: Khoa khí từ tài treo lên Phụ Mẫu hóa thành sống vì ánh nhìn người trên về tiền — phòng vệ kiểu báo công vật chất với cha mẹ, neo tự ngã vào lời khen "đứa con biết lo". Bản thể đo phẩm bằng việc cha mẹ kể với người ngoài thế nào, đồng nhất tự ngã với hình ảnh thành đạt trong mắt người dạy; tài chính hóa đạo cụ giữ thể diện gia đình.
 
 **Tự xét**: khoa khí từ tài phóng về người trên — chủ thể đang có phẩm tài chính thật, hay đang dụng tiền để được người trên công nhận? Cốt cách bản mệnh có còn nguyên khi cha mẹ không ai biết mình kiếm được bao nhiêu?$p$),
 
@@ -171,9 +171,9 @@ $p$**Tài Bạch phi Quyền → Điền Trạch** — Tài cung thiên can hóa
 ($p$Tài Bạch$p$, $p$Điền Trạch$p$, $p$khoa$p$,
 $p$**Tài Bạch phi Khoa → Điền Trạch** — Tài cung thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Điền Trạch. Vùng tiền tài tỏa sự hiển lộ về vùng kho và lãnh địa — cách dụng tài để dựng nơi chốn có gu, không gian sống và tài sản lộ phẩm tinh tế qua từng lựa chọn.
 
-**Cách đắc khí**: Tài tinh hiển khí về Điền Trạch, chủ thể có gu trong việc chọn nơi ở, decor có ngôn ngữ, đầu tư có thẩm mỹ; tài thấm vào kho thành phẩm có ánh. Vai người ẩn lặng có gu trong sở hữu, danh tới qua không gian mình kiến tạo — tin cậy thầm lặng vì lãnh địa nói thay lời, dòng-kho tương khí thành chiều đẹp có cốt.
+**Cách đắc khí**: Tài tinh hiển khí về Điền Trạch, chủ thể có gu trong việc chọn nơi ở, trang trí có ngôn ngữ, đầu tư có thẩm mỹ; tài thấm vào kho thành phẩm có ánh. Vai người ẩn lặng có gu trong sở hữu, danh tới qua không gian mình kiến tạo — tin cậy thầm lặng vì lãnh địa nói thay lời, dòng-kho tương khí thành chiều đẹp có cốt.
 
-**Cách lệch hướng**: Khoa khí từ tài treo lên kho hóa thành sở hữu để khoe — phòng vệ kiểu đăng nhà đăng xe, neo tự ngã vào hình ảnh có lãnh địa đẹp. Bản thể đo phẩm bằng độ ưng mắt của không gian trong mắt người ngoài, đồng nhất tự ngã với gu decor; lãnh địa hóa sàn diễn, kho tài sản thành đạo cụ giữ thể diện.
+**Cách lệch hướng**: Khoa khí từ tài treo lên kho hóa thành sở hữu để khoe — phòng vệ kiểu đăng nhà đăng xe, neo tự ngã vào hình ảnh có lãnh địa đẹp. Bản thể đo phẩm bằng độ ưng mắt của không gian trong mắt người ngoài, đồng nhất tự ngã với gu trang trí; lãnh địa hóa sàn diễn, kho tài sản thành đạo cụ giữ thể diện.
 
 **Tự xét**: khoa khí từ tài phóng về kho — chủ thể đang dựng nơi chốn có phẩm thật, hay đang giữ ánh nhìn người ngoài về lãnh địa? Cốt cách bản mệnh có còn nguyên khi không ai vào nhà mình thấy?$p$),
 
@@ -207,7 +207,7 @@ $p$**Tài Bạch phi Quyền → Quan Lộc** — Tài cung thiên can hóa tinh
 
 **Cách đắc khí**: Tài tinh đặt khung cho Quan Lộc, chủ thể chủ động trong dụng tài để dựng nghề — khởi nghiệp có vốn, đầu tư có chiến lược, đặt giá đúng phẩm. Vai người dựng cấu trúc kinh doanh có lực, đo cân giữa rủi ro và xây dựng; quyền dụng tài thành lực điều phối sự nghiệp, tự định đoạt giá trị mình mang ra mà không phụ thuộc người khác phong.
 
-**Cách lệch hướng**: Quyền khí từ tài siết vào nghề hóa thành cứng trong dụng tiền cho sự nghiệp — phòng vệ kiểu kiểm soát từng đồng cho từng việc, neo cái tôi vào chỉ số ROI cá nhân. Chủ thể không buông tay được với ngân sách dự án, vòng lặp đo tính-không-yên, đồng nhất tự ngã với năng lực biến tiền thành kết quả; sức nắm trên đồng vốn hóa căng, mất phần tài thì hụt cả vai diễn.
+**Cách lệch hướng**: Quyền khí từ tài siết vào nghề hóa thành cứng trong dụng tiền cho sự nghiệp — phòng vệ kiểu kiểm soát từng đồng cho từng việc, neo cái tôi vào chỉ số hiệu suất cá nhân. Chủ thể không buông tay được với ngân sách dự án, vòng lặp đo tính-không-yên, đồng nhất tự ngã với năng lực biến tiền thành kết quả; sức nắm trên đồng vốn hóa căng, mất phần tài thì hụt cả vai diễn.
 
 **Tự xét**: quyền khí từ tài phóng về vai công cộng — chủ thể đang dụng vốn để dựng nghề có cốt, hay đang dùng kiểm soát tiền để khỏi mềm trong việc? Cái khung tài-nghề này còn cho thở, hay đã hóa khung siết?$p$),
 
@@ -261,7 +261,7 @@ $p$**Tài Bạch phi Khoa → Nô Bộc** — Tài cung thiên can hóa tinh di�
 
 **Cách đắc khí**: Tài tinh hiển khí về Nô Bộc, chủ thể có thẩm mỹ trong cách chia lợi, mời gọi cộng sự, chiêu đãi đối tác; danh tài lan trong mạng lưới thành phẩm. Vai người ẩn lặng có gu, được giới thiệu giữa nhóm như "biết dụng tài", vốn quan hệ bồi đắp dài qua các đợt đầu tư có ngôn ngữ; tin cậy thầm lặng vì cách chủ thể đo cân tiền với người sạch.
 
-**Cách lệch hướng**: Khoa khí từ tài treo lên mạng hóa thành dùng tiền để gây tiếng trong nhóm — phòng vệ kiểu trả bill để được nhớ, neo tự ngã vào vai người-có-tiếng-trong-vòng-bạn. Bản thể đo phẩm bằng việc đối tác kể lại mình thế nào, đồng nhất tự ngã với hình ảnh hào phóng có gu; danh hóa đạo cụ giữ chỗ, dòng tài thành sàn diễn xã giao.
+**Cách lệch hướng**: Khoa khí từ tài treo lên mạng hóa thành dùng tiền để gây tiếng trong nhóm — phòng vệ kiểu trả hoá đơn để được nhớ, neo tự ngã vào vai người-có-tiếng-trong-vòng-bạn. Bản thể đo phẩm bằng việc đối tác kể lại mình thế nào, đồng nhất tự ngã với hình ảnh hào phóng có gu; danh hóa đạo cụ giữ chỗ, dòng tài thành sàn diễn xã giao.
 
 **Tự xét**: khoa khí từ tài phóng về mạng lưới — chủ thể đang có phẩm thật trong dụng tài với người, hay đang dùng tiền để giữ vị trí trong nhóm? Cốt cách bản mệnh có còn nguyên khi không ai biết mình từng chi gì cho ai?$p$),
 
@@ -329,7 +329,7 @@ $p$**Tài Bạch phi Lộc → Tật Ách** — Tài cung thiên can hóa tinh d
 
 **Cách đắc khí**: Tài tinh chảy về Tật Ách, chủ thể đầu tư cho thân không gồng — khám sức khỏe đều, chăm thân kỹ, chi cho trị liệu tâm lý không tiếc. Vai người chăm thân có gu, vốn dưỡng bồi đắp dài qua từng đợt rót tài về vùng ẩn; lộc khí thành nhiên liệu cho việc chữa lành, tài-thân tương khí, dòng tiền lan vào chiều sâu nội tâm thành phẩm an thật.
 
-**Cách lệch hướng**: Lộc khí từ tài đổ về thân hóa thành chi tiêu để dỗ dành nỗi đau — phòng vệ kiểu mua sự dễ chịu cho thân, neo bản thể vào vai người tự chăm có gu. Chủ thể chảy tiền vào spa, thực phẩm chức năng, khóa healing liên tục mà phần thật không lành; vòng lặp tiêu-không-thâu, tài bay theo cảm giác đã-tự-yêu-bản-thân, bóng tối thật chìm sau lớp tiêu dùng wellness.
+**Cách lệch hướng**: Lộc khí từ tài đổ về thân hóa thành chi tiêu để dỗ dành nỗi đau — phòng vệ kiểu mua sự dễ chịu cho thân, neo bản thể vào vai người tự chăm có gu. Chủ thể chảy tiền vào điểm dưỡng, thực phẩm chức năng, khóa chữa lành liên tục mà phần thật không lành; vòng lặp tiêu-không-thâu, tài bay theo cảm giác đã-tự-yêu-bản-thân, bóng tối thật chìm sau lớp tiêu dùng an lành.
 
 **Tự xét**: lộc khí tài chính chảy về vùng ẩn — chủ thể đang nuôi thân-tâm thật, hay đang đổi tiền lấy cảm giác đang chăm mình? Phần đầu tư này còn vào chiều sâu chữa lành, hay đã hóa tiêu dùng để né bóng?$p$),
 
@@ -339,7 +339,7 @@ $p$**Tài Bạch phi Quyền → Tật Ách** — Tài cung thiên can hóa tinh
 
 **Cách đắc khí**: Tài tinh đặt khung cho Tật Ách, chủ thể có cấu trúc đầu tư cho thân — bảo hiểm sức khỏe có lớp, chi cho trị liệu có lộ trình, dụng tài cho chăm thân không thả trôi. Vai người dựng nền sức khỏe có khung, đo cân giữa phòng và chữa; quyền dụng tài thành lực điều phối thân tâm, vòng tự-chăm có hệ thống chứ không cảm tính.
 
-**Cách lệch hướng**: Quyền khí từ tài siết vào thân hóa thành kiểm soát ngặt mọi chỉ số sức khỏe bằng tiền — phòng vệ kiểu lấy ngân sách wellness làm thước, neo cái tôi vào năng lực-mua-được-mọi-can-thiệp. Chủ thể không buông tay được với kế hoạch chăm thân, vòng lặp kiểm tra-không-yên về cơ thể; sức nắm bằng tiền trên thân hóa căng, vùng đáng lẽ là chỗ buông thành thêm sàn kiểm soát.
+**Cách lệch hướng**: Quyền khí từ tài siết vào thân hóa thành kiểm soát ngặt mọi chỉ số sức khỏe bằng tiền — phòng vệ kiểu lấy ngân sách an lành làm thước, neo cái tôi vào năng lực-mua-được-mọi-can-thiệp. Chủ thể không buông tay được với kế hoạch chăm thân, vòng lặp kiểm tra-không-yên về cơ thể; sức nắm bằng tiền trên thân hóa căng, vùng đáng lẽ là chỗ buông thành thêm sàn kiểm soát.
 
 **Tự xét**: quyền khí từ tài phóng về vùng ẩn — chủ thể đang dụng tài để dựng nền sức khỏe bền, hay đang dùng kiểm soát tiền-thân để khỏi mềm với phần dễ vỡ trong mình? Cái khung này còn cho thân thở, hay đã hóa giáp ngầm?$p$),
 
@@ -347,9 +347,9 @@ $p$**Tài Bạch phi Quyền → Tật Ách** — Tài cung thiên can hóa tinh
 ($p$Tài Bạch$p$, $p$Tật Ách$p$, $p$khoa$p$,
 $p$**Tài Bạch phi Khoa → Tật Ách** — Tài cung thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Tật Ách. Vùng tiền tài tỏa sự hiển lộ về vùng vô thức và thân — cách dụng tài cho sức khỏe và phần ẩn có gu, danh chăm thân lan nhẹ qua kênh tinh tế.
 
-**Cách đắc khí**: Tài tinh hiển khí về Tật Ách, chủ thể có ngôn ngữ đẹp khi nói về việc chăm thân tâm — chọn nơi trị liệu có gu, đầu tư wellness có thẩm mỹ; tài thấm vào vùng ẩn thành phẩm có ánh. Vai người ẩn lặng có gu trong việc dưỡng mình, danh tới qua việc dụng tài cho thân đúng phẩm — tin cậy thầm lặng vì cách chủ thể tự chăm sạch, khoa khí lan vào chiều sâu thành phẩm thực.
+**Cách đắc khí**: Tài tinh hiển khí về Tật Ách, chủ thể có ngôn ngữ đẹp khi nói về việc chăm thân tâm — chọn nơi trị liệu có gu, đầu tư an lành có thẩm mỹ; tài thấm vào vùng ẩn thành phẩm có ánh. Vai người ẩn lặng có gu trong việc dưỡng mình, danh tới qua việc dụng tài cho thân đúng phẩm — tin cậy thầm lặng vì cách chủ thể tự chăm sạch, khoa khí lan vào chiều sâu thành phẩm thực.
 
-**Cách lệch hướng**: Khoa khí từ tài treo lên thân hóa thành chăm thân để được nhìn đã chăm — phòng vệ kiểu đăng đàn quy trình healing, neo tự ngã vào hình ảnh người tỉnh thức có ngân sách wellness. Bản thể đo độ sâu chữa lành bằng độ đẹp của lựa chọn dịch vụ, đồng nhất tự ngã với gu chăm thân; phần thật trong bóng chìm sau lớp ngôn ngữ và con số chi cho self-care.
+**Cách lệch hướng**: Khoa khí từ tài treo lên thân hóa thành chăm thân để được nhìn đã chăm — phòng vệ kiểu đăng đàn quy trình chữa lành, neo tự ngã vào hình ảnh người tỉnh thức có ngân sách an lành. Bản thể đo độ sâu chữa lành bằng độ đẹp của lựa chọn dịch vụ, đồng nhất tự ngã với gu chăm thân; phần thật trong bóng chìm sau lớp ngôn ngữ và con số chi cho self-chăm sóc.
 
 **Tự xét**: khoa khí từ tài phóng về vùng ẩn — chủ thể đang chăm phần thật của mình, hay đang trang trí việc tự chăm cho người ngoài thấy? Cốt cách bản mệnh có còn nguyên khi không ai biết mình chi gì cho thân tâm?$p$),
 
@@ -357,9 +357,9 @@ $p$**Tài Bạch phi Khoa → Tật Ách** — Tài cung thiên can hóa tinh di
 ($p$Tài Bạch$p$, $p$Tật Ách$p$, $p$ki$p$,
 $p$**Tài Bạch phi Kỵ → Tật Ách** — Tài cung thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Tật Ách. Vùng tiền tài nén trọng tâm cảm xúc về vùng vô thức và thân — chuyện tiền và sức khỏe bám chặt vào nhau, đề tài tài chính ám lên chính chiều thân và bóng tâm lý.
 
-**Cách đắc khí**: Tài tinh đào sâu vào Tật Ách, chủ thể ở lại lâu với câu hỏi "tiền và thân của tôi liên hệ thế nào", không lướt qua. Có khả năng làm việc sâu với khuôn mẫu thân-vốn truyền từ thuở nhỏ — bệnh sinh từ lo tiền, vận sinh từ stress thân; kỵ khí về vùng ẩn thành lực đào, bài học buông sâu nằm trong tương quan giữa dòng tài và phản ứng cơ thể.
+**Cách đắc khí**: Tài tinh đào sâu vào Tật Ách, chủ thể ở lại lâu với câu hỏi "tiền và thân của tôi liên hệ thế nào", không lướt qua. Có khả năng làm việc sâu với khuôn mẫu thân-vốn truyền từ thuở nhỏ — bệnh sinh từ lo tiền, vận sinh từ áp lực thân; kỵ khí về vùng ẩn thành lực đào, bài học buông sâu nằm trong tương quan giữa dòng tài và phản ứng cơ thể.
 
-**Cách lệch hướng**: Kỵ khí từ tài đè vào thân hóa thành stress tài chính ám vào thể chất — phòng vệ kiểu nén lo tiền vào dạ dày, vào giấc ngủ, vào mọi triệu chứng. Bản thể đeo theo nỗi sợ-thiếu-không-chữa-được, đồng nhất tự ngã với vai người-bệnh-do-lo-tiền; chấn thương về xứng đáng có nén kín thành phản ứng thân tự động, vùng đáng lẽ là cửa thiền hóa kho chứa lo vật chất.
+**Cách lệch hướng**: Kỵ khí từ tài đè vào thân hóa thành áp lực tài chính ám vào thể chất — phòng vệ kiểu nén lo tiền vào dạ dày, vào giấc ngủ, vào mọi triệu chứng. Bản thể đeo theo nỗi sợ-thiếu-không-chữa-được, đồng nhất tự ngã với vai người-bệnh-do-lo-tiền; chấn thương về xứng đáng có nén kín thành phản ứng thân tự động, vùng đáng lẽ là cửa thiền hóa kho chứa lo vật chất.
 
 **Tự xét**: kỵ khí từ tài đeo về vùng ẩn — chủ thể đang chữa lành dòng nghiệp tiền-thân, hay đang để nỗi lo tài chính sống thay mình trong cơ thể? Cái ai bên trong vẫn quan sát còn thấy mình ngoài cảm giác mệt vì tiền?$p$),
 
@@ -461,17 +461,17 @@ $p$**Tài Bạch phi Lộc → Phu Thê** — Tài cung thiên can hóa tinh di�
 
 **Cách đắc khí**: Tài tinh chảy về Phu Thê, chủ thể chu cấp người thân mật một cách tự nhiên không gồng — bao bữa, mua quà, gánh phần chi chung không tính. Vai người yêu có gốc tài, vốn quan hệ thân mật bồi đắp dài qua từng đợt rót dòng tài lành; lộc khí thấm vào vùng cộng hưởng đôi, tài-tình tương khí, tiền nuôi tình và tình nuôi cái dụng tài thành phẩm.
 
-**Cách lệch hướng**: Lộc khí từ tài đổ về thân mật hóa thành dùng tiền tỏ tình — phòng vệ kiểu mua sự yêu thương, neo bản thể vào vai người chu cấp được nhớ đến. Chủ thể chảy tiền cho partner liên tục mà chưa nhận được sự cộng hưởng tương xứng; vòng lặp cho-không-thâu trong tình, dòng tài thay lời nói thật, đối phương được dưỡng bằng vật chất nhưng thiếu mặt thật.
+**Cách lệch hướng**: Lộc khí từ tài đổ về thân mật hóa thành dùng tiền tỏ tình — phòng vệ kiểu mua sự yêu thương, neo bản thể vào vai người chu cấp được nhớ đến. Chủ thể chảy tiền cho bạn đời liên tục mà chưa nhận được sự cộng hưởng tương xứng; vòng lặp cho-không-thâu trong tình, dòng tài thay lời nói thật, đối phương được dưỡng bằng vật chất nhưng thiếu mặt thật.
 
-**Tự xét**: lộc khí tài chính chảy về vùng thân mật — chủ thể đang nuôi tình thật bằng dòng tài, hay đang dùng tiền thay sự có mặt? Phần cho partner này còn nguyên cốt cách, hay đã hóa cách mua chỗ trong lòng người yêu?$p$),
+**Tự xét**: lộc khí tài chính chảy về vùng thân mật — chủ thể đang nuôi tình thật bằng dòng tài, hay đang dùng tiền thay sự có mặt? Phần cho bạn đời này còn nguyên cốt cách, hay đã hóa cách mua chỗ trong lòng người yêu?$p$),
 
 -- 11.2 Tài Bạch phi Quyền → Phu Thê
 ($p$Tài Bạch$p$, $p$Phu Thê$p$, $p$quyen$p$,
 $p$**Tài Bạch phi Quyền → Phu Thê** — Tài cung thiên can hóa tinh diệu chủ Quyền, quyền khí nhập cung Phu Thê. Vùng tiền tài đẩy sức nắm về vùng thân mật — chủ thể dùng năng lực tài chính để định hình tương quan với vợ chồng và người yêu, tài thành đòn bẩy điều phối quan hệ một-một.
 
-**Cách đắc khí**: Tài tinh đặt khung cho Phu Thê, chủ thể chủ động trong dụng tài chung với partner — phân chia thu chi rõ phẩm, đầu tư cùng nhau có lý, đặt được giới hạn tài chính trong tình không khô. Vai người yêu có cốt vì có vốn tự chủ, đo cân giữa cho và đòi; quyền dụng tài trong tình thành lực dựng tương quan trưởng thành, không gánh hết cũng không bị gánh.
+**Cách đắc khí**: Tài tinh đặt khung cho Phu Thê, chủ thể chủ động trong dụng tài chung với bạn đời — phân chia thu chi rõ phẩm, đầu tư cùng nhau có lý, đặt được giới hạn tài chính trong tình không khô. Vai người yêu có cốt vì có vốn tự chủ, đo cân giữa cho và đòi; quyền dụng tài trong tình thành lực dựng tương quan trưởng thành, không gánh hết cũng không bị gánh.
 
-**Cách lệch hướng**: Quyền khí từ tài siết vào thân mật hóa thành chi phối partner bằng tiền — phòng vệ kiểu nắm túi để có tiếng nói trong tình, neo cái tôi vào vai người-quyết-định-vì-trả-tiền. Chủ thể không buông tay được với chi tiêu của vợ/chồng, vòng lặp kiểm tra-không-yên về cách partner dụng tiền; quan hệ một-một hóa hợp đồng tài chính căng, sức nắm thay tin cậy, tình trầm theo lực kiểm soát.
+**Cách lệch hướng**: Quyền khí từ tài siết vào thân mật hóa thành chi phối bạn đời bằng tiền — phòng vệ kiểu nắm túi để có tiếng nói trong tình, neo cái tôi vào vai người-quyết-định-vì-trả-tiền. Chủ thể không buông tay được với chi tiêu của vợ/chồng, vòng lặp kiểm tra-không-yên về cách bạn đời dụng tiền; quan hệ một-một hóa hợp đồng tài chính căng, sức nắm thay tin cậy, tình trầm theo lực kiểm soát.
 
 **Tự xét**: quyền khí từ tài phóng về vùng thân mật — chủ thể đang dựng tương quan trưởng thành qua tự chủ tài chính, hay đang dùng tiền làm dây dắt người yêu? Cái khung tài-tình này còn cho cả hai thở, hay đã hóa lực kéo ngầm?$p$),
 
@@ -479,21 +479,21 @@ $p$**Tài Bạch phi Quyền → Phu Thê** — Tài cung thiên can hóa tinh d
 ($p$Tài Bạch$p$, $p$Phu Thê$p$, $p$khoa$p$,
 $p$**Tài Bạch phi Khoa → Phu Thê** — Tài cung thiên can hóa tinh diệu chủ Khoa, khoa khí nhập cung Phu Thê. Vùng tiền tài tỏa sự hiển lộ về vùng thân mật — cách dụng tài trong tình có gu, danh "biết yêu có phẩm" lan qua kênh tinh tế của dòng tài.
 
-**Cách đắc khí**: Tài tinh hiển khí về Phu Thê, chủ thể có ngôn ngữ đẹp khi tiêu cho người yêu — chọn quà có gu, lên kế hoạch chung có thẩm mỹ, đầu tư cho ngày kỷ niệm có ý nghĩa. Vai người yêu có thanh, danh tới qua phẩm dụng tài trong tình; tin cậy thầm lặng từ phía partner vì cách chủ thể đo cân tiền-tình sạch, khoa khí lan vào quan hệ thành phẩm có ánh không phô.
+**Cách đắc khí**: Tài tinh hiển khí về Phu Thê, chủ thể có ngôn ngữ đẹp khi tiêu cho người yêu — chọn quà có gu, lên kế hoạch chung có thẩm mỹ, đầu tư cho ngày kỷ niệm có ý nghĩa. Vai người yêu có thanh, danh tới qua phẩm dụng tài trong tình; tin cậy thầm lặng từ phía bạn đời vì cách chủ thể đo cân tiền-tình sạch, khoa khí lan vào quan hệ thành phẩm có ánh không phô.
 
-**Cách lệch hướng**: Khoa khí từ tài treo lên thân mật hóa thành tình trình diễn qua dòng tài — phòng vệ kiểu đăng quà to, neo tự ngã vào hình ảnh người yêu hào phóng có gu. Bản thể đo phẩm tình bằng việc người ngoài thấy mình tặng gì, đồng nhất tự ngã với gu chi cho partner; tình hóa sàn diễn, dòng tài thay sự cộng hưởng thật, danh treo lên những món quà đẹp mà chỗ thật trống.
+**Cách lệch hướng**: Khoa khí từ tài treo lên thân mật hóa thành tình trình diễn qua dòng tài — phòng vệ kiểu đăng quà to, neo tự ngã vào hình ảnh người yêu hào phóng có gu. Bản thể đo phẩm tình bằng việc người ngoài thấy mình tặng gì, đồng nhất tự ngã với gu chi cho bạn đời; tình hóa sàn diễn, dòng tài thay sự cộng hưởng thật, danh treo lên những món quà đẹp mà chỗ thật trống.
 
-**Tự xét**: khoa khí từ tài phóng về vùng thân mật — chủ thể đang yêu có phẩm thật, hay đang dụng tài để giữ hình ảnh đẹp đôi với người ngoài? Cốt cách bản mệnh có còn nguyên khi không ai biết mình tặng gì cho partner?$p$),
+**Tự xét**: khoa khí từ tài phóng về vùng thân mật — chủ thể đang yêu có phẩm thật, hay đang dụng tài để giữ hình ảnh đẹp đôi với người ngoài? Cốt cách bản mệnh có còn nguyên khi không ai biết mình tặng gì cho bạn đời?$p$),
 
 -- 11.4 Tài Bạch phi Kỵ → Phu Thê
 ($p$Tài Bạch$p$, $p$Phu Thê$p$, $p$ki$p$,
 $p$**Tài Bạch phi Kỵ → Phu Thê** — Tài cung thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Phu Thê. Vùng tiền tài nén trọng tâm cảm xúc về vùng thân mật — chuyện tiền với vợ chồng và người yêu bám chặt thành nơi nặng nhất, đề tài tài chính ám lên chiều cộng hưởng một-một.
 
-**Cách đắc khí**: Tài tinh đào sâu vào Phu Thê, chủ thể ở lại lâu với chủ đề tiền trong tình, không né, không lướt, không giả vờ không đo. Có khả năng làm việc sâu với khuôn mẫu cho-nhận trong quan hệ thân mật, kiên trì với partner qua khúc tài khó; kỵ khí về vùng tình thành lực đào — bài học buông sâu nằm trong tương quan giữa dòng tài và người mình chia gối.
+**Cách đắc khí**: Tài tinh đào sâu vào Phu Thê, chủ thể ở lại lâu với chủ đề tiền trong tình, không né, không lướt, không giả vờ không đo. Có khả năng làm việc sâu với khuôn mẫu cho-nhận trong quan hệ thân mật, kiên trì với bạn đời qua khúc tài khó; kỵ khí về vùng tình thành lực đào — bài học buông sâu nằm trong tương quan giữa dòng tài và người mình chia gối.
 
-**Cách lệch hướng**: Kỵ khí từ tài đè vào thân mật hóa thành so đo tiền với partner — phòng vệ kiểu đếm từng khoản, neo bản thể vào tổn thương về việc bị thiệt trong tình. Chủ thể đeo theo nỗi cay đắng tài chính với người yêu cũ hoặc hiện tại, đồng nhất tự ngã với vai người-bị-chia-không-công-bằng; quan hệ một-một hóa chiến trường nội tâm về tiền âm ỉ, tình bị dòng tài kéo trầm.
+**Cách lệch hướng**: Kỵ khí từ tài đè vào thân mật hóa thành so đo tiền với bạn đời — phòng vệ kiểu đếm từng khoản, neo bản thể vào tổn thương về việc bị thiệt trong tình. Chủ thể đeo theo nỗi cay đắng tài chính với người yêu cũ hoặc hiện tại, đồng nhất tự ngã với vai người-bị-chia-không-công-bằng; quan hệ một-một hóa chiến trường nội tâm về tiền âm ỉ, tình bị dòng tài kéo trầm.
 
-**Tự xét**: kỵ khí từ tài đeo về vùng thân mật — chủ thể đang chữa lành dòng cho-nhận trong tình, hay đang ôm nỗi đau tiền với partner để khỏi mở lòng lại? Cái ai bên trong còn thấy được mình ngoài câu chuyện ai-trả-cho-ai-bao-nhiêu?$p$),
+**Tự xét**: kỵ khí từ tài đeo về vùng thân mật — chủ thể đang chữa lành dòng cho-nhận trong tình, hay đang ôm nỗi đau tiền với bạn đời để khỏi mở lòng lại? Cái ai bên trong còn thấy được mình ngoài câu chuyện ai-trả-cho-ai-bao-nhiêu?$p$),
 
 -- =====================================================================
 -- 12. Tài Bạch → Huynh Đệ
@@ -525,7 +525,7 @@ $p$**Tài Bạch phi Khoa → Huynh Đệ** — Tài cung thiên can hóa tinh d
 
 **Cách đắc khí**: Tài tinh hiển khí về Huynh Đệ, chủ thể có ngôn ngữ đẹp khi giúp anh em — chọn cách cho có gu, đầu tư chung với bạn cốt cán có thẩm mỹ, không phô không nhếch. Vai người ẩn lặng có gu trong vùng tình nghĩa, danh tới qua phẩm dụng tài với người cùng tầng; tin cậy thầm lặng vì cách chủ thể đo cân tiền-tình trong nhà sạch, khoa khí lan vào đồng đẳng gốc thành phẩm có ánh.
 
-**Cách lệch hướng**: Khoa khí từ tài treo lên đồng đẳng hóa thành dùng tiền để gây tiếng trong vòng tình nghĩa — phòng vệ kiểu trả bill cho anh em để được nhớ là người tử tế, neo tự ngã vào hình ảnh người-cho-trong-nhà-có-gu. Bản thể đo phẩm bằng việc anh em kể lại mình thế nào với người ngoài, đồng nhất tự ngã với gu hào phóng trong vùng gốc; tình nghĩa hóa sàn diễn nhỏ, dòng tài thay sự cộng cảm thật.
+**Cách lệch hướng**: Khoa khí từ tài treo lên đồng đẳng hóa thành dùng tiền để gây tiếng trong vòng tình nghĩa — phòng vệ kiểu trả hoá đơn cho anh em để được nhớ là người tử tế, neo tự ngã vào hình ảnh người-cho-trong-nhà-có-gu. Bản thể đo phẩm bằng việc anh em kể lại mình thế nào với người ngoài, đồng nhất tự ngã với gu hào phóng trong vùng gốc; tình nghĩa hóa sàn diễn nhỏ, dòng tài thay sự cộng cảm thật.
 
 **Tự xét**: khoa khí từ tài phóng về vùng đồng đẳng gốc — chủ thể đang có phẩm thật trong dụng tài với anh em, hay đang dụng tiền để giữ vai trong nhà? Cốt cách bản mệnh có còn nguyên khi không ai biết mình từng cho ai bao nhiêu trong vòng tình?$p$),
 

@@ -27,11 +27,11 @@ Tự xét: lộc khí từ mạng lưới đang dưỡng cốt cách bản mện
 
 -- 2. Nô Bộc → Phụ Mẫu (Lộc)
 ($p$Nô Bộc$p$, $p$Phụ Mẫu$p$, $p$loc$p$,
- $p$Nô Bộc thiên can hóa Lộc tinh, tinh diệu phi xuất nhập cung Phụ Mẫu — mạng dụng-lợi rót lộc khí về vùng quyền uy + dòng truyền dạy. Cộng đồng dẫn mentor, đối tác mở kênh chính thống, quý nhân giới thiệu thầy — kênh học vấn không qua huyết thống mà qua vòng vận hành.
+ $p$Nô Bộc thiên can hóa Lộc tinh, tinh diệu phi xuất nhập cung Phụ Mẫu — mạng dụng-lợi rót lộc khí về vùng quyền uy + dòng truyền dạy. Cộng đồng dẫn người dạy, đối tác mở kênh chính thống, quý nhân giới thiệu thầy — kênh học vấn không qua huyết thống mà qua vòng vận hành.
 
 Cách đắc khí: lộc khí từ mạng lưới mở cửa giấy tờ + bảo trợ — chủ thể gặp người dẫn dắt qua nhóm cùng hành, được kết nối với cấp trên có thiện ý qua vốn quan hệ. Bằng cấp, công nhận hình thức tới mượt qua tin cậy thầm lặng — đứng vai học trò có người đỡ ngoài huyết thống.
 
-Cách lệch hướng: lộc khí mạng lưới lan vào Phụ Mẫu nhưng kênh dẫn biến động, mentor đến rồi đi không neo. Phòng vệ kiểu sưu tập thầy: mượn nhiều lớp uy tín mà không tiêu hóa, lộc tới mà không tích thành nội lực, hình ảnh chính thống chảy qua không đọng.
+Cách lệch hướng: lộc khí mạng lưới lan vào Phụ Mẫu nhưng kênh dẫn biến động, người dạy đến rồi đi không neo. Phòng vệ kiểu sưu tập thầy: mượn nhiều lớp uy tín mà không tiêu hóa, lộc tới mà không tích thành nội lực, hình ảnh chính thống chảy qua không đọng.
 
 Tự xét: kênh chính thống mở qua mạng lưới đang nuôi gốc học vấn, hay chỉ là vai diễn được bảo chứng tạm thời? Cốt cách đang đứng trên nội lực hay trên giới thiệu?$p$),
 
@@ -89,7 +89,7 @@ Tự xét: dòng dịch chuyển được mạng mở đang dạy bản mệnh �
 ($p$Nô Bộc$p$, $p$Tật Ách$p$, $p$loc$p$,
  $p$Nô Bộc thiên can hóa Lộc tinh, tinh diệu phi xuất nhập cung Tật Ách — mạng dụng-lợi rót lộc khí về vùng vô thức + cơ thể + bóng tâm lý. Cộng đồng chữa lành, vòng cùng chiêm nghiệm, đồng nghiệp hiểu được đau riêng thành kênh thấm vào lưu vực dưới.
 
-Cách đắc khí: lộc khí từ mạng vào shadow tự nhiên — chủ thể có người để gọi khi yếu, được nâng đỡ trong khúc khó qua vốn quan hệ chọn lọc. Vai diễn người-có-vòng-an-toàn nhẹ tay, áp lực thân-tâm được giải qua kết nối không gồng; phòng vệ tự buông qua tin cậy thầm lặng tích dài.
+Cách đắc khí: lộc khí từ mạng vào mặt khuất tự nhiên — chủ thể có người để gọi khi yếu, được nâng đỡ trong khúc khó qua vốn quan hệ chọn lọc. Vai diễn người-có-vòng-an-toàn nhẹ tay, áp lực thân-tâm được giải qua kết nối không gồng; phòng vệ tự buông qua tin cậy thầm lặng tích dài.
 
 Cách lệch hướng: lộc khí mạng vào Tật nhưng dụng-lợi vốn biến động, chỗ dựa khi yếu cũng dao động theo. Phòng vệ kiểu mượn tổ chữa: cơn đau riêng đem vào nhóm rồi lan ra như chuyện chung, lộc chảy qua không tích thành nội lực tự lành; bóng nội tâm giải tạm rồi quay lại khi vòng đổi.
 
@@ -117,11 +117,11 @@ Tự xét: vùng nuôi dưỡng được mạng đỡ đang dưỡng cốt cách
 
 -- 11. Nô Bộc → Phu Thê (Lộc)
 ($p$Nô Bộc$p$, $p$Phu Thê$p$, $p$loc$p$,
- $p$Nô Bộc thiên can hóa Lộc tinh, tinh diệu phi xuất nhập cung Phu Thê — mạng dụng-lợi rót lộc khí về vùng thân mật. Bạn bè giới thiệu, cộng đồng kết nối, đối tác công việc thành kênh dẫn người yêu hoặc partner cam kết — quan hệ thân mật mở qua vòng vận hành.
+ $p$Nô Bộc thiên can hóa Lộc tinh, tinh diệu phi xuất nhập cung Phu Thê — mạng dụng-lợi rót lộc khí về vùng thân mật. Bạn bè giới thiệu, cộng đồng kết nối, đối tác công việc thành kênh dẫn người yêu hoặc bạn đời cam kết — quan hệ thân mật mở qua vòng vận hành.
 
-Cách đắc khí: lộc khí từ mạng dẫn người phù hợp tới — chủ thể gặp partner qua vòng đã có lọc, được đỡ đầu mềm bởi cộng đồng cùng giá trị. Vai diễn người-yêu-trong-vòng-có-bối-cảnh, thân mật mở qua tin cậy thầm lặng tích trước, phẩm chứ qua sức tìm — quan hệ neo trên gốc dụng-lợi đã chứng.
+Cách đắc khí: lộc khí từ mạng dẫn người phù hợp tới — chủ thể gặp bạn đời qua vòng đã có lọc, được đỡ đầu mềm bởi cộng đồng cùng giá trị. Vai diễn người-yêu-trong-vòng-có-bối-cảnh, thân mật mở qua tin cậy thầm lặng tích trước, phẩm chứ qua sức tìm — quan hệ neo trên gốc dụng-lợi đã chứng.
 
-Cách lệch hướng: lộc khí mạng vào Phu Thê nhưng nguồn dụng-lợi biến động, thân mật dễ trộn vào mạng tới mức ranh giới mờ. Phòng vệ kiểu yêu trong nhóm: partner đến từ vòng làm việc, vòng làm việc tan thì quan hệ cũng dao; cả nể trong vùng dụng lan sang vùng tình, không phân được kênh.
+Cách lệch hướng: lộc khí mạng vào Phu Thê nhưng nguồn dụng-lợi biến động, thân mật dễ trộn vào mạng tới mức ranh giới mờ. Phòng vệ kiểu yêu trong nhóm: bạn đời đến từ vòng làm việc, vòng làm việc tan thì quan hệ cũng dao; cả nể trong vùng dụng lan sang vùng tình, không phân được kênh.
 
 Tự xét: thân mật được mạng mở đang dưỡng cốt cách cộng hưởng riêng, hay chỉ là phần kéo dài của vòng dụng? Khi tách khỏi mạng chung, hai người còn đứng được như hai tần số riêng không?$p$),
 
@@ -155,7 +155,7 @@ Tự xét: khung mạng đang nắm có làm cốt cách bản mệnh sắc hơn
 
 Cách đắc khí: mạng vận hành dẫn cấu trúc kỷ luật — chủ thể vào hội ngành, được nhóm đẩy đi học chính quy, đối tác đặt tiêu chuẩn để chính mình nâng. Vai diễn người-có-vòng-yêu-cầu-cao bồi đắp uy, sức nắm từ tập thể dựng khung học vấn dài; lực điều phối ngoài giúp chủ thể đứng vai học trò có khung.
 
-Cách lệch hướng: mạng đặt khung lên Phụ Mẫu quá tay, chuẩn từ vòng nén thành áp lực giấy tờ. Phòng vệ kiểu chạy chuẩn nhóm: lấy bằng vì hội yêu cầu, theo mentor vì cả vòng theo, sức nắm từ tập thể thành tiếng cha mẹ thay thế — kỷ luật học vấn không từ gốc mà từ khung mượn.
+Cách lệch hướng: mạng đặt khung lên Phụ Mẫu quá tay, chuẩn từ vòng nén thành áp lực giấy tờ. Phòng vệ kiểu chạy chuẩn nhóm: lấy bằng vì hội yêu cầu, theo người dạy vì cả vòng theo, sức nắm từ tập thể thành tiếng cha mẹ thay thế — kỷ luật học vấn không từ gốc mà từ khung mượn.
 
 Tự xét: khung học vấn mạng đặt lên đang nuôi cốt cách tự học, hay đang là tiếng nhóm thay tiếng cha mẹ cũ? Bản mệnh đang theo chuẩn vì hiểu, hay vì sợ lệch nhóm?$p$),
 
@@ -211,13 +211,13 @@ Tự xét: khung mạng đặt lên dịch chuyển đang dạy bản mệnh v�
 
 -- 20. Nô Bộc → Tật Ách (Quyền)
 ($p$Nô Bộc$p$, $p$Tật Ách$p$, $p$quyen$p$,
- $p$Nô Bộc thiên can hóa Quyền tinh, tinh diệu phi xuất nhập cung Tật Ách — mạng dụng-lợi đặt khung lên vùng vô thức + cơ thể + bóng tâm lý. Cộng đồng chữa lành, vòng cùng quan sát nội tâm thành lực điều phối nhịp đối diện shadow.
+ $p$Nô Bộc thiên can hóa Quyền tinh, tinh diệu phi xuất nhập cung Tật Ách — mạng dụng-lợi đặt khung lên vùng vô thức + cơ thể + bóng tâm lý. Cộng đồng chữa lành, vòng cùng quan sát nội tâm thành lực điều phối nhịp đối diện mặt khuất.
 
 Cách đắc khí: mạng vận hành dựng kỷ luật cho việc nhìn vào trong — chủ thể có nhóm giữ nhịp ngồi với cảm xúc khó, đồng đẳng có chọn lọc đặt khung không né tránh. Vai diễn người-có-vòng-cùng-soi có cấu trúc, sức nắm tập thể giữ chủ thể không trôi khi áp lực dồn; bóng tâm lý có nơi để định hình.
 
-Cách lệch hướng: mạng đặt khung lên Tật Ách quá tay, vùng kín thành chỗ phải báo cáo cho nhóm. Phòng vệ kiểu chữa theo chuẩn vòng: cảm xúc riêng phải khớp ngôn ngữ tập thể, sức nắm tập thể nén vào shadow đến mức chủ thể không còn không gian riêng để đau; bóng nội tâm bị điều phối thành chỉ tiêu lành.
+Cách lệch hướng: mạng đặt khung lên Tật Ách quá tay, vùng kín thành chỗ phải báo cáo cho nhóm. Phòng vệ kiểu chữa theo chuẩn vòng: cảm xúc riêng phải khớp ngôn ngữ tập thể, sức nắm tập thể nén vào mặt khuất đến mức chủ thể không còn không gian riêng để đau; bóng nội tâm bị điều phối thành chỉ tiêu lành.
 
-Tự xét: khung mạng đặt lên vùng kín đang nâng đỡ chiều sâu, hay đang biến nỗi đau riêng thành dự án nhóm? Cốt cách đối diện shadow có còn là của bản mệnh?$p$),
+Tự xét: khung mạng đặt lên vùng kín đang nâng đỡ chiều sâu, hay đang biến nỗi đau riêng thành dự án nhóm? Cốt cách đối diện mặt khuất có còn là của bản mệnh?$p$),
 
 -- 21. Nô Bộc → Tài Bạch (Quyền)
 ($p$Nô Bộc$p$, $p$Tài Bạch$p$, $p$quyen$p$,
@@ -233,7 +233,7 @@ Tự xét: khung tài từ mạng đang nuôi cốt cách dụng tài riêng, ha
 ($p$Nô Bộc$p$, $p$Tử Tức$p$, $p$quyen$p$,
  $p$Nô Bộc thiên can hóa Quyền tinh, tinh diệu phi xuất nhập cung Tử Tức — mạng dụng-lợi đặt khung lên vùng kế thừa + nuôi dưỡng. Cộng đồng, đồng nghiệp, đối tác thành lực điều phối dự án, học trò, sản phẩm sinh ra — đứa con tinh thần có cấu trúc tập thể.
 
-Cách đắc khí: mạng vận hành dựng khung cho việc nuôi — chủ thể có team điều phối dự án, vòng cùng nghề đặt chuẩn cho học trò, sáng tạo được đồng đẳng có chọn lọc giữ nhịp. Vai diễn người-truyền-có-cộng-đồng-quản-trị có lực, sức nắm tập thể giúp đứa con tinh thần đứng vững qua giai đoạn sơ sinh.
+Cách đắc khí: mạng vận hành dựng khung cho việc nuôi — chủ thể có nhóm điều phối dự án, vòng cùng nghề đặt chuẩn cho học trò, sáng tạo được đồng đẳng có chọn lọc giữ nhịp. Vai diễn người-truyền-có-cộng-đồng-quản-trị có lực, sức nắm tập thể giúp đứa con tinh thần đứng vững qua giai đoạn sơ sinh.
 
 Cách lệch hướng: mạng đặt khung lên Tử quá tay, dự án thành sân chính trị nhóm — ai nắm hướng, ai chia phần. Phòng vệ kiểu cứng cha mẹ chéo: muốn điều phối học trò theo chuẩn vòng, sức nắm tập thể chiếm công khi sản phẩm thành; sáng tạo riêng nén dưới khung mạng đến mức đứa con tinh thần có nhiều cha mẹ mà không ai thật sự nuôi.
 
@@ -241,13 +241,13 @@ Tự xét: khung mạng đặt lên vùng nuôi đang giúp đứa con tinh th�
 
 -- 23. Nô Bộc → Phu Thê (Quyền)
 ($p$Nô Bộc$p$, $p$Phu Thê$p$, $p$quyen$p$,
- $p$Nô Bộc thiên can hóa Quyền tinh, tinh diệu phi xuất nhập cung Phu Thê — mạng dụng-lợi đặt khung lên vùng thân mật. Cộng đồng, vòng bạn, đối tác công việc thành lực định hình quan hệ partner — quan hệ thân mật vận hành theo khung tập thể.
+ $p$Nô Bộc thiên can hóa Quyền tinh, tinh diệu phi xuất nhập cung Phu Thê — mạng dụng-lợi đặt khung lên vùng thân mật. Cộng đồng, vòng bạn, đối tác công việc thành lực định hình quan hệ bạn đời — quan hệ thân mật vận hành theo khung tập thể.
 
-Cách đắc khí: mạng dựng cấu trúc cho thân mật — chủ thể có vòng giữ ranh giới quan hệ, đồng đẳng có chọn lọc đặt chuẩn lành cho cách yêu. Vai diễn người-yêu-trong-vòng-có-quy-chuẩn có lực rõ, sức nắm tập thể giữ partner không trôi khỏi giá trị chung; thân mật đắc khí qua khung mạng tích dài.
+Cách đắc khí: mạng dựng cấu trúc cho thân mật — chủ thể có vòng giữ ranh giới quan hệ, đồng đẳng có chọn lọc đặt chuẩn lành cho cách yêu. Vai diễn người-yêu-trong-vòng-có-quy-chuẩn có lực rõ, sức nắm tập thể giữ bạn đời không trôi khỏi giá trị chung; thân mật đắc khí qua khung mạng tích dài.
 
-Cách lệch hướng: mạng đặt khung lên Phu Thê quá tay, quan hệ thân mật thành chủ đề tập thể bàn. Phòng vệ kiểu yêu theo chuẩn vòng: partner phải khớp tiếng nhóm, sức nắm tập thể nén lên cộng hưởng riêng; cả nể trong vùng dụng lan vào vùng tình đến mức hai người không còn không gian chỉ-có-hai-tần-số.
+Cách lệch hướng: mạng đặt khung lên Phu Thê quá tay, quan hệ thân mật thành chủ đề tập thể bàn. Phòng vệ kiểu yêu theo chuẩn vòng: bạn đời phải khớp tiếng nhóm, sức nắm tập thể nén lên cộng hưởng riêng; cả nể trong vùng dụng lan vào vùng tình đến mức hai người không còn không gian chỉ-có-hai-tần-số.
 
-Tự xét: khung mạng đặt lên thân mật đang giúp quan hệ vững, hay đang biến partner thành phần phải khớp với vòng? Khi tách khỏi nhóm chung, hai tần số có còn cộng hưởng riêng?$p$),
+Tự xét: khung mạng đặt lên thân mật đang giúp quan hệ vững, hay đang biến bạn đời thành phần phải khớp với vòng? Khi tách khỏi nhóm chung, hai tần số có còn cộng hưởng riêng?$p$),
 
 -- 24. Nô Bộc → Huynh Đệ (Quyền)
 ($p$Nô Bộc$p$, $p$Huynh Đệ$p$, $p$quyen$p$,
@@ -275,11 +275,11 @@ Tự xét: danh từ mạng rọi lên có giúp cốt cách bản mệnh sáng 
 
 -- 26. Nô Bộc → Phụ Mẫu (Khoa)
 ($p$Nô Bộc$p$, $p$Phụ Mẫu$p$, $p$khoa$p$,
- $p$Nô Bộc thiên can hóa Khoa tinh, tinh diệu phi xuất nhập cung Phụ Mẫu — mạng dụng-lợi rọi danh lên vùng quyền uy + dòng truyền dạy. Cộng đồng nghề, hội nhóm chính thức, mentor đến qua vòng thành kênh tỏa hình ảnh học vấn cho chủ thể.
+ $p$Nô Bộc thiên can hóa Khoa tinh, tinh diệu phi xuất nhập cung Phụ Mẫu — mạng dụng-lợi rọi danh lên vùng quyền uy + dòng truyền dạy. Cộng đồng nghề, hội nhóm chính thức, người dạy đến qua vòng thành kênh tỏa hình ảnh học vấn cho chủ thể.
 
-Cách đắc khí: mạng vận hành dẫn danh chính thống — chủ thể được giới thiệu vào hội ngành có tiếng, mentor uy tín nhận qua kết nối, bằng cấp được bảo chứng qua vòng. Vai diễn người-có-vốn-tri-thức-được-cộng-đồng-công-nhận có ánh nhẹ mà bền, hình ảnh học vấn tỏa qua tin cậy thầm lặng tích dài.
+Cách đắc khí: mạng vận hành dẫn danh chính thống — chủ thể được giới thiệu vào hội ngành có tiếng, người dạy uy tín nhận qua kết nối, bằng cấp được bảo chứng qua vòng. Vai diễn người-có-vốn-tri-thức-được-cộng-đồng-công-nhận có ánh nhẹ mà bền, hình ảnh học vấn tỏa qua tin cậy thầm lặng tích dài.
 
-Cách lệch hướng: danh từ mạng rọi lên Phụ Mẫu quá dày, hình ảnh học vấn neo vào tiếng vòng. Phòng vệ kiểu mượn uy hội: kể tên mentor để nâng vai, núp sau hội ngành có tiếng mà thiếu thực chất bên trong; danh chính thống thấm qua vòng nhưng cốt học không neo, được khen mà bên trong rỗng.
+Cách lệch hướng: danh từ mạng rọi lên Phụ Mẫu quá dày, hình ảnh học vấn neo vào tiếng vòng. Phòng vệ kiểu mượn uy hội: kể tên người dạy để nâng vai, núp sau hội ngành có tiếng mà thiếu thực chất bên trong; danh chính thống thấm qua vòng nhưng cốt học không neo, được khen mà bên trong rỗng.
 
 Tự xét: danh học vấn từ mạng đang nuôi nội lực, hay đang là cái uy mượn được? Khi vòng không bảo chứng, cốt tri thức của bản mệnh có đứng riêng được không?$p$),
 
@@ -301,7 +301,7 @@ Cách đắc khí: mạng vận hành tỏa danh cho không gian — chủ thể
 
 Cách lệch hướng: danh từ mạng rọi lên Điền quá dày, không gian thành sàn diễn. Phòng vệ kiểu nhà-cho-vòng-xem: décor vì khách đến, sửa nhà vì hội bàn, lãnh địa hiển lộ thành thương hiệu cá nhân; lo hình ảnh không gian đến mức kho riêng không còn nơi để chủ thể ngồi yên — danh thấm vào tường, không vào người ở.
 
-Tự xét: danh không gian từ mạng đang nuôi cốt cách chủ địa, hay đang biến nhà thành showroom? Khi không có vòng đến, không gian còn là chỗ thuộc về bản mệnh không?$p$),
+Tự xét: danh không gian từ mạng đang nuôi cốt cách chủ địa, hay đang biến nhà thành phòng trưng bày? Khi không có vòng đến, không gian còn là chỗ thuộc về bản mệnh không?$p$),
 
 -- 29. Nô Bộc → Quan Lộc (Khoa)
 ($p$Nô Bộc$p$, $p$Quan Lộc$p$, $p$khoa$p$,
@@ -335,13 +335,13 @@ Tự xét: danh trên đường đi từ mạng đang nuôi cốt cách dịch c
 
 -- 32. Nô Bộc → Tật Ách (Khoa)
 ($p$Nô Bộc$p$, $p$Tật Ách$p$, $p$khoa$p$,
- $p$Nô Bộc thiên can hóa Khoa tinh, tinh diệu phi xuất nhập cung Tật Ách — mạng dụng-lợi rọi danh lên vùng vô thức + cơ thể + bóng tâm lý. Cộng đồng chữa lành, vòng cùng quan sát nội tâm thành kênh hiển lộ chiều sâu shadow chủ thể.
+ $p$Nô Bộc thiên can hóa Khoa tinh, tinh diệu phi xuất nhập cung Tật Ách — mạng dụng-lợi rọi danh lên vùng vô thức + cơ thể + bóng tâm lý. Cộng đồng chữa lành, vòng cùng quan sát nội tâm thành kênh hiển lộ chiều sâu mặt khuất chủ thể.
 
-Cách đắc khí: mạng vận hành tỏa danh cho việc đối diện vùng kín — chủ thể được công nhận trong vòng vì dám nhìn vào trong, hình ảnh người-có-chiều-sâu-tâm-lý nhẹ tay. Vai diễn người-chữa-lành-có-cộng-đồng-công-nhận có ánh bền, bóng nội tâm có nơi hiển qua đồng đẳng có chọn lọc — đối diện shadow qua phẩm chứ qua phô.
+Cách đắc khí: mạng vận hành tỏa danh cho việc đối diện vùng kín — chủ thể được công nhận trong vòng vì dám nhìn vào trong, hình ảnh người-có-chiều-sâu-tâm-lý nhẹ tay. Vai diễn người-chữa-lành-có-cộng-đồng-công-nhận có ánh bền, bóng nội tâm có nơi hiển qua đồng đẳng có chọn lọc — đối diện mặt khuất qua phẩm chứ qua phô.
 
-Cách lệch hướng: danh từ mạng rọi lên Tật Ách quá dày, nỗi đau thành lớp danh. Phòng vệ kiểu trình diễn vết thương: kể trauma cho vòng nghe để được công nhận, dùng nỗi đau riêng làm chất liệu hình ảnh; chấn thương về xứng đáng nén lại trong vùng Tật, mượn việc "đã đi qua đau" thành thương hiệu — bóng nội tâm hiển ra, nhưng không lành thật.
+Cách lệch hướng: danh từ mạng rọi lên Tật Ách quá dày, nỗi đau thành lớp danh. Phòng vệ kiểu trình diễn vết thương: kể sang chấn cho vòng nghe để được công nhận, dùng nỗi đau riêng làm chất liệu hình ảnh; chấn thương về xứng đáng nén lại trong vùng Tật, mượn việc "đã đi qua đau" thành thương hiệu — bóng nội tâm hiển ra, nhưng không lành thật.
 
-Tự xét: danh chiều sâu từ mạng đang nuôi việc lành thật, hay đang biến shadow thành câu chuyện kể? Khi không ai nghe, nỗi đau riêng có còn được ngồi cùng?$p$),
+Tự xét: danh chiều sâu từ mạng đang nuôi việc lành thật, hay đang biến mặt khuất thành câu chuyện kể? Khi không ai nghe, nỗi đau riêng có còn được ngồi cùng?$p$),
 
 -- 33. Nô Bộc → Tài Bạch (Khoa)
 ($p$Nô Bộc$p$, $p$Tài Bạch$p$, $p$khoa$p$,
@@ -365,9 +365,9 @@ Tự xét: danh kế thừa từ mạng đang nuôi cốt cách truyền thật,
 
 -- 35. Nô Bộc → Phu Thê (Khoa)
 ($p$Nô Bộc$p$, $p$Phu Thê$p$, $p$khoa$p$,
- $p$Nô Bộc thiên can hóa Khoa tinh, tinh diệu phi xuất nhập cung Phu Thê — mạng dụng-lợi rọi danh lên vùng thân mật. Cộng đồng, vòng bạn, đối tác công việc thành kênh hiển lộ quan hệ partner — thân mật được biết đến qua vòng.
+ $p$Nô Bộc thiên can hóa Khoa tinh, tinh diệu phi xuất nhập cung Phu Thê — mạng dụng-lợi rọi danh lên vùng thân mật. Cộng đồng, vòng bạn, đối tác công việc thành kênh hiển lộ quan hệ bạn đời — thân mật được biết đến qua vòng.
 
-Cách đắc khí: mạng vận hành tỏa danh cho cộng hưởng — chủ thể có quan hệ được vòng đón nhận lành, partner được công nhận qua tin cậy thầm lặng tích dài. Vai diễn cặp đôi-có-uy-trong-vòng nhẹ tay, thân mật hiển qua phẩm — danh tới mà không cầu, hai tần số được nhìn như hai tần số chứ không như cặp diễn.
+Cách đắc khí: mạng vận hành tỏa danh cho cộng hưởng — chủ thể có quan hệ được vòng đón nhận lành, bạn đời được công nhận qua tin cậy thầm lặng tích dài. Vai diễn cặp đôi-có-uy-trong-vòng nhẹ tay, thân mật hiển qua phẩm — danh tới mà không cầu, hai tần số được nhìn như hai tần số chứ không như cặp diễn.
 
 Cách lệch hướng: danh từ mạng rọi lên Phu Thê quá dày, quan hệ thành sàn trình. Phòng vệ kiểu yêu cho vòng xem: đăng ảnh chung cho hội bàn, giữ hình ảnh cặp đôi-mẫu-mực trước vòng mà ở riêng đã rạn; lo thể diện quan hệ đến mức cộng hưởng thật bị thay bằng vai cặp — thân mật hiển ra, nhưng phần ở-một-mình-với-nhau rỗng.
 
@@ -379,7 +379,7 @@ Tự xét: danh quan hệ từ mạng đang nuôi cộng hưởng riêng, hay đ
 
 Cách đắc khí: mạng vận hành tỏa danh cho gốc cảm xúc — chủ thể có hình ảnh người-bạn-trung-thực qua vốn quan hệ tích, anh em được công nhận lành qua tin cậy thầm lặng. Vai diễn người-đồng-đẳng-có-uy nhẹ tay, tình nghĩa hiển lộ qua phẩm; chỗ dựa nguyên thủy được nhìn như chính nó, danh thấm chứ không phô.
 
-Cách lệch hướng: danh từ mạng rọi lên Huynh quá dày, tình nghĩa thành câu chuyện trình bày. Phòng vệ kiểu khoe bạn cốt: kể chuyện anh em để nâng hình ảnh, đăng tình bạn cho vòng dụng xem; vốn quan hệ vận hành lấn vào kênh tình đến mức gốc cảm xúc thành chất liệu social — chỗ dựa kín hiển ra, mất phần thầm lặng đáng giữ.
+Cách lệch hướng: danh từ mạng rọi lên Huynh quá dày, tình nghĩa thành câu chuyện trình bày. Phòng vệ kiểu khoe bạn cốt: kể chuyện anh em để nâng hình ảnh, đăng tình bạn cho vòng dụng xem; vốn quan hệ vận hành lấn vào kênh tình đến mức gốc cảm xúc thành chất liệu xã hội — chỗ dựa kín hiển ra, mất phần thầm lặng đáng giữ.
 
 Tự xét: danh tình nghĩa từ mạng đang nuôi gốc thật, hay đang biến anh em thành nhân vật trong câu chuyện về mình? Khi không kể, tình còn nguyên không?$p$),
 
@@ -399,11 +399,11 @@ Tự xét: trọng lượng từ mạng đang nuôi chiều sâu bản mệnh, h
 
 -- 38. Nô Bộc → Phụ Mẫu (Kỵ)
 ($p$Nô Bộc$p$, $p$Phụ Mẫu$p$, $p$ki$p$,
- $p$Nô Bộc thiên can hóa Kỵ tinh, tinh diệu phi xuất nhập cung Phụ Mẫu — mạng dụng-lợi nén trọng lượng về vùng quyền uy + dòng truyền dạy. Mâu thuẫn với cấp trên (vận hành), đối tác có chức, mentor đến qua vòng thành sức nặng đeo bám.
+ $p$Nô Bộc thiên can hóa Kỵ tinh, tinh diệu phi xuất nhập cung Phụ Mẫu — mạng dụng-lợi nén trọng lượng về vùng quyền uy + dòng truyền dạy. Mâu thuẫn với cấp trên (vận hành), đối tác có chức, người dạy đến qua vòng thành sức nặng đeo bám.
 
-Cách đắc khí: mạng vận hành neo việc học vào chiều sâu — chủ thể không bỏ giữa chừng quan hệ với mentor, kiên trì với cấp trên qua khúc khó, gắn với hội ngành dài hơi. Vai diễn học trò-không-bỏ-cuộc có chiều dày, trọng lượng từ vòng giúp chủ thể neo việc hấp thụ tri thức; quan hệ thẩm quyền (qua mạng) bồi đắp qua kiên trì.
+Cách đắc khí: mạng vận hành neo việc học vào chiều sâu — chủ thể không bỏ giữa chừng quan hệ với người dạy, kiên trì với cấp trên qua khúc khó, gắn với hội ngành dài hơi. Vai diễn học trò-không-bỏ-cuộc có chiều dày, trọng lượng từ vòng giúp chủ thể neo việc hấp thụ tri thức; quan hệ thẩm quyền (qua mạng) bồi đắp qua kiên trì.
 
-Cách lệch hướng: trọng lượng từ mạng đè lên Phụ Mẫu quá nặng, mâu thuẫn cấp trên (vận hành) hóa ám ảnh. Phòng vệ kiểu vòng lặp với thẩm quyền: ai chiếm công, ai không công nhận, mentor nào không nghe — chuyện cũ kéo dài thành lo về uy quyền chung; trauma sớm với cha mẹ tái diễn qua người trên trong vòng dụng, chuyện học bị nén dưới nỗi sợ không được công nhận.
+Cách lệch hướng: trọng lượng từ mạng đè lên Phụ Mẫu quá nặng, mâu thuẫn cấp trên (vận hành) hóa ám ảnh. Phòng vệ kiểu vòng lặp với thẩm quyền: ai chiếm công, ai không công nhận, người dạy nào không nghe — chuyện cũ kéo dài thành lo về uy quyền chung; sang chấn sớm với cha mẹ tái diễn qua người trên trong vòng dụng, chuyện học bị nén dưới nỗi sợ không được công nhận.
 
 Tự xét: trọng lượng quan hệ thẩm quyền (qua vòng) đang nuôi chiều sâu học vấn, hay đang là vòng lặp tổn thương cũ tái diễn? Cốt cách học có còn rời được tiếng người trên không?$p$),
 
@@ -461,9 +461,9 @@ Tự xét: trọng lượng vòng đang giúp dịch chuyển có chiều sâu, 
 ($p$Nô Bộc$p$, $p$Tật Ách$p$, $p$ki$p$,
  $p$Nô Bộc thiên can hóa Kỵ tinh, tinh diệu phi xuất nhập cung Tật Ách — mạng dụng-lợi nén trọng lượng về vùng vô thức + cơ thể + bóng tâm lý. Đây là kênh "thân-tâm phản ứng với phản bội" cổ điển: chuyện vòng đè vào lưu vực dưới, cơ thể gánh trọng lượng quan hệ.
 
-Cách đắc khí: mạng vận hành neo vùng kín vào chiều sâu — chủ thể có vòng đồng hành qua khúc tâm lý khó, kiên trì đối diện shadow cùng cộng đồng chữa lành. Vai diễn người-không-một-mình-với-bóng có chiều dày, trọng lượng cảm xúc với vòng giúp chủ thể không né shadow; bài học nội tâm có nơi để gồng chung.
+Cách đắc khí: mạng vận hành neo vùng kín vào chiều sâu — chủ thể có vòng đồng hành qua khúc tâm lý khó, kiên trì đối diện mặt khuất cùng cộng đồng chữa lành. Vai diễn người-không-một-mình-với-bóng có chiều dày, trọng lượng cảm xúc với vòng giúp chủ thể không né mặt khuất; bài học nội tâm có nơi để gồng chung.
 
-Cách lệch hướng: trọng lượng từ mạng đè lên Tật Ách quá nặng, chuyện vòng hóa triệu chứng thân. Phòng vệ kiểu cơ thể gánh quan hệ: mất ngủ vì chuyện nhóm, đau dạ dày khi nghĩ đến phản bội, vòng lặp shadow xoay quanh người trong vòng; trauma sớm về bị bỏ rơi tái diễn qua mỗi lần ai đó rời nhóm — cơ thể nói thay phần không gọi tên được.
+Cách lệch hướng: trọng lượng từ mạng đè lên Tật Ách quá nặng, chuyện vòng hóa triệu chứng thân. Phòng vệ kiểu cơ thể gánh quan hệ: mất ngủ vì chuyện nhóm, đau dạ dày khi nghĩ đến phản bội, vòng lặp mặt khuất xoay quanh người trong vòng; sang chấn sớm về bị bỏ rơi tái diễn qua mỗi lần ai đó rời nhóm — cơ thể nói thay phần không gọi tên được.
 
 Tự xét: trọng lượng quan hệ trong cơ thể đang dạy điều gì về cách bản mệnh chọn vòng? Khi cơ thể đau vì nhóm, ai bên trong vẫn quan sát được khoảng cách giữa mình và chuyện người?$p$),
 
@@ -483,7 +483,7 @@ Tự xét: trọng lượng vòng trên dòng tiền đang nuôi chiều sâu ca
 
 Cách đắc khí: mạng vận hành neo vùng nuôi vào chiều sâu — chủ thể không bỏ học trò qua khúc khó, kiên trì với đối tác trong dự án dài hơi, gắn bó với sản phẩm qua giai đoạn vắng đồng đội. Vai diễn người-cha-mẹ-tinh-thần-không-bỏ có chiều dày, trọng lượng giúp đứa con tinh thần có cha mẹ neo dù vòng dao động.
 
-Cách lệch hướng: trọng lượng từ mạng đè lên Tử quá nặng, dự án thành chiến trường. Phòng vệ kiểu kiểm tra-không-yên với cộng sự: ai chiếm công sản phẩm, ai bỏ team, ai không công nhận phần mình; chấn thương về xứng đáng nén vào đứa con tinh thần — sản phẩm hóa nỗi đau, sáng tạo bị nén bởi vòng lặp lo phản bội. Vùng nuôi đáng lẽ là chỗ truyền hóa nỗi lo không gọi tên.
+Cách lệch hướng: trọng lượng từ mạng đè lên Tử quá nặng, dự án thành chiến trường. Phòng vệ kiểu kiểm tra-không-yên với cộng sự: ai chiếm công sản phẩm, ai bỏ nhóm, ai không công nhận phần mình; chấn thương về xứng đáng nén vào đứa con tinh thần — sản phẩm hóa nỗi đau, sáng tạo bị nén bởi vòng lặp lo phản bội. Vùng nuôi đáng lẽ là chỗ truyền hóa nỗi lo không gọi tên.
 
 Tự xét: trọng lượng cộng sự đang nuôi chiều sâu cha mẹ tinh thần, hay đang biến đứa con thành cuộc tranh phần? Khi tách khỏi vòng phản bội, sáng tạo có còn nguyên không?$p$),
 
@@ -491,9 +491,9 @@ Tự xét: trọng lượng cộng sự đang nuôi chiều sâu cha mẹ tinh t
 ($p$Nô Bộc$p$, $p$Phu Thê$p$, $p$ki$p$,
  $p$Nô Bộc thiên can hóa Kỵ tinh, tinh diệu phi xuất nhập cung Phu Thê — mạng dụng-lợi nén trọng lượng về vùng thân mật. Đây là kênh "vòng quanh ảnh hưởng quan hệ" cổ điển: bạn bè xen vào, đối tác công việc thành tam giác, cộng đồng bàn chuyện riêng — sức nặng từ vòng đè lên cộng hưởng.
 
-Cách đắc khí: mạng vận hành neo thân mật vào chiều sâu — chủ thể có vòng giữ ranh giới quan hệ qua khúc khó, kiên trì với partner qua giai đoạn vòng dao động. Vai diễn cặp đôi-không-bỏ-cuộc-vì-chuyện-vòng có chiều dày, trọng lượng cảm xúc với vòng giúp partner thử thách sự bền của hai người — quan hệ neo qua phẩm "không buông khi vòng phá".
+Cách đắc khí: mạng vận hành neo thân mật vào chiều sâu — chủ thể có vòng giữ ranh giới quan hệ qua khúc khó, kiên trì với bạn đời qua giai đoạn vòng dao động. Vai diễn cặp đôi-không-bỏ-cuộc-vì-chuyện-vòng có chiều dày, trọng lượng cảm xúc với vòng giúp bạn đời thử thách sự bền của hai người — quan hệ neo qua phẩm "không buông khi vòng phá".
 
-Cách lệch hướng: trọng lượng từ mạng đè lên Phu Thê quá nặng, thân mật bị vòng chiếm. Phòng vệ kiểu vòng lặp tam giác: bạn bè ý kiến chuyện riêng, đối tác công việc xen tình cảm, vòng dụng-lợi cũ phá quan hệ mới; cả nể trong vùng dụng không cho hai người đứng riêng — chấn thương cũ về bị bỏ tái diễn qua việc partner phải chia với vòng.
+Cách lệch hướng: trọng lượng từ mạng đè lên Phu Thê quá nặng, thân mật bị vòng chiếm. Phòng vệ kiểu vòng lặp tam giác: bạn bè ý kiến chuyện riêng, đối tác công việc xen tình cảm, vòng dụng-lợi cũ phá quan hệ mới; cả nể trong vùng dụng không cho hai người đứng riêng — chấn thương cũ về bị bỏ tái diễn qua việc bạn đời phải chia với vòng.
 
 Tự xét: trọng lượng vòng đang nuôi chiều sâu cộng hưởng, hay đang biến quan hệ thành vùng phải xử lý chuyện người ngoài? Khi tách khỏi tiếng vòng, hai tần số có không gian riêng để cộng hưởng không?$p$),
 

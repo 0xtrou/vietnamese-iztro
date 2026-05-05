@@ -20,7 +20,7 @@ Cách lệch hướng: khí lan mà không tích, lộc tinh chảy ra rồi tan
 Tự xét: cốt cách bản mệnh đang nhận lộc khí từ đất, hay đang mượn đất để khỏi đối diện chính mình? Khi rời nơi chốn, ai bên trong vẫn quan sát?$p$),
 
 -- 2. Điền Trạch phi Lộc → Phụ Mẫu
-($p$Điền Trạch$p$, $p$Phụ Mẫu$p$, $p$loc$p$, $p$Điền Trạch phi Lộc → Phụ Mẫu — Điền can hóa tinh diệu chủ Lộc, lộc khí từ kho và không gian sống thấm về vùng cha mẹ-mentor. Tổ ấm và lãnh địa làm nền cho dòng nuôi dưỡng từ trên xuống — nhà là nơi quyền uy và gốc dòng họ tụ lại, lộc khí đi qua mái che chứ không qua chữ.
+($p$Điền Trạch$p$, $p$Phụ Mẫu$p$, $p$loc$p$, $p$Điền Trạch phi Lộc → Phụ Mẫu — Điền can hóa tinh diệu chủ Lộc, lộc khí từ kho và không gian sống thấm về vùng cha mẹ-người dạy. Tổ ấm và lãnh địa làm nền cho dòng nuôi dưỡng từ trên xuống — nhà là nơi quyền uy và gốc dòng họ tụ lại, lộc khí đi qua mái che chứ không qua chữ.
 
 Cách đắc khí: Điền-Phụ tương khí, kho gia đạo nuôi dưỡng quan hệ với cha mẹ và bậc dạy bảo, lộc đến qua chính nơi chung sống. Người mang đứng ở vai con-cháu có chốn để báo hiếu, tin cậy thầm lặng giữa các thế hệ; bằng cấp giấy tờ và di sản gia tộc lưu chuyển trong vùng địa lý mình giữ. Cho-nhận tự nhiên qua nếp nhà.
 
@@ -132,7 +132,7 @@ Cách lệch hướng: sức nắm thành cứng — bản nhân áp đặt cố
 Tự xét: bản mệnh đang được không gian định khung lành, hay đang lấy quyền trên đất để khỏi đối diện phần chưa định bên trong? Khi mất kho, ai vẫn còn nguyên đó để quan sát?$p$),
 
 -- 14. Điền Trạch phi Quyền → Phụ Mẫu
-($p$Điền Trạch$p$, $p$Phụ Mẫu$p$, $p$quyen$p$, $p$Điền Trạch phi Quyền → Phụ Mẫu — Điền can hóa tinh diệu chủ Quyền, sức nắm từ vùng lãnh địa định hình quan hệ với bậc trên. Nhà cửa và kho gia đạo làm sân cho vai cha-mẹ, mentor, cấp trên; quyền đi qua nếp đất, qua chỗ ngồi mâm, qua quyền sở hữu trong dòng họ.
+($p$Điền Trạch$p$, $p$Phụ Mẫu$p$, $p$quyen$p$, $p$Điền Trạch phi Quyền → Phụ Mẫu — Điền can hóa tinh diệu chủ Quyền, sức nắm từ vùng lãnh địa định hình quan hệ với bậc trên. Nhà cửa và kho gia đạo làm sân cho vai cha-mẹ, người dạy, cấp trên; quyền đi qua nếp đất, qua chỗ ngồi mâm, qua quyền sở hữu trong dòng họ.
 
 Cách đắc khí: Điền-Phụ tương khí, kho địa lý cho người mang lực điều phối trong quan hệ thế hệ. Người mang dựng nếp nhà có khung, có quy tắc tôn ti rõ ràng; vai con-cháu có tiếng nói trên đất chung. Vốn quan hệ bồi đắp qua quyền giữ tổ — giấy tờ, di sản, sổ đỏ là kênh đối thoại với bậc trên. Quyền có lực, không phô.
 
@@ -244,9 +244,9 @@ Cách lệch hướng: danh khí thành dòng riêng — bản nhân lấy khôn
 Tự xét: thanh danh bản mệnh đang được không gian đỡ lành, hay đang mượn địa thế để khỏi đối diện phần thật bên trong? Ai vẫn còn nguyên đó khi không có khách nào nhìn?$p$),
 
 -- 26. Điền Trạch phi Khoa → Phụ Mẫu
-($p$Điền Trạch$p$, $p$Phụ Mẫu$p$, $p$khoa$p$, $p$Điền Trạch phi Khoa → Phụ Mẫu — Điền can hóa tinh diệu chủ Khoa, danh khí từ vùng lãnh địa hiển lộ về vùng cha mẹ-mentor. Nhà cửa và kho gia đạo làm cho dòng họ và bậc trên có tên có tiếng — đất tổ đẹp ra, nếp nhà được công nhận, di sản hữu hình được xã hội nhìn thấy.
+($p$Điền Trạch$p$, $p$Phụ Mẫu$p$, $p$khoa$p$, $p$Điền Trạch phi Khoa → Phụ Mẫu — Điền can hóa tinh diệu chủ Khoa, danh khí từ vùng lãnh địa hiển lộ về vùng cha mẹ-người dạy. Nhà cửa và kho gia đạo làm cho dòng họ và bậc trên có tên có tiếng — đất tổ đẹp ra, nếp nhà được công nhận, di sản hữu hình được xã hội nhìn thấy.
 
-Cách đắc khí: Điền-Phụ tương khí, kho địa lý cho dòng họ thanh danh sạch. Người mang giữ nếp đất, sửa nhà tổ, làm cho cha mẹ và mentor được công nhận qua chính chỗ mình ở. Vai người con-cháu có gu giữ gốc, tin cậy thầm trong dòng họ vì có chứng tích vật chất; khoa khí thấm qua kiến trúc rồi tỏa ra danh tiếng thế hệ trên.
+Cách đắc khí: Điền-Phụ tương khí, kho địa lý cho dòng họ thanh danh sạch. Người mang giữ nếp đất, sửa nhà tổ, làm cho cha mẹ và người dạy được công nhận qua chính chỗ mình ở. Vai người con-cháu có gu giữ gốc, tin cậy thầm trong dòng họ vì có chứng tích vật chất; khoa khí thấm qua kiến trúc rồi tỏa ra danh tiếng thế hệ trên.
 
 Cách lệch hướng: danh khí thành áp lực thể diện — bản nhân lo nhà tổ phải sang để cha mẹ không xấu hổ, neo tự ngã vào vai con dựng mặt cho dòng họ. Phòng vệ kiểu phải có cơ ngơi xứng với gia tộc; chấn thương về xứng đáng trước bậc trên nén lại trong tường gạch. Khoa khí lo sống vì mắt người trong họ tộc, kho thành sân khấu hiếu.
 
@@ -358,11 +358,11 @@ Tự xét: bản mệnh đang gắn bó lành với đất, hay đang đồng nh
 -- 38. Điền Trạch phi Kỵ → Phụ Mẫu
 ($p$Điền Trạch$p$, $p$Phụ Mẫu$p$, $p$ki$p$, $p$Điền Trạch phi Kỵ → Phụ Mẫu — Điền can hóa tinh diệu chủ Kỵ, sức nén từ vùng lãnh địa neo vào vùng cha mẹ-bậc trên. Nhà cửa và kho gia đạo trở thành nơi đọng trọng lượng cảm xúc với dòng họ — đất tổ có sức kéo về, di sản và quyền uy gia tộc thành dây neo sâu, không tách được.
 
-Cách đắc khí: Điền-Phụ tương khí, kho địa lý cho người mang chiều sâu kiên trì trong quan hệ thế hệ. Người mang gánh nếp nhà tổ qua khúc khó, ở lại với cha mẹ và mentor lâu dài; di sản gia tộc được giữ qua nhiều năm không bỏ. Vai người con-cháu có lòng bền, vốn quan hệ thế hệ bồi đắp qua chính phần đã ở lại; gắn bó qua khúc nặng, không phô.
+Cách đắc khí: Điền-Phụ tương khí, kho địa lý cho người mang chiều sâu kiên trì trong quan hệ thế hệ. Người mang gánh nếp nhà tổ qua khúc khó, ở lại với cha mẹ và người dạy lâu dài; di sản gia tộc được giữ qua nhiều năm không bỏ. Vai người con-cháu có lòng bền, vốn quan hệ thế hệ bồi đắp qua chính phần đã ở lại; gắn bó qua khúc nặng, không phô.
 
 Cách lệch hướng: sức nén thành ám ảnh hiếu — bản nhân bị đất tổ đè, không thoát được khỏi vai con trên kho gia tộc. Phòng vệ kiểu phải giữ nhà tổ, dù bản thân kiệt; chấn thương về quyền uy nén lại trong từng viên gạch cũ. Kỵ khí đeo bám, mọi quyết định đời mình phải đi qua bản đồ nhà tổ; không gian gia tộc thành nhà tù vô hình, không buông được.
 
-Tự xét: kho gia đạo đang là chỗ neo lành cho quan hệ thế hệ, hay đang là dây trói khiến bản thể không tách được khỏi cha mẹ-mentor? Ai bên trong vẫn còn nguyên, hay đã hòa vào nếp tổ?$p$),
+Tự xét: kho gia đạo đang là chỗ neo lành cho quan hệ thế hệ, hay đang là dây trói khiến bản thể không tách được khỏi cha mẹ-người dạy? Ai bên trong vẫn còn nguyên, hay đã hòa vào nếp tổ?$p$),
 
 -- 39. Điền Trạch phi Kỵ → Phúc Đức
 ($p$Điền Trạch$p$, $p$Phúc Đức$p$, $p$ki$p$, $p$Điền Trạch phi Kỵ → Phúc Đức — Điền can hóa tinh diệu chủ Kỵ, sức nén từ vùng lãnh địa neo vào vùng phước báu nội tâm. Không gian sống đè lên cảm giác đủ — phước bị buộc vào nơi chốn cụ thể, an lạc gắn chặt vào địa thế đến mức không có chỗ nào khác đủ tĩnh.

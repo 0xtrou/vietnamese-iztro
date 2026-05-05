@@ -15,7 +15,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 ($p$Quan Lộc$p$, $p$Mệnh$p$, $p$loc$p$,
 $p$**Phi Lộc nhập Quan Lộc ← Mệnh** — Mệnh thiên can hóa tinh diệu chủ Lộc, lộc khí từ bản thể chảy vào vùng vai trò công cộng. Cốt cách bản mệnh tỏa khí thuận về phía sân khấu xã hội — sự nghiệp được tưới bằng chính chất riêng của chủ thể, vai diễn tới mà không cầu.
 
-**Cách đắc khí**: Mệnh-Quan tương khí, bản nhân in flow trong nghề đúng phẩm; làm việc gì cũng như đang sống chính mình, không gồng để tròn vai. Lộc khí từ cốt cách thấm vào vai trò, sự nghiệp lan ra qua kênh tự nhiên — chủ thể đứng vai người làm có duyên, được giao việc dài, tin cậy thầm lặng vì cốt cách lộ qua từng nét nghề.
+**Cách đắc khí**: Mệnh-Quan tương khí, bản nhân thuận dòng trong nghề đúng phẩm; làm việc gì cũng như đang sống chính mình, không gồng để tròn vai. Lộc khí từ cốt cách thấm vào vai trò, sự nghiệp lan ra qua kênh tự nhiên — chủ thể đứng vai người làm có duyên, được giao việc dài, tin cậy thầm lặng vì cốt cách lộ qua từng nét nghề.
 
 **Cách lệch hướng**: lộc khí dồn vào vai diễn hóa cuốn theo việc — bản mệnh trôi qua nhiều vai mà không tích cốt riêng, đồng nhất tự ngã với chức danh. Phòng vệ kiểu người tốt việc ở mọi vị trí, neo bản thể vào sự bận rộn dễ chịu; cốt cách bản mệnh tan loãng vào sân khấu, có vai mà chưa có người đứng sau vai.
 
@@ -53,38 +53,38 @@ $p$**Phi Kỵ nhập Quan Lộc ← Mệnh** — Mệnh thiên can hóa tinh di�
 -- ─────────────────────────────────────────────────────────────────────────
 
 ($p$Quan Lộc$p$, $p$Phụ Mẫu$p$, $p$loc$p$,
-$p$**Phi Lộc nhập Quan Lộc ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng quyền uy và truyền dạy thấm vào vai trò công cộng. Dòng cha mẹ, mentor, giấy tờ chính thống chảy thuận về sân khấu xã hội — sự nghiệp được tưới bởi nguồn dìu dắt từ trên.
+$p$**Phi Lộc nhập Quan Lộc ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng quyền uy và truyền dạy thấm vào vai trò công cộng. Dòng cha mẹ, người dạy, giấy tờ chính thống chảy thuận về sân khấu xã hội — sự nghiệp được tưới bởi nguồn dìu dắt từ trên.
 
-**Cách đắc khí**: Phụ-Quan tương khí, bản nhân có duyên với người dẫn đường trong nghề, được mentor giao gửi việc, có giấy tờ và bằng cấp đến qua kênh thuận. Lộc khí từ trục trên rót vào vai trò thành lộ trình mượt — chủ thể đứng vai người được thẩm quyền tin cậy, vốn nghiệp vụ bồi đắp dài qua sự truyền dạy có hệ thống, danh nghề có gốc.
+**Cách đắc khí**: Phụ-Quan tương khí, bản nhân có duyên với người dẫn đường trong nghề, được người dạy giao gửi việc, có giấy tờ và bằng cấp đến qua kênh thuận. Lộc khí từ trục trên rót vào vai trò thành lộ trình mượt — chủ thể đứng vai người được thẩm quyền tin cậy, vốn nghiệp vụ bồi đắp dài qua sự truyền dạy có hệ thống, danh nghề có gốc.
 
-**Cách lệch hướng**: lộc khí từ trên dồn vào nghề hóa con đường mượn — bản nhân lấy hậu thuẫn cha mẹ, hậu thuẫn mentor làm bệ đỡ vai diễn mà chưa tự đứng. Phòng vệ kiểu đứa con ngoan trong sự nghiệp, neo cốt cách vào sự cho phép của người trên; vai trò chỉ trôi mượt khi có chống lưng, vắng dìu dắt là khí mất phương.
+**Cách lệch hướng**: lộc khí từ trên dồn vào nghề hóa con đường mượn — bản nhân lấy hậu thuẫn cha mẹ, hậu thuẫn người dạy làm bệ đỡ vai diễn mà chưa tự đứng. Phòng vệ kiểu đứa con ngoan trong sự nghiệp, neo cốt cách vào sự cho phép của người trên; vai trò chỉ trôi mượt khi có chống lưng, vắng dìu dắt là khí mất phương.
 
 **Tự xét**: dòng từ Phụ Mẫu chảy vào sân khấu — chủ thể đang được tiếp nối lành mạnh, hay đang để người trên định hình vai mình? Sự nghiệp này có còn là của bản nhân khi rút khỏi vòng tay người trên?$p$),
 
 ($p$Quan Lộc$p$, $p$Phụ Mẫu$p$, $p$quyen$p$,
-$p$**Phi Quyền nhập Quan Lộc ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng quyền uy đặt khung lên vai trò công cộng. Thẩm quyền cha mẹ, mentor, hệ thống chính thống truyền lực vào sự nghiệp — sân khấu xã hội mang dấu cấu trúc của trục trên.
+$p$**Phi Quyền nhập Quan Lộc ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng quyền uy đặt khung lên vai trò công cộng. Thẩm quyền cha mẹ, người dạy, hệ thống chính thống truyền lực vào sự nghiệp — sân khấu xã hội mang dấu cấu trúc của trục trên.
 
 **Cách đắc khí**: Phụ-Quan tương khí, bản nhân thừa hưởng lực điều phối từ người dạy, có khung nghiệp vụ rõ từ thầy, từ tổ chức; chủ thể dụng thẩm quyền của trục trên làm trục dựng vai trò. Quyền khí từ giấy tờ và quy tắc rót vào nghề thành cấu trúc bền — vai người tiếp nối có thẩm quyền, định hình được chức vụ qua khuôn đã có gốc.
 
-**Cách lệch hướng**: quyền khí từ trên siết sân khấu hóa rập khuôn — bản nhân làm nghề theo khuôn cha mẹ, theo lộ trình mentor đã vẽ, không dám lệch. Phòng vệ kiểu phục tùng có thành tích, neo cốt cách vào kỳ vọng người trên; vòng lặp kiểm tra-không-yên qua tiêu chí của thẩm quyền cũ, vai diễn không có giọng riêng vì vẫn đang nói tiếng cha mẹ.
+**Cách lệch hướng**: quyền khí từ trên siết sân khấu hóa rập khuôn — bản nhân làm nghề theo khuôn cha mẹ, theo lộ trình người dạy đã vẽ, không dám lệch. Phòng vệ kiểu phục tùng có thành tích, neo cốt cách vào kỳ vọng người trên; vòng lặp kiểm tra-không-yên qua tiêu chí của thẩm quyền cũ, vai diễn không có giọng riêng vì vẫn đang nói tiếng cha mẹ.
 
 **Tự xét**: quyền khí từ Phụ Mẫu vào sân khấu — chủ thể đang tiếp nối có ý thức, hay đang sống lại vai cha mẹ vẽ trên nghề? Cấu trúc này còn cho mình thở, hay đã thành khuôn không còn người trong đó?$p$),
 
 ($p$Quan Lộc$p$, $p$Phụ Mẫu$p$, $p$khoa$p$,
 $p$**Phi Khoa nhập Quan Lộc ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng quyền uy tỏa danh vào vai trò công cộng. Thanh danh cha mẹ, học vị từ thầy, dấu công nhận chính thống tô điểm cho sân khấu xã hội của chủ thể.
 
-**Cách đắc khí**: Phụ-Quan tương khí, bản nhân có danh nghề đến qua dòng học có gốc — bằng cấp sạch, mentor có tiếng, gia đình có truyền thống nghiệp vụ. Khoa khí từ trục trên lan vào vai diễn thành thanh danh có chứng — chủ thể đứng vai người tiếp nối thanh thế dòng học, được công nhận xứng đáng vì có chân truyền, vốn xã hội dày qua sự bảo chứng của thẩm quyền.
+**Cách đắc khí**: Phụ-Quan tương khí, bản nhân có danh nghề đến qua dòng học có gốc — bằng cấp sạch, người dạy có tiếng, gia đình có truyền thống nghiệp vụ. Khoa khí từ trục trên lan vào vai diễn thành thanh danh có chứng — chủ thể đứng vai người tiếp nối thanh thế dòng học, được công nhận xứng đáng vì có chân truyền, vốn xã hội dày qua sự bảo chứng của thẩm quyền.
 
-**Cách lệch hướng**: khoa khí từ trên trưng nghề hóa lớp vỏ thừa kế — bản nhân mượn danh cha mẹ, mượn tiếng mentor làm thẻ ra vào vai trò mà chưa có phẩm thật. Phòng vệ kiểu đứa con xuất sắc trên giấy, neo tự ngã vào tấm bằng và lời giới thiệu của thầy; danh nghề là ánh hắt từ trục trên, mất bảo chứng là mất chỗ đứng.
+**Cách lệch hướng**: khoa khí từ trên trưng nghề hóa lớp vỏ thừa kế — bản nhân mượn danh cha mẹ, mượn tiếng người dạy làm thẻ ra vào vai trò mà chưa có phẩm thật. Phòng vệ kiểu đứa con xuất sắc trên giấy, neo tự ngã vào tấm bằng và lời giới thiệu của thầy; danh nghề là ánh hắt từ trục trên, mất bảo chứng là mất chỗ đứng.
 
 **Tự xét**: khoa khí từ Phụ Mẫu rọi sân khấu — chủ thể đang sáng đúng phẩm mình, hay đang phản chiếu danh người trên? Cốt cách bản nhân có còn nguyên khi không có dấu chứng từ thẩm quyền?$p$),
 
 ($p$Quan Lộc$p$, $p$Phụ Mẫu$p$, $p$ki$p$,
-$p$**Phi Kỵ nhập Quan Lộc ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng quyền uy nén vào vai trò công cộng. Trọng lượng cha mẹ, kỳ vọng mentor, áp lực giấy tờ đè vào sân khấu xã hội — sự nghiệp thành nơi câu chuyện chưa giải xong với người trên đọng lại.
+$p$**Phi Kỵ nhập Quan Lộc ← Phụ Mẫu** — Phụ Mẫu thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng quyền uy nén vào vai trò công cộng. Trọng lượng cha mẹ, kỳ vọng người dạy, áp lực giấy tờ đè vào sân khấu xã hội — sự nghiệp thành nơi câu chuyện chưa giải xong với người trên đọng lại.
 
 **Cách đắc khí**: Phụ-Quan tương khí có sức kéo về tâm, bản nhân kiên trì giữ mạch nghiệp được người trên trao gửi — không bỏ rơi truyền thống dòng học, gánh nghiệp vụ qua khúc khó. Kỵ khí từ trục trên rót vào nghề thành chiều sâu trách nhiệm — chủ thể đứng vai người bền với một con đường nghề có gốc gia đạo, không lướt qua phần truyền dạy.
 
-**Cách lệch hướng**: kỵ khí từ trên đeo sân khấu hóa ám ảnh chứng minh — bản nhân làm nghề để được cha mẹ duyệt, để mentor công nhận, kiểm tra mãi xem mình đã đủ chưa với tiêu chí thẩm quyền cũ. Phòng vệ kiểu vai con không lớn nổi trong nghề, chấn thương về xứng đáng nén qua chức vụ; mâu thuẫn với cấp trên tái diễn vai cha mẹ, giấy tờ trục trặc ám vùng nghề.
+**Cách lệch hướng**: kỵ khí từ trên đeo sân khấu hóa ám ảnh chứng minh — bản nhân làm nghề để được cha mẹ duyệt, để người dạy công nhận, kiểm tra mãi xem mình đã đủ chưa với tiêu chí thẩm quyền cũ. Phòng vệ kiểu vai con không lớn nổi trong nghề, chấn thương về xứng đáng nén qua chức vụ; mâu thuẫn với cấp trên tái diễn vai cha mẹ, giấy tờ trục trặc ám vùng nghề.
 
 **Tự xét**: kỵ khí từ Phụ Mẫu vào sân khấu — chủ thể đang gánh chiều sâu hiếu kính, hay đang đặt người trên làm trọng tài duy nhất cho vai mình? Bản nhân đang sống nghiệp riêng, hay vẫn đang thi để cha mẹ thấy đủ?$p$),
 
@@ -155,7 +155,7 @@ $p$**Phi Khoa nhập Quan Lộc ← Điền Trạch** — Điền Trạch thiên
 
 **Cách đắc khí**: Điền-Quan tương khí, bản nhân có danh nghề gắn với cơ sở có gu — văn phòng đẹp, không gian làm việc mang phẩm, tài sản hữu hình làm bằng chứng cho dấu nghiệp. Khoa khí từ lãnh địa lan vào vai trò thành thanh danh có nền — chủ thể đứng vai người được biết đến qua chính nơi chốn mình dựng, vốn xã hội dày qua sự công nhận thầm lặng dành cho người có sân riêng đúng phẩm.
 
-**Cách lệch hướng**: khoa khí từ kho trưng nghề hóa khoe lãnh địa — bản nhân lấy nội thất văn phòng, lấy tài sản làm thẻ vào vai diễn; danh nghề được dán nhãn bằng cơ sở vật chất. Phòng vệ kiểu chủ trương qua trang trí, neo tự ngã vào không gian được chụp ảnh; sân khấu xã hội lớp vỏ đẹp chỉ dày bằng tấm tường, phẩm thật của nghề chìm sau lớp decor.
+**Cách lệch hướng**: khoa khí từ kho trưng nghề hóa khoe lãnh địa — bản nhân lấy nội thất văn phòng, lấy tài sản làm thẻ vào vai diễn; danh nghề được dán nhãn bằng cơ sở vật chất. Phòng vệ kiểu chủ trương qua trang trí, neo tự ngã vào không gian được chụp ảnh; sân khấu xã hội lớp vỏ đẹp chỉ dày bằng tấm tường, phẩm thật của nghề chìm sau lớp trang trí.
 
 **Tự xét**: khoa khí từ Điền Trạch rọi sân khấu — chủ thể đang sáng phẩm nghề thật, hay đang dựng trưng cơ sở để thay phẩm? Người ngoài đang thấy việc bản nhân làm, hay đang thấy nơi bản nhân ngồi?$p$),
 
@@ -175,7 +175,7 @@ $p$**Phi Kỵ nhập Quan Lộc ← Điền Trạch** — Điền Trạch thiên
 ($p$Quan Lộc$p$, $p$Quan Lộc$p$, $p$loc$p$,
 $p$**Quan Lộc tự hóa Lộc** — Quan thiên can hóa tinh diệu chủ Lộc, lộc khí phi xuất rồi quay lại chính sân khấu xã hội. Dòng vai diễn không lan ra cung khác, mà tự sinh tự dưỡng trong vùng nghề — sự nghiệp tự nuôi mình bằng dòng chảy nội tại, vai trò tự lưu chuyển không cần ngoại cảnh đẩy.
 
-**Cách đắc khí**: Quan tự đầy, bản nhân in flow ngay trong vai mình đứng, không phải kéo sự nghiệp đi đâu xa. Lộc khí tự lưu trong nghề — chủ thể đứng vai người làm như thở, công việc tự chảy, tin cậy thầm lặng hiện trong từng nét nghiệp vụ; sân khấu xã hội tự nuôi cốt cách qua chính nó, dụng phẩm trong nghề không qua phô.
+**Cách đắc khí**: Quan tự đầy, bản nhân thuận dòng ngay trong vai mình đứng, không phải kéo sự nghiệp đi đâu xa. Lộc khí tự lưu trong nghề — chủ thể đứng vai người làm như thở, công việc tự chảy, tin cậy thầm lặng hiện trong từng nét nghiệp vụ; sân khấu xã hội tự nuôi cốt cách qua chính nó, dụng phẩm trong nghề không qua phô.
 
 **Cách lệch hướng**: lộc khí quẩn trong vai diễn hóa tự thỏa mãn nhỏ trong nghề — bản nhân quen với một vùng việc dễ chịu, ngại bước ra ngoài vai cũ. Phòng vệ kiểu sự nghiệp khép vòng, neo cốt cách vào sân quen, chảy mãi không tích cốt cho chiều rộng; vai diễn tự đầy mà không kết khí với các vùng đời sống khác, dòng nghề thành dòng riêng.
 
@@ -217,36 +217,36 @@ $p$**Phi Lộc nhập Quan Lộc ← Nô Bộc** — Nô Bộc thiên can hóa t
 
 **Cách đắc khí**: Nô-Quan tương khí, bản nhân có duyên đi nghề qua cộng đồng — quý nhân mở cửa, đối tác giao việc, khách hàng giới thiệu khách hàng. Lộc khí từ mạng lưới rót vào vai diễn thành lộ trình lan tự nhiên — chủ thể đứng vai người làm có dòng người đi cùng, vốn xã hội dày qua kênh "ra ngoài mà nên", sự nghiệp tới qua giao tế chứ không qua đua sức.
 
-**Cách lệch hướng**: lộc khí từ Nô dồn vào nghề hóa sự nghiệp lệ thuộc network — bản nhân không tự đứng được vai khi mạng lưới tạm rút, neo cốt cách vào sự ưa thích của cộng đồng. Phòng vệ kiểu chiều khách để giữ kênh, chảy mãi qua các quan hệ mà không tích cốt nghề riêng; sân khấu xã hội sáng đèn chỉ khi đủ người tới, vai diễn mất phương khi vắng tiếng vỗ tay từ network.
+**Cách lệch hướng**: lộc khí từ Nô dồn vào nghề hóa sự nghiệp lệ thuộc mạng lưới — bản nhân không tự đứng được vai khi mạng lưới tạm rút, neo cốt cách vào sự ưa thích của cộng đồng. Phòng vệ kiểu chiều khách để giữ kênh, chảy mãi qua các quan hệ mà không tích cốt nghề riêng; sân khấu xã hội sáng đèn chỉ khi đủ người tới, vai diễn mất phương khi vắng tiếng vỗ tay từ mạng lưới.
 
-**Tự xét**: dòng từ Nô Bộc vào sân khấu — chủ thể đang dụng vốn quan hệ làm bệ nghề, hay đang để cộng đồng quyết định mình diễn vai gì? Sự nghiệp này còn của bản nhân khi network tạm im?$p$),
+**Tự xét**: dòng từ Nô Bộc vào sân khấu — chủ thể đang dụng vốn quan hệ làm bệ nghề, hay đang để cộng đồng quyết định mình diễn vai gì? Sự nghiệp này còn của bản nhân khi mạng lưới tạm im?$p$),
 
 ($p$Quan Lộc$p$, $p$Nô Bộc$p$, $p$quyen$p$,
-$p$**Phi Quyền nhập Quan Lộc ← Nô Bộc** — Nô Bộc thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng mạng lưới đặt khung lên vai trò công cộng. Lực cấp dưới, áp lực đối tác, sức nắm của cộng đồng chi phối cách bản nhân dựng sự nghiệp — sân khấu xã hội mang dấu cấu trúc của network.
+$p$**Phi Quyền nhập Quan Lộc ← Nô Bộc** — Nô Bộc thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng mạng lưới đặt khung lên vai trò công cộng. Lực cấp dưới, áp lực đối tác, sức nắm của cộng đồng chi phối cách bản nhân dựng sự nghiệp — sân khấu xã hội mang dấu cấu trúc của mạng lưới.
 
-**Cách đắc khí**: Nô-Quan tương khí, bản nhân dụng đội ngũ làm trục dựng vai trò — có cấp dưới đỡ vai, có đối tác cùng định hình chức vụ, có khách hàng đặt khung kỳ vọng rõ. Quyền khí từ mạng lưới rót vào nghề thành lực điều phối có nền — chủ thể đứng vai người dẫn dắt được team, tạo cấu trúc nghiệp vụ qua cộng tác, vai diễn có khả năng định kết quả vì có lực hỗ trợ thật.
+**Cách đắc khí**: Nô-Quan tương khí, bản nhân dụng đội ngũ làm trục dựng vai trò — có cấp dưới đỡ vai, có đối tác cùng định hình chức vụ, có khách hàng đặt khung kỳ vọng rõ. Quyền khí từ mạng lưới rót vào nghề thành lực điều phối có nền — chủ thể đứng vai người dẫn dắt được nhóm, tạo cấu trúc nghiệp vụ qua cộng tác, vai diễn có khả năng định kết quả vì có lực hỗ trợ thật.
 
-**Cách lệch hướng**: quyền khí từ Nô siết nghề hóa cuộc tranh trong network — bản nhân áp khung cấp trên-cấp dưới vào mọi quan hệ nghiệp vụ, đo cân vai bằng số người dưới quyền. Phòng vệ kiểu chỉ huy quá tay, neo cái tôi vào việc kiểm soát đội; cấp trên chiếm công, đối tác phản trắc tái diễn — vòng lặp kiểm tra-không-yên qua các vai trò mạng lưới, sân khấu xã hội hóa sàn tranh giành.
+**Cách lệch hướng**: quyền khí từ Nô siết nghề hóa cuộc tranh trong mạng lưới — bản nhân áp khung cấp trên-cấp dưới vào mọi quan hệ nghiệp vụ, đo cân vai bằng số người dưới quyền. Phòng vệ kiểu chỉ huy quá tay, neo cái tôi vào việc kiểm soát đội; cấp trên chiếm công, đối tác phản trắc tái diễn — vòng lặp kiểm tra-không-yên qua các vai trò mạng lưới, sân khấu xã hội hóa sàn tranh giành.
 
-**Tự xét**: quyền khí từ Nô Bộc vào sân khấu — chủ thể đang điều phối lành để team nở, hay đang siết đội để cốt cách thấy yên? Vai diễn này có chỗ cho người khác, hay đã thành sân một mình?$p$),
+**Tự xét**: quyền khí từ Nô Bộc vào sân khấu — chủ thể đang điều phối lành để nhóm nở, hay đang siết đội để cốt cách thấy yên? Vai diễn này có chỗ cho người khác, hay đã thành sân một mình?$p$),
 
 ($p$Quan Lộc$p$, $p$Nô Bộc$p$, $p$khoa$p$,
 $p$**Phi Khoa nhập Quan Lộc ← Nô Bộc** — Nô Bộc thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng mạng lưới tỏa lên vai trò công cộng. Thanh danh từ bạn bè, từ đối tác, từ khách hàng hiển lộ trên sân khấu xã hội — vai diễn mang dấu phẩm của cộng đồng đứng quanh chủ thể.
 
-**Cách đắc khí**: Nô-Quan tương khí, bản nhân có danh nghề đến qua tiếng nói của network — khách hàng giới thiệu, đối tác bảo chứng, quý nhân nhắc tên. Khoa khí từ mạng lưới lan vào vai trò thành thanh danh có chứng — chủ thể đứng vai người được biết đến qua chính cộng đồng đã dùng, vốn xã hội dày qua sự công nhận hai chiều giữa bản thân và mạng người, danh nghề lan qua truyền miệng có gốc.
+**Cách đắc khí**: Nô-Quan tương khí, bản nhân có danh nghề đến qua tiếng nói của mạng lưới — khách hàng giới thiệu, đối tác bảo chứng, quý nhân nhắc tên. Khoa khí từ mạng lưới lan vào vai trò thành thanh danh có chứng — chủ thể đứng vai người được biết đến qua chính cộng đồng đã dùng, vốn xã hội dày qua sự công nhận hai chiều giữa bản thân và mạng người, danh nghề lan qua truyền miệng có gốc.
 
-**Cách lệch hướng**: khoa khí từ Nô trưng nghề hóa danh mượn từ network — bản nhân lấy tên tuổi bạn bè, lấy tiếng đối tác làm thẻ vào vai mình; danh nghề được dán nhãn bằng người quen có tiếng. Phòng vệ kiểu nhắc tên để vào cửa, neo tự ngã vào hình ảnh người trong vòng tròn đẹp; sân khấu xã hội hóa lớp vỏ bóng từ network, phẩm thật của vai chìm sau lớp giới thiệu.
+**Cách lệch hướng**: khoa khí từ Nô trưng nghề hóa danh mượn từ mạng lưới — bản nhân lấy tên tuổi bạn bè, lấy tiếng đối tác làm thẻ vào vai mình; danh nghề được dán nhãn bằng người quen có tiếng. Phòng vệ kiểu nhắc tên để vào cửa, neo tự ngã vào hình ảnh người trong vòng tròn đẹp; sân khấu xã hội hóa lớp vỏ bóng từ mạng lưới, phẩm thật của vai chìm sau lớp giới thiệu.
 
 **Tự xét**: khoa khí từ Nô Bộc rọi sân khấu — chủ thể đang sáng phẩm thật, hay đang phản chiếu danh từ vòng tròn quanh mình? Người ngoài đang thấy bản nhân, hay đang thấy ai đứng cạnh bản nhân?$p$),
 
 ($p$Quan Lộc$p$, $p$Nô Bộc$p$, $p$ki$p$,
-$p$**Phi Kỵ nhập Quan Lộc ← Nô Bộc** — Nô Bộc thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng mạng lưới nén vào vai trò công cộng. Trọng lượng cấp dưới, áp lực đối tác, kỳ vọng khách hàng đè vào sân khấu xã hội — sự nghiệp thành nơi câu chuyện chưa giải xong với network đọng lại.
+$p$**Phi Kỵ nhập Quan Lộc ← Nô Bộc** — Nô Bộc thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng mạng lưới nén vào vai trò công cộng. Trọng lượng cấp dưới, áp lực đối tác, kỳ vọng khách hàng đè vào sân khấu xã hội — sự nghiệp thành nơi câu chuyện chưa giải xong với mạng lưới đọng lại.
 
-**Cách đắc khí**: Nô-Quan tương khí có sức kéo về tâm, bản nhân kiên trì gánh trách nhiệm với đội ngũ và đối tác qua nghề; bền với khách hàng qua khúc khó, không bỏ rơi quan hệ nghiệp vụ. Kỵ khí từ mạng lưới rót vào vai trò thành chiều sâu nghĩa vụ — chủ thể đứng vai người không buông team, dụng nghề giữ gốc cộng đồng, vốn xã hội dày qua sự ở lại lâu trong các vai liên kết.
+**Cách đắc khí**: Nô-Quan tương khí có sức kéo về tâm, bản nhân kiên trì gánh trách nhiệm với đội ngũ và đối tác qua nghề; bền với khách hàng qua khúc khó, không bỏ rơi quan hệ nghiệp vụ. Kỵ khí từ mạng lưới rót vào vai trò thành chiều sâu nghĩa vụ — chủ thể đứng vai người không buông nhóm, dụng nghề giữ gốc cộng đồng, vốn xã hội dày qua sự ở lại lâu trong các vai liên kết.
 
-**Cách lệch hướng**: kỵ khí từ Nô đeo nghề hóa lo bị phản — bản nhân ám ảnh sợ đối tác phản trắc, sợ cấp trên chiếm công, sợ cấp dưới đứt gánh; kiểm tra mãi xem mạng lưới có còn trung thành. Phòng vệ kiểu nuôi vai trên sự không chắc của network, chấn thương về tin cậy nén qua chức vụ; sân khấu xã hội hóa sàn lo phản bội, vai diễn tan khi mạng người đổi gió.
+**Cách lệch hướng**: kỵ khí từ Nô đeo nghề hóa lo bị phản — bản nhân ám ảnh sợ đối tác phản trắc, sợ cấp trên chiếm công, sợ cấp dưới đứt gánh; kiểm tra mãi xem mạng lưới có còn trung thành. Phòng vệ kiểu nuôi vai trên sự không chắc của mạng lưới, chấn thương về tin cậy nén qua chức vụ; sân khấu xã hội hóa sàn lo phản bội, vai diễn tan khi mạng người đổi gió.
 
-**Tự xét**: kỵ khí từ Nô Bộc vào sân khấu — chủ thể đang gánh chiều sâu đồng hành, hay đang trói cốt cách vào kỳ vọng của vòng người không kiểm soát được? Vai diễn này còn của mình khi network rút vai?$p$),
+**Tự xét**: kỵ khí từ Nô Bộc vào sân khấu — chủ thể đang gánh chiều sâu đồng hành, hay đang trói cốt cách vào kỳ vọng của vòng người không kiểm soát được? Vai diễn này còn của mình khi mạng lưới rút vai?$p$),
 
 -- ─────────────────────────────────────────────────────────────────────────
 -- Quan Lộc ← Thiên Di × 4 Hóa
@@ -275,7 +275,7 @@ $p$**Phi Khoa nhập Quan Lộc ← Thiên Di** — Thiên Di thiên can hóa ti
 
 **Cách đắc khí**: Di-Quan tương khí, bản nhân có danh nghề lan ra ngoài vùng quen — được biết đến qua công tác xa, được nhắc tên trong giới quốc tế, có dấu đi nhiều mà phẩm vẫn sạch. Khoa khí từ vùng ngoài lan vào vai trò thành thanh danh xuyên ranh — chủ thể đứng vai người làm có ngôn ngữ rộng, vốn xã hội dày qua sự công nhận đến từ những nơi không quen, danh nghề có ánh đa bối cảnh.
 
-**Cách lệch hướng**: khoa khí từ Di trưng nghề hóa danh người-từ-xa — bản nhân lấy nhãn "đã đi nhiều", "có gốc nước ngoài" làm thẻ vào vai diễn ở sân nhà. Phòng vệ kiểu mượn không khí xa làm vỏ phẩm, neo tự ngã vào hình ảnh người về từ thế giới rộng; sân khấu xã hội bóng láng qua nhãn dịch chuyển, phẩm thật của nghề chìm sau lớp passport.
+**Cách lệch hướng**: khoa khí từ Di trưng nghề hóa danh người-từ-xa — bản nhân lấy nhãn "đã đi nhiều", "có gốc nước ngoài" làm thẻ vào vai diễn ở sân nhà. Phòng vệ kiểu mượn không khí xa làm vỏ phẩm, neo tự ngã vào hình ảnh người về từ thế giới rộng; sân khấu xã hội bóng láng qua nhãn dịch chuyển, phẩm thật của nghề chìm sau lớp hộ chiếu.
 
 **Tự xét**: khoa khí từ Thiên Di rọi sân khấu — chủ thể đang sáng phẩm rộng thật, hay đang dán nhãn "từ xa về" để giành chỗ trên sân? Người ở đây đang thấy bản nhân làm nghề, hay đang thấy người vừa đi đâu đó về?$p$),
 
@@ -306,7 +306,7 @@ $p$**Phi Quyền nhập Quan Lộc ← Tật Ách** — Tật Ách thiên can h�
 
 **Cách đắc khí**: Tật-Quan tương khí, bản nhân dụng phần đã nén lại làm trục dựng vai diễn — kỷ luật nghiệp vụ có gốc từ kinh nghiệm khó, khả năng giữ vai qua áp lực vì đã đi qua áp lực gốc. Quyền khí từ vùng dưới rót vào nghề thành lực kiên trì có chiều — chủ thể đứng vai người làm vững vì đã quen với khúc tối, định hình chức vụ qua sức nén tự thân đã chuyển thành cấu trúc.
 
-**Cách lệch hướng**: quyền khí từ Tật siết nghề hóa workaholic làm để khỏi đối diện — bản nhân vùi mình vào sự nghiệp như cách trốn vô thức, neo cái tôi vào vai để khỏi nghe cơ thể nói. Phòng vệ kiểu kỷ luật nghề là vỏ bọc cho né tránh, vòng lặp kiểm tra-không-yên qua công việc; sự nghiệp thành sân để dồn nén, cơ thể ấm ức, vai diễn cứng vì khung phòng vệ siết chứ không vì lực thật.
+**Cách lệch hướng**: quyền khí từ Tật siết nghề hóa nghiện việc làm để khỏi đối diện — bản nhân vùi mình vào sự nghiệp như cách trốn vô thức, neo cái tôi vào vai để khỏi nghe cơ thể nói. Phòng vệ kiểu kỷ luật nghề là vỏ bọc cho né tránh, vòng lặp kiểm tra-không-yên qua công việc; sự nghiệp thành sân để dồn nén, cơ thể ấm ức, vai diễn cứng vì khung phòng vệ siết chứ không vì lực thật.
 
 **Tự xét**: quyền khí từ Tật Ách vào sân khấu — chủ thể đang dụng chiều sâu khuất để dựng cốt nghề, hay đang lấy vai diễn làm chỗ trốn cái mình chưa muốn nhìn? Cấu trúc nghiệp vụ này có thật là chỗ đứng, hay đã thành lá chắn cho phần đang đau?$p$),
 
@@ -324,7 +324,7 @@ $p$**Phi Kỵ nhập Quan Lộc ← Tật Ách** — Tật Ách thiên can hóa 
 
 **Cách đắc khí**: Tật-Quan tương khí có sức kéo về tâm, bản nhân kiên trì gánh vai diễn qua đau thân, qua khủng hoảng cá nhân, không bỏ rơi nghiệp vụ khi cơ thể trầy. Kỵ khí từ vùng dưới rót vào nghề thành chiều sâu chịu đựng — chủ thể đứng vai người ở lại với công việc qua khúc khó nội tại, dụng nỗi đau làm chất bồi sự bền nghề; bài học buông sâu nằm chính trong cách hành nghiệp.
 
-**Cách lệch hướng**: kỵ khí từ Tật đeo nghề hóa workaholic bám vai để khỏi nghe thân — bản nhân vùi vào sự nghiệp đến mức cơ thể kiệt, kiểm tra mãi xem việc đã đủ chưa để khỏi đối diện vô thức. Phòng vệ kiểu lấy vai diễn làm thuốc gây tê, chấn thương về xứng đáng nén qua chức vụ; sân khấu xã hội hóa sàn dồn nén, vai mất vì thân tan, không phải vì chọn buông.
+**Cách lệch hướng**: kỵ khí từ Tật đeo nghề hóa nghiện việc bám vai để khỏi nghe thân — bản nhân vùi vào sự nghiệp đến mức cơ thể kiệt, kiểm tra mãi xem việc đã đủ chưa để khỏi đối diện vô thức. Phòng vệ kiểu lấy vai diễn làm thuốc gây tê, chấn thương về xứng đáng nén qua chức vụ; sân khấu xã hội hóa sàn dồn nén, vai mất vì thân tan, không phải vì chọn buông.
 
 **Tự xét**: kỵ khí từ Tật Ách vào sân khấu — chủ thể đang đào sâu nghề từ chỗ thật của mình, hay đang lấy vai diễn để khỏi nghe phần đang gọi bên trong? Khi cơ thể đòi nghỉ, cái ai vẫn bám sân khấu là ai?$p$),
 
@@ -346,7 +346,7 @@ $p$**Phi Quyền nhập Quan Lộc ← Tài Bạch** — Tài Bạch thiên can 
 
 **Cách đắc khí**: Tài-Quan tương khí, bản nhân dụng vốn làm trục dựng vai trò — sự nghiệp đặt trên cấu trúc tài chính rõ, có khả năng định hình chức vụ qua đầu tư có lực, qua việc nắm dòng tiền. Quyền khí từ Tài rót vào sân khấu thành lực điều phối có vốn — chủ thể đứng vai người chủ trương trong nghiệp vụ vì có tài đỡ, dụng vốn làm khung đặt vai, có khả năng định kết quả qua sức nắm vật chất.
 
-**Cách lệch hướng**: quyền khí từ Tài siết nghề hóa cứng theo logic tiền — bản nhân biến mọi quyết định nghiệp vụ thành phép tính chi phí - lợi nhuận, không cho không gian cho phẩm hay nghĩa. Phòng vệ kiểu chỉ huy bằng ngân sách, neo cái tôi vào sức mua trong vai; vòng lặp kiểm tra-không-yên qua hiệu quả tài chính, sân khấu xã hội hóa sàn đo bằng số, phẩm nghề teo lại.
+**Cách lệch hướng**: quyền khí từ Tài siết nghề hóa cứng theo lý lẽ tiền — bản nhân biến mọi quyết định nghiệp vụ thành phép tính chi phí - lợi nhuận, không cho không gian cho phẩm hay nghĩa. Phòng vệ kiểu chỉ huy bằng ngân sách, neo cái tôi vào sức mua trong vai; vòng lặp kiểm tra-không-yên qua hiệu quả tài chính, sân khấu xã hội hóa sàn đo bằng số, phẩm nghề teo lại.
 
 **Tự xét**: quyền khí từ Tài Bạch vào sân khấu — chủ thể đang dụng vốn làm khung dựng vai, hay đang để tiền siết quyết định nghề? Cấu trúc này còn cho phẩm thở, hay đã thành sàn kế toán?$p$),
 
@@ -413,38 +413,38 @@ $p$**Phi Kỵ nhập Quan Lộc ← Tử Tức** — Tử Tức thiên can hóa 
 -- ─────────────────────────────────────────────────────────────────────────
 
 ($p$Quan Lộc$p$, $p$Phu Thê$p$, $p$loc$p$,
-$p$**Phi Lộc nhập Quan Lộc ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng thân mật và bạn đời thấm vào vai trò công cộng. Dòng vợ/chồng, partner cam kết sâu, đối tác kinh doanh chảy thuận về sân khấu xã hội — sự nghiệp được tưới bởi tần số một-một bản nhân đang cộng hưởng.
+$p$**Phi Lộc nhập Quan Lộc ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng thân mật và bạn đời thấm vào vai trò công cộng. Dòng vợ/chồng, bạn đời cam kết sâu, đối tác kinh doanh chảy thuận về sân khấu xã hội — sự nghiệp được tưới bởi tần số một-một bản nhân đang cộng hưởng.
 
-**Cách đắc khí**: Phu-Quan tương khí, bản nhân có vai diễn được dìu bởi bạn đời — partner mở cửa nghề, vợ/chồng làm hậu cần cho sự nghiệp, đối tác cam kết sâu thành co-founder. Lộc khí từ vùng thân mật rót vào sân khấu thành dòng nghề có cộng hưởng — chủ thể đứng vai người làm có người đi cùng sâu, vốn xã hội bồi đắp dài qua sự cộng tác bền của tần số đối, sự nghiệp tới qua chiều cộng hưởng chứ không qua đua một mình.
+**Cách đắc khí**: Phu-Quan tương khí, bản nhân có vai diễn được dìu bởi bạn đời — bạn đời mở cửa nghề, vợ/chồng làm hậu cần cho sự nghiệp, đối tác cam kết sâu thành người đồng sáng lập. Lộc khí từ vùng thân mật rót vào sân khấu thành dòng nghề có cộng hưởng — chủ thể đứng vai người làm có người đi cùng sâu, vốn xã hội bồi đắp dài qua sự cộng tác bền của tần số đối, sự nghiệp tới qua chiều cộng hưởng chứ không qua đua một mình.
 
-**Cách lệch hướng**: lộc khí từ Phu dồn vào nghề hóa sự nghiệp lệ thuộc bạn đời — bản nhân chỉ bật vai khi có partner đỡ, neo cốt cách vào sự cộng hưởng cụ thể với một người. Phòng vệ kiểu chỉ làm được khi có bạn đời ủng hộ, vai diễn chảy qua tình thân; khi quan hệ một-một tạm chùng, sân khấu xã hội cũng mất ánh, sự nghiệp không có cốt riêng ngoài cặp đôi.
+**Cách lệch hướng**: lộc khí từ Phu dồn vào nghề hóa sự nghiệp lệ thuộc bạn đời — bản nhân chỉ bật vai khi có bạn đời đỡ, neo cốt cách vào sự cộng hưởng cụ thể với một người. Phòng vệ kiểu chỉ làm được khi có bạn đời ủng hộ, vai diễn chảy qua tình thân; khi quan hệ một-một tạm chùng, sân khấu xã hội cũng mất ánh, sự nghiệp không có cốt riêng ngoài cặp đôi.
 
 **Tự xét**: dòng từ Phu Thê vào sân khấu — chủ thể đang dụng tần số cộng hưởng làm bệ vai, hay đang để bạn đời quyết định mình diễn vai gì? Sự nghiệp này còn của bản nhân khi đứng một mình?$p$),
 
 ($p$Quan Lộc$p$, $p$Phu Thê$p$, $p$quyen$p$,
-$p$**Phi Quyền nhập Quan Lộc ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng thân mật đặt khung lên vai trò công cộng. Lực bạn đời, sức nắm của partner, áp lực kỳ vọng người yêu chi phối cách bản nhân dựng sự nghiệp — sân khấu xã hội mang dấu cấu trúc của vùng cộng hưởng một-một.
+$p$**Phi Quyền nhập Quan Lộc ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng thân mật đặt khung lên vai trò công cộng. Lực bạn đời, sức nắm của bạn đời, áp lực kỳ vọng người yêu chi phối cách bản nhân dựng sự nghiệp — sân khấu xã hội mang dấu cấu trúc của vùng cộng hưởng một-một.
 
-**Cách đắc khí**: Phu-Quan tương khí, bản nhân dụng đối tác cam kết sâu làm trục dựng vai trò — co-founder cùng dựng cấu trúc, vợ/chồng cùng định hình lộ trình nghề. Quyền khí từ vùng thân mật rót vào sân khấu thành lực điều phối có cộng hưởng — chủ thể đứng vai người làm có một-một đỡ, dụng sức nắm chung làm khung đặt vai, có khả năng định kết quả qua sự song hành bền của tần số đối.
+**Cách đắc khí**: Phu-Quan tương khí, bản nhân dụng đối tác cam kết sâu làm trục dựng vai trò — người đồng sáng lập cùng dựng cấu trúc, vợ/chồng cùng định hình lộ trình nghề. Quyền khí từ vùng thân mật rót vào sân khấu thành lực điều phối có cộng hưởng — chủ thể đứng vai người làm có một-một đỡ, dụng sức nắm chung làm khung đặt vai, có khả năng định kết quả qua sự song hành bền của tần số đối.
 
-**Cách lệch hướng**: quyền khí từ Phu siết nghề hóa cuộc tranh quyền với bạn đời — bản nhân biến vai diễn thành sân tranh chấp với partner, hoặc để bạn đời định khung nghiệp vụ quá tay. Phòng vệ kiểu mang quan hệ một-một vào nghề, neo cái tôi vào việc thắng bạn đời trên sân nghiệp; vòng lặp kiểm tra-không-yên qua tiêu chí của partner, sân khấu xã hội hóa sàn đo bạn đời và mình.
+**Cách lệch hướng**: quyền khí từ Phu siết nghề hóa cuộc tranh quyền với bạn đời — bản nhân biến vai diễn thành sân tranh chấp với bạn đời, hoặc để bạn đời định khung nghiệp vụ quá tay. Phòng vệ kiểu mang quan hệ một-một vào nghề, neo cái tôi vào việc thắng bạn đời trên sân nghiệp; vòng lặp kiểm tra-không-yên qua tiêu chí của bạn đời, sân khấu xã hội hóa sàn đo bạn đời và mình.
 
 **Tự xét**: quyền khí từ Phu Thê vào sân khấu — chủ thể đang dụng sức cộng hưởng để dựng vai, hay đang để mâu thuẫn một-một siết nghiệp vụ? Cấu trúc vai này còn của bản nhân, hay đã thành chiến trường với người gần nhất?$p$),
 
 ($p$Quan Lộc$p$, $p$Phu Thê$p$, $p$khoa$p$,
-$p$**Phi Khoa nhập Quan Lộc ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng thân mật tỏa lên vai trò công cộng. Thanh danh từ bạn đời, từ partner có tiếng, từ tần số cộng hưởng được người ngoài thấy hiển lộ trên sân khấu xã hội — vai diễn mang dấu phẩm của cặp đôi có ánh.
+$p$**Phi Khoa nhập Quan Lộc ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng thân mật tỏa lên vai trò công cộng. Thanh danh từ bạn đời, từ bạn đời có tiếng, từ tần số cộng hưởng được người ngoài thấy hiển lộ trên sân khấu xã hội — vai diễn mang dấu phẩm của cặp đôi có ánh.
 
-**Cách đắc khí**: Phu-Quan tương khí, bản nhân có danh nghề đến qua sự đứng cạnh partner đẹp — bạn đời làm sáng vai mình, đối tác cam kết bảo chứng cho nghiệp vụ, cặp đôi có ánh thì sự nghiệp có danh. Khoa khí từ Phu lan vào sân khấu thành thanh danh có cộng hưởng — chủ thể đứng vai người được biết đến qua chính tần số một-một mình giữ, vốn xã hội dày qua sự công nhận hai chiều giữa cặp đôi và nghề.
+**Cách đắc khí**: Phu-Quan tương khí, bản nhân có danh nghề đến qua sự đứng cạnh bạn đời đẹp — bạn đời làm sáng vai mình, đối tác cam kết bảo chứng cho nghiệp vụ, cặp đôi có ánh thì sự nghiệp có danh. Khoa khí từ Phu lan vào sân khấu thành thanh danh có cộng hưởng — chủ thể đứng vai người được biết đến qua chính tần số một-một mình giữ, vốn xã hội dày qua sự công nhận hai chiều giữa cặp đôi và nghề.
 
-**Cách lệch hướng**: khoa khí từ Phu trưng nghề hóa khoe bạn đời — bản nhân lấy tên partner, lấy hình ảnh cặp đôi làm thẻ vào vai diễn; danh nghề được dán nhãn bằng người mình đứng cạnh. Phòng vệ kiểu nhắc bạn đời để có vị trên sân, neo tự ngã vào hình ảnh người-có-partner-có-tiếng; sân khấu xã hội bóng nhờ trưng cặp đôi, phẩm thật của vai chìm sau lớp đứng cạnh ai.
+**Cách lệch hướng**: khoa khí từ Phu trưng nghề hóa khoe bạn đời — bản nhân lấy tên bạn đời, lấy hình ảnh cặp đôi làm thẻ vào vai diễn; danh nghề được dán nhãn bằng người mình đứng cạnh. Phòng vệ kiểu nhắc bạn đời để có vị trên sân, neo tự ngã vào hình ảnh người-có-bạn đời-có-tiếng; sân khấu xã hội bóng nhờ trưng cặp đôi, phẩm thật của vai chìm sau lớp đứng cạnh ai.
 
 **Tự xét**: khoa khí từ Phu Thê rọi sân khấu — chủ thể đang sáng phẩm thật, hay đang phản chiếu danh từ người đứng cạnh? Người ngoài đang thấy bản nhân làm gì, hay đang thấy ai đang nắm tay bản nhân?$p$),
 
 ($p$Quan Lộc$p$, $p$Phu Thê$p$, $p$ki$p$,
-$p$**Phi Kỵ nhập Quan Lộc ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng thân mật nén vào vai trò công cộng. Trọng lượng bạn đời, áp lực partner, sức kéo của tần số một-một đè vào sân khấu xã hội — sự nghiệp thành nơi câu chuyện chưa giải xong với người yêu/vợ/chồng đọng lại.
+$p$**Phi Kỵ nhập Quan Lộc ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng thân mật nén vào vai trò công cộng. Trọng lượng bạn đời, áp lực bạn đời, sức kéo của tần số một-một đè vào sân khấu xã hội — sự nghiệp thành nơi câu chuyện chưa giải xong với người yêu/vợ/chồng đọng lại.
 
 **Cách đắc khí**: Phu-Quan tương khí có sức kéo về tâm, bản nhân kiên trì giữ mạch nghề qua khúc khó của quan hệ một-một — không bỏ rơi vai diễn khi tình cảm trục trặc, gánh được cộng hưởng đôi qua bão. Kỵ khí từ Phu rót vào nghề thành chiều sâu cam kết — chủ thể đứng vai người dụng sự nghiệp giữ rễ cộng hưởng, vốn xã hội dày qua sự bền của cặp đôi xuyên qua vai trò.
 
-**Cách lệch hướng**: kỵ khí từ Phu đeo nghề hóa lo bạn đời rời — bản nhân ám ảnh sự ổn định một-một qua sự nghiệp, làm nghề để chứng minh với partner, kiểm tra mãi xem bạn đời còn ngưỡng mộ vai mình không. Phòng vệ kiểu lấy chức danh để giữ tình, chấn thương về thân mật phóng chiếu lên vai diễn; sân khấu xã hội hóa sàn đối phó với người gần nhất, vai diễn mất phương khi quan hệ rớt nhịp.
+**Cách lệch hướng**: kỵ khí từ Phu đeo nghề hóa lo bạn đời rời — bản nhân ám ảnh sự ổn định một-một qua sự nghiệp, làm nghề để chứng minh với bạn đời, kiểm tra mãi xem bạn đời còn ngưỡng mộ vai mình không. Phòng vệ kiểu lấy chức danh để giữ tình, chấn thương về thân mật phóng chiếu lên vai diễn; sân khấu xã hội hóa sàn đối phó với người gần nhất, vai diễn mất phương khi quan hệ rớt nhịp.
 
 **Tự xét**: kỵ khí từ Phu Thê vào sân khấu — chủ thể đang đào sâu cam kết qua nghiệp, hay đang lấy vai diễn làm vũ khí giữ tình một-một? Vai này còn của mình khi không cần ai đứng nhìn?$p$),
 
@@ -455,7 +455,7 @@ $p$**Phi Kỵ nhập Quan Lộc ← Phu Thê** — Phu Thê thiên can hóa tinh
 ($p$Quan Lộc$p$, $p$Huynh Đệ$p$, $p$loc$p$,
 $p$**Phi Lộc nhập Quan Lộc ← Huynh Đệ** — Huynh Đệ thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng đồng đẳng gốc thấm vào vai trò công cộng. Dòng anh chị em, bạn cốt cán, đồng đẳng cùng tầng tình nghĩa chảy thuận về sân khấu xã hội — sự nghiệp được tưới bởi gốc cảm xúc nguyên thủy.
 
-**Cách đắc khí**: Huynh-Quan tương khí, bản nhân có vai diễn được dìu bởi vòng tròn ngang hàng từ gốc — anh chị em hỗ trợ nghề, bạn cốt cán làm chỗ dựa cho vai khó, co-founder ngang vai cùng đi đường dài. Lộc khí từ vùng đồng đẳng rót vào sân khấu thành nhịp nghiệp vụ có gốc tình — chủ thể đứng vai người làm có chỗ dựa cảm xúc nguyên thủy, vốn xã hội bồi đắp dài qua sự song hành của vòng trong, sự nghiệp tới mượt vì tâm có nền không bị lung lay.
+**Cách đắc khí**: Huynh-Quan tương khí, bản nhân có vai diễn được dìu bởi vòng tròn ngang hàng từ gốc — anh chị em hỗ trợ nghề, bạn cốt cán làm chỗ dựa cho vai khó, người đồng sáng lập ngang vai cùng đi đường dài. Lộc khí từ vùng đồng đẳng rót vào sân khấu thành nhịp nghiệp vụ có gốc tình — chủ thể đứng vai người làm có chỗ dựa cảm xúc nguyên thủy, vốn xã hội bồi đắp dài qua sự song hành của vòng trong, sự nghiệp tới mượt vì tâm có nền không bị lung lay.
 
 **Cách lệch hướng**: lộc khí từ Huynh dồn vào nghề hóa cả nể trong vai — bản nhân không tách "tình" khỏi "việc", lẫn lộn anh chị em với đồng nghiệp, neo cốt cách vào vòng tròn thân; phòng vệ kiểu giữ tình mà mất nguyên tắc nghề. Vai diễn xã hội chảy theo sự thoải mái nội tại của vòng trong, ranh giới mờ giữa đồng đẳng gốc và đồng nghiệp, sự nghiệp lệch khi tình lấn việc.
 
@@ -464,7 +464,7 @@ $p$**Phi Lộc nhập Quan Lộc ← Huynh Đệ** — Huynh Đệ thiên can h�
 ($p$Quan Lộc$p$, $p$Huynh Đệ$p$, $p$quyen$p$,
 $p$**Phi Quyền nhập Quan Lộc ← Huynh Đệ** — Huynh Đệ thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng đồng đẳng đặt khung lên vai trò công cộng. Lực anh chị em, sức nắm của bạn cốt cán, áp lực cạnh tranh ngang hàng chi phối cách bản nhân dựng sự nghiệp — sân khấu xã hội mang dấu cấu trúc của vùng đồng đẳng gốc.
 
-**Cách đắc khí**: Huynh-Quan tương khí, bản nhân dụng vòng tròn ngang hàng từ gốc làm trục dựng vai trò — co-founder ngang vai cùng dựng cấu trúc, anh chị em làm đối thoại định hình chức vụ, bạn cốt cán làm trục đo cân. Quyền khí từ Huynh rót vào sân khấu thành lực điều phối có gốc tình — chủ thể đứng vai người làm có đồng đẳng đỡ, dụng vòng trong làm khung đặt vai, vai trò có lực vì có nền cảm xúc nguyên thủy không lung lay.
+**Cách đắc khí**: Huynh-Quan tương khí, bản nhân dụng vòng tròn ngang hàng từ gốc làm trục dựng vai trò — người đồng sáng lập ngang vai cùng dựng cấu trúc, anh chị em làm đối thoại định hình chức vụ, bạn cốt cán làm trục đo cân. Quyền khí từ Huynh rót vào sân khấu thành lực điều phối có gốc tình — chủ thể đứng vai người làm có đồng đẳng đỡ, dụng vòng trong làm khung đặt vai, vai trò có lực vì có nền cảm xúc nguyên thủy không lung lay.
 
 **Cách lệch hướng**: quyền khí từ Huynh siết nghề hóa cuộc tranh ngầm trong nhà — bản nhân biến vai diễn thành sàn đua với anh chị em, đo cốt nghề qua việc hơn-thua với đồng đẳng gốc. Phòng vệ kiểu mang cạnh tranh từ thuở nhỏ vào nghiệp vụ, neo cái tôi vào việc khác-anh-chị-em; vòng lặp kiểm tra-không-yên qua tiêu chí so sánh ngang hàng, sân khấu xã hội hóa sàn tranh giành bóng cũ.
 
@@ -473,7 +473,7 @@ $p$**Phi Quyền nhập Quan Lộc ← Huynh Đệ** — Huynh Đệ thiên can 
 ($p$Quan Lộc$p$, $p$Huynh Đệ$p$, $p$khoa$p$,
 $p$**Phi Khoa nhập Quan Lộc ← Huynh Đệ** — Huynh Đệ thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng đồng đẳng tỏa lên vai trò công cộng. Thanh danh từ anh chị em, từ bạn cốt cán có tiếng, từ vòng tròn ngang hàng có ánh hiển lộ trên sân khấu xã hội — vai diễn mang dấu phẩm của vùng đồng đẳng gốc.
 
-**Cách đắc khí**: Huynh-Quan tương khí, bản nhân có danh nghề đến qua tiếng của vòng trong — anh chị em ruột làm sáng tên, bạn cốt cán bảo chứng cho cốt cách, co-founder cùng có ánh thì vai diễn cũng có. Khoa khí từ Huynh lan vào sân khấu thành thanh danh có gốc tình — chủ thể đứng vai người được biết đến qua chính vòng đồng đẳng nguyên thủy, vốn xã hội dày qua sự công nhận thầm lặng dành cho người có gốc bạn-anh-em sạch.
+**Cách đắc khí**: Huynh-Quan tương khí, bản nhân có danh nghề đến qua tiếng của vòng trong — anh chị em ruột làm sáng tên, bạn cốt cán bảo chứng cho cốt cách, người đồng sáng lập cùng có ánh thì vai diễn cũng có. Khoa khí từ Huynh lan vào sân khấu thành thanh danh có gốc tình — chủ thể đứng vai người được biết đến qua chính vòng đồng đẳng nguyên thủy, vốn xã hội dày qua sự công nhận thầm lặng dành cho người có gốc bạn-anh-em sạch.
 
 **Cách lệch hướng**: khoa khí từ Huynh trưng nghề hóa khoe vòng trong — bản nhân lấy tên anh chị em, lấy tiếng bạn cốt cán làm thẻ vào vai mình; danh nghề được dán nhãn bằng người gốc của mình. Phòng vệ kiểu nhắc xuất thân để có vị, neo tự ngã vào hình ảnh người-có-vòng-trong-đẹp; sân khấu xã hội bóng nhờ vòng tròn nguyên thủy, phẩm gốc của vai chìm sau lớp gia đình-bạn cũ.
 
