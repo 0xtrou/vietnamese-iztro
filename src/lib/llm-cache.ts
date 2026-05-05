@@ -6,7 +6,7 @@
  * exports the key shape + version so client + server agree on key format.
  */
 
-const PROMPT_VERSION = "p5.1-tuvi"; // thêm tầng tuvi (Tử Vi cổ điển) + style block Hán-Việt
+const PROMPT_VERSION = "p5.2-no-questions"; // bỏ section "Câu hỏi mở/tự chiêm" — luận giải kết tự nhiên
 
 export interface CacheKeyParts {
   chartId: string;

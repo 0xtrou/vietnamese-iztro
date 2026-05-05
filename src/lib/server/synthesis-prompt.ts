@@ -173,7 +173,7 @@ const TUVI_CLASSICAL_STYLE = [
   "   • KHÔNG tiên đoán năm/sự kiện cụ thể (\"năm X sẽ giàu/ốm/cưới\")",
   "   • KHÔNG nhãn \"đại cát/đại hung/sướng/khổ\"",
   "   • Cách cục có tên CHỈ khi đủ sao điều kiện",
-  "   • Kết bằng câu hỏi tự chiêm",
+  "   • KHÔNG kết bằng câu hỏi phản chiếu — luận giải dừng tự nhiên ở phần kết",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 
@@ -218,10 +218,7 @@ export function buildPalaceSynthesisSystemPrompt(
       "[3-5 câu — cát hung tổng hợp + tam hợp + đối cung + Triệt Tuần + phi hóa cổ điển]",
       "",
       "## " + (frame === "nature" ? "Khí thế cách cục · đất phát huy" : "Khảo nghiệm bản mệnh"),
-      "[3-5 câu — Hán-Việt cổ điển, đối ngẫu]",
-      "",
-      "## Câu hỏi tự chiêm",
-      "[1-2 câu hỏi mở — đương số tự nghiệm, KHÔNG hứa, KHÔNG đoán]",
+      "[3-5 câu — Hán-Việt cổ điển, đối ngẫu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi phản chiếu.]",
     );
   } else {
     lines.push(
@@ -233,10 +230,7 @@ export function buildPalaceSynthesisSystemPrompt(
       "[3-5 câu nêu các tương tác chính: cụm sao × phi hóa × tam phương × chi]",
       "",
       "## " + (frame === "nature" ? "Hướng phát triển" : "Bài học cốt lõi"),
-      "[3-5 câu — nếu khung Bản chất: đất phù hợp + hướng nở; nếu khung Bài học: bài học cần thấy + chữa lành]",
-      "",
-      "## Câu hỏi mở",
-      "[1-2 câu hỏi mở để đương số tự chiêm nghiệm — KHÔNG hứa, KHÔNG đoán]",
+      "[3-5 câu — nếu khung Bản chất: đất phù hợp + hướng nở; nếu khung Bài học: bài học cần thấy + chữa lành. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi phản chiếu.]",
     );
   }
   return lines.join("\n");
@@ -418,10 +412,7 @@ export function buildOverviewSynthesisSystemPrompt(
       "[3-5 câu — phi hóa giữa các cung trong khía cạnh, đối ngẫu, có nhịp]",
       "",
       "## " + (frame === "nature" ? "Khí thế cách cục · đất phát huy" : "Khảo nghiệm khía cạnh"),
-      "[3-5 câu]",
-      "",
-      "## Câu hỏi tự chiêm",
-      "[1-2 câu]",
+      "[3-5 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi phản chiếu.]",
     );
   } else {
     lines.push(
@@ -433,10 +424,7 @@ export function buildOverviewSynthesisSystemPrompt(
       "[3-5 câu nêu các tương tác chính + phi hóa nội bộ giữa cung]",
       "",
       "## " + (frame === "nature" ? "Đất phát triển + hướng nở" : "Bài học cốt lõi"),
-      "[3-5 câu]",
-      "",
-      "## Câu hỏi mở",
-      "[1-2 câu hỏi để đương số tự chiêm nghiệm]",
+      "[3-5 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi phản chiếu.]",
     );
   }
   return lines.join("\n");
@@ -618,10 +606,7 @@ export function buildChartFrameSynthesisSystemPrompt(
       "[3-5 câu — quan hệ Mệnh nạp âm với Cục, Thân vị, Mệnh chủ + Thân chủ với độ sáng]",
       "",
       "## " + (frame === "nature" ? "Khí thế khung · đất phát huy" : "Khảo nghiệm cốt khung"),
-      "[3-4 câu]",
-      "",
-      "## Câu hỏi tự chiêm",
-      "[1-2 câu]",
+      "[3-4 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi phản chiếu.]",
     );
   } else {
     lines.push(
@@ -633,10 +618,7 @@ export function buildChartFrameSynthesisSystemPrompt(
       "[3-5 câu phân tích quan hệ Mệnh nạp âm với Cục, vị trí Thân, ý nghĩa Mệnh chủ + Thân chủ]",
       "",
       "## " + (frame === "nature" ? "Đất phát triển + hướng nở" : "Bài học cốt lõi của khung"),
-      "[3-4 câu]",
-      "",
-      "## Câu hỏi mở",
-      "[1-2 câu hỏi để chủ thể tự chiêm nghiệm về cốt khung]",
+      "[3-4 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi phản chiếu.]",
     );
   }
   return lines.join("\n");
@@ -775,10 +757,7 @@ export function buildPeriodSynthesisSystemPrompt(
       "[3-5 câu — 4 Hóa phi tinh đáp xuống cung nào, vị trí natal mang sao gì, có tạo cách cục giai đoạn không]",
       "",
       "## " + (frame === "nature" ? "Khí thế giai đoạn · đất phát huy" : "Khảo nghiệm giai đoạn"),
-      "[3-4 câu]",
-      "",
-      "## Câu hỏi tự chiêm",
-      "[1-2 câu]",
+      "[3-4 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi phản chiếu.]",
     );
   } else {
     lines.push(
@@ -790,10 +769,7 @@ export function buildPeriodSynthesisSystemPrompt(
       "[3-5 câu nêu 4 Hóa phi tinh đáp xuống đâu, vùng nào tô màu mạnh nhất]",
       "",
       "## " + (frame === "nature" ? "Đất phát triển trong giai đoạn" : "Bài học giai đoạn"),
-      "[3-4 câu]",
-      "",
-      "## Câu hỏi mở",
-      "[1-2 câu hỏi để chủ thể tự chiêm nghiệm về giai đoạn]",
+      "[3-4 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi phản chiếu.]",
     );
   }
   return lines.join("\n");
