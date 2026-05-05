@@ -20,6 +20,7 @@ import {
 } from "@/lib/interpretation/knowledge-types";
 import { buildPalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
 import { buildDomainKnowledgePack } from "@/lib/interpretation/domain-pack";
+import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import { createClient } from "@/lib/supabase/server";
 import { loadConfig } from "@/lib/server/config";
 import { getCachedText, saveCachedText, deleteCachedText } from "@/lib/server/llm-cache-db";
@@ -223,8 +224,9 @@ export async function POST(req: NextRequest) {
       const pack = buildDomainKnowledgePack({ astrolabe, period, index, domain: params.domain });
       if (pack.palaces.length === 0) throw new Error("Không xây dựng được dữ liệu khía cạnh");
       const labels = resolveFrameLayerLabels(index, params.frame, params.layer);
+      const centerInfo = buildChartCenterInfo(astrolabe);
       systemPrompt = buildOverviewSynthesisSystemPrompt(params.layer, params.domain, params.frame, labels);
-      userPrompt = buildOverviewSynthesisUserPrompt(pack);
+      userPrompt = buildOverviewSynthesisUserPrompt(pack, centerInfo);
       payloadForCache = { domain: params.domain, periodKey: `${params.periodKind}:${period.label}` };
     } else {
       const payload = buildPalacePayload(chart, params, astrolabe, period);

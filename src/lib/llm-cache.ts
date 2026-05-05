@@ -6,7 +6,7 @@
  * exports the key shape + version so client + server agree on key format.
  */
 
-const PROMPT_VERSION = "p4-cachcuc"; // bumped: rename "vi mạch" → "cách cục" + Khung từ DB — invalidate cache cũ
+const PROMPT_VERSION = "p4.1-center-info"; // bumped: thêm chart center info (nạp âm, cục, mệnh chủ) vào overview synthesis
 
 export interface CacheKeyParts {
   chartId: string;

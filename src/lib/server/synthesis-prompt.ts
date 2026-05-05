@@ -15,6 +15,7 @@ import type {
 } from "@/lib/interpretation/domain-pack";
 import { DOMAIN_LABELS, DOMAIN_DESCRIPTIONS } from "@/lib/interpretation/domain-pack";
 import type { Frame, Layer } from "@/lib/interpretation/types";
+import type { ChartCenterInfo } from "@/lib/chart-center-info";
 
 /** Labels resolved từ DB qua resolveFrameLayerLabels(). Truyền vào builder để tránh
  *  prompt builder phải biết về Supabase. */
@@ -340,11 +341,33 @@ function fmtPalaceShort(p: PalaceKnowledgePack): string {
   return `${p.palaceName} (${p.branch}, can ${p.stem}): ${stars.join(", ") || "không có chính tinh"}`;
 }
 
-export function buildOverviewSynthesisUserPrompt(pack: DomainKnowledgePack): string {
+export function buildOverviewSynthesisUserPrompt(
+  pack: DomainKnowledgePack,
+  centerInfo: ChartCenterInfo | null,
+): string {
   const lines: string[] = [];
 
   lines.push(`# Khía cạnh: ${DOMAIN_LABELS[pack.domain]}`);
   lines.push("");
+
+  if (centerInfo) {
+    lines.push("## Khung lá số (chart-level context)");
+    lines.push(`- Năm sinh: ${centerInfo.hoaGiapYear}`);
+    lines.push(
+      `- Âm Dương Giới Tính: ${centerInfo.amDuongGioiTinh}${centerInfo.amDuongNghichLy ? " (nghịch lý)" : ""}`,
+    );
+    lines.push(
+      `- Mệnh nạp âm: ${centerInfo.menhNapAm} (${centerInfo.menhNapAmElement})`,
+    );
+    lines.push(`- Cục: ${centerInfo.cuc}`);
+    lines.push(`- Quan hệ Mệnh-Cục: ${centerInfo.menhCucRelation}`);
+    lines.push(
+      `- Thân: ${centerInfo.thanCuMenh ? "cư Mệnh" : `cư cung ${centerInfo.thanPalaceName ?? "?"} (chi ${centerInfo.bodyBranch})`}`,
+    );
+    lines.push(`- Mệnh chủ: ${centerInfo.menhChu}`);
+    lines.push(`- Thân chủ: ${centerInfo.thanChu}`);
+    lines.push("");
+  }
 
   lines.push("## Các cung trong khía cạnh");
   pack.palaces.forEach((p) => {

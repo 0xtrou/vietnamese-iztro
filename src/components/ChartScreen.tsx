@@ -22,6 +22,7 @@ import {
   resolveOutgoingPhiHoa,
 } from "@/lib/iztro-service";
 import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
+import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import { AppHeader } from "./AppHeader";
 
 function starColor(name: string): string {
@@ -420,14 +421,7 @@ function CenterCard({ astrolabe, input, period, phiHoa }: {
         )}
       </div>
 
-      <div style={{ fontSize: 12, color: "var(--ink-2)", lineHeight: 1.6 }}>
-        <div>Mệnh cục: <strong style={{ color: "var(--ink)" }}>{astrolabe.fiveElementsClass}</strong></div>
-        <div>
-          Mệnh tại: <strong style={{ color: "var(--ink)" }}>{astrolabe.earthlyBranchOfSoulPalace}</strong>
-          {" · "}Thân tại: <strong style={{ color: "var(--ink)" }}>{astrolabe.earthlyBranchOfBodyPalace}</strong>
-        </div>
-
-      </div>
+      <CenterInfoBlock astrolabe={astrolabe} />
 
       <div className="divider" />
 
@@ -464,6 +458,68 @@ function CenterCard({ astrolabe, input, period, phiHoa }: {
       <div style={{ marginTop: "auto", paddingTop: 10, fontSize: 11, color: "var(--ink-3)", fontStyle: "italic", lineHeight: 1.5 }}>
         Bấm vào một cung để đọc khung phản chiếu.
       </div>
+    </div>
+  );
+}
+
+function CenterInfoBlock({ astrolabe }: { astrolabe: Astrolabe }) {
+  const info = buildChartCenterInfo(astrolabe);
+  if (!info) {
+    return (
+      <div style={{ fontSize: 12, color: "var(--ink-2)", lineHeight: 1.6 }}>
+        <div>Mệnh cục: <strong style={{ color: "var(--ink)" }}>{astrolabe.fiveElementsClass}</strong></div>
+        <div>
+          Mệnh tại: <strong style={{ color: "var(--ink)" }}>{astrolabe.earthlyBranchOfSoulPalace}</strong>
+          {" · "}Thân tại: <strong style={{ color: "var(--ink)" }}>{astrolabe.earthlyBranchOfBodyPalace}</strong>
+        </div>
+      </div>
+    );
+  }
+  const Row = ({ label, value }: { label: string; value: React.ReactNode }) => (
+    <div style={{ display: "grid", gridTemplateColumns: "70px 1fr", gap: 6, alignItems: "baseline" }}>
+      <span style={{ fontSize: 11, color: "var(--ink-3)", letterSpacing: 0.4 }}>{label}</span>
+      <span style={{ fontSize: 12, color: "var(--ink)", fontWeight: 500 }}>{value}</span>
+    </div>
+  );
+  return (
+    <div style={{ fontSize: 12, color: "var(--ink-2)", lineHeight: 1.6, display: "flex", flexDirection: "column", gap: 3 }}>
+      <Row label="Năm sinh" value={info.hoaGiapYear} />
+      <Row
+        label="Âm Dương"
+        value={
+          <>
+            {info.amDuongGioiTinh}
+            {info.amDuongNghichLy && (
+              <span style={{ color: "var(--ink-3)", fontWeight: 400, fontStyle: "italic" }}>
+                {" "}· nghịch lý
+              </span>
+            )}
+          </>
+        }
+      />
+      <Row label="Mệnh" value={`${info.menhNapAm} (${info.menhNapAmElement})`} />
+      <Row
+        label="Cục"
+        value={
+          <>
+            {info.cuc}
+            <div style={{ fontSize: 11, color: "var(--ink-3)", fontWeight: 400, fontStyle: "italic" }}>
+              {info.menhCucRelation}
+            </div>
+            {info.thanCuMenh ? (
+              <div style={{ fontSize: 11, color: "var(--ink-3)", fontWeight: 400, fontStyle: "italic" }}>
+                Thân cư Mệnh
+              </div>
+            ) : info.thanPalaceName ? (
+              <div style={{ fontSize: 11, color: "var(--ink-3)", fontWeight: 400, fontStyle: "italic" }}>
+                Thân cư {info.thanPalaceName}
+              </div>
+            ) : null}
+          </>
+        }
+      />
+      <Row label="Mệnh chủ" value={info.menhChu} />
+      <Row label="Thân chủ" value={info.thanChu} />
     </div>
   );
 }
