@@ -7,6 +7,16 @@ import {
   buildStarSystemPrompt,
   buildStarUserPrompt,
 } from "@/lib/interpretation/llm-prompt";
+import {
+  buildPalaceSynthesisSystemPrompt,
+  buildPalaceSynthesisUserPrompt,
+  buildOverviewSynthesisSystemPrompt,
+  buildOverviewSynthesisUserPrompt,
+} from "@/lib/server/synthesis-prompt";
+import { loadKnowledgeDump } from "@/lib/server/knowledge-db";
+import { buildKnowledgeIndex } from "@/lib/interpretation/knowledge-types";
+import { buildPalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
+import { buildDomainKnowledgePack } from "@/lib/interpretation/domain-pack";
 import { createClient } from "@/lib/supabase/server";
 import { loadConfig } from "@/lib/server/config";
 import { getCachedText, saveCachedText, deleteCachedText } from "@/lib/server/llm-cache-db";
@@ -191,6 +201,26 @@ export async function POST(req: NextRequest) {
       systemPrompt = buildStarSystemPrompt(payload);
       userPrompt = buildStarUserPrompt(payload);
       payloadForCache = { branch: params.branch, domain: params.starName, periodKey: `${params.periodKind}:${period.label}` };
+    } else if (params.scope === "palace-synthesis") {
+      // Phase 2 synthesis: server-side build full KnowledgePack từ Supabase + iztro
+      if (!params.branch) throw new Error("Thiếu branch");
+      const palace = astrolabe.palaces.find((p) => p.earthlyBranch === params.branch);
+      if (!palace) throw new Error("Cung không tồn tại");
+      const dump = await loadKnowledgeDump();
+      const index = buildKnowledgeIndex(dump);
+      const pack = buildPalaceKnowledgePack({ astrolabe, palace, period, index });
+      systemPrompt = buildPalaceSynthesisSystemPrompt(params.layer, params.frame);
+      userPrompt = buildPalaceSynthesisUserPrompt(pack);
+      payloadForCache = { branch: params.branch, periodKey: `${params.periodKind}:${period.label}` };
+    } else if (params.scope === "overview-synthesis") {
+      if (!params.domain) throw new Error("Thiếu domain");
+      const dump = await loadKnowledgeDump();
+      const index = buildKnowledgeIndex(dump);
+      const pack = buildDomainKnowledgePack({ astrolabe, period, index, domain: params.domain });
+      if (pack.palaces.length === 0) throw new Error("Không xây dựng được dữ liệu khía cạnh");
+      systemPrompt = buildOverviewSynthesisSystemPrompt(params.layer, params.domain, params.frame);
+      userPrompt = buildOverviewSynthesisUserPrompt(pack);
+      payloadForCache = { domain: params.domain, periodKey: `${params.periodKind}:${period.label}` };
     } else {
       const payload = buildPalacePayload(chart, params, astrolabe, period);
       if (!payload) throw new Error("Không xây dựng được dữ liệu cung");

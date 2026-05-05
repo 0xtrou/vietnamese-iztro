@@ -5,26 +5,69 @@ import {
   Astrolabe,
   BirthInput,
   PeriodInfo,
-  TIME_BRANCHES,
-  resolvePhiHoa,
+  MUTAGEN_LABELS,
+  MUTAGEN_COLORS,
 } from "@/lib/iztro-service";
+import type { MutagenKey } from "@/lib/iztro-service";
+import { useKnowledge } from "@/lib/knowledge-context";
 import {
+  buildDomainKnowledgePack,
+  type DomainKnowledgePack,
   type OverviewDomain,
   DOMAIN_LABELS,
   DOMAIN_DESCRIPTIONS,
-  gatherDomainContext,
-  gatherChartHighlights,
-} from "@/lib/interpretation/overview";
-import type { Layer, Frame } from "@/lib/interpretation/types";
+} from "@/lib/interpretation/domain-pack";
+import type { PalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
 import {
-  LAYER_LABELS_BY_FRAME,
-  LAYER_DESCRIPTIONS_BY_FRAME,
   FRAME_LABELS,
   FRAME_DESCRIPTIONS,
+  LAYER_LABELS_BY_FRAME,
+  LAYER_DESCRIPTIONS_BY_FRAME,
+  type Frame,
+  type Layer,
 } from "@/lib/interpretation/types";
-import type { OverviewLLMPayload } from "@/lib/interpretation/llm-prompt";
+import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
 import { buildCacheKey } from "@/lib/llm-cache";
 import { AppHeader } from "./AppHeader";
+
+const DOMAIN_ORDER: OverviewDomain[] = [
+  "spiritual",
+  "social",
+  "career-family",
+  "legacy",
+];
+
+const PILL_CLASS: Record<MutagenKey, string> = {
+  loc: "pill-loc",
+  quyen: "pill-quyen",
+  khoa: "pill-khoa",
+  ki: "pill-ki",
+};
+
+function starColor(name: string): string {
+  const el = elementOf(name);
+  return el ? ELEMENT_VARS[el] : "var(--ink)";
+}
+
+function MutagenPill({ k }: { k: MutagenKey }) {
+  return (
+    <span
+      className={PILL_CLASS[k]}
+      style={{
+        display: "inline-block",
+        padding: "1px 7px",
+        borderRadius: 999,
+        fontSize: 10,
+        fontWeight: 600,
+        letterSpacing: 0.3,
+      }}
+    >
+      {MUTAGEN_LABELS[k]}
+    </span>
+  );
+}
+
+// ---------------------------------------------------------------------------
 
 interface OverviewProps {
   astrolabe: Astrolabe;
@@ -35,238 +78,517 @@ interface OverviewProps {
   onBack: () => void;
 }
 
-const DOMAIN_ORDER: OverviewDomain[] = ["spiritual", "social", "career-family", "legacy"];
-
-export function OverviewScreen({ astrolabe, input, chartId, period, isOwner, onBack }: OverviewProps) {
+export function OverviewScreen({
+  astrolabe,
+  input,
+  chartId,
+  period,
+  isOwner,
+  onBack,
+}: OverviewProps) {
   const [layer, setLayer] = useState<Layer>("tamly");
   const [frame, setFrame] = useState<Frame>("nature");
-  const phiHoa = useMemo(() => resolvePhiHoa(astrolabe, period), [astrolabe, period]);
-  const highlights = useMemo(() => gatherChartHighlights(astrolabe, period), [astrolabe, period]);
+  const { status: knowledgeStatus, index, error: knowledgeError } = useKnowledge();
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader title="Tra Cứu Tử Vi AI" />
+      <AppHeader
+        title={input.name}
+        rightSlot={
+          <button onClick={onBack} className="btn btn-ghost">
+            ← Lá số
+          </button>
+        }
+      />
 
-      <main className="screen-main" style={{ maxWidth: 920 }}>
-        <button
-          onClick={onBack}
-          style={{
-            background: "transparent", border: "none", color: "var(--ink-3)",
-            cursor: "pointer", fontSize: 13, fontFamily: "var(--sans)", marginBottom: 24, padding: 0,
-          }}
-        >← Lá số</button>
-
-        <div style={{ marginBottom: 24 }}>
+      <main className="screen-main" style={{ maxWidth: 1100 }}>
+        <div style={{ marginBottom: 18 }}>
           <div className="label-eyebrow" style={{ marginBottom: 6 }}>
-            Luận giải chung · {input.name} · {period.label}
+            Luận giải chung · {period.label}
           </div>
-          <h1 className="h2-screen" style={{ fontFamily: "var(--serif)" }}>
-            Bốn khía cạnh — đọc theo tầng <span style={{ color: "var(--accent)" }}>{LAYER_LABELS_BY_FRAME[frame][layer]}</span>
+          <h1
+            className="h2-screen"
+            style={{ fontFamily: "var(--serif)" }}
+          >
+            Bốn khía cạnh —{" "}
+            <span style={{ color: "var(--accent)" }}>
+              {LAYER_LABELS_BY_FRAME[frame][layer]}
+            </span>
           </h1>
         </div>
 
-        {/* Frame wheel — góc nhìn diễn giải */}
-        <FrameWheel frame={frame} onChange={setFrame} />
+        <FrameLayerControls
+          frame={frame}
+          onFrame={setFrame}
+          layer={layer}
+          onLayer={setLayer}
+        />
 
-        {/* Layer toggle (labels swap by frame) */}
-        <div style={{ marginBottom: 8, display: "flex", gap: 6, borderBottom: "1px solid var(--line)" }}>
-          {(["truyenthong", "tamly", "tamlinh"] as Layer[]).map((l) => (
-            <button
-              key={l}
-              onClick={() => setLayer(l)}
-              style={{
-                background: "transparent",
-                border: "none",
-                borderBottom: layer === l ? "2px solid var(--accent)" : "2px solid transparent",
-                color: layer === l ? "var(--ink)" : "var(--ink-3)",
-                padding: "10px 12px",
-                fontSize: 13,
-                fontWeight: layer === l ? 600 : 400,
-                cursor: "pointer",
-                fontFamily: "var(--sans)",
-              }}
-            >
-              {LAYER_LABELS_BY_FRAME[frame][l]}
-            </button>
-          ))}
-        </div>
-        <p style={{ fontSize: 12, color: "var(--ink-3)", margin: "8px 0 28px", fontStyle: "italic" }}>
-          {LAYER_DESCRIPTIONS_BY_FRAME[frame][layer]}
-        </p>
-
-        {/* Highlights panel */}
-        <section style={{ marginBottom: 28 }}>
-          <div className="label-eyebrow" style={{ marginBottom: 8 }}>Nét chính của lá số</div>
-          <div className="surface" style={{ padding: "14px 16px", fontSize: 13, lineHeight: 1.7, color: "var(--ink-2)" }}>
-            <div><strong style={{ color: "var(--ink)" }}>Mệnh cục:</strong> {highlights.fiveElements || "—"}</div>
-            <div><strong style={{ color: "var(--ink)" }}>Mệnh natal:</strong> {highlights.natalSoul ?? "—"}{highlights.natalBody ? ` · Thân: ${highlights.natalBody}` : ""}</div>
-            {highlights.thaiTueBranch && (
-              <div><strong style={{ color: "var(--ink)" }}>Thái Tuế:</strong> {highlights.thaiTueBranch}</div>
-            )}
-            {highlights.laVongBranches.length > 0 && (
-              <div><strong style={{ color: "var(--ink)" }}>La Võng:</strong> {highlights.laVongBranches.join(" — ")}</div>
-            )}
-            {highlights.trietBranches.length > 0 && (
-              <div><strong style={{ color: "var(--ink)" }}>Triệt:</strong> {highlights.trietBranches.join(", ")}</div>
-            )}
-            {highlights.tuanBranches.length > 0 && (
-              <div><strong style={{ color: "var(--ink)" }}>Tuần:</strong> {highlights.tuanBranches.join(", ")}</div>
-            )}
-            {highlights.topPatterns.length > 0 && (
-              <div style={{ marginTop: 6 }}>
-                <strong style={{ color: "var(--ink)" }}>Cách cục đặc biệt:</strong>
-                <ul style={{ margin: "4px 0 0 20px", padding: 0, listStyle: "disc" }}>
-                  {highlights.topPatterns.map((p, i) => (
-                    <li key={i} style={{ fontSize: 12 }}>
-                      <strong style={{ color: "var(--ink)" }}>{p.name}</strong>
-                      <span style={{ color: "var(--ink-3)" }}> — {p.evidence}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+        {knowledgeStatus === "loading" && (
+          <div
+            style={{
+              padding: 24,
+              background: "var(--paper-deep)",
+              borderRadius: 10,
+              color: "var(--ink-faint)",
+              fontSize: 13,
+              textAlign: "center",
+            }}
+          >
+            Đang tải kiến thức Tử Vi…
           </div>
-        </section>
+        )}
+        {knowledgeStatus === "error" && (
+          <div
+            style={{
+              padding: 16,
+              border: "1px solid var(--crimson)",
+              borderRadius: 8,
+              color: "var(--crimson)",
+              fontSize: 13,
+            }}
+          >
+            Không tải được kiến thức: {knowledgeError ?? "lỗi"}
+          </div>
+        )}
 
-        {/* Domain cards — parallel streaming */}
-        <div style={{ display: "grid", gap: 22 }}>
-          {DOMAIN_ORDER.map((domain) => (
-            <DomainCard
-              key={`${domain}-${layer}-${frame}`}
-              chartId={chartId}
-              domain={domain}
-              layer={layer}
-              frame={frame}
-              astrolabe={astrolabe}
-              input={input}
-              period={period}
-              isOwner={isOwner}
-              highlights={highlights}
-              phiHoa={phiHoa}
-            />
-          ))}
-        </div>
+        {knowledgeStatus === "ready" && index && (
+          <div style={{ display: "grid", gap: 18 }}>
+            {DOMAIN_ORDER.map((domain) => (
+              <DomainCard
+                key={`${domain}-${frame}-${layer}`}
+                chartId={chartId}
+                domain={domain}
+                pack={buildDomainKnowledgePack({
+                  astrolabe,
+                  period,
+                  index,
+                  domain,
+                })}
+                layer={layer}
+                frame={frame}
+                period={period}
+                isOwner={isOwner}
+              />
+            ))}
+          </div>
+        )}
       </main>
     </div>
   );
 }
 
-function FrameWheel({ frame, onChange }: { frame: Frame; onChange: (f: Frame) => void }) {
+// ---------------------------------------------------------------------------
+// Frame + Layer controls (same as PalaceScreen)
+
+function FrameLayerControls({
+  frame,
+  onFrame,
+  layer,
+  onLayer,
+}: {
+  frame: Frame;
+  onFrame: (f: Frame) => void;
+  layer: Layer;
+  onLayer: (l: Layer) => void;
+}) {
   const frames: Frame[] = ["nature", "lesson"];
+  const layers: Layer[] = ["truyenthong", "tamly", "tamlinh"];
   return (
-    <div style={{
-      border: "1px solid var(--line)",
-      background: "var(--paper-2)",
-      borderRadius: 10,
-      padding: "12px 14px",
-      marginBottom: 18,
-    }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 8 }}>
-        <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 1.2, color: "var(--ink-3)", fontFamily: "var(--sans)", textTransform: "uppercase" }}>
-          Góc nhìn diễn giải
-        </div>
-        <div style={{
-          display: "inline-flex",
-          alignItems: "center",
-          background: "var(--paper)",
-          border: "1px solid var(--line)",
-          borderRadius: 999,
-          padding: 3,
-          gap: 2,
-        }}>
-          {frames.map((f, i) => (
+    <div
+      style={{
+        background: "var(--paper-deep)",
+        border: "1px solid var(--rule)",
+        borderRadius: 10,
+        padding: "12px 14px",
+        marginBottom: 18,
+        display: "flex",
+        flexDirection: "column",
+        gap: 10,
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+        <span
+          style={{
+            fontSize: 10,
+            textTransform: "uppercase",
+            letterSpacing: 0.8,
+            color: "var(--ink-faint)",
+            fontWeight: 600,
+          }}
+        >
+          Khung
+        </span>
+        <div
+          style={{
+            display: "inline-flex",
+            background: "var(--paper)",
+            border: "1px solid var(--rule)",
+            borderRadius: 999,
+            padding: 2,
+            gap: 2,
+          }}
+        >
+          {frames.map((f) => (
             <button
               key={f}
-              onClick={() => onChange(f)}
+              onClick={() => onFrame(f)}
               style={{
                 background: frame === f ? "var(--accent)" : "transparent",
-                color: frame === f ? "var(--paper)" : "var(--ink-2)",
+                color: frame === f ? "var(--paper)" : "var(--ink-soft)",
                 border: "none",
                 borderRadius: 999,
                 padding: "5px 14px",
                 fontSize: 12,
                 fontWeight: frame === f ? 600 : 500,
                 cursor: "pointer",
-                fontFamily: "var(--sans)",
-                transition: "all 0.18s ease",
-                position: "relative",
+                fontFamily: "inherit",
               }}
             >
               {FRAME_LABELS[f]}
-              {i === 0 && (
-                <span style={{
-                  position: "absolute",
-                  right: -10,
-                  top: "50%",
-                  transform: "translateY(-50%)",
-                  color: "var(--ink-3)",
-                  fontSize: 9,
-                  pointerEvents: "none",
-                }}>⟷</span>
-              )}
+            </button>
+          ))}
+        </div>
+        <span style={{ fontSize: 12, color: "var(--ink-soft)", flex: 1 }}>
+          {FRAME_DESCRIPTIONS[frame]}
+        </span>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+        <span
+          style={{
+            fontSize: 10,
+            textTransform: "uppercase",
+            letterSpacing: 0.8,
+            color: "var(--ink-faint)",
+            fontWeight: 600,
+          }}
+        >
+          Tầng
+        </span>
+        <div
+          style={{
+            display: "inline-flex",
+            background: "var(--paper)",
+            border: "1px solid var(--rule)",
+            borderRadius: 999,
+            padding: 2,
+            gap: 2,
+          }}
+        >
+          {layers.map((l) => (
+            <button
+              key={l}
+              onClick={() => onLayer(l)}
+              style={{
+                background: layer === l ? "var(--ink)" : "transparent",
+                color: layer === l ? "var(--paper)" : "var(--ink-soft)",
+                border: "none",
+                borderRadius: 999,
+                padding: "5px 12px",
+                fontSize: 12,
+                fontWeight: layer === l ? 600 : 500,
+                cursor: "pointer",
+                fontFamily: "inherit",
+              }}
+            >
+              {LAYER_LABELS_BY_FRAME[frame][l]}
             </button>
           ))}
         </div>
       </div>
-      <div style={{ fontSize: 12, lineHeight: 1.55, color: "var(--ink-2)", fontStyle: "italic" }}>
-        {FRAME_DESCRIPTIONS[frame]}
+      <div
+        style={{
+          fontSize: 12,
+          color: "var(--ink-faint)",
+          fontStyle: "italic",
+          lineHeight: 1.5,
+        }}
+      >
+        {LAYER_DESCRIPTIONS_BY_FRAME[frame][layer]}
       </div>
     </div>
   );
 }
 
 // ---------------------------------------------------------------------------
+// Domain card — Phase 1 (terminal layout) + Phase 2 (auto-stream LLM)
 
 interface DomainCardProps {
   chartId: string;
   domain: OverviewDomain;
+  pack: DomainKnowledgePack;
   layer: Layer;
   frame: Frame;
-  astrolabe: Astrolabe;
-  input: BirthInput;
   period: PeriodInfo;
   isOwner: boolean;
-  highlights: ReturnType<typeof gatherChartHighlights>;
-  phiHoa: ReturnType<typeof resolvePhiHoa>;
 }
 
-function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, isOwner, highlights, phiHoa }: DomainCardProps) {
+function DomainCard({
+  chartId,
+  domain,
+  pack,
+  layer,
+  frame,
+  period,
+  isOwner,
+}: DomainCardProps) {
+  return (
+    <article
+      style={{
+        background: "var(--paper)",
+        border: "1px solid var(--rule)",
+        borderRadius: 12,
+        padding: "16px 18px",
+      }}
+    >
+      <header style={{ marginBottom: 12 }}>
+        <div className="label-eyebrow" style={{ marginBottom: 4 }}>
+          {FRAME_LABELS[frame]} · {LAYER_LABELS_BY_FRAME[frame][layer]}
+        </div>
+        <h2
+          style={{
+            fontFamily: "var(--serif)",
+            fontSize: 22,
+            margin: 0,
+            fontWeight: 500,
+          }}
+        >
+          {DOMAIN_LABELS[domain]}
+        </h2>
+        <p
+          style={{
+            fontSize: 12,
+            color: "var(--ink-faint)",
+            margin: "4px 0 0",
+            lineHeight: 1.5,
+          }}
+        >
+          {DOMAIN_DESCRIPTIONS[domain]}
+        </p>
+      </header>
+
+      {/* Phase 1: terminal palaces grid */}
+      <DomainPhase1 pack={pack} />
+
+      {/* Phase 2: LLM synthesis (auto-stream cho owner) */}
+      <DomainPhase2
+        chartId={chartId}
+        domain={domain}
+        layer={layer}
+        frame={frame}
+        period={period}
+        isOwner={isOwner}
+      />
+    </article>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Phase 1 visual: list cung trong domain + internal flows
+
+function DomainPhase1({ pack }: { pack: DomainKnowledgePack }) {
+  return (
+    <div style={{ marginTop: 8 }}>
+      <div
+        style={{
+          fontSize: 10,
+          textTransform: "uppercase",
+          letterSpacing: 0.8,
+          color: "var(--ink-faint)",
+          fontWeight: 600,
+          marginBottom: 8,
+        }}
+      >
+        Cấu trúc khía cạnh ({pack.palaces.length} cung)
+      </div>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
+          gap: 8,
+        }}
+      >
+        {pack.palaces.map((p) => (
+          <PalaceMini key={p.branch} pack={p} />
+        ))}
+      </div>
+
+      {pack.internalFlows.length > 0 && (
+        <div style={{ marginTop: 12 }}>
+          <div
+            style={{
+              fontSize: 10,
+              textTransform: "uppercase",
+              letterSpacing: 0.8,
+              color: "var(--ink-faint)",
+              fontWeight: 600,
+              marginBottom: 6,
+            }}
+          >
+            Phi hóa nội bộ ({pack.internalFlows.length})
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+            {pack.internalFlows.map((f, i) => (
+              <div
+                key={i}
+                style={{
+                  fontSize: 12,
+                  color: "var(--ink-soft)",
+                  display: "flex",
+                  alignItems: "baseline",
+                  gap: 6,
+                  flexWrap: "wrap",
+                }}
+              >
+                <span style={{ color: "var(--ink)" }}>{f.fromPalace}</span>
+                <span
+                  style={{
+                    color: MUTAGEN_COLORS[f.key as MutagenKey],
+                    fontWeight: 600,
+                  }}
+                >
+                  →
+                </span>
+                <MutagenPill k={f.key as MutagenKey} />
+                <span style={{ color: starColor(f.starName), fontWeight: 500 }}>
+                  {f.starName}
+                </span>
+                <span style={{ color: "var(--ink-faint)" }}>→</span>
+                <span style={{ color: "var(--ink)" }}>{f.toPalace}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PalaceMini({ pack }: { pack: PalaceKnowledgePack }) {
+  return (
+    <div
+      style={{
+        border: "1px solid var(--rule-soft)",
+        borderRadius: 8,
+        padding: 10,
+        background: "var(--paper-deep)",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 6 }}>
+        <span
+          style={{
+            fontFamily: "var(--serif)",
+            fontWeight: 600,
+            fontSize: 14,
+            color: "var(--ink)",
+          }}
+        >
+          {pack.palaceName}
+        </span>
+        <span style={{ fontSize: 10, color: "var(--ink-faint)" }}>
+          {pack.stem} · {pack.branch}
+        </span>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
+        {pack.stars.major.length > 0 ? (
+          pack.stars.major.map((s, i) => (
+            <div
+              key={i}
+              style={{
+                fontSize: 12,
+                display: "flex",
+                alignItems: "baseline",
+                gap: 5,
+              }}
+            >
+              <span style={{ color: starColor(s.name), fontWeight: 500 }}>
+                {s.name}
+              </span>
+              {s.brightness && (
+                <span style={{ fontSize: 10, color: "var(--ink-faint)" }}>
+                  {s.brightness.vi_label}
+                </span>
+              )}
+              {s.natalMutagen && <MutagenPill k={s.natalMutagen} />}
+            </div>
+          ))
+        ) : (
+          <div style={{ fontSize: 11, color: "var(--ink-faint)", fontStyle: "italic" }}>
+            (không có chính tinh — mượn cung đối)
+          </div>
+        )}
+        {/* Phi hóa OUT compact */}
+        {pack.phiHoaOut.length > 0 && (
+          <div
+            style={{
+              marginTop: 4,
+              paddingTop: 4,
+              borderTop: "1px dashed var(--rule-soft)",
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 4,
+              fontSize: 10,
+            }}
+          >
+            {pack.phiHoaOut.map((o, i) => (
+              <span
+                key={i}
+                style={{
+                  color: o.isSelf ? MUTAGEN_COLORS[o.key] : "var(--ink-soft)",
+                  fontStyle: o.isSelf ? "italic" : "normal",
+                }}
+              >
+                {MUTAGEN_LABELS[o.key]}
+                {o.isSelf
+                  ? " tự"
+                  : o.targetPalace
+                    ? `→${o.targetPalace.split(" ")[0]}`
+                    : "·"}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Phase 2 — LLM synthesis stream
+
+function DomainPhase2({
+  chartId,
+  domain,
+  layer,
+  frame,
+  period,
+  isOwner,
+}: {
+  chartId: string;
+  domain: OverviewDomain;
+  layer: Layer;
+  frame: Frame;
+  period: PeriodInfo;
+  isOwner: boolean;
+}) {
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [fromCache, setFromCache] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
-  const context = useMemo(
-    () => gatherDomainContext(astrolabe, period, phiHoa, domain),
-    [astrolabe, period, phiHoa, domain],
+  const cacheKey = useMemo(
+    () =>
+      buildCacheKey({
+        chartId,
+        scope: "overview",
+        frame,
+        layer,
+        domain,
+        periodKey: `${period.kind}:${period.label}`,
+      }),
+    [chartId, frame, layer, domain, period],
   );
-
-  const payload: OverviewLLMPayload = useMemo(() => ({
-    chartId,
-    layer,
-    frame,
-    domain,
-    context,
-    highlights,
-    periodLabel: period.label,
-    phiHoaSummary: phiHoa.map((ph) => `${ph.key.toUpperCase()} → ${ph.starName} tại cung ${ph.palaceName ?? "?"}`),
-    birth: {
-      name: input.name,
-      gender: input.gender === "male" ? "Nam" : "Nữ",
-      dateLabel: `${input.calendar === "solar" ? "DL" : "AL"} ${input.date}`,
-      timeLabel: TIME_BRANCHES[input.timeIndex]?.label ?? "",
-    },
-  }), [layer, frame, domain, context, highlights, period, phiHoa, input]);
-
-  const cacheKey = useMemo(() => buildCacheKey({
-    chartId,
-    scope: "overview",
-    frame,
-    layer,
-    domain,
-    periodKey: `${period.kind}:${period.label}`,
-  }), [chartId, frame, layer, domain, period]);
 
   function fetchAndStream(force = false) {
     abortRef.current?.abort();
@@ -284,11 +606,11 @@ function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, i
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            scope: "overview",
-            chartId: payload.chartId,
-            domain: payload.domain,
-            frame: payload.frame,
-            layer: payload.layer,
+            scope: "overview-synthesis",
+            chartId,
+            domain,
+            frame,
+            layer,
             periodKind: period.kind,
             refYear: period.refYear,
             force,
@@ -313,7 +635,10 @@ function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, i
             const line = raw.trim();
             if (!line.startsWith("data:")) continue;
             const data = line.slice(5).trim();
-            if (data === "[DONE]") { setDone(true); continue; }
+            if (data === "[DONE]") {
+              setDone(true);
+              continue;
+            }
             try {
               const j = JSON.parse(data);
               if (j.error) throw new Error(j.error);
@@ -321,7 +646,7 @@ function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, i
                 acc += j.delta;
                 setText(acc);
               }
-            } catch {/* ignore */}
+            } catch { /* ignore parse errors */ }
           }
         }
         setDone(true);
@@ -334,63 +659,106 @@ function DomainCard({ chartId, domain, layer, frame, astrolabe, input, period, i
 
   useEffect(() => {
     abortRef.current?.abort();
-    if (!isOwner) {
-      // Non-owner — never auto-fetch LLM. Gate UI handles display.
-      return;
-    }
+    if (!isOwner) return;
     fetchAndStream();
     return () => abortRef.current?.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cacheKey, isOwner]);
 
-  function refresh() {
-    fetchAndStream(true);
+  if (!isOwner) {
+    return (
+      <div
+        style={{
+          marginTop: 14,
+          padding: "12px 14px",
+          border: "1px solid var(--rule)",
+          borderRadius: 8,
+          background: "var(--paper-deep)",
+          fontSize: 12,
+          color: "var(--ink-soft)",
+          lineHeight: 1.6,
+        }}
+      >
+        Luận giải khía cạnh chỉ dành cho chủ lá số. Cấu trúc Phase 1 ở trên đã
+        đầy đủ cho người xem chia sẻ.
+      </div>
+    );
   }
 
   return (
-    <article className="surface" style={{ padding: "18px 20px", borderLeft: "3px solid var(--accent)" }}>
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, marginBottom: 8 }}>
-        <div>
-          <div className="label-eyebrow" style={{ marginBottom: 4 }}>
-            {FRAME_LABELS[frame]} · {LAYER_LABELS_BY_FRAME[frame][layer]}
-            {fromCache && done && <span style={{ marginLeft: 8, fontSize: 10, color: "var(--ink-3)" }} title="Đã lưu, tải lại nhanh">↩ đã lưu</span>}
-          </div>
-          <h2 style={{ fontFamily: "var(--serif)", fontSize: 20, margin: 0, fontWeight: 500 }}>
-            {DOMAIN_LABELS[domain]}
-          </h2>
+    <div style={{ marginTop: 14 }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          marginBottom: 6,
+        }}
+      >
+        <div
+          style={{
+            fontSize: 10,
+            textTransform: "uppercase",
+            letterSpacing: 0.8,
+            color: "var(--ink-faint)",
+            fontWeight: 600,
+          }}
+        >
+          Tổng hợp khía cạnh
+          {fromCache && done && (
+            <span
+              style={{
+                marginLeft: 8,
+                fontSize: 10,
+                color: "var(--ink-faint)",
+                textTransform: "none",
+                letterSpacing: 0,
+              }}
+              title="Đã lưu, tải lại nhanh"
+            >
+              ↩ đã lưu
+            </span>
+          )}
         </div>
         {(done || error) && (
           <button
-            onClick={refresh}
+            onClick={() => fetchAndStream(true)}
             className="btn btn-ghost"
             style={{ padding: "4px 10px", fontSize: 12 }}
-          >Đọc lại</button>
+          >
+            Đọc lại
+          </button>
         )}
-      </header>
-      <p style={{ fontSize: 12, color: "var(--ink-3)", margin: "0 0 12px", lineHeight: 1.5 }}>
-        {DOMAIN_DESCRIPTIONS[domain]}
-      </p>
-      {!isOwner ? (
-        <div style={{ padding: "12px 14px", border: "1px solid var(--line)", borderRadius: 8, background: "var(--paper-2)", fontSize: 13, color: "var(--ink-2)", lineHeight: 1.6 }}>
-          🔒 Luận giải chi tiết khía cạnh này chỉ dành cho <strong style={{ color: "var(--ink)" }}>chủ lá số</strong>. Bạn vẫn xem được tất cả cung, sao, độ sáng, phi hóa qua đường dẫn chia sẻ.
-        </div>
-      ) : error ? (
-        <div style={{ color: "var(--crimson)", fontSize: 13, padding: "10px 12px", border: "1px solid var(--crimson)", borderRadius: 8 }}>
+      </div>
+      {error ? (
+        <div
+          style={{
+            color: "var(--crimson)",
+            fontSize: 13,
+            padding: "10px 12px",
+            border: "1px solid var(--crimson)",
+            borderRadius: 8,
+          }}
+        >
           Lỗi: {error}
         </div>
       ) : (
-        <div className="prose-llm">
+        <div className="prose-llm" style={{ borderTop: "1px solid var(--rule-soft)", paddingTop: 10 }}>
           <Markdown text={text} />
           {!done && text && <span className="streaming-cursor" />}
-          {!done && !text && <div style={{ color: "var(--ink-3)", fontSize: 13 }}>Đang soạn diễn giải…</div>}
+          {!done && !text && (
+            <div style={{ color: "var(--ink-faint)", fontSize: 13 }}>
+              Đang phân tích khía cạnh…
+            </div>
+          )}
         </div>
       )}
-    </article>
+    </div>
   );
 }
 
 // ---------------------------------------------------------------------------
-// Minimal markdown renderer (same as PalaceScreen drawer)
+// Minimal markdown renderer
 
 function Markdown({ text }: { text: string }) {
   const lines = text.split("\n");
@@ -415,7 +783,11 @@ function Markdown({ text }: { text: string }) {
       out.push(<h2 key={`h2-${i}`}>{renderInline(trimmed.slice(2))}</h2>);
     } else if (trimmed.startsWith("- ")) {
       flushParagraph(i);
-      out.push(<li key={`li-${i}`} style={{ marginLeft: 16 }}>{renderInline(trimmed.slice(2))}</li>);
+      out.push(
+        <li key={`li-${i}`} style={{ marginLeft: 16 }}>
+          {renderInline(trimmed.slice(2))}
+        </li>,
+      );
     } else if (trimmed === "") {
       flushParagraph(i);
     } else {

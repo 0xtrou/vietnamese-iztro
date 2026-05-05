@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
+import { KnowledgeProvider } from "@/lib/knowledge-context";
 
 const SITE_URL = "https://iztro.solo.engineer";
 const SITE_NAME = "Tra Cứu Tử Vi AI";
@@ -120,8 +121,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        {children}
-        <Footer />
+        <KnowledgeProvider>
+          {children}
+          <Footer />
+        </KnowledgeProvider>
       </body>
     </html>
   );

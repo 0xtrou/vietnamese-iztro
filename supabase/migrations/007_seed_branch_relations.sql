@@ -1,0 +1,118 @@
+-- Seed: tuvi_branch_relations (12 chi)
+-- Source: src/lib/branch-relations.ts (port mechanical, không sáng tạo).
+-- Frame: chi là VECTOR PHƯƠNG VỊ — ngũ hành × thời điểm × tính chất.
+-- Re-runnable: dùng INSERT ... ON CONFLICT DO UPDATE.
+
+insert into public.tuvi_branch_relations
+  (branch, archetype, tendencies, ngu_hanh, yang_yin, season,
+   nhi_hop_partner, nhi_hop_meaning,
+   luc_xung_partner, luc_xung_meaning,
+   luc_hai_partner, luc_hai_meaning)
+values
+  ('Tý',
+   'Thủy dương — nguồn sâu giữa đêm đông',
+   'Cung tại Tý mang phẩm chất ẩn-sâu, suy ngẫm, tinh anh ngầm. Năng lượng tập trung vào nội tại, ít phô trương ra ngoài. Có xu hướng quan sát kỹ trước khi hành động.',
+   'thuy', 'duong', 'đông',
+   'Sửu', 'Hợp Thổ — nước thấm đất, ổn định nền',
+   'Ngọ', 'Thủy ↔ Hỏa — đối cực âm/dương, ẩn/hiện',
+   'Mùi', 'ngầm ngại — nước đêm vs đất ngọt cuối hạ'),
+
+  ('Sửu',
+   'Thổ âm — đất ẩm cuối đông',
+   'Cung tại Sửu mang phẩm chất bền-chậm, tích trữ, cần cù. Nhịp đi không nhanh nhưng dày. Có xu hướng giữ và xây nền.',
+   'tho', 'am', 'đông',
+   'Tý', 'Hợp Thổ — nước thấm đất, ổn định nền',
+   'Mùi', 'Thổ ↔ Thổ — 2 kho đối nhau (Thủy khố ↔ Mộc khố)',
+   'Ngọ', 'ngầm ngại — đất đêm vs lửa đỉnh'),
+
+  ('Dần',
+   'Mộc dương — cây mạnh đầu xuân',
+   'Cung tại Dần mang phẩm chất khởi-đầu, vươn cao, can đảm. Năng lượng tăng tốc nhanh. Có xu hướng đi đầu, mở đường.',
+   'moc', 'duong', 'xuân',
+   'Hợi', 'Hợp Mộc — gỗ + nước, sinh khí mới',
+   'Thân', 'Mộc ↔ Kim — sinh khí ↔ cắt tỉa',
+   'Tỵ', 'ngầm ngại — gỗ mới vs lửa âm (gỗ bị thiêu)'),
+
+  ('Mão',
+   'Mộc âm — cây mềm giữa xuân',
+   'Cung tại Mão mang phẩm chất mềm-dẻo, uốn theo, sinh trưởng tinh tế. Có xu hướng kết nối, tạo vẻ đẹp, thiên hướng nghệ thuật.',
+   'moc', 'am', 'xuân',
+   'Tuất', 'Hợp Hỏa — gỗ + đất khô, lửa bừng',
+   'Dậu', 'Mộc ↔ Kim — mềm vs sắc, lụa vs đao',
+   'Thìn', 'ngầm ngại — gỗ mềm vs đất ẩm (kẹt)'),
+
+  ('Thìn',
+   'Thổ dương — đất ẩm cuối xuân, kho Thủy',
+   'Cung tại Thìn mang phẩm chất biến-hóa, ấp ủ, năng lượng dồi dào nhưng cần kích hoạt. Là một trong 4 ''kho'' (mộ khố). Trên trục Thiên La (Thìn-Tuất) — có cảm giác bị ''lưới'' nghiệp quả.',
+   'tho', 'duong', 'xuân',
+   'Dậu', 'Hợp Kim — đất luyện kim loại, hoàn thiện',
+   'Tuất', 'Thổ ↔ Thổ — Thiên La ↔ Địa Võng (lưới đầy nghiệp)',
+   'Mão', 'ngầm ngại — gỗ mềm vs đất ẩm (kẹt)'),
+
+  ('Tỵ',
+   'Hỏa âm — lửa nội đầu hạ',
+   'Cung tại Tỵ mang phẩm chất sắc-bén ngầm, trí tuệ chiến lược, lửa được kiểm soát. Có xu hướng quan sát rồi mới đốt cháy đúng chỗ.',
+   'hoa', 'am', 'hạ',
+   'Thân', 'Hợp Thủy — lửa + kim, hóa nước (rất tinh tế)',
+   'Hợi', 'Hỏa ↔ Thủy — chiến lược ↔ tĩnh sâu',
+   'Dần', 'ngầm ngại — gỗ mới vs lửa âm (gỗ bị thiêu)'),
+
+  ('Ngọ',
+   'Hỏa dương — mặt trời đỉnh trưa',
+   'Cung tại Ngọ mang phẩm chất rạng-rỡ, công khai, năng lượng đỉnh điểm. Có xu hướng biểu hiện ra ngoài rõ, cần được nhìn thấy.',
+   'hoa', 'duong', 'hạ',
+   'Mùi', 'Hợp Hỏa-Thổ — đỉnh dương + chuyển âm, ngọt cuối',
+   'Tý', 'Thủy ↔ Hỏa — đối cực âm/dương, ẩn/hiện',
+   'Sửu', 'ngầm ngại — đất đêm vs lửa đỉnh'),
+
+  ('Mùi',
+   'Thổ âm — đất khô cuối hạ, kho Mộc',
+   'Cung tại Mùi mang phẩm chất bao-dung, ngọt, cuối chu kỳ chuyển sang nghỉ. Là kho Mộc. Tính cách dịu, nuôi dưỡng người khác.',
+   'tho', 'am', 'hạ',
+   'Ngọ', 'Hợp Hỏa-Thổ — đỉnh dương + chuyển âm, ngọt cuối',
+   'Sửu', 'Thổ ↔ Thổ — 2 kho đối nhau (Thủy khố ↔ Mộc khố)',
+   'Tý', 'ngầm ngại — nước đêm vs đất ngọt cuối hạ'),
+
+  ('Thân',
+   'Kim dương — kim loại tinh đầu thu',
+   'Cung tại Thân mang phẩm chất sắc-cứng, dứt khoát, biến hóa thông minh. Là ''sinh địa'' của Thủy. Có xu hướng chuyển động nhiều, di chuyển vật lý hoặc tinh thần.',
+   'kim', 'duong', 'thu',
+   'Tỵ', 'Hợp Thủy — lửa + kim, hóa nước (rất tinh tế)',
+   'Dần', 'Mộc ↔ Kim — sinh khí ↔ cắt tỉa',
+   'Hợi', 'ngầm ngại — kim chuyển vs nước sâu (ngộp)'),
+
+  ('Dậu',
+   'Kim âm — kim loại đã rèn, giữa thu',
+   'Cung tại Dậu mang phẩm chất tinh-luyện, sắc nhưng đẹp, hoàng hôn. Có xu hướng hoàn thiện chi tiết, gu thẩm mỹ cao. Mặt trời đang lặn — pha ''rút về trong''.',
+   'kim', 'am', 'thu',
+   'Thìn', 'Hợp Kim — đất luyện kim loại, hoàn thiện',
+   'Mão', 'Mộc ↔ Kim — mềm vs sắc, lụa vs đao',
+   'Tuất', 'ngầm ngại — kim luyện vs đất nóng (méo)'),
+
+  ('Tuất',
+   'Thổ dương — đất khô cuối thu, kho Hỏa',
+   'Cung tại Tuất mang phẩm chất chứa-giữ, bảo vệ, là kho Hỏa. Trên trục Địa Võng (Thìn-Tuất) — cảm thức ''lưới'' nghiệp quả từ tổ tiên + môi trường.',
+   'tho', 'duong', 'thu',
+   'Mão', 'Hợp Hỏa — gỗ + đất khô, lửa bừng',
+   'Thìn', 'Thổ ↔ Thổ — Thiên La ↔ Địa Võng (lưới đầy nghiệp)',
+   'Dậu', 'ngầm ngại — kim luyện vs đất nóng (méo)'),
+
+  ('Hợi',
+   'Thủy âm — biển sâu đầu đông',
+   'Cung tại Hợi mang phẩm chất sâu-rộng, chứa nhiều, nội quan. Có xu hướng hấp thu, không phô. Là ''tuyệt địa'' của Hỏa — pha tĩnh.',
+   'thuy', 'am', 'đông',
+   'Dần', 'Hợp Mộc — gỗ + nước, sinh khí mới',
+   'Tỵ', 'Hỏa ↔ Thủy — chiến lược ↔ tĩnh sâu',
+   'Thân', 'ngầm ngại — kim chuyển vs nước sâu (ngộp)')
+on conflict (branch) do update set
+  archetype          = excluded.archetype,
+  tendencies         = excluded.tendencies,
+  ngu_hanh           = excluded.ngu_hanh,
+  yang_yin           = excluded.yang_yin,
+  season             = excluded.season,
+  nhi_hop_partner    = excluded.nhi_hop_partner,
+  nhi_hop_meaning    = excluded.nhi_hop_meaning,
+  luc_xung_partner   = excluded.luc_xung_partner,
+  luc_xung_meaning   = excluded.luc_xung_meaning,
+  luc_hai_partner    = excluded.luc_hai_partner,
+  luc_hai_meaning    = excluded.luc_hai_meaning;

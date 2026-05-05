@@ -6,7 +6,7 @@
  * exports the key shape + version so client + server agree on key format.
  */
 
-const PROMPT_VERSION = "p3.4-thuanviet"; // bumped: stricter VN-only rule + cover all phụ tinh — invalidate old cache
+const PROMPT_VERSION = "p4-vimach"; // bumped: Phase 1 DB knowledge + Phase 2 synthesis — invalidate old cache
 
 export interface CacheKeyParts {
   chartId: string;

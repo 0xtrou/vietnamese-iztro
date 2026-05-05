@@ -43,7 +43,13 @@ import { mutagenToKey } from "@/lib/iztro-service";
 const VALID_FRAMES: Frame[] = ["lesson", "nature"];
 const VALID_LAYERS: Layer[] = ["truyenthong", "tamly", "tamlinh"];
 const VALID_PERIOD_KINDS: PeriodKind[] = ["natal", "decadal", "yearly", "ageYearly"];
-const VALID_SCOPES = ["palace", "overview", "star"] as const;
+const VALID_SCOPES = [
+  "palace",
+  "palace-synthesis",
+  "overview",
+  "overview-synthesis",
+  "star",
+] as const;
 const VALID_STAR_TYPES = ["major", "minor", "adjective", "ring"] as const;
 
 export type ScopeKind = typeof VALID_SCOPES[number];
@@ -98,11 +104,11 @@ export function validateParams(p: ThinClientParams): { ok: true; params: Validat
     scope, layer: p.layer as Layer, frame: p.frame as Frame, periodKind, refYear,
   };
 
-  if (scope === "palace" || scope === "star") {
+  if (scope === "palace" || scope === "palace-synthesis" || scope === "star") {
     if (!p.branch || !VALID_BRANCHES.includes(p.branch)) return { ok: false, error: "Invalid branch" };
     validated.branch = p.branch;
   }
-  if (scope === "overview") {
+  if (scope === "overview" || scope === "overview-synthesis") {
     if (!p.domain || !VALID_DOMAINS.includes(p.domain as OverviewDomain)) return { ok: false, error: "Invalid domain" };
     validated.domain = p.domain as OverviewDomain;
   }
@@ -151,6 +157,12 @@ export function buildCacheKey(params: ValidatedParams, chartId: string, periodLa
   const periodKey = `${params.periodKind}:${periodLabel}`;
   if (params.scope === "palace") {
     return [PROMPT_VERSION, chartId, "palace", params.frame, params.layer, params.branch ?? "", "", periodKey].join("|");
+  }
+  if (params.scope === "palace-synthesis") {
+    return [PROMPT_VERSION, chartId, "palace-synthesis", params.frame, params.layer, params.branch ?? "", "", periodKey].join("|");
+  }
+  if (params.scope === "overview-synthesis") {
+    return [PROMPT_VERSION, chartId, "overview-synthesis", params.frame, params.layer, "", params.domain ?? "", periodKey].join("|");
   }
   if (params.scope === "overview") {
     return [PROMPT_VERSION, chartId, "overview", params.frame, params.layer, "", params.domain ?? "", periodKey].join("|");

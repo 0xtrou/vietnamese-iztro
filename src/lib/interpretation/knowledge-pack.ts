@@ -1,0 +1,370 @@
+/**
+ * Phase 1 KnowledgePack assembler — gộp iztro chart data + Supabase knowledge
+ * thành cấu trúc đầy đủ để render UI VÀ feed vào LLM Phase 2 synthesis.
+ *
+ * Source of truth = Supabase (qua KnowledgeIndex). iztro chỉ cung cấp
+ * cấu trúc lá số: tên cung, sao, độ sáng, mutagen tự nhiên, branch/stem.
+ */
+
+import type {
+  Astrolabe,
+  Palace,
+  PeriodInfo,
+  MutagenKey,
+} from "@/lib/iztro-service";
+import {
+  MUTAGEN_ORDER,
+  branchIndex,
+  resolveOutgoingPhiHoa,
+  resolvePhiHoa,
+  mutagenToKey,
+} from "@/lib/iztro-service";
+import type {
+  KnowledgeIndex,
+  StarRow,
+  MutagenRow,
+  BrightnessRow,
+  BranchRelationRow,
+  PalaceDimension,
+  PalaceMutagenRow,
+} from "./knowledge-types";
+
+const BRANCH_ORDER = [
+  "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ",
+  "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi",
+];
+
+// iztro vi-VN dùng "Bất" cho key `bu`; DB của ta dùng "Hãm" / key `ham`.
+// Normalize iztro brightness label → DB key.
+const BRIGHTNESS_LABEL_TO_KEY: Record<string, string> = {
+  "Miếu": "mieu",
+  "Vượng": "vuong",
+  "Đắc": "dac",
+  "Lợi": "loi",
+  "Bình": "binh",
+  "Hãm": "ham",
+  "Bất": "ham",     // iztro vi-VN
+  "Hạn": "han",
+};
+
+function normalizeBrightnessKey(label?: string): string | null {
+  if (!label) return null;
+  return BRIGHTNESS_LABEL_TO_KEY[label] ?? null;
+}
+
+// ---------------------------------------------------------------------------
+// Public types — shape feed ra UI và LLM Phase 2
+
+export interface StarPack {
+  name: string;
+  category: "major" | "minor" | "adjective";
+  brightnessLabel: string | null;     // raw từ iztro
+  brightness: BrightnessRow | null;   // tra cứu từ DB
+  natalMutagen: MutagenKey | null;    // sao này có Hóa natal không
+  /** Mô tả sao từ DB. null nếu sao không có trong tuvi_stars. */
+  info: StarRow | null;
+}
+
+export interface PhiHoaOutPack {
+  key: MutagenKey;
+  starName: string;
+  isSelf: boolean;
+  targetBranch: string | null;
+  targetPalace: string | null;
+  /** Câu mô tả emit từ DB (palace_mutagen_emit). */
+  emitMeaning: string | null;
+  /** Câu mô tả tự hóa từ DB (mutagens.self_meaning) — chỉ khi isSelf. */
+  selfMeaning: string | null;
+  mutagenInfo: MutagenRow | null;
+}
+
+export interface PhiHoaInPack {
+  key: MutagenKey;
+  starName: string;
+  /** Cung gốc bắn Hóa này tới (theo natal stem) — undefined cho period mode. */
+  sourcePalaceName: string | null;
+  /** Câu mô tả receive từ DB (palace_mutagen_receive). */
+  receiveMeaning: string | null;
+  mutagenInfo: MutagenRow | null;
+}
+
+export interface RelatedPalaceSlot {
+  /** Vai trò relative palace có với palace gốc. */
+  role: "self" | "opposite" | "trine-3" | "trine-9";
+  branch: string;
+  palaceName: string;
+  stars: { name: string; brightnessLabel: string | null; mutagen: MutagenKey | null }[];
+}
+
+export interface PalaceKnowledgePack {
+  /* Palace metadata */
+  palaceName: string;          // tên cung trong scope (period nếu có)
+  natalPalaceName: string;     // tên cung natal (gốc)
+  branch: string;
+  stem: string;
+  period: {
+    kind: PeriodInfo["kind"];
+    label: string;
+    refYear: number;
+    ageRange?: [number, number];
+  };
+
+  /* Palace lesson info từ DB */
+  palaceInfo: {
+    essence: string;
+    domain: string;
+    psychological: string;
+    spiritual: string;
+    dimensions: PalaceDimension[];
+  } | null;
+
+  /* Branch info từ DB */
+  branchInfo: BranchRelationRow | null;
+
+  /* Stars trong cung (chính tinh + phụ tinh + thần sát) */
+  stars: {
+    major: StarPack[];
+    minor: StarPack[];
+    adjective: StarPack[];
+  };
+
+  /* Phi hóa */
+  phiHoaOut: PhiHoaOutPack[];   // 4 mũi tên xuất từ stem cung này
+  phiHoaIn: PhiHoaInPack[];     // các Hóa đáp xuống cung này (natal + period)
+
+  /* Cluster context: tam phương tứ chính */
+  related: RelatedPalaceSlot[];
+}
+
+// ---------------------------------------------------------------------------
+// Assembler
+
+interface BuildArgs {
+  astrolabe: Astrolabe;
+  palace: Palace;
+  period: PeriodInfo;
+  index: KnowledgeIndex;
+}
+
+export function buildPalaceKnowledgePack({
+  astrolabe,
+  palace,
+  period,
+  index,
+}: BuildArgs): PalaceKnowledgePack {
+  const branch = palace.earthlyBranch;
+  const stem = palace.heavenlyStem;
+  const branchIdx = branchIndex(branch);
+  const palaceNameInScope =
+    period.palaceNamesByBranchIndex[branchIdx] || palace.name;
+
+  // 1. Palace info từ DB
+  const palaceInfoRow = index.palaceByName.get(palaceNameInScope);
+  const palaceInfo = palaceInfoRow
+    ? {
+        essence: palaceInfoRow.essence,
+        domain: palaceInfoRow.domain,
+        psychological: palaceInfoRow.psychological,
+        spiritual: palaceInfoRow.spiritual,
+        dimensions: palaceInfoRow.dimensions ?? [],
+      }
+    : null;
+
+  // 2. Branch info từ DB
+  const branchInfo = index.branchByName.get(branch) ?? null;
+
+  // 3. Stars
+  const buildStarPack = (
+    s: { name: string; brightness?: string; mutagen?: string },
+    category: "major" | "minor" | "adjective",
+  ): StarPack => {
+    const brightnessKey = normalizeBrightnessKey(s.brightness);
+    const brightness = brightnessKey
+      ? index.brightnessByKey.get(brightnessKey) ?? null
+      : null;
+    const natalMutagen = s.mutagen ? mutagenToKey(s.mutagen) : null;
+    const info = index.starByName.get(s.name) ?? null;
+    return {
+      name: s.name,
+      category,
+      brightnessLabel: s.brightness ?? null,
+      brightness,
+      natalMutagen,
+      info,
+    };
+  };
+
+  const stars = {
+    major: palace.majorStars.map((s) =>
+      buildStarPack(s as { name: string; brightness?: string; mutagen?: string }, "major"),
+    ),
+    minor: palace.minorStars.map((s) =>
+      buildStarPack(s as { name: string; brightness?: string; mutagen?: string }, "minor"),
+    ),
+    adjective: palace.adjectiveStars.map((s) =>
+      buildStarPack(s as { name: string; brightness?: string; mutagen?: string }, "adjective"),
+    ),
+  };
+
+  // 4. Phi hóa OUT — 4 mũi tên từ stem cung này
+  const outgoing = resolveOutgoingPhiHoa(
+    astrolabe,
+    palace,
+    period.palaceNamesByBranchIndex,
+  );
+  const phiHoaOut: PhiHoaOutPack[] = outgoing.map((o) => {
+    const mutagenInfo = index.mutagenByKey.get(o.key) ?? null;
+    let emitMeaning: string | null = null;
+    let selfMeaning: string | null = null;
+    if (o.isSelf) {
+      // Tự hóa — dùng self_meaning chung từ mutagens
+      selfMeaning = mutagenInfo?.self_meaning ?? null;
+      // Cũng có thể emit về chính cung (palace_mutagen_emit khi target = self)
+      const emitKey = `${palaceNameInScope}|${o.key}`;
+      emitMeaning = index.emitByPalaceMutagen.get(emitKey) ?? null;
+    } else {
+      const emitKey = `${palaceNameInScope}|${o.key}`;
+      emitMeaning = index.emitByPalaceMutagen.get(emitKey) ?? null;
+    }
+    return {
+      key: o.key,
+      starName: o.starName,
+      isSelf: o.isSelf,
+      targetBranch: o.targetBranch ?? null,
+      targetPalace: o.targetPalace ?? null,
+      emitMeaning,
+      selfMeaning,
+      mutagenInfo,
+    };
+  });
+
+  // 5. Phi hóa IN — các Hóa đáp xuống cung này
+  // Strategy: lấy tất cả phi hóa landings (natal + period) và filter cái nào land tại branch này.
+  // Cũng tính incoming từ tất cả 12 cung khác bắn Hóa đến đây (natal stem cluster).
+  const phiHoaIn: PhiHoaInPack[] = [];
+  // a) Natal/period landings (theo flyingMutagens hoặc star.mutagen)
+  const landings = resolvePhiHoa(astrolabe, period);
+  landings
+    .filter((l) => l.branch === branch)
+    .forEach((l) => {
+      const mutagenInfo = index.mutagenByKey.get(l.key) ?? null;
+      const receiveKey = `${palaceNameInScope}|${l.key}`;
+      const receiveMeaning = index.receiveByPalaceMutagen.get(receiveKey) ?? null;
+      phiHoaIn.push({
+        key: l.key,
+        starName: l.starName,
+        sourcePalaceName: null, // landing không có source — đây là cung chứa sao Hóa
+        receiveMeaning,
+        mutagenInfo,
+      });
+    });
+  // b) Outgoing từ các cung khác bắn vào branch này (natal stem cluster)
+  // Mỗi cung khác có 4 outgoing, nếu target = branch hiện tại → đây là phi hóa IN.
+  astrolabe.palaces.forEach((src) => {
+    if (src.earthlyBranch === branch) return; // skip self (đã có trong tự hóa)
+    const srcOutgoing = resolveOutgoingPhiHoa(
+      astrolabe,
+      src,
+      period.palaceNamesByBranchIndex,
+    );
+    srcOutgoing
+      .filter((o) => o.targetBranch === branch && !o.isSelf)
+      .forEach((o) => {
+        const mutagenInfo = index.mutagenByKey.get(o.key) ?? null;
+        const receiveKey = `${palaceNameInScope}|${o.key}`;
+        const receiveMeaning =
+          index.receiveByPalaceMutagen.get(receiveKey) ?? null;
+        const srcIdx = branchIndex(src.earthlyBranch);
+        const sourceName =
+          period.palaceNamesByBranchIndex[srcIdx] || src.name;
+        // Tránh trùng nếu đã có entry từ landing (cùng key + starName)
+        const dup = phiHoaIn.some(
+          (p) => p.key === o.key && p.starName === o.starName,
+        );
+        if (!dup) {
+          phiHoaIn.push({
+            key: o.key,
+            starName: o.starName,
+            sourcePalaceName: sourceName,
+            receiveMeaning,
+            mutagenInfo,
+          });
+        } else {
+          // Nếu trùng nhưng sourcePalace chưa set → cập nhật
+          const existing = phiHoaIn.find(
+            (p) => p.key === o.key && p.starName === o.starName,
+          );
+          if (existing && !existing.sourcePalaceName) {
+            existing.sourcePalaceName = sourceName;
+          }
+        }
+      });
+  });
+  phiHoaIn.sort(
+    (a, b) => MUTAGEN_ORDER.indexOf(a.key) - MUTAGEN_ORDER.indexOf(b.key),
+  );
+
+  // 6. Tam phương tứ chính
+  const related: RelatedPalaceSlot[] = [];
+  const addSlot = (
+    role: RelatedPalaceSlot["role"],
+    targetBranchName: string,
+  ) => {
+    const target = astrolabe.palaces.find(
+      (p) => p.earthlyBranch === targetBranchName,
+    );
+    if (!target) return;
+    const idx = branchIndex(target.earthlyBranch);
+    const palaceNameRel = period.palaceNamesByBranchIndex[idx] || target.name;
+    const stars = [
+      ...target.majorStars,
+      ...target.minorStars,
+      ...target.adjectiveStars,
+    ].map((s) => {
+      const star = s as { name: string; brightness?: string; mutagen?: string };
+      return {
+        name: star.name,
+        brightnessLabel: star.brightness ?? null,
+        mutagen: star.mutagen ? mutagenToKey(star.mutagen) : null,
+      };
+    });
+    related.push({
+      role,
+      branch: target.earthlyBranch,
+      palaceName: palaceNameRel,
+      stars,
+    });
+  };
+  // Self
+  addSlot("self", branch);
+  // Opposite (xung chiếu): +6 modulo 12
+  const oppositeBranch = BRANCH_ORDER[(branchIdx + 6) % 12];
+  addSlot("opposite", oppositeBranch);
+  // Trine ±4
+  const trinePlus = BRANCH_ORDER[(branchIdx + 4) % 12];
+  const trineMinus = BRANCH_ORDER[(branchIdx + 8) % 12];
+  addSlot("trine-3", trinePlus);
+  addSlot("trine-9", trineMinus);
+
+  return {
+    palaceName: palaceNameInScope,
+    natalPalaceName: palace.name,
+    branch,
+    stem,
+    period: {
+      kind: period.kind,
+      label: period.label,
+      refYear: period.refYear,
+      ageRange: period.ageRange,
+    },
+    palaceInfo,
+    branchInfo,
+    stars,
+    phiHoaOut,
+    phiHoaIn,
+    related,
+  };
+}
+
+// Suppress unused warnings on imported types referenced via JSDoc / future use
+export type { PalaceMutagenRow };

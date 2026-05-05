@@ -1,0 +1,677 @@
+"use client";
+
+/**
+ * PalaceCircuitMobile — full-screen mobile layout cho 1 cung.
+ * Tabs để tránh scroll dài: Tổng quan / Sao / Phi hóa / Liên quan.
+ * Sticky header + sticky bottom CTA.
+ */
+
+import { useState } from "react";
+import type {
+  PalaceKnowledgePack,
+  StarPack,
+  PhiHoaOutPack,
+  PhiHoaInPack,
+  RelatedPalaceSlot,
+} from "@/lib/interpretation/knowledge-pack";
+import { MUTAGEN_LABELS, MUTAGEN_COLORS } from "@/lib/iztro-service";
+import type { MutagenKey } from "@/lib/iztro-service";
+import { elementOf, ELEMENT_VARS, ELEMENT_LABELS } from "@/lib/star-elements";
+
+type Tab = "overview" | "stars" | "phihoa" | "related";
+
+const TAB_LABELS: Record<Tab, string> = {
+  overview: "Tổng quan",
+  stars: "Sao",
+  phihoa: "Phi hóa",
+  related: "Liên quan",
+};
+
+const RELATED_LABELS: Record<RelatedPalaceSlot["role"], string> = {
+  self: "Cung này",
+  opposite: "Xung chiếu",
+  "trine-3": "Tam hợp +4",
+  "trine-9": "Tam hợp +8",
+};
+
+const PILL_CLASS: Record<MutagenKey, string> = {
+  loc: "pill-loc",
+  quyen: "pill-quyen",
+  khoa: "pill-khoa",
+  ki: "pill-ki",
+};
+
+function starColor(name: string): string {
+  const el = elementOf(name);
+  return el ? ELEMENT_VARS[el] : "var(--ink)";
+}
+
+function elementLabel(name: string): string {
+  const el = elementOf(name);
+  return el ? ELEMENT_LABELS[el] : "";
+}
+
+function MutagenPill({ k }: { k: MutagenKey }) {
+  return (
+    <span
+      className={PILL_CLASS[k]}
+      style={{
+        display: "inline-block",
+        padding: "1px 8px",
+        borderRadius: 999,
+        fontSize: 11,
+        fontWeight: 600,
+        letterSpacing: 0.3,
+      }}
+    >
+      {MUTAGEN_LABELS[k]}
+    </span>
+  );
+}
+
+function BrightnessBar({ level }: { level: number }) {
+  return (
+    <span
+      style={{
+        display: "inline-flex",
+        gap: 1,
+        alignItems: "center",
+        marginLeft: 4,
+        verticalAlign: "middle",
+      }}
+      aria-hidden
+    >
+      {Array.from({ length: 7 }).map((_, i) => (
+        <span
+          key={i}
+          style={{
+            width: 2.5,
+            height: 7,
+            background: i < level ? "var(--ink-soft)" : "var(--rule-soft)",
+            borderRadius: 1,
+          }}
+        />
+      ))}
+    </span>
+  );
+}
+
+// ---------------------------------------------------------------------------
+
+function StarBlock({ star, compact }: { star: StarPack; compact: boolean }) {
+  return (
+    <div
+      style={{
+        padding: compact ? "8px 0" : "12px 0",
+        borderBottom: "1px dashed var(--rule-soft)",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "baseline", gap: 6, flexWrap: "wrap" }}>
+        <span
+          style={{
+            color: starColor(star.name),
+            fontWeight: 600,
+            fontSize: compact ? 14 : 16,
+            fontFamily: "var(--serif)",
+          }}
+        >
+          {star.name}
+        </span>
+        {star.brightness && (
+          <span style={{ fontSize: 11, color: "var(--ink-faint)" }}>
+            {star.brightness.vi_label}
+            <BrightnessBar level={star.brightness.energy_level} />
+          </span>
+        )}
+        <span style={{ fontSize: 11, color: "var(--ink-faint)" }}>
+          {elementLabel(star.name)}
+        </span>
+        {star.natalMutagen && <MutagenPill k={star.natalMutagen} />}
+      </div>
+      {!compact && star.info && (
+        <div
+          style={{
+            fontSize: 13,
+            color: "var(--ink-soft)",
+            lineHeight: 1.6,
+            marginTop: 6,
+          }}
+        >
+          <span style={{ color: "var(--ink)", fontWeight: 500 }}>
+            {star.info.archetype}
+          </span>{" "}
+          {star.info.description}
+        </div>
+      )}
+      {!compact && star.brightness && (
+        <div
+          style={{
+            fontSize: 12,
+            color: "var(--ink-faint)",
+            lineHeight: 1.55,
+            marginTop: 4,
+            fontStyle: "italic",
+          }}
+        >
+          {star.brightness.meaning}
+        </div>
+      )}
+      {compact && star.info && (
+        <div
+          style={{
+            fontSize: 12,
+            color: "var(--ink-soft)",
+            lineHeight: 1.5,
+            marginTop: 2,
+          }}
+        >
+          {star.info.archetype}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PhiHoaOutItem({ item }: { item: PhiHoaOutPack }) {
+  const color = MUTAGEN_COLORS[item.key];
+  return (
+    <div
+      style={{
+        padding: "10px 12px",
+        borderLeft: `3px solid ${color}`,
+        background: "var(--paper)",
+        marginBottom: 8,
+        borderRadius: "0 6px 6px 0",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "baseline", gap: 6, flexWrap: "wrap" }}>
+        <MutagenPill k={item.key} />
+        <span
+          style={{
+            fontSize: 13,
+            fontWeight: 600,
+            color: starColor(item.starName),
+          }}
+        >
+          {item.starName}
+        </span>
+        <span style={{ color: "var(--ink-faint)", fontSize: 12 }}>
+          {item.isSelf
+            ? "→ tự hóa"
+            : item.targetPalace
+              ? `→ ${item.targetPalace}`
+              : "(không hiện)"}
+        </span>
+      </div>
+      {(item.emitMeaning || item.selfMeaning) && (
+        <div
+          style={{
+            fontSize: 13,
+            color: "var(--ink-soft)",
+            lineHeight: 1.6,
+            marginTop: 6,
+          }}
+        >
+          {item.isSelf && item.selfMeaning ? (
+            <>
+              <span style={{ fontStyle: "italic", color: "var(--ink-faint)" }}>
+                Tự hóa:{" "}
+              </span>
+              {item.selfMeaning}
+            </>
+          ) : (
+            item.emitMeaning
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PhiHoaInItem({ item }: { item: PhiHoaInPack }) {
+  const color = MUTAGEN_COLORS[item.key];
+  return (
+    <div
+      style={{
+        padding: "10px 12px",
+        borderRight: `3px solid ${color}`,
+        background: "var(--paper)",
+        marginBottom: 8,
+        borderRadius: "6px 0 0 6px",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "baseline", gap: 6, flexWrap: "wrap" }}>
+        <MutagenPill k={item.key} />
+        <span
+          style={{
+            fontSize: 13,
+            fontWeight: 600,
+            color: starColor(item.starName),
+          }}
+        >
+          {item.starName}
+        </span>
+        <span style={{ color: "var(--ink-faint)", fontSize: 12 }}>
+          {item.sourcePalaceName ? `← ${item.sourcePalaceName}` : "(natal)"}
+        </span>
+      </div>
+      {item.receiveMeaning && (
+        <div
+          style={{
+            fontSize: 13,
+            color: "var(--ink-soft)",
+            lineHeight: 1.6,
+            marginTop: 6,
+          }}
+        >
+          {item.receiveMeaning}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function RelatedCard({ slot }: { slot: RelatedPalaceSlot }) {
+  return (
+    <div
+      style={{
+        border: "1px solid var(--rule-soft)",
+        borderRadius: 10,
+        padding: 12,
+        background: "var(--paper)",
+        marginBottom: 10,
+      }}
+    >
+      <div
+        style={{
+          fontSize: 10,
+          textTransform: "uppercase",
+          letterSpacing: 0.8,
+          color: "var(--ink-faint)",
+          fontWeight: 600,
+          marginBottom: 4,
+        }}
+      >
+        {RELATED_LABELS[slot.role]}
+      </div>
+      <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 8 }}>
+        <span
+          style={{
+            fontSize: 16,
+            fontWeight: 600,
+            color: "var(--ink)",
+            fontFamily: "var(--serif)",
+          }}
+        >
+          {slot.palaceName}
+        </span>
+        <span style={{ fontSize: 12, color: "var(--ink-faint)" }}>{slot.branch}</span>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+        {slot.stars.length === 0 ? (
+          <span style={{ fontSize: 12, color: "var(--ink-faint)" }}>—</span>
+        ) : (
+          slot.stars.map((s, i) => (
+            <div
+              key={i}
+              style={{ fontSize: 13, display: "flex", alignItems: "baseline", gap: 6 }}
+            >
+              <span style={{ color: starColor(s.name), fontWeight: 500 }}>{s.name}</span>
+              {s.brightnessLabel && (
+                <span style={{ color: "var(--ink-faint)", fontSize: 11 }}>
+                  {s.brightnessLabel}
+                </span>
+              )}
+              {s.mutagen && <MutagenPill k={s.mutagen} />}
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+
+export interface PalaceCircuitMobileProps {
+  pack: PalaceKnowledgePack;
+  onAnalyzeClick?: () => void;
+  analyzeLoading?: boolean;
+}
+
+export default function PalaceCircuitMobile({
+  pack,
+  onAnalyzeClick,
+  analyzeLoading,
+}: PalaceCircuitMobileProps) {
+  const [tab, setTab] = useState<Tab>("overview");
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        minHeight: "100dvh",
+        background: "var(--paper)",
+        marginLeft: "calc(-1 * clamp(14px, 4vw, 24px))",
+        marginRight: "calc(-1 * clamp(14px, 4vw, 24px))",
+      }}
+    >
+      {/* Sticky header */}
+      <div
+        style={{
+          position: "sticky",
+          top: 0,
+          zIndex: 10,
+          background: "var(--paper-deep)",
+          borderBottom: "1px solid var(--rule)",
+          padding: "12px 16px 0",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
+          <h2
+            style={{
+              fontSize: 22,
+              fontWeight: 500,
+              fontFamily: "var(--serif)",
+              margin: 0,
+              color: "var(--ink)",
+            }}
+          >
+            {pack.palaceName}
+          </h2>
+          <span style={{ fontSize: 12, color: "var(--ink-faint)" }}>
+            {pack.stem} · {pack.branch}
+          </span>
+          <span
+            style={{
+              fontSize: 11,
+              color: "var(--ink-faint)",
+              textTransform: "uppercase",
+              letterSpacing: 0.5,
+              marginLeft: "auto",
+            }}
+          >
+            {pack.period.label}
+          </span>
+        </div>
+
+        {/* Tabs */}
+        <div
+          style={{
+            display: "flex",
+            gap: 4,
+            marginTop: 12,
+            overflowX: "auto",
+            paddingBottom: 0,
+          }}
+        >
+          {(Object.keys(TAB_LABELS) as Tab[]).map((t) => {
+            const active = tab === t;
+            return (
+              <button
+                key={t}
+                onClick={() => setTab(t)}
+                style={{
+                  padding: "8px 14px",
+                  border: "none",
+                  background: "transparent",
+                  color: active ? "var(--ink)" : "var(--ink-faint)",
+                  fontSize: 13,
+                  fontWeight: active ? 600 : 500,
+                  cursor: "pointer",
+                  borderBottom: active ? "2px solid var(--accent)" : "2px solid transparent",
+                  whiteSpace: "nowrap",
+                  fontFamily: "inherit",
+                }}
+              >
+                {TAB_LABELS[t]}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Body */}
+      <div
+        style={{
+          flex: 1,
+          padding: "16px 16px 100px",
+          display: "flex",
+          flexDirection: "column",
+          gap: 14,
+        }}
+      >
+        {tab === "overview" && (
+          <>
+            {pack.palaceInfo && (
+              <div
+                style={{
+                  fontSize: 14,
+                  color: "var(--ink-soft)",
+                  fontStyle: "italic",
+                  lineHeight: 1.6,
+                  padding: "0 4px",
+                }}
+              >
+                {pack.palaceInfo.essence}
+              </div>
+            )}
+            {pack.palaceInfo && (
+              <Section title="Bài học cung">
+                <BlockField label="Đời thường" body={pack.palaceInfo.domain} />
+                <BlockField label="Tâm lý" body={pack.palaceInfo.psychological} />
+                <BlockField label="Linh hồn" body={pack.palaceInfo.spiritual} />
+              </Section>
+            )}
+            {pack.branchInfo && (
+              <Section title={`Chi ${pack.branchInfo.branch}`}>
+                <div style={{ fontSize: 14, color: "var(--ink)", fontWeight: 500, marginBottom: 4 }}>
+                  {pack.branchInfo.archetype}
+                </div>
+                <div style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.6, marginBottom: 10 }}>
+                  {pack.branchInfo.tendencies}
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 12 }}>
+                  {pack.branchInfo.ngu_hanh && (
+                    <KvRow
+                      k="Ngũ hành"
+                      v={`${pack.branchInfo.ngu_hanh}${pack.branchInfo.yang_yin ? ` (${pack.branchInfo.yang_yin})` : ""}`}
+                    />
+                  )}
+                  {pack.branchInfo.season && <KvRow k="Mùa" v={pack.branchInfo.season} />}
+                  {pack.branchInfo.nhi_hop_partner && (
+                    <KvRow k="Nhị hợp" v={`${pack.branchInfo.nhi_hop_partner} — ${pack.branchInfo.nhi_hop_meaning ?? ""}`} />
+                  )}
+                  {pack.branchInfo.luc_xung_partner && (
+                    <KvRow k="Lục xung" v={`${pack.branchInfo.luc_xung_partner} — ${pack.branchInfo.luc_xung_meaning ?? ""}`} />
+                  )}
+                  {pack.branchInfo.luc_hai_partner && (
+                    <KvRow k="Lục hại" v={`${pack.branchInfo.luc_hai_partner} — ${pack.branchInfo.luc_hai_meaning ?? ""}`} />
+                  )}
+                </div>
+              </Section>
+            )}
+            {pack.palaceInfo && pack.palaceInfo.dimensions.length > 0 && (
+              <Section title="Khía cạnh cung phủ">
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  {pack.palaceInfo.dimensions.map((d, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        fontSize: 13,
+                        color: "var(--ink-soft)",
+                        lineHeight: 1.5,
+                        paddingLeft: 10,
+                        borderLeft: "2px solid var(--rule-soft)",
+                      }}
+                    >
+                      <span style={{ color: "var(--ink)", fontWeight: 500 }}>{d.name}</span>
+                      {d.note ? <span> — {d.note}</span> : null}
+                    </div>
+                  ))}
+                </div>
+              </Section>
+            )}
+          </>
+        )}
+
+        {tab === "stars" && (
+          <>
+            {pack.stars.major.length > 0 && (
+              <Section title={`Chính tinh (${pack.stars.major.length})`}>
+                {pack.stars.major.map((s, i) => (
+                  <StarBlock key={i} star={s} compact={false} />
+                ))}
+              </Section>
+            )}
+            {pack.stars.minor.length > 0 && (
+              <Section title={`Phụ tinh (${pack.stars.minor.length})`}>
+                {pack.stars.minor.map((s, i) => (
+                  <StarBlock key={i} star={s} compact={true} />
+                ))}
+              </Section>
+            )}
+            {pack.stars.adjective.length > 0 && (
+              <Section title={`Thần sát · tạp diệu (${pack.stars.adjective.length})`}>
+                {pack.stars.adjective.map((s, i) => (
+                  <StarBlock key={i} star={s} compact={true} />
+                ))}
+              </Section>
+            )}
+            {pack.stars.major.length === 0 &&
+              pack.stars.minor.length === 0 &&
+              pack.stars.adjective.length === 0 && <Empty />}
+          </>
+        )}
+
+        {tab === "phihoa" && (
+          <>
+            <Section title={`Phi hóa xuất (${pack.phiHoaOut.length})`}>
+              {pack.phiHoaOut.length === 0 ? (
+                <Empty />
+              ) : (
+                pack.phiHoaOut.map((o, i) => <PhiHoaOutItem key={i} item={o} />)
+              )}
+            </Section>
+            <Section title={`Phi hóa nhập (${pack.phiHoaIn.length})`}>
+              {pack.phiHoaIn.length === 0 ? (
+                <Empty />
+              ) : (
+                pack.phiHoaIn.map((o, i) => <PhiHoaInItem key={i} item={o} />)
+              )}
+            </Section>
+          </>
+        )}
+
+        {tab === "related" && (
+          <>
+            {pack.related.map((r, i) => (
+              <RelatedCard key={i} slot={r} />
+            ))}
+          </>
+        )}
+      </div>
+
+      {/* Sticky bottom CTA */}
+      {onAnalyzeClick && (
+        <div
+          style={{
+            position: "sticky",
+            bottom: 0,
+            background: "var(--paper-deep)",
+            borderTop: "1px solid var(--rule)",
+            padding: "10px 16px",
+            zIndex: 10,
+          }}
+        >
+          <button
+            className="btn btn-accent"
+            onClick={onAnalyzeClick}
+            disabled={analyzeLoading}
+            style={{ width: "100%", justifyContent: "center", minHeight: 44 }}
+          >
+            {analyzeLoading ? "Đang phân tích…" : "Phân tích vi mạch"}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div
+      style={{
+        background: "var(--paper)",
+        border: "1px solid var(--rule-soft)",
+        borderRadius: 10,
+        padding: "12px 14px",
+      }}
+    >
+      <div
+        style={{
+          fontSize: 11,
+          textTransform: "uppercase",
+          letterSpacing: 0.8,
+          color: "var(--ink-faint)",
+          fontWeight: 600,
+          marginBottom: 10,
+          paddingBottom: 6,
+          borderBottom: "1px solid var(--rule-soft)",
+        }}
+      >
+        {title}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function BlockField({ label, body }: { label: string; body: string }) {
+  return (
+    <div style={{ marginBottom: 10 }}>
+      <div
+        style={{
+          fontSize: 10,
+          textTransform: "uppercase",
+          letterSpacing: 0.5,
+          color: "var(--ink-faint)",
+          fontWeight: 600,
+          marginBottom: 3,
+        }}
+      >
+        {label}
+      </div>
+      <div style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.6 }}>{body}</div>
+    </div>
+  );
+}
+
+function KvRow({ k, v }: { k: string; v: string }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+      <span
+        style={{
+          color: "var(--ink-faint)",
+          fontSize: 10,
+          textTransform: "uppercase",
+          letterSpacing: 0.4,
+        }}
+      >
+        {k}
+      </span>
+      <span style={{ color: "var(--ink-soft)", fontSize: 13, lineHeight: 1.5 }}>{v}</span>
+    </div>
+  );
+}
+
+function Empty() {
+  return (
+    <div style={{ fontSize: 13, color: "var(--ink-faint)", fontStyle: "italic", padding: 8 }}>
+      Không có dữ liệu.
+    </div>
+  );
+}
