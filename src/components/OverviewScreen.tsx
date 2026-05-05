@@ -95,83 +95,118 @@ export function OverviewScreen({
         }
       />
 
-      <main className="screen-main" style={{ maxWidth: 1100 }}>
-        <div style={{ marginBottom: 18 }}>
-          <div className="label-eyebrow" style={{ marginBottom: 6 }}>
-            Luận giải chung · {period.label}
+      <main
+        className="screen-main overview-screen-grid"
+        style={{ maxWidth: 1280 }}
+      >
+        {/* Left column — content */}
+        <div style={{ minWidth: 0 }}>
+          <div style={{ marginBottom: 18 }}>
+            <div className="label-eyebrow" style={{ marginBottom: 6 }}>
+              Luận giải chung · {period.label}
+            </div>
+            <h1 className="h2-screen" style={{ fontFamily: "var(--serif)" }}>
+              Bốn khía cạnh —{" "}
+              <span style={{ color: "var(--accent)" }}>
+                {index?.layerFrameByCombo.get(`${frame}|${layer}`)?.vi_label ?? layer}
+              </span>
+            </h1>
           </div>
-          <h1
-            className="h2-screen"
-            style={{ fontFamily: "var(--serif)" }}
-          >
-            Bốn khía cạnh —{" "}
-            <span style={{ color: "var(--accent)" }}>
-              {index?.layerFrameByCombo.get(`${frame}|${layer}`)?.vi_label ?? layer}
-            </span>
-          </h1>
+
+          {knowledgeStatus === "loading" && (
+            <div
+              style={{
+                padding: 24,
+                background: "var(--paper-deep)",
+                borderRadius: 10,
+                color: "var(--ink-faint)",
+                fontSize: 13,
+                textAlign: "center",
+              }}
+            >
+              Đang tải kiến thức Tử Vi…
+            </div>
+          )}
+          {knowledgeStatus === "error" && (
+            <div
+              style={{
+                padding: 16,
+                border: "1px solid var(--crimson)",
+                borderRadius: 8,
+                color: "var(--crimson)",
+                fontSize: 13,
+              }}
+            >
+              Không tải được kiến thức: {knowledgeError ?? "lỗi"}
+            </div>
+          )}
+
+          {knowledgeStatus === "ready" && index && (
+            <div style={{ display: "grid", gap: 18 }}>
+              {DOMAIN_ORDER.map((domain) => (
+                <DomainCard
+                  key={`${domain}-${frame}-${layer}`}
+                  chartId={chartId}
+                  domain={domain}
+                  pack={buildDomainKnowledgePack({
+                    astrolabe,
+                    period,
+                    index,
+                    domain,
+                  })}
+                  layer={layer}
+                  frame={frame}
+                  period={period}
+                  isOwner={isOwner}
+                  index={index}
+                />
+              ))}
+            </div>
+          )}
         </div>
 
+        {/* Right column — sidebar */}
         {index && (
-          <FrameLayerControls
-            frame={frame}
-            onFrame={setFrame}
-            layer={layer}
-            onLayer={setLayer}
-            index={index}
-          />
-        )}
-
-        {knowledgeStatus === "loading" && (
-          <div
+          <aside
+            className="overview-screen-sidebar"
             style={{
-              padding: 24,
-              background: "var(--paper-deep)",
-              borderRadius: 10,
-              color: "var(--ink-faint)",
-              fontSize: 13,
-              textAlign: "center",
+              display: "flex",
+              flexDirection: "column",
+              gap: 12,
             }}
           >
-            Đang tải kiến thức Tử Vi…
-          </div>
-        )}
-        {knowledgeStatus === "error" && (
-          <div
-            style={{
-              padding: 16,
-              border: "1px solid var(--crimson)",
-              borderRadius: 8,
-              color: "var(--crimson)",
-              fontSize: 13,
-            }}
-          >
-            Không tải được kiến thức: {knowledgeError ?? "lỗi"}
-          </div>
-        )}
-
-        {knowledgeStatus === "ready" && index && (
-          <div style={{ display: "grid", gap: 18 }}>
-            {DOMAIN_ORDER.map((domain) => (
-              <DomainCard
-                key={`${domain}-${frame}-${layer}`}
-                chartId={chartId}
-                domain={domain}
-                pack={buildDomainKnowledgePack({
-                  astrolabe,
-                  period,
-                  index,
-                  domain,
-                })}
-                layer={layer}
-                frame={frame}
-                period={period}
-                isOwner={isOwner}
-                index={index}
-              />
-            ))}
-          </div>
+            <FrameLayerControls
+              frame={frame}
+              onFrame={setFrame}
+              layer={layer}
+              onLayer={setLayer}
+              index={index}
+            />
+          </aside>
         )}
       </main>
+
+      <style jsx>{`
+        :global(.overview-screen-grid) {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) 320px;
+          gap: 24px;
+          align-items: start;
+        }
+        :global(.overview-screen-sidebar) {
+          position: sticky;
+          top: 16px;
+        }
+        @media (max-width: 1024px) {
+          :global(.overview-screen-grid) {
+            grid-template-columns: 1fr !important;
+          }
+          :global(.overview-screen-sidebar) {
+            position: static !important;
+            order: -1;
+          }
+        }
+      `}</style>
     </div>
   );
 }

@@ -69,58 +69,107 @@ export function PalaceScreen({
           </button>
         }
       />
-      <main className="screen-main" style={{ maxWidth: 1100 }}>
-        {/* Frame + Layer toggles (apply to Phase 2 synthesis) */}
+      <main
+        className="screen-main palace-screen-grid"
+        style={{ maxWidth: 1280 }}
+      >
+        {/* Left column — content */}
+        <div style={{ minWidth: 0 }}>
+          {knowledgeStatus === "loading" && <SkeletonCircuit />}
+          {knowledgeStatus === "error" && (
+            <div
+              style={{
+                padding: 16,
+                border: "1px solid var(--crimson)",
+                borderRadius: 8,
+                color: "var(--crimson)",
+                fontSize: 13,
+              }}
+            >
+              Không tải được dữ liệu kiến thức: {knowledgeError ?? "lỗi không xác định"}.
+            </div>
+          )}
+          {knowledgeStatus === "ready" && pack && (
+            <PalaceCircuitResponsive
+              pack={pack}
+              onAnalyzeClick={isOwner ? () => setShowSynthesis(true) : undefined}
+            />
+          )}
+
+          {!isOwner && knowledgeStatus === "ready" && (
+            <div
+              style={{
+                marginTop: 16,
+                padding: "12px 16px",
+                border: "1px solid var(--rule)",
+                borderRadius: 8,
+                background: "var(--paper-deep)",
+                fontSize: 13,
+                color: "var(--ink-soft)",
+                textAlign: "center",
+              }}
+            >
+              Phân tích cách cục chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ
+              cấu trúc bên trên.
+            </div>
+          )}
+        </div>
+
+        {/* Right column — sidebar (sticky on desktop, top on tablet/mobile) */}
         {isOwner && index && (
-          <FrameLayerControls
-            frame={frame}
-            onFrame={setFrame}
-            layer={layer}
-            onLayer={setLayer}
-            index={index}
-          />
-        )}
-
-        {/* Phase 1: knowledge circuit */}
-        {knowledgeStatus === "loading" && <SkeletonCircuit />}
-        {knowledgeStatus === "error" && (
-          <div
+          <aside
+            className="palace-screen-sidebar"
             style={{
-              padding: 16,
-              border: "1px solid var(--crimson)",
-              borderRadius: 8,
-              color: "var(--crimson)",
-              fontSize: 13,
+              display: "flex",
+              flexDirection: "column",
+              gap: 12,
             }}
           >
-            Không tải được dữ liệu kiến thức: {knowledgeError ?? "lỗi không xác định"}.
-          </div>
-        )}
-        {knowledgeStatus === "ready" && pack && (
-          <PalaceCircuitResponsive
-            pack={pack}
-            onAnalyzeClick={isOwner ? () => setShowSynthesis(true) : undefined}
-          />
-        )}
-
-        {!isOwner && knowledgeStatus === "ready" && (
-          <div
-            style={{
-              marginTop: 16,
-              padding: "12px 16px",
-              border: "1px solid var(--rule)",
-              borderRadius: 8,
-              background: "var(--paper-deep)",
-              fontSize: 13,
-              color: "var(--ink-soft)",
-              textAlign: "center",
-            }}
-          >
-            Phân tích cách cục chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ
-            cấu trúc bên trên.
-          </div>
+            <FrameLayerControls
+              frame={frame}
+              onFrame={setFrame}
+              layer={layer}
+              onLayer={setLayer}
+              index={index}
+            />
+            <button
+              className="palace-screen-analyze-btn btn btn-accent"
+              onClick={() => setShowSynthesis(true)}
+              style={{ width: "100%", justifyContent: "center", minHeight: 42 }}
+            >
+              Phân tích cách cục
+            </button>
+          </aside>
         )}
       </main>
+
+      <style jsx>{`
+        :global(.palace-screen-grid) {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) 320px;
+          gap: 24px;
+          align-items: start;
+        }
+        :global(.palace-screen-sidebar) {
+          position: sticky;
+          top: 16px;
+        }
+        @media (max-width: 1024px) {
+          :global(.palace-screen-grid) {
+            grid-template-columns: 1fr !important;
+          }
+          :global(.palace-screen-sidebar) {
+            position: static !important;
+            order: -1;
+          }
+        }
+        @media (max-width: 768px) {
+          /* Mobile circuit có bottom sticky CTA riêng — ẩn button trong sidebar */
+          :global(.palace-screen-analyze-btn) {
+            display: none !important;
+          }
+        }
+      `}</style>
 
       {showSynthesis && pack && index && (
         <SynthesisDrawer

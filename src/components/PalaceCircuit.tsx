@@ -372,16 +372,9 @@ function RelatedPalaceCard({ slot }: { slot: RelatedPalaceSlot }) {
 
 export interface PalaceCircuitProps {
   pack: PalaceKnowledgePack;
-  /** Optional Phase 2 button — caller hooks vào để mở drawer. */
-  onAnalyzeClick?: () => void;
-  analyzeLoading?: boolean;
 }
 
-export default function PalaceCircuit({
-  pack,
-  onAnalyzeClick,
-  analyzeLoading,
-}: PalaceCircuitProps) {
+export default function PalaceCircuit({ pack }: PalaceCircuitProps) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       {/* ── Header ─────────────────────────────────────────────────────── */}
@@ -592,19 +585,6 @@ export default function PalaceCircuit({
           ))}
         </div>
       </Section>
-
-      {/* ── Footer CTA Phase 2 ────────────────────────────────────────── */}
-      {onAnalyzeClick && (
-        <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 8 }}>
-          <button
-            className="btn btn-accent"
-            onClick={onAnalyzeClick}
-            disabled={analyzeLoading}
-          >
-            {analyzeLoading ? "Đang phân tích…" : "Phân tích cách cục"}
-          </button>
-        </div>
-      )}
 
       {/* Responsive: collapse 2-col → 1-col on narrower screens */}
       <style jsx>{`
