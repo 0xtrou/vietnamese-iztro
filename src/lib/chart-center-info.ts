@@ -177,8 +177,8 @@ export function buildChartCenterInfo(
 ): ChartCenterInfo | null {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const a = astrolabe as any;
-  const chineseDate = a.chineseDate;
-  const yearly = chineseDate?.yearly as [string, string] | undefined;
+  // rawDates.chineseDate là structured object; astrolabe.chineseDate top-level là string
+  const yearly = a.rawDates?.chineseDate?.yearly as [string, string] | undefined;
   if (!yearly) return null;
 
   const [yearStem, yearBranch] = yearly;
