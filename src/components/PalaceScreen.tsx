@@ -43,7 +43,6 @@ export function PalaceScreen({
 
   const [frame, setFrame] = useState<Frame>("nature");
   const [layer, setLayer] = useState<Layer>("tamly");
-  const [showSynthesis, setShowSynthesis] = useState(false);
 
   const pack = useMemo(() => {
     if (!palace || !index) return null;
@@ -90,10 +89,7 @@ export function PalaceScreen({
             </div>
           )}
           {knowledgeStatus === "ready" && pack && (
-            <PalaceCircuitResponsive
-              pack={pack}
-              onAnalyzeClick={isOwner ? () => setShowSynthesis(true) : undefined}
-            />
+            <PalaceCircuitResponsive pack={pack} />
           )}
 
           {!isOwner && knowledgeStatus === "ready" && (
@@ -115,14 +111,14 @@ export function PalaceScreen({
           )}
         </div>
 
-        {/* Right column — sidebar (sticky on desktop, top on tablet/mobile) */}
-        {isOwner && index && (
+        {/* Right column — sidebar (controls + inline synthesis panel) */}
+        {isOwner && index && pack && (
           <aside
             className="palace-screen-sidebar"
             style={{
               display: "flex",
               flexDirection: "column",
-              gap: 12,
+              gap: 14,
             }}
           >
             <FrameLayerControls
@@ -132,13 +128,14 @@ export function PalaceScreen({
               onLayer={setLayer}
               index={index}
             />
-            <button
-              className="palace-screen-analyze-btn btn btn-accent"
-              onClick={() => setShowSynthesis(true)}
-              style={{ width: "100%", justifyContent: "center", minHeight: 42 }}
-            >
-              Phân tích cách cục
-            </button>
+            <SynthesisPanel
+              pack={pack}
+              frame={frame}
+              layer={layer}
+              chartId={chartId}
+              period={period}
+              index={index}
+            />
           </aside>
         )}
       </main>
@@ -166,17 +163,6 @@ export function PalaceScreen({
         }
       `}</style>
 
-      {showSynthesis && pack && index && (
-        <SynthesisDrawer
-          pack={pack}
-          frame={frame}
-          layer={layer}
-          chartId={chartId}
-          period={period}
-          index={index}
-          onClose={() => setShowSynthesis(false)}
-        />
-      )}
     </div>
   );
 }
@@ -352,16 +338,15 @@ function SkeletonCircuit() {
 }
 
 // ---------------------------------------------------------------------------
-// Phase 2 synthesis drawer
+// Phase 2 synthesis panel — inline trong sidebar (button-triggered)
 
-function SynthesisDrawer({
+function SynthesisPanel({
   pack,
   frame,
   layer,
   chartId,
   period,
   index,
-  onClose,
 }: {
   pack: ReturnType<typeof buildPalaceKnowledgePack>;
   frame: Frame;
@@ -369,7 +354,6 @@ function SynthesisDrawer({
   chartId: string;
   period: PeriodInfo;
   index: KnowledgeIndex;
-  onClose: () => void;
 }) {
   const frameRow = index.frameByKey.get(frame);
   const layerRow = index.layerFrameByCombo.get(`${frame}|${layer}`);
@@ -452,133 +436,128 @@ function SynthesisDrawer({
     })();
   }
 
+  // Reset state khi frame/layer/branch đổi (cacheKey changes) — chờ user bấm button.
   useEffect(() => {
     abortRef.current?.abort();
-    fetchAndStream();
+    setText("");
+    setError(null);
+    setDone(false);
+    setFromCache(false);
     return () => abortRef.current?.abort();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cacheKey]);
+
+  const started = text.length > 0 || done || error !== null;
 
   return (
     <div
       style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 50,
-        background: "rgba(0,0,0,0.4)",
+        background: "var(--paper)",
+        border: "1px solid var(--rule)",
+        borderRadius: 10,
+        padding: "12px 14px",
         display: "flex",
-        justifyContent: "flex-end",
+        flexDirection: "column",
+        gap: 10,
       }}
-      onClick={onClose}
     >
       <div
-        onClick={(e) => e.stopPropagation()}
-        className="llm-drawer"
         style={{
-          width: "min(560px, 100%)",
-          height: "100%",
-          background: "var(--paper)",
-          borderLeft: "1px solid var(--rule)",
           display: "flex",
-          flexDirection: "column",
-          boxShadow: "-8px 0 24px var(--shadow)",
+          alignItems: "baseline",
+          justifyContent: "space-between",
+          gap: 8,
+          flexWrap: "wrap",
         }}
       >
-        <div
-          style={{
-            padding: "16px 20px",
-            borderBottom: "1px solid var(--rule)",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <div>
-            <div className="label-eyebrow">
-              {frameRow?.vi_label ?? frame} · {layerRow?.vi_label ?? layer}
-              {fromCache && done && (
-                <span
-                  style={{
-                    marginLeft: 8,
-                    fontSize: 10,
-                    color: "var(--ink-faint)",
-                    textTransform: "none",
-                    letterSpacing: 0,
-                  }}
-                  title="Đã lưu, tải lại nhanh"
-                >
-                  ↩ đã lưu
-                </span>
-              )}
-            </div>
-            <div style={{ fontFamily: "var(--serif)", fontSize: 17, marginTop: 2 }}>
-              {pack.palaceName}
-              <span style={{ color: "var(--ink-faint)" }}> · {pack.branch}</span>
-            </div>
-          </div>
-          <div style={{ display: "flex", gap: 6 }}>
-            {(done || error) && (
-              <button
-                onClick={() => fetchAndStream(true)}
-                className="btn btn-ghost"
-                style={{ padding: "6px 12px", fontSize: 13 }}
-                title="Bỏ cache + soạn lại"
+        <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <div className="label-eyebrow">
+            Cách cục cung
+            {fromCache && done && (
+              <span
+                style={{
+                  marginLeft: 8,
+                  fontSize: 10,
+                  color: "var(--ink-faint)",
+                  textTransform: "none",
+                  letterSpacing: 0,
+                }}
               >
-                Đọc lại
-              </button>
+                ↩ đã lưu
+              </span>
             )}
-            <button
-              onClick={onClose}
-              className="btn btn-ghost"
-              style={{ padding: "6px 12px", fontSize: 13 }}
-            >
-              Đóng
-            </button>
+          </div>
+          <div style={{ fontSize: 11, color: "var(--ink-faint)" }}>
+            {frameRow?.vi_label ?? frame} · {layerRow?.vi_label ?? layer}
           </div>
         </div>
+        {(done || error) && (
+          <button
+            onClick={() => fetchAndStream(true)}
+            className="btn btn-ghost"
+            style={{ padding: "4px 10px", fontSize: 12 }}
+          >
+            Đọc lại
+          </button>
+        )}
+      </div>
 
+      {!started ? (
+        <>
+          <button
+            onClick={() => fetchAndStream()}
+            className="btn btn-accent"
+            style={{ width: "100%", justifyContent: "center", minHeight: 42 }}
+          >
+            Phân tích cách cục
+          </button>
+          <div
+            style={{
+              padding: "12px 14px",
+              border: "1px dashed var(--rule)",
+              borderRadius: 8,
+              background: "var(--paper-deep)",
+              fontSize: 12,
+              color: "var(--ink-faint)",
+              lineHeight: 1.55,
+              fontStyle: "italic",
+            }}
+          >
+            {frame === "nature"
+              ? "Phân tích cách cục theo bản chất sẵn có — cấu hình + môi trường phù hợp + hướng phát triển. Không phải tiên đoán."
+              : "Phân tích cách cục theo bài học nghiệp — thấy bài học → chấp nhận → chữa lành. Không phải tiên đoán."}
+          </div>
+        </>
+      ) : error ? (
         <div
           style={{
-            padding: "12px 20px",
-            background: "var(--paper-deep)",
-            borderBottom: "1px solid var(--rule)",
-            fontSize: 11,
-            color: "var(--ink-faint)",
-            lineHeight: 1.5,
+            color: "var(--crimson)",
+            fontSize: 13,
+            padding: "10px 12px",
+            border: "1px solid var(--crimson)",
+            borderRadius: 8,
           }}
         >
-          {frame === "nature"
-            ? "Phân tích cách cục theo bản chất sẵn có — cấu hình + môi trường phù hợp + hướng phát triển. Không phải tiên đoán."
-            : "Phân tích cách cục theo bài học nghiệp — thấy bài học → chấp nhận → chữa lành. Không phải tiên đoán."}
+          Lỗi: {error}
         </div>
-
-        <div style={{ flex: 1, overflowY: "auto", padding: "20px 22px" }}>
-          {error && (
-            <div
-              style={{
-                color: "var(--crimson)",
-                fontSize: 13,
-                padding: "12px 14px",
-                border: "1px solid var(--crimson)",
-                borderRadius: 8,
-              }}
-            >
-              Lỗi: {error}
+      ) : (
+        <article
+          className="prose-llm"
+          style={{
+            maxHeight: 600,
+            overflowY: "auto",
+            paddingTop: 4,
+            borderTop: "1px solid var(--rule-soft)",
+          }}
+        >
+          <Markdown text={text} />
+          {!done && text && <span className="streaming-cursor" />}
+          {!done && !text && (
+            <div style={{ color: "var(--ink-faint)", fontSize: 13 }}>
+              Đang phân tích cách cục…
             </div>
           )}
-          {!error && (
-            <article className="prose-llm">
-              <Markdown text={text} />
-              {!done && text && <span className="streaming-cursor" />}
-              {!done && !text && (
-                <div style={{ color: "var(--ink-faint)", fontSize: 13 }}>
-                  Đang phân tích cách cục…
-                </div>
-              )}
-            </article>
-          )}
-        </div>
-      </div>
+        </article>
+      )}
     </div>
   );
 }

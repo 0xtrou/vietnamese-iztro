@@ -115,7 +115,7 @@ export function OverviewScreen({
             </h1>
           </div>
 
-          {/* Chart center info + LLM synthesis Khung lá số */}
+          {/* Chart center info + LLM synthesis Khung lá số (2-col) */}
           {(() => {
             const centerInfo = buildChartCenterInfo(astrolabe);
             if (!centerInfo) return null;
@@ -132,14 +132,33 @@ export function OverviewScreen({
                 <div className="label-eyebrow" style={{ marginBottom: 10 }}>
                   Khung lá số
                 </div>
-                <ChartCenterInfoCard info={centerInfo} variant="wide" />
-                <ChartFrameSynthesis
-                  chartId={chartId}
-                  layer={layer}
-                  frame={frame}
-                  period={period}
-                  isOwner={isOwner}
-                />
+                <div className="khung-grid">
+                  <div style={{ minWidth: 0 }}>
+                    <ChartCenterInfoCard info={centerInfo} variant="wide" />
+                  </div>
+                  <div style={{ minWidth: 0 }}>
+                    <ChartFrameSynthesis
+                      chartId={chartId}
+                      layer={layer}
+                      frame={frame}
+                      period={period}
+                      isOwner={isOwner}
+                    />
+                  </div>
+                </div>
+                <style jsx>{`
+                  :global(.khung-grid) {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                    gap: 18px;
+                    align-items: start;
+                  }
+                  @media (max-width: 900px) {
+                    :global(.khung-grid) {
+                      grid-template-columns: 1fr !important;
+                    }
+                  }
+                `}</style>
               </div>
             );
           })()}
@@ -448,18 +467,35 @@ function DomainCard({
         </p>
       </header>
 
-      {/* Phase 1: terminal palaces grid */}
-      <DomainPhase1 pack={pack} />
-
-      {/* Phase 2: LLM synthesis (auto-stream cho owner) */}
-      <DomainPhase2
-        chartId={chartId}
-        domain={domain}
-        layer={layer}
-        frame={frame}
-        period={period}
-        isOwner={isOwner}
-      />
+      {/* 2-col: Phase 1 content | Phase 2 synthesis */}
+      <div className="domain-card-grid">
+        <div style={{ minWidth: 0 }}>
+          <DomainPhase1 pack={pack} />
+        </div>
+        <div style={{ minWidth: 0 }}>
+          <DomainPhase2
+            chartId={chartId}
+            domain={domain}
+            layer={layer}
+            frame={frame}
+            period={period}
+            isOwner={isOwner}
+          />
+        </div>
+      </div>
+      <style jsx>{`
+        :global(.domain-card-grid) {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 18px;
+          align-items: start;
+        }
+        @media (max-width: 900px) {
+          :global(.domain-card-grid) {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </article>
   );
 }
@@ -738,19 +774,20 @@ function DomainPhase2({
     })();
   }
 
+  // Reset state khi cacheKey đổi (frame/layer thay đổi)
   useEffect(() => {
     abortRef.current?.abort();
-    if (!isOwner) return;
-    fetchAndStream();
+    setText("");
+    setError(null);
+    setDone(false);
+    setFromCache(false);
     return () => abortRef.current?.abort();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cacheKey, isOwner]);
+  }, [cacheKey]);
 
   if (!isOwner) {
     return (
       <div
         style={{
-          marginTop: 14,
           padding: "12px 14px",
           border: "1px solid var(--rule)",
           borderRadius: 8,
@@ -760,20 +797,23 @@ function DomainPhase2({
           lineHeight: 1.6,
         }}
       >
-        Luận giải khía cạnh chỉ dành cho chủ lá số. Cấu trúc bên trên đã
-        đầy đủ cho người xem chia sẻ.
+        Luận giải khía cạnh chỉ dành cho chủ lá số.
       </div>
     );
   }
 
+  const started = text.length > 0 || done || error !== null;
+
   return (
-    <div style={{ marginTop: 14 }}>
+    <div>
       <div
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          marginBottom: 6,
+          marginBottom: 8,
+          gap: 8,
+          flexWrap: "wrap",
         }}
       >
         <div
@@ -801,6 +841,15 @@ function DomainPhase2({
             </span>
           )}
         </div>
+        {!started && (
+          <button
+            onClick={() => fetchAndStream()}
+            className="btn btn-accent"
+            style={{ padding: "6px 14px", fontSize: 12 }}
+          >
+            Luận giải khía cạnh
+          </button>
+        )}
         {(done || error) && (
           <button
             onClick={() => fetchAndStream(true)}
@@ -811,7 +860,24 @@ function DomainPhase2({
           </button>
         )}
       </div>
-      {error ? (
+      {!started ? (
+        <div
+          style={{
+            padding: "16px 14px",
+            border: "1px dashed var(--rule)",
+            borderRadius: 8,
+            background: "var(--paper-deep)",
+            fontSize: 12,
+            color: "var(--ink-faint)",
+            lineHeight: 1.55,
+            fontStyle: "italic",
+            textAlign: "center",
+          }}
+        >
+          Bấm &quot;Luận giải khía cạnh&quot; để LLM phân tích bức tranh đan xen
+          giữa các cung trong khía cạnh này.
+        </div>
+      ) : error ? (
         <div
           style={{
             color: "var(--crimson)",
@@ -824,7 +890,15 @@ function DomainPhase2({
           Lỗi: {error}
         </div>
       ) : (
-        <div className="prose-llm" style={{ borderTop: "1px solid var(--rule-soft)", paddingTop: 10 }}>
+        <div
+          className="prose-llm"
+          style={{
+            borderTop: "1px solid var(--rule-soft)",
+            paddingTop: 10,
+            maxHeight: 600,
+            overflowY: "auto",
+          }}
+        >
           <Markdown text={text} />
           {!done && text && <span className="streaming-cursor" />}
           {!done && !text && (
@@ -945,19 +1019,17 @@ function ChartFrameSynthesis({
 
   useEffect(() => {
     abortRef.current?.abort();
-    if (!isOwner) return;
-    fetchAndStream();
+    setText("");
+    setError(null);
+    setDone(false);
+    setFromCache(false);
     return () => abortRef.current?.abort();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cacheKey, isOwner]);
+  }, [cacheKey]);
 
   if (!isOwner) {
     return (
       <div
         style={{
-          marginTop: 12,
-          paddingTop: 12,
-          borderTop: "1px solid var(--rule-soft)",
           fontSize: 12,
           color: "var(--ink-soft)",
           fontStyle: "italic",
@@ -968,9 +1040,20 @@ function ChartFrameSynthesis({
     );
   }
 
+  const started = text.length > 0 || done || error !== null;
+
   return (
-    <div style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid var(--rule-soft)" }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
+    <div>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          marginBottom: 8,
+          gap: 8,
+          flexWrap: "wrap",
+        }}
+      >
         <div className="label-eyebrow">
           Luận giải khung
           {fromCache && done && (
@@ -987,6 +1070,15 @@ function ChartFrameSynthesis({
             </span>
           )}
         </div>
+        {!started && (
+          <button
+            onClick={() => fetchAndStream()}
+            className="btn btn-accent"
+            style={{ padding: "6px 14px", fontSize: 12 }}
+          >
+            Luận giải khung
+          </button>
+        )}
         {(done || error) && (
           <button
             onClick={() => fetchAndStream(true)}
@@ -997,7 +1089,24 @@ function ChartFrameSynthesis({
           </button>
         )}
       </div>
-      {error ? (
+      {!started ? (
+        <div
+          style={{
+            padding: "16px 14px",
+            border: "1px dashed var(--rule)",
+            borderRadius: 8,
+            background: "var(--paper)",
+            fontSize: 12,
+            color: "var(--ink-faint)",
+            lineHeight: 1.55,
+            fontStyle: "italic",
+            textAlign: "center",
+          }}
+        >
+          Bấm &quot;Luận giải khung&quot; để LLM phân tích cốt khung lá số
+          (Mệnh × Cục × Thân × Mệnh chủ × Thân chủ).
+        </div>
+      ) : error ? (
         <div
           style={{
             color: "var(--crimson)",
@@ -1010,7 +1119,10 @@ function ChartFrameSynthesis({
           Lỗi: {error}
         </div>
       ) : (
-        <div className="prose-llm">
+        <div
+          className="prose-llm"
+          style={{ maxHeight: 500, overflowY: "auto" }}
+        >
           <Markdown text={text} />
           {!done && text && <span className="streaming-cursor" />}
           {!done && !text && (

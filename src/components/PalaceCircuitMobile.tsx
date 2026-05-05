@@ -362,14 +362,10 @@ function RelatedCard({ slot }: { slot: RelatedPalaceSlot }) {
 
 export interface PalaceCircuitMobileProps {
   pack: PalaceKnowledgePack;
-  onAnalyzeClick?: () => void;
-  analyzeLoading?: boolean;
 }
 
 export default function PalaceCircuitMobile({
   pack,
-  onAnalyzeClick,
-  analyzeLoading,
 }: PalaceCircuitMobileProps) {
   const [tab, setTab] = useState<Tab>("overview");
 
@@ -700,28 +696,6 @@ export default function PalaceCircuitMobile({
         )}
       </div>
 
-      {/* Sticky bottom CTA */}
-      {onAnalyzeClick && (
-        <div
-          style={{
-            position: "sticky",
-            bottom: 0,
-            background: "var(--paper-deep)",
-            borderTop: "1px solid var(--rule)",
-            padding: "10px 16px",
-            zIndex: 10,
-          }}
-        >
-          <button
-            className="btn btn-accent"
-            onClick={onAnalyzeClick}
-            disabled={analyzeLoading}
-            style={{ width: "100%", justifyContent: "center", minHeight: 44 }}
-          >
-            {analyzeLoading ? "Đang phân tích…" : "Phân tích cách cục"}
-          </button>
-        </div>
-      )}
     </div>
   );
 }

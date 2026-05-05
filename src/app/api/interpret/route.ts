@@ -130,35 +130,32 @@ export async function POST(req: NextRequest) {
   // ── 5. Load runtime config
   const config = await loadConfig();
 
-  // ── 6. Cache lookup (chartId-bound, prevents cross-tenant leak)
-  if (config.features.cache_enabled && !body.force) {
-    const lookup = await getCachedText(cacheKey, chartId);
-    if (lookup.hit && lookup.text) {
-      await logRequest({
-        userId: user.id, chartId, cacheKey, cached: true,
-        scope: params.scope, layer: params.layer, frame: params.frame,
-        durationMs: Date.now() - startedAt,
-      });
-      return new Response(replayAsStream(lookup.text), {
-        headers: {
-          "Content-Type": "text/event-stream; charset=utf-8",
-          "Cache-Control": "no-cache, no-transform",
-          "X-Cache": "HIT",
-        },
-      });
-    }
+  // ── 6. Cache lookup luôn chạy — cache hit không tốn quota
+  const cached = config.features.cache_enabled
+    ? await getCachedText(cacheKey, chartId)
+    : { hit: false as const, text: null as string | null };
+
+  // Normal cache hit (force=false): replay không tốn quota
+  if (cached.hit && cached.text && !body.force) {
+    await logRequest({
+      userId: user.id, chartId, cacheKey, cached: true,
+      scope: params.scope, layer: params.layer, frame: params.frame,
+      durationMs: Date.now() - startedAt,
+    });
+    return new Response(replayAsStream(cached.text), {
+      headers: {
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        "X-Cache": "HIT",
+      },
+    });
   }
 
-  // Force regen: delete (chartId-bound, can't wipe other users')
-  if (body.force) {
-    await deleteCachedText(cacheKey, chartId);
-  }
-
-  // ── 7. Rate limit (per-user, atomic SQL). Force=true consumes more quota.
+  // Cần LLM call (force=true hoặc cache miss). Check quota.
   let quotaConsumed = false;
   if (config.features.rate_limit_enabled) {
-    // Stricter quota for force=true: consume FORCE_HOURLY_RATIO times
     const passes = body.force ? FORCE_HOURLY_RATIO : 1;
+    let blockedReason: Record<string, unknown> | null = null;
     for (let i = 0; i < passes; i++) {
       const quota = await checkAndConsumeQuota(
         user.id,
@@ -167,23 +164,57 @@ export async function POST(req: NextRequest) {
         5, // concurrency cap
       );
       if (!quota.allowed) {
-        // Release any partial consumption for force (best-effort)
+        // Release any partial consumption for force
         for (let j = 0; j < i; j++) await releaseInFlight(user.id);
-        return jsonError(429, `Đã đạt giới hạn ${quota.reason}`, {
+        blockedReason = {
           reason: quota.reason,
           hourly: quota.hourly,
           daily: quota.daily,
           inFlight: quota.inFlight,
-        });
+        };
+        break;
       }
     }
+    if (blockedReason) {
+      // Quota fail. Nếu có cache cũ → fallback (force regen bị từ chối, vẫn replay cache).
+      if (cached.hit && cached.text) {
+        await logRequest({
+          userId: user.id, chartId, cacheKey, cached: true,
+          scope: params.scope, layer: params.layer, frame: params.frame,
+          durationMs: Date.now() - startedAt,
+        });
+        return new Response(replayAsStream(cached.text), {
+          headers: {
+            "Content-Type": "text/event-stream; charset=utf-8",
+            "Cache-Control": "no-cache, no-transform",
+            "X-Cache": "HIT-RATELIMITED",
+          },
+        });
+      }
+      return jsonError(429, `Đã đạt giới hạn ${blockedReason.reason}`, blockedReason);
+    }
     quotaConsumed = true;
+  }
+
+  // Force regen passed quota → wipe old cache, sẽ regen.
+  if (body.force) {
+    await deleteCachedText(cacheKey, chartId);
   }
 
   // ── 8. Budget cap
   const budget = await checkAndConsumeBudget(config);
   if (!budget.allowed) {
-    if (quotaConsumed) await releaseInFlight(user.id); // release concurrency slot
+    if (quotaConsumed) await releaseInFlight(user.id);
+    // Cũng fallback cache nếu có
+    if (cached.hit && cached.text) {
+      return new Response(replayAsStream(cached.text), {
+        headers: {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "Cache-Control": "no-cache, no-transform",
+          "X-Cache": "HIT-BUDGETLIMITED",
+        },
+      });
+    }
     return jsonError(503, "Hôm nay đã đạt giới hạn budget. Thử lại ngày mai.", {
       count: budget.count, limit: budget.limit, resetAt: budget.resetAt,
     });
