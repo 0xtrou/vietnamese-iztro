@@ -116,52 +116,14 @@ export function OverviewScreen({
           </div>
 
           {/* Chart center info + LLM synthesis Khung lá số (2-col) */}
-          {(() => {
-            const centerInfo = buildChartCenterInfo(astrolabe);
-            if (!centerInfo) return null;
-            return (
-              <div
-                style={{
-                  background: "var(--paper-deep)",
-                  border: "1px solid var(--rule)",
-                  borderRadius: 10,
-                  padding: "14px 18px",
-                  marginBottom: 18,
-                }}
-              >
-                <div className="label-eyebrow" style={{ marginBottom: 10 }}>
-                  Khung lá số
-                </div>
-                <div className="khung-grid">
-                  <div style={{ minWidth: 0 }}>
-                    <ChartCenterInfoCard info={centerInfo} variant="wide" />
-                  </div>
-                  <div style={{ minWidth: 0 }}>
-                    <ChartFrameSynthesis
-                      chartId={chartId}
-                      layer={layer}
-                      frame={frame}
-                      period={period}
-                      isOwner={isOwner}
-                    />
-                  </div>
-                </div>
-                <style jsx>{`
-                  :global(.khung-grid) {
-                    display: grid;
-                    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-                    gap: 18px;
-                    align-items: start;
-                  }
-                  @media (max-width: 900px) {
-                    :global(.khung-grid) {
-                      grid-template-columns: 1fr !important;
-                    }
-                  }
-                `}</style>
-              </div>
-            );
-          })()}
+          <KhungLaSoCard
+            astrolabe={astrolabe}
+            chartId={chartId}
+            layer={layer}
+            frame={frame}
+            period={period}
+            isOwner={isOwner}
+          />
 
           {knowledgeStatus === "loading" && (
             <div
@@ -917,6 +879,67 @@ function DomainPhase2({
 
 // ---------------------------------------------------------------------------
 // Chart frame synthesis — LLM call riêng cho khung lá số
+
+function KhungLaSoCard({
+  astrolabe,
+  chartId,
+  layer,
+  frame,
+  period,
+  isOwner,
+}: {
+  astrolabe: Astrolabe;
+  chartId: string;
+  layer: Layer;
+  frame: Frame;
+  period: PeriodInfo;
+  isOwner: boolean;
+}) {
+  const centerInfo = buildChartCenterInfo(astrolabe);
+  if (!centerInfo) return null;
+  return (
+    <div
+      style={{
+        background: "var(--paper-deep)",
+        border: "1px solid var(--rule)",
+        borderRadius: 10,
+        padding: "14px 18px",
+        marginBottom: 18,
+      }}
+    >
+      <div className="label-eyebrow" style={{ marginBottom: 10 }}>
+        Khung lá số
+      </div>
+      <div className="khung-grid">
+        <div style={{ minWidth: 0 }}>
+          <ChartCenterInfoCard info={centerInfo} variant="wide" />
+        </div>
+        <div style={{ minWidth: 0 }}>
+          <ChartFrameSynthesis
+            chartId={chartId}
+            layer={layer}
+            frame={frame}
+            period={period}
+            isOwner={isOwner}
+          />
+        </div>
+      </div>
+      <style jsx>{`
+        :global(.khung-grid) {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 18px;
+          align-items: start;
+        }
+        @media (max-width: 900px) {
+          :global(.khung-grid) {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
+    </div>
+  );
+}
 
 function ChartFrameSynthesis({
   chartId,

@@ -41,7 +41,7 @@ $p$**Phi Khoa nhập Tài Bạch ← Mệnh** — Mệnh thiên can hóa tinh di
 
 **Cách đắc khí**: Tài Bạch nhận khoa khí từ bản thể, dòng tài có thanh — tiền đến qua việc làm có gu, chủ thể được trả công vì phẩm chứ không vì khối lượng. Tâm thức tài có chất: thu nhập gắn với danh sạch, vai người kiếm tiền có thẩm mỹ, tin cậy thầm lặng vì cách dụng tiền lịch thiệp; dòng tài hiển lộ nhẹ mà bền, không phô không động.
 
-**Cách lệch hướng**: Khoa khí từ Mệnh tô tài cung quá kỹ, hóa thành tiêu cho hình ảnh — phòng vệ kiểu phải-có-vẻ-có-tiền, neo tự ngã vào những thứ người khác nhìn thấy được. Chủ thể đo phẩm qua brand mặc, qua quán đến, đồng nhất tự ngã với mức chi tiêu trông được; chấn thương về xứng đáng nén dưới lớp tiêu tinh tế, dòng tài chảy ra theo nhịp giữ ánh nhìn.
+**Cách lệch hướng**: Khoa khí từ Mệnh tô tài cung quá kỹ, hóa thành tiêu cho hình ảnh — phòng vệ kiểu phải-có-vẻ-có-tiền, neo tự ngã vào những thứ người khác nhìn thấy được. Chủ thể đo phẩm qua nhãn hàng mặc, qua quán đến, đồng nhất tự ngã với mức chi tiêu trông được; chấn thương về xứng đáng nén dưới lớp tiêu tinh tế, dòng tài chảy ra theo nhịp giữ ánh nhìn.
 
 **Tự xét**: khoa khí từ bản thể tô danh tài — chủ thể đang có phẩm thật trong cách dụng tiền, hay đang dùng tiền dựng phẩm cho người nhìn? Cốt cách có còn nguyên khi không ai thấy mức chi?$p$),
 
@@ -129,7 +129,7 @@ $p$**Phi Khoa nhập Tài Bạch ← Phúc Đức** — Phúc Đức thiên can 
 
 **Cách đắc khí**: Tài Bạch nhận khoa từ Phúc Đức, dòng tài có thanh đạo — chủ thể được trả công vì sự sâu sắc, vì cách sống có gốc tâm linh. Tâm thức tài có chất tinh tế: tài đến qua việc làm có thiện, vai người dụng tiền lịch thiệp vì khí gốc không lệch; tin cậy thầm lặng vì cách kiếm sạch, danh tài không cầu mà có ánh, lộc đến qua phẩm phước chứ không qua phô.
 
-**Cách lệch hướng**: Khoa khí từ Phúc Đức tô tài cung quá kỹ, hóa thành tiêu cho hình ảnh người tỉnh thức — phòng vệ kiểu đạo hạnh có phong cách, neo tự ngã vào việc tiêu tiền sao cho có vẻ ý thức. Chủ thể đo phẩm qua brand bền vững, qua mức donate được ghi nhận, đồng nhất với "tôi tiêu khác người thường"; chấn thương về xứng đáng nén dưới lớp sang trọng tâm linh.
+**Cách lệch hướng**: Khoa khí từ Phúc Đức tô tài cung quá kỹ, hóa thành tiêu cho hình ảnh người tỉnh thức — phòng vệ kiểu đạo hạnh có phong cách, neo tự ngã vào việc tiêu tiền sao cho có vẻ ý thức. Chủ thể đo phẩm qua nhãn hàng bền vững, qua mức cúng dường được ghi nhận, đồng nhất với "tôi tiêu khác người thường"; chấn thương về xứng đáng nén dưới lớp sang trọng tâm linh.
 
 **Tự xét**: khoa khí từ phước nền tô danh tài — chủ thể đang có thanh thật trong cách dụng tiền, hay đang dùng đạo trang trí cho mức chi? Cốt cách có còn nguyên khi không ai biết mình donate?$p$),
 
@@ -195,7 +195,7 @@ $p$**Phi Kỵ nhập Tài Bạch ← Điền Trạch** — Điền Trạch thiê
 ($p$Tài Bạch$p$, $p$Quan Lộc$p$, $p$loc$p$,
 $p$**Phi Lộc nhập Tài Bạch ← Quan Lộc** — Quan Lộc thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng vai trò công cộng đáp xuống tài cung. Dòng chảy từ sự nghiệp, chức vụ, vai diễn xã hội rót vào dòng tài — tiền tới qua nghề, tài cung và sân khấu xã hội cùng tương khí, vai diễn thuận thì lộc về.
 
-**Cách đắc khí**: Tài Bạch nhận lộc từ Quan Lộc, dòng tài có nền nghề — tiền đến qua việc làm in flow, qua vai trò chủ thể đứng đúng phẩm. Tâm thức tài có chất ung dung: chủ thể tin nghề nuôi tài, không phải tài tách rời nghề; vai người làm có thu, lộc về qua đóng góp tự nhiên không gồng, tin cậy thầm lặng vào tay nghề, dòng tài bồi đắp dày qua từng vai đảm nhận đúng chỗ.
+**Cách đắc khí**: Tài Bạch nhận lộc từ Quan Lộc, dòng tài có nền nghề — tiền đến qua việc làm thuận khí, qua vai trò chủ thể đứng đúng phẩm. Tâm thức tài có chất ung dung: chủ thể tin nghề nuôi tài, không phải tài tách rời nghề; vai người làm có thu, lộc về qua đóng góp tự nhiên không gồng, tin cậy thầm lặng vào tay nghề, dòng tài bồi đắp dày qua từng vai đảm nhận đúng chỗ.
 
 **Cách lệch hướng**: Lộc khí từ Quan Lộc thấm quá đầy vào tài, hóa thành dòng tài lệ thuộc title — phòng vệ kiểu "có vai mới có tiền", neo bản thể vào việc giữ chức. Chủ thể không tách được tài chính khỏi sự nghiệp, mất vai là hụt dòng; đồng nhất khả năng kiếm với một loại công việc duy nhất, đầu tư bản năng vào việc bám title thay vì xây kỹ năng độc lập.
 
@@ -241,7 +241,7 @@ $p$**Phi Lộc nhập Tài Bạch ← Nô Bộc** — Nô Bộc thiên can hóa 
 
 **Cách đắc khí**: Tài Bạch nhận lộc từ Nô Bộc, dòng tài có nền mạng — tiền đến qua người giới thiệu, qua khách quay lại, qua quý nhân mở cửa đúng lúc. Tâm thức tài có chất kết nối: chủ thể tin tài chảy theo dòng người, vai người dụng tài qua mạng dày, tin cậy thầm lặng vì mạng lưới nói thay năng lực; lộc về qua chiều thâu nhận xã hội, vốn quan hệ bồi đắp dài thành dòng tài đều.
 
-**Cách lệch hướng**: Lộc khí từ Nô Bộc thấm quá đầy vào tài, hóa thành dòng tài phụ thuộc người ngoài — phòng vệ kiểu "phải có quý nhân mới có thu", neo bản thể vào kênh giới thiệu. Chủ thể không dựng được dòng nếu thiếu mạng, đồng nhất khả năng kiếm với độ rộng network; mạng biến động thì tài chao, đầu tư bản năng vào nuôi quan hệ thay vì kỹ năng độc lập.
+**Cách lệch hướng**: Lộc khí từ Nô Bộc thấm quá đầy vào tài, hóa thành dòng tài phụ thuộc người ngoài — phòng vệ kiểu "phải có quý nhân mới có thu", neo bản thể vào kênh giới thiệu. Chủ thể không dựng được dòng nếu thiếu mạng, đồng nhất khả năng kiếm với độ rộng mạng lưới; mạng biến động thì tài chao, đầu tư bản năng vào nuôi quan hệ thay vì kỹ năng độc lập.
 
 **Tự xét**: lộc khí từ mạng dụng-lợi nhuộm dòng tài — chủ thể đang dụng vốn quan hệ có ý thức, hay đang để mạng định nghĩa dòng? Tài này còn của mình khi mạng tan?$p$),
 
@@ -259,9 +259,9 @@ $p$**Phi Quyền nhập Tài Bạch ← Nô Bộc** — Nô Bộc thiên can hó
 ($p$Tài Bạch$p$, $p$Nô Bộc$p$, $p$khoa$p$,
 $p$**Phi Khoa nhập Tài Bạch ← Nô Bộc** — Nô Bộc thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng mạng dụng-lợi đáp xuống tài cung. Sự hiển lộ từ bạn bè, khách hàng, cộng đồng tỏa lên dòng tài — tiền tới qua tên được nhắc trong mạng, tài cung mang lớp danh sạch nhờ mạng lưới làm chứng.
 
-**Cách đắc khí**: Tài Bạch nhận khoa từ Nô Bộc, dòng tài có thanh mạng — chủ thể được trả công vì người trong vòng nhắc tên, vì khách cũ giới thiệu khách mới. Tâm thức tài có chất tinh tế: tài đến qua referral sạch, vai người dụng tiền có tiếng tốt trong cộng đồng; tin cậy thầm lặng vì mạng lưới đứng sau mỗi giao dịch, dòng tài hiển nhẹ qua phẩm của những người chọn ở bên.
+**Cách đắc khí**: Tài Bạch nhận khoa từ Nô Bộc, dòng tài có thanh mạng — chủ thể được trả công vì người trong vòng nhắc tên, vì khách cũ giới thiệu khách mới. Tâm thức tài có chất tinh tế: tài đến qua lời giới thiệu sạch, vai người dụng tiền có tiếng tốt trong cộng đồng; tin cậy thầm lặng vì mạng lưới đứng sau mỗi giao dịch, dòng tài hiển nhẹ qua phẩm của những người chọn ở bên.
 
-**Cách lệch hướng**: Khoa khí từ Nô Bộc tô tài cung quá kỹ, hóa thành kiếm tiền vì giữ tiếng trong vòng — phòng vệ kiểu "phải có khách sang mới đáng nhận giá", neo tự ngã vào hình ảnh được người trong nghề công nhận. Chủ thể đo dòng tài qua chất lượng portfolio khách, đồng nhất với danh sách người đã hợp tác; chấn thương về xứng đáng nén dưới lớp brand cộng đồng.
+**Cách lệch hướng**: Khoa khí từ Nô Bộc tô tài cung quá kỹ, hóa thành kiếm tiền vì giữ tiếng trong vòng — phòng vệ kiểu "phải có khách sang mới đáng nhận giá", neo tự ngã vào hình ảnh được người trong nghề công nhận. Chủ thể đo dòng tài qua chất lượng danh sách khách, đồng nhất với tập người đã hợp tác; chấn thương về xứng đáng nén dưới lớp danh trong cộng đồng.
 
 **Tự xét**: khoa khí từ mạng dụng-lợi tô danh tài — chủ thể đang có phẩm thật trong cách đối khách, hay đang để vòng định danh dòng? Cốt cách có còn nguyên khi không ai trong mạng nhắc?$p$),
 
@@ -305,7 +305,7 @@ $p$**Phi Khoa nhập Tài Bạch ← Thiên Di** — Thiên Di thiên can hóa t
 
 **Cách đắc khí**: Tài Bạch nhận khoa từ Thiên Di, dòng tài có thanh xa — chủ thể được trả công vì danh đã đi xa, vì người lạ ở vùng khác cũng cảm được phẩm. Tâm thức tài có chất rộng: tài đến qua những bối cảnh chủ thể chưa từng đến, vai người dụng tiền có tiếng vượt vùng quen; tin cậy thầm lặng vì danh tự lan, dòng tài hiển nhẹ qua dấu của người ngoài chọn.
 
-**Cách lệch hướng**: Khoa khí từ Thiên Di tô tài cung quá kỹ, hóa thành kiếm tiền vì giữ vẻ "có tên ở nước ngoài" — phòng vệ kiểu cosmopolitan tài chính, neo tự ngã vào hình ảnh quốc tế. Chủ thể đo dòng tài qua việc khách đến từ đâu, đồng nhất với danh thiếp đa quốc; chấn thương về xứng đáng nén dưới lớp danh xa, dòng chảy theo nhịp duy trì hình ảnh đa vùng.
+**Cách lệch hướng**: Khoa khí từ Thiên Di tô tài cung quá kỹ, hóa thành kiếm tiền vì giữ vẻ "có tên ở nước ngoài" — phòng vệ kiểu vẻ ngoài đa quốc, neo tự ngã vào hình ảnh quốc tế. Chủ thể đo dòng tài qua việc khách đến từ đâu, đồng nhất với danh thiếp đa quốc; chấn thương về xứng đáng nén dưới lớp danh xa, dòng chảy theo nhịp duy trì hình ảnh đa vùng.
 
 **Tự xét**: khoa khí từ vùng dịch chuyển tô danh tài — chủ thể đang có phẩm xa thật, hay đang dùng "ngoài vùng" làm vỏ cho dòng? Cốt cách dụng tiền có còn nguyên khi chỉ ở trong nước?$p$),
 
@@ -329,7 +329,7 @@ $p$**Phi Lộc nhập Tài Bạch ← Tật Ách** — Tật Ách thiên can hó
 
 **Cách đắc khí**: Tài Bạch nhận lộc từ Tật Ách, dòng tài có nền vô thức — tiền đến qua trực giác cơ thể về cơ hội, qua việc lắng nghe tín hiệu phần khuất trước khi quyết. Tâm thức tài có chất tinh tế: chủ thể tin cơ thể là cố vấn tài chính, vai người dụng tiền có chiều sâu trực cảm; lộc về qua kênh ngầm không cầu, dòng tài bồi đắp dày qua việc làm bạn với phần ẩn của chính mình.
 
-**Cách lệch hướng**: Lộc khí từ Tật Ách thấm quá đầy vào tài, hóa thành dòng tài chảy theo trigger ngầm — phòng vệ kiểu "tiêu khi cơ thể bảo cần", neo bản thể vào emotional spending. Chủ thể chảy mãi không tích vì phần khuất đẩy tiền ra mỗi lúc căng thẳng, đồng nhất việc tiêu với việc xoa dịu vết thương sớm; vùng tài thành kênh giải tỏa vô thức, không có khung ý thức kiểm.
+**Cách lệch hướng**: Lộc khí từ Tật Ách thấm quá đầy vào tài, hóa thành dòng tài chảy theo điểm chạm ngầm — phòng vệ kiểu "tiêu khi cơ thể bảo cần", neo bản thể vào việc tiêu pha theo cảm xúc. Chủ thể chảy mãi không tích vì phần khuất đẩy tiền ra mỗi lúc căng thẳng, đồng nhất việc tiêu với việc xoa dịu vết thương sớm; vùng tài thành kênh giải tỏa vô thức, không có khung ý thức kiểm.
 
 **Tự xét**: lộc khí từ vô thức nhuộm dòng tài — chủ thể đang dụng trực giác cơ thể có ý thức, hay đang để phần khuất điều khiển ví tiền? Tiêu này còn của lựa chọn, hay đã của tổn thương?$p$),
 
@@ -339,7 +339,7 @@ $p$**Phi Quyền nhập Tài Bạch ← Tật Ách** — Tật Ách thiên can h
 
 **Cách đắc khí**: Tài Bạch nhận quyền từ Tật Ách, dòng tài có cấu trúc trầm — chủ thể đặt được khung tài chính từ chính việc đối diện phần khuất, biết dụng nỗi lo thành lực kỷ luật. Vai người làm việc với câu chuyện tài ngầm, dụng phần tối thành đòn bẩy quản tiền; có khả năng vận hành tài qua các giai đoạn căng thẳng nhờ trục nội tại đã được luyện qua vết thương cũ.
 
-**Cách lệch hướng**: Quyền khí từ Tật Ách siết tài cung quá tay, hóa thành kiểm soát tiền vì sợ trigger — phòng vệ kiểu lập rule cứng với mọi khoản chi để khỏi rơi vào hố cũ, neo cái tôi vào việc giữ ví. Chủ thể vòng lặp tự kiểm tra-không-yên, cứng với chính mình về tiêu pha; chấn thương về an toàn nén dưới lớp ngân sách quá khít, dòng tài thành nơi diễn lại khuôn cũ ở dạng kiểm soát.
+**Cách lệch hướng**: Quyền khí từ Tật Ách siết tài cung quá tay, hóa thành kiểm soát tiền vì sợ điểm chạm — phòng vệ kiểu lập luật cứng với mọi khoản chi để khỏi rơi vào hố cũ, neo cái tôi vào việc giữ ví. Chủ thể vòng lặp tự kiểm tra-không-yên, cứng với chính mình về tiêu pha; chấn thương về an toàn nén dưới lớp ngân sách quá khít, dòng tài thành nơi diễn lại khuôn cũ ở dạng kiểm soát.
 
 **Tự xét**: quyền khí từ vô thức định khung tài — chủ thể đang dụng việc đối diện phần khuất có ý thức, hay đang siết tiền để khỏi đối diện? Khung này còn cho thở, hay đã thành cách chạy trốn?$p$),
 
@@ -349,7 +349,7 @@ $p$**Phi Khoa nhập Tài Bạch ← Tật Ách** — Tật Ách thiên can hóa
 
 **Cách đắc khí**: Tài Bạch nhận khoa từ Tật Ách, dòng tài có thanh chiều sâu — chủ thể được trả công vì câu chuyện đối diện phần khuất đã cảm hóa người khác, vì cách kể chuyện chữa lành có gốc thật. Tâm thức tài có chất tinh tế: tài đến qua việc dụng trải nghiệm khó thành giá trị cho người, vai người dụng tiền có chiều sâu được cảm; tin cậy thầm lặng vì khách hàng cảm được phẩm của người đã làm việc với mình.
 
-**Cách lệch hướng**: Khoa khí từ Tật Ách tô tài cung quá kỹ, hóa thành kiếm tiền qua việc trưng vết thương — phòng vệ kiểu "câu chuyện đau là vốn", neo tự ngã vào hình ảnh người chữa lành. Chủ thể đo dòng tài qua việc người khác cảm động đến đâu, đồng nhất với vai trauma có thẩm mỹ; chấn thương về xứng đáng nén dưới lớp narrative bán được, dòng chảy theo nhịp giữ identity nạn nhân lành tính.
+**Cách lệch hướng**: Khoa khí từ Tật Ách tô tài cung quá kỹ, hóa thành kiếm tiền qua việc trưng vết thương — phòng vệ kiểu "câu chuyện đau là vốn", neo tự ngã vào hình ảnh người chữa lành. Chủ thể đo dòng tài qua việc người khác cảm động đến đâu, đồng nhất với vai sang chấn có thẩm mỹ; chấn thương về xứng đáng nén dưới lớp tự sự bán được, dòng chảy theo nhịp giữ căn tính nạn nhân lành tính.
 
 **Tự xét**: khoa khí từ vô thức tô danh tài — chủ thể đang chia sẻ thật, hay đang dụng vết thương làm hàng? Cốt cách có còn nguyên khi không kể câu chuyện đau?$p$),
 
@@ -403,7 +403,7 @@ $p$**Tài Bạch tự hóa Kỵ** — kỵ khí phát từ chính tài cung rồ
 
 **Cách đắc khí**: Tài Bạch có chiều sâu không bỏ rơi chủ đề tiền của chính mình; chủ thể ở lại lâu với câu hỏi "tài này có thật là chỗ của mình", không lướt, không trốn. Vai người làm việc với câu chuyện tài bền nội tại, dụng tiền qua khúc khó của chính dòng tài mình; bài học buông sâu nằm chính trong vùng tài, có khả năng chữa lành câu chuyện tài qua việc kiên trì với chính cách kiếm-tiêu của mình.
 
-**Cách lệch hướng**: Kỵ khí về tới tài cung rồi đào, hóa thành vòng lặp tự dằn vặt với tiền — phòng vệ kiểu tự phán xét cách tiêu, neo tài cung vào tổn thương cũ về tiền. Chủ thể bám chặt vào khuôn thu chi đang có, sợ thay đổi vì sợ mất khung; chấn thương về xứng đáng nén kín trong dòng tài, không trôi, đối tượng tiền tan thì identity tan theo, vòng lặp tự đào không cần ngoại cảnh trigger.
+**Cách lệch hướng**: Kỵ khí về tới tài cung rồi đào, hóa thành vòng lặp tự dằn vặt với tiền — phòng vệ kiểu tự phán xét cách tiêu, neo tài cung vào tổn thương cũ về tiền. Chủ thể bám chặt vào khuôn thu chi đang có, sợ thay đổi vì sợ mất khung; chấn thương về xứng đáng nén kín trong dòng tài, không trôi, đối tượng tiền tan thì căn tính tan theo, vòng lặp tự đào không cần ngoại cảnh kích.
 
 **Tự xét**: kỵ khí tự đeo dòng tài — chủ thể đang đào sâu câu chuyện tài có ý thức, hay đang ở lại với vết thương tiền để khỏi đổi? Cái ai bên trong vẫn quan sát có còn thấy đường ra?$p$),
 
@@ -427,7 +427,7 @@ $p$**Phi Quyền nhập Tài Bạch ← Tử Tức** — Tử Tức thiên can h
 
 **Cách đắc khí**: Tài Bạch nhận quyền từ Tử Tức, dòng tài có cấu trúc của người chủ trương sáng tạo — chủ thể đặt được khung tài chính cho dự án mình sinh ra, biết dụng tiền vào việc nuôi sản phẩm dài hạn. Vai người làm chủ tài qua chính những thứ mình tạo, dụng năng lượng sinh thành đòn bẩy dòng; có lực định giá đứa con tinh thần, tâm thức tài có cốt qua việc làm chủ vòng đời sản phẩm.
 
-**Cách lệch hướng**: Quyền khí từ Tử Tức siết tài cung quá tay, hóa thành kiểm soát tiền qua đứa con — phòng vệ kiểu "tài chính phải xoay quanh dự án mình", neo cái tôi vào việc dụng tiền nuôi sáng tạo cá nhân. Chủ thể vòng lặp đổ tiền vào sản phẩm-không-yên về ROI, cứng với việc cắt bớt dự án không sinh; chấn thương về xứng đáng nén dưới lớp kỷ luật đầu tư cho con tinh thần, dòng tài chao theo nhịp tạo sinh.
+**Cách lệch hướng**: Quyền khí từ Tử Tức siết tài cung quá tay, hóa thành kiểm soát tiền qua đứa con — phòng vệ kiểu "tài chính phải xoay quanh dự án mình", neo cái tôi vào việc dụng tiền nuôi sáng tạo cá nhân. Chủ thể vòng lặp đổ tiền vào sản phẩm-không-yên về hiệu suất sinh, cứng với việc cắt bớt dự án không sinh; chấn thương về xứng đáng nén dưới lớp kỷ luật đầu tư cho con tinh thần, dòng tài chao theo nhịp tạo sinh.
 
 **Tự xét**: quyền khí từ vùng kế thừa định khung tài — chủ thể đang dụng việc nuôi dưỡng có lực, hay đang siết tài để khỏi mất kiểm soát đứa con? Khung này còn cho sản phẩm sống, hay đã thành lực ép?$p$),
 
@@ -435,9 +435,9 @@ $p$**Phi Quyền nhập Tài Bạch ← Tử Tức** — Tử Tức thiên can h
 ($p$Tài Bạch$p$, $p$Tử Tức$p$, $p$khoa$p$,
 $p$**Phi Khoa nhập Tài Bạch ← Tử Tức** — Tử Tức thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng kế thừa và sáng tạo đáp xuống tài cung. Sự hiển lộ từ con cái, học trò, sản phẩm tự sinh tỏa lên dòng tài — tiền tới qua tên đứa con mình nuôi, tài cung mang lớp danh từ phẩm của thứ mình đẻ ra.
 
-**Cách đắc khí**: Tài Bạch nhận khoa từ Tử Tức, dòng tài có thanh sáng tạo — chủ thể được trả công vì sản phẩm đã có tiếng, vì học trò mình đào tạo đã thành danh. Tâm thức tài có chất tinh tế: tài đến qua brand của thứ mình tạo, vai người dụng tiền có gốc nuôi dưỡng; tin cậy thầm lặng vì người khác cảm được phẩm qua chính đứa con tinh thần, danh tài hiển nhẹ qua dấu của thế hệ mình truyền.
+**Cách đắc khí**: Tài Bạch nhận khoa từ Tử Tức, dòng tài có thanh sáng tạo — chủ thể được trả công vì sản phẩm đã có tiếng, vì học trò mình đào tạo đã thành danh. Tâm thức tài có chất tinh tế: tài đến qua tên thanh của thứ mình tạo, vai người dụng tiền có gốc nuôi dưỡng; tin cậy thầm lặng vì người khác cảm được phẩm qua chính đứa con tinh thần, danh tài hiển nhẹ qua dấu của thế hệ mình truyền.
 
-**Cách lệch hướng**: Khoa khí từ Tử Tức tô tài cung quá kỹ, hóa thành kiếm tiền vì giữ vẻ creator — phòng vệ kiểu "phải có tác phẩm mới được tin", neo tự ngã vào số lượng đứa con tinh thần. Chủ thể đo dòng tài qua mức người khen sản phẩm, đồng nhất với danh hiệu sáng tạo; chấn thương về xứng đáng nén dưới lớp portfolio đẹp, dòng chảy theo nhịp duy trì identity người tạo ra.
+**Cách lệch hướng**: Khoa khí từ Tử Tức tô tài cung quá kỹ, hóa thành kiếm tiền vì giữ vẻ người sáng tạo — phòng vệ kiểu "phải có tác phẩm mới được tin", neo tự ngã vào số lượng đứa con tinh thần. Chủ thể đo dòng tài qua mức người khen sản phẩm, đồng nhất với danh hiệu sáng tạo; chấn thương về xứng đáng nén dưới lớp tập sản phẩm đẹp, dòng chảy theo nhịp duy trì căn tính người tạo ra.
 
 **Tự xét**: khoa khí từ vùng kế thừa tô danh tài — chủ thể đang có phẩm thật trong việc nuôi dưỡng, hay đang dùng đứa con tinh thần làm vốn? Cốt cách có còn nguyên không có dự án mới?$p$),
 
@@ -447,7 +447,7 @@ $p$**Phi Kỵ nhập Tài Bạch ← Tử Tức** — Tử Tức thiên can hóa
 
 **Cách đắc khí**: Tài Bạch nhận kỵ từ Tử Tức, dòng tài có chiều sâu của người làm cha-mẹ tài chính — chủ thể không lướt qua chủ đề tiền-cho-con (sinh học hoặc tinh thần), ở lại lâu với câu hỏi "đầu tư đứa con này thế nào cho đủ". Vai người dụng tài qua việc nuôi dưỡng dài hạn, bền với một dự án qua nhiều giai đoạn; bài học buông sâu nằm trong việc cho con-không-mất-mình.
 
-**Cách lệch hướng**: Kỵ khí từ Tử Tức đè tài cung hóa thành ám về cho con — phòng vệ kiểu hi sinh tài chính cho đứa con (con người hay dự án), neo bản thể vào việc tiêu vì người mình nuôi. Chủ thể vòng lặp lo con-không-yên về tiền, đồng nhất tự ngã với vai phụ huynh chi trả; chấn thương về xứng đáng nén dưới lớp "phải lo cho con", dòng tài chảy ra theo nhịp giữ identity người nuôi.
+**Cách lệch hướng**: Kỵ khí từ Tử Tức đè tài cung hóa thành ám về cho con — phòng vệ kiểu hi sinh tài chính cho đứa con (con người hay dự án), neo bản thể vào việc tiêu vì người mình nuôi. Chủ thể vòng lặp lo con-không-yên về tiền, đồng nhất tự ngã với vai phụ huynh chi trả; chấn thương về xứng đáng nén dưới lớp "phải lo cho con", dòng tài chảy ra theo nhịp giữ căn tính người nuôi.
 
 **Tự xét**: kỵ khí từ vùng kế thừa đeo dòng tài — chủ thể đang đào sâu cách nuôi dưỡng có ý thức, hay đang dùng việc cho con để né bài tài của chính mình? Phần dành cho mình còn nguyên không?$p$),
 
@@ -483,15 +483,15 @@ $p$**Phi Khoa nhập Tài Bạch ← Phu Thê** — Phu Thê thiên can hóa tin
 
 **Cách lệch hướng**: Khoa khí từ Phu Thê tô tài cung quá kỹ, hóa thành kiếm tiền vì giữ vẻ "cặp đôi thành công" — phòng vệ kiểu power couple, neo tự ngã vào hình ảnh đôi sang. Chủ thể đo dòng tài qua việc cặp được nhắc đến thế nào, đồng nhất với danh đôi; chấn thương về xứng đáng nén dưới lớp brand quan hệ, dòng chảy theo nhịp duy trì hình ảnh cặp đôi xứng tầm.
 
-**Tự xét**: khoa khí từ vùng thân mật tô danh tài — chủ thể đang có phẩm thật trong cộng hưởng, hay đang dùng partner làm vốn cho dòng? Cốt cách dụng tiền có còn nguyên khi không có vai cặp?$p$),
+**Tự xét**: khoa khí từ vùng thân mật tô danh tài — chủ thể đang có phẩm thật trong cộng hưởng, hay đang dùng bạn đời làm vốn cho dòng? Cốt cách dụng tiền có còn nguyên khi không có vai cặp?$p$),
 
 -- 11.4 Phi Kỵ nhập Tài Bạch ← Phu Thê
 ($p$Tài Bạch$p$, $p$Phu Thê$p$, $p$ki$p$,
 $p$**Phi Kỵ nhập Tài Bạch ← Phu Thê** — Phu Thê thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng thân mật đáp xuống tài cung. Trọng lượng cảm xúc từ vợ-chồng, người đi cùng, đối tác cam kết sâu neo vào dòng tài — tài cung mang dây nặng từ vùng quan hệ 1:1, câu chuyện tài bám chặt vào câu chuyện tiền-tình.
 
-**Cách đắc khí**: Tài Bạch nhận kỵ từ Phu Thê, dòng tài có chiều sâu xuyên kiếp — chủ thể không lướt qua chủ đề tiền-bạn đời, ở lại lâu với câu hỏi "tiền giữa hai chúng ta là gì". Vai người dụng tài qua quan hệ cam kết bền, có khả năng làm việc lâu với cùng một partner qua các giai đoạn tài chính khó; bài học buông sâu nằm trong việc tách identity tiền khỏi identity quan hệ.
+**Cách đắc khí**: Tài Bạch nhận kỵ từ Phu Thê, dòng tài có chiều sâu xuyên kiếp — chủ thể không lướt qua chủ đề tiền-bạn đời, ở lại lâu với câu hỏi "tiền giữa hai chúng ta là gì". Vai người dụng tài qua quan hệ cam kết bền, có khả năng làm việc lâu với cùng một bạn đời qua các giai đoạn tài chính khó; bài học buông sâu nằm trong việc tách căn tính tiền khỏi căn tính quan hệ.
 
-**Cách lệch hướng**: Kỵ khí từ Phu Thê đè tài cung hóa thành ám về tiền-tình — phòng vệ kiểu lo bị bỏ vì tài, hoặc lo partner phụ thuộc tài, neo bản thể vào khuôn tiền là điều kiện của tình. Chủ thể vòng lặp tính-toán nội tại với người mình yêu, đồng nhất giá trị quan hệ với mức tiền chia sẻ; chấn thương về xứng đáng được yêu nén kín trong dòng tài đôi, đối tượng partner tan thì identity tài cũng tan.
+**Cách lệch hướng**: Kỵ khí từ Phu Thê đè tài cung hóa thành ám về tiền-tình — phòng vệ kiểu lo bị bỏ vì tài, hoặc lo bạn đời phụ thuộc tài, neo bản thể vào khuôn tiền là điều kiện của tình. Chủ thể vòng lặp tính-toán nội tại với người mình yêu, đồng nhất giá trị quan hệ với mức tiền chia sẻ; chấn thương về xứng đáng được yêu nén kín trong dòng tài đôi, đối tượng bạn đời tan thì căn tính tài cũng tan.
 
 **Tự xét**: kỵ khí từ vùng thân mật đeo dòng tài — chủ thể đang đào sâu cộng hưởng tiền-tình, hay đang để khuôn cũ điều khiển ví? Cái ai bên trong còn tách được mình khỏi quan hệ?$p$),
 

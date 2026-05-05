@@ -312,7 +312,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 **Cách đắc khí**: khoa khí từ Quan thấm vào Tử Tức thành nuôi dưỡng có chứng nghề — đứa con được nhìn qua phẩm chuyên môn chủ thể, đệ tử thừa hưởng ánh vai mẫu, sản phẩm sinh ra có nhãn nghề chính danh. Vai diễn người-tô-danh-điều-mình-sinh-qua-phẩm-nghề đắc khí qua phẩm chuyên môn lành, sinh thành được nhìn qua kênh vai diễn — đứa con tinh thần có chứng từ chính cách chủ thể đứng vai.
 
-**Cách lệch hướng**: khoa từ Quan vào Tử Tức nhưng vùng tạo tác cần dáng riêng — phòng vệ kiểu khoe con qua title nghề mình, neo danh đứa con tinh thần vào sự nghiệp chủ thể. Đứa con tinh thần thành tấm bằng treo của vai diễn, đệ tử bị giới thiệu mãi qua nhãn mentor; sản phẩm sinh ra phải có ký tên chuyên môn chủ thể trên đầu, khoa khí chảy qua nghề thành ách danh — sinh thành mất quyền có tiếng tách rời nghề chủ thể.
+**Cách lệch hướng**: khoa từ Quan vào Tử Tức nhưng vùng tạo tác cần dáng riêng — phòng vệ kiểu khoe con qua chức danh nghề mình, neo danh đứa con tinh thần vào sự nghiệp chủ thể. Đứa con tinh thần thành tấm bằng treo của vai diễn, đệ tử bị giới thiệu mãi qua nhãn mentor; sản phẩm sinh ra phải có ký tên chuyên môn chủ thể trên đầu, khoa khí chảy qua nghề thành ách danh — sinh thành mất quyền có tiếng tách rời nghề chủ thể.
 
 **Tự xét**: khoa khí từ vai diễn công cộng tô danh vùng sáng tạo có chiều thừa hưởng thật, hay đang dùng nghề chủ thể làm vỏ cho con? Đứa con tinh thần có danh đứng riêng, hay đang mãi mang nhãn vai diễn cha-mẹ-thầy?$p$),
 
@@ -432,7 +432,7 @@ insert into public.tuvi_phi_hoa_receive (target_palace, source_palace, mutagen_k
 
 -- 41. Tử Tức ← Quan Lộc (Kỵ)
 ($p$Tử Tức$p$, $p$Quan Lộc$p$, $p$ki$p$,
- $p$**Phi Kỵ nhập Tử Tức ← Quan Lộc** — Quan Lộc thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Tử Tức. Vùng vai trò công cộng + sự nghiệp nén trọng tâm cảm xúc vào vùng kế thừa — áp lực vai diễn, ám ảnh thành tích nghề, vết title chưa đủ neo nặng vào con cái, học trò, sản phẩm; nghề nghiệp chuyển dây đè lên việc sinh thành.
+ $p$**Phi Kỵ nhập Tử Tức ← Quan Lộc** — Quan Lộc thiên can hóa tinh diệu chủ Kỵ, kỵ khí nhập cung Tử Tức. Vùng vai trò công cộng + sự nghiệp nén trọng tâm cảm xúc vào vùng kế thừa — áp lực vai diễn, ám ảnh thành tích nghề, vết chức danh chưa đủ neo nặng vào con cái, học trò, sản phẩm; nghề nghiệp chuyển dây đè lên việc sinh thành.
 
 **Cách đắc khí**: kỵ khí từ Quan thấm vào Tử Tức thành nuôi dưỡng có chiều sâu trách nhiệm nghề — chủ thể bền với việc truyền vai cho đệ tử qua khúc khó, không bỏ rơi học trò khi họ vấp; ở lại lâu với dự án non đến khi thành dáng. Vai diễn người-không-bỏ-điều-mình-ươm-trong-nghề đắc khí qua phẩm dụng tâm chuyên môn, sinh thành có cốt vì có vai diễn làm trục bền — kiên trì với tác phẩm dài hơi.
 
