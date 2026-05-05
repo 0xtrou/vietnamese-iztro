@@ -20,6 +20,7 @@ import {
   mutagenToKey,
   getPalaceRings,
   RING_LABELS,
+  resolveTrietTuanPairs,
   type PalaceRings,
 } from "@/lib/iztro-service";
 import type {
@@ -143,6 +144,13 @@ export interface PalaceKnowledgePack {
   /* Phi hóa */
   phiHoaOut: PhiHoaOutPack[];   // 4 mũi tên xuất từ stem cung này
   phiHoaIn: PhiHoaInPack[];     // các Hóa đáp xuống cung này (natal + period)
+
+  /* Tuần / Triệt — null nếu cung này không có Tuần hay Triệt */
+  trietTuan: {
+    has: { triet: boolean; tuan: boolean };
+    /** Thông tin sao kèm StarRow (description) từ DB nếu có */
+    info: { kind: "Triệt" | "Tuần"; partnerBranch: string | null; row: StarRow | null }[];
+  };
 
   /* Cluster context: tam phương tứ chính */
   related: RelatedPalaceSlot[];
@@ -348,6 +356,39 @@ export function buildPalaceKnowledgePack({
     (a, b) => MUTAGEN_ORDER.indexOf(a.key) - MUTAGEN_ORDER.indexOf(b.key),
   );
 
+  // 5.5. Tuần / Triệt — phái Việt: pair branches
+  const pairs = resolveTrietTuanPairs(astrolabe);
+  const trietInfo: PalaceKnowledgePack["trietTuan"]["info"] = [];
+  if (pairs.triet) {
+    const [b1, b2] = pairs.triet.branches;
+    if (b1 === branch || b2 === branch) {
+      const partnerBranch = b1 === branch ? b2 : b1;
+      trietInfo.push({
+        kind: "Triệt",
+        partnerBranch,
+        row: index.starByName.get("Triệt Lộ") ?? null,
+      });
+    }
+  }
+  if (pairs.tuan) {
+    const [b1, b2] = pairs.tuan.branches;
+    if (b1 === branch || b2 === branch) {
+      const partnerBranch = b1 === branch ? b2 : b1;
+      trietInfo.push({
+        kind: "Tuần",
+        partnerBranch,
+        row: index.starByName.get("Tuần Không") ?? null,
+      });
+    }
+  }
+  const trietTuan = {
+    has: {
+      triet: trietInfo.some((t) => t.kind === "Triệt"),
+      tuan: trietInfo.some((t) => t.kind === "Tuần"),
+    },
+    info: trietInfo,
+  };
+
   // 6. Tam phương tứ chính
   const related: RelatedPalaceSlot[] = [];
   const addSlot = (
@@ -431,6 +472,7 @@ export function buildPalaceKnowledgePack({
     rings,
     phiHoaOut,
     phiHoaIn,
+    trietTuan,
     related,
   };
 }

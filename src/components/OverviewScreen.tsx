@@ -22,6 +22,8 @@ import type { Frame, Layer } from "@/lib/interpretation/types";
 import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
 import { buildCacheKey } from "@/lib/llm-cache";
+import { buildChartCenterInfo } from "@/lib/chart-center-info";
+import { ChartCenterInfoCard } from "./ChartCenterInfoCard";
 import { AppHeader } from "./AppHeader";
 
 const DOMAIN_ORDER: OverviewDomain[] = [
@@ -112,6 +114,28 @@ export function OverviewScreen({
               </span>
             </h1>
           </div>
+
+          {/* Chart center info */}
+          {(() => {
+            const centerInfo = buildChartCenterInfo(astrolabe);
+            if (!centerInfo) return null;
+            return (
+              <div
+                style={{
+                  background: "var(--paper-deep)",
+                  border: "1px solid var(--rule)",
+                  borderRadius: 10,
+                  padding: "14px 18px",
+                  marginBottom: 18,
+                }}
+              >
+                <div className="label-eyebrow" style={{ marginBottom: 10 }}>
+                  Khung lá số
+                </div>
+                <ChartCenterInfoCard info={centerInfo} variant="wide" />
+              </div>
+            );
+          })()}
 
           {knowledgeStatus === "loading" && (
             <div

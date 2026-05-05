@@ -605,6 +605,48 @@ export default function PalaceCircuit({ pack }: PalaceCircuitProps) {
         </Section>
       </div>
 
+      {/* ── Tuần / Triệt ──────────────────────────────────────────────── */}
+      {pack.trietTuan.info.length > 0 && (
+        <Section title="Tuần · Triệt">
+          {pack.trietTuan.info.map((t, i) => (
+            <div
+              key={i}
+              style={{
+                padding: "10px 12px",
+                marginBottom: 8,
+                background: "var(--paper)",
+                borderLeft: `3px solid ${t.kind === "Triệt" ? "var(--crimson)" : "var(--indigo)"}`,
+                borderRadius: "0 6px 6px 0",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
+                <span
+                  style={{
+                    fontSize: 14,
+                    fontWeight: 600,
+                    color: t.kind === "Triệt" ? "var(--crimson)" : "var(--indigo)",
+                    fontFamily: "var(--serif)",
+                  }}
+                >
+                  {t.kind}
+                </span>
+                {t.partnerBranch && (
+                  <span style={{ fontSize: 12, color: "var(--ink-faint)" }}>
+                    cặp với chi {t.partnerBranch}
+                  </span>
+                )}
+              </div>
+              {t.row && (
+                <div style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.6, marginTop: 6 }}>
+                  <span style={{ color: "var(--ink)", fontWeight: 500 }}>{t.row.archetype}</span>{" "}
+                  {t.row.description}
+                </div>
+              )}
+            </div>
+          ))}
+        </Section>
+      )}
+
       {/* ── Tam phương tứ chính ───────────────────────────────────────── */}
       <Section title="Tam phương tứ chính">
         <div
