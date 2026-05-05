@@ -48,6 +48,7 @@ const VALID_SCOPES = [
   "palace-synthesis",
   "overview",
   "overview-synthesis",
+  "chart-frame-synthesis",
   "star",
 ] as const;
 const VALID_STAR_TYPES = ["major", "minor", "adjective", "ring"] as const;
@@ -163,6 +164,9 @@ export function buildCacheKey(params: ValidatedParams, chartId: string, periodLa
   }
   if (params.scope === "overview-synthesis") {
     return [PROMPT_VERSION, chartId, "overview-synthesis", params.frame, params.layer, "", params.domain ?? "", periodKey].join("|");
+  }
+  if (params.scope === "chart-frame-synthesis") {
+    return [PROMPT_VERSION, chartId, "chart-frame-synthesis", params.frame, params.layer, "", "", periodKey].join("|");
   }
   if (params.scope === "overview") {
     return [PROMPT_VERSION, chartId, "overview", params.frame, params.layer, "", params.domain ?? "", periodKey].join("|");

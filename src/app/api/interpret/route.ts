@@ -12,6 +12,8 @@ import {
   buildPalaceSynthesisUserPrompt,
   buildOverviewSynthesisSystemPrompt,
   buildOverviewSynthesisUserPrompt,
+  buildChartFrameSynthesisSystemPrompt,
+  buildChartFrameSynthesisUserPrompt,
 } from "@/lib/server/synthesis-prompt";
 import { loadKnowledgeDump } from "@/lib/server/knowledge-db";
 import {
@@ -217,6 +219,15 @@ export async function POST(req: NextRequest) {
       systemPrompt = buildPalaceSynthesisSystemPrompt(params.layer, params.frame, labels);
       userPrompt = buildPalaceSynthesisUserPrompt(pack);
       payloadForCache = { branch: params.branch, periodKey: `${params.periodKind}:${period.label}` };
+    } else if (params.scope === "chart-frame-synthesis") {
+      const dump = await loadKnowledgeDump();
+      const index = buildKnowledgeIndex(dump);
+      const labels = resolveFrameLayerLabels(index, params.frame, params.layer);
+      const centerInfo = buildChartCenterInfo(astrolabe);
+      if (!centerInfo) throw new Error("Không xây dựng được khung lá số");
+      systemPrompt = buildChartFrameSynthesisSystemPrompt(params.layer, params.frame, labels);
+      userPrompt = buildChartFrameSynthesisUserPrompt(centerInfo);
+      payloadForCache = { periodKey: `${params.periodKind}:${period.label}` };
     } else if (params.scope === "overview-synthesis") {
       if (!params.domain) throw new Error("Thiếu domain");
       const dump = await loadKnowledgeDump();

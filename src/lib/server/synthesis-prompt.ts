@@ -428,3 +428,97 @@ export function buildOverviewSynthesisUserPrompt(
   return lines.join("\n");
 }
 
+
+// ───────────────────────────────────────────────────────────────────────────
+// Chart-frame synthesis — luận giải Khung lá số
+// (Năm sinh / Âm Dương / Mệnh nạp âm / Cục / Mệnh-Cục relation / Thân / Mệnh chủ / Thân chủ)
+
+const CHART_FRAME_TASK = [
+  "",
+  "NHIỆM VỤ — LUẬN GIẢI KHUNG LÁ SỐ (CHART-LEVEL):",
+  "Đây là tầng sâu nhất của lá số: Năm sinh + Âm Dương Giới Tính + Mệnh nạp âm + Cục +",
+  "Mệnh-Cục relation + Thân vị + Mệnh chủ + Thân chủ. Không phải chi tiết từng cung,",
+  "mà là CỐT KHUNG chung của bản mệnh — chỗ đứng của linh hồn trong cấu trúc 60 Hoa Giáp.",
+  "",
+  "1. Đặt trọng tâm vào TƯƠNG TÁC giữa các yếu tố KHUNG:",
+  "   - Mệnh nạp âm (vd Giản Hạ Thủy) gặp Cục (vd Hỏa Lục Cục) như thế nào?",
+  "     (Mệnh sinh Cục / Cục sinh Mệnh / Mệnh khắc Cục / Cục khắc Mệnh / đồng hành)",
+  "   - Âm Dương Giới Tính có thuận hay nghịch lý? Ý nghĩa của thuận/nghịch trong",
+  "     khung lăng kính phái Việt: thuận = thuận lý, nghịch = vận hành đảo chiều quy ước.",
+  "   - Thân cư Mệnh hay cư cung khác? Thân cư Mệnh = bản thể và hành trình đời thường",
+  "     đồng quy; cư khác = trục bản thể và trục đời sống tách thành 2 vùng riêng.",
+  "   - Mệnh chủ + Thân chủ là gì? Hai sao này định khí gốc của linh hồn (Mệnh chủ) và",
+  "     khí thân (Thân chủ).",
+  "",
+  "2. Nêu CỐT KHUNG đang nổi lên — không liệt kê từng yếu tố mà thấy được cấu trúc đan xen.",
+  "",
+  "3. Tránh tuyệt đối:",
+  "   - Tiên đoán ('năm X sẽ giàu/ốm').",
+  "   - Nhãn cát/hung/may/rủi.",
+  "   - Lặp lại định nghĩa từng yếu tố (UI đã hiện rõ).",
+  "",
+  "4. Ngôn ngữ Tử Vi cổ điển: 'Mệnh thủy gặp Hỏa Lục Cục thành cách Cục khắc Mệnh',",
+  "   'Thân cư Mệnh — bản thể-hành trình đồng quy', 'Mệnh chủ Văn Khúc — khí gốc",
+  "   nghệ-văn', đối ngẫu, Hán-Việt, không modern jargon nặng.",
+  "",
+  "ĐỘ DÀI: 250-400 từ. Chia 3-4 phần có heading.",
+].join("\n");
+
+export function buildChartFrameSynthesisSystemPrompt(
+  layer: Layer,
+  frame: Frame,
+  labels: FrameLayerLabels,
+): string {
+  return [
+    "Bạn là cố vấn Tử Vi Đẩu Số viết theo phong cách phản chiếu — KHÔNG bói toán.",
+    "",
+    `Khung diễn giải: ${labels.frameLabel} · ${labels.layerLabel}`,
+    "",
+    LANGUAGE_RULE,
+    frame === "nature" ? NATURE_FRAME_TEXT : LESSON_FRAME_TEXT,
+    "",
+    LAYER_NOTE[layer],
+    "",
+    CHART_FRAME_TASK,
+    "",
+    "OUTPUT FORMAT (markdown):",
+    "## Cốt khung lá số",
+    "[2-3 câu nêu chỉnh thể của bản mệnh — không liệt kê yếu tố]",
+    "",
+    "## Tương tác Mệnh × Cục × Thân",
+    "[3-5 câu phân tích quan hệ Mệnh nạp âm với Cục, vị trí Thân, ý nghĩa Mệnh chủ + Thân chủ]",
+    "",
+    "## " + (frame === "nature" ? "Đất phát triển + hướng nở" : "Bài học cốt lõi của khung"),
+    "[3-4 câu]",
+    "",
+    "## Câu hỏi mở",
+    "[1-2 câu hỏi để chủ thể tự chiêm nghiệm về cốt khung]",
+  ].join("\n");
+}
+
+export function buildChartFrameSynthesisUserPrompt(
+  centerInfo: ChartCenterInfo,
+): string {
+  const lines: string[] = [];
+  lines.push("# Khung lá số");
+  lines.push("");
+  lines.push("## Yếu tố");
+  lines.push(`- Năm sinh (Hoa Giáp): ${centerInfo.hoaGiapYear}`);
+  lines.push(
+    `- Âm Dương Giới Tính: ${centerInfo.amDuongGioiTinh}${centerInfo.amDuongNghichLy ? " — NGHỊCH LÝ (vận hành đảo chiều)" : " — THUẬN LÝ"}`,
+  );
+  lines.push(
+    `- Mệnh nạp âm: ${centerInfo.menhNapAm} (hành ${centerInfo.menhNapAmElement})`,
+  );
+  lines.push(`- Cục: ${centerInfo.cuc}`);
+  lines.push(`- Quan hệ Mệnh-Cục: ${centerInfo.menhCucRelation}`);
+  lines.push(
+    `- Thân: ${centerInfo.thanCuMenh ? "cư Mệnh (bản thể + hành trình đồng quy)" : `cư cung ${centerInfo.thanPalaceName ?? "?"} (chi ${centerInfo.bodyBranch}) — bản thể và hành trình tách hai vùng`}`,
+  );
+  lines.push(`- Mệnh chủ: ${centerInfo.menhChu}`);
+  lines.push(`- Thân chủ: ${centerInfo.thanChu}`);
+  lines.push("");
+  lines.push("---");
+  lines.push("Hãy luận giải khung lá số theo OUTPUT FORMAT đã quy định.");
+  return lines.join("\n");
+}
