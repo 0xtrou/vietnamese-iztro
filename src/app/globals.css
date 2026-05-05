@@ -150,6 +150,33 @@ html, body {
 .streaming-cursor::after { content: "▋"; display: inline-block; margin-left: 2px; color: var(--accent); animation: blink 0.9s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
+/* Synthesis loading spinner — circular, dùng cho button luận giải */
+.synth-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--rule);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
+}
+.synth-spinner-lg { width: 22px; height: 22px; border-width: 2.5px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.synth-loading-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px dashed var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink-faint);
+  font-size: 13px;
+  font-style: italic;
+}
+
 .prose-llm { line-height: 1.7; font-size: 14px; color: var(--ink-soft); }
 .prose-llm p { margin-bottom: 0.9em; }
 .prose-llm strong { color: var(--ink); font-weight: 600; }

@@ -671,6 +671,7 @@ function PeriodSynthesisCard({
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [fromCache, setFromCache] = useState(false);
+  const [loading, setLoading] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
   const cacheKey = useMemo(
@@ -694,8 +695,10 @@ function PeriodSynthesisCard({
     setError(null);
     setDone(false);
     setFromCache(false);
+    if (!probe) setLoading(true);
     (async () => {
       let acc = "";
+      let firstDelta = true;
       try {
         const res = await fetch("/api/interpret", {
           method: "POST",
@@ -712,7 +715,10 @@ function PeriodSynthesisCard({
           }),
           signal: ctrl.signal,
         });
-        if (res.status === 204) return; // probe miss
+        if (res.status === 204) {
+          setLoading(false);
+          return;
+        }
         if (!res.ok || !res.body) {
           const msg = await res.text().catch(() => "");
           throw new Error(`API ${res.status}: ${msg.slice(0, 200)}`);
@@ -740,6 +746,7 @@ function PeriodSynthesisCard({
               if (j.error) throw new Error(j.error);
               if (typeof j.delta === "string") {
                 acc += j.delta;
+                if (firstDelta) { setLoading(false); firstDelta = false; }
                 setText(acc);
               }
             } catch {
@@ -748,9 +755,11 @@ function PeriodSynthesisCard({
           }
         }
         setDone(true);
+        setLoading(false);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         setError((e as Error).message);
+        setLoading(false);
       }
     })();
   }
@@ -812,7 +821,7 @@ function PeriodSynthesisCard({
             {period.label}
           </div>
         </div>
-        {!started && (
+        {!started && !loading && (
           <button
             onClick={() => fetchAndStream()}
             className="btn btn-accent"
@@ -820,6 +829,11 @@ function PeriodSynthesisCard({
           >
             Luận giải
           </button>
+        )}
+        {loading && !started && (
+          <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-3)" }}>
+            <span className="synth-spinner" /> Đang luận giải…
+          </span>
         )}
         {(done || error) && (
           <button
@@ -831,7 +845,12 @@ function PeriodSynthesisCard({
           </button>
         )}
       </div>
-      {!started ? (
+      {loading && !started ? (
+        <div className="synth-loading-row">
+          <span className="synth-spinner" />
+          <span>Đang luận giải {label.toLowerCase()}… (thường mất 30-60s)</span>
+        </div>
+      ) : !started ? (
         <div
           style={{
             padding: "12px 14px",

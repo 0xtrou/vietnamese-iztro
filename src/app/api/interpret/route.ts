@@ -47,7 +47,7 @@ import { getChart } from "@/lib/actions/chart";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const UPSTREAM_TIMEOUT_MS = 60_000; // 60s — kill stuck upstream connections
+const UPSTREAM_TIMEOUT_MS = 300_000; // 5min — prompt compact + meaning text dày, LLM cần thời gian
 const FORCE_HOURLY_RATIO = 3;        // force=true counts 3x toward quota (rate-limit forced regen harder)
 
 interface RequestEnvelope extends ThinClientParams {

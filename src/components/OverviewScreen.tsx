@@ -668,6 +668,7 @@ function DomainPhase2({
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [fromCache, setFromCache] = useState(false);
+  const [loading, setLoading] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
   const cacheKey = useMemo(
@@ -691,9 +692,11 @@ function DomainPhase2({
     setError(null);
     setDone(false);
     setFromCache(false);
+    if (!probe) setLoading(true);
 
     (async () => {
       let acc = "";
+      let firstDelta = true;
       try {
         const res = await fetch("/api/interpret", {
           method: "POST",
@@ -711,7 +714,10 @@ function DomainPhase2({
           }),
           signal: ctrl.signal,
         });
-        if (res.status === 204) return; // probe miss — show button
+        if (res.status === 204) {
+          setLoading(false);
+          return;
+        }
         if (!res.ok || !res.body) {
           const msg = await res.text().catch(() => "");
           throw new Error(`API ${res.status}: ${msg.slice(0, 200)}`);
@@ -739,15 +745,18 @@ function DomainPhase2({
               if (j.error) throw new Error(j.error);
               if (typeof j.delta === "string") {
                 acc += j.delta;
+                if (firstDelta) { setLoading(false); firstDelta = false; }
                 setText(acc);
               }
             } catch { /* ignore parse errors */ }
           }
         }
         setDone(true);
+        setLoading(false);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         setError((e as Error).message);
+        setLoading(false);
       }
     })();
   }
@@ -829,7 +838,7 @@ function DomainPhase2({
             </span>
           )}
         </div>
-        {!started && (
+        {!started && !loading && (
           <button
             onClick={() => fetchAndStream()}
             className="btn btn-accent"
@@ -837,6 +846,11 @@ function DomainPhase2({
           >
             Luận giải
           </button>
+        )}
+        {loading && !started && (
+          <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-faint)" }}>
+            <span className="synth-spinner" /> Đang luận giải…
+          </span>
         )}
         {(done || error) && (
           <button
@@ -848,7 +862,12 @@ function DomainPhase2({
           </button>
         )}
       </div>
-      {!started ? (
+      {loading && !started ? (
+        <div className="synth-loading-row">
+          <span className="synth-spinner" />
+          <span>Đang luận giải khía cạnh… (thường mất 30-60s)</span>
+        </div>
+      ) : !started ? (
         <div
           style={{
             padding: "16px 14px",
@@ -984,6 +1003,7 @@ function ChartFrameSynthesis({
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [fromCache, setFromCache] = useState(false);
+  const [loading, setLoading] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
   const cacheKey = useMemo(
@@ -1007,8 +1027,10 @@ function ChartFrameSynthesis({
     setError(null);
     setDone(false);
     setFromCache(false);
+    if (!probe) setLoading(true);
     (async () => {
       let acc = "";
+      let firstDelta = true;
       try {
         const res = await fetch("/api/interpret", {
           method: "POST",
@@ -1025,7 +1047,10 @@ function ChartFrameSynthesis({
           }),
           signal: ctrl.signal,
         });
-        if (res.status === 204) return; // probe miss — show button
+        if (res.status === 204) {
+          setLoading(false);
+          return;
+        }
         if (!res.ok || !res.body) {
           const msg = await res.text().catch(() => "");
           throw new Error(`API ${res.status}: ${msg.slice(0, 200)}`);
@@ -1053,6 +1078,7 @@ function ChartFrameSynthesis({
               if (j.error) throw new Error(j.error);
               if (typeof j.delta === "string") {
                 acc += j.delta;
+                if (firstDelta) { setLoading(false); firstDelta = false; }
                 setText(acc);
               }
             } catch {
@@ -1061,9 +1087,11 @@ function ChartFrameSynthesis({
           }
         }
         setDone(true);
+        setLoading(false);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         setError((e as Error).message);
+        setLoading(false);
       }
     })();
   }
@@ -1124,7 +1152,7 @@ function ChartFrameSynthesis({
             </span>
           )}
         </div>
-        {!started && (
+        {!started && !loading && (
           <button
             onClick={() => fetchAndStream()}
             className="btn btn-accent"
@@ -1132,6 +1160,11 @@ function ChartFrameSynthesis({
           >
             Luận giải khung
           </button>
+        )}
+        {loading && !started && (
+          <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-faint)" }}>
+            <span className="synth-spinner" /> Đang luận giải…
+          </span>
         )}
         {(done || error) && (
           <button
@@ -1143,7 +1176,12 @@ function ChartFrameSynthesis({
           </button>
         )}
       </div>
-      {!started ? (
+      {loading && !started ? (
+        <div className="synth-loading-row">
+          <span className="synth-spinner" />
+          <span>Đang luận giải khung lá số… (thường mất 30-60s)</span>
+        </div>
+      ) : !started ? (
         <div
           style={{
             padding: "16px 14px",

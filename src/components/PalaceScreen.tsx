@@ -364,6 +364,7 @@ function SynthesisPanel({
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [fromCache, setFromCache] = useState(false);
+  const [loading, setLoading] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
 
   const cacheKey = buildCacheKey({
@@ -383,9 +384,11 @@ function SynthesisPanel({
     setError(null);
     setDone(false);
     setFromCache(false);
+    if (!probe) setLoading(true);
 
     (async () => {
       let acc = "";
+      let firstDelta = true;
       try {
         const res = await fetch("/api/interpret", {
           method: "POST",
@@ -403,7 +406,10 @@ function SynthesisPanel({
           }),
           signal: ctrl.signal,
         });
-        if (res.status === 204) return; // probe miss — show button
+        if (res.status === 204) {
+          setLoading(false);
+          return;
+        }
         if (!res.ok || !res.body) {
           const msg = await res.text().catch(() => "");
           throw new Error(`API ${res.status}: ${msg.slice(0, 200)}`);
@@ -428,15 +434,18 @@ function SynthesisPanel({
               if (j.error) throw new Error(j.error);
               if (typeof j.delta === "string") {
                 acc += j.delta;
+                if (firstDelta) { setLoading(false); firstDelta = false; }
                 setText(acc);
               }
             } catch { /* ignore parse errors */ }
           }
         }
         setDone(true);
+        setLoading(false);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         setError((e as Error).message);
+        setLoading(false);
       }
     })();
   }
@@ -510,7 +519,12 @@ function SynthesisPanel({
         )}
       </div>
 
-      {!started ? (
+      {loading && !started ? (
+        <div className="synth-loading-row">
+          <span className="synth-spinner" />
+          <span>Đang phân tích cách cục… (thường mất 30-60s)</span>
+        </div>
+      ) : !started ? (
         <>
           <button
             onClick={() => fetchAndStream()}
