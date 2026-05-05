@@ -4,7 +4,7 @@ interface AxisDef {
   id: string;
   name: string;
   pair: [string, string];
-  layers: Record<Layer, NarrativeBlock>;
+  layers: Partial<Record<Layer, NarrativeBlock>>;
   questions: string[];
 }
 

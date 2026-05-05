@@ -194,7 +194,7 @@ const BRIGHTNESS_TRADITION_NOTE = [
   "- Năm sinh can-chi: app đã set 'exact' = bắt đầu từ Lập Xuân (đúng phái Việt).",
 ].join("\n");
 
-const LAYER_GUIDANCE_LESSON: Record<Layer, string> = {
+const LAYER_GUIDANCE_LESSON: Partial<Record<Layer, string>> = {
   truyenthong:
     "Tầng BÀI HỌC ĐỜI THƯỜNG — bài học về lĩnh vực vật chất cụ thể (sức khỏe, tài, tình, sự nghiệp, gia đình). Ngôn ngữ thực tiễn, gần đời sống. Hỏi: 'Đương số đang học bài gì trong lĩnh vực này, biểu hiện thấy được trong đời thường.'",
   tamly:
@@ -203,7 +203,7 @@ const LAYER_GUIDANCE_LESSON: Record<Layer, string> = {
     "Tầng BÀI HỌC LINH HỒN — quy luật nhân quả + thức tỉnh. Tại sao linh hồn chọn cấu trúc này? Bài học xuyên kiếp nào đang được hoàn tất? Frame: 'Cấu trúc này có thể đọc như một bài học nghiệp về [X]. Khi hoàn thành, linh hồn được tự do hơn ở chiều nào?'",
 };
 
-const LAYER_GUIDANCE_NATURE: Record<Layer, string> = {
+const LAYER_GUIDANCE_NATURE: Partial<Record<Layer, string>> = {
   truyenthong:
     "Tầng BIỂU HIỆN ĐỜI THƯỜNG — cấu hình này biểu hiện trong lĩnh vực vật chất nào, thuận dòng ở môi trường nào, nén lại ở môi trường nào. Ngôn ngữ thực tiễn. Hỏi: 'Đất nào cấu hình này tỏa sáng — sự nghiệp, quan hệ, tài, gia đình? Đặt sai đất sẽ thành dạng gì?'",
   tamly:
@@ -213,7 +213,8 @@ const LAYER_GUIDANCE_NATURE: Record<Layer, string> = {
 };
 
 function getLayerGuidance(layer: Layer, frame: Frame): string {
-  return frame === "nature" ? LAYER_GUIDANCE_NATURE[layer] : LAYER_GUIDANCE_LESSON[layer];
+  const map = frame === "nature" ? LAYER_GUIDANCE_NATURE : LAYER_GUIDANCE_LESSON;
+  return map[layer] ?? map.tamly ?? "";
 }
 
 export function buildSystemPrompt(layer: Layer, frame: Frame): string {

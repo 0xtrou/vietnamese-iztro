@@ -1,6 +1,6 @@
 import type { Astrolabe, PeriodInfo, PhiHoaLanding, MutagenKey } from "../iztro-service";
 
-export type Layer = "truyenthong" | "tamly" | "tamlinh";
+export type Layer = "tuvi" | "truyenthong" | "tamly" | "tamlinh";
 
 /**
  * Frame = lăng kính diễn giải. User xoay được để chuyển góc nhìn:
@@ -20,11 +20,13 @@ export type Frame = "lesson" | "nature";
  */
 export const LAYER_LABELS_BY_FRAME: Record<Frame, Record<Layer, string>> = {
   lesson: {
+    tuvi: "Tử Vi cổ điển",
     truyenthong: "Bài học đời thường",
     tamly: "Bài học tâm lý",
     tamlinh: "Bài học linh hồn",
   },
   nature: {
+    tuvi: "Tử Vi cổ điển",
     truyenthong: "Biểu hiện đời thường",
     tamly: "Cấu trúc tâm lý",
     tamlinh: "Thiết kế linh hồn",
@@ -40,7 +42,7 @@ export interface ClusterMatch {
   id: string;
   name: string;
   stars: string[];
-  layers: Record<Layer, NarrativeBlock>;
+  layers: Partial<Record<Layer, NarrativeBlock>>;
   questions: string[];
 }
 
@@ -49,7 +51,7 @@ export interface AxisMatch {
   name: string;
   selfPalace: string;
   oppositePalace: string;
-  layers: Record<Layer, NarrativeBlock>;
+  layers: Partial<Record<Layer, NarrativeBlock>>;
   questions: string[];
 }
 
@@ -57,7 +59,7 @@ export interface TriangleMatch {
   id: string;
   name: string;
   palaces: [string, string, string];
-  layers: Record<Layer, NarrativeBlock>;
+  layers: Partial<Record<Layer, NarrativeBlock>>;
   questions: string[];
 }
 
@@ -65,7 +67,7 @@ export interface SpecialPatternMatch {
   id: string;
   name: string;
   scope: "chart" | "palace" | "axis" | "triangle";
-  layers: Record<Layer, NarrativeBlock>;
+  layers: Partial<Record<Layer, NarrativeBlock>>;
   evidence: string;
 }
 

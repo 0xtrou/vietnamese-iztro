@@ -41,7 +41,7 @@ import type { ChartRow } from "@/lib/actions/chart";
 import { mutagenToKey } from "@/lib/iztro-service";
 
 const VALID_FRAMES: Frame[] = ["lesson", "nature"];
-const VALID_LAYERS: Layer[] = ["truyenthong", "tamly", "tamlinh"];
+const VALID_LAYERS: Layer[] = ["tuvi", "truyenthong", "tamly", "tamlinh"];
 const VALID_PERIOD_KINDS: PeriodKind[] = ["natal", "decadal", "yearly", "ageYearly"];
 const VALID_SCOPES = [
   "palace",

@@ -5,7 +5,7 @@ interface PatternBundle {
   id: string;
   name: string;
   scope: "chart" | "palace" | "axis" | "triangle";
-  layers: Record<Layer, NarrativeBlock>;
+  layers: Partial<Record<Layer, NarrativeBlock>>;
 }
 
 const PATTERNS: Record<string, PatternBundle> = {

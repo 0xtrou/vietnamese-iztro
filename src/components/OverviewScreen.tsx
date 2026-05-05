@@ -83,7 +83,7 @@ export function OverviewScreen({
   isOwner,
   onBack,
 }: OverviewProps) {
-  const [layer, setLayer] = useState<Layer>("tamly");
+  const [layer, setLayer] = useState<Layer>("tuvi");
   const [frame, setFrame] = useState<Frame>("nature");
   const { status: knowledgeStatus, index, error: knowledgeError } = useKnowledge();
 
@@ -247,7 +247,7 @@ function FrameLayerControls({
   index: KnowledgeIndex;
 }) {
   const frames: Frame[] = ["nature", "lesson"];
-  const layers: Layer[] = ["truyenthong", "tamly", "tamlinh"];
+  const layers: Layer[] = ["tuvi", "truyenthong", "tamly", "tamlinh"];
   const frameRow = index.frameByKey.get(frame);
   const layerRow = index.layerFrameByCombo.get(`${frame}|${layer}`);
   return (

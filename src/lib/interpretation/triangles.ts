@@ -4,7 +4,7 @@ interface TriangleDef {
   id: string;
   name: string;
   palaces: [string, string, string];
-  layers: Record<Layer, NarrativeBlock>;
+  layers: Partial<Record<Layer, NarrativeBlock>>;
   questions: string[];
 }
 

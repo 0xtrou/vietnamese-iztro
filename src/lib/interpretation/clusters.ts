@@ -5,7 +5,7 @@ interface ClusterDef {
   name: string;
   stars: string[];
   match: "all" | "any-2-of-3" | "any-3-of-4";
-  layers: Record<Layer, NarrativeBlock>;
+  layers: Partial<Record<Layer, NarrativeBlock>>;
   questions: string[];
 }
 

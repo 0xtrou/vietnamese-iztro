@@ -6,7 +6,7 @@
  * exports the key shape + version so client + server agree on key format.
  */
 
-const PROMPT_VERSION = "p5.0-compact"; // compact star map + citation rules + anti-fabrication cho 4 scope
+const PROMPT_VERSION = "p5.1-tuvi"; // thêm tầng tuvi (Tử Vi cổ điển) + style block Hán-Việt
 
 export interface CacheKeyParts {
   chartId: string;

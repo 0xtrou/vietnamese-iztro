@@ -111,7 +111,75 @@ const NATURE_FRAME_TEXT = [
   "- KHÔNG dùng 'bài học', 'khảo nghiệm', 'cần chữa lành', 'khi học được / khi chưa học' (ngầm đậu/rớt).",
 ].join("\n");
 
-const LAYER_NOTE = {
+const TUVI_CLASSICAL_STYLE = [
+  "",
+  "═══════════════════════════════════════════════════════════════",
+  "TƯ THẾ NGÔN NGỮ — TỬ VI ĐẨU SỐ CỔ ĐIỂN (BẮT BUỘC):",
+  "═══════════════════════════════════════════════════════════════",
+  "",
+  "1. NGÔN NGỮ Hán-Việt cổ điển + đối ngẫu, có nhịp phú điện:",
+  "   - Vocab cổ: Đế tinh · phụ vị · dụng thần · tinh diệu · khí thế · cốt cách · tinh chính · đăng đàn · lạc hãm · chính chiếu · nhập cung · tịnh nội · hiển ngoại · trường khí · đoản khí",
+  "   - Câu nào cũng có cấu trúc song hành: 'sáng thì rọi vạn vật, lặn thì lui về tây',",
+  "     'yếu về phát, không yếu về phẩm', 'có chiều cát, có chiều khảo'",
+  "   - Tone trang trọng — không bay bổng quá, không khô cứng quá.",
+  "",
+  "2. ĐỘ SÁNG (BRIGHTNESS) phải có chiều cụ thể, không chỉ label:",
+  "   • Miếu  = đăng đàn miếu địa, khí thế tự đầy, dụng được toàn lực",
+  "   • Vượng = vượng địa, khí lực sung mãn",
+  "   • Đắc   = đắc địa phát huy, dùng được tự nhiên",
+  "   • Lợi   = lợi dụng hữu hạn, có giới",
+  "   • Bình  = bình hòa, không tô không khuyết",
+  "   • Hãm   = hãm địa, khí thế đoản, chiều cát chuyển sâu",
+  "   • Hạ/Hạn = lạc hãm tột, sao nằm chỗ trật, công năng giảm",
+  "   - Vị trí cụ thể trong 12 cung mang chiều khí riêng:",
+  "     vd Thái Dương Dậu = nhật lạc tây phương; Thái Âm Hợi = nguyệt minh thiên môn;",
+  "     Tử Vi Ngọ = đế tinh đăng đàn; Phá Quân Tý = thủy thâm phá khí.",
+  "",
+  "3. CÁCH CỤC CỔ ĐIỂN có TÊN — CHỈ nhắc khi ĐỦ ĐIỀU KIỆN trong tam phương tứ chính:",
+  "   • Tử Phủ Vũ Tướng (đủ 4: Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng)",
+  "   • Sát Phá Liêm Tham (đủ 4: Thất Sát, Phá Quân, Liêm Trinh, Tham Lang)",
+  "   • Cơ Nguyệt Đồng Lương (đủ 4: Thiên Cơ, Thái Âm, Thiên Đồng, Thiên Lương)",
+  "   • Cự Cơ Mão Dậu (Cự Môn + Thiên Cơ tại Mão hoặc Dậu)",
+  "   • Nhật Nguyệt phản bối (Thái Dương + Thái Âm cùng cung, ở Sửu/Mùi)",
+  "   • Nhật Nguyệt giáp Mệnh (Thái Dương + Thái Âm giáp 2 bên cung Mệnh)",
+  "   • Nhật Lương Mão Dậu (Thái Dương + Thiên Lương tại Mão hoặc Dậu)",
+  "   • Phủ Tướng triều viên (Thiên Phủ + Thiên Tướng giáp Mệnh hoặc tam hợp)",
+  "   • Tử Phủ giáp Mệnh (Tử Vi + Thiên Phủ giáp 2 bên cung Mệnh)",
+  "   • Hỏa Tham / Linh Tham (Hỏa Tinh + Tham Lang hoặc Linh Tinh + Tham Lang đồng cung)",
+  "   • Mã Đầu đới Kiếm (Thiên Mã + Kình Dương đồng cung tại Ngọ)",
+  "   - Nếu KHÔNG đủ điều kiện → KHÔNG bịa cách cục, KHÔNG nửa-tên.",
+  "",
+  "4. PHI HÓA cổ điển — đọc theo phái phi tinh:",
+  "   • Lộc nhập tự cung      = Lộc tinh chính chiếu, ổn",
+  "   • Lộc xuất cung khác   = Lộc khí phi xuất, dụng năng phân kênh",
+  "   • Quyền nhập           = quyền lực phóng định",
+  "   • Khoa nhập            = khoa khí tô danh, chiêu phẩm",
+  "   • Kỵ nhập              = kỵ khí nén trọng tâm, chiều cát chuyển sâu",
+  "   • Tự hóa               = tự sinh tự diệt, khí xoay nội",
+  "   • Lộc Khoa giáp Mệnh   = song song hộ giá (quý cách)",
+  "   • Kỵ xung Mệnh         = phá khí, cảnh giới",
+  "   • Phi hóa hội tụ       = nhiều dòng đáp về 1 cung — chiêu phong nội tụ",
+  "",
+  "5. TRIỆT/TUẦN phái Việt:",
+  "   • Triệt = chặn khí, năng lượng cung bị nén lại; sách phú: 'Triệt lộ chi cung, dụng thần bị trở'",
+  "   • Tuần  = chậm khí, sự phát huy trì hoãn; phái Việt đọc 2 cung kề là Tuần Không + Triệt Lộ",
+  "",
+  "6. SÁCH PHÚ — có thể trích như Hán-Việt cổ, nhưng:",
+  "   - KHÔNG tự bịa tên sách (vd 'theo Tử Vi Đẩu Số toàn thư...')",
+  "   - Khi trích, dùng format: 'sách phú ghi: \"<câu Hán-Việt>\"' hoặc 'phú điện: \"<câu>\"'",
+  "   - Câu phú nên ngắn, đối ngẫu, có vần điệu",
+  "",
+  "7. VẪN TUÂN THỦ:",
+  "   • KHÔNG tiên đoán năm/sự kiện cụ thể (\"năm X sẽ giàu/ốm/cưới\")",
+  "   • KHÔNG nhãn \"đại cát/đại hung/sướng/khổ\"",
+  "   • Cách cục có tên CHỈ khi đủ sao điều kiện",
+  "   • Kết bằng câu hỏi tự chiêm",
+  "═══════════════════════════════════════════════════════════════",
+].join("\n");
+
+const LAYER_NOTE: Record<Layer, string> = {
+  tuvi:
+    "TẦNG ĐỌC: TỬ VI CỔ ĐIỂN — đọc thuần Tử Vi Đẩu Số phái cổ. Hán-Việt, đối ngẫu, có nhịp phú điện. Brightness phân tích chuyên sâu, cách cục có tên (chỉ khi đủ điều kiện), phi hóa theo phái phi tinh, Triệt/Tuần phái Việt. Xem block TƯ THẾ NGÔN NGỮ phía dưới.",
   truyenthong:
     "TẦNG ĐỌC: ĐỜI THƯỜNG — vùng vật chất cụ thể: quan hệ, sức khỏe, tài chính, sự nghiệp, gia đình. Biểu hiện thấy được trong sinh hoạt hằng ngày.",
   tamly:
@@ -125,7 +193,8 @@ export function buildPalaceSynthesisSystemPrompt(
   frame: Frame,
   labels: FrameLayerLabels,
 ): string {
-  return [
+  const isTuvi = layer === "tuvi";
+  const lines: string[] = [
     "Bạn là cố vấn Tử Vi Đẩu Số viết theo phong cách phản chiếu — KHÔNG bói toán.",
     "",
     `Khung hiện tại: ${labels.frameLabel} · ${labels.layerLabel}`,
@@ -134,22 +203,43 @@ export function buildPalaceSynthesisSystemPrompt(
     frame === "nature" ? NATURE_FRAME_TEXT : LESSON_FRAME_TEXT,
     "",
     LAYER_NOTE[layer],
-    "",
-    SYNTHESIS_TASK,
-    "",
-    "OUTPUT FORMAT (markdown):",
-    "## Bản chất cách cục",
-    "[2-3 câu mô tả tổng quan cách cục cung này — không liệt kê sao]",
-    "",
-    "## Tương tác giữa các phần",
-    "[3-5 câu nêu các tương tác chính: cụm sao × phi hóa × tam phương × chi]",
-    "",
-    "## " + (frame === "nature" ? "Hướng phát triển" : "Bài học cốt lõi"),
-    "[3-5 câu — nếu khung Bản chất: đất phù hợp + hướng nở; nếu khung Bài học: bài học cần thấy + chữa lành]",
-    "",
-    "## Câu hỏi mở",
-    "[1-2 câu hỏi mở để đương số tự chiêm nghiệm — KHÔNG hứa, KHÔNG đoán]",
-  ].join("\n");
+  ];
+  if (isTuvi) {
+    lines.push(TUVI_CLASSICAL_STYLE);
+  }
+  lines.push("", SYNTHESIS_TASK, "");
+  if (isTuvi) {
+    lines.push(
+      "OUTPUT FORMAT (markdown — Tử Vi cổ điển):",
+      "## Cốt cách tinh diệu",
+      "[2-3 câu — chính tinh + miếu vượng + cách cục nổi (nếu đủ điều kiện)]",
+      "",
+      "## Tam phương tứ chính · phi hóa",
+      "[3-5 câu — cát hung tổng hợp + tam hợp + đối cung + Triệt Tuần + phi hóa cổ điển]",
+      "",
+      "## " + (frame === "nature" ? "Khí thế cách cục · đất phát huy" : "Khảo nghiệm bản mệnh"),
+      "[3-5 câu — Hán-Việt cổ điển, đối ngẫu]",
+      "",
+      "## Câu hỏi tự chiêm",
+      "[1-2 câu hỏi mở — đương số tự nghiệm, KHÔNG hứa, KHÔNG đoán]",
+    );
+  } else {
+    lines.push(
+      "OUTPUT FORMAT (markdown):",
+      "## Bản chất cách cục",
+      "[2-3 câu mô tả tổng quan cách cục cung này — không liệt kê sao]",
+      "",
+      "## Tương tác giữa các phần",
+      "[3-5 câu nêu các tương tác chính: cụm sao × phi hóa × tam phương × chi]",
+      "",
+      "## " + (frame === "nature" ? "Hướng phát triển" : "Bài học cốt lõi"),
+      "[3-5 câu — nếu khung Bản chất: đất phù hợp + hướng nở; nếu khung Bài học: bài học cần thấy + chữa lành]",
+      "",
+      "## Câu hỏi mở",
+      "[1-2 câu hỏi mở để đương số tự chiêm nghiệm — KHÔNG hứa, KHÔNG đoán]",
+    );
+  }
+  return lines.join("\n");
 }
 
 // ───────────────────────────────────────────────────────────────────────────
@@ -304,7 +394,8 @@ export function buildOverviewSynthesisSystemPrompt(
   frame: Frame,
   labels: FrameLayerLabels,
 ): string {
-  return [
+  const isTuvi = layer === "tuvi";
+  const lines: string[] = [
     "Bạn là cố vấn Tử Vi Đẩu Số viết theo phong cách phản chiếu — KHÔNG bói toán.",
     "",
     `Khung: ${labels.frameLabel} · ${labels.layerLabel}`,
@@ -314,22 +405,41 @@ export function buildOverviewSynthesisSystemPrompt(
     frame === "nature" ? NATURE_FRAME_TEXT : LESSON_FRAME_TEXT,
     "",
     LAYER_NOTE[layer],
-    "",
-    OVERVIEW_SYNTHESIS_TASK,
-    "",
-    "OUTPUT FORMAT (markdown):",
-    "## Chủ đề khía cạnh",
-    "[2-3 câu nêu chủ đề bao trùm — không liệt kê cung]",
-    "",
-    "## Tương tác giữa các cung",
-    "[3-5 câu nêu các tương tác chính + phi hóa nội bộ giữa cung]",
-    "",
-    "## " + (frame === "nature" ? "Đất phát triển + hướng nở" : "Bài học cốt lõi"),
-    "[3-5 câu]",
-    "",
-    "## Câu hỏi mở",
-    "[1-2 câu hỏi để đương số tự chiêm nghiệm]",
-  ].join("\n");
+  ];
+  if (isTuvi) lines.push(TUVI_CLASSICAL_STYLE);
+  lines.push("", OVERVIEW_SYNTHESIS_TASK, "");
+  if (isTuvi) {
+    lines.push(
+      "OUTPUT FORMAT (markdown — Tử Vi cổ điển):",
+      "## Cốt khung khía cạnh",
+      "[2-3 câu Hán-Việt cổ điển — chủ đề bao trùm cung-tinh diệu trong khía cạnh]",
+      "",
+      "## Tam hợp · phi hóa nội bộ",
+      "[3-5 câu — phi hóa giữa các cung trong khía cạnh, đối ngẫu, có nhịp]",
+      "",
+      "## " + (frame === "nature" ? "Khí thế cách cục · đất phát huy" : "Khảo nghiệm khía cạnh"),
+      "[3-5 câu]",
+      "",
+      "## Câu hỏi tự chiêm",
+      "[1-2 câu]",
+    );
+  } else {
+    lines.push(
+      "OUTPUT FORMAT (markdown):",
+      "## Chủ đề khía cạnh",
+      "[2-3 câu nêu chủ đề bao trùm — không liệt kê cung]",
+      "",
+      "## Tương tác giữa các cung",
+      "[3-5 câu nêu các tương tác chính + phi hóa nội bộ giữa cung]",
+      "",
+      "## " + (frame === "nature" ? "Đất phát triển + hướng nở" : "Bài học cốt lõi"),
+      "[3-5 câu]",
+      "",
+      "## Câu hỏi mở",
+      "[1-2 câu hỏi để đương số tự chiêm nghiệm]",
+    );
+  }
+  return lines.join("\n");
 }
 
 function fmtPalaceShort(p: PalaceKnowledgePack): string {
@@ -485,7 +595,8 @@ export function buildChartFrameSynthesisSystemPrompt(
   frame: Frame,
   labels: FrameLayerLabels,
 ): string {
-  return [
+  const isTuvi = layer === "tuvi";
+  const lines: string[] = [
     "Bạn là cố vấn Tử Vi Đẩu Số viết theo phong cách phản chiếu — KHÔNG bói toán.",
     "",
     `Khung diễn giải: ${labels.frameLabel} · ${labels.layerLabel}`,
@@ -494,22 +605,41 @@ export function buildChartFrameSynthesisSystemPrompt(
     frame === "nature" ? NATURE_FRAME_TEXT : LESSON_FRAME_TEXT,
     "",
     LAYER_NOTE[layer],
-    "",
-    CHART_FRAME_TASK,
-    "",
-    "OUTPUT FORMAT (markdown):",
-    "## Cốt khung lá số",
-    "[2-3 câu nêu chỉnh thể của bản mệnh — không liệt kê yếu tố]",
-    "",
-    "## Tương tác Mệnh × Cục × Thân",
-    "[3-5 câu phân tích quan hệ Mệnh nạp âm với Cục, vị trí Thân, ý nghĩa Mệnh chủ + Thân chủ]",
-    "",
-    "## " + (frame === "nature" ? "Đất phát triển + hướng nở" : "Bài học cốt lõi của khung"),
-    "[3-4 câu]",
-    "",
-    "## Câu hỏi mở",
-    "[1-2 câu hỏi để chủ thể tự chiêm nghiệm về cốt khung]",
-  ].join("\n");
+  ];
+  if (isTuvi) lines.push(TUVI_CLASSICAL_STYLE);
+  lines.push("", CHART_FRAME_TASK, "");
+  if (isTuvi) {
+    lines.push(
+      "OUTPUT FORMAT (markdown — Tử Vi cổ điển):",
+      "## Cốt khung lá số",
+      "[2-3 câu Hán-Việt cổ điển — chỉnh thể bản mệnh]",
+      "",
+      "## Mệnh × Cục × Thân",
+      "[3-5 câu — quan hệ Mệnh nạp âm với Cục, Thân vị, Mệnh chủ + Thân chủ với độ sáng]",
+      "",
+      "## " + (frame === "nature" ? "Khí thế khung · đất phát huy" : "Khảo nghiệm cốt khung"),
+      "[3-4 câu]",
+      "",
+      "## Câu hỏi tự chiêm",
+      "[1-2 câu]",
+    );
+  } else {
+    lines.push(
+      "OUTPUT FORMAT (markdown):",
+      "## Cốt khung lá số",
+      "[2-3 câu nêu chỉnh thể của bản mệnh — không liệt kê yếu tố]",
+      "",
+      "## Tương tác Mệnh × Cục × Thân",
+      "[3-5 câu phân tích quan hệ Mệnh nạp âm với Cục, vị trí Thân, ý nghĩa Mệnh chủ + Thân chủ]",
+      "",
+      "## " + (frame === "nature" ? "Đất phát triển + hướng nở" : "Bài học cốt lõi của khung"),
+      "[3-4 câu]",
+      "",
+      "## Câu hỏi mở",
+      "[1-2 câu hỏi để chủ thể tự chiêm nghiệm về cốt khung]",
+    );
+  }
+  return lines.join("\n");
 }
 
 export function buildChartFrameSynthesisUserPrompt(
@@ -621,7 +751,8 @@ export function buildPeriodSynthesisSystemPrompt(
   kind: PeriodKind,
   labels: FrameLayerLabels,
 ): string {
-  return [
+  const isTuvi = layer === "tuvi";
+  const lines: string[] = [
     "Bạn là cố vấn Tử Vi Đẩu Số viết theo phong cách phản chiếu — KHÔNG bói toán.",
     "",
     `Khung diễn giải: ${labels.frameLabel} · ${labels.layerLabel}`,
@@ -631,22 +762,41 @@ export function buildPeriodSynthesisSystemPrompt(
     frame === "nature" ? NATURE_FRAME_TEXT : LESSON_FRAME_TEXT,
     "",
     LAYER_NOTE[layer],
-    "",
-    PERIOD_SYNTHESIS_TASK(kind),
-    "",
-    "OUTPUT FORMAT (markdown):",
-    `## Chiều khí ${PERIOD_KIND_LABEL[kind]}`,
-    "[2-3 câu nêu chiều khí giai đoạn — Mệnh giai đoạn dịch đâu, sắc gì]",
-    "",
-    "## Phi tinh + vùng đời sống được gọi tên",
-    "[3-5 câu nêu 4 Hóa phi tinh đáp xuống đâu, vùng nào tô màu mạnh nhất]",
-    "",
-    "## " + (frame === "nature" ? "Đất phát triển trong giai đoạn" : "Bài học giai đoạn"),
-    "[3-4 câu]",
-    "",
-    "## Câu hỏi mở",
-    "[1-2 câu hỏi để chủ thể tự chiêm nghiệm về giai đoạn]",
-  ].join("\n");
+  ];
+  if (isTuvi) lines.push(TUVI_CLASSICAL_STYLE);
+  lines.push("", PERIOD_SYNTHESIS_TASK(kind), "");
+  if (isTuvi) {
+    lines.push(
+      "OUTPUT FORMAT (markdown — Tử Vi cổ điển):",
+      `## Chiều khí ${PERIOD_KIND_LABEL[kind]}`,
+      "[2-3 câu Hán-Việt cổ điển — Mệnh giai đoạn dịch đâu, đăng cung sắc gì]",
+      "",
+      "## Phi tinh giai đoạn",
+      "[3-5 câu — 4 Hóa phi tinh đáp xuống cung nào, vị trí natal mang sao gì, có tạo cách cục giai đoạn không]",
+      "",
+      "## " + (frame === "nature" ? "Khí thế giai đoạn · đất phát huy" : "Khảo nghiệm giai đoạn"),
+      "[3-4 câu]",
+      "",
+      "## Câu hỏi tự chiêm",
+      "[1-2 câu]",
+    );
+  } else {
+    lines.push(
+      "OUTPUT FORMAT (markdown):",
+      `## Chiều khí ${PERIOD_KIND_LABEL[kind]}`,
+      "[2-3 câu nêu chiều khí giai đoạn — Mệnh giai đoạn dịch đâu, sắc gì]",
+      "",
+      "## Phi tinh + vùng đời sống được gọi tên",
+      "[3-5 câu nêu 4 Hóa phi tinh đáp xuống đâu, vùng nào tô màu mạnh nhất]",
+      "",
+      "## " + (frame === "nature" ? "Đất phát triển trong giai đoạn" : "Bài học giai đoạn"),
+      "[3-4 câu]",
+      "",
+      "## Câu hỏi mở",
+      "[1-2 câu hỏi để chủ thể tự chiêm nghiệm về giai đoạn]",
+    );
+  }
+  return lines.join("\n");
 }
 
 export function buildPeriodSynthesisUserPrompt(
