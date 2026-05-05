@@ -1,15 +1,11 @@
 -- Tuvi-app — Phi hóa directed schema
 --
--- Migration 012: thay generic (palace × mutagen) bằng directed
--- (source_palace × target_palace × mutagen_key).
--- Tổng 576 emit + 576 receive = 1152 rows = fundamental unit cho mọi
--- (source, target, hóa) combo. Phase 2 LLM analyze chính xác hơn từ data này.
+-- Migration 012: thêm 2 bảng directed (source × target × mutagen) song song
+-- với 2 bảng generic cũ. Migration 037 (sau khi code refactor + deploy)
+-- sẽ DROP 2 bảng cũ.
 --
--- Drop bảng generic cũ (migration 004 created, 009 + 010 seeded). Backup
--- không cần vì content cũ đã không còn dùng (mọi seed mới sẽ thay).
-
-drop table if exists public.tuvi_palace_mutagen_emit cascade;
-drop table if exists public.tuvi_palace_mutagen_receive cascade;
+-- Strategy: zero-downtime — old + new tồn tại song song trong transition,
+-- code đọc bảng nào tùy version deploy.
 
 -- ────────────────────────────────────────────────────────────────────────────
 -- 1. tuvi_phi_hoa_emit — góc nhìn source (cung X phi Hóa Y → cung Z)
