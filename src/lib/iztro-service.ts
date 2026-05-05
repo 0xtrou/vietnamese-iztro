@@ -364,7 +364,7 @@ const STEM_TO_MUTAGEN_STARS: Record<string, Record<MutagenKey, string>> = {
   "Kỷ":   { loc: "Vũ Khúc",    quyen: "Tham Lang",  khoa: "Thiên Lương", ki: "Văn Khúc" },
   "Canh": { loc: "Thái Dương", quyen: "Vũ Khúc",    khoa: "Thiên Phủ", ki: "Thiên Đồng" },
   "Tân":  { loc: "Cự Môn",     quyen: "Thái Dương", khoa: "Văn Khúc",  ki: "Văn Xương" },
-  "Nhâm": { loc: "Thiên Lương", quyen: "Tử Vi",     khoa: "Tả Phụ",    ki: "Vũ Khúc" },
+  "Nhâm": { loc: "Thiên Lương", quyen: "Tử Vi",     khoa: "Tả Phù",    ki: "Vũ Khúc" },
   "Quý":  { loc: "Phá Quân",   quyen: "Cự Môn",     khoa: "Thái Âm",   ki: "Tham Lang" },
 };
 
@@ -419,7 +419,7 @@ export function resolveOutgoingPhiHoa(
   return MUTAGEN_ORDER.map((key) => {
     const starName = mapping[key];
     // Tìm cung chứa sao đích — search MAJOR + MINOR + ADJECTIVE để bao được
-    // Tả Phụ/Hữu Bật/Văn Xương/Văn Khúc (iztro xếp ở adjectiveStars trong vi-VN)
+    // Tả Phù/Hữu Bật/Văn Xương/Văn Khúc (iztro xếp ở adjectiveStars trong vi-VN)
     const target = astrolabe.palaces.find((p) =>
       p.majorStars.some((s: { name: string }) => s.name === starName) ||
       p.minorStars.some((s: { name: string }) => s.name === starName) ||
