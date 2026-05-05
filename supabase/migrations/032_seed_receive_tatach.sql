@@ -263,7 +263,7 @@ $p$**Phi Khoa nhập Tật Ách ← Quan Lộc** — Quan Lộc thiên can hóa 
 
 **Cách lệch hướng**: Khoa khí từ Quan Lộc tỏa vào lưu vực dưới hóa thành phần khuất diễn theo danh xưng — phòng vệ kiểu thân phải đẹp như chức danh, neo mặt khuất vào hình ảnh "tôi cả ngoài lẫn trong đều xứng vai". Cơ thể bị uốn theo tiêu chuẩn nghề, vùng vô thức đồng nhất với vẻ ngoài chuyên nghiệp; phẩm thật chìm sau lớp diễn người-thành-công-cả-trong-mặt khuất.
 
-**Tự xét**: khoa khí từ vùng vai diễn tô lên lưu vực dưới — chủ thể đang có chiều sâu thật từ nghề, hay đang để danh xưng diễn thay phần khuất? Phần khuất này có còn nguyên ngoài bộ vest và danh thiếp?$p$),
+**Tự xét**: khoa khí từ vùng vai diễn tô lên lưu vực dưới — chủ thể đang có chiều sâu thật từ nghề, hay đang để danh xưng diễn thay phần khuất? Phần khuất này có còn nguyên ngoài bộ âu phục và danh thiếp?$p$),
 
 -- 6.4 Phi Kỵ nhập Tật Ách ← Quan Lộc
 ($p$Tật Ách$p$, $p$Quan Lộc$p$, $p$ki$p$,

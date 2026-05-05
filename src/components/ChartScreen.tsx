@@ -89,19 +89,7 @@ export function ChartScreen({ astrolabe, input, chartId, onPalaceClick, onOvervi
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader
-        title="Tra Cứu Tử Vi AI"
-        rightSlot={
-          <button
-            onClick={() => onOverview(period, refYear)}
-            style={{
-              fontFamily: "var(--sans)", fontSize: 11, letterSpacing: 1, textTransform: "uppercase",
-              color: "#FFF8EE", background: "var(--accent)", border: "1px solid var(--accent)",
-              padding: "6px 10px", cursor: "pointer",
-            }}
-          >Luận giải</button>
-        }
-      />
+      <AppHeader title="Tra Cứu Tử Vi AI" />
 
       <main className="screen-main" style={{ maxWidth: 1100, paddingBottom: 48 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20, flexWrap: "wrap", gap: 12 }}>
@@ -127,15 +115,21 @@ export function ChartScreen({ astrolabe, input, chartId, onPalaceClick, onOvervi
           }}
         />
 
-        {/* Period synthesis card — chỉ khi không phải natal */}
-        {periodKind !== "natal" && (
-          <PeriodSynthesisCard
-            chartId={chartId}
-            period={period}
-            periodKind={periodKind}
-            refYear={refYear}
+        {/* Luận giải cards — consistent layout */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 18 }}>
+          <OverviewLinkCard
+            label={periodKind === "natal" ? "Bản Mệnh" : period.label}
+            onOpen={() => onOverview(period, refYear)}
           />
-        )}
+          {periodKind !== "natal" && (
+            <PeriodSynthesisCard
+              chartId={chartId}
+              period={period}
+              periodKind={periodKind}
+              refYear={refYear}
+            />
+          )}
+        </div>
 
         <div className="chart-grid-scroll">
         <div className="chart-grid">
@@ -516,6 +510,63 @@ function CenterInfoBlock({ astrolabe }: { astrolabe: Astrolabe }) {
     );
   }
   return <ChartCenterInfoCard info={info} variant="compact" />;
+}
+
+// ---------------------------------------------------------------------------
+// Overview link card — navigate sang /chart/[id]/overview
+// Cùng layout với PeriodSynthesisCard cho consistency UX.
+
+function OverviewLinkCard({ label, onOpen }: { label: string; onOpen: () => void }) {
+  return (
+    <div
+      style={{
+        background: "var(--paper-deep)",
+        border: "1px solid var(--rule)",
+        borderRadius: 12,
+        padding: "14px 18px",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "baseline",
+          justifyContent: "space-between",
+          gap: 12,
+          flexWrap: "wrap",
+          marginBottom: 8,
+        }}
+      >
+        <div>
+          <div className="label-eyebrow">Luận giải chung</div>
+          <div style={{ fontFamily: "var(--serif)", fontSize: 17, marginTop: 2 }}>
+            Bốn khía cạnh · {label}
+          </div>
+        </div>
+        <button
+          onClick={onOpen}
+          className="btn btn-accent"
+          style={{ padding: "8px 16px", fontSize: 13 }}
+        >
+          Mở luận giải chung →
+        </button>
+      </div>
+      <div
+        style={{
+          padding: "12px 14px",
+          border: "1px dashed var(--rule)",
+          borderRadius: 8,
+          background: "var(--paper)",
+          fontSize: 12,
+          color: "var(--ink-3)",
+          lineHeight: 1.55,
+          fontStyle: "italic",
+        }}
+      >
+        4 khía cạnh: Linh hồn · Xã hội · Sự nghiệp - Gia đình · Di sản —
+        cùng Khung lá số (nạp âm × Cục × Thân × Mệnh chủ × Thân chủ).
+      </div>
+    </div>
+  );
 }
 
 // ---------------------------------------------------------------------------

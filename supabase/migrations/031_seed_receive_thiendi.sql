@@ -373,9 +373,9 @@ $p$**Phi Lộc nhập Thiên Di ← Tài Bạch** — Tài Bạch thiên can hó
 
 **Cách đắc khí**: Vùng dịch chuyển có chất thuận vì gốc tài yên, chủ thể có vốn để chọn chuyến đi có chất lượng, không phải từ chối chuyến vì hạn chế tiền; tự ngã ngoại giới được nuôi qua chính khả năng tự đầu tư trải nghiệm rộng. Các chuyến đi mở qua dòng tiền vận hành thuận, dụng tài thành cách kết nối với vùng đất mới — lộc ngoại giới tới qua kênh tài chính có gu, vốn quan hệ rộng có chiều quốc tế qua phẩm chi tiêu chứ không qua phô.
 
-**Cách lệch hướng**: Lộc khí từ Tài Bạch chảy vào ngoại giới hóa thành chỉ-đi-được-khi-có-budget — phòng vệ kiểu phải-có-số-dư-mới-rời-quen, neo vùng dịch chuyển vào dòng tiền ổn. Chủ thể đo chuyến đi qua mức tiêu được, không tự đặt chân được vùng đất nếu chi phí không cho phép; vốn ngoại giới chảy mãi không tích, mất nguồn tiền thì hành trình hụt nền cũng hụt.
+**Cách lệch hướng**: Lộc khí từ Tài Bạch chảy vào ngoại giới hóa thành chỉ-đi-được-khi-có-ngân sách — phòng vệ kiểu phải-có-số-dư-mới-rời-quen, neo vùng dịch chuyển vào dòng tiền ổn. Chủ thể đo chuyến đi qua mức tiêu được, không tự đặt chân được vùng đất nếu chi phí không cho phép; vốn ngoại giới chảy mãi không tích, mất nguồn tiền thì hành trình hụt nền cũng hụt.
 
-**Tự xét**: lộc khí từ vùng tài nuôi vùng dịch chuyển — chủ thể đang dụng dòng tiền để mở thế giới thật, hay đang để budget định nghĩa từng chuyến? Tự ngã ngoại giới còn nguyên khi tài khoản không còn cho phép đi xa?$p$),
+**Tự xét**: lộc khí từ vùng tài nuôi vùng dịch chuyển — chủ thể đang dụng dòng tiền để mở thế giới thật, hay đang để ngân sách định nghĩa từng chuyến? Tự ngã ngoại giới còn nguyên khi tài khoản không còn cho phép đi xa?$p$),
 
 -- 9.2 Phi Quyền nhập Thiên Di ← Tài Bạch
 ($p$Thiên Di$p$, $p$Tài Bạch$p$, $p$quyen$p$,

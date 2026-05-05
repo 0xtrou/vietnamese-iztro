@@ -318,7 +318,7 @@ $p$**Phi Kỵ nhập Phu Thê ← Thiên Di** — Thiên Di thiên can hóa tinh
 
 **Cách lệch hướng**: Kỵ khí từ Thiên Di đè quá nặng vào vùng thân mật, hóa thành đem nỗi sợ ngoại cảnh vào tình — phòng vệ kiểu cảnh giác mọi va chạm với thế giới ngoài, neo cộng hưởng vào việc bạn đời phải đứng cùng phe với mình chống xã hội. Tự ngã chiếu vết thương vùng ngoài lên bạn đời, vòng lặp lo người kia bị thế giới rộng cuốn đi; chấn thương về sự dịch chuyển nén kín trong tình, cộng hưởng hóa nơi cố thủ.
 
-**Tự xét**: kỵ khí từ vùng di chuyển đeo vùng thân mật — chủ thể đang cùng bạn đời học mở thế giới, hay đang dùng tình làm boong-ke chống ngoại cảnh? Cộng hưởng này còn cho cả hai bước ra, hay đã thành nơi co lại?$p$),
+**Tự xét**: kỵ khí từ vùng di chuyển đeo vùng thân mật — chủ thể đang cùng bạn đời học mở thế giới, hay đang dùng tình làm hầm trú chống ngoại cảnh? Cộng hưởng này còn cho cả hai bước ra, hay đã thành nơi co lại?$p$),
 
 -- =====================================================================
 -- 8. Phu Thê ← Tật Ách
@@ -340,7 +340,7 @@ $p$**Phi Quyền nhập Phu Thê ← Tật Ách** — Tật Ách thiên can hóa
 
 **Cách đắc khí**: Vùng Phu Thê thâu quyền từ Tật Ách thành cấu trúc đôi sâu — cặp đôi có khả năng cùng nhìn vào chiều mặt khuất, biết đặt ranh giới với phần phòng vệ của nhau. Vai bạn đời đứng ngang với chủ thể trong việc làm chủ phản ứng vô thức, cộng hưởng 1:1 có cốt vì cả hai biết khi nào là phòng vệ đang nói thay — dụng quyền chiều dưới thành cách dựng tình bền qua các pha điểm chạm.
 
-**Cách lệch hướng**: Quyền khí từ Tật Ách siết quá tay vào vùng thân mật, hóa thành đem cơ chế phòng vệ làm chủ tình — phòng vệ kiểu kiểm soát bạn đời để không bị tổn thương lại, neo cộng hưởng vào việc bạn đời phải an toàn theo định nghĩa mặt khuất của mình. Tự ngã đo tình qua việc người kia có chạm vào vết cũ không, vòng lặp kiểm tra-không-yên xuyên cơ thể; chấn thương cũ nén dưới lớp kiểm soát, cộng hưởng hóa boong-ke.
+**Cách lệch hướng**: Quyền khí từ Tật Ách siết quá tay vào vùng thân mật, hóa thành đem cơ chế phòng vệ làm chủ tình — phòng vệ kiểu kiểm soát bạn đời để không bị tổn thương lại, neo cộng hưởng vào việc bạn đời phải an toàn theo định nghĩa mặt khuất của mình. Tự ngã đo tình qua việc người kia có chạm vào vết cũ không, vòng lặp kiểm tra-không-yên xuyên cơ thể; chấn thương cũ nén dưới lớp kiểm soát, cộng hưởng hóa hầm trú.
 
 **Tự xét**: quyền khí từ vùng vô thức định hình vùng thân mật — chủ thể đang dựng tình có ý thức về mặt khuất, hay đang để cơ chế phòng vệ cầm cương cộng hưởng? Khung này còn từ ý thức, hay đã từ vết thương cũ?$p$),
 

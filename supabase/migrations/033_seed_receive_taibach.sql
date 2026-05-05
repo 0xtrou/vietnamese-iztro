@@ -49,7 +49,7 @@ $p$**Phi Khoa nhập Tài Bạch ← Mệnh** — Mệnh thiên can hóa tinh di
 ($p$Tài Bạch$p$, $p$Mệnh$p$, $p$ki$p$,
 $p$**Phi Kỵ nhập Tài Bạch ← Mệnh** — Mệnh thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng bản thể đáp xuống tài cung. Bản mệnh nén trọng tâm cảm xúc về phía dòng tài, chủ thể không buông được câu chuyện tiền — tài cung thành nơi neo nặng nhất với cốt cách, câu chuyện tài đào sâu trong khí gốc.
 
-**Cách đắc khí**: Tài Bạch nhận kỵ khí từ bản thể, dòng tài có chiều sâu kiên trì — chủ thể không lướt qua chủ đề tiền, ở lại lâu với câu hỏi "tôi quan hệ thế nào với vật chất". Vai người làm việc với câu chuyện tài có gốc, dụng tài qua bài học buông sâu trong cấu trúc; bền với một con đường kiếm tiền, không nhảy theo trend, có khả năng làm việc tài chính dài hạn vì khí gốc đã neo.
+**Cách đắc khí**: Tài Bạch nhận kỵ khí từ bản thể, dòng tài có chiều sâu kiên trì — chủ thể không lướt qua chủ đề tiền, ở lại lâu với câu hỏi "tôi quan hệ thế nào với vật chất". Vai người làm việc với câu chuyện tài có gốc, dụng tài qua bài học buông sâu trong cấu trúc; bền với một con đường kiếm tiền, không nhảy theo xu hướng, có khả năng làm việc tài chính dài hạn vì khí gốc đã neo.
 
 **Cách lệch hướng**: Kỵ khí từ Mệnh đeo tài cung hóa thành ám về tiền — phòng vệ kiểu lo thiếu kéo dài, neo bản thể vào khuôn khan hiếm. Chủ thể vòng lặp kiểm tra số dư-không-yên, đồng nhất tự ngã với mức tài có-không-có; tiền là gương đo giá trị bản thân, mất tiền là mất một phần cốt cách, chấn thương về xứng đáng nén kín trong dòng tài.
 
@@ -131,7 +131,7 @@ $p$**Phi Khoa nhập Tài Bạch ← Phúc Đức** — Phúc Đức thiên can 
 
 **Cách lệch hướng**: Khoa khí từ Phúc Đức tô tài cung quá kỹ, hóa thành tiêu cho hình ảnh người tỉnh thức — phòng vệ kiểu đạo hạnh có phong cách, neo tự ngã vào việc tiêu tiền sao cho có vẻ ý thức. Chủ thể đo phẩm qua nhãn hàng bền vững, qua mức cúng dường được ghi nhận, đồng nhất với "tôi tiêu khác người thường"; chấn thương về xứng đáng nén dưới lớp sang trọng tâm linh.
 
-**Tự xét**: khoa khí từ phước nền tô danh tài — chủ thể đang có thanh thật trong cách dụng tiền, hay đang dùng đạo trang trí cho mức chi? Cốt cách có còn nguyên khi không ai biết mình donate?$p$),
+**Tự xét**: khoa khí từ phước nền tô danh tài — chủ thể đang có thanh thật trong cách dụng tiền, hay đang dùng đạo trang trí cho mức chi? Cốt cách có còn nguyên khi không ai biết mình hiến tặng?$p$),
 
 -- 3.4 Phi Kỵ nhập Tài Bạch ← Phúc Đức
 ($p$Tài Bạch$p$, $p$Phúc Đức$p$, $p$ki$p$,
@@ -225,7 +225,7 @@ $p$**Phi Khoa nhập Tài Bạch ← Quan Lộc** — Quan Lộc thiên can hóa
 ($p$Tài Bạch$p$, $p$Quan Lộc$p$, $p$ki$p$,
 $p$**Phi Kỵ nhập Tài Bạch ← Quan Lộc** — Quan Lộc thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng vai trò công cộng đáp xuống tài cung. Trọng lượng cảm xúc từ sự nghiệp, vai diễn xã hội, kỳ vọng nghề neo vào dòng tài — tài cung mang dây nặng từ sân khấu, câu chuyện tài bám chặt vào hệ quả của việc đứng vai.
 
-**Cách đắc khí**: Tài Bạch nhận kỵ từ Quan Lộc, dòng tài có chiều sâu nghề — chủ thể không lướt qua chủ đề tiền-vai, ở lại lâu với câu hỏi "việc mình làm có nuôi được mình không". Vai người dụng tài qua nghề bền, không nhảy việc theo trend; có khả năng làm sâu một loại công việc lâu năm, dòng tài có gốc nhờ kiên trì với một sân khấu, bài học buông sâu nằm trong cách kiếm.
+**Cách đắc khí**: Tài Bạch nhận kỵ từ Quan Lộc, dòng tài có chiều sâu nghề — chủ thể không lướt qua chủ đề tiền-vai, ở lại lâu với câu hỏi "việc mình làm có nuôi được mình không". Vai người dụng tài qua nghề bền, không nhảy việc theo xu hướng; có khả năng làm sâu một loại công việc lâu năm, dòng tài có gốc nhờ kiên trì với một sân khấu, bài học buông sâu nằm trong cách kiếm.
 
 **Cách lệch hướng**: Kỵ khí từ Quan Lộc đè tài cung hóa thành ám về thu nhập từ nghề — phòng vệ kiểu lo mất việc kéo dài, neo bản thể vào khuôn "vai tan thì tài tan". Chủ thể vòng lặp kiểm tra hợp đồng-không-yên, đồng nhất tự ngã với cảm giác bấp bênh trong sự nghiệp; chấn thương về an toàn tài chính nén dưới câu chuyện nghề, đối tượng vai tan thì cái tôi cũng tan.
 
