@@ -18,6 +18,9 @@ import {
   resolveOutgoingPhiHoa,
   resolvePhiHoa,
   mutagenToKey,
+  getPalaceRings,
+  RING_LABELS,
+  type PalaceRings,
 } from "@/lib/iztro-service";
 import type {
   KnowledgeIndex,
@@ -128,6 +131,15 @@ export interface PalaceKnowledgePack {
     adjective: StarPack[];
   };
 
+  /* 4 vòng (Thái Tuế / Tướng Tiền / Bác Sĩ / Trường Sinh).
+   * Có thể merge nhiều ring labels nếu cùng starName (vd Quan Phù xuất hiện
+   * ở cả Bác Sĩ + Thái Tuế ring tại cùng cung). */
+  rings: {
+    starName: string;
+    labels: string[]; // 1+ ring labels; 2 nếu trùng
+    info: StarRow | null;
+  }[];
+
   /* Phi hóa */
   phiHoaOut: PhiHoaOutPack[];   // 4 mũi tên xuất từ stem cung này
   phiHoaIn: PhiHoaInPack[];     // các Hóa đáp xuống cung này (natal + period)
@@ -194,6 +206,30 @@ export function buildPalaceKnowledgePack({
     };
   };
 
+  // 3.5. 4 vòng — dedupe theo starName, merge labels nếu trùng
+  const rawRings = getPalaceRings(palace);
+  const ringMap = new Map<string, string[]>();
+  (Object.keys(rawRings) as Array<keyof PalaceRings>).forEach((key) => {
+    const starName = rawRings[key];
+    if (!starName) return;
+    const existing = ringMap.get(starName);
+    if (existing) {
+      existing.push(RING_LABELS[key]);
+    } else {
+      ringMap.set(starName, [RING_LABELS[key]]);
+    }
+  });
+  const rings: PalaceKnowledgePack["rings"] = Array.from(ringMap.entries()).map(
+    ([starName, labels]) => ({
+      starName,
+      labels,
+      info: index.starByName.get(starName) ?? null,
+    }),
+  );
+
+  // 3. Stars — dedupe adjective: skip stars đã có trong rings (tránh trùng)
+  const ringStarNames = new Set(rings.map((r) => r.starName));
+  const seenAdjective = new Set<string>();
   const stars = {
     major: palace.majorStars.map((s) =>
       buildStarPack(s as { name: string; brightness?: string; mutagen?: string }, "major"),
@@ -201,9 +237,17 @@ export function buildPalaceKnowledgePack({
     minor: palace.minorStars.map((s) =>
       buildStarPack(s as { name: string; brightness?: string; mutagen?: string }, "minor"),
     ),
-    adjective: palace.adjectiveStars.map((s) =>
-      buildStarPack(s as { name: string; brightness?: string; mutagen?: string }, "adjective"),
-    ),
+    adjective: palace.adjectiveStars
+      .filter((s) => {
+        const name = (s as { name: string }).name;
+        if (ringStarNames.has(name)) return false; // đã hiện ở rings
+        if (seenAdjective.has(name)) return false; // dedupe nội bộ adjective
+        seenAdjective.add(name);
+        return true;
+      })
+      .map((s) =>
+        buildStarPack(s as { name: string; brightness?: string; mutagen?: string }, "adjective"),
+      ),
   };
 
   // 4. Phi hóa OUT — 4 mũi tên từ stem cung này
@@ -360,6 +404,7 @@ export function buildPalaceKnowledgePack({
     palaceInfo,
     branchInfo,
     stars,
+    rings,
     phiHoaOut,
     phiHoaIn,
     related,

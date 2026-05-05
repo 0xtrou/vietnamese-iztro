@@ -15,6 +15,7 @@ import type {
   PhiHoaInPack,
   RelatedPalaceSlot,
 } from "@/lib/interpretation/knowledge-pack";
+// Note: rings type imported via PalaceKnowledgePack["rings"][number]
 import { MUTAGEN_LABELS, MUTAGEN_COLORS } from "@/lib/iztro-service";
 import type { MutagenKey } from "@/lib/iztro-service";
 import { elementOf, ELEMENT_VARS, ELEMENT_LABELS } from "@/lib/star-elements";
@@ -164,6 +165,33 @@ function StarRow({ star }: { star: StarPack }) {
         >
           {star.brightness.meaning}
         </div>
+      )}
+    </div>
+  );
+}
+
+function RingRow({ ring }: { ring: PalaceKnowledgePack["rings"][number] }) {
+  return (
+    <div
+      style={{
+        padding: "5px 0",
+        display: "flex",
+        alignItems: "baseline",
+        gap: 6,
+        flexWrap: "wrap",
+        borderBottom: "1px dashed var(--rule-soft)",
+      }}
+    >
+      <span style={{ color: starColor(ring.starName), fontWeight: 500, fontSize: 13 }}>
+        {ring.starName}
+      </span>
+      <span style={{ fontSize: 10, color: "var(--ink-faint)" }}>
+        {ring.labels.join(" · ")}
+      </span>
+      {ring.info && (
+        <span style={{ fontSize: 12, color: "var(--ink-soft)" }}>
+          — {ring.info.archetype}
+        </span>
       )}
     </div>
   );
@@ -539,6 +567,13 @@ export default function PalaceCircuit({ pack }: PalaceCircuitProps) {
             <Section title={`Thần sát · tạp diệu (${pack.stars.adjective.length})`}>
               {pack.stars.adjective.map((s, i) => (
                 <CompactStarRow key={i} star={s} />
+              ))}
+            </Section>
+          )}
+          {pack.rings.length > 0 && (
+            <Section title={`Vòng (${pack.rings.length})`}>
+              {pack.rings.map((r, i) => (
+                <RingRow key={i} ring={r} />
               ))}
             </Section>
           )}

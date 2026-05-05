@@ -98,6 +98,33 @@ function BrightnessBar({ level }: { level: number }) {
 
 // ---------------------------------------------------------------------------
 
+function RingRow({ ring }: { ring: PalaceKnowledgePack["rings"][number] }) {
+  return (
+    <div
+      style={{
+        padding: "6px 0",
+        display: "flex",
+        alignItems: "baseline",
+        gap: 6,
+        flexWrap: "wrap",
+        borderBottom: "1px dashed var(--rule-soft)",
+      }}
+    >
+      <span style={{ color: starColor(ring.starName), fontWeight: 500, fontSize: 14 }}>
+        {ring.starName}
+      </span>
+      <span style={{ fontSize: 11, color: "var(--ink-faint)" }}>
+        {ring.labels.join(" · ")}
+      </span>
+      {ring.info && (
+        <span style={{ fontSize: 12, color: "var(--ink-soft)" }}>
+          — {ring.info.archetype}
+        </span>
+      )}
+    </div>
+  );
+}
+
 function StarBlock({ star, compact }: { star: StarPack; compact: boolean }) {
   return (
     <div
@@ -539,9 +566,17 @@ export default function PalaceCircuitMobile({
                 ))}
               </Section>
             )}
+            {pack.rings.length > 0 && (
+              <Section title={`Vòng (${pack.rings.length})`}>
+                {pack.rings.map((r, i) => (
+                  <RingRow key={i} ring={r} />
+                ))}
+              </Section>
+            )}
             {pack.stars.major.length === 0 &&
               pack.stars.minor.length === 0 &&
-              pack.stars.adjective.length === 0 && <Empty />}
+              pack.stars.adjective.length === 0 &&
+              pack.rings.length === 0 && <Empty />}
           </>
         )}
 
