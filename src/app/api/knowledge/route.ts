@@ -31,7 +31,10 @@ export async function GET(req: NextRequest) {
       headers: {
         "Content-Type": "application/json",
         ETag: KNOWLEDGE_VERSION,
-        "Cache-Control": "private, max-age=300", // 5 min browser cache
+        // no-cache: browser PHẢI hỏi server kiểm tra ETag mỗi lần.
+        // Server sẽ trả 304 (no body) nếu ETag match → vẫn nhanh, nhưng tránh
+        // browser serve stale dump khi shape thay đổi.
+        "Cache-Control": "private, no-cache, must-revalidate",
       },
     });
   } catch (err) {

@@ -140,27 +140,38 @@ export interface KnowledgeIndex {
 }
 
 export function buildKnowledgeIndex(dump: KnowledgeDump): KnowledgeIndex {
+  // Safety: dump fields có thể undefined nếu API trả shape cũ (browser cache)
+  // hoặc server-side bug. Default về [] để tránh crash.
+  const stars = dump.stars ?? [];
+  const palaces = dump.palaces ?? [];
+  const mutagens = dump.mutagens ?? [];
+  const brightness = dump.brightness ?? [];
+  const branchRelations = dump.branchRelations ?? [];
+  const phiHoaEmit = dump.phiHoaEmit ?? [];
+  const phiHoaReceive = dump.phiHoaReceive ?? [];
+  const frames = dump.frames ?? [];
+  const layerFrames = dump.layerFrames ?? [];
   return {
-    starByName: new Map(dump.stars.map((s) => [s.name, s])),
-    palaceByName: new Map(dump.palaces.map((p) => [p.name, p])),
-    mutagenByKey: new Map(dump.mutagens.map((m) => [m.key, m])),
-    brightnessByKey: new Map(dump.brightness.map((b) => [b.key, b])),
-    branchByName: new Map(dump.branchRelations.map((b) => [b.branch, b])),
+    starByName: new Map(stars.map((s) => [s.name, s])),
+    palaceByName: new Map(palaces.map((p) => [p.name, p])),
+    mutagenByKey: new Map(mutagens.map((m) => [m.key, m])),
+    brightnessByKey: new Map(brightness.map((b) => [b.key, b])),
+    branchByName: new Map(branchRelations.map((b) => [b.branch, b])),
     emitDirected: new Map(
-      dump.phiHoaEmit.map((r) => [
+      phiHoaEmit.map((r) => [
         `${r.source_palace}|${r.target_palace}|${r.mutagen_key}`,
         r.meaning,
       ]),
     ),
     receiveDirected: new Map(
-      dump.phiHoaReceive.map((r) => [
+      phiHoaReceive.map((r) => [
         `${r.target_palace}|${r.source_palace}|${r.mutagen_key}`,
         r.meaning,
       ]),
     ),
-    frameByKey: new Map(dump.frames.map((f) => [f.key, f])),
+    frameByKey: new Map(frames.map((f) => [f.key, f])),
     layerFrameByCombo: new Map(
-      dump.layerFrames.map((lf) => [`${lf.frame_key}|${lf.layer_key}`, lf]),
+      layerFrames.map((lf) => [`${lf.frame_key}|${lf.layer_key}`, lf]),
     ),
   };
 }
