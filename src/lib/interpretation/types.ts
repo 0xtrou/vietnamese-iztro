@@ -12,18 +12,12 @@ export type Layer = "truyenthong" | "tamly" | "tamlinh";
  */
 export type Frame = "lesson" | "nature";
 
-export const FRAME_LABELS: Record<Frame, string> = {
-  lesson: "Bài học",
-  nature: "Bản chất",
-};
-
-export const FRAME_DESCRIPTIONS: Record<Frame, string> = {
-  lesson:
-    "Karmic curriculum — linh hồn đến học bài cụ thể trong kiếp này. Mỗi cụm sao là một bài học. Frame: thấy → chấp nhận → chuyển hóa.",
-  nature:
-    "Thiết kế bản chất sẵn có — bộ năng lượng tự nhiên linh hồn mang theo. Mỗi cụm sao là một cấu hình. Frame: phát triển trong môi trường + hướng phù hợp, in flow đúng đất.",
-};
-
+/**
+ * @deprecated — Source of truth = Supabase tables `tuvi_frames` + `tuvi_layer_frames`.
+ * Mọi user-facing text load qua `useKnowledge()` ở client hoặc `loadKnowledgeDump()`
+ * server-side. Constants dưới đây CHỈ giữ làm template cho dead-code paths
+ * (old `palace` / `overview` / `star` scopes trong llm-prompt.ts) sẽ remove ở pass cleanup tiếp theo.
+ */
 export const LAYER_LABELS_BY_FRAME: Record<Frame, Record<Layer, string>> = {
   lesson: {
     truyenthong: "Bài học đời thường",
@@ -36,29 +30,6 @@ export const LAYER_LABELS_BY_FRAME: Record<Frame, Record<Layer, string>> = {
     tamlinh: "Thiết kế linh hồn",
   },
 };
-
-export const LAYER_DESCRIPTIONS_BY_FRAME: Record<Frame, Record<Layer, string>> = {
-  lesson: {
-    truyenthong:
-      "Bài học đương số đang học trong lĩnh vực vật chất cụ thể — quan hệ, sức khỏe, tài, sự nghiệp, gia đình. Biểu hiện thấy được trong đời thường.",
-    tamly:
-      "Bài học tâm lý cần thấy + chữa lành — vô thức, shadow self, cơ chế phòng vệ, khuôn mẫu nghiệp truyền. Tổn thương đang chờ được nhìn thấy.",
-    tamlinh:
-      "Bài học karmic linh hồn — quy luật nhân quả, lý do linh hồn chọn cấu trúc này, đường thức tỉnh. Khi hoàn thành, linh hồn được tự do hơn ở chiều nào?",
-  },
-  nature: {
-    truyenthong:
-      "Bản chất manifest trong đời thường — môi trường + lĩnh vực mà cấu hình này nở tự nhiên. Đất nào in flow, đất nào bị nén?",
-    tamly:
-      "Cấu trúc tâm lý sẵn có — pattern nội tâm bẩm sinh, chiều sâu cảm xúc, cơ chế phản ứng tự nhiên. Không phải tổn thương cần chữa, là kho chất liệu cần được nuôi dưỡng đúng đất.",
-    tamlinh:
-      "Thiết kế linh hồn — cấu hình gốc tinh thần, lý do linh hồn chọn ngữ pháp này. Cộng hưởng với hướng đi nào sẽ in flow + tỏa sáng?",
-  },
-};
-
-/** Backwards-compat alias — default = lesson frame. */
-export const LAYER_LABELS: Record<Layer, string> = LAYER_LABELS_BY_FRAME.lesson;
-export const LAYER_DESCRIPTIONS: Record<Layer, string> = LAYER_DESCRIPTIONS_BY_FRAME.lesson;
 
 export interface NarrativeBlock {
   title: string;

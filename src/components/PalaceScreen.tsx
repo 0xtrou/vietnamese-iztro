@@ -10,14 +10,8 @@ import { useKnowledge } from "@/lib/knowledge-context";
 import { buildPalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
 import PalaceCircuitResponsive from "./PalaceCircuitResponsive";
 import { AppHeader } from "./AppHeader";
-import {
-  FRAME_LABELS,
-  FRAME_DESCRIPTIONS,
-  LAYER_LABELS_BY_FRAME,
-  LAYER_DESCRIPTIONS_BY_FRAME,
-  type Frame,
-  type Layer,
-} from "@/lib/interpretation/types";
+import type { Frame, Layer } from "@/lib/interpretation/types";
+import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import { buildCacheKey } from "@/lib/llm-cache";
 
 interface PalaceProps {
@@ -77,12 +71,13 @@ export function PalaceScreen({
       />
       <main className="screen-main" style={{ maxWidth: 1100 }}>
         {/* Frame + Layer toggles (apply to Phase 2 synthesis) */}
-        {isOwner && (
+        {isOwner && index && (
           <FrameLayerControls
             frame={frame}
             onFrame={setFrame}
             layer={layer}
             onLayer={setLayer}
+            index={index}
           />
         )}
 
@@ -121,19 +116,20 @@ export function PalaceScreen({
               textAlign: "center",
             }}
           >
-            Phân tích vi mạch chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ
-            cấu trúc Phase 1.
+            Phân tích cách cục chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ
+            cấu trúc bên trên.
           </div>
         )}
       </main>
 
-      {showSynthesis && pack && (
+      {showSynthesis && pack && index && (
         <SynthesisDrawer
           pack={pack}
           frame={frame}
           layer={layer}
           chartId={chartId}
           period={period}
+          index={index}
           onClose={() => setShowSynthesis(false)}
         />
       )}
@@ -149,14 +145,18 @@ function FrameLayerControls({
   onFrame,
   layer,
   onLayer,
+  index,
 }: {
   frame: Frame;
   onFrame: (f: Frame) => void;
   layer: Layer;
   onLayer: (l: Layer) => void;
+  index: KnowledgeIndex;
 }) {
   const frames: Frame[] = ["nature", "lesson"];
   const layers: Layer[] = ["truyenthong", "tamly", "tamlinh"];
+  const frameRow = index.frameByKey.get(frame);
+  const layerRow = index.layerFrameByCombo.get(`${frame}|${layer}`);
   return (
     <div
       style={{
@@ -180,7 +180,7 @@ function FrameLayerControls({
             fontWeight: 600,
           }}
         >
-          Khung Phase 2
+          Khung diễn giải
         </span>
         <div
           style={{
@@ -208,12 +208,12 @@ function FrameLayerControls({
                 fontFamily: "inherit",
               }}
             >
-              {FRAME_LABELS[f]}
+              {index.frameByKey.get(f)?.vi_label ?? f}
             </button>
           ))}
         </div>
         <span style={{ fontSize: 12, color: "var(--ink-soft)", flex: 1 }}>
-          {FRAME_DESCRIPTIONS[frame]}
+          {frameRow?.description ?? ""}
         </span>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
@@ -254,7 +254,7 @@ function FrameLayerControls({
                 fontFamily: "inherit",
               }}
             >
-              {LAYER_LABELS_BY_FRAME[frame][l]}
+              {index.layerFrameByCombo.get(`${frame}|${l}`)?.vi_label ?? l}
             </button>
           ))}
         </div>
@@ -267,7 +267,7 @@ function FrameLayerControls({
           lineHeight: 1.5,
         }}
       >
-        {LAYER_DESCRIPTIONS_BY_FRAME[frame][layer]}
+        {layerRow?.description ?? ""}
       </div>
     </div>
   );
@@ -302,6 +302,7 @@ function SynthesisDrawer({
   layer,
   chartId,
   period,
+  index,
   onClose,
 }: {
   pack: ReturnType<typeof buildPalaceKnowledgePack>;
@@ -309,8 +310,11 @@ function SynthesisDrawer({
   layer: Layer;
   chartId: string;
   period: PeriodInfo;
+  index: KnowledgeIndex;
   onClose: () => void;
 }) {
+  const frameRow = index.frameByKey.get(frame);
+  const layerRow = index.layerFrameByCombo.get(`${frame}|${layer}`);
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -433,7 +437,7 @@ function SynthesisDrawer({
         >
           <div>
             <div className="label-eyebrow">
-              {FRAME_LABELS[frame]} · {LAYER_LABELS_BY_FRAME[frame][layer]}
+              {frameRow?.vi_label ?? frame} · {layerRow?.vi_label ?? layer}
               {fromCache && done && (
                 <span
                   style={{
@@ -486,8 +490,8 @@ function SynthesisDrawer({
           }}
         >
           {frame === "nature"
-            ? "Phân tích vi mạch theo bản chất sẵn có — cấu hình + môi trường phù hợp + hướng phát triển. Không phải tiên đoán."
-            : "Phân tích vi mạch theo bài học karmic — thấy bài học → chấp nhận → chữa lành. Không phải tiên đoán."}
+            ? "Phân tích cách cục theo bản chất sẵn có — cấu hình + môi trường phù hợp + hướng phát triển. Không phải tiên đoán."
+            : "Phân tích cách cục theo bài học nghiệp — thấy bài học → chấp nhận → chữa lành. Không phải tiên đoán."}
         </div>
 
         <div style={{ flex: 1, overflowY: "auto", padding: "20px 22px" }}>
@@ -510,7 +514,7 @@ function SynthesisDrawer({
               {!done && text && <span className="streaming-cursor" />}
               {!done && !text && (
                 <div style={{ color: "var(--ink-faint)", fontSize: 13 }}>
-                  Đang phân tích vi mạch…
+                  Đang phân tích cách cục…
                 </div>
               )}
             </article>

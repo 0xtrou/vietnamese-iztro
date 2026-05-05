@@ -14,10 +14,12 @@ import type {
   BrightnessRow,
   BranchRelationRow,
   PalaceMutagenRow,
+  FrameRow,
+  LayerFrameRow,
 } from "@/lib/interpretation/knowledge-types";
 
 /** Bump khi shape table thay đổi (kèm migration). */
-export const KNOWLEDGE_VERSION = "k1";
+export const KNOWLEDGE_VERSION = "k2"; // k2: thêm tuvi_frames + tuvi_layer_frames
 
 interface CacheEntry {
   dump: KnowledgeDump;
@@ -34,7 +36,7 @@ export async function loadKnowledgeDump(): Promise<KnowledgeDump> {
   }
 
   const sb = adminClient();
-  const [stars, palaces, mutagens, brightness, branchRel, emit, receive] = await Promise.all([
+  const [stars, palaces, mutagens, brightness, branchRel, emit, receive, frames, layerFrames] = await Promise.all([
     sb.from("tuvi_stars").select("name, category, ngu_hanh, archetype, description, light_side, shadow_side, brightness_notes, partners"),
     sb.from("tuvi_palaces").select("name, essence, domain, psychological, spiritual, dimensions"),
     sb.from("tuvi_mutagens").select("key, vi_label, description, outgoing_meaning, self_meaning, landing_meaning, light_side, shadow_side"),
@@ -42,6 +44,8 @@ export async function loadKnowledgeDump(): Promise<KnowledgeDump> {
     sb.from("tuvi_branch_relations").select("branch, archetype, tendencies, ngu_hanh, yang_yin, season, nhi_hop_partner, nhi_hop_meaning, luc_xung_partner, luc_xung_meaning, luc_hai_partner, luc_hai_meaning"),
     sb.from("tuvi_palace_mutagen_emit").select("palace_name, mutagen_key, meaning"),
     sb.from("tuvi_palace_mutagen_receive").select("palace_name, mutagen_key, meaning"),
+    sb.from("tuvi_frames").select("key, vi_label, description"),
+    sb.from("tuvi_layer_frames").select("frame_key, layer_key, vi_label, description"),
   ]);
 
   if (stars.error) throw new Error(`tuvi_stars: ${stars.error.message}`);
@@ -51,6 +55,8 @@ export async function loadKnowledgeDump(): Promise<KnowledgeDump> {
   if (branchRel.error) throw new Error(`tuvi_branch_relations: ${branchRel.error.message}`);
   if (emit.error) throw new Error(`tuvi_palace_mutagen_emit: ${emit.error.message}`);
   if (receive.error) throw new Error(`tuvi_palace_mutagen_receive: ${receive.error.message}`);
+  if (frames.error) throw new Error(`tuvi_frames: ${frames.error.message}`);
+  if (layerFrames.error) throw new Error(`tuvi_layer_frames: ${layerFrames.error.message}`);
 
   const dump: KnowledgeDump = {
     version: KNOWLEDGE_VERSION,
@@ -61,6 +67,8 @@ export async function loadKnowledgeDump(): Promise<KnowledgeDump> {
     branchRelations: (branchRel.data ?? []) as BranchRelationRow[],
     palaceMutagenEmit: (emit.data ?? []) as PalaceMutagenRow[],
     palaceMutagenReceive: (receive.data ?? []) as PalaceMutagenRow[],
+    frames: (frames.data ?? []) as FrameRow[],
+    layerFrames: (layerFrames.data ?? []) as LayerFrameRow[],
   };
 
   cached = { dump, loadedAt: now };

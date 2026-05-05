@@ -18,14 +18,8 @@ import {
   DOMAIN_DESCRIPTIONS,
 } from "@/lib/interpretation/domain-pack";
 import type { PalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
-import {
-  FRAME_LABELS,
-  FRAME_DESCRIPTIONS,
-  LAYER_LABELS_BY_FRAME,
-  LAYER_DESCRIPTIONS_BY_FRAME,
-  type Frame,
-  type Layer,
-} from "@/lib/interpretation/types";
+import type { Frame, Layer } from "@/lib/interpretation/types";
+import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
 import { buildCacheKey } from "@/lib/llm-cache";
 import { AppHeader } from "./AppHeader";
@@ -112,17 +106,20 @@ export function OverviewScreen({
           >
             Bốn khía cạnh —{" "}
             <span style={{ color: "var(--accent)" }}>
-              {LAYER_LABELS_BY_FRAME[frame][layer]}
+              {index?.layerFrameByCombo.get(`${frame}|${layer}`)?.vi_label ?? layer}
             </span>
           </h1>
         </div>
 
-        <FrameLayerControls
-          frame={frame}
-          onFrame={setFrame}
-          layer={layer}
-          onLayer={setLayer}
-        />
+        {index && (
+          <FrameLayerControls
+            frame={frame}
+            onFrame={setFrame}
+            layer={layer}
+            onLayer={setLayer}
+            index={index}
+          />
+        )}
 
         {knowledgeStatus === "loading" && (
           <div
@@ -169,6 +166,7 @@ export function OverviewScreen({
                 frame={frame}
                 period={period}
                 isOwner={isOwner}
+                index={index}
               />
             ))}
           </div>
@@ -186,14 +184,18 @@ function FrameLayerControls({
   onFrame,
   layer,
   onLayer,
+  index,
 }: {
   frame: Frame;
   onFrame: (f: Frame) => void;
   layer: Layer;
   onLayer: (l: Layer) => void;
+  index: KnowledgeIndex;
 }) {
   const frames: Frame[] = ["nature", "lesson"];
   const layers: Layer[] = ["truyenthong", "tamly", "tamlinh"];
+  const frameRow = index.frameByKey.get(frame);
+  const layerRow = index.layerFrameByCombo.get(`${frame}|${layer}`);
   return (
     <div
       style={{
@@ -245,12 +247,12 @@ function FrameLayerControls({
                 fontFamily: "inherit",
               }}
             >
-              {FRAME_LABELS[f]}
+              {index.frameByKey.get(f)?.vi_label ?? f}
             </button>
           ))}
         </div>
         <span style={{ fontSize: 12, color: "var(--ink-soft)", flex: 1 }}>
-          {FRAME_DESCRIPTIONS[frame]}
+          {frameRow?.description ?? ""}
         </span>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
@@ -291,7 +293,7 @@ function FrameLayerControls({
                 fontFamily: "inherit",
               }}
             >
-              {LAYER_LABELS_BY_FRAME[frame][l]}
+              {index.layerFrameByCombo.get(`${frame}|${l}`)?.vi_label ?? l}
             </button>
           ))}
         </div>
@@ -304,7 +306,7 @@ function FrameLayerControls({
           lineHeight: 1.5,
         }}
       >
-        {LAYER_DESCRIPTIONS_BY_FRAME[frame][layer]}
+        {layerRow?.description ?? ""}
       </div>
     </div>
   );
@@ -321,6 +323,7 @@ interface DomainCardProps {
   frame: Frame;
   period: PeriodInfo;
   isOwner: boolean;
+  index: KnowledgeIndex;
 }
 
 function DomainCard({
@@ -331,7 +334,10 @@ function DomainCard({
   frame,
   period,
   isOwner,
+  index,
 }: DomainCardProps) {
+  const frameLabel = index.frameByKey.get(frame)?.vi_label ?? frame;
+  const layerLabel = index.layerFrameByCombo.get(`${frame}|${layer}`)?.vi_label ?? layer;
   return (
     <article
       style={{
@@ -343,7 +349,7 @@ function DomainCard({
     >
       <header style={{ marginBottom: 12 }}>
         <div className="label-eyebrow" style={{ marginBottom: 4 }}>
-          {FRAME_LABELS[frame]} · {LAYER_LABELS_BY_FRAME[frame][layer]}
+          {frameLabel} · {layerLabel}
         </div>
         <h2
           style={{
@@ -679,7 +685,7 @@ function DomainPhase2({
           lineHeight: 1.6,
         }}
       >
-        Luận giải khía cạnh chỉ dành cho chủ lá số. Cấu trúc Phase 1 ở trên đã
+        Luận giải khía cạnh chỉ dành cho chủ lá số. Cấu trúc bên trên đã
         đầy đủ cho người xem chia sẻ.
       </div>
     );

@@ -188,10 +188,10 @@ export const MUTAGEN_COLORS: Record<MutagenKey, string> = {
 };
 
 export const MUTAGEN_MEANINGS: Record<MutagenKey, string> = {
-  loc: "Tài lộc, duyên may, thuận lợi tự nhiên",
-  quyen: "Quyền lực, ảnh hưởng, kiểm soát chủ động",
-  khoa: "Danh tiếng, học vấn, sự công nhận",
-  ki: "Trở ngại, vướng mắc, mối bận tâm sâu sắc",
+  loc: "Vùng có dòng chảy — cho và nhận diễn ra mượt, ít kháng cự",
+  quyen: "Vùng có chủ động và áp lực kiểm soát — muốn nắm, muốn dẫn",
+  khoa: "Vùng có danh, hiển lộ, được nhìn thấy và phải giữ thể diện",
+  ki: "Vùng có bám dính, nén, không buông được — nơi học cách buông",
 };
 
 export function mutagenToKey(m: string): MutagenKey | null {
@@ -452,10 +452,10 @@ export const TU_HOA_LABELS: Record<MutagenKey, string> = {
 };
 
 export const TU_HOA_MEANINGS: Record<MutagenKey, string> = {
-  loc: "Năng lượng Lộc tự tỏa trong cung — duyên may chảy ra ngoài, dễ phân tán nếu không neo lại",
+  loc: "Năng lượng Lộc tự toả trong cung — dòng chảy phát ra rồi quay về, dễ phân tán nếu không neo lại",
   quyen: "Năng lượng Quyền tự tích trong cung — chủ động mạnh nội tại, dễ áp đặt lên chính lĩnh vực cung",
-  khoa: "Năng lượng Khoa tự hiện trong cung — danh tiếng & sự công nhận tự bộc lộ trong địa hạt cung",
-  ki: "Năng lượng Kỵ tự nén trong cung — vướng mắc, ám ảnh ngầm trong chính lĩnh vực cung phụ trách",
+  khoa: "Năng lượng Khoa tự hiện trong cung — sự công nhận và thể diện tự bộc lộ trong địa hạt cung",
+  ki: "Năng lượng Kỵ tự nén trong cung — bám dính, nặng lòng ngầm trong chính lĩnh vực cung phụ trách",
 };
 
 // ---------------------------------------------------------------------------

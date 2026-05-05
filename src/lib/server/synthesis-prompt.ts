@@ -2,7 +2,7 @@
  * Phase 2 synthesis prompt builders — server-side.
  *
  * Phase 1 KnowledgePack đã có sẵn mô tả từng phần (sao, cung, Hóa, độ sáng).
- * Phase 2 LLM nhiệm vụ: TỔNG HỢP — đọc cả vi mạch, nhìn ra tương tác giữa
+ * Phase 2 LLM nhiệm vụ: TỔNG HỢP — đọc cả cách cục, nhìn ra tương tác giữa
  * các phần, nêu cách cục đang nổi lên, kết luận hướng phát triển hoặc bài học.
  *
  * KHÔNG lặp lại mô tả riêng lẻ — Phase 1 UI đã hiện ra rồi.
@@ -15,10 +15,13 @@ import type {
 } from "@/lib/interpretation/domain-pack";
 import { DOMAIN_LABELS, DOMAIN_DESCRIPTIONS } from "@/lib/interpretation/domain-pack";
 import type { Frame, Layer } from "@/lib/interpretation/types";
-import {
-  LAYER_LABELS_BY_FRAME,
-  FRAME_LABELS,
-} from "@/lib/interpretation/types";
+
+/** Labels resolved từ DB qua resolveFrameLayerLabels(). Truyền vào builder để tránh
+ *  prompt builder phải biết về Supabase. */
+export interface FrameLayerLabels {
+  frameLabel: string;
+  layerLabel: string;
+}
 
 const LANGUAGE_RULE = [
   "",
@@ -39,26 +42,26 @@ const LANGUAGE_RULE = [
   "   • layer → tầng; scope → phạm vi; user → đương số/người đọc",
   "   • partner → bạn đời; KPI → chỉ tiêu; title → danh xưng",
   "   Quy tắc tự kiểm: trước khi xuống dòng, đọc lại câu vừa viết. Nếu thấy 1 từ tiếng Anh nào (kể cả trong ngoặc đơn) → viết lại bằng tiếng Việt.",
-  "3. Thuật ngữ Tử Vi GIỮ NGUYÊN: Mệnh, Phúc Đức, Phụ Mẫu, Thiên Di, Tật Ách, Tử Tức, Tài Bạch, Quan Lộc, Phu Thê, Huynh Đệ, Nô Bộc, Điền Trạch, Tử Vi, Thiên Phủ, Liêm Trinh, Vũ Khúc, Thái Dương, Thái Âm, Tham Lang, Cự Môn, Thiên Tướng, Thiên Lương, Thất Sát, Phá Quân, Thiên Cơ, Văn Xương, Văn Khúc, Tả Phụ, Hữu Bật, Thiên Khôi, Thiên Việt, Hỏa Tinh, Linh Tinh, Đà La, Kình Dương, Lộc Tồn, Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ, Triệt, Tuần, miếu, vượng, đắc, lợi, bình, hãm, hạn, tam phương tứ chính, nhị hợp, lục xung, lục hại, vi mạch, v.v.",
-  "4. Heading PHẢI tiếng Việt (vd: '## Bản chất vi mạch', '## Tương tác giữa các phần').",
+  "3. Thuật ngữ Tử Vi GIỮ NGUYÊN: Mệnh, Phúc Đức, Phụ Mẫu, Thiên Di, Tật Ách, Tử Tức, Tài Bạch, Quan Lộc, Phu Thê, Huynh Đệ, Nô Bộc, Điền Trạch, Tử Vi, Thiên Phủ, Liêm Trinh, Vũ Khúc, Thái Dương, Thái Âm, Tham Lang, Cự Môn, Thiên Tướng, Thiên Lương, Thất Sát, Phá Quân, Thiên Cơ, Văn Xương, Văn Khúc, Tả Phụ, Hữu Bật, Thiên Khôi, Thiên Việt, Hỏa Tinh, Linh Tinh, Đà La, Kình Dương, Lộc Tồn, Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ, Triệt, Tuần, miếu, vượng, đắc, lợi, bình, hãm, hạn, tam phương tứ chính, nhị hợp, lục xung, lục hại, cách cục, v.v.",
+  "4. Heading PHẢI tiếng Việt (vd: '## Cốt lõi cách cục', '## Tương tác giữa các phần').",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 
 const SYNTHESIS_TASK = [
   "",
-  "NHIỆM VỤ — PHÂN TÍCH VI MẠCH (TỔNG HỢP):",
+  "NHIỆM VỤ — PHÂN TÍCH CÁCH CỤC (TỔNG HỢP):",
   "Đầu vào dưới đây đã được rút ra từ kho dữ liệu Tử Vi: từng sao, từng phi hóa, từng cung",
   "đều có sẵn mô tả riêng. UI đã hiện ra phần đó cho người đọc. NHIỆM VỤ của bạn KHÔNG phải",
-  "lặp lại mô tả riêng lẻ, mà là TỔNG HỢP — nhìn vi mạch như một mạch điện đang chạy:",
+  "lặp lại mô tả riêng lẻ, mà là TỔNG HỢP — nhìn cách cục như một bức tranh động đang chạy:",
   "",
   "1. Đặt trọng tâm vào các TƯƠNG TÁC giữa các phần:",
   "   - Cụm sao trong cung này tương tác với nhau ra sao? Có cộng hưởng hay đối lập?",
   "   - Phi hóa xuất + nhập tạo ra dòng chảy gì cho đời sống cung này?",
   "   - Tam phương tứ chính bồi đắp hay xung khắc với cung này?",
-  "   - Branch (chi) đang đặt cung tại môi trường nào? Cung có ăn khớp với chi không?",
+  "   - Chi đang đặt cung tại môi trường nào? Cung có ăn khớp với chi không?",
   "",
   "2. Nêu CÁCH CỤC đang nổi lên — không cần dùng tên cách cục cổ điển nếu không tự tin,",
-  "   chỉ cần gọi tên hiện tượng động học: 'Vi mạch này có chiều X tỏa ra Y vùng đời sống...'",
+  "   chỉ cần gọi tên hiện tượng động học: 'Cách cục này có chiều X tỏa ra Y vùng đời sống...'",
   "",
   "3. Tránh tuyệt đối:",
   "   - Lặp lại mô tả từng sao/từng Hóa từ kho dữ liệu (UI đã có).",
@@ -67,7 +70,7 @@ const SYNTHESIS_TASK = [
   "   - Nhãn cát/hung/may/rủi.",
   "",
   "4. Ngôn ngữ động:",
-  "   - 'Vi mạch này...', 'Khi cụm sao A gặp dòng B, biểu hiện thường là...'",
+  "   - 'Cách cục này...', 'Khi cụm sao A gặp dòng B, biểu hiện thường là...'",
   "   - 'Tương tác giữa cung này và xung chiếu cho ra cảm thức...'",
   "   - 'Đặt vào môi trường chi này, năng lượng cốt lõi nén lại / nở ra theo chiều...'",
   "",
@@ -76,9 +79,9 @@ const SYNTHESIS_TASK = [
 
 const LESSON_FRAME_TEXT = [
   "",
-  "TRIẾT LÝ FRAME — BÀI HỌC NGHIỆP + THỨC TỈNH:",
+  "TRIẾT LÝ KHUNG — BÀI HỌC NGHIỆP + THỨC TỈNH:",
   "Người đọc đang xem lá số như bản đồ BÀI HỌC linh hồn đến học trong kiếp này.",
-  "- Vi mạch cung này = một bài học cụ thể đang chạy.",
+  "- Cách cục cung này = một bài học cụ thể đang chạy.",
   "- Mục tiêu: thấy → chấp nhận → chuyển hóa.",
   "- Khó khăn = khảo nghiệm; thuận lợi = nguồn lực vượt bài học.",
   "- Ngôn ngữ: 'Bài học ở đây là...', 'Khi học được... / Khi chưa học...', 'Vùng cần chữa lành...'.",
@@ -86,9 +89,9 @@ const LESSON_FRAME_TEXT = [
 
 const NATURE_FRAME_TEXT = [
   "",
-  "TRIẾT LÝ FRAME — BẢN CHẤT + MÔI TRƯỜNG PHÙ HỢP:",
+  "TRIẾT LÝ KHUNG — BẢN CHẤT + MÔI TRƯỜNG PHÙ HỢP:",
   "Người đọc đang xem lá số như bản đồ BẢN CHẤT (cấu hình gốc) — KHÔNG phải bài học cần khắc phục.",
-  "- Vi mạch cung này = một cấu hình năng lượng sẵn có.",
+  "- Cách cục cung này = một cấu hình năng lượng sẵn có.",
   "- Mục tiêu: phát triển trong môi trường + hướng phù hợp để nó nở tự nhiên.",
   "- Sao 'khó' = chiều sâu / cường độ cao, đòi đất đặc biệt để nở.",
   "- Sao 'thuận' = chiều dễ tỏa.",
@@ -102,14 +105,18 @@ const LAYER_NOTE = {
   tamly:
     "TẦNG ĐỌC: TÂM LÝ — vô thức, cách cục cảm xúc, cơ chế phản ứng tự động, mặt khuất nội tâm. Tránh thuật ngữ tâm linh đặc dị.",
   tamlinh:
-    "TẦNG ĐỌC: LINH HỒN — chiều karmic, cách tín hiệu phóng chiếu lên màn hình 3D, lý do cấu trúc này được chọn. Frame Người Chứng Kiến nếu phù hợp.",
+    "TẦNG ĐỌC: LINH HỒN — chiều nghiệp, cách tín hiệu phóng chiếu lên màn hình 3D, lý do cấu trúc này được chọn. Khung Người Chứng Kiến nếu phù hợp.",
 };
 
-export function buildPalaceSynthesisSystemPrompt(layer: Layer, frame: Frame): string {
+export function buildPalaceSynthesisSystemPrompt(
+  layer: Layer,
+  frame: Frame,
+  labels: FrameLayerLabels,
+): string {
   return [
     "Bạn là cố vấn Tử Vi Đẩu Số viết theo phong cách phản chiếu — KHÔNG bói toán.",
     "",
-    `Frame hiện tại: ${FRAME_LABELS[frame]} · ${LAYER_LABELS_BY_FRAME[frame][layer]}`,
+    `Khung hiện tại: ${labels.frameLabel} · ${labels.layerLabel}`,
     "",
     LANGUAGE_RULE,
     frame === "nature" ? NATURE_FRAME_TEXT : LESSON_FRAME_TEXT,
@@ -119,14 +126,14 @@ export function buildPalaceSynthesisSystemPrompt(layer: Layer, frame: Frame): st
     SYNTHESIS_TASK,
     "",
     "OUTPUT FORMAT (markdown):",
-    "## Bản chất vi mạch",
-    "[2-3 câu mô tả tổng quan vi mạch cung này — không liệt kê sao]",
+    "## Bản chất cách cục",
+    "[2-3 câu mô tả tổng quan cách cục cung này — không liệt kê sao]",
     "",
     "## Tương tác giữa các phần",
     "[3-5 câu nêu các tương tác chính: cụm sao × phi hóa × tam phương × chi]",
     "",
     "## " + (frame === "nature" ? "Hướng phát triển" : "Bài học cốt lõi"),
-    "[3-5 câu — nếu frame nature: đất phù hợp + hướng nở; nếu frame lesson: bài học cần thấy + chữa lành]",
+    "[3-5 câu — nếu khung Bản chất: đất phù hợp + hướng nở; nếu khung Bài học: bài học cần thấy + chữa lành]",
     "",
     "## Câu hỏi mở",
     "[1-2 câu hỏi mở để đương số tự chiêm nghiệm — KHÔNG hứa, KHÔNG đoán]",
@@ -154,7 +161,7 @@ function fmtStarLine(s: {
 export function buildPalaceSynthesisUserPrompt(pack: PalaceKnowledgePack): string {
   const lines: string[] = [];
 
-  lines.push(`# Vi mạch cung ${pack.palaceName}`);
+  lines.push(`# Cách cục cung ${pack.palaceName}`);
   lines.push(
     `Chi: ${pack.branch} · Can: ${pack.stem} · Giai đoạn: ${pack.period.label}`,
   );
@@ -249,7 +256,7 @@ export function buildPalaceSynthesisUserPrompt(pack: PalaceKnowledgePack): strin
   lines.push("");
 
   lines.push("---");
-  lines.push("Hãy phân tích vi mạch theo OUTPUT FORMAT đã quy định trong system prompt.");
+  lines.push("Hãy phân tích cách cục theo OUTPUT FORMAT đã quy định trong system prompt.");
 
   return lines.join("\n");
 }
@@ -290,11 +297,12 @@ export function buildOverviewSynthesisSystemPrompt(
   layer: Layer,
   domain: OverviewDomain,
   frame: Frame,
+  labels: FrameLayerLabels,
 ): string {
   return [
     "Bạn là cố vấn Tử Vi Đẩu Số viết theo phong cách phản chiếu — KHÔNG bói toán.",
     "",
-    `Frame: ${FRAME_LABELS[frame]} · ${LAYER_LABELS_BY_FRAME[frame][layer]}`,
+    `Khung: ${labels.frameLabel} · ${labels.layerLabel}`,
     `Khía cạnh: ${DOMAIN_LABELS[domain]} — ${DOMAIN_DESCRIPTIONS[domain]}`,
     "",
     LANGUAGE_RULE,

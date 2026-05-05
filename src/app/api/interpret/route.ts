@@ -14,7 +14,10 @@ import {
   buildOverviewSynthesisUserPrompt,
 } from "@/lib/server/synthesis-prompt";
 import { loadKnowledgeDump } from "@/lib/server/knowledge-db";
-import { buildKnowledgeIndex } from "@/lib/interpretation/knowledge-types";
+import {
+  buildKnowledgeIndex,
+  resolveFrameLayerLabels,
+} from "@/lib/interpretation/knowledge-types";
 import { buildPalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
 import { buildDomainKnowledgePack } from "@/lib/interpretation/domain-pack";
 import { createClient } from "@/lib/supabase/server";
@@ -209,7 +212,8 @@ export async function POST(req: NextRequest) {
       const dump = await loadKnowledgeDump();
       const index = buildKnowledgeIndex(dump);
       const pack = buildPalaceKnowledgePack({ astrolabe, palace, period, index });
-      systemPrompt = buildPalaceSynthesisSystemPrompt(params.layer, params.frame);
+      const labels = resolveFrameLayerLabels(index, params.frame, params.layer);
+      systemPrompt = buildPalaceSynthesisSystemPrompt(params.layer, params.frame, labels);
       userPrompt = buildPalaceSynthesisUserPrompt(pack);
       payloadForCache = { branch: params.branch, periodKey: `${params.periodKind}:${period.label}` };
     } else if (params.scope === "overview-synthesis") {
@@ -218,7 +222,8 @@ export async function POST(req: NextRequest) {
       const index = buildKnowledgeIndex(dump);
       const pack = buildDomainKnowledgePack({ astrolabe, period, index, domain: params.domain });
       if (pack.palaces.length === 0) throw new Error("Không xây dựng được dữ liệu khía cạnh");
-      systemPrompt = buildOverviewSynthesisSystemPrompt(params.layer, params.domain, params.frame);
+      const labels = resolveFrameLayerLabels(index, params.frame, params.layer);
+      systemPrompt = buildOverviewSynthesisSystemPrompt(params.layer, params.domain, params.frame, labels);
       userPrompt = buildOverviewSynthesisUserPrompt(pack);
       payloadForCache = { domain: params.domain, periodKey: `${params.periodKind}:${period.label}` };
     } else {

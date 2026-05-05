@@ -5,7 +5,7 @@
  * Render Phase 1 (DB knowledge) — instant, không LLM.
  *
  * Inputs: PalaceKnowledgePack (đã assemble từ buildPalaceKnowledgePack).
- * Outputs: dense overview với tất cả thông tin vi mạch hiện ra cùng lúc.
+ * Outputs: dense overview với tất cả thông tin cách cục hiện ra cùng lúc.
  */
 
 import type {
@@ -279,7 +279,7 @@ function PhiHoaInItem({ item }: { item: PhiHoaInPack }) {
           {item.starName}
         </span>
         <span style={{ color: "var(--ink-faint)", fontSize: 13 }}>
-          {item.sourcePalaceName ? `← từ cung ${item.sourcePalaceName}` : "(natal)"}
+          {item.sourcePalaceName ? `← từ cung ${item.sourcePalaceName}` : "(bản mệnh)"}
         </span>
       </div>
       {item.receiveMeaning && (
@@ -434,7 +434,7 @@ export default function PalaceCircuit({
                 fontStyle: "italic",
               }}
             >
-              (natal: {pack.natalPalaceName})
+              (bản mệnh: {pack.natalPalaceName})
             </span>
           )}
         </div>
@@ -601,7 +601,7 @@ export default function PalaceCircuit({
             onClick={onAnalyzeClick}
             disabled={analyzeLoading}
           >
-            {analyzeLoading ? "Đang phân tích…" : "Phân tích vi mạch"}
+            {analyzeLoading ? "Đang phân tích…" : "Phân tích cách cục"}
           </button>
         </div>
       )}

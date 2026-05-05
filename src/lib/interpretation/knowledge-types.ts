@@ -73,6 +73,22 @@ export interface PalaceMutagenRow {
   meaning: string;
 }
 
+export type FrameKey = "nature" | "lesson";
+export type LayerKey = "truyenthong" | "tamly" | "tamlinh";
+
+export interface FrameRow {
+  key: FrameKey;
+  vi_label: string;
+  description: string;
+}
+
+export interface LayerFrameRow {
+  frame_key: FrameKey;
+  layer_key: LayerKey;
+  vi_label: string;
+  description: string;
+}
+
 /**
  * Full knowledge dump — fetch 1 lần per session, cache in-memory client side.
  * Lookups dùng Map (build từ array sau khi fetch).
@@ -85,6 +101,8 @@ export interface KnowledgeDump {
   branchRelations: BranchRelationRow[];
   palaceMutagenEmit: PalaceMutagenRow[];
   palaceMutagenReceive: PalaceMutagenRow[];
+  frames: FrameRow[];
+  layerFrames: LayerFrameRow[];
   /** Schema version — bump khi migration thay đổi shape. */
   version: string;
 }
@@ -100,6 +118,8 @@ export interface KnowledgeIndex {
   branchByName: Map<string, BranchRelationRow>;
   emitByPalaceMutagen: Map<string, string>;    // key: `${palace}|${mutagen}` → meaning
   receiveByPalaceMutagen: Map<string, string>; // same shape
+  frameByKey: Map<FrameKey, FrameRow>;
+  layerFrameByCombo: Map<string, LayerFrameRow>; // key: `${frame}|${layer}`
 }
 
 export function buildKnowledgeIndex(dump: KnowledgeDump): KnowledgeIndex {
@@ -115,5 +135,35 @@ export function buildKnowledgeIndex(dump: KnowledgeDump): KnowledgeIndex {
     receiveByPalaceMutagen: new Map(
       dump.palaceMutagenReceive.map((r) => [`${r.palace_name}|${r.mutagen_key}`, r.meaning]),
     ),
+    frameByKey: new Map(dump.frames.map((f) => [f.key, f])),
+    layerFrameByCombo: new Map(
+      dump.layerFrames.map((lf) => [`${lf.frame_key}|${lf.layer_key}`, lf]),
+    ),
+  };
+}
+
+/**
+ * Helper: resolve frame + layer labels từ index.
+ * Throws nếu không tìm thấy (DB phải seed đầy đủ).
+ */
+export function resolveFrameLayerLabels(
+  index: KnowledgeIndex,
+  frame: FrameKey,
+  layer: LayerKey,
+): {
+  frameLabel: string;
+  frameDescription: string;
+  layerLabel: string;
+  layerDescription: string;
+} {
+  const frameRow = index.frameByKey.get(frame);
+  const layerRow = index.layerFrameByCombo.get(`${frame}|${layer}`);
+  if (!frameRow) throw new Error(`Frame "${frame}" không có trong knowledge base`);
+  if (!layerRow) throw new Error(`Layer "${frame}|${layer}" không có trong knowledge base`);
+  return {
+    frameLabel: frameRow.vi_label,
+    frameDescription: frameRow.description,
+    layerLabel: layerRow.vi_label,
+    layerDescription: layerRow.description,
   };
 }

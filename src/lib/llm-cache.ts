@@ -6,7 +6,7 @@
  * exports the key shape + version so client + server agree on key format.
  */
 
-const PROMPT_VERSION = "p4-vimach"; // bumped: Phase 1 DB knowledge + Phase 2 synthesis — invalidate old cache
+const PROMPT_VERSION = "p4-cachcuc"; // bumped: rename "vi mạch" → "cách cục" + Khung từ DB — invalidate cache cũ
 
 export interface CacheKeyParts {
   chartId: string;

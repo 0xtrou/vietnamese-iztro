@@ -31,7 +31,7 @@ export function ScienceScreen({ onBack }: ScienceProps) {
         <div className="divider" style={{ margin: "32px 0" }} />
 
         <Principle number="01" title="Tách phép tính khỏi diễn giải"
-          body="Phép tính lá số (vị trí cung, sao, can chi) là rigorous — dựa trên dương lịch/âm lịch và quy tắc cố định. Diễn giải (mô tả tính cách, gợi ý hành vi) là khung suy ngẫm chủ quan, được cộng đồng học giả nhiều thế hệ đúc kết. Khi đọc, hãy biết bạn đang ở bên nào: dữ liệu chính xác, hay diễn giải có thể thiên kiến." />
+          body="Phép tính lá số (vị trí cung, sao, can chi) là chặt chẽ — dựa trên dương lịch/âm lịch và quy tắc cố định. Diễn giải (mô tả tính cách, gợi ý hành vi) là khung suy ngẫm chủ quan, được cộng đồng học giả nhiều thế hệ đúc kết. Khi đọc, hãy biết bạn đang ở bên nào: dữ liệu chính xác, hay diễn giải có thể thiên kiến." />
 
         <Principle number="02" title="Cảnh giác với hiệu ứng Barnum"
           body="Mô tả tính cách càng chung chung càng dễ thấy 'đúng với tôi' — hiện tượng được nhà tâm lý Bertram Forer ghi nhận năm 1949. Khi đọc một mô tả về cung Mệnh, hãy hỏi: 'Điều này có thật cụ thể với mình, hay nó đúng với 70% người tôi quen?' Chỉ giữ lại những điểm đặc thù." />
@@ -40,7 +40,7 @@ export function ScienceScreen({ onBack }: ScienceProps) {
           body="Mỗi cung trong ứng dụng này có 3 câu hỏi phản chiếu thay vì 'lời tiên tri'. Vai trò của lá số là gợi ý vùng nào trong cuộc sống đáng để bạn nhìn lại — không phải nói trước điều gì sẽ xảy ra. Câu trả lời tốt nhất đến từ kinh nghiệm thực tế của chính bạn." />
 
         <Principle number="04" title="Tránh tự ứng nghiệm"
-          body="Khi bạn tin một dự đoán, bạn có xu hướng hành động theo nó (self-fulfilling prophecy). Nếu lá số nói 'năm nay khó khăn về sự nghiệp', bạn có thể thận trọng quá mức và bỏ lỡ cơ hội. Đọc khung này như một biển báo, không phải bản đồ định mệnh." />
+          body="Khi bạn tin một dự đoán, bạn có xu hướng hành động theo nó (lời tiên tri tự thành). Nếu lá số nói 'năm nay khó khăn về sự nghiệp', bạn có thể thận trọng quá mức và bỏ lỡ cơ hội. Đọc khung này như một biển báo, không phải bản đồ định mệnh." />
 
         <div className="divider" style={{ margin: "32px 0" }} />
 
@@ -51,9 +51,9 @@ export function ScienceScreen({ onBack }: ScienceProps) {
         <Lens color="var(--indigo)" title="Lăng kính văn hoá"
           body="Tử Vi là một thành tựu của tư duy hệ thống Á Đông — cách phân loại đặc tính con người qua biểu tượng thiên văn và ngũ hành. Đọc nó cho bạn một từ vựng mà ngôn ngữ tâm lý hiện đại không có sẵn." />
         <Lens color="var(--emerald)" title="Lăng kính tâm lý"
-          body="Các 'sao' và 'cung' tương đương với archetype trong tâm lý phân tích Jung — những khuôn mẫu hành vi lặp lại. Khi áp dụng, hãy lọc qua câu hỏi: 'Tôi có thực sự hành động như mô tả này không, hay tôi đang gán nó vào mình?'" />
+          body="Các 'sao' và 'cung' tương đương với kiểu hình trong tâm lý phân tích Jung — những khuôn mẫu hành vi lặp lại. Khi áp dụng, hãy lọc qua câu hỏi: 'Tôi có thực sự hành động như mô tả này không, hay tôi đang gán nó vào mình?'" />
         <Lens color="var(--amber)" title="Lăng kính tổ chức"
-          body="Như MBTI hay DISC trong môi trường doanh nghiệp, Tử Vi là một công cụ phân loại — hữu ích cho self-awareness và giao tiếp nhóm, không phải để dán nhãn cố định ai đó." />
+          body="Như MBTI hay DISC trong môi trường doanh nghiệp, Tử Vi là một công cụ phân loại — hữu ích cho việc tự nhận thức và giao tiếp nhóm, không phải để dán nhãn cố định ai đó." />
 
         <div className="divider" style={{ margin: "32px 0" }} />
 
@@ -62,7 +62,7 @@ export function ScienceScreen({ onBack }: ScienceProps) {
           Vương Đình Chi & <em style={{ fontStyle: "italic", color: "var(--accent)" }}>Trung Châu phái</em>
         </h2>
         <p style={{ marginTop: 12, fontSize: 15, color: "var(--ink-2)", lineHeight: 1.6 }}>
-          Frame &quot;phản chiếu, không phải bói&quot; trong ứng dụng này không phải Western-psych chụp lên Tử Vi — nó kế thừa di sản của <strong>Vương Đình Chi (Đàm Tích Vĩnh, sinh 1935)</strong>, truyền nhân đời thứ tư của Trung Châu phái. Ông là người đầu tiên đưa bí truyền của trường phái này ra công chúng, hệ thống hóa Đẩu Số bằng tư duy phản biện và logic học hiện đại — biến nó từ &quot;dự đoán thụ động&quot; thành &quot;phân tích xu thế&quot;.
+          Khung &quot;phản chiếu, không phải bói&quot; trong ứng dụng này không phải tâm lý học phương Tây chụp lên Tử Vi — nó kế thừa di sản của <strong>Vương Đình Chi (Đàm Tích Vĩnh, sinh 1935)</strong>, truyền nhân đời thứ tư của Trung Châu phái. Ông là người đầu tiên đưa bí truyền của trường phái này ra công chúng, hệ thống hóa Đẩu Số bằng tư duy phản biện và logic học hiện đại — biến nó từ &quot;dự đoán thụ động&quot; thành &quot;phân tích xu thế&quot;.
         </p>
 
         <div style={{ marginTop: 24 }}>

@@ -80,9 +80,9 @@ const CONCEPTS: Record<string, ConceptDef> = {
   },
   "tu-hoa": {
     term: "Tứ hóa (Phi hóa)",
-    short: "4 mutagen — Lộc, Quyền, Khoa, Kỵ — biến đổi sao.",
+    short: "4 hoá tinh — Lộc, Quyền, Khoa, Kỵ — biến đổi sao.",
     detail:
-      "Mỗi can có 4 sao chính bị 'hóa' thành 1 trong 4 trạng thái: Lộc (lợi/thuận), Quyền (quyền lực), Khoa (danh/khoa cử), Kỵ (vướng/lo). Hóa thay đổi 'phase' của sao — không thêm/bớt sao mà thay đổi cách sao biểu hiện.",
+      "Mỗi can có 4 sao chính bị 'hóa' thành 1 trong 4 trạng thái: Lộc (lợi/thuận), Quyền (quyền lực), Khoa (danh/khoa cử), Kỵ (vướng/lo). Hóa thay đổi 'pha' của sao — không thêm/bớt sao mà thay đổi cách sao biểu hiện.",
   },
 };
 

@@ -252,7 +252,7 @@ function PhiHoaInItem({ item }: { item: PhiHoaInPack }) {
           {item.starName}
         </span>
         <span style={{ color: "var(--ink-faint)", fontSize: 12 }}>
-          {item.sourcePalaceName ? `← ${item.sourcePalaceName}` : "(natal)"}
+          {item.sourcePalaceName ? `← ${item.sourcePalaceName}` : "(bản mệnh)"}
         </span>
       </div>
       {item.receiveMeaning && (
@@ -591,7 +591,7 @@ export default function PalaceCircuitMobile({
             disabled={analyzeLoading}
             style={{ width: "100%", justifyContent: "center", minHeight: 44 }}
           >
-            {analyzeLoading ? "Đang phân tích…" : "Phân tích vi mạch"}
+            {analyzeLoading ? "Đang phân tích…" : "Phân tích cách cục"}
           </button>
         </div>
       )}

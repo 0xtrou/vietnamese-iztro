@@ -27,7 +27,7 @@ export const PALACE_PROMPTS: Record<string, string[]> = {
   ],
   "Quan Lộc": [
     "Công việc hiện tại có khớp với năng lực sâu nhất, hay chỉ là phương tiện sinh sống?",
-    "Lần gần đây bạn cảm thấy 'in flow' — đang làm gì? Có thể tăng tỷ lệ thời gian đó không?",
+    "Lần gần đây bạn cảm thấy 'thuận dòng' — đang làm gì? Có thể tăng tỷ lệ thời gian đó không?",
     "Nếu không bị giới hạn bởi tài chính, bạn vẫn sẽ làm công việc gì?",
   ],
   "Nô Bộc": [
@@ -42,7 +42,7 @@ export const PALACE_PROMPTS: Record<string, string[]> = {
   ],
   "Tật Ách": [
     "Bệnh hoặc khó chịu cơ thể nào lặp lại? Có liên quan đến áp lực tinh thần không?",
-    "Bạn xử lý stress chủ yếu qua cơ thể, lời nói, hay im lặng?",
+    "Bạn xử lý căng thẳng chủ yếu qua cơ thể, lời nói, hay im lặng?",
     "Một thói quen tốt cho sức khoẻ bạn biết nên làm nhưng không làm — điều gì cản trở thực sự?",
   ],
   "Tài Bạch": [
