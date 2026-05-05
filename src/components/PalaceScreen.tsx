@@ -375,7 +375,7 @@ function SynthesisPanel({
     periodKey: `${period.kind}:${period.label}`,
   });
 
-  function fetchAndStream(force = false) {
+  function fetchAndStream(force = false, probe = false) {
     abortRef.current?.abort();
     const ctrl = new AbortController();
     abortRef.current = ctrl;
@@ -399,9 +399,11 @@ function SynthesisPanel({
             periodKind: period.kind,
             refYear: period.refYear,
             force,
+            probe,
           }),
           signal: ctrl.signal,
         });
+        if (res.status === 204) return; // probe miss — show button
         if (!res.ok || !res.body) {
           const msg = await res.text().catch(() => "");
           throw new Error(`API ${res.status}: ${msg.slice(0, 200)}`);
@@ -439,14 +441,18 @@ function SynthesisPanel({
     })();
   }
 
-  // Reset state khi frame/layer/branch đổi (cacheKey changes) — chờ user bấm button.
+  // Reset state + auto-probe cache khi cacheKey đổi.
+  // Probe miss → silent (button vẫn hiện); probe hit → auto-render text.
+  // SynthesisPanel chỉ render khi isOwner ở parent, không cần check ở đây.
   useEffect(() => {
     abortRef.current?.abort();
     setText("");
     setError(null);
     setDone(false);
     setFromCache(false);
+    fetchAndStream(false, true);
     return () => abortRef.current?.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cacheKey]);
 
   const started = text.length > 0 || done || error !== null;

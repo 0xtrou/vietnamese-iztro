@@ -683,7 +683,7 @@ function DomainPhase2({
     [chartId, frame, layer, domain, period],
   );
 
-  function fetchAndStream(force = false) {
+  function fetchAndStream(force = false, probe = false) {
     abortRef.current?.abort();
     const ctrl = new AbortController();
     abortRef.current = ctrl;
@@ -707,9 +707,11 @@ function DomainPhase2({
             periodKind: period.kind,
             refYear: period.refYear,
             force,
+            probe,
           }),
           signal: ctrl.signal,
         });
+        if (res.status === 204) return; // probe miss — show button
         if (!res.ok || !res.body) {
           const msg = await res.text().catch(() => "");
           throw new Error(`API ${res.status}: ${msg.slice(0, 200)}`);
@@ -750,15 +752,25 @@ function DomainPhase2({
     })();
   }
 
-  // Reset state khi cacheKey đổi (frame/layer thay đổi)
+  // Reset state + auto-probe cache khi cacheKey đổi (frame/layer thay đổi)
   useEffect(() => {
+    if (!isOwner) {
+      abortRef.current?.abort();
+      setText("");
+      setError(null);
+      setDone(false);
+      setFromCache(false);
+      return;
+    }
     abortRef.current?.abort();
     setText("");
     setError(null);
     setDone(false);
     setFromCache(false);
+    fetchAndStream(false, true); // probe cache; cache miss = silent (button shows)
     return () => abortRef.current?.abort();
-  }, [cacheKey]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cacheKey, isOwner]);
 
   if (!isOwner) {
     return (
@@ -987,7 +999,7 @@ function ChartFrameSynthesis({
     [chartId, frame, layer, period],
   );
 
-  function fetchAndStream(force = false) {
+  function fetchAndStream(force = false, probe = false) {
     abortRef.current?.abort();
     const ctrl = new AbortController();
     abortRef.current = ctrl;
@@ -1009,9 +1021,11 @@ function ChartFrameSynthesis({
             periodKind: period.kind,
             refYear: period.refYear,
             force,
+            probe,
           }),
           signal: ctrl.signal,
         });
+        if (res.status === 204) return; // probe miss — show button
         if (!res.ok || !res.body) {
           const msg = await res.text().catch(() => "");
           throw new Error(`API ${res.status}: ${msg.slice(0, 200)}`);
@@ -1055,13 +1069,16 @@ function ChartFrameSynthesis({
   }
 
   useEffect(() => {
+    if (!isOwner) return;
     abortRef.current?.abort();
     setText("");
     setError(null);
     setDone(false);
     setFromCache(false);
+    fetchAndStream(false, true); // probe cache on mount/key change
     return () => abortRef.current?.abort();
-  }, [cacheKey]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cacheKey, isOwner]);
 
   if (!isOwner) {
     return (

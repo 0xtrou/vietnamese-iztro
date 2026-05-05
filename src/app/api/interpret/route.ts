@@ -53,6 +53,8 @@ const FORCE_HOURLY_RATIO = 3;        // force=true counts 3x toward quota (rate-
 interface RequestEnvelope extends ThinClientParams {
   chartId?: string;
   force?: boolean;
+  /** Probe mode: nếu cache hit → replay; cache miss → 204 No Content (no LLM, no quota). */
+  probe?: boolean;
 }
 
 function jsonError(status: number, error: string, extra?: Record<string, unknown>) {
@@ -151,6 +153,15 @@ export async function POST(req: NextRequest) {
         "Cache-Control": "no-cache, no-transform",
         "X-Cache": "HIT",
       },
+    });
+  }
+
+  // Probe mode: client chỉ check cache có hay không. Cache miss → 204 No Content,
+  // không consume quota, không gọi LLM. Dùng để auto-load cache khi component mount.
+  if (body.probe) {
+    return new Response(null, {
+      status: 204,
+      headers: { "X-Cache": "MISS" },
     });
   }
 
