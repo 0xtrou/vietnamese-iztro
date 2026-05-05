@@ -20,7 +20,7 @@ import type {
 } from "@/lib/interpretation/knowledge-types";
 
 /** Bump khi shape table thay đổi (kèm migration). */
-export const KNOWLEDGE_VERSION = "k3"; // k3: tuvi_phi_hoa_emit/receive directed (source × target × mutagen)
+export const KNOWLEDGE_VERSION = "k4"; // k4: rename Tử Tức → Tử Nữ (khớp iztro vi-VN)
 
 interface CacheEntry {
   dump: KnowledgeDump;

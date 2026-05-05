@@ -25,9 +25,9 @@ export const DOMAIN_DESCRIPTIONS: Record<OverviewDomain, string> = {
   social:
     "Vùng vận hành trong cộng đồng — Mệnh + Thiên Di + Quan Lộc + Nô Bộc. Cách thế giới ngoài đón nhận, vai trò công cộng, mạng lưới dụng-lợi.",
   "career-family":
-    "Vùng cân bằng sự nghiệp ↔ thân mật — tam hợp Bản thể (Mệnh-Tài-Quan) + Phu Thê + Phụ Mẫu + Huynh Đệ + Tử Tức + Điền Trạch.",
+    "Vùng cân bằng sự nghiệp ↔ thân mật — tam hợp Bản thể (Mệnh-Tài-Quan) + Phu Thê + Phụ Mẫu + Huynh Đệ + Tử Nữ + Điền Trạch.",
   legacy:
-    "Vùng truyền thừa — Phụ Mẫu (nhận từ ai) + Tử Tức (truyền cho ai) + Nô Bộc (đi cùng ai) + Điền Trạch (lãnh địa giữ).",
+    "Vùng truyền thừa — Phụ Mẫu (nhận từ ai) + Tử Nữ (truyền cho ai) + Nô Bộc (đi cùng ai) + Điền Trạch (lãnh địa giữ).",
 };
 
 export const DOMAIN_PALACES: Record<OverviewDomain, string[]> = {
@@ -38,11 +38,11 @@ export const DOMAIN_PALACES: Record<OverviewDomain, string[]> = {
     "Quan Lộc",
     "Tài Bạch",
     "Phu Thê",
-    "Tử Tức",
+    "Tử Nữ",
     "Phụ Mẫu",
     "Huynh Đệ",
   ],
-  legacy: ["Phụ Mẫu", "Tử Tức", "Nô Bộc", "Điền Trạch"],
+  legacy: ["Phụ Mẫu", "Tử Nữ", "Nô Bộc", "Điền Trạch"],
 };
 
 export interface DomainKnowledgePack {

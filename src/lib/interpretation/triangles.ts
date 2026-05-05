@@ -34,12 +34,12 @@ const TRIANGLES: TriangleDef[] = [
   },
   {
     id: "lineage",
-    name: "Tam hợp Truyền thừa (Phụ Mẫu - Nô Bộc - Tử Tức)",
-    palaces: ["Phụ Mẫu", "Nô Bộc", "Tử Tức"],
+    name: "Tam hợp Truyền thừa (Phụ Mẫu - Nô Bộc - Tử Nữ)",
+    palaces: ["Phụ Mẫu", "Nô Bộc", "Tử Nữ"],
     layers: {
       truyenthong: {
         title: "Cha mẹ - Bạn bè - Con cái",
-        body: "Vòng tam hợp này trải dài qua các thế hệ và các vòng quan hệ: bạn học từ ai (Phụ Mẫu), bạn đi cùng ai (Nô Bộc), bạn nuôi ai (Tử Tức). Đây là chuỗi truyền thừa.",
+        body: "Vòng tam hợp này trải dài qua các thế hệ và các vòng quan hệ: bạn học từ ai (Phụ Mẫu), bạn đi cùng ai (Nô Bộc), bạn nuôi ai (Tử Nữ). Đây là chuỗi truyền thừa.",
       },
       tamly: {
         title: "Khuôn mẫu được nhận, dùng, trao",

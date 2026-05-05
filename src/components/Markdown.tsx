@@ -178,8 +178,33 @@ function renderInline(s: string, keyPrefix = ""): React.ReactNode {
 export function Markdown({ text, inline = false }: { text: string; inline?: boolean }) {
   if (!text) return null;
   if (inline) {
-    // Render inline: a single span, only inline tokens — no headings/lists.
-    return <span>{renderInline(text, "i-")}</span>;
+    // Inline mode: span output, hỗ trợ inline tokens + line breaks.
+    // `\n\n` = paragraph break (2× <br>); single `\n` = hard break (<br>).
+    const normalized = text.replace(/\r\n/g, "\n");
+    const paras = normalized.split(/\n{2,}/);
+    return (
+      <span>
+        {paras.map((para, i) => {
+          const lines = para.split("\n");
+          return (
+            <React.Fragment key={`p${i}`}>
+              {i > 0 && (
+                <>
+                  <br />
+                  <br />
+                </>
+              )}
+              {lines.map((line, j) => (
+                <React.Fragment key={`l${i}-${j}`}>
+                  {j > 0 && <br />}
+                  {renderInline(line, `i-${i}-${j}-`)}
+                </React.Fragment>
+              ))}
+            </React.Fragment>
+          );
+        })}
+      </span>
+    );
   }
   const blocks = parseBlocks(text);
   return (

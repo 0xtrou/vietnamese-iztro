@@ -146,7 +146,7 @@ const PALACE_MEANINGS: Record<string, PalaceMeaning> = {
       { name: "Tiền là gì với bạn", note: "công cụ? mục tiêu? thước đo? nguồn lo? — cốt lõi của bài học" },
     ],
   },
-  "Tử Tức": {
+  "Tử Nữ": {
     essence: "Lớp học về kế thừa — 'tôi nuôi dưỡng ai/cái gì'.",
     domain: "Bài học qua con cái sinh học + dự án, ý tưởng, học trò — bất cứ thứ gì 'sinh ra từ bạn'. Khi học được = nuôi dưỡng có biên giới lành; khi chưa học = lặp lại pattern cha mẹ hoặc kiểm soát quá tay.",
     psychological: "Cách bạn nuôi dưỡng người/việc dưới mình phản ánh cách bạn được nuôi (hoặc không) thuở nhỏ. Vùng chữa lành: tha thứ cha mẹ qua việc nuôi con mình khác đi có ý thức.",

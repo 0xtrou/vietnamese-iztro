@@ -50,7 +50,7 @@ export const PALACE_PROMPTS: Record<string, string[]> = {
     "Cách bạn kiếm tiền có phù hợp với cách bạn muốn dùng thời gian?",
     "Nếu thu nhập tăng gấp đôi tháng tới, điều gì thay đổi trong đời sống — và điều đó nói gì về ưu tiên hiện tại?",
   ],
-  "Tử Tức": [
+  "Tử Nữ": [
     "Quan điểm về việc có (hoặc không có) con — đến từ suy nghĩ riêng hay áp lực xã hội?",
     "Cách bạn nuôi dưỡng các 'đứa con tinh thần' (dự án, sáng tạo) phản ánh gì về phong cách chăm sóc?",
     "Thế hệ trẻ trong gia đình hoặc xung quanh bạn — bạn ảnh hưởng họ thế nào?",

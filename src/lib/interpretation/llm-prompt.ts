@@ -91,7 +91,7 @@ const LANGUAGE_RULE = [
   "   • check → kiểm tra; note → ghi chú; tip → mẹo; output → kết quả",
   "   • layer → tầng; scope → phạm vi; user → đương số/người đọc",
   "   Quy tắc tự kiểm: trước khi xuống dòng, đọc lại câu vừa viết. Nếu thấy 1 từ tiếng Anh nào (kể cả trong ngoặc đơn) → viết lại bằng tiếng Việt.",
-  "3. Thuật ngữ Tử Vi GIỮ NGUYÊN (đó là Hán-Việt, không phải tiếng Anh): Mệnh, Phúc Đức, Phụ Mẫu, Thiên Di, Tật Ách, Tử Tức, Tài Bạch, Quan Lộc, Phu Thê, Huynh Đệ, Nô Bộc, Điền Trạch, Tử Vi, Thiên Phủ, Liêm Trinh, Vũ Khúc, Thái Dương, Thái Âm, Tham Lang, Cự Môn, Thiên Tướng, Thiên Lương, Thất Sát, Phá Quân, Thiên Cơ, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Hỏa Tinh, Linh Tinh, Đà La, Kình Dương, Lộc Tồn, Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ, Triệt, Tuần, miếu, vượng, đắc, lợi, bình, hãm, hạn, tam phương tứ chính, nhị hợp, lục xung, lục hại, v.v.",
+  "3. Thuật ngữ Tử Vi GIỮ NGUYÊN (đó là Hán-Việt, không phải tiếng Anh): Mệnh, Phúc Đức, Phụ Mẫu, Thiên Di, Tật Ách, Tử Nữ, Tài Bạch, Quan Lộc, Phu Thê, Huynh Đệ, Nô Bộc, Điền Trạch, Tử Vi, Thiên Phủ, Liêm Trinh, Vũ Khúc, Thái Dương, Thái Âm, Tham Lang, Cự Môn, Thiên Tướng, Thiên Lương, Thất Sát, Phá Quân, Thiên Cơ, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Hỏa Tinh, Linh Tinh, Đà La, Kình Dương, Lộc Tồn, Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ, Triệt, Tuần, miếu, vượng, đắc, lợi, bình, hãm, hạn, tam phương tứ chính, nhị hợp, lục xung, lục hại, v.v.",
   "4. Heading PHẢI tiếng Việt: '## Bối cảnh', '## Bản chất sao', '## Tổng hợp' — KHÔNG '## Context', '## Star essence', '## Synthesis'.",
   "5. Tránh viết tắt tiếng Anh (LLM, AI, OK, FYI). Dùng tên đầy đủ tiếng Việt nếu có.",
   "6. Cụm từ kỹ thuật không có tương đương → mô tả bằng tiếng Việt thay vì giữ tiếng Anh.",
@@ -522,7 +522,7 @@ const DOMAIN_FOCUS_LESSON: Record<OverviewDomain, string> = {
   social:
     "Khía cạnh BÀI HỌC XÃ HỘI — bài học khi vận hành trong cộng đồng. Đọc qua Mệnh + Thiên Di + Quan Lộc + Nô Bộc. Trả lời: 'Bài học gì đương số đang học qua giao tiếp, làm nhóm, lan tỏa?'",
   "career-family":
-    "Khía cạnh BÀI HỌC ACTION — sự nghiệp + gia đình + thân mật. Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan), trục Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Tức, Điền Trạch. Trả lời: 'Bài học gì trong vai trò công cộng đối với vai trò thân mật? Vùng giằng xé + vùng cộng hưởng?'",
+    "Khía cạnh BÀI HỌC ACTION — sự nghiệp + gia đình + thân mật. Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan), trục Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Nữ, Điền Trạch. Trả lời: 'Bài học gì trong vai trò công cộng đối với vai trò thân mật? Vùng giằng xé + vùng cộng hưởng?'",
   legacy:
     "Khía cạnh BÀI HỌC DI SẢN — vòng Truyền thừa (Phụ - Tử - Nô) + Điền Trạch. Đọc dòng nghiệp truyền. Trả lời: 'Linh hồn cắt vòng lặp gì + truyền tiếp tần số nào?'",
 };
@@ -533,7 +533,7 @@ const DOMAIN_FOCUS_NATURE: Record<OverviewDomain, string> = {
   social:
     "Khía cạnh BẢN CHẤT XÃ HỘI — cấu hình khi vận hành trong cộng đồng. Đọc qua Mệnh + Thiên Di (xuất hiện ngoài), Quan Lộc (cách ảnh hưởng), Nô Bộc (mạng lưới). Trả lời: 'Đương số có thiên hướng giao tiếp + làm nhóm thế nào? Môi trường xã hội nào cộng hưởng — đâu thuận dòng, đâu nén?'",
   "career-family":
-    "Khía cạnh BẢN CHẤT ACTION — cấu hình hành động trong sự nghiệp + thân mật. Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan) + trục Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Tức, Điền Trạch. Trả lời: 'Đất sự nghiệp + đất thân mật nào phù hợp với cấu hình này? Khi đặt đúng vai vs đặt lệch vai biểu hiện thế nào?'",
+    "Khía cạnh BẢN CHẤT ACTION — cấu hình hành động trong sự nghiệp + thân mật. Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan) + trục Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Nữ, Điền Trạch. Trả lời: 'Đất sự nghiệp + đất thân mật nào phù hợp với cấu hình này? Khi đặt đúng vai vs đặt lệch vai biểu hiện thế nào?'",
   legacy:
     "Khía cạnh BẢN CHẤT TRUYỀN THỪA — vòng Phụ - Tử - Nô + Điền Trạch. Đọc cấu hình dòng nghiệp truyền: nhận từ ai (gốc), đi cùng ai (đồng đẳng), nuôi ai (di sản). Trả lời: 'Cấu hình truyền thừa này có thiên hướng nuôi dưỡng + truyền lại chiều nào? Đất di sản phù hợp?'",
 };

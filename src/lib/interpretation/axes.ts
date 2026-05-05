@@ -80,20 +80,20 @@ const AXES: AxisDef[] = [
   },
   {
     id: "dien-tu",
-    name: "Điền Trạch ↔ Tử Tức",
-    pair: ["Điền Trạch", "Tử Tức"],
+    name: "Điền Trạch ↔ Tử Nữ",
+    pair: ["Điền Trạch", "Tử Nữ"],
     layers: {
       truyenthong: {
         title: "Di sản ↔ Người kế thừa",
-        body: "Điền Trạch là không gian/tài sản ổn định (nhà, đất, tổ ấm). Tử Tức là con cái và những gì sinh ra từ bạn (sáng tạo, dự án). Trục này là đường truyền: bạn xây gì để truyền cho ai.",
+        body: "Điền Trạch là không gian/tài sản ổn định (nhà, đất, tổ ấm). Tử Nữ là con cái và những gì sinh ra từ bạn (sáng tạo, dự án). Trục này là đường truyền: bạn xây gì để truyền cho ai.",
       },
       tamly: {
         title: "Không gian trong và ngoài",
-        body: "Điền Trạch là không gian vật lý phản ánh nội tâm. Tử Tức là sự tiếp nối — biểu hiện rằng bạn không chỉ tồn tại cho mình. Mâu thuẫn ở trục này thường là: muốn giữ riêng vs muốn truyền lại.",
+        body: "Điền Trạch là không gian vật lý phản ánh nội tâm. Tử Nữ là sự tiếp nối — biểu hiện rằng bạn không chỉ tồn tại cho mình. Mâu thuẫn ở trục này thường là: muốn giữ riêng vs muốn truyền lại.",
       },
       tamlinh: {
         title: "Di sản kiến tạo và sự tiếp nối tinh thần",
-        body: "Điền Trạch là 'vương quốc' bạn dựng trên màn hình 3D. Tử Tức là dấu vết bạn để lại sau khi bạn đi — không nhất thiết qua con sinh học, mà qua bất cứ ai bạn nuôi dưỡng. Hai cung này chỉ đầy đủ khi đi cùng: kiến tạo vì có ai đó sẽ bước vào.",
+        body: "Điền Trạch là 'vương quốc' bạn dựng trên màn hình 3D. Tử Nữ là dấu vết bạn để lại sau khi bạn đi — không nhất thiết qua con sinh học, mà qua bất cứ ai bạn nuôi dưỡng. Hai cung này chỉ đầy đủ khi đi cùng: kiến tạo vì có ai đó sẽ bước vào.",
       },
     },
     questions: [

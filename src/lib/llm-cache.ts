@@ -6,7 +6,7 @@
  * exports the key shape + version so client + server agree on key format.
  */
 
-const PROMPT_VERSION = "p4.3-directed"; // bumped: phi hóa directed (source × target × mutagen) thay generic
+const PROMPT_VERSION = "p4.4-tunu"; // bumped: rename Tử Tức → Tử Nữ trong knowledge + prompts
 
 export interface CacheKeyParts {
   chartId: string;

@@ -32,16 +32,16 @@ export const DOMAIN_DESCRIPTIONS: Record<OverviewDomain, string> = {
   social:
     "Bài học khi vận hành trong cộng đồng — giao tiếp, lan tỏa, làm nhóm. Đọc qua Mệnh + Thiên Di + Quan Lộc + Nô Bộc.",
   "career-family":
-    "Bài học cân bằng vai trò công cộng (sự nghiệp) ↔ vai trò thân mật (gia đình/đối tác). Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan) + trục Phu-Thê + Phụ Mẫu + Huynh Đệ + Tử Tức + Điền Trạch.",
+    "Bài học cân bằng vai trò công cộng (sự nghiệp) ↔ vai trò thân mật (gia đình/đối tác). Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan) + trục Phu-Thê + Phụ Mẫu + Huynh Đệ + Tử Nữ + Điền Trạch.",
   legacy:
-    "Bài học truyền thừa — nhận từ ai (Phụ Mẫu), đi cùng ai (Nô Bộc), nuôi/truyền cho ai (Tử Tức). Vòng tam hợp Truyền thừa + Điền Trạch. Karmic lesson: cắt vòng lặp gì + truyền tiếp tần số nào?",
+    "Bài học truyền thừa — nhận từ ai (Phụ Mẫu), đi cùng ai (Nô Bộc), nuôi/truyền cho ai (Tử Nữ). Vòng tam hợp Truyền thừa + Điền Trạch. Karmic lesson: cắt vòng lặp gì + truyền tiếp tần số nào?",
 };
 
 const DOMAIN_PALACES: Record<OverviewDomain, string[]> = {
   spiritual: ["Mệnh", "Phúc Đức", "Tật Ách"],
   social: ["Mệnh", "Thiên Di", "Quan Lộc", "Nô Bộc"],
-  "career-family": ["Mệnh", "Quan Lộc", "Tài Bạch", "Phu Thê", "Tử Tức", "Phụ Mẫu", "Huynh Đệ"],
-  legacy: ["Phụ Mẫu", "Tử Tức", "Nô Bộc", "Điền Trạch"],
+  "career-family": ["Mệnh", "Quan Lộc", "Tài Bạch", "Phu Thê", "Tử Nữ", "Phụ Mẫu", "Huynh Đệ"],
+  legacy: ["Phụ Mẫu", "Tử Nữ", "Nô Bộc", "Điền Trạch"],
 };
 
 export interface PalaceSnapshot {
