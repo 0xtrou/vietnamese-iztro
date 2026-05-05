@@ -97,7 +97,7 @@ export function ChartScreen({ astrolabe, input, onPalaceClick, onOverview, onBac
               color: "#FFF8EE", background: "var(--accent)", border: "1px solid var(--accent)",
               padding: "6px 10px", cursor: "pointer",
             }}
-          >Luận giải chung</button>
+          >Luận giải</button>
         }
       />
 

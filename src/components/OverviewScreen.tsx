@@ -103,11 +103,22 @@ export function OverviewScreen({
       >
         {/* Left column — content */}
         <div style={{ minWidth: 0 }}>
-          <div style={{ marginBottom: 18 }}>
+          <div
+            style={{
+              padding: "16px 20px",
+              background: "var(--paper-deep)",
+              border: "1px solid var(--rule)",
+              borderRadius: 12,
+              marginBottom: 18,
+            }}
+          >
             <div className="label-eyebrow" style={{ marginBottom: 6 }}>
               Luận giải chung · {period.label}
             </div>
-            <h1 className="h2-screen" style={{ fontFamily: "var(--serif)" }}>
+            <h1
+              className="h2-screen"
+              style={{ fontFamily: "var(--serif)", margin: 0 }}
+            >
               Bốn khía cạnh —{" "}
               <span style={{ color: "var(--accent)" }}>
                 {index?.layerFrameByCombo.get(`${frame}|${layer}`)?.vi_label ?? layer}
@@ -809,7 +820,7 @@ function DomainPhase2({
             className="btn btn-accent"
             style={{ padding: "6px 14px", fontSize: 12 }}
           >
-            Luận giải khía cạnh
+            Luận giải
           </button>
         )}
         {(done || error) && (

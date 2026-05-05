@@ -72,3 +72,35 @@ export async function deleteCachedText(
     .eq("cache_key", cacheKey)
     .eq("chart_id", chartId);
 }
+
+/**
+ * Fallback cache lookup — match by params (any prompt_version). Latest entry.
+ * Dùng khi rate-limit/budget fail + cache hit cho current prompt_version miss
+ * → vẫn fallback hiển nội dung cũ (header X-Cache: HIT-OUTDATED).
+ */
+export async function getCachedTextByParams(opts: {
+  chartId: string;
+  scope: string;
+  frame?: string;
+  layer?: string;
+  branch?: string;
+  domain?: string;
+  periodKey?: string;
+}): Promise<CacheLookupResult & { promptVersion?: string }> {
+  let q = adminClient()
+    .from("llm_cache")
+    .select("text, prompt_version")
+    .eq("chart_id", opts.chartId)
+    .eq("scope", opts.scope);
+  if (opts.frame !== undefined) q = q.eq("frame", opts.frame);
+  if (opts.layer !== undefined) q = q.eq("layer", opts.layer);
+  if (opts.branch !== undefined) q = q.eq("branch", opts.branch);
+  if (opts.domain !== undefined) q = q.eq("domain", opts.domain);
+  if (opts.periodKey !== undefined) q = q.eq("period_key", opts.periodKey);
+  const { data } = await q
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (!data) return { hit: false };
+  return { hit: true, text: data.text, promptVersion: data.prompt_version };
+}

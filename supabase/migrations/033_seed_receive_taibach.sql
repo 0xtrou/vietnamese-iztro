@@ -139,7 +139,7 @@ $p$**Phi Kỵ nhập Tài Bạch ← Phúc Đức** — Phúc Đức thiên can 
 
 **Cách đắc khí**: Tài Bạch nhận kỵ từ Phúc Đức, dòng tài có chiều sâu của câu hỏi gốc — chủ thể không lướt qua chủ đề "tiền có ý nghĩa gì với linh hồn này". Vai người làm việc với câu chuyện tài xuyên kiếp, dụng tài thành lực chữa nghiệp gốc của dòng họ; bền với một con đường kiếm có ý nghĩa, không nhảy hệ vì lợi trước mắt, vì khí gốc đã neo vào bài học buông sâu.
 
-**Cách lệch hướng**: Kỵ khí từ Phúc Đức đè tài cung hóa thành tội lỗi với tiền — phòng vệ kiểu nghĩ tiền là dơ, neo bản thể vào niềm tin "có tiền là mất phước". Chủ thể đào mãi cảm giác không xứng đáng có vật chất, đồng nhất tự ngã với khuôn khan hiếm tâm linh hóa; chấn thương về abundance nén kín trong tâm thức tài, càng đào càng sâu, tiền đến cũng không nhận đủ.
+**Cách lệch hướng**: Kỵ khí từ Phúc Đức đè tài cung hóa thành tội lỗi với tiền — phòng vệ kiểu nghĩ tiền là dơ, neo bản thể vào niềm tin "có tiền là mất phước". Chủ thể đào mãi cảm giác không xứng đáng có vật chất, đồng nhất tự ngã với khuôn khan hiếm tâm linh hóa; chấn thương về sự dồi dào nén kín trong tâm thức tài, càng đào càng sâu, tiền đến cũng không nhận đủ.
 
 **Tự xét**: kỵ khí từ phước nền đeo dòng tài — chủ thể đang chữa nghiệp tiền-phước, hay đang ở lại với cảm giác không xứng đáng để khỏi nhận? Đường ra khỏi vòng tội-lỗi-với-tiền còn thấy được không?$p$),
 
@@ -217,7 +217,7 @@ $p$**Phi Khoa nhập Tài Bạch ← Quan Lộc** — Quan Lộc thiên can hóa
 
 **Cách đắc khí**: Tài Bạch nhận khoa từ Quan Lộc, dòng tài có thanh sự nghiệp — chủ thể được trả công vì danh đã có, vì cách làm có thẩm mỹ trong vai. Tâm thức tài có chất tinh tế: tài đến qua thanh danh nghề, vai người làm có tiếng đi cùng có giá; tin cậy thầm lặng vì khách-đối tác cảm được phẩm trước cả khi bàn tiền, dòng tài hiển nhẹ qua dấu của tên đã sạch.
 
-**Cách lệch hướng**: Khoa khí từ Quan Lộc tô tài cung quá kỹ, hóa thành kiếm tiền vì giữ thanh danh — phòng vệ kiểu "phải nhận giá xứng tên", neo tự ngã vào việc tài phải tương xứng với hình ảnh nghề. Chủ thể từ chối những công việc tốt vì sợ giảm danh, đồng nhất với mức công đã được thị trường định; chấn thương về xứng đáng nén dưới lớp giá-bằng-danh, dòng chảy theo nhịp giữ tên.
+**Cách lệch hướng**: Khoa khí từ Quan Lộc tô tài cung quá kỹ, hóa thành kiếm tiền vì giữ thanh danh — phòng vệ kiểu "phải nhận giá xứng tên", neo tự ngã vào việc tài phải tương xứng với hình ảnh nghề. Chủ thể từ chối những công việc tốt vì sợ giảm danh, đồng nhất với mức công đã được vùng nghề định; chấn thương về xứng đáng nén dưới lớp giá-bằng-danh, dòng chảy theo nhịp giữ tên.
 
 **Tự xét**: khoa khí từ vai trò tô danh tài — chủ thể đang có phẩm nghề thật, hay đang để danh giữ giá tiền? Cốt cách dụng tiền có còn nguyên khi danh chưa có?$p$),
 
@@ -283,7 +283,7 @@ $p$**Phi Kỵ nhập Tài Bạch ← Nô Bộc** — Nô Bộc thiên can hóa t
 ($p$Tài Bạch$p$, $p$Thiên Di$p$, $p$loc$p$,
 $p$**Phi Lộc nhập Tài Bạch ← Thiên Di** — Thiên Di thiên can hóa tinh diệu chủ Lộc, lộc khí từ vùng dịch chuyển đáp xuống tài cung. Dòng chảy từ di chuyển, du lịch, môi trường ngoài, người lạ rót vào dòng tài — tiền tới qua kênh ra ngoài vùng quen, tài cung thấm khí của những bối cảnh không cố định.
 
-**Cách đắc khí**: Tài Bạch nhận lộc từ Thiên Di, dòng tài có nền mở — tiền đến qua đi xa, qua thị trường ngoài, qua người không thuộc vòng quen. Tâm thức tài có chất linh hoạt: chủ thể tin tài đến qua khả năng dịch chuyển, vai người dụng tài qua bối cảnh đa dạng, tin cậy thầm lặng vào việc đặt mình ở những nơi mới; lộc về qua chiều mở rộng, vốn dày dần qua từng lần ra khỏi vùng quen.
+**Cách đắc khí**: Tài Bạch nhận lộc từ Thiên Di, dòng tài có nền mở — tiền đến qua đi xa, qua vùng giao dịch ngoài, qua người không thuộc vòng quen. Tâm thức tài có chất linh hoạt: chủ thể tin tài đến qua khả năng dịch chuyển, vai người dụng tài qua bối cảnh đa dạng, tin cậy thầm lặng vào việc đặt mình ở những nơi mới; lộc về qua chiều mở rộng, vốn dày dần qua từng lần ra khỏi vùng quen.
 
 **Cách lệch hướng**: Lộc khí từ Thiên Di thấm quá đầy vào tài, hóa thành dòng tài chỉ chảy khi đi — phòng vệ kiểu "ở yên thì hết tiền", neo bản thể vào việc liên tục dịch chuyển. Chủ thể không tích được vì luôn phải đi để có dòng, đồng nhất khả năng kiếm với khả năng thay đổi địa điểm; tài chao theo lịch trình, đầu tư bản năng vào di chuyển thay vì xây kênh ổn định.
 
@@ -291,9 +291,9 @@ $p$**Phi Lộc nhập Tài Bạch ← Thiên Di** — Thiên Di thiên can hóa 
 
 -- 7.2 Phi Quyền nhập Tài Bạch ← Thiên Di
 ($p$Tài Bạch$p$, $p$Thiên Di$p$, $p$quyen$p$,
-$p$**Phi Quyền nhập Tài Bạch ← Thiên Di** — Thiên Di thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng dịch chuyển đáp xuống tài cung. Sức nắm từ môi trường ngoài, người lạ, các bối cảnh xa quen nén vào dòng tài — tâm thức tài được dựng khung bởi logic của thị trường mở, tài cung vận hành theo lực chiếm lĩnh không gian.
+$p$**Phi Quyền nhập Tài Bạch ← Thiên Di** — Thiên Di thiên can hóa tinh diệu chủ Quyền, quyền khí từ vùng dịch chuyển đáp xuống tài cung. Sức nắm từ môi trường ngoài, người lạ, các bối cảnh xa quen nén vào dòng tài — tâm thức tài được dựng khung bởi logic của vùng giao dịch mở, tài cung vận hành theo lực chiếm lĩnh không gian.
 
-**Cách đắc khí**: Tài Bạch nhận quyền từ Thiên Di, dòng tài có cấu trúc mở rộng — chủ thể đặt được khung kiếm tiền qua nhiều bối cảnh, biết dụng môi trường ngoài làm đòn bẩy. Vai người làm chủ tài qua khả năng dịch chuyển, có lực đàm phán xuyên vùng; tâm thức tài có cốt: tài là kết quả của khả năng đặt mình đúng thị trường, đo cân bằng qua tỷ giá địa-bối cảnh, dụng sự mở thành lực điều phối tài.
+**Cách đắc khí**: Tài Bạch nhận quyền từ Thiên Di, dòng tài có cấu trúc mở rộng — chủ thể đặt được khung kiếm tiền qua nhiều bối cảnh, biết dụng môi trường ngoài làm đòn bẩy. Vai người làm chủ tài qua khả năng dịch chuyển, có lực đàm phán xuyên vùng; tâm thức tài có cốt: tài là kết quả của khả năng đặt mình đúng vùng giao dịch, đo cân bằng qua tỷ giá địa-bối cảnh, dụng sự mở thành lực điều phối tài.
 
 **Cách lệch hướng**: Quyền khí từ Thiên Di siết tài cung quá tay, hóa thành ép mình vào nhịp di chuyển — phòng vệ kiểu "phải đi mới được kiếm", neo cái tôi vào việc liên tục mở rộng. Chủ thể vòng lặp lên kế hoạch chuyến-không-yên, cứng với mọi cơ hội tại chỗ; chấn thương về đứng yên nén dưới lớp lịch trình bay, dòng tài bị quy định bởi tốc độ chiếm lĩnh không gian.
 
@@ -313,11 +313,11 @@ $p$**Phi Khoa nhập Tài Bạch ← Thiên Di** — Thiên Di thiên can hóa t
 ($p$Tài Bạch$p$, $p$Thiên Di$p$, $p$ki$p$,
 $p$**Phi Kỵ nhập Tài Bạch ← Thiên Di** — Thiên Di thiên can hóa tinh diệu chủ Kỵ, kỵ khí từ vùng dịch chuyển đáp xuống tài cung. Trọng lượng cảm xúc từ môi trường ngoài, người lạ, các bối cảnh xa quen neo vào dòng tài — tài cung mang dây nặng từ vùng dịch chuyển, câu chuyện tài bám chặt vào câu chuyện ra ngoài vùng an toàn.
 
-**Cách đắc khí**: Tài Bạch nhận kỵ từ Thiên Di, dòng tài có chiều sâu của việc đặt mình ở nơi xa lạ — chủ thể không lướt qua chủ đề tiền-môi trường, ở lại lâu với câu hỏi "kiếm tiền ở đây có thật là chỗ của mình". Vai người dụng tài qua sự kiên trì với một thị trường ngoài, bền với một hệ tiền tệ hoặc một cộng đồng xa; bài học buông sâu nằm trong việc gọi tên đúng nơi nuôi mình.
+**Cách đắc khí**: Tài Bạch nhận kỵ từ Thiên Di, dòng tài có chiều sâu của việc đặt mình ở nơi xa lạ — chủ thể không lướt qua chủ đề tiền-môi trường, ở lại lâu với câu hỏi "kiếm tiền ở đây có thật là chỗ của mình". Vai người dụng tài qua sự kiên trì với một vùng giao dịch ngoài, bền với một hệ tiền tệ hoặc một cộng đồng xa; bài học buông sâu nằm trong việc gọi tên đúng nơi nuôi mình.
 
-**Cách lệch hướng**: Kỵ khí từ Thiên Di đè tài cung hóa thành ám về biến động ngoại cảnh — phòng vệ kiểu lo thị trường thay đổi, neo bản thể vào nỗi sợ "ra ngoài thì mất tiền". Chủ thể vòng lặp đọc tin tức-không-yên, đồng nhất tự ngã với cảm giác bấp bênh khi rời vùng quen; chấn thương về an toàn nén kín trong việc né các bối cảnh mới, dòng tài hẹp dần.
+**Cách lệch hướng**: Kỵ khí từ Thiên Di đè tài cung hóa thành ám về biến động ngoại cảnh — phòng vệ kiểu lo bối cảnh thay đổi, neo bản thể vào nỗi sợ "ra ngoài thì mất tiền". Chủ thể vòng lặp đọc tin tức-không-yên, đồng nhất tự ngã với cảm giác bấp bênh khi rời vùng quen; chấn thương về an toàn nén kín trong việc né các bối cảnh mới, dòng tài hẹp dần.
 
-**Tự xét**: kỵ khí từ vùng dịch chuyển đeo dòng tài — chủ thể đang đào sâu một thị trường có ý thức, hay đang ở lại với nỗi sợ ngoại cảnh? Đường ra khỏi vòng lo biến động còn thấy không?$p$),
+**Tự xét**: kỵ khí từ vùng dịch chuyển đeo dòng tài — chủ thể đang đào sâu một vùng giao dịch có ý thức, hay đang ở lại với nỗi sợ ngoại cảnh? Đường ra khỏi vòng lo biến động còn thấy không?$p$),
 
 -- =====================================================================
 -- 8. Tài Bạch ← Tật Ách
@@ -481,7 +481,7 @@ $p$**Phi Khoa nhập Tài Bạch ← Phu Thê** — Phu Thê thiên can hóa tin
 
 **Cách đắc khí**: Tài Bạch nhận khoa từ Phu Thê, dòng tài có thanh đôi — chủ thể được trả công cao hơn vì có bạn đời làm nền danh, vì hợp tác đôi mang phẩm sạch trong mắt người. Tâm thức tài có chất tinh tế: tài đến qua thanh danh cặp đôi, vai người dụng tiền có gốc cộng hưởng; tin cậy thầm lặng vì người khác cảm được phẩm của hai người cùng đứng, danh tài hiển nhẹ qua dấu của sự đồng hành có thẩm mỹ.
 
-**Cách lệch hướng**: Khoa khí từ Phu Thê tô tài cung quá kỹ, hóa thành kiếm tiền vì giữ vẻ "cặp đôi thành công" — phòng vệ kiểu power couple, neo tự ngã vào hình ảnh đôi sang. Chủ thể đo dòng tài qua việc cặp được nhắc đến thế nào, đồng nhất với danh đôi; chấn thương về xứng đáng nén dưới lớp brand quan hệ, dòng chảy theo nhịp duy trì hình ảnh cặp đôi xứng tầm.
+**Cách lệch hướng**: Khoa khí từ Phu Thê tô tài cung quá kỹ, hóa thành kiếm tiền vì giữ vẻ "cặp đôi thành công" — phòng vệ kiểu cặp đôi quyền danh, neo tự ngã vào hình ảnh đôi sang. Chủ thể đo dòng tài qua việc cặp được nhắc đến thế nào, đồng nhất với danh đôi; chấn thương về xứng đáng nén dưới lớp danh hiệu quan hệ, dòng chảy theo nhịp duy trì hình ảnh cặp đôi xứng tầm.
 
 **Tự xét**: khoa khí từ vùng thân mật tô danh tài — chủ thể đang có phẩm thật trong cộng hưởng, hay đang dùng bạn đời làm vốn cho dòng? Cốt cách dụng tiền có còn nguyên khi không có vai cặp?$p$),
 
@@ -523,7 +523,7 @@ $p$**Phi Quyền nhập Tài Bạch ← Huynh Đệ** — Huynh Đệ thiên can
 ($p$Tài Bạch$p$, $p$Huynh Đệ$p$, $p$khoa$p$,
 $p$**Phi Khoa nhập Tài Bạch ← Huynh Đệ** — Huynh Đệ thiên can hóa tinh diệu chủ Khoa, khoa khí từ vùng đồng đẳng gốc đáp xuống tài cung. Sự hiển lộ từ anh chị em ruột, bạn cốt, đồng đẳng cùng tầng tỏa lên dòng tài — tiền tới qua tên người ngang vai làm chứng, tài cung mang lớp danh sạch nhờ vòng trong nhắc đến.
 
-**Cách đắc khí**: Tài Bạch nhận khoa từ Huynh Đệ, dòng tài có thanh tình nghĩa — chủ thể được trả công vì có anh em ngang tầm cùng đứng, vì bạn cốt đã làm việc cùng nói thay năng lực. Tâm thức tài có chất tinh tế: tài đến qua referral từ vòng trong sạch, vai người dụng tiền có gốc đồng đẳng đáng tin; tin cậy thầm lặng vì người khác cảm được phẩm qua chính những người ngang vai đã chọn ở cạnh, danh tài hiển nhẹ qua chứng của vòng cốt.
+**Cách đắc khí**: Tài Bạch nhận khoa từ Huynh Đệ, dòng tài có thanh tình nghĩa — chủ thể được trả công vì có anh em ngang tầm cùng đứng, vì bạn cốt đã làm việc cùng nói thay năng lực. Tâm thức tài có chất tinh tế: tài đến qua lời giới thiệu từ vòng trong sạch, vai người dụng tiền có gốc đồng đẳng đáng tin; tin cậy thầm lặng vì người khác cảm được phẩm qua chính những người ngang vai đã chọn ở cạnh, danh tài hiển nhẹ qua chứng của vòng cốt.
 
 **Cách lệch hướng**: Khoa khí từ Huynh Đệ tô tài cung quá kỹ, hóa thành kiếm tiền vì giữ thanh trong vòng tình — phòng vệ kiểu "phải để anh em không thấy mình kém", neo tự ngã vào việc người ngang tầm công nhận. Chủ thể đo dòng tài qua việc bạn cốt nói gì về mức thu nhập của mình, đồng nhất với danh trong nhóm; chấn thương về so bì với anh em nén dưới lớp giữ thể diện trong vòng cốt.
 

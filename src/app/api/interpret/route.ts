@@ -25,7 +25,7 @@ import { buildDomainKnowledgePack } from "@/lib/interpretation/domain-pack";
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import { createClient } from "@/lib/supabase/server";
 import { loadConfig } from "@/lib/server/config";
-import { getCachedText, saveCachedText, deleteCachedText } from "@/lib/server/llm-cache-db";
+import { getCachedText, getCachedTextByParams, saveCachedText, deleteCachedText } from "@/lib/server/llm-cache-db";
 import { checkAndConsumeQuota, releaseInFlight } from "@/lib/server/llm-quota";
 import { checkAndConsumeBudget } from "@/lib/server/llm-budget";
 import { logRequest } from "@/lib/server/llm-audit";
@@ -176,7 +176,7 @@ export async function POST(req: NextRequest) {
       }
     }
     if (blockedReason) {
-      // Quota fail. Nếu có cache cũ → fallback (force regen bị từ chối, vẫn replay cache).
+      // Quota fail. Nếu có cache cho version hiện tại → fallback.
       if (cached.hit && cached.text) {
         await logRequest({
           userId: user.id, chartId, cacheKey, cached: true,
@@ -188,6 +188,31 @@ export async function POST(req: NextRequest) {
             "Content-Type": "text/event-stream; charset=utf-8",
             "Cache-Control": "no-cache, no-transform",
             "X-Cache": "HIT-RATELIMITED",
+          },
+        });
+      }
+      // Fallback any-version: tìm cache cho cùng (chart, scope, frame, layer, branch, domain, period)
+      // bất kỳ prompt_version nào (entry mới nhất). Tránh 429 khi user vừa bump version.
+      const fallback = await getCachedTextByParams({
+        chartId,
+        scope: params.scope,
+        frame: params.frame,
+        layer: params.layer,
+        branch: params.branch,
+        domain: params.domain,
+        periodKey: `${params.periodKind}:${period.label}`,
+      });
+      if (fallback.hit && fallback.text) {
+        await logRequest({
+          userId: user.id, chartId, cacheKey, cached: true,
+          scope: params.scope, layer: params.layer, frame: params.frame,
+          durationMs: Date.now() - startedAt,
+        });
+        return new Response(replayAsStream(fallback.text), {
+          headers: {
+            "Content-Type": "text/event-stream; charset=utf-8",
+            "Cache-Control": "no-cache, no-transform",
+            "X-Cache": `HIT-OUTDATED-${fallback.promptVersion ?? "any"}`,
           },
         });
       }
@@ -205,13 +230,30 @@ export async function POST(req: NextRequest) {
   const budget = await checkAndConsumeBudget(config);
   if (!budget.allowed) {
     if (quotaConsumed) await releaseInFlight(user.id);
-    // Cũng fallback cache nếu có
     if (cached.hit && cached.text) {
       return new Response(replayAsStream(cached.text), {
         headers: {
           "Content-Type": "text/event-stream; charset=utf-8",
           "Cache-Control": "no-cache, no-transform",
           "X-Cache": "HIT-BUDGETLIMITED",
+        },
+      });
+    }
+    const fallback = await getCachedTextByParams({
+      chartId,
+      scope: params.scope,
+      frame: params.frame,
+      layer: params.layer,
+      branch: params.branch,
+      domain: params.domain,
+      periodKey: `${params.periodKind}:${period.label}`,
+    });
+    if (fallback.hit && fallback.text) {
+      return new Response(replayAsStream(fallback.text), {
+        headers: {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "Cache-Control": "no-cache, no-transform",
+          "X-Cache": `HIT-OUTDATED-${fallback.promptVersion ?? "any"}`,
         },
       });
     }
