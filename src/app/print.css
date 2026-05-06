@@ -104,14 +104,48 @@
   font-size: 0.92em;
 }
 
-/* Page break helpers */
+/* Page break helpers — major section breaks */
 .print-page-break {
   break-before: page;
   page-break-before: always;
+  /* Heading ngay sau page break không bị ép xuống cuối trang */
+  break-after: avoid-page;
+}
+.print-page-break > h1,
+.print-page-break > h2 {
+  break-before: avoid-page;
 }
 .print-no-break {
   break-inside: avoid;
   page-break-inside: avoid;
+}
+
+/* Screen-only — hiện ranh giới trang để user thấy section nào sẽ ở trang riêng.
+   Khi in: hidden (do @media print). */
+@media screen {
+  .print-page .print-page-break {
+    position: relative;
+    margin-top: 28mm;
+    padding-top: 14mm;
+    border-top: 1px dashed #C8B996;
+  }
+  .print-page .print-page-break::before {
+    content: "—— Trang mới ——";
+    position: absolute;
+    top: -10mm;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9pt;
+    color: #5A554F;
+    background: #fffef9;
+    padding: 0 1em;
+    letter-spacing: 0.4em;
+    font-style: italic;
+  }
+  /* Cover page có break-after ngầm, không cần ranh giới ở trên */
+  .print-page > .print-cover + * {
+    /* Section ngay sau cover vẫn có ranh giới như bình thường */
+  }
 }
 
 /* Cover page */
@@ -214,9 +248,10 @@
   margin-bottom: 0.4em;
 }
 
-/* Per-palace deep dive */
+/* Per-palace deep dive — section dài, không avoid break-inside.
+   Mỗi cung start trang mới qua .print-page-break, content có thể flow
+   sang trang tiếp theo nếu cần. */
 .print-palace-section {
-  break-inside: avoid;
   margin-bottom: 2em;
 }
 
