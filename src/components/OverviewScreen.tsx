@@ -146,7 +146,7 @@ export function OverviewScreen({
                 textAlign: "center",
               }}
             >
-              Đang tải kiến thức Tử Vi…
+              Đang chuẩn bị kiến thức Tử Vi…
             </div>
           )}
           {knowledgeStatus === "error" && (
@@ -159,7 +159,7 @@ export function OverviewScreen({
                 fontSize: 13,
               }}
             >
-              Không tải được kiến thức: {knowledgeError ?? "lỗi"}
+              Chưa đọc được dữ liệu Tử Vi: {knowledgeError ?? "lỗi"}
             </div>
           )}
 
@@ -691,8 +691,8 @@ function DomainPhase2({
             textAlign: "center",
           }}
         >
-          Bấm &quot;Luận giải khía cạnh&quot; để LLM phân tích bức tranh đan xen
-          giữa các cung trong khía cạnh này.
+          Bạn có thể bấm &quot;Luận giải khía cạnh&quot; để xem phân tích bức
+          tranh đan xen giữa các cung trong khía cạnh này.
         </div>
       ) : error ? (
         <div
@@ -1005,8 +1005,8 @@ function ChartFrameSynthesis({
             textAlign: "center",
           }}
         >
-          Bấm &quot;Luận giải khung&quot; để LLM phân tích cốt khung lá số
-          (Mệnh × Cục × Thân × Mệnh chủ × Thân chủ).
+          Bạn có thể bấm &quot;Luận giải khung&quot; để xem phân tích cốt khung
+          lá số (Mệnh × Cục × Thân × Mệnh chủ × Thân chủ).
         </div>
       ) : error ? (
         <div

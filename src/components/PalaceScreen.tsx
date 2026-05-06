@@ -83,7 +83,7 @@ export function PalaceScreen({
                 fontSize: 13,
               }}
             >
-              Không tải được dữ liệu kiến thức: {knowledgeError ?? "lỗi không xác định"}.
+              Chưa đọc được dữ liệu Tử Vi: {knowledgeError ?? "lỗi không xác định"}.
             </div>
           )}
           {knowledgeStatus === "ready" && pack && (
@@ -139,7 +139,7 @@ function SkeletonCircuit() {
         textAlign: "center",
       }}
     >
-      Đang tải kiến thức Tử Vi…
+      Đang chuẩn bị kiến thức Tử Vi…
     </div>
   );
 }
