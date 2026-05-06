@@ -91,6 +91,10 @@ async function loadFontVFS(pdfMake: PdfMakeModule): Promise<void> {
 /**
  * Lazy-load pdfmake + register fonts. Cache the configured pdfMake instance.
  * Calling repeatedly is cheap.
+ *
+ * NOTE: dynamic `import("pdfmake/build/pdfmake")` returns a frozen ES module
+ * namespace; we cannot `mod.fonts = ...` on it. The actual mutable pdfmake
+ * object lives at `.default` (UMD interop). Resolve it explicitly.
  */
 export async function getPdfMake(): Promise<PdfMakeModule> {
   if (typeof window === "undefined") {
@@ -98,9 +102,10 @@ export async function getPdfMake(): Promise<PdfMakeModule> {
   }
   if (!configuredPdfMakePromise) {
     configuredPdfMakePromise = (async () => {
-      const mod = (await import("pdfmake/build/pdfmake")) as unknown as PdfMakeModule;
-      await loadFontVFS(mod);
-      return mod;
+      const ns = (await import("pdfmake/build/pdfmake")) as Record<string, unknown>;
+      const pdfMake = ((ns.default as unknown) ?? ns) as PdfMakeModule;
+      await loadFontVFS(pdfMake);
+      return pdfMake;
     })();
   }
   return configuredPdfMakePromise;
