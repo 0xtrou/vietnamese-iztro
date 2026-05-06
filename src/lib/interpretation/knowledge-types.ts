@@ -9,7 +9,26 @@ export type MutagenKey = "loc" | "quyen" | "khoa" | "ki";
 // Legacy "loi" và "han" đã được consolidate (Lợi → Đắc, Hạn → Hãm).
 export type BrightnessKey = "mieu" | "vuong" | "dac" | "binh" | "ham";
 
-export interface StarRow {
+/**
+ * Migration 041 — Việt phái tracking fields. Optional (present after schema
+ * migrate). Used cho citation tracking khi re-author content theo phái nguồn.
+ *
+ *   phai_authority   — phái nguồn của content
+ *                      (vd. "thai_thu_lang" | "thien_luong" | "nguyen_phat_loc"
+ *                       | "bac_phai" | "hybrid")
+ *   viet_source      — sách / tài liệu nguồn cụ thể
+ *   citation         — câu trích / phú điển (jsonb — multiple sources possible)
+ *   last_authored_at — timestamp lần cuối content được rewrite (ISO string)
+ *   authored_by      — marker ai author (vd. "claude-code-agent-c1" | "manual")
+ */
+export interface PhaiTrackingFields {
+  phai_authority?: string | null;
+  viet_source?: string | null;
+  last_authored_at?: string | null;
+  authored_by?: string | null;
+}
+
+export interface StarRow extends PhaiTrackingFields {
   name: string;
   category: StarCategory;
   ngu_hanh: string | null;
@@ -19,6 +38,8 @@ export interface StarRow {
   shadow_side: string | null;
   brightness_notes: Record<string, string>;
   partners: string[];
+  /** JSONB: array of cited sources hoặc structured citation object. */
+  citation?: unknown;
 }
 
 export interface PalaceDimension {
@@ -26,7 +47,7 @@ export interface PalaceDimension {
   note: string;
 }
 
-export interface PalaceRow {
+export interface PalaceRow extends PhaiTrackingFields {
   name: string;
   essence: string;
   domain: string;
@@ -46,7 +67,7 @@ export interface MutagenRow {
   shadow_side: string | null;
 }
 
-export interface BrightnessRow {
+export interface BrightnessRow extends Pick<PhaiTrackingFields, "phai_authority" | "viet_source"> {
   key: BrightnessKey;
   vi_label: string;
   energy_level: number;
@@ -76,14 +97,14 @@ export interface PalaceMutagenRow {
 }
 
 /** Directed phi hóa: source × target × mutagen — 576 rows mỗi bảng. */
-export interface PhiHoaEmitRow {
+export interface PhiHoaEmitRow extends PhaiTrackingFields {
   source_palace: string;
   target_palace: string;
   mutagen_key: MutagenKey;
   meaning: string;
 }
 
-export interface PhiHoaReceiveRow {
+export interface PhiHoaReceiveRow extends PhaiTrackingFields {
   target_palace: string;
   source_palace: string;
   mutagen_key: MutagenKey;
