@@ -36,17 +36,44 @@ export interface Annotation {
 const MUTAGENS = new Set(["Lộc", "Quyền", "Khoa", "Kỵ"]);
 const BLOCKS = new Set(["Triệt", "Tuần"]);
 
+/**
+ * 5-level brightness scale (consolidated v1.2):
+ *   Miếu (M) > Vượng (V) > Đắc (Đ) > Bình (B) > Hãm (H)
+ * Legacy 7-level inputs được normalize về 5 cấp:
+ *   Lợi → Đắc; Bất / Hạ địa / Hạn → Hãm.
+ */
 export const BRIGHTNESS_FULL: Record<string, string> = {
   M: "Miếu",
   V: "Vượng",
   Đ: "Đắc",
   B: "Bình",
-  L: "Lợi",
   H: "Hãm",
-  Hạ: "Hạ địa",
-  Hạn: "Hãm",
-  Bất: "Bất đắc",
+  // Legacy aliases — normalize ngay khi parse
+  L: "Đắc",        // Lợi → Đắc (round up)
+  Lợi: "Đắc",
+  Bất: "Hãm",      // Bất đắc → Hãm
+  Hạ: "Hãm",       // Hạ địa → Hãm
+  Hạn: "Hãm",      // Hạn → Hãm
 };
+
+/** Normalize legacy 7-level brightness label về 5 cấp chuẩn. */
+export function normalizeBrightness(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const t = raw.trim();
+  // Map full Vietnamese names + abbreviations về 5 cấp
+  const map: Record<string, string> = {
+    "Miếu": "Miếu", M: "Miếu",
+    "Vượng": "Vượng", V: "Vượng",
+    "Đắc": "Đắc", Đ: "Đắc",
+    "Lợi": "Đắc", L: "Đắc",         // round up
+    "Bình": "Bình", B: "Bình",
+    "Hãm": "Hãm", H: "Hãm",
+    "Bất": "Hãm", "Bất đắc": "Hãm", // round down
+    "Hạ": "Hãm", "Hạ địa": "Hãm",
+    "Hạn": "Hãm",
+  };
+  return map[t] ?? t;
+}
 
 export const MUTAGEN_COLORS: Record<string, string> = {
   Lộc: "#3B6D11",

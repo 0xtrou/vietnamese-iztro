@@ -8,6 +8,7 @@
 ## Decisions chốt (v1.2)
 
 - **Register cổ điển + hiện đại 30/70** (NEW — v1.2): Hán-Việt **chỉ chiếm ~30%** — dành cho **tên sao**, **tên cách cục**, **tên cung**, **Tứ Hóa**, và **các thuật ngữ kỹ thuật không thể không dùng** (tọa thủ, tá thủ, tam phương tứ chính, đại hạn, lưu niên...). 70% còn lại là **tiếng Việt hiện đại** mô tả hành động, năng lượng, dynamic. Mục tiêu: đọc cảm thấy có cốt cách Tử Vi, nhưng không bí hiểm, không học giả hoá. Xem Section 3.1 để thấy cụ thể.
+- **Brightness — 5 cấp chuẩn** (NEW — v1.2): **Miếu (M) > Vượng (V) > Đắc (Đ) > Bình (B) > Hãm (H)**. Bỏ hệ 7 cấp cũ. Mapping: **Lợi → Đắc** (round up), **Bất / Hạ địa / Hạn → Hãm** (round down). Bảng `tuvi_brightness` migrate 7→5 rows; `brightness_notes` JSONB normalize. Code `normalizeBrightness()` ở `lib/interpretation/annotations.ts` xử lý legacy input từ iztro.
 - **Brightness — sáng / tối narrative** (NEW — v1.2): brightness state có 2 cách dùng:
   1. *Tên kỹ thuật ngắn* (Miếu/Vượng/Đắc/Bình/Lợi/Hãm/Hạn) — dùng trong annotation, bullet list, thẻ tóm tắt
   2. *Mô tả modern* — dùng trong văn xuôi: "rất sáng", "đủ sáng", "tối", "ám", "ở vị tối", "không đắc thời"
