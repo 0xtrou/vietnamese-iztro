@@ -4,24 +4,26 @@ import { useEffect } from "react";
 
 /**
  * Toolbar trên đầu print page (chỉ hiện trên screen, ẩn khi in).
- * Cung cấp button "In ngay (Cmd+P)" và "Đóng".
+ * Cung cấp button "Tạo PDF binary" (preferred) + "In native (Cmd+P)" (fallback)
+ * + "Đóng".
  */
 export function PrintToolbar({
   title,
   estimatedPages,
   onClose,
   cacheStatus,
+  onGeneratePDF,
+  pdfReady,
 }: {
   title: string;
   estimatedPages?: number;
   onClose?: () => void;
   cacheStatus?: { hit: number; total: number };
+  onGeneratePDF?: () => void;
+  pdfReady?: boolean;
 }) {
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key === "p") {
-        // Browser handles native — just don't block
-      }
       if (e.key === "Escape" && onClose) onClose();
     }
     window.addEventListener("keydown", onKey);
@@ -44,8 +46,13 @@ export function PrintToolbar({
         )}
       </div>
       <div style={{ display: "flex", gap: 8 }}>
-        <button onClick={() => window.print()}>
-          🖨 In · Cmd+P
+        {onGeneratePDF && (
+          <button onClick={onGeneratePDF} disabled={!pdfReady}>
+            📄 Tạo PDF binary
+          </button>
+        )}
+        <button className="secondary" onClick={() => window.print()}>
+          🖨 In native (Cmd+P)
         </button>
         {onClose && (
           <button className="secondary" onClick={onClose}>

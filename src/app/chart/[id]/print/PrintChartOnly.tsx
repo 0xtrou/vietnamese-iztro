@@ -1,22 +1,24 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { computeAstrolabe, resolvePeriod } from "@/lib/iztro-service";
 import type { ChartRow } from "@/lib/actions/chart";
 import { PrintToolbar } from "@/components/print/PrintToolbar";
 import { ChartView } from "@/components/chart/ChartView";
 import { PrintLegend } from "@/components/print/PrintLegend";
+import { PDFEmbedView } from "@/components/print/PDFEmbedView";
 
 export function PrintChartOnly({ chart }: { chart: ChartRow }) {
   const router = useRouter();
   const refYear = new Date().getFullYear();
   const astrolabe = useMemo(() => computeAstrolabe(chart.input), [chart.input]);
   const period = useMemo(() => resolvePeriod(astrolabe, "natal", new Date()), [astrolabe]);
+  const targetRef = useRef<HTMLDivElement>(null);
+  const [pdfTrigger, setPdfTrigger] = useState(0);
 
   useEffect(() => {
     document.body.classList.add("print-landscape");
-    // Force light theme cho print (CSS vars resolve light values)
     const html = document.documentElement;
     const prevClass = html.className;
     html.className = "theme-light";
@@ -26,14 +28,18 @@ export function PrintChartOnly({ chart }: { chart: ChartRow }) {
     };
   }, []);
 
+  const filename = `la-so-${chart.input.name.replace(/\s+/g, "-")}.pdf`;
+
   return (
     <>
       <PrintToolbar
         title={`Lá số ${chart.input.name} — In PDF`}
         estimatedPages={1}
         onClose={() => router.push(`/chart/${chart.id}`)}
+        onGeneratePDF={() => setPdfTrigger((v) => v + 1)}
+        pdfReady={true}
       />
-      <div className="print-page print-page-landscape">
+      <div ref={targetRef} className="print-page print-page-landscape">
         <ChartView
           astrolabe={astrolabe}
           input={chart.input}
@@ -50,6 +56,13 @@ export function PrintChartOnly({ chart }: { chart: ChartRow }) {
           <span>In: {new Date().toISOString().slice(0, 10)}</span>
         </div>
       </div>
+
+      <PDFEmbedView
+        targetRef={targetRef}
+        filename={filename}
+        orientation="landscape"
+        triggerKey={pdfTrigger}
+      />
     </>
   );
 }

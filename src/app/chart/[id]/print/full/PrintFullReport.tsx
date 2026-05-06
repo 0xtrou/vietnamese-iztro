@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   computeAstrolabe,
@@ -32,6 +32,7 @@ import { Markdown } from "@/components/Markdown";
 import { PrintLoadingOverlay } from "@/components/print/PrintLoadingOverlay";
 import { ChartView } from "@/components/chart/ChartView";
 import { PrintLegend } from "@/components/print/PrintLegend";
+import { PDFEmbedView } from "@/components/print/PDFEmbedView";
 
 const DOMAIN_ORDER: OverviewDomain[] = ["spiritual", "social", "career-family", "legacy"];
 
@@ -183,6 +184,8 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
   }>({ palaceSynth: {}, domainSynth: {}, chartFrame: null, decadalSynth: {}, yearlySynth: {} });
   const [cacheStatus, setCacheStatus] = useState({ done: false, hit: 0, total: 0 });
   const [probeItems, setProbeItems] = useState<{ label: string; status: "pending" | "hit" | "miss" }[]>([]);
+  const targetRef = useRef<HTMLDivElement>(null);
+  const [pdfTrigger, setPdfTrigger] = useState(0);
 
   useEffect(() => {
     if (!index || palacePacks.length === 0) return;
@@ -353,6 +356,14 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
         estimatedPages={estimatedPages}
         cacheStatus={cacheStatus.done ? { hit: cacheStatus.hit, total: cacheStatus.total } : undefined}
         onClose={() => router.push(`/chart/${chart.id}`)}
+        onGeneratePDF={() => setPdfTrigger((v) => v + 1)}
+        pdfReady={cacheStatus.done}
+      />
+      <PDFEmbedView
+        targetRef={targetRef}
+        filename={`la-so-${chart.input.name.replace(/\s+/g, "-")}-bao-cao-day-du.pdf`}
+        orientation="portrait"
+        triggerKey={pdfTrigger}
       />
       {/* In-doc status banner — chỉ hiện trên screen, ẩn khi in */}
       {cacheStatus.done && (
@@ -388,7 +399,7 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
           )}
         </div>
       )}
-      <div className="print-page">
+      <div ref={targetRef} className="print-page">
         <PrintCover input={chart.input} center={center} />
         <PrintForeword />
 
