@@ -68,135 +68,105 @@ export function PDFEmbedView({
     setStage("generating");
 
     try {
-      const { default: jsPDF } = await import("jspdf");
+      const [{ default: jsPDF }, { default: html2canvas }] = await Promise.all([
+        import("jspdf"),
+        import("html2canvas"),
+      ]);
 
-      const pageW = orientation === "landscape" ? 297 : 210;
-      const margin = 8;
-      const contentW = pageW - margin * 2;
+      // ── Viewport budget (game-style fixed dims) ──────────────────────────
+      // PDF page A4: 210 × 297mm portrait, 297 × 210mm landscape
+      // Margin: 8mm all sides → content 194 × 281mm (or 281 × 194mm)
+      // Source CSS px: chosen sao cho scale = 0.2425 mm/px (portrait) / 0.25 mm/px (landscape)
+      const ORIENTATION = orientation;
+      const PAGE_W = ORIENTATION === "landscape" ? 297 : 210;
+      const PAGE_H = ORIENTATION === "landscape" ? 210 : 297;
+      const MARGIN = 8;
+      const CONTENT_W = PAGE_W - MARGIN * 2;
+      const CONTENT_H = PAGE_H - MARGIN * 2;
+      const SOURCE_W_PX = ORIENTATION === "landscape" ? 1124 : 800;
+      const PX_TO_MM = CONTENT_W / SOURCE_W_PX;
+      const PAGE_SLICE_PX = Math.floor(CONTENT_H / PX_TO_MM); // CSS px per page row
 
       const pdf = new jsPDF({
         unit: "mm",
         format: "a4",
-        orientation,
+        orientation: ORIENTATION,
         compress: true,
-        putOnlyUsedFonts: true,
       });
 
-      // ── Load Vietnamese-supporting TTF font + register vào VFS ──
-      // jsPDF.html() autoPaging:"text" cần TTF embed (woff/woff2 không support).
-      // Roboto TTF self-host trong /public/fonts/ — Vietnamese subset đầy đủ.
-      setProgress({ done: 0, total: 100 });
-
-      async function fetchAsBase64(url: string): Promise<string> {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`Font fetch ${url} failed: ${res.status}`);
-        const buf = await res.arrayBuffer();
-        const bytes = new Uint8Array(buf);
-        let bin = "";
-        const CHUNK = 0x8000;
-        for (let i = 0; i < bytes.byteLength; i += CHUNK) {
-          bin += String.fromCharCode.apply(null, Array.from(bytes.subarray(i, i + CHUNK)));
-        }
-        return btoa(bin);
-      }
-
-      const [regular, bold] = await Promise.all([
-        fetchAsBase64("/fonts/Roboto-Regular-v2.ttf"),
-        fetchAsBase64("/fonts/Roboto-Bold-v2.ttf"),
-      ]);
-
-      pdf.addFileToVFS("Roboto-Regular.ttf", regular);
-      pdf.addFont("Roboto-Regular.ttf", "Roboto", "normal");
-      pdf.addFileToVFS("Roboto-Bold.ttf", bold);
-      pdf.addFont("Roboto-Bold.ttf", "Roboto", "bold");
-      pdf.setFont("Roboto", "normal");
-
-      // Wait for browser to load Roboto from CSS @font-face. document.fonts.ready
-      // resolves khi all loaded fonts done, NHƯNG layout có thể chưa reflow với Roboto.
-      // Explicit load + force reflow để CSS measurements khớp jsPDF Roboto VFS metrics.
-      if (typeof document !== "undefined" && document.fonts) {
-        await Promise.all([
-          document.fonts.load("400 9pt Roboto"),
-          document.fonts.load("700 9pt Roboto"),
-          document.fonts.load("400 14pt Roboto"),
-          document.fonts.load("700 14pt Roboto"),
-        ]);
-        await document.fonts.ready;
-        // Force layout reflow + paint với new font — getBoundingClientRect dùng
-        // measurements mới nhất.
-        targetRef.current.getBoundingClientRect();
-        await new Promise((r) => requestAnimationFrame(() => r(null)));
-        await new Promise((r) => requestAnimationFrame(() => r(null)));
-      }
-
-      // ── Pseudo progress ──
-      const startTime = Date.now();
-      const progressTimer = setInterval(() => {
-        const elapsed = Date.now() - startTime;
-        const fakePct = Math.min(95, Math.round((elapsed / 60000) * 95));
-        setProgress({ done: fakePct, total: 100 });
-      }, 300);
-
-      // Disable @media screen "paper sheet" presentation while jsPDF.html measures
-      // layout — nếu không, mỗi section bị ép 210mm × 297mm, lệch khỏi viewport
-      // 800px của targetRef → autoPaging chia loạn / text positioned offscreen.
+      // Disable @media screen "paper sheet" presentation while measuring
       targetRef.current.dataset.pdfRendering = "true";
 
-      // Pre-rasterize phức tạp layouts (chart-grid, legend) → <img> để autoPaging:"text"
-      // không phải xử lý CSS grid + positioning. Mỗi <img> được autoPaging treat như
-      // 1 block đơn giản, render đúng vị trí.
-      const rasterizedReplacements: { original: HTMLElement; placeholder: HTMLImageElement }[] = [];
-      const { default: html2canvas } = await import("html2canvas");
+      // Wait for fonts (Roboto) to load — html2canvas measures via getBoundingClientRect
+      // sau khi font loaded, layout reflow đúng width.
+      if (typeof document !== "undefined" && document.fonts) {
+        await document.fonts.ready;
+        await new Promise((r) => requestAnimationFrame(() => r(null)));
+      }
 
-      const complexElements = Array.from(
-        targetRef.current.querySelectorAll<HTMLElement>(".chart-grid")
-      );
-      for (const el of complexElements) {
-        const rect = el.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) continue;
-        const canvas = await html2canvas(el, {
-          scale: 2,
+      // ── Section-by-section render ──────────────────────────────────────────
+      // Mỗi direct child của targetRef = 1 logical section.
+      // Render từng section thành canvas riêng → nếu canvas tall hơn 1 page → slice.
+      const sections = Array.from(targetRef.current.children) as HTMLElement[];
+      const totalSections = sections.length;
+      setProgress({ done: 0, total: totalSections });
+
+      let isFirstPage = true;
+
+      for (let i = 0; i < sections.length; i++) {
+        const section = sections[i];
+        setProgress({ done: i, total: totalSections });
+
+        const canvas = await html2canvas(section, {
+          scale: 2,                 // 2x for sharpness (192 dpi equivalent)
           useCORS: true,
           logging: false,
-          backgroundColor: null,
+          backgroundColor: "#fffef9",
+          width: SOURCE_W_PX,
+          windowWidth: SOURCE_W_PX,
         });
-        const dataUrl = canvas.toDataURL("image/png");
-        const img = document.createElement("img");
-        img.src = dataUrl;
-        img.style.width = `${rect.width}px`;
-        img.style.height = `${rect.height}px`;
-        img.style.display = "block";
-        img.style.margin = "0 auto 4mm";
-        el.parentElement?.replaceChild(img, el);
-        rasterizedReplacements.push({ original: el, placeholder: img });
-      }
 
-      try {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        await (pdf.html as any)(targetRef.current, {
-          x: margin,
-          y: margin,
-          width: contentW,
-          windowWidth: orientation === "landscape" ? 1124 : 800,  // viewport budget = contentW(mm) / 0.25 mm/px
-          autoPaging: "text",
-          margin: [margin, margin, margin + 3, margin],
-          html2canvas: {
-            scale: 1,
-            useCORS: true,
-            logging: false,
-            letterRendering: true,
-          },
-        });
-      } finally {
-        clearInterval(progressTimer);
-        // Restore DOM — img placeholders → original chart-grid elements
-        for (const { original, placeholder } of rasterizedReplacements) {
-          placeholder.parentElement?.replaceChild(original, placeholder);
+        const sectionPxH = canvas.height / 2; // back to CSS px (canvas was 2x)
+        const sectionMM_H = sectionPxH * PX_TO_MM;
+
+        // Each section starts on a new page (clean separation)
+        if (!isFirstPage) pdf.addPage();
+        isFirstPage = false;
+
+        if (sectionMM_H <= CONTENT_H) {
+          // Section fits in 1 page
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+          pdf.addImage(dataUrl, "JPEG", MARGIN, MARGIN, CONTENT_W, sectionMM_H);
+        } else {
+          // Section needs slicing across multiple pages
+          let yPx = 0;
+          let pageIdx = 0;
+          while (yPx < canvas.height) {
+            if (pageIdx > 0) pdf.addPage();
+            pageIdx++;
+            const sliceHPx = Math.min(PAGE_SLICE_PX * 2, canvas.height - yPx); // canvas px (scale 2)
+            const sliceCanvas = document.createElement("canvas");
+            sliceCanvas.width = canvas.width;
+            sliceCanvas.height = sliceHPx;
+            const ctx = sliceCanvas.getContext("2d");
+            if (!ctx) break;
+            ctx.fillStyle = "#fffef9";
+            ctx.fillRect(0, 0, canvas.width, sliceHPx);
+            ctx.drawImage(
+              canvas,
+              0, yPx, canvas.width, sliceHPx,
+              0, 0, canvas.width, sliceHPx
+            );
+            const sliceMM = (sliceHPx / 2) * PX_TO_MM;
+            const dataUrl = sliceCanvas.toDataURL("image/jpeg", 0.85);
+            pdf.addImage(dataUrl, "JPEG", MARGIN, MARGIN, CONTENT_W, sliceMM);
+            yPx += sliceHPx;
+          }
         }
-        delete targetRef.current.dataset.pdfRendering;
       }
 
-      setProgress({ done: 100, total: 100 });
+      setProgress({ done: totalSections, total: totalSections });
+      delete targetRef.current.dataset.pdfRendering;
 
       const blob = pdf.output("blob");
       const url = URL.createObjectURL(blob);
@@ -204,6 +174,10 @@ export function PDFEmbedView({
       setStage("ready");
     } catch (e) {
       console.error("PDF generation failed:", e);
+      // Restore DOM marker if error
+      if (targetRef.current?.dataset.pdfRendering) {
+        delete targetRef.current.dataset.pdfRendering;
+      }
       setError((e as Error).message || "Unknown error");
       setStage("error");
     }
@@ -333,12 +307,12 @@ export function PDFEmbedView({
             <div style={{ fontSize: 12, color: "rgba(255,254,249,0.7)" }}>
               {stage === "waiting" && "Đang tải kiến thức + kiểm tra cache LLM…"}
               {stage === "generating" && progress.total > 0 && (
-                <>Trang {progress.done} / {progress.total} ({percent}%)</>
+                <>Section {progress.done} / {progress.total} ({percent}%)</>
               )}
             </div>
             {stage === "generating" && (
               <div style={{ fontSize: 11, color: "rgba(255,254,249,0.5)", maxWidth: 480, textAlign: "center", lineHeight: 1.55, marginTop: 8 }}>
-                Render từng section thành ảnh + đóng gói PDF. Vietnamese fonts giữ qua canvas.
+                Render từng section thành ảnh độc lập + đóng gói PDF. Viewport budget 800×1108px → A4 194×281mm.
               </div>
             )}
           </div>
