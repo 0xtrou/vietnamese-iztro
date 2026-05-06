@@ -572,7 +572,7 @@ export default function PalaceCircuit({ pack }: PalaceCircuitProps) {
             </Section>
           )}
           {pack.stars.adjective.length > 0 && (
-            <Section title={`Thần sát · tạp diệu (${pack.stars.adjective.length})`}>
+            <Section title={`Thần sát · sao lẻ (${pack.stars.adjective.length})`}>
               {pack.stars.adjective.map((s, i) => (
                 <CompactStarRow key={i} star={s} />
               ))}

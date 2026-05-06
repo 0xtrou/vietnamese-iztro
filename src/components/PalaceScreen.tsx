@@ -83,7 +83,7 @@ export function PalaceScreen({
                 fontSize: 13,
               }}
             >
-              Chưa đọc được dữ liệu Tử Vi: {knowledgeError ?? "lỗi không xác định"}.
+              Chưa đọc được dữ liệu Tử Vi: {knowledgeError ?? "không rõ nguyên nhân"}.
             </div>
           )}
           {knowledgeStatus === "ready" && pack && (
@@ -364,7 +364,7 @@ function SynthesisPanel({
             borderRadius: 8,
           }}
         >
-          Lỗi: {error}
+          Có sự cố: {error}
         </div>
       ) : (
         <article

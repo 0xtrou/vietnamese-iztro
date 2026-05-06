@@ -159,7 +159,7 @@ export function OverviewScreen({
                 fontSize: 13,
               }}
             >
-              Chưa đọc được dữ liệu Tử Vi: {knowledgeError ?? "lỗi"}
+              Chưa đọc được dữ liệu Tử Vi: {knowledgeError ?? "không rõ nguyên nhân"}
             </div>
           )}
 
@@ -704,7 +704,7 @@ function DomainPhase2({
             borderRadius: 8,
           }}
         >
-          Lỗi: {error}
+          Có sự cố: {error}
         </div>
       ) : (
         <div
@@ -1018,7 +1018,7 @@ function ChartFrameSynthesis({
             borderRadius: 8,
           }}
         >
-          Lỗi: {error}
+          Có sự cố: {error}
         </div>
       ) : (
         <div

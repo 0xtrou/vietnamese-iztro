@@ -613,7 +613,7 @@ function PeriodSynthesisCard({
           }}
         >
           Bạn có thể bấm để xem luận giải sâu chiều khí giai đoạn {label.toLowerCase()} —
-          Mệnh giai đoạn dịch về đâu, bốn Hóa phi tinh nhập xuống vùng đời sống nào,
+          Mệnh giai đoạn dịch về đâu, bốn Hóa phi tinh nhập về vùng đời sống nào,
           tương tác với Bản Mệnh ra sao.
         </div>
       ) : error ? (
