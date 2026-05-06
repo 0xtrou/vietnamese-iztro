@@ -150,13 +150,15 @@
 
 /* Cover page */
 .print-cover {
+  position: relative;       /* footer absolute neo theo cover, không phải viewport */
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: 200mm;
+  min-height: 240mm;        /* đủ chỗ cho meta + footer 20mm */
   text-align: center;
   break-after: page;
+  padding-bottom: 30mm;     /* không cho meta đè vào footer */
 }
 
 .print-cover .title {
