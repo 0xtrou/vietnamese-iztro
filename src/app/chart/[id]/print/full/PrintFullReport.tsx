@@ -333,8 +333,7 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
         <PrintCover input={chart.input} center={center} />
         <PrintForeword />
 
-        {/* Chart map full-fidelity — dùng cùng ChartView như trang lá số,
-            size="compact" để fit 1 trang A4 portrait */}
+        {/* Chart map — section riêng cho chart fit gọn 1 trang */}
         <section className="print-page-break">
           <h1>Lá số 12 cung</h1>
           <ChartView
@@ -345,6 +344,10 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
             refYear={new Date().getFullYear()}
             size="compact"
           />
+        </section>
+        {/* Legend section riêng — không lấn vào chart page */}
+        <section className="print-page-break">
+          <h1>Bảng chú giải</h1>
           <PrintLegend compact />
         </section>
 

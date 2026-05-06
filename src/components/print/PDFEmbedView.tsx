@@ -97,7 +97,9 @@ export function PDFEmbedView({
         compress: true,
       });
 
-      const SCALE = 2; // upscale for sharpness; section ~297mm = ~600mm @ 2x scale ≈ 2300px → safe
+      // Scale 1.2 + JPEG 0.75 = balance giữa sharpness và file size.
+      // Báo cáo dài (100+ trang) ưu tiên file size để PDF viewer không lag.
+      const SCALE = 1.2;
 
       for (let i = 0; i < sections.length; i++) {
         const section = sections[i];
@@ -109,12 +111,10 @@ export function PDFEmbedView({
           useCORS: true,
           logging: false,
           backgroundColor: "#fffef9",
-          // Force trở về screen-paint để CSS @media screen apply (bao gồm
-          // các rule ngũ hành color, mutagen color, v.v.)
-          windowWidth: section.offsetWidth || pageW * 3.78, // mm to px
+          windowWidth: section.offsetWidth || pageW * 3.78,
         });
 
-        const imgData = canvas.toDataURL("image/jpeg", 0.92);
+        const imgData = canvas.toDataURL("image/jpeg", 0.75);
 
         // Tính scale để fit width content area, có thể cao hơn 1 trang → split
         const imgWmm = contentW;
