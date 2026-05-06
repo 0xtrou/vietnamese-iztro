@@ -27,9 +27,9 @@ export default function TermsPage() {
               kết quả nào về tài chính, tình duyên, sức khoẻ, sự nghiệp.
             </p>
             <p>
-              Phép tính lá số dựa trên thư viện iztro (xác thực calendar math). Phần diễn giải do mô hình AI
-              (LLM) sinh ra theo prompt được thiết kế bởi tác giả — có thể chứa sai sót, mâu thuẫn, hoặc phong cách
-              không phù hợp với một số bạn.
+              Phép tính lá số dựa trên thư viện iztro (lịch pháp chính xác). Phần luận giải sâu do mô hình ngôn ngữ
+              sinh ra theo khung hướng dẫn do tác giả thiết kế — có thể chứa sai sót, mâu thuẫn, hoặc văn phong không
+              phù hợp với một số bạn đọc.
             </p>
           </Section>
 
@@ -37,7 +37,7 @@ export default function TermsPage() {
             <ul>
               <li><strong>Khám phá bản thân</strong>: dùng như công cụ phản chiếu để tự nhìn nhận, không phải lời tiên tri.</li>
               <li><strong>Học hỏi</strong>: tham khảo cấu trúc Tử Vi truyền thống + cách tiếp cận hiện đại.</li>
-              <li><strong>Chia sẻ</strong>: gửi link lá số cho bạn bè/người thân (chỉ chủ lá số xem được luận giải chi tiết).</li>
+              <li><strong>Chia sẻ</strong>: gửi đường dẫn lá số cho bạn bè / người thân (chỉ chủ lá số xem được luận giải chi tiết).</li>
             </ul>
             <p style={{ marginTop: 12 }}>
               Dịch vụ KHÔNG thay thế tư vấn y tế, tài chính, pháp lý, hoặc tâm lý chuyên nghiệp. Khi gặp vấn đề
@@ -47,50 +47,50 @@ export default function TermsPage() {
 
           <Section title="3. Tài khoản + trách nhiệm">
             <ul>
-              <li>Đăng nhập miễn phí qua đường dẫn xác thực email hoặc tài khoản Google.</li>
-              <li>Bạn chịu trách nhiệm bảo mật email + thiết bị đăng nhập.</li>
-              <li>Mỗi user có quota: 30 yêu cầu LLM/giờ, 100/ngày (cache hits không tính).</li>
-              <li>Không tạo tài khoản giả, không spam, không reverse-engineer prompt LLM.</li>
+              <li>Đăng nhập miễn phí qua đường dẫn xác thực gửi đến thư điện tử hoặc tài khoản Google.</li>
+              <li>Bạn chịu trách nhiệm bảo mật địa chỉ thư + thiết bị đăng nhập.</li>
+              <li>Mỗi tài khoản có hạn mức: 30 yêu cầu luận giải sâu / giờ, 100 / ngày (lượt đọc lại từ dữ liệu đã lưu không tính).</li>
+              <li>Không tạo tài khoản giả, không gửi tràn lan, không cố trích xuất khung hướng dẫn của hệ thống.</li>
             </ul>
           </Section>
 
           <Section title="4. Quyền sở hữu nội dung">
             <ul>
-              <li><strong>Lá số</strong> bạn tạo: thuộc bạn. Có thể xoá bất cứ lúc nào.</li>
-              <li><strong>Diễn giải AI</strong>: nội dung được tạo dành riêng cho bạn nhưng có thể bị cache + tái sử dụng cho bạn (cross-device).</li>
-              <li><strong>Mã nguồn</strong>: open-source tại github.com/0xtrou/iztro (license trong repo).</li>
-              <li><strong>Logo, branding</strong>: thuộc tác giả — không tái sử dụng thương mại không được phép.</li>
+              <li><strong>Lá số</strong> bạn tạo: thuộc về bạn. Có thể xoá bất cứ lúc nào.</li>
+              <li><strong>Luận giải sâu</strong>: nội dung được tạo dành riêng cho bạn nhưng có thể được lưu lại để dùng lại nhanh trên nhiều thiết bị.</li>
+              <li><strong>Mã nguồn</strong>: nguồn mở tại github.com/0xtrou/iztro (giấy phép sử dụng có trong kho mã).</li>
+              <li><strong>Biểu trưng và nhận diện thương hiệu</strong>: thuộc về tác giả — không được dùng lại cho mục đích thương mại nếu chưa được phép.</li>
             </ul>
           </Section>
 
           <Section title="5. Hành vi cấm">
             <ul>
-              <li>Lạm dụng /api/interpret để khai thác (spam, drain LLM budget, scrape).</li>
-              <li>Cố tạo nhiều tài khoản để vượt quota.</li>
-              <li>Tải ngược (scrape) toàn bộ nội dung diễn giải để tái phân phối thương mại.</li>
-              <li>Gửi prompt injection nhằm thao túng đầu ra LLM.</li>
+              <li>Lạm dụng đường dẫn dịch vụ luận giải sâu để khai thác (gửi tràn lan, làm cạn ngân sách dịch vụ, sao chép trái phép).</li>
+              <li>Cố tạo nhiều tài khoản để vượt hạn mức.</li>
+              <li>Sao chép toàn bộ nội dung luận giải để tái phân phối với mục đích thương mại.</li>
+              <li>Gửi câu lệnh gài bẫy nhằm thao túng đầu ra của hệ thống.</li>
               <li>Sử dụng Dịch vụ để tạo nội dung gây hại, phỉ báng, vi phạm pháp luật Việt Nam.</li>
             </ul>
           </Section>
 
-          <Section title="6. Owner-only LLM detail">
+          <Section title="6. Luận giải sâu chỉ dành cho chủ lá số">
             <p>
-              Phần luận giải chi tiết do AI sinh chỉ dành cho <strong>chủ lá số</strong>. Người khác xem qua link
-              chia sẻ vẫn thấy được toàn bộ chart, sao, cung, brightness, phi hóa và static content — nhưng không
-              thể trigger LLM. Đây là biện pháp chống lạm dụng cost.
+              Phần luận giải chi tiết do hệ thống sinh ra chỉ dành cho <strong>chủ lá số</strong>. Người khác xem
+              qua đường dẫn chia sẻ vẫn thấy được toàn bộ lá số, sao, cung, độ sáng, phi hóa và nội dung tĩnh —
+              nhưng không thể tự kích hoạt luận giải sâu. Đây là biện pháp tránh lạm dụng chi phí.
             </p>
           </Section>
 
           <Section title="7. Giới hạn trách nhiệm">
             <p>
-              Dịch vụ cung cấp "as-is", không bảo hành về tính chính xác, hoàn chỉnh, hoặc phù hợp cho mục đích cụ
-              thể nào. Tác giả KHÔNG chịu trách nhiệm cho:
+              Dịch vụ cung cấp ở trạng thái hiện có, không bảo hành về tính chính xác, hoàn chỉnh, hoặc mức độ
+              phù hợp cho mục đích cụ thể nào. Tác giả KHÔNG chịu trách nhiệm cho:
             </p>
             <ul>
-              <li>Quyết định bạn đưa ra dựa vào nội dung Dịch vụ.</li>
-              <li>Mất mát tài chính, sức khoẻ, quan hệ do hành động dựa trên diễn giải AI.</li>
-              <li>Gián đoạn dịch vụ tạm thời (downtime, bảo trì, lỗi nhà cung cấp LLM).</li>
-              <li>Lỗi nội dung sinh bởi AI (LLM có thể "bịa", mâu thuẫn, hoặc lệch ngữ cảnh).</li>
+              <li>Quyết định bạn đưa ra dựa vào nội dung của Dịch vụ.</li>
+              <li>Mất mát tài chính, sức khoẻ, quan hệ phát sinh từ hành động dựa trên luận giải sâu.</li>
+              <li>Gián đoạn dịch vụ tạm thời (ngưng hoạt động, bảo trì, sự cố từ phía nhà cung cấp luận giải sâu).</li>
+              <li>Lỗi nội dung do hệ thống sinh ra (có thể bịa, mâu thuẫn, hoặc lệch ngữ cảnh).</li>
             </ul>
           </Section>
 
@@ -103,8 +103,8 @@ export default function TermsPage() {
 
           <Section title="9. Thay đổi điều khoản">
             <p>
-              Điều khoản có thể được cập nhật. Phiên bản mới có hiệu lực từ ngày publish trên trang này. Tiếp tục
-              sử dụng Dịch vụ sau cập nhật = chấp nhận điều khoản mới.
+              Điều khoản có thể được cập nhật. Phiên bản mới có hiệu lực kể từ ngày đăng tải trên trang này. Tiếp
+              tục sử dụng Dịch vụ sau khi cập nhật được hiểu là chấp nhận điều khoản mới.
             </p>
           </Section>
 

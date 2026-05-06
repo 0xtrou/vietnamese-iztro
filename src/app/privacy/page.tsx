@@ -29,29 +29,29 @@ export default function PrivacyPage() {
 
           <Section title="2. Dữ liệu thu thập">
             <ul>
-              <li><strong>Tài khoản</strong>: email (qua đường dẫn xác thực email một lần hoặc Google OAuth). Không lưu mật khẩu.</li>
-              <li><strong>Hồ sơ OAuth</strong>: tên, ảnh đại diện do Google trả về (nếu đăng nhập bằng Google).</li>
-              <li><strong>Lá số</strong>: tên, giới tính, ngày-giờ-loại lịch sinh, nơi sinh (tuỳ chọn) — lưu dạng JSON trong CSDL.</li>
-              <li><strong>Tương tác AI</strong>: nội dung diễn giải đã sinh được lưu cache (text + thời gian + chart_id).</li>
-              <li><strong>Audit log</strong>: thời điểm + scope của mỗi yêu cầu LLM (cho phép phát hiện lạm dụng).</li>
+              <li><strong>Tài khoản</strong>: địa chỉ thư điện tử (qua đường dẫn xác thực một lần hoặc đăng nhập Google). Không lưu mật khẩu.</li>
+              <li><strong>Hồ sơ tài khoản Google</strong>: tên, ảnh đại diện do Google trả về (nếu đăng nhập bằng Google).</li>
+              <li><strong>Lá số</strong>: tên, giới tính, ngày-giờ-loại lịch sinh, nơi sinh (tuỳ chọn) — lưu dạng tệp JSON trong cơ sở dữ liệu.</li>
+              <li><strong>Tương tác luận giải sâu</strong>: nội dung luận giải đã sinh được lưu lại (chữ + thời gian + định danh lá số) để dùng lại nhanh.</li>
+              <li><strong>Nhật ký kiểm tra</strong>: thời điểm + phạm vi của mỗi yêu cầu luận giải sâu (giúp phát hiện lạm dụng).</li>
               <li><strong>Cookies</strong>: cookie phiên đăng nhập của Supabase (httpOnly).</li>
             </ul>
             <p style={{ marginTop: 12 }}>
-              <strong>Không thu thập</strong>: địa chỉ IP cá nhân (chỉ Caddy server log mặc định), nhật ký nhật trình
-              thiền (journal) của bạn, dữ liệu thanh toán (chưa có thanh toán).
+              <strong>Không thu thập</strong>: địa chỉ IP cá nhân (chỉ có nhật ký truy cập mặc định của Caddy),
+              nhật ký nhật trình thiền của bạn, dữ liệu thanh toán (chưa có thanh toán).
             </p>
           </Section>
 
           <Section title="3. Bên thứ ba có quyền tiếp cận dữ liệu">
             <ul>
               <li>
-                <strong>Supabase</strong>: lưu trữ tài khoản + lá số + cache + audit log. Hệ thống của Supabase nằm
-                tại US/EU (tuỳ project region).
+                <strong>Supabase</strong>: lưu trữ tài khoản + lá số + dữ liệu luận giải đã lưu + nhật ký kiểm tra.
+                Hệ thống của Supabase đặt tại Mỹ hoặc châu Âu (tuỳ vùng máy chủ).
               </li>
               <li>
-                <strong>LLM provider</strong> (llm.solo.engineer / Mastermind model): khi bạn yêu cầu diễn giải
-                chi tiết, payload (sao trong cung, brightness, phi hóa, tên hiển thị của lá số) được gửi tới LLM
-                để sinh nội dung. Tên + ngày sinh KHÔNG nằm trong payload trừ khi cần thiết cho ngữ cảnh.
+                <strong>Dịch vụ luận giải sâu</strong> (llm.solo.engineer): khi bạn yêu cầu luận giải chi tiết,
+                cấu trúc lá số (sao trong cung, độ sáng, phi hóa, tên hiển thị) được gửi tới dịch vụ này để sinh
+                nội dung. Tên đầy đủ và ngày sinh KHÔNG được gửi đi, trừ khi cần thiết cho ngữ cảnh.
               </li>
               <li>
                 <strong>Caddy + Cloudflare</strong>: reverse proxy + DNS-only — không proxy dữ liệu user.
@@ -65,26 +65,26 @@ export default function PrivacyPage() {
           <Section title="4. Quyền của bạn">
             <ul>
               <li><strong>Xem + xoá lá số</strong>: bất cứ lúc nào, từ trang home (đăng nhập).</li>
-              <li><strong>Xoá tài khoản</strong>: liên hệ qua email bên dưới — chúng tôi xoá email + mọi lá số + cache + audit log liên quan trong 7 ngày.</li>
-              <li><strong>Xuất dữ liệu</strong>: yêu cầu xuất JSON các lá số bạn sở hữu — phản hồi trong 7 ngày.</li>
-              <li><strong>Ngưng nhận email</strong>: chỉ gửi đường dẫn xác thực khi đăng nhập, không có email marketing.</li>
+              <li><strong>Xoá tài khoản</strong>: liên hệ qua thư điện tử bên dưới — chúng tôi xoá địa chỉ thư + toàn bộ lá số + dữ liệu luận giải đã lưu + nhật ký kiểm tra liên quan trong 7 ngày.</li>
+              <li><strong>Xuất dữ liệu</strong>: yêu cầu xuất tệp JSON các lá số bạn sở hữu — phản hồi trong 7 ngày.</li>
+              <li><strong>Ngưng nhận thư</strong>: chỉ gửi đường dẫn xác thực khi đăng nhập, không gửi thư quảng cáo.</li>
             </ul>
           </Section>
 
           <Section title="5. Bảo mật dữ liệu">
             <ul>
-              <li>HTTPS toàn site (Let's Encrypt cert tự động qua Caddy).</li>
-              <li>RLS (Row Level Security) trên Supabase — mỗi user chỉ truy cập được lá số của mình.</li>
-              <li>API key + secret key lưu server-only, không expose browser.</li>
-              <li>Cookie phiên httpOnly + Secure flag.</li>
+              <li>HTTPS toàn bộ trang (chứng chỉ Let&apos;s Encrypt tự động qua Caddy).</li>
+              <li>Phân quyền theo dòng (Row Level Security) trên Supabase — mỗi người dùng chỉ truy cập được lá số của mình.</li>
+              <li>Khoá truy cập (API key) và khoá bảo mật (secret key) lưu phía máy chủ, không lộ ra trình duyệt.</li>
+              <li>Cookie phiên có cờ httpOnly + Secure.</li>
             </ul>
           </Section>
 
-          <Section title="6. Cookies + tracking">
+          <Section title="6. Cookies và theo dõi">
             <ul>
               <li>1 cookie phiên Supabase (cần thiết để đăng nhập).</li>
-              <li>localStorage để cache nội dung AI cục bộ + lưu preferences (theme, layer, frame).</li>
-              <li>Không dùng Google Analytics, Facebook Pixel, hoặc tracker quảng cáo.</li>
+              <li>Bộ nhớ cục bộ trên trình duyệt (localStorage) để lưu lại nội dung luận giải sâu và tuỳ chỉnh hiển thị (giao diện, tầng đọc, khung diễn giải).</li>
+              <li>Không dùng Google Analytics, Facebook Pixel, hoặc công cụ theo dõi quảng cáo nào.</li>
             </ul>
           </Section>
 
