@@ -406,7 +406,7 @@ export function ChartView({
                           padding: "1px 4px", background: MUTAGEN_COLORS[ph.key],
                           color: "white", borderRadius: 2,
                         }}
-                        title={`Phi hóa giai đoạn: ${PHI_HOA_LABELS[ph.key]} → ${ph.starName} (đáp xuống cung này)`}
+                        title={`Phi hóa giai đoạn: ${PHI_HOA_LABELS[ph.key]} → ${ph.starName} (nhập về cung này)`}
                       >
                         ↓Hóa {MUTAGEN_LABELS[ph.key]} {ph.starName}
                       </span>
@@ -557,7 +557,7 @@ function CenterCard({
 
         {period.kind !== "natal" && (
           <div style={{ marginTop: 8, fontSize: 11, fontStyle: "italic", color: "var(--ink-3)", lineHeight: 1.5 }}>
-            4 hóa &quot;bay&quot; từ thiên can {period.heavenlyStem} của giai đoạn này đến vị trí các sao tương ứng.
+            Bốn hóa từ thiên can {period.heavenlyStem} của giai đoạn này nhập về vị trí các sao tương ứng.
           </div>
         )}
       </div>

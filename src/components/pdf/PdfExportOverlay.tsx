@@ -57,7 +57,7 @@ export function PdfExportOverlay({ chart, kind, onClose }: Props) {
       setState({
         kind: "loading",
         progress: {
-          phase: knStatus === "error" ? "Lỗi tải kiến thức" : "Đang tải kiến thức",
+          phase: knStatus === "error" ? "Chưa đọc được dữ liệu Tử Vi" : "Đang đọc dữ liệu Tử Vi",
           done: 0,
           total: 1,
         },
@@ -85,7 +85,7 @@ export function PdfExportOverlay({ chart, kind, onClose }: Props) {
         if (cancelled) return;
         setState({
           kind: "loading",
-          progress: { phase: "Đang dựng PDF", done: 1, total: 1 },
+          progress: { phase: "Đang dựng tệp PDF", done: 1, total: 1 },
         });
 
         const blob = await generatePdfBlob(docDef);
@@ -113,7 +113,7 @@ export function PdfExportOverlay({ chart, kind, onClose }: Props) {
       } catch (err) {
         if (cancelled) return;
         const message =
-          err instanceof Error ? err.message : "Lỗi không xác định";
+          err instanceof Error ? err.message : "Có sự cố không xác định";
         console.error("[PdfExportOverlay] build failed:", err);
         setState({ kind: "error", message });
       }
@@ -148,7 +148,7 @@ export function PdfExportOverlay({ chart, kind, onClose }: Props) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Xuất PDF"
+      aria-label="Xuất tệp PDF"
       style={{
         position: "fixed",
         inset: 0,
@@ -219,7 +219,7 @@ function LoadingPanel({
 }) {
   const phase =
     progress?.phase ??
-    (knowledgeStatus === "loading" ? "Đang tải kiến thức" : "Đang chuẩn bị");
+    (knowledgeStatus === "loading" ? "Đang đọc dữ liệu Tử Vi" : "Đang chuẩn bị");
   const pct =
     progress && progress.total > 0
       ? Math.round((progress.done / progress.total) * 100)
@@ -279,8 +279,7 @@ function LoadingPanel({
           fontFamily: "var(--sans)",
         }}
       >
-        Quá trình này chỉ chạy ở trình duyệt — không tải gì lên server ngoài
-        các yêu cầu cache LLM đã lưu.
+        Quá trình này chạy ngay trên trình duyệt — chỉ đọc lại các luận giải sâu đã được lưu trước đó.
       </div>
     </div>
   );
@@ -310,7 +309,7 @@ function ErrorPanel({
       <div
         style={{ fontFamily: "var(--serif)", fontSize: 22, textAlign: "center" }}
       >
-        Có lỗi khi tạo PDF
+        Chưa tạo được tệp PDF
       </div>
       <pre
         style={{
@@ -402,7 +401,7 @@ function ReadyPanel({
             fontFamily: "var(--sans)",
           }}
         >
-          ⬇︎ Tải xuống PDF
+          ⬇︎ Tải về tệp PDF
         </a>
         <a
           href={blobUrl}
@@ -430,7 +429,7 @@ function ReadyPanel({
         </span>
       </div>
       <iframe
-        title="PDF preview"
+        title="Xem trước tệp PDF"
         src={blobUrl}
         style={{
           flex: 1,

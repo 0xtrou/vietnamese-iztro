@@ -64,7 +64,7 @@ export function ExportMenu({ chart }: { chart: ChartRow }) {
           aria-expanded={open}
           aria-haspopup="menu"
         >
-          Xuất PDF
+          Xuất tệp PDF
           <span style={{ fontSize: 9, opacity: 0.7 }}>▾</span>
         </button>
         {open && (
@@ -85,12 +85,12 @@ export function ExportMenu({ chart }: { chart: ChartRow }) {
           >
             <MenuItem
               label="Chỉ lá số"
-              hint="1 trang A4 ngang — lá số + thông tin gọn"
+              hint="Một trang A4 ngang — lá số kèm thông tin gọn"
               onClick={() => handlePick("chart-only")}
             />
             <MenuItem
               label="Đầy đủ luận giải"
-              hint="Báo cáo nhiều trang — 12 cung, 4 khía cạnh, đại hạn, lưu niên"
+              hint="Báo cáo nhiều trang — 12 cung, 4 khía cạnh, Đại Hạn, Lưu Niên"
               onClick={() => handlePick("full")}
             />
           </div>

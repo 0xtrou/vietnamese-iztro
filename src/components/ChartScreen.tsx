@@ -309,13 +309,13 @@ function CenterCard({ astrolabe, input, period, phiHoa }: {
 
         {period.kind !== "natal" && (
           <div style={{ marginTop: 8, fontSize: 11, fontStyle: "italic", color: "var(--ink-3)", lineHeight: 1.5 }}>
-            4 hóa &quot;bay&quot; từ thiên can {period.heavenlyStem} của giai đoạn này đến vị trí các sao tương ứng.
+            Bốn hóa từ thiên can {period.heavenlyStem} của giai đoạn này nhập về vị trí các sao tương ứng.
           </div>
         )}
       </div>
 
       <div style={{ marginTop: "auto", paddingTop: 10, fontSize: 11, color: "var(--ink-3)", fontStyle: "italic", lineHeight: 1.5 }}>
-        Bấm vào một cung để đọc khung phản chiếu.
+        Bạn có thể bấm vào một cung để mở khung phản chiếu.
       </div>
     </div>
   );
@@ -612,9 +612,9 @@ function PeriodSynthesisCard({
             fontStyle: "italic",
           }}
         >
-          Bấm để LLM phân tích chiều khí giai đoạn {label.toLowerCase()} —
-          Mệnh giai đoạn dịch về đâu, 4 Hóa phi tinh đáp xuống vùng đời sống nào,
-          tương tác với bản mệnh gốc.
+          Bạn có thể bấm để xem luận giải sâu chiều khí giai đoạn {label.toLowerCase()} —
+          Mệnh giai đoạn dịch về đâu, bốn Hóa phi tinh nhập xuống vùng đời sống nào,
+          tương tác với Bản Mệnh ra sao.
         </div>
       ) : error ? (
         <div
@@ -626,7 +626,7 @@ function PeriodSynthesisCard({
             borderRadius: 8,
           }}
         >
-          Lỗi: {error}
+          Có sự cố: {error}
         </div>
       ) : (
         <article
