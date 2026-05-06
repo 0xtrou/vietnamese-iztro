@@ -176,6 +176,10 @@ export default function PdfSmokePage() {
     }
   }
 
+  // Dev-only: hide in production. The page exists as an ad-hoc harness for
+  // pdfmake font + chart raster spot-checks. Real export flow is in ExportMenu.
+  if (process.env.NODE_ENV === "production") return null;
+
   return (
     <main
       style={{

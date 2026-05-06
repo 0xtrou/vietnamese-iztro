@@ -34,6 +34,7 @@ import { ExportMenu } from "./ExportMenu";
 import { ChartView } from "./chart/ChartView";
 import { Markdown } from "./Markdown";
 import { useSettings } from "@/lib/settings-context";
+import type { ChartRow } from "@/lib/actions/chart";
 
 function starColor(name: string): string {
   const el = elementOf(name);
@@ -49,6 +50,8 @@ interface ChartProps {
   astrolabe: Astrolabe;
   input: BirthInput;
   chartId: string;
+  /** Full chart row — needed by ExportMenu to build PDF without re-fetching. */
+  chart?: ChartRow;
   onPalaceClick: (branch: string, periodInfo: PeriodInfo, refYear: number) => void;
   onOverview: (periodInfo: PeriodInfo, refYear: number) => void;
   onBack: () => void;
@@ -61,7 +64,19 @@ const BRANCH_GRID: Record<string, [number, number]> = {
   "Dần": [3, 0], "Sửu": [3, 1], "Tý": [3, 2], "Hợi": [3, 3],
 };
 
-export function ChartScreen({ astrolabe, input, chartId, onPalaceClick, onOverview, onBack }: ChartProps) {
+export function ChartScreen({ astrolabe, input, chartId, chart, onPalaceClick, onOverview, onBack }: ChartProps) {
+  // Synthesize a ChartRow shim if caller didn't pass the full row — this keeps
+  // ExportMenu working when the screen is mounted in legacy contexts (homepage
+  // session-storage flow). The shim has the fields ExportMenu needs.
+  const chartForExport: ChartRow = chart ?? {
+    id: chartId,
+    user_id: "",
+    name: input.name,
+    input,
+    is_public: false,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  };
   const [periodKind, setPeriodKind] = useState<PeriodKind>("natal");
   const [refYear, setRefYear] = useState<number>(new Date().getFullYear());
 
@@ -112,7 +127,7 @@ export function ChartScreen({ astrolabe, input, chartId, onPalaceClick, onOvervi
             <div style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500 }}>{input.name}</div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-            <ExportMenu chartId={chartId} />
+            <ExportMenu chart={chartForExport} />
             <PeriodSelector kind={periodKind} year={refYear} onKindChange={setPeriodKind} onYearChange={setRefYear} />
           </div>
         </div>
