@@ -99,9 +99,26 @@ export async function rasterizeChart(
     "padding: 0",
     "margin: 0",
     "z-index: -1",
-    // Ensure inner chart-grid uses fixed pixel widths via min-width: 680px in CSS.
-    // We set our outer width to widthPx so html2canvas captures the full grid.
   ].join(";");
+
+  // CSS overrides — fix các issue khi html2canvas raster ChartView:
+  //  1. Outgoing phi-hóa lines có `overflow: hidden + whiteSpace: nowrap` →
+  //     glyph ascent/descent bị clip vertical (top half only render).
+  //     → relax overflow + tăng line-height.
+  //  2. Tăng grid row min-height để cells không bị crammed.
+  //  3. Bỏ min-width 680 (ta set width = 1200, không cần scroll fallback).
+  const styleOverride = document.createElement("style");
+  styleOverride.textContent = `
+    [data-pdf-chart-offscreen] .chart-grid {
+      min-width: 0 !important;
+      grid-template-rows: repeat(4, minmax(240px, auto)) !important;
+    }
+    [data-pdf-chart-offscreen] .chart-grid > div > div > div {
+      overflow: visible !important;
+      line-height: 1.5 !important;
+    }
+  `;
+  container.appendChild(styleOverride);
   document.body.appendChild(container);
 
   // Save + force light theme (PDF design tokens mirror light mode).
