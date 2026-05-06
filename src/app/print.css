@@ -120,31 +120,59 @@
   page-break-inside: avoid;
 }
 
-/* Screen-only — hiện ranh giới trang để user thấy section nào sẽ ở trang riêng.
-   Khi in: hidden (do @media print). */
+/* ─────────────────────────────────────────────────────────
+   SCREEN PREVIEW MODE — render mỗi section trông như tờ giấy A4
+   để user thấy đúng cái sẽ in ra PDF, không gap surprise.
+   ───────────────────────────────────────────────────────── */
 @media screen {
-  .print-page .print-page-break {
-    position: relative;
-    margin-top: 28mm;
-    padding-top: 14mm;
-    border-top: 1px dashed #C8B996;
+  /* Background panel màu xám nhẹ tạo cảm giác "viewer" */
+  body:has(.print-page) {
+    background: #E8E2D2 !important;
   }
-  .print-page .print-page-break::before {
-    content: "—— Trang mới ——";
-    position: absolute;
-    top: -10mm;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 9pt;
-    color: #5A554F;
+
+  /* .print-page là wrapper toàn bộ, để layout tự do — KHÔNG ép A4 */
+  .print-page {
+    background: transparent !important;
+    padding: 24px 0 !important;
+    max-width: none !important;
+  }
+
+  /* Mỗi major section = 1 "tờ giấy A4" */
+  .print-page > section,
+  .print-page > .print-page-break {
+    display: block;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 18px;
+    padding: 16mm 14mm 18mm 14mm;
     background: #fffef9;
-    padding: 0 1em;
-    letter-spacing: 0.4em;
-    font-style: italic;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    box-sizing: border-box;
+    position: relative;
   }
-  /* Cover page có break-after ngầm, không cần ranh giới ở trên */
-  .print-page > .print-cover + * {
-    /* Section ngay sau cover vẫn có ranh giới như bình thường */
+
+  /* Cover special — nhẹ hơn vì content tự center */
+  .print-page > .print-cover {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 18px;
+    padding: 0;
+    background: #fffef9;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    box-sizing: border-box;
+  }
+
+  /* Page number badge ở góc */
+  .print-page > section::after,
+  .print-page > .print-page-break::after {
+    content: "";
+    position: absolute;
+    bottom: 6mm;
+    right: 12mm;
+    font-size: 8pt;
+    color: #B0A480;
+    font-style: italic;
+    letter-spacing: 0.3em;
   }
 }
 
@@ -413,21 +441,29 @@
   }
 
   .print-toolbar { display: none !important; }
+  body:has(.print-page) { background: white !important; }
   .print-page {
-    max-width: none;
-    padding: 0;
-    margin: 0;
-    background: white;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: white !important;
   }
   .no-print { display: none !important; }
 
-  /* Tắt screen-only "—— Trang mới ——" indicator */
-  .print-page .print-page-break {
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-    border-top: none !important;
+  /* Tắt screen-only paper-sheet styling — sections flow tự nhiên qua @page break */
+  .print-page > section,
+  .print-page > .print-page-break,
+  .print-page > .print-cover {
+    width: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    box-shadow: none !important;
   }
-  .print-page .print-page-break::before {
+  .print-page > section::after,
+  .print-page > .print-page-break::after,
+  .print-page > .print-page-break::before {
     display: none !important;
   }
 
@@ -438,24 +474,21 @@
   /* link URLs not appended (cleaner) */
   a { color: #1A1916; text-decoration: none; }
 
-  /* Chart map fit 1 trang: shrink font, dùng compact-like sizing */
+  /* Chart map fit 1 trang A4 portrait — shrink aggressively */
   .print-page .chart-grid {
-    aspect-ratio: 1.15 / 1;          /* slightly wider hơn 1:1 cho thấp hơn */
-    max-height: 175mm;               /* fit A4 portrait sau khi trừ heading + margin */
+    aspect-ratio: 1.3 / 1 !important;   /* wider hơn → thấp hơn */
+    max-height: 145mm !important;        /* fit A4 sau heading + legend + margin */
+    width: 100% !important;
   }
-  .print-page .chart-grid > div {    /* mỗi cell — nén padding + font */
-    padding: 2mm 2.5mm !important;
-    font-size: 8pt !important;
-    line-height: 1.3 !important;
+  .print-page .chart-grid > div {       /* mỗi cell — siêu nén */
+    padding: 1.5mm 2mm !important;
+    font-size: 6.5pt !important;
+    line-height: 1.25 !important;
   }
-  .print-page .chart-grid > div [style*="fontFamily: var(--serif)"],
-  .print-page .chart-grid > div span[style*="font-family: var(--serif)"] {
-    font-size: 9.5pt !important;     /* palace name */
-  }
-  /* Chart center card — nén luôn */
+  /* Chart center card — keep readable */
   .print-page .chart-grid > div[style*="grid-row: 2 / span 2"] {
-    padding: 4mm 5mm !important;
-    font-size: 8.5pt !important;
+    padding: 3mm 4mm !important;
+    font-size: 7pt !important;
   }
 
   /* Page footer counter — Chrome supports CSS counters */
