@@ -114,7 +114,7 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
         {/* Body */}
         <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 22 }}>
           <div style={{ fontSize: 12, color: "var(--ink-faint)", lineHeight: 1.5, fontStyle: "italic" }}>
-            Cấu hình áp dụng cho TẤT CẢ luận giải LLM trên app — Cung Mệnh, Khía cạnh, Khung lá số, Đại Hạn / Lưu Niên / Tiểu Hạn.
+            Cấu hình áp dụng cho TẤT CẢ luận giải sâu trong ứng dụng — Cung Mệnh, Khía cạnh, Khung lá số, Đại Hạn / Lưu Niên / Tiểu Hạn.
           </div>
 
           {/* Khung */}
@@ -233,7 +233,7 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
               background: "var(--paper-deep)",
             }}
           >
-            ↩ Cấu hình này được lưu trên trình duyệt. Khi đổi cấu hình, các luận giải đã có cache vẫn được dùng lại; nếu cấu hình mới chưa có cache, bấm &quot;Luận giải&quot; để tạo mới.
+            Cấu hình được lưu trên trình duyệt của bạn. Các luận giải đã tạo trước đó vẫn dùng lại được. Nếu cấu hình mới chưa có sẵn luận giải, bạn có thể bấm &quot;Luận giải&quot; để tạo mới.
           </div>
         </div>
       </aside>
