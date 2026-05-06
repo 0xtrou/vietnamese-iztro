@@ -64,16 +64,16 @@ export default function SignInPage() {
         {status.kind === "sent" ? (
           <div style={{ padding: 18, border: "1px solid var(--accent)", borderRadius: 10, background: "var(--paper-2)" }}>
             <div style={{ fontFamily: "var(--serif)", fontSize: 16, color: "var(--ink)", marginBottom: 8 }}>
-              ✉ Đã gửi email
+              ✉ Đã gửi đường dẫn xác thực
             </div>
             <p style={{ fontSize: 13, color: "var(--ink-2)", lineHeight: 1.6 }}>
-              Em đã gửi đường dẫn xác thực đến <strong>{email}</strong>. Mở email và bấm vào liên kết để đăng nhập.
+              Đường dẫn xác thực đã được gửi tới <strong>{email}</strong>. Bạn có thể mở hộp thư và bấm vào đường dẫn để đăng nhập.
             </p>
             <button
               onClick={() => setStatus({ kind: "idle" })}
               className="btn btn-ghost"
               style={{ marginTop: 12, padding: "6px 12px", fontSize: 12 }}
-            >Đăng nhập email khác</button>
+            >Dùng địa chỉ thư khác</button>
           </div>
         ) : (
           <>
@@ -102,7 +102,7 @@ export default function SignInPage() {
               <input
                 type="email"
                 className="input"
-                placeholder="email@example.com"
+                placeholder="ban@vidu.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -114,7 +114,7 @@ export default function SignInPage() {
                 className="btn btn-accent"
                 style={{ justifyContent: "center", padding: "12px 16px", fontSize: 14, fontWeight: 500 }}
               >
-                {status.kind === "loading" ? "Đang gửi..." : "Gửi đường dẫn xác thực"}
+                {status.kind === "loading" ? "Đang gửi…" : "Gửi đường dẫn xác thực"}
               </button>
             </form>
 
@@ -125,7 +125,7 @@ export default function SignInPage() {
             )}
 
             <p style={{ marginTop: 24, fontSize: 11, color: "var(--ink-3)", lineHeight: 1.6, textAlign: "center" }}>
-              Không có mật khẩu. Chỉ email/social provider để xác thực danh tính.
+              Không cần mật khẩu. Xác thực qua thư điện tử hoặc tài khoản Google.
             </p>
           </>
         )}
