@@ -147,23 +147,24 @@
 /* ─────────────────────────────────────────────────────────
    SCREEN PREVIEW MODE — render mỗi section trông như tờ giấy A4
    để user thấy đúng cái sẽ in ra PDF, không gap surprise.
+   KHÔNG áp khi data-pdf-rendering="true" (jsPDF.html viewport).
    ───────────────────────────────────────────────────────── */
 @media screen {
   /* Background panel màu xám nhẹ tạo cảm giác "viewer" */
-  body:has(.print-page) {
+  body:has(.print-page:not([data-pdf-rendering="true"])) {
     background: #E8E2D2 !important;
   }
 
   /* .print-page là wrapper toàn bộ, để layout tự do — KHÔNG ép A4 */
-  .print-page {
+  .print-page:not([data-pdf-rendering="true"]) {
     background: transparent !important;
     padding: 24px 0 !important;
     max-width: none !important;
   }
 
   /* Mỗi major section = 1 "tờ giấy A4" — padding gọn để content có thêm không gian */
-  .print-page > section,
-  .print-page > .print-page-break {
+  .print-page:not([data-pdf-rendering="true"]) > section,
+  .print-page:not([data-pdf-rendering="true"]) > .print-page-break {
     display: block;
     width: 210mm;
     min-height: 297mm;
@@ -176,7 +177,7 @@
   }
 
   /* Cover special — nhẹ hơn vì content tự center */
-  .print-page > .print-cover {
+  .print-page:not([data-pdf-rendering="true"]) > .print-cover {
     width: 210mm;
     min-height: 297mm;
     margin: 0 auto 18px;
@@ -187,8 +188,8 @@
   }
 
   /* Page number badge ở góc */
-  .print-page > section::after,
-  .print-page > .print-page-break::after {
+  .print-page:not([data-pdf-rendering="true"]) > section::after,
+  .print-page:not([data-pdf-rendering="true"]) > .print-page-break::after {
     content: "";
     position: absolute;
     bottom: 6mm;
@@ -198,6 +199,19 @@
     font-style: italic;
     letter-spacing: 0.3em;
   }
+}
+
+/* PDF rendering mode — flat layout, mỗi section full-width, no min-height */
+.print-page[data-pdf-rendering="true"] > section,
+.print-page[data-pdf-rendering="true"] > .print-page-break,
+.print-page[data-pdf-rendering="true"] > .print-cover {
+  width: 100%;
+  min-height: 0;
+  margin: 0 0 4mm 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  box-sizing: border-box;
 }
 
 /* Cover page */

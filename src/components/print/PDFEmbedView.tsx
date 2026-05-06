@@ -125,6 +125,11 @@ export function PDFEmbedView({
         setProgress({ done: fakePct, total: 100 });
       }, 300);
 
+      // Disable @media screen "paper sheet" presentation while jsPDF.html measures
+      // layout — nếu không, mỗi section bị ép 210mm × 297mm, lệch khỏi viewport
+      // 1100px của targetRef → autoPaging chia loạn / text positioned offscreen.
+      targetRef.current.dataset.pdfRendering = "true";
+
       try {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         await (pdf.html as any)(targetRef.current, {
@@ -143,6 +148,7 @@ export function PDFEmbedView({
         });
       } finally {
         clearInterval(progressTimer);
+        delete targetRef.current.dataset.pdfRendering;
       }
 
       setProgress({ done: 100, total: 100 });
