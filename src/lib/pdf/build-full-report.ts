@@ -346,18 +346,13 @@ export async function buildFullReportDocDefinition(
       period,
       periodKind: "natal",
       refYear: refYearNow,
-      widthPx: isChartOnly ? 1100 : 720,   // landscape needs wider source
+      widthPx: 720,
     });
   } catch (e) {
     console.error("[pdf/build-full-report] chart rasterize failed", e);
     chartImg = null;
   }
   onProgress?.({ phase: "Đang vẽ lá số", done: 1, total: 1 });
-
-  // ── Chart-only branch: stop after chart, return landscape doc ─────────
-  if (isChartOnly) {
-    return buildChartOnlyShell(chart, center, chartImg);
-  }
 
   // ── 5. Concatenate builder output ─────────────────────────────────────
   onProgress?.({ phase: "Đang dựng PDF", done: 0, total: 1 });
@@ -381,6 +376,12 @@ export async function buildFullReportDocDefinition(
       margin: [0, 0, 0, 6],
     });
     content.push(chartImageNode(chartImg.dataUrl, 180));
+  }
+
+  // ── Chart-only mode: stop here. Cùng portrait shell với full report. ─
+  if (isChartOnly) {
+    onProgress?.({ phase: "Đang dựng PDF", done: 1, total: 1 });
+    return buildDocShell(chart, content, "chart-only");
   }
 
   // 12 palace deep-dives
@@ -468,24 +469,39 @@ export async function buildFullReportDocDefinition(
   content.push(...buildGlossary(index!));
 
   onProgress?.({ phase: "Đang dựng PDF", done: 1, total: 1 });
+  return buildDocShell(chart, content, "full");
+}
 
-  // ── 6. Document shell ─────────────────────────────────────────────────
+/**
+ * Single doc shell cho cả 2 modes — full + chart-only dùng chung portrait,
+ * cùng margins, fonts, header/footer. Khác biệt duy nhất là content length.
+ */
+function buildDocShell(
+  chart: ChartRow,
+  content: PdfContent[],
+  mode: "full" | "chart-only",
+): TDocumentDefinitions {
   const docName = chart.input.name?.trim() || "Lá số";
+  const titleSuffix = mode === "full" ? "Báo cáo đầy đủ" : "Lá số";
+  const subjectText =
+    mode === "full"
+      ? `Lá số Tử Vi Đẩu Số — báo cáo phản chiếu — ${docName}`
+      : `Lá số Tử Vi Đẩu Số — ${docName}`;
+
   return {
     info: {
-      title: `Tử Vi — ${docName} — Báo cáo đầy đủ`,
+      title: `Tử Vi — ${docName} — ${titleSuffix}`,
       author: "tuvi.solo.engineer",
-      subject: `Lá số Tử Vi Đẩu Số — báo cáo phản chiếu — ${docName}`,
+      subject: subjectText,
     },
     pageSize: "A4",
-    pageMargins: [28, 38, 28, 36],   // L T R B (pt) — gọn hơn để dành space cho content
+    pageMargins: [28, 38, 28, 36],
     defaultStyle: {
       font: "BeVietnamPro",
       fontSize: 9.5,
       lineHeight: 1.35,
     },
     header: (currentPage: number) => {
-      // Skip header on cover page (page 1)
       if (currentPage <= 1) return { text: "" };
       return {
         text: `Tử Vi · ${docName}`,
@@ -495,7 +511,6 @@ export async function buildFullReportDocDefinition(
       };
     },
     footer: (currentPage: number, pageCount: number) => {
-      // Skip footer on cover page (page 1)
       if (currentPage <= 1) return { text: "" };
       return {
         text: `Trang ${currentPage} / ${pageCount}`,
@@ -503,66 +518,6 @@ export async function buildFullReportDocDefinition(
         style: "footer",
         margin: [40, 16, 40, 0],
       };
-    },
-    content,
-  };
-}
-
-/**
- * Build the chart-only landscape doc shell (frame info + chart image).
- * Internal helper — called from buildFullReportDocDefinition khi mode === "chart-only".
- */
-function buildChartOnlyShell(
-  chart: ChartRow,
-  center: ReturnType<typeof buildChartCenterInfo>,
-  chartImg: { dataUrl: string; widthPx: number; heightPx: number } | null,
-): TDocumentDefinitions {
-  const docName = chart.input.name?.trim() || "Lá số";
-
-  const content: PdfContent[] = [
-    {
-      text: docName,
-      style: "h1",
-      fontSize: 18,
-      margin: [0, 0, 0, 4],
-    },
-  ];
-  if (center) {
-    content.push({
-      text: [
-        { text: "Năm Hoa Giáp: ", style: "kvKey" },
-        { text: `${center.hoaGiapYear}    `, style: "kvValue" },
-        { text: "Cục: ", style: "kvKey" },
-        { text: `${center.cuc}    `, style: "kvValue" },
-        { text: "Nạp âm: ", style: "kvKey" },
-        { text: `${center.menhNapAm} (${center.menhNapAmElement})`, style: "kvValue" },
-      ],
-      margin: [0, 0, 0, 8],
-    });
-  }
-  if (chartImg) {
-    // Landscape A4 content area ≈ 760 pt wide (842 - 56 margins). 250mm fits.
-    content.push(chartImageNode(chartImg.dataUrl, 250));
-  } else {
-    content.push({
-      text: "Không vẽ được lá số — kiểm tra lại dữ liệu sinh.",
-      style: "mutedItalic",
-    });
-  }
-
-  return {
-    info: {
-      title: `Tử Vi — ${docName} — Lá số`,
-      author: "tuvi.solo.engineer",
-      subject: `Lá số Tử Vi Đẩu Số — ${docName}`,
-    },
-    pageSize: "A4",
-    pageOrientation: "landscape",
-    pageMargins: [28, 24, 28, 24],
-    defaultStyle: {
-      font: "BeVietnamPro",
-      fontSize: 9.5,
-      lineHeight: 1.35,
     },
     content,
   };
