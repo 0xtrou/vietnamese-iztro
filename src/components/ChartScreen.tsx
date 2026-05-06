@@ -30,6 +30,7 @@ import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import { ChartCenterInfoCard } from "./ChartCenterInfoCard";
 import { AppHeader } from "./AppHeader";
 import { ActiveSettingsBanner } from "./ActiveSettingsBanner";
+import { ExportMenu } from "./ExportMenu";
 import { Markdown } from "./Markdown";
 import { useSettings } from "@/lib/settings-context";
 
@@ -109,7 +110,10 @@ export function ChartScreen({ astrolabe, input, chartId, onPalaceClick, onOvervi
             <button onClick={onBack} style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, fontFamily: "var(--sans)" }}>← Lá số khác</button>
             <div style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500 }}>{input.name}</div>
           </div>
-          <PeriodSelector kind={periodKind} year={refYear} onKindChange={setPeriodKind} onYearChange={setRefYear} />
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <ExportMenu chartId={chartId} />
+            <PeriodSelector kind={periodKind} year={refYear} onKindChange={setPeriodKind} onYearChange={setRefYear} />
+          </div>
         </div>
 
         <DecadalTimeline
