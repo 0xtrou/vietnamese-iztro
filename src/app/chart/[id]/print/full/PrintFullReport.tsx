@@ -392,7 +392,8 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
         <PrintCover input={chart.input} center={center} />
         <PrintForeword />
 
-        {/* Chart map full-fidelity — dùng cùng ChartView như trang lá số */}
+        {/* Chart map full-fidelity — dùng cùng ChartView như trang lá số,
+            size="compact" để fit 1 trang A4 portrait */}
         <section className="print-page-break">
           <h1>Lá số 12 cung</h1>
           <ChartView
@@ -401,6 +402,7 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
             period={period}
             periodKind="natal"
             refYear={new Date().getFullYear()}
+            size="compact"
           />
           <PrintLegend compact />
         </section>

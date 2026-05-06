@@ -405,6 +405,13 @@
 
 /* Hide on print */
 @media print {
+  /* QUAN TRỌNG: in cả background colors (cells, pills, indicators).
+     Mặc định trình duyệt strip backgrounds. */
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   .print-toolbar { display: none !important; }
   .print-page {
     max-width: none;
@@ -413,13 +420,45 @@
     background: white;
   }
   .no-print { display: none !important; }
+
+  /* Tắt screen-only "—— Trang mới ——" indicator */
+  .print-page .print-page-break {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+  }
+  .print-page .print-page-break::before {
+    display: none !important;
+  }
+
   /* avoid orphan headings */
   h1, h2, h3 { break-after: avoid-page; }
   /* prefer keeping list items together */
   li, p { orphans: 3; widows: 3; }
   /* link URLs not appended (cleaner) */
   a { color: #1A1916; text-decoration: none; }
-  /* page footer counter — Chrome supports CSS counters */
+
+  /* Chart map fit 1 trang: shrink font, dùng compact-like sizing */
+  .print-page .chart-grid {
+    aspect-ratio: 1.15 / 1;          /* slightly wider hơn 1:1 cho thấp hơn */
+    max-height: 175mm;               /* fit A4 portrait sau khi trừ heading + margin */
+  }
+  .print-page .chart-grid > div {    /* mỗi cell — nén padding + font */
+    padding: 2mm 2.5mm !important;
+    font-size: 8pt !important;
+    line-height: 1.3 !important;
+  }
+  .print-page .chart-grid > div [style*="fontFamily: var(--serif)"],
+  .print-page .chart-grid > div span[style*="font-family: var(--serif)"] {
+    font-size: 9.5pt !important;     /* palace name */
+  }
+  /* Chart center card — nén luôn */
+  .print-page .chart-grid > div[style*="grid-row: 2 / span 2"] {
+    padding: 4mm 5mm !important;
+    font-size: 8.5pt !important;
+  }
+
+  /* Page footer counter — Chrome supports CSS counters */
   .print-page-number::after { content: counter(page); }
 }
 
