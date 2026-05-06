@@ -143,7 +143,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
                   <button
                     onClick={(e) => removeSaved(c.id, e)}
                     style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, padding: 6 }}
-                    title="Xoá"
+                    title="Xoá lá số này"
                   >✕</button>
                 </div>
               ))}
