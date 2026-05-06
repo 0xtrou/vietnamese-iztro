@@ -27,10 +27,12 @@ import STYLES_DICT from "./styles";
 export { default as STYLES } from "./styles";
 export { PALETTE } from "./styles";
 
-/** Internal pdfmake module shape (loose — pdfmake's typing is partial). */
+/** Internal pdfmake module shape (loose — pdfmake's typing is partial).
+ *  v0.3.x: addFonts() + addVirtualFileSystem() thay vì direct assignment vào
+ *  .fonts / .vfs (which are getters trên ESM module hoặc internal-only). */
 type PdfMakeModule = typeof import("pdfmake/build/pdfmake") & {
-  vfs: Record<string, string>;
-  fonts: TFontDictionary;
+  addFonts: (fonts: TFontDictionary) => void;
+  addVirtualFileSystem: (vfs: Record<string, string>) => void;
 };
 
 /** Default font config — used by all builders. */
@@ -66,11 +68,13 @@ function arrayBufferToBase64(buf: ArrayBuffer): string {
     : Buffer.from(binary, "binary").toString("base64");
 }
 
-/** Fetch all 4 Be Vietnam Pro variants and load into pdfmake's VFS. */
-async function loadFontVFS(pdfMake: PdfMakeModule): Promise<void> {
-  pdfMake.vfs = pdfMake.vfs || {};
-  if (pdfMake.vfs["BeVietnamPro-Regular.ttf"]) return; // already loaded
+let fontsLoaded = false;
 
+/** Fetch all 4 Be Vietnam Pro variants and load into pdfmake's VFS via v0.3 API. */
+async function loadFontVFS(pdfMake: PdfMakeModule): Promise<void> {
+  if (fontsLoaded) return;
+
+  const vfs: Record<string, string> = {};
   await Promise.all(
     FONT_VARIANTS.map(async (variant) => {
       const fileName = `BeVietnamPro-${variant}.ttf`;
@@ -81,11 +85,13 @@ async function loadFontVFS(pdfMake: PdfMakeModule): Promise<void> {
         );
       }
       const buf = await res.arrayBuffer();
-      pdfMake.vfs[fileName] = arrayBufferToBase64(buf);
+      vfs[fileName] = arrayBufferToBase64(buf);
     }),
   );
 
-  pdfMake.fonts = PDF_FONTS;
+  pdfMake.addVirtualFileSystem(vfs);
+  pdfMake.addFonts(PDF_FONTS);
+  fontsLoaded = true;
 }
 
 /**
