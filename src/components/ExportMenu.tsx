@@ -90,9 +90,23 @@ export function ExportMenu({ chartId }: { chartId: string }) {
             <div style={{ fontWeight: 600, marginBottom: 2 }}>📚 Đầy đủ luận giải</div>
             <div style={{ fontSize: 11, color: "var(--ink-faint)", lineHeight: 1.4 }}>
               ~120-180 trang — toàn bộ sao, phi hóa, đại hạn, lưu niên,
-              cùng luận giải LLM đã có cache.
+              cùng luận giải LLM đã có cache. Mất vài giây chuẩn bị.
             </div>
           </button>
+          <div
+            style={{
+              padding: "8px 12px",
+              borderTop: "1px solid var(--rule)",
+              marginTop: 4,
+              fontSize: 11,
+              color: "var(--ink-faint)",
+              fontStyle: "italic",
+              lineHeight: 1.4,
+            }}
+          >
+            💡 Để có báo cáo đầy đủ, hãy bấm &quot;Luận giải&quot; ở từng cung +
+            khía cạnh + đại hạn trước khi xuất.
+          </div>
         </div>
       )}
     </div>

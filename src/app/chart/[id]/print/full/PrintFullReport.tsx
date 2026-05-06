@@ -29,6 +29,7 @@ import {
   PrintGlossary,
 } from "@/components/print/PrintSections";
 import { Markdown } from "@/components/Markdown";
+import { PrintLoadingOverlay } from "@/components/print/PrintLoadingOverlay";
 
 const DOMAIN_ORDER: OverviewDomain[] = ["spiritual", "social", "career-family", "legacy"];
 
@@ -171,83 +172,119 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
     yearlySynth: Record<number, string | null>;
   }>({ palaceSynth: {}, domainSynth: {}, chartFrame: null, decadalSynth: {}, yearlySynth: {} });
   const [cacheStatus, setCacheStatus] = useState({ done: false, hit: 0, total: 0 });
+  const [probeItems, setProbeItems] = useState<{ label: string; status: "pending" | "hit" | "miss" }[]>([]);
 
   useEffect(() => {
     if (!index || palacePacks.length === 0) return;
     const chartId = chart.id;
-    const tasks: Promise<{ kind: string; key: string; text: string | null }>[] = [];
+    type Task = { kind: string; key: string; label: string; promise: () => Promise<string | null> };
+    const taskDefs: Task[] = [];
 
     // 12 palace synthesis
     palacePacks.forEach((p) => {
-      tasks.push(
-        probeCacheText(chartId, {
+      taskDefs.push({
+        kind: "palace", key: p.branch,
+        label: `Cung ${p.palaceName} (chi ${p.branch})`,
+        promise: () => probeCacheText(chartId, {
           scope: "palace-synthesis",
           frame, layer,
           branch: p.branch,
           periodKind: "natal",
           refYear: new Date().getFullYear(),
-        }).then((t) => ({ kind: "palace", key: p.branch, text: t })),
-      );
+        }),
+      });
     });
 
     // 4 overview-synthesis
     DOMAIN_ORDER.forEach((domain) => {
-      tasks.push(
-        probeCacheText(chartId, {
+      taskDefs.push({
+        kind: "domain", key: domain,
+        label: `Khía cạnh ${domain}`,
+        promise: () => probeCacheText(chartId, {
           scope: "overview-synthesis",
           frame, layer,
           domain,
           periodKind: "natal",
           refYear: new Date().getFullYear(),
-        }).then((t) => ({ kind: "domain", key: domain, text: t })),
-      );
+        }),
+      });
     });
 
     // chart-frame-synthesis
-    tasks.push(
-      probeCacheText(chartId, {
+    taskDefs.push({
+      kind: "chartFrame", key: "_",
+      label: "Khung lá số (Mệnh × Cục × Thân)",
+      promise: () => probeCacheText(chartId, {
         scope: "chart-frame-synthesis",
         frame, layer,
         periodKind: "natal",
         refYear: new Date().getFullYear(),
-      }).then((t) => ({ kind: "chartFrame", key: "_", text: t })),
-    );
+      }),
+    });
 
     // period-synthesis decadal
     decadalPeriods.forEach((d) => {
-      tasks.push(
-        probeCacheText(chartId, {
+      taskDefs.push({
+        kind: "decadal", key: String(d.refYear),
+        label: `Đại Hạn ${d.ageRange[0]}-${d.ageRange[1]} tuổi`,
+        promise: () => probeCacheText(chartId, {
           scope: "period-synthesis",
           frame, layer,
           periodKind: "decadal",
           refYear: d.refYear,
-        }).then((t) => ({ kind: "decadal", key: String(d.refYear), text: t })),
-      );
+        }),
+      });
     });
 
     // period-synthesis yearly
     yearlyPeriods.forEach((y) => {
-      tasks.push(
-        probeCacheText(chartId, {
+      taskDefs.push({
+        kind: "yearly", key: String(y.refYear),
+        label: `Lưu Niên năm ${y.refYear}`,
+        promise: () => probeCacheText(chartId, {
           scope: "period-synthesis",
           frame, layer,
           periodKind: "yearly",
           refYear: y.refYear,
-        }).then((t) => ({ kind: "yearly", key: String(y.refYear), text: t })),
-      );
+        }),
+      });
     });
 
-    setCacheStatus({ done: false, hit: 0, total: tasks.length });
+    setCacheStatus({ done: false, hit: 0, total: taskDefs.length });
+    setProbeItems(taskDefs.map((t) => ({ label: t.label, status: "pending" })));
 
-    Promise.all(tasks).then((results) => {
+    // Run với throttled concurrency để banner update mượt — but kept reasonable parallelism.
+    const CONCURRENCY = 6;
+    const results: { kind: string; key: string; text: string | null }[] = [];
+    let cursor = 0;
+    let completed = 0;
+    let hit = 0;
+
+    async function worker() {
+      while (cursor < taskDefs.length) {
+        const myIdx = cursor++;
+        if (myIdx >= taskDefs.length) break;
+        const t = taskDefs[myIdx];
+        const text = await t.promise();
+        results.push({ kind: t.kind, key: t.key, text });
+        completed++;
+        if (text) hit++;
+        setProbeItems((prev) => {
+          const next = prev.slice();
+          next[myIdx] = { label: t.label, status: text ? "hit" : "miss" };
+          return next;
+        });
+        setCacheStatus({ done: false, hit, total: taskDefs.length });
+      }
+    }
+
+    Promise.all(Array.from({ length: CONCURRENCY }, () => worker())).then(() => {
       const c = { palaceSynth: {} as Record<string, string | null>,
                   domainSynth: {} as Record<string, string | null>,
                   chartFrame: null as string | null,
                   decadalSynth: {} as Record<number, string | null>,
                   yearlySynth: {} as Record<number, string | null> };
-      let hit = 0;
       for (const r of results) {
-        if (r.text) hit++;
         if (r.kind === "palace") c.palaceSynth[r.key] = r.text;
         else if (r.kind === "domain") c.domainSynth[r.key] = r.text;
         else if (r.kind === "chartFrame") c.chartFrame = r.text;
@@ -255,20 +292,9 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
         else if (r.kind === "yearly") c.yearlySynth[Number(r.key)] = r.text;
       }
       setCache(c);
-      setCacheStatus({ done: true, hit, total: tasks.length });
+      setCacheStatus({ done: true, hit, total: taskDefs.length });
     });
   }, [chart.id, palacePacks, decadalPeriods, yearlyPeriods, frame, layer, index]);
-
-  if (knStatus !== "ready" || !index) {
-    return (
-      <>
-        <PrintToolbar title={`Lá số ${chart.input.name} — Báo cáo đầy đủ`} onClose={() => router.push(`/chart/${chart.id}`)} />
-        <div className="print-page" style={{ textAlign: "center", padding: "40mm 0" }}>
-          <p style={{ fontSize: "12pt", color: "#5A554F" }}>Đang tải kiến thức Tử Vi…</p>
-        </div>
-      </>
-    );
-  }
 
   // Estimated pages: cover 1 + foreword 1 + frame 1 + 12 palace × 6 + domain 4 × 4 + chart-frame 2 + decadal × 3 + yearly × 2 + glossary 8
   const estimatedPages =
@@ -280,14 +306,78 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
     periodPacks.yearly.length * 2 +
     8;
 
+  // Stage state cho loading overlay
+  const stage: "loading-knowledge" | "probing" | "rendering" | "done" =
+    knStatus !== "ready" || !index
+      ? "loading-knowledge"
+      : !cacheStatus.done
+        ? (cacheStatus.total === 0 ? "loading-knowledge" : "probing")
+        : "done";
+
+  const showOverlay = stage !== "done";
+
+  if (knStatus !== "ready" || !index) {
+    return (
+      <>
+        <PrintToolbar title={`Lá số ${chart.input.name} — Báo cáo đầy đủ`} onClose={() => router.push(`/chart/${chart.id}`)} />
+        <PrintLoadingOverlay
+          stage="loading-knowledge"
+          progress={{ done: 0, total: 0 }}
+        />
+      </>
+    );
+  }
+
   return (
     <>
+      {showOverlay && (
+        <PrintLoadingOverlay
+          stage={stage}
+          progress={{ done: cacheStatus.hit + (probeItems.filter((i) => i.status === "miss").length), total: cacheStatus.total }}
+          items={probeItems}
+          estimatedPages={undefined}
+        />
+      )}
       <PrintToolbar
         title={`Lá số ${chart.input.name} — Báo cáo đầy đủ`}
         estimatedPages={estimatedPages}
         cacheStatus={cacheStatus.done ? { hit: cacheStatus.hit, total: cacheStatus.total } : undefined}
         onClose={() => router.push(`/chart/${chart.id}`)}
       />
+      {/* In-doc status banner — chỉ hiện trên screen, ẩn khi in */}
+      {cacheStatus.done && (
+        <div
+          className="no-print"
+          style={{
+            background: cacheStatus.hit === cacheStatus.total ? "#E8F0DC" : cacheStatus.hit > 0 ? "#FBF1D6" : "#F5DDD9",
+            borderBottom: "1px solid var(--rule)",
+            padding: "10px 24px",
+            fontSize: 13,
+            color: "var(--ink-2)",
+            textAlign: "center",
+          }}
+        >
+          {cacheStatus.hit === cacheStatus.total && (
+            <>✓ Đã có luận giải LLM cho tất cả {cacheStatus.total} mục — báo cáo đầy đủ.</>
+          )}
+          {cacheStatus.hit > 0 && cacheStatus.hit < cacheStatus.total && (
+            <>
+              ⚠ Đã có {cacheStatus.hit}/{cacheStatus.total} luận giải LLM. {cacheStatus.total - cacheStatus.hit} mục
+              chưa được tạo (sẽ hiện placeholder trong báo cáo).{" "}
+              <strong>
+                Để có nội dung đầy đủ: vào màn hình tương ứng (cung, khía cạnh, đại hạn, v.v.), bấm
+                &quot;Luận giải&quot; → quay lại tab này → reload.
+              </strong>
+            </>
+          )}
+          {cacheStatus.hit === 0 && (
+            <>
+              ⚠ Chưa có luận giải LLM nào. Báo cáo chỉ hiển thị dữ liệu sao + phi hóa từ kho dữ liệu Tử Vi.
+              Vào các màn hình &quot;Luận giải&quot; trước để tạo nội dung sâu hơn.
+            </>
+          )}
+        </div>
+      )}
       <div className="print-page">
         <PrintCover input={chart.input} center={center} />
         <PrintForeword />
