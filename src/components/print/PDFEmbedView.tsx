@@ -86,7 +86,7 @@ export function PDFEmbedView({
       // A4 dimensions in mm
       const pageW = orientation === "landscape" ? 297 : 210;
       const pageH = orientation === "landscape" ? 210 : 297;
-      const margin = 8; // mm
+      const margin = 5; // mm (giảm từ 8 → 5 cho content rộng hơn)
       const contentW = pageW - margin * 2;
       const contentH = pageH - margin * 2;
 
@@ -97,9 +97,9 @@ export function PDFEmbedView({
         compress: true,
       });
 
-      // Scale 1.2 + JPEG 0.75 = balance giữa sharpness và file size.
-      // Báo cáo dài (100+ trang) ưu tiên file size để PDF viewer không lag.
-      const SCALE = 1.2;
+      // Scale 1.0 + JPEG 0.7 = aggressive compression, file size ưu tiên hơn pixel sharpness.
+      // PDF viewer scroll mượt, vẫn đọc được rõ trên giấy in.
+      const SCALE = 1.0;
 
       for (let i = 0; i < sections.length; i++) {
         const section = sections[i];
@@ -114,7 +114,7 @@ export function PDFEmbedView({
           windowWidth: section.offsetWidth || pageW * 3.78,
         });
 
-        const imgData = canvas.toDataURL("image/jpeg", 0.75);
+        const imgData = canvas.toDataURL("image/jpeg", 0.7);
 
         // Tính scale để fit width content area, có thể cao hơn 1 trang → split
         const imgWmm = contentW;
