@@ -81,7 +81,7 @@ export function buildChartFrame(
     );
   } else {
     out.push({
-      text: "Không tính được khung trung tâm — kiểm tra lại dữ liệu sinh.",
+      text: "Chưa tính được cốt khung — bạn có thể xem lại dữ liệu sinh.",
       style: "mutedItalic",
     });
   }

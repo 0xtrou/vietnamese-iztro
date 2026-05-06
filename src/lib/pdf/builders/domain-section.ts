@@ -107,7 +107,7 @@ export function buildDomainSection(
     out.push(...buildMarkdownContent(llmText));
   } else {
     out.push({
-      text: `Chưa có luận giải LLM cho khía cạnh ${DOMAIN_LABELS[domain]}.`,
+      text: `Chưa có luận giải sâu cho khía cạnh ${DOMAIN_LABELS[domain]}. Bạn có thể vào màn hình "Luận giải chung" → bấm "Luận giải khía cạnh" để tạo + lưu.`,
       style: "mutedItalic",
       margin: [0, 8, 0, 4],
     });

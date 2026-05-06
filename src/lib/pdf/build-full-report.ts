@@ -320,12 +320,12 @@ export async function buildFullReportDocDefinition(
   });
 
   onProgress?.({
-    phase: "Đang quét cache LLM",
+    phase: "Đang đọc luận giải đã có",
     done: 0,
     total: tasks.length,
   });
   const probeResults = await runProbes(tasks, (done, total) =>
-    onProgress?.({ phase: "Đang quét cache LLM", done, total }),
+    onProgress?.({ phase: "Đang đọc luận giải đã có", done, total }),
   );
   for (const r of probeResults) {
     if (r.kind === "palace") cache.palaceSynth[r.key] = r.text;
@@ -402,7 +402,7 @@ export async function buildFullReportDocDefinition(
   } else {
     content.push({
       text:
-        'Chưa có luận giải LLM cho Khung lá số. Vào màn hình "Luận giải chung" → bấm "Luận giải khung" để tạo + lưu cache.',
+        'Chưa có luận giải sâu cho Khung lá số. Bạn có thể vào màn hình "Luận giải chung" → bấm "Luận giải khung" để tạo + lưu.',
       style: "mutedItalic",
       margin: [0, 6, 0, 0],
     });
@@ -423,7 +423,7 @@ export async function buildFullReportDocDefinition(
       pageBreak: "before",
     });
     content.push({
-      text: `Mỗi đại hạn 10 năm có Mệnh giai đoạn dịch về 1 chi khác, tạo ra 4 Hóa phi tinh đặc thù cho thập kỷ. Báo cáo này liệt kê toàn bộ ${decadalPacks.length} đại hạn theo thứ tự tuổi.`,
+      text: `Mỗi Đại Hạn dài 10 năm — Mệnh giai đoạn dịch về một chi khác, sinh ra Tứ Hóa đặc thù của thập kỷ. Báo cáo liệt kê toàn bộ ${decadalPacks.length} Đại Hạn theo thứ tự tuổi.`,
       style: "mutedItalic",
       margin: [0, 0, 0, 8],
     });
@@ -448,7 +448,7 @@ export async function buildFullReportDocDefinition(
       pageBreak: "before",
     });
     content.push({
-      text: "Lưu niên đọc theo thiên can năm cụ thể; 4 Hóa năm bay vào sao tương ứng trên lá số.",
+      text: "Lưu Niên đọc theo thiên can của năm — Tứ Hóa năm nhập vào các sao tương ứng trong lá số.",
       style: "mutedItalic",
       margin: [0, 0, 0, 8],
     });

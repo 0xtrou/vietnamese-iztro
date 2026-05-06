@@ -75,7 +75,7 @@ export function buildPeriodSection(
       ` (chi ${pack.periodMingBranch}).`,
     ];
     if (at) {
-      text.push(" Vị trí natal tại đây là ");
+      text.push(" Vị trí Bản Mệnh tại đây là ");
       text.push({ text: at.natalName, bold: true });
       text.push(" — trong giai đoạn này khoác vai Mệnh.");
     }
@@ -91,7 +91,7 @@ export function buildPeriodSection(
         text: [
           "Chi ",
           { text: s.branch, bold: true },
-          `: natal ${s.natalName} → giai đoạn `,
+          `: Bản Mệnh ${s.natalName} → giai đoạn `,
           { text: s.periodName, bold: true },
         ],
       })),
@@ -108,7 +108,7 @@ export function buildPeriodSection(
         const parts: PdfContent[] = [
           { text: "Hóa ", bold: true },
           { text: MUTAGEN_VI[m.key], style: MUTAGEN_STYLE[m.key] },
-          ` → ${m.starName} → đáp xuống `,
+          ` → ${m.starName} → nhập `,
         ];
         if (m.periodPalaceName) {
           parts.push({ text: m.periodPalaceName, bold: true });
@@ -118,7 +118,7 @@ export function buildPeriodSection(
         if (m.branch) parts.push(` (chi ${m.branch})`);
         if (m.natalPalaceName && m.natalPalaceName !== m.periodPalaceName) {
           parts.push({
-            text: ` [vị trí natal: ${m.natalPalaceName}]`,
+            text: ` [vị trí Bản Mệnh: ${m.natalPalaceName}]`,
             italics: true,
           });
         }
@@ -135,7 +135,7 @@ export function buildPeriodSection(
     out.push(...buildMarkdownContent(llmText));
   } else {
     out.push({
-      text: `Chưa có luận giải LLM cho ${title}.`,
+      text: `Chưa có luận giải sâu cho ${title}. Bạn có thể vào màn hình lá số, chọn giai đoạn này và bấm "Luận giải" để tạo + lưu.`,
       style: "mutedItalic",
       margin: [0, 8, 0, 4],
     });

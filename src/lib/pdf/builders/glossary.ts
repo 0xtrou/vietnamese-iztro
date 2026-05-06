@@ -88,7 +88,7 @@ export function buildGlossary(index: KnowledgeIndex): PdfContent[] {
       }
       if (m.landing_meaning) {
         stack.push({
-          text: [{ text: "Đáp xuống: ", bold: true }, m.landing_meaning],
+          text: [{ text: "Phi nhập: ", bold: true }, m.landing_meaning],
           style: "small",
           margin: [0, 0, 0, 2],
         });
@@ -149,7 +149,7 @@ export function buildGlossary(index: KnowledgeIndex): PdfContent[] {
       style: "body",
     }),
     termRow("Phi hóa", {
-      text: 'Bốn Hóa Lộc/Quyền/Khoa/Kỵ "bay" từ thiên can cung mình tới các sao tương ứng trong lá số. Tạo dòng chảy năng lượng giữa các cung.',
+      text: "Bốn Hóa Lộc / Quyền / Khoa / Kỵ xuất phát từ thiên can của một cung, nhập vào các sao tương ứng trong lá số. Tạo dòng chảy năng lượng giữa các cung.",
       style: "body",
     }),
   ];

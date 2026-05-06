@@ -84,7 +84,7 @@ export function buildCoverPage(
       margin: [0, 0, 0, 0],
     },
     {
-      text: "iztro.solo.engineer · Báo cáo phản chiếu, không phải bói",
+      text: "iztro.solo.engineer",
       alignment: "center",
       style: "footer",
       margin: [0, 80, 0, 0],

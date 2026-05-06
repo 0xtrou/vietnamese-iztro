@@ -173,7 +173,7 @@ function buildPhiHoaBlock(pack: PalaceKnowledgePack): PdfContent[] {
         ` (${p.starName}) `,
         p.sourcePalaceName
           ? { text: `← từ cung ${p.sourcePalaceName}`, bold: true }
-          : { text: "(natal)", italics: true },
+          : { text: "(hóa năm sinh)", italics: true },
       ];
       out.push({ text: head, style: "body", margin: [0, 4, 0, 2] });
       if (p.receiveMeaning) {
@@ -222,7 +222,7 @@ function buildLlmBlock(title: string, llmText: string | null): PdfContent[] {
   if (!llmText) {
     return [
       {
-        text: `Chưa có luận giải LLM cho ${title}.`,
+        text: `Chưa có luận giải sâu cho ${title}. Bạn có thể vào màn hình "Luận giải chung" hoặc mở cung trong lá số để tạo + lưu.`,
         style: "mutedItalic",
         margin: [0, 8, 0, 4],
       },
@@ -260,7 +260,7 @@ export function buildPalaceSection(
   ];
   if (pack.natalPalaceName !== pack.palaceName) {
     metaParts.push("    ");
-    metaParts.push({ text: "Cung natal: ", bold: true });
+    metaParts.push({ text: "Cung Bản Mệnh: ", bold: true });
     metaParts.push(pack.natalPalaceName);
   }
   out.push({ text: metaParts, style: "small", margin: [0, 0, 0, 10] });
