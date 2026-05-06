@@ -27,13 +27,14 @@
   font-family: ui-serif, Georgia, "Times New Roman", serif;
   font-size: 11pt;
   line-height: 1.55;
-  max-width: 720px;
+  max-width: 820px;        /* A4 portrait content area ~177mm ≈ 668px @96dpi; 820px chừa biên + cho chart thở */
   margin: 0 auto;
   padding: 18mm 14mm 22mm 14mm;
+  box-sizing: border-box;
 }
 
 .print-page-landscape {
-  max-width: 1100px;
+  max-width: 1180px;       /* A4 landscape content area ~268mm ≈ 1013px @96dpi; 1180px cho rộng */
   padding: 14mm 14mm 16mm 14mm;
 }
 
@@ -401,17 +402,22 @@ body.print-landscape {
   font-style: inherit;
 }
 
-/* ChartView (.chart-grid) sizing inside print pages — fit A4 page */
+/* ChartView (.chart-grid) sizing inside print pages — fit A4 page.
+   Override globals.css rules: bỏ min-width 680px, bỏ minmax(160px) row,
+   bỏ negative margin của chart-grid-scroll. */
 .print-page .chart-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(4, 1fr);
-  gap: 1px;
-  background: #1A1916;
-  border: 1.5px solid #1A1916;
-  width: 100%;
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  grid-template-rows: repeat(4, 1fr) !important;
+  gap: 1px !important;
+  background: #1A1916 !important;
+  border: 1.5px solid #1A1916 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
   aspect-ratio: 1 / 1;
-  margin-bottom: 4mm;
+  margin: 0 0 4mm !important;
+  margin-top: 0 !important;
 }
 
 .print-page-landscape .chart-grid {
@@ -419,8 +425,11 @@ body.print-landscape {
 }
 
 .print-page .chart-grid-scroll {
-  width: 100%;
-  overflow: visible;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* ChartView CenterCard inherit grid position via inline style — already handled */
