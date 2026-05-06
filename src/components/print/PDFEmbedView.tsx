@@ -68,90 +68,79 @@ export function PDFEmbedView({
     setStage("generating");
 
     try {
-      const [{ default: jsPDF }, { default: html2canvas }] = await Promise.all([
-        import("jspdf"),
-        import("html2canvas"),
-      ]);
+      const { default: jsPDF } = await import("jspdf");
 
-      // Lấy children của print-page làm các "page" của PDF.
-      // Mỗi top-level <section> = 1 page (có thể spawn multiple pages nếu content dài).
-      const sections = Array.from(targetRef.current.children) as HTMLElement[];
-      if (sections.length === 0) {
-        // Fallback: render toàn bộ targetRef
-        sections.push(targetRef.current);
-      }
-
-      setProgress({ done: 0, total: sections.length });
-
-      // A4 dimensions in mm
+      // jsPDF.html() — text-based pagination với autoPaging: 'text'.
+      // Output PDF nhỏ hơn nhiều + scroll mượt vì text giữ làm text thật,
+      // không rasterize toàn bộ thành ảnh.
       const pageW = orientation === "landscape" ? 297 : 210;
-      const pageH = orientation === "landscape" ? 210 : 297;
-      const margin = 5; // mm (giảm từ 8 → 5 cho content rộng hơn)
+      const margin = 5;
       const contentW = pageW - margin * 2;
-      const contentH = pageH - margin * 2;
 
       const pdf = new jsPDF({
         unit: "mm",
         format: "a4",
         orientation,
         compress: true,
+        putOnlyUsedFonts: true,
       });
 
-      // Scale 1.0 + JPEG 0.7 = aggressive compression, file size ưu tiên hơn pixel sharpness.
-      // PDF viewer scroll mượt, vẫn đọc được rõ trên giấy in.
-      const SCALE = 1.0;
+      // Pseudo progress vì pdf.html() không emit progress events
+      const startTime = Date.now();
+      const progressTimer = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const fakePct = Math.min(95, Math.round((elapsed / 60000) * 95));
+        setProgress({ done: fakePct, total: 100 });
+      }, 300);
 
-      for (let i = 0; i < sections.length; i++) {
-        const section = sections[i];
-        if (!section) continue;
+      // Vietnamese support: Inter font Google Fonts subset có Vietnamese diacritics
+      const VN_FONT_FACES = [
+        {
+          family: "Inter",
+          src: [
+            {
+              url: "https://fonts.gstatic.com/s/inter/v18/UcCo3FwrK3iLTcvneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc2dUDMA.woff2",
+              format: "woff2" as const,
+            },
+          ],
+          weight: "400",
+          style: "normal",
+        },
+        {
+          family: "Inter",
+          src: [
+            {
+              url: "https://fonts.gstatic.com/s/inter/v18/UcCo3FwrK3iLTcvneQg7Ca725JhhKnNqk4j1ebLhBW8SrXTc2dUDMA.woff2",
+              format: "woff2" as const,
+            },
+          ],
+          weight: "600",
+          style: "normal",
+        },
+      ];
 
-        // Render section to canvas
-        const canvas = await html2canvas(section, {
-          scale: SCALE,
-          useCORS: true,
-          logging: false,
-          backgroundColor: "#fffef9",
-          windowWidth: section.offsetWidth || pageW * 3.78,
+      try {
+        await pdf.html(targetRef.current, {
+          x: margin,
+          y: margin,
+          width: contentW,
+          windowWidth: targetRef.current.scrollWidth || (orientation === "landscape" ? 1280 : 920),
+          autoPaging: "text",
+          margin: [margin, margin, margin + 3, margin],
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          fontFaces: VN_FONT_FACES as any,
+          html2canvas: {
+            scale: 1,
+            useCORS: true,
+            logging: false,
+            letterRendering: true,
+          } as never,
         });
-
-        const imgData = canvas.toDataURL("image/jpeg", 0.7);
-
-        // Tính scale để fit width content area, có thể cao hơn 1 trang → split
-        const imgWmm = contentW;
-        const imgHmm = (canvas.height / canvas.width) * contentW;
-
-        if (imgHmm <= contentH) {
-          // Fit 1 page
-          if (i > 0) pdf.addPage();
-          pdf.addImage(imgData, "JPEG", margin, margin, imgWmm, imgHmm, undefined, "FAST");
-        } else {
-          // Section dài hơn 1 page → split image bằng cách dịch y offset
-          let y = 0;
-          const pageHpx = (contentH / contentW) * canvas.width; // h px tương ứng 1 page
-          while (y < canvas.height) {
-            if (i > 0 || y > 0) pdf.addPage();
-            // Crop canvas slice
-            const sliceCanvas = document.createElement("canvas");
-            sliceCanvas.width = canvas.width;
-            sliceCanvas.height = Math.min(pageHpx, canvas.height - y);
-            const ctx = sliceCanvas.getContext("2d");
-            if (!ctx) break;
-            ctx.fillStyle = "#fffef9";
-            ctx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
-            ctx.drawImage(
-              canvas,
-              0, y, canvas.width, sliceCanvas.height,
-              0, 0, canvas.width, sliceCanvas.height,
-            );
-            const sliceData = sliceCanvas.toDataURL("image/jpeg", 0.92);
-            const sliceHmm = (sliceCanvas.height / sliceCanvas.width) * contentW;
-            pdf.addImage(sliceData, "JPEG", margin, margin, contentW, sliceHmm, undefined, "FAST");
-            y += pageHpx;
-          }
-        }
-
-        setProgress({ done: i + 1, total: sections.length });
+      } finally {
+        clearInterval(progressTimer);
       }
+
+      setProgress({ done: 100, total: 100 });
 
       const blob = pdf.output("blob");
       const url = URL.createObjectURL(blob);
