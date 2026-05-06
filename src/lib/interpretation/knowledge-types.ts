@@ -5,7 +5,9 @@
 
 export type StarCategory = "major" | "minor" | "adjective";
 export type MutagenKey = "loc" | "quyen" | "khoa" | "ki";
-export type BrightnessKey = "mieu" | "vuong" | "dac" | "loi" | "binh" | "ham" | "han";
+// 5 cấp chuẩn (voice-guide v1.2 / migration 040): Miếu > Vượng > Đắc > Bình > Hãm.
+// Legacy "loi" và "han" đã được consolidate (Lợi → Đắc, Hạn → Hãm).
+export type BrightnessKey = "mieu" | "vuong" | "dac" | "binh" | "ham";
 
 export interface StarRow {
   name: string;

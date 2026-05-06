@@ -7,7 +7,7 @@
  * Quy ước:
  *  - Cung tag:    [<TênCung>|<chi>|<can>]
  *  - Sao:         <Tên>(<độ sáng>)+<Hóa><⟲tự hóa>
- *  - Độ sáng:     M=Miếu V=Vượng Đ=Đắc L=Lợi B=Bình H=Hãm Hạ=Hạn
+ *  - Độ sáng:     M=Miếu V=Vượng Đ=Đắc B=Bình H=Hãm  (5 cấp chuẩn — voice-guide v1.2)
  *  - Tier prefix: ⊕ Cát · ⊖ Sát · ◇ Phụ · ○ Vòng
  *  - Triệt/Tuần:  ⊘Triệt↔<chi đối> · ⊙Tuần↔<chi đối>
  *  - Phi hóa:     <Hóa>→<đích cung> via <sao>  (⟲ = tự hóa)
@@ -27,9 +27,16 @@ import {
 } from "@/lib/iztro-service";
 
 // ── Brightness shorthand ────────────────────────────────────────────────────
+// 5-cấp chuẩn (voice-guide v1.2): Miếu > Vượng > Đắc > Bình > Hãm.
+// Legacy iztro labels (Lợi/Bất/Hạ/Hạn) đã được normalize về 5 cấp:
+//   Lợi → Đắc (round up); Bất / Hạ / Hạn → Hãm (round down).
 const BRIGHTNESS_SHORT: Record<string, string> = {
-  "Miếu": "M", "Vượng": "V", "Đắc": "Đ", "Lợi": "L",
-  "Bình": "B", "Hãm": "H", "Bất": "H", "Hạn": "Hạ",
+  "Miếu": "M", "Vượng": "V", "Đắc": "Đ", "Bình": "B", "Hãm": "H",
+  // Legacy aliases
+  "Lợi": "Đ",
+  "Bất": "H", "Bất đắc": "H",
+  "Hạ": "H", "Hạ địa": "H",
+  "Hạn": "H",
 };
 
 function shortB(b?: string | null): string {
@@ -151,7 +158,7 @@ function fmtPalaceLine(palace: Palace, bucket: PalaceStarBucket): string {
 export const COMPACT_LEGEND = [
   "═══ QUY ƯỚC RÚT GỌN ═══",
   "Cú pháp sao:  <Tên>(<độ sáng>)+<Hóa natal><⟲tự hóa>",
-  "Độ sáng:      M=Miếu V=Vượng Đ=Đắc L=Lợi B=Bình H=Hãm Hạ=Hạn",
+  "Độ sáng:      M=Miếu V=Vượng Đ=Đắc B=Bình H=Hãm  (5 cấp chuẩn)",
   "Hóa natal:    +Lộc · +Quyền · +Khoa · +Kỵ",
   "Tự hóa:       sao⟲ (cung tự sinh Hóa qua chính can mình)",
   "Tier sao:     ⊕ Cát · ⊖ Sát · ◇ Phụ · ○ Vòng (Tướng/Tử/Thái Tuế/Trường Sinh)",

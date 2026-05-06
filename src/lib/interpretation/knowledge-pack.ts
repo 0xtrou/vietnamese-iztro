@@ -40,15 +40,21 @@ const BRANCH_ORDER = [
 
 // iztro vi-VN dùng "Bất" cho key `bu`; DB của ta dùng "Hãm" / key `ham`.
 // Normalize iztro brightness label → DB key.
+// Migration 040: thu 7 cấp về 5 cấp chuẩn (Miếu/Vượng/Đắc/Bình/Hãm).
+//   Lợi → dac (round up); Bất / Hạ / Hạn → ham (round down).
 const BRIGHTNESS_LABEL_TO_KEY: Record<string, string> = {
   "Miếu": "mieu",
   "Vượng": "vuong",
   "Đắc": "dac",
-  "Lợi": "loi",
   "Bình": "binh",
   "Hãm": "ham",
+  // Legacy aliases — normalized at lookup time (DB no longer has loi/han rows)
+  "Lợi": "dac",
   "Bất": "ham",     // iztro vi-VN
-  "Hạn": "han",
+  "Bất đắc": "ham",
+  "Hạ": "ham",
+  "Hạ địa": "ham",
+  "Hạn": "ham",
 };
 
 function normalizeBrightnessKey(label?: string): string | null {
