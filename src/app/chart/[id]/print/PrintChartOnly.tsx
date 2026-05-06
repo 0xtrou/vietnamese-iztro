@@ -33,7 +33,7 @@ export function PrintChartOnly({ chart }: { chart: ChartRow }) {
       {/* HTML content render in normal flow — html2canvas cần element ở trong viewport
           mới rasterize được. PDFEmbedView overlay full-screen che bên trên nên user
           không thấy. */}
-      <div ref={targetRef} className="print-page print-page-landscape" style={{ width: "297mm" }}>
+      <div ref={targetRef} className="print-page print-page-landscape" style={{ width: "1124px" }}>
         <ChartView
           astrolabe={astrolabe}
           input={chart.input}

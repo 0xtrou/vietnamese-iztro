@@ -139,8 +139,37 @@ export function PDFEmbedView({
 
       // Disable @media screen "paper sheet" presentation while jsPDF.html measures
       // layout — nếu không, mỗi section bị ép 210mm × 297mm, lệch khỏi viewport
-      // 1100px của targetRef → autoPaging chia loạn / text positioned offscreen.
+      // 800px của targetRef → autoPaging chia loạn / text positioned offscreen.
       targetRef.current.dataset.pdfRendering = "true";
+
+      // Pre-rasterize phức tạp layouts (chart-grid, legend) → <img> để autoPaging:"text"
+      // không phải xử lý CSS grid + positioning. Mỗi <img> được autoPaging treat như
+      // 1 block đơn giản, render đúng vị trí.
+      const rasterizedReplacements: { original: HTMLElement; placeholder: HTMLImageElement }[] = [];
+      const { default: html2canvas } = await import("html2canvas");
+
+      const complexElements = Array.from(
+        targetRef.current.querySelectorAll<HTMLElement>(".chart-grid")
+      );
+      for (const el of complexElements) {
+        const rect = el.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) continue;
+        const canvas = await html2canvas(el, {
+          scale: 2,
+          useCORS: true,
+          logging: false,
+          backgroundColor: null,
+        });
+        const dataUrl = canvas.toDataURL("image/png");
+        const img = document.createElement("img");
+        img.src = dataUrl;
+        img.style.width = `${rect.width}px`;
+        img.style.height = `${rect.height}px`;
+        img.style.display = "block";
+        img.style.margin = "0 auto 4mm";
+        el.parentElement?.replaceChild(img, el);
+        rasterizedReplacements.push({ original: el, placeholder: img });
+      }
 
       try {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -148,7 +177,7 @@ export function PDFEmbedView({
           x: margin,
           y: margin,
           width: contentW,
-          windowWidth: targetRef.current.scrollWidth || (orientation === "landscape" ? 1400 : 1100),
+          windowWidth: orientation === "landscape" ? 1124 : 800,  // viewport budget = contentW(mm) / 0.25 mm/px
           autoPaging: "text",
           margin: [margin, margin, margin + 3, margin],
           html2canvas: {
@@ -160,6 +189,10 @@ export function PDFEmbedView({
         });
       } finally {
         clearInterval(progressTimer);
+        // Restore DOM — img placeholders → original chart-grid elements
+        for (const { original, placeholder } of rasterizedReplacements) {
+          placeholder.parentElement?.replaceChild(original, placeholder);
+        }
         delete targetRef.current.dataset.pdfRendering;
       }
 

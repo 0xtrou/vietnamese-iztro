@@ -329,7 +329,7 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
       />
       {/* HTML content render in normal flow — html2canvas cần element trong viewport
           mới rasterize. PDFEmbedView overlay full-screen che bên trên. */}
-      <div ref={targetRef} className="print-page" style={{ width: "1100px", margin: "0 auto" }}>
+      <div ref={targetRef} className="print-page" style={{ width: "800px", margin: "0 auto" }}>
         <PrintCover input={chart.input} center={center} />
         <PrintForeword />
 
