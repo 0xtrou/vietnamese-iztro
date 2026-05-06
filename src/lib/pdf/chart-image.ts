@@ -128,6 +128,16 @@ export async function rasterizeChart(
     [data-pdf-chart-offscreen] .chart-grid > div[style*="padding"] {
       padding: 5px 7px !important;
     }
+    /* Badges có background color (Triệt/Tuần/Lưu Hóa/Landing) — ascender + descender
+       fit gọn trong bg box. Override padding + line-height tight, display inline-block
+       để padding apply đúng. */
+    [data-pdf-chart-offscreen] .chart-grid span[style*="background:"][style*="color: white"],
+    [data-pdf-chart-offscreen] .chart-grid span[style*="background:"][style*="color:white"] {
+      display: inline-block !important;
+      padding: 3px 7px !important;
+      line-height: 1.25 !important;
+      vertical-align: baseline !important;
+    }
     /* Font sizes — giảm ~5-10% so với compactFonts của ChartView. */
     [data-pdf-chart-offscreen] .chart-grid [style*="font-size: 11px"] { font-size: 10.5px !important; }
     [data-pdf-chart-offscreen] .chart-grid [style*="font-size: 10.5px"] { font-size: 10px !important; }
