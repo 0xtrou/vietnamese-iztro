@@ -114,7 +114,7 @@ export function buildGlossary(index: KnowledgeIndex): PdfContent[] {
   );
   if (brightness.length > 0) {
     out.push({
-      text: "Độ sáng (miếu — vượng — đắc — lợi — bình — hãm — hạn)",
+      text: "Độ sáng (miếu — vượng — đắc — bình — hãm)",
       style: "h2",
     });
     const rows: PdfTableCell[][] = brightness.map((b) => {

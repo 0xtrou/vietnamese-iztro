@@ -125,7 +125,7 @@ function buildStarsBlock(pack: PalaceKnowledgePack): PdfContent[] {
 
   // Adjective stars — compact muted
   if (pack.stars.adjective.length > 0) {
-    out.push({ text: "Thần sát · tạp diệu · vòng", style: "h3" });
+    out.push({ text: "Thần sát · sao lẻ · vòng", style: "h3" });
     const adjParts = pack.stars.adjective
       .map((s) => s.name + (s.brightnessLabel ? ` (${s.brightnessLabel})` : ""))
       .join(" · ");

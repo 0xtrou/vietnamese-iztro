@@ -13,7 +13,7 @@
  *  5. Concatenate builder output into a single doc definition.
  *
  * Cache misses do NOT block PDF generation — builders render a graceful
- * "Chưa có luận giải LLM cho ..." line for missing sections.
+ * "Chưa có luận giải sâu cho ..." line for missing sections.
  */
 
 import {

@@ -64,7 +64,7 @@ export function buildForeword(): PdfContent[] {
         {
           text: [
             { text: "Phụ lục", bold: true },
-            " — thuật ngữ, tinh diệu, độ sáng, phi hóa",
+            " — thuật ngữ, các sao, độ sáng, phi hóa",
           ],
         },
       ],
