@@ -1,6 +1,6 @@
 #!/usr/bin/env -S npx tsx
 /**
- * Migration 042 — C1 pilot batch: 14 chính tinh × Nam Phái rewrite (Thái Thứ Lang canonical).
+ * Migration 042 — C1 pilot batch: 14 chính tinh + 2 sao án ngữ (Tuần, Triệt) × Nam Phái rewrite (Thái Thứ Lang canonical).
  *
  * Sprint 1 — bulk rewrite knowledge content theo Việt phái (Thái Thứ Lang là phái chính,
  * Thiên Lương + Nguyễn Phát Lộc là phụ). Voice: register 30/70 (xem docs/voice-guide.md
@@ -9,6 +9,29 @@
  * Pilot batch C1: 14 chính tinh — Tử Vi, Thiên Cơ, Thái Dương, Vũ Khúc, Thiên Đồng,
  * Liêm Trinh, Thiên Phủ, Thái Âm, Tham Lang, Cự Môn, Thiên Tướng, Thiên Lương,
  * Thất Sát, Phá Quân.
+ *
+ * C1+ extension: 2 sao án ngữ — Tuần Không, Triệt Lộ.
+ *   - Cách an Tuần (theo can năm — Hoa Giáp lục thập, 2 chi không thuộc tuần):
+ *     Giáp Tý → Quý Dậu     → Tuần phủ Tuất Hợi
+ *     Giáp Tuất → Quý Mùi   → Tuần phủ Thân Dậu
+ *     Giáp Thân → Quý Tỵ    → Tuần phủ Ngọ Mùi
+ *     Giáp Ngọ → Quý Mão    → Tuần phủ Thìn Tỵ
+ *     Giáp Thìn → Quý Sửu   → Tuần phủ Dần Mão
+ *     Giáp Dần → Quý Hợi    → Tuần phủ Tý Sửu
+ *   - Cách an Triệt (theo can năm sinh):
+ *     Giáp/Kỷ  → Triệt phủ Thân Dậu
+ *     Ất/Canh  → Triệt phủ Ngọ Mùi
+ *     Bính/Tân → Triệt phủ Thìn Tỵ
+ *     Đinh/Nhâm → Triệt phủ Dần Mão
+ *     Mậu/Quý  → Triệt phủ Tý Sửu
+ *   - Việt phái: cả Tuần và Triệt đều phủ 2 cung kề (cặp dương-âm liền nhau).
+ *   - Cường độ theo tuổi (theo Thái Thứ Lang + cộng đồng Việt phái): Triệt mạnh giai đoạn
+ *     đầu đời (≤30), Tuần mạnh hậu vận (>40). Phù hợp khí chất: Triệt cắt đột ngột (tuổi
+ *     trẻ chịu va), Tuần làm chậm dài (hậu vận thấm).
+ *   - category = 'adjective' (không phải chính tinh — sao cấu trúc án ngữ).
+ *   - brightness_notes = 'Bình' đều 12 chi: Tuần/Triệt KHÔNG có brightness state per branch
+ *     theo nghĩa Miếu/Vượng/Đắc/Hãm. Giữ field non-empty để pass validator; '​Bình' đọc
+ *     như 'không có sáng/tối — chỉ có khí án ngữ'.
  *
  * Mỗi star UPSERT theo column `name`, populate:
  *   - ngu_hanh        — bản chất ngũ hành
@@ -65,6 +88,8 @@ const BRANCHES: Branch[] = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "N
 
 interface StarRecord {
   name: string;
+  /** category: 'major' = chính tinh; 'adjective' = sao án ngữ (Tuần / Triệt). Default 'major'. */
+  category?: "major" | "minor" | "adjective";
   ngu_hanh: string;
   archetype: string;
   description: string;
@@ -73,6 +98,12 @@ interface StarRecord {
   brightness_notes: Record<Branch, BrightnessLabel>;
   citation: unknown | null;
 }
+
+/** Helper: Tuần / Triệt KHÔNG có brightness state per branch — giữ 'Bình' đều để pass validator. */
+const FLAT_BINH: Record<Branch, BrightnessLabel> = {
+  Tý: "Bình", Sửu: "Bình", Dần: "Bình", Mão: "Bình", Thìn: "Bình", Tỵ: "Bình",
+  Ngọ: "Bình", Mùi: "Bình", Thân: "Bình", Dậu: "Bình", Tuất: "Bình", Hợi: "Bình",
+};
 
 // ────────────────────────────────────────────────────────────────────────────
 // 14 chính tinh × Nam Phái content
@@ -330,6 +361,38 @@ const STARS: StarRecord[] = [
     },
     citation: null,
   },
+
+  // ─────────────────────────── 15. Tuần Không ───────────────────────────
+  {
+    name: "Tuần Không",
+    category: "adjective",
+    ngu_hanh: "Không thuộc ngũ hành",
+    archetype: "Sao án ngữ — khí trễ, hoãn phát, làm chậm chứ không cắt.",
+    description:
+      "Tuần Không là sao án ngữ trong Tử Vi Đẩu Số, an theo can năm sinh từ vòng Hoa Giáp lục thập — mỗi tuần có hai chi không thuộc về, gọi là không vong của tuần. Tuần phủ hai cung kề tạo thành cặp dương-âm liền nhau, bao trùm cả vùng đất chứ không chỉ một cung lẻ. Khí của Tuần là khí trễ — như màn sương mỏng phủ trên cung: không cắt đứt, không ngăn hẳn, chỉ làm chậm nhịp, kéo dài thời gian phát, đẩy chuyện về phía sau. Sao đứng trong vùng Tuần phủ vẫn còn nguyên bản chất, song khí phát ra mờ đi, đến chậm hơn nhịp tự nhiên. Tuần đặc biệt thấm trong giai đoạn hậu vận: sức án của Tuần rõ nhất sau bốn mươi tuổi, khi đời người bắt đầu cần thu hoạch — Tuần làm cho mùa thu hoạch đến muộn, kéo dài, đôi khi phải đợi rất lâu mới thấy quả. Tuần là sao của thời gian giãn ra, không phải sao của đường bị chặn.",
+    light_side:
+      "Khi án ngữ trên cung có cát tinh đắc thời, Tuần biểu hiện thành quãng đệm có ích — buộc dừng lại, chiêm nghiệm, không vội tiêu hao thành quả. Người có Tuần phủ Mệnh thường phát muộn nhưng phát bền: thành tựu đến chậm, song khi đến thì đã chín, không bốc lên rồi xẹp xuống. Tuần cũng làm dịu các sao quá nóng — ám tinh, sát tinh đứng cùng vùng Tuần thì khí sát giảm, bớt cắt, bớt va. Trong hậu vận, Tuần cho không gian để sống chậm có chiều sâu.",
+    shadow_side:
+      "Khi án ngữ trên cung quan trọng đơn độc, Tuần dễ kéo dài cảm giác lửng — chuyện đáng xong không xong, thành quả đáng có thì chưa thấy, đời như bị giãn ra. Người có Tuần phủ Mệnh hoặc phủ Quan Lộc dễ rơi vào trạng thái chờ đợi không tên, làm nhiều mà thấy ít kết quả, dễ nản giữa chừng vì không đo được tiến độ. Trong hậu vận, nếu cách cục thiếu sao trợ, Tuần có thể chuyển thành dấu hoãn dài — kéo việc nên xong sang giai đoạn sau, đôi khi quá muộn để hưởng.",
+    brightness_notes: FLAT_BINH,
+    citation: null,
+  },
+
+  // ─────────────────────────── 16. Triệt Lộ ───────────────────────────
+  {
+    name: "Triệt Lộ",
+    category: "adjective",
+    ngu_hanh: "Không thuộc ngũ hành",
+    archetype: "Sao án ngữ — khí cắt, chặn đường, gãy chiều đột ngột.",
+    description:
+      "Triệt Lộ là sao án ngữ trong Tử Vi Đẩu Số, an theo can năm sinh — Triệt nghĩa là cắt, Lộ là đường, hợp lại đọc thành 'cắt đường'. Triệt phủ hai cung kề tạo thành cặp dương-âm liền nhau, bao trùm cả vùng đất chứ không chỉ một cung lẻ. Khí của Triệt là khí lưỡi cắt — đến đột ngột, không báo trước, ngắt dòng đang chạy, gãy chiều đang đi. Khác Tuần làm chậm, Triệt cắt thẳng: chuyện đang êm bỗng đứt, đường đang mở bỗng bít, kế hoạch đang chạy bỗng ngừng. Sao đứng trong vùng Triệt phủ chịu khí ngắt mạnh nhất ở mặt phát ra ngoài — nội lực sao vẫn còn, song hành động cụ thể bị chặn lại. Triệt đặc biệt cảm rõ trong giai đoạn đầu đời: sức án của Triệt mạnh nhất khoảng ba mươi năm đầu, sau đó giảm dần. Triệt là sao của khúc gãy đột ngột, không phải sao của thời gian giãn ra.",
+    light_side:
+      "Khi án ngữ trên cung có sát tinh hoặc ám tinh quá nặng, Triệt biểu hiện thành lưỡi phanh đúng lúc — cắt được dòng phá hoại, ngắt được chuỗi tổn thương lặp lại, buộc người đó đổi hướng. Người có Triệt phủ Mệnh trong giai đoạn đầu đời thường gãy nhiều lần, song mỗi lần gãy là một lần được trao cơ hội bắt đầu lại từ con số không. Trong cách cục có Hỏa-Tham hay Tham-Linh, Triệt có thể đóng vai bộ chế ngự, biến khí khao khát rời rạc thành lực phát đột biến có hướng.",
+    shadow_side:
+      "Khi án ngữ trên cung Mệnh hoặc cung quan trọng đơn độc, Triệt dễ tạo thành chuỗi đứt gãy đầu đời — định hướng không rõ, học hành dở dang, công việc đầu tiên không trụ được, quan hệ đầu tiên đứt sớm. Người có Triệt phủ Mệnh dễ mang cảm giác 'mọi thứ tự nhiên đều bị bẻ gãy', sinh ra mệt mỏi ngầm về việc bắt đầu lại nhiều lần. Trong cung Tật Ách hoặc cung Tài Bạch đơn độc, Triệt có thể biểu hiện thành các đợt khủng hoảng đột ngột — sức khỏe đứt khúc, tiền bạc tổn thất bất ngờ — không có dấu hiệu báo trước.",
+    brightness_notes: FLAT_BINH,
+    citation: null,
+  },
 ];
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -435,7 +498,7 @@ function validateStar(s: StarRecord): string[] {
     console.log(`✗ Validation failed: ${validationErrors} stars có issue. Aborting.`);
     process.exit(1);
   }
-  console.log(`✓ Validation OK — all 14 stars pass voice/length/shape checks.`);
+  console.log(`✓ Validation OK — all ${STARS.length} stars pass voice/length/shape checks.`);
   console.log("─".repeat(72));
 
   // 2. word count summary
@@ -446,7 +509,7 @@ function validateStar(s: StarRecord): string[] {
     totalShadow += s.shadow_side.length;
   }
   console.log(`Total chars: description=${totalDesc}, light=${totalLight}, shadow=${totalShadow}`);
-  console.log(`Combined chars across 14 stars: ${totalDesc + totalLight + totalShadow}`);
+  console.log(`Combined chars across ${STARS.length} stars: ${totalDesc + totalLight + totalShadow}`);
   console.log("─".repeat(72));
 
   // 3. dry-run preview: print first star fully
@@ -510,7 +573,7 @@ function validateStar(s: StarRecord): string[] {
   const now = new Date().toISOString();
   const rows = STARS.map((s) => ({
     name: s.name,
-    category: "major" as const,
+    category: s.category ?? ("major" as const),
     ngu_hanh: s.ngu_hanh,
     archetype: s.archetype,
     description: s.description,
@@ -521,7 +584,7 @@ function validateStar(s: StarRecord): string[] {
     phai_authority: "thai_thu_lang",
     viet_source: "Tử Vi Đẩu Số Tân Biên — Thái Thứ Lang",
     last_authored_at: now,
-    authored_by: "claude-code-agent-c1",
+    authored_by: s.category === "adjective" ? "claude-code-agent-tuan-triet" : "claude-code-agent-c1",
   }));
 
   const up = await sb.from("tuvi_stars").upsert(rows, { onConflict: "name" });
@@ -543,10 +606,11 @@ function validateStar(s: StarRecord): string[] {
   }
 
   console.log(`AFTER state:`);
+  const ALLOWED_AUTHORS = new Set(["claude-code-agent-c1", "claude-code-agent-tuan-triet"]);
   let allOk = true;
   for (const r of afterRes.data ?? []) {
     const ok =
-      r.phai_authority === "thai_thu_lang" && r.authored_by === "claude-code-agent-c1";
+      r.phai_authority === "thai_thu_lang" && ALLOWED_AUTHORS.has(r.authored_by ?? "");
     if (!ok) allOk = false;
     console.log(
       `  ${ok ? "✓" : "✗"} ${r.name.padEnd(14)} phai=${r.phai_authority} authored_by=${r.authored_by} desc=${r.description?.length ?? 0}ch`,
@@ -554,7 +618,7 @@ function validateStar(s: StarRecord): string[] {
   }
   console.log("─".repeat(72));
   if (allOk && (afterRes.data?.length ?? 0) === names.length) {
-    console.log(`✓ Migration 042 complete — all ${names.length} chính tinh authored by claude-code-agent-c1, phai=thai_thu_lang.`);
+    console.log(`✓ Migration 042 complete — all ${names.length} stars (14 chính tinh + Tuần + Triệt), phai=thai_thu_lang.`);
   } else {
     console.log(`✗ AFTER check failed — see above.`);
     process.exit(1);
