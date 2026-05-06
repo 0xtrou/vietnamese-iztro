@@ -70,9 +70,6 @@ export function PDFEmbedView({
     try {
       const { default: jsPDF } = await import("jspdf");
 
-      // jsPDF.html() — text-based pagination với autoPaging: 'text'.
-      // Output PDF nhỏ hơn nhiều + scroll mượt vì text giữ làm text thật,
-      // không rasterize toàn bộ thành ảnh.
       const pageW = orientation === "landscape" ? 297 : 210;
       const margin = 5;
       const contentW = pageW - margin * 2;
@@ -85,7 +82,42 @@ export function PDFEmbedView({
         putOnlyUsedFonts: true,
       });
 
-      // Pseudo progress vì pdf.html() không emit progress events
+      // ── Load Vietnamese-supporting TTF font + register vào VFS ──
+      // jsPDF.html() autoPaging:"text" cần TTF embed (woff/woff2 không support).
+      // Roboto TTF self-host trong /public/fonts/ — Vietnamese subset đầy đủ.
+      setProgress({ done: 0, total: 100 });
+
+      async function fetchAsBase64(url: string): Promise<string> {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`Font fetch ${url} failed: ${res.status}`);
+        const buf = await res.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        let bin = "";
+        const CHUNK = 0x8000;
+        for (let i = 0; i < bytes.byteLength; i += CHUNK) {
+          bin += String.fromCharCode.apply(null, Array.from(bytes.subarray(i, i + CHUNK)));
+        }
+        return btoa(bin);
+      }
+
+      const [regular, bold] = await Promise.all([
+        fetchAsBase64("/fonts/Roboto-Regular.ttf"),
+        fetchAsBase64("/fonts/Roboto-Bold.ttf"),
+      ]);
+
+      pdf.addFileToVFS("Roboto-Regular.ttf", regular);
+      pdf.addFont("Roboto-Regular.ttf", "Roboto", "normal");
+      pdf.addFileToVFS("Roboto-Bold.ttf", bold);
+      pdf.addFont("Roboto-Bold.ttf", "Roboto", "bold");
+      pdf.setFont("Roboto", "normal");
+
+      // Wait for browser to load Roboto from CSS @font-face (so html2canvas measures
+      // with same font jsPDF uses) — document.fonts.ready resolves khi all fonts loaded.
+      if (typeof document !== "undefined" && document.fonts) {
+        await document.fonts.ready;
+      }
+
+      // ── Pseudo progress ──
       const startTime = Date.now();
       const progressTimer = setInterval(() => {
         const elapsed = Date.now() - startTime;
@@ -93,48 +125,21 @@ export function PDFEmbedView({
         setProgress({ done: fakePct, total: 100 });
       }, 300);
 
-      // Vietnamese support: Inter font Google Fonts subset có Vietnamese diacritics
-      const VN_FONT_FACES = [
-        {
-          family: "Inter",
-          src: [
-            {
-              url: "https://fonts.gstatic.com/s/inter/v18/UcCo3FwrK3iLTcvneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc2dUDMA.woff2",
-              format: "woff2" as const,
-            },
-          ],
-          weight: "400",
-          style: "normal",
-        },
-        {
-          family: "Inter",
-          src: [
-            {
-              url: "https://fonts.gstatic.com/s/inter/v18/UcCo3FwrK3iLTcvneQg7Ca725JhhKnNqk4j1ebLhBW8SrXTc2dUDMA.woff2",
-              format: "woff2" as const,
-            },
-          ],
-          weight: "600",
-          style: "normal",
-        },
-      ];
-
       try {
-        await pdf.html(targetRef.current, {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        await (pdf.html as any)(targetRef.current, {
           x: margin,
           y: margin,
           width: contentW,
           windowWidth: targetRef.current.scrollWidth || (orientation === "landscape" ? 1280 : 920),
           autoPaging: "text",
           margin: [margin, margin, margin + 3, margin],
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          fontFaces: VN_FONT_FACES as any,
           html2canvas: {
             scale: 1,
             useCORS: true,
             logging: false,
             letterRendering: true,
-          } as never,
+          },
         });
       } finally {
         clearInterval(progressTimer);

@@ -21,16 +21,40 @@
 
 /* ─── Print mode (when printing OR khi route trong /print/) ─── */
 
+/* Self-hosted Roboto TTF — jsPDF.html() cần TTF embed cho Vietnamese support.
+   Browser dùng cùng font qua @font-face để html2canvas measure khớp. */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Roboto-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/Roboto-Bold.ttf') format('truetype');
+}
+
 .print-page {
   background: #fffef9;
   color: #1A1916;
-  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-family: 'Roboto', system-ui, sans-serif;   /* Roboto = jsPDF VFS font matching */
   font-size: 11pt;
   line-height: 1.55;
-  max-width: 920px;        /* tăng từ 820 → có thêm chỗ thở cho content */
+  max-width: 920px;
   margin: 0 auto;
-  padding: 10mm 10mm 12mm 10mm;   /* giảm padding 14-18mm → 10-12mm */
+  padding: 10mm 10mm 12mm 10mm;
   box-sizing: border-box;
+}
+
+/* Force Roboto cho TẤT CẢ children — đảm bảo jsPDF font-matcher resolve đúng "Roboto"
+   và không fallback Helvetica WinAnsi (không support Việt diacritics). */
+.print-page,
+.print-page * {
+  font-family: 'Roboto', system-ui, sans-serif !important;
 }
 
 .print-page-landscape {
