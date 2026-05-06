@@ -30,6 +30,8 @@ import {
 } from "@/components/print/PrintSections";
 import { Markdown } from "@/components/Markdown";
 import { PrintLoadingOverlay } from "@/components/print/PrintLoadingOverlay";
+import { PrintChartGrid } from "@/components/print/PrintChartGrid";
+import { PrintLegend } from "@/components/print/PrintLegend";
 
 const DOMAIN_ORDER: OverviewDomain[] = ["spiritual", "social", "career-family", "legacy"];
 
@@ -381,6 +383,20 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
       <div className="print-page">
         <PrintCover input={chart.input} center={center} />
         <PrintForeword />
+
+        {/* Chart map full-fidelity */}
+        <section className="print-page-break">
+          <h1>Lá số 12 cung</h1>
+          <PrintChartGrid
+            astrolabe={astrolabe}
+            center={center}
+            input={chart.input}
+            periodLabel={period.label}
+            size="large"
+          />
+          <PrintLegend compact />
+        </section>
+
         <PrintChartFrame input={chart.input} center={center} />
 
         {/* 12 cung detail */}
@@ -450,6 +466,7 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
           />
         ))}
 
+        <PrintLegend />
         <PrintGlossary index={index} />
       </div>
     </>
