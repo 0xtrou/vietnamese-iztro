@@ -102,23 +102,30 @@ export async function rasterizeChart(
   ].join(";");
 
   // CSS overrides — fix các issue khi html2canvas raster ChartView:
-  //  1. Outgoing phi-hóa lines có `overflow: hidden + whiteSpace: nowrap` →
-  //     glyph ascent/descent bị clip vertical (top half only render).
-  //     → relax overflow + tăng line-height.
-  //  2. Tăng grid row min-height để cells không bị crammed.
-  //  3. Bỏ min-width 680 (ta set width = 1200, không cần scroll fallback).
+  //  1. Outgoing phi-hóa lines có inline `overflow: hidden + whiteSpace: nowrap` →
+  //     glyph descenders bị clip vertical (chỉ thấy nửa trên chữ).
+  //  2. Tăng grid row min-height + line-height để cells thoải mái.
+  //  3. Bỏ min-width 680 (ta set width = 1200).
+  // Style được mount ở <head> để đảm bảo cascade tới mọi element trong container.
   const styleOverride = document.createElement("style");
+  styleOverride.setAttribute("data-pdf-chart-override", "true");
   styleOverride.textContent = `
     [data-pdf-chart-offscreen] .chart-grid {
       min-width: 0 !important;
-      grid-template-rows: repeat(4, minmax(240px, auto)) !important;
+      grid-template-rows: repeat(4, minmax(260px, auto)) !important;
     }
-    [data-pdf-chart-offscreen] .chart-grid > div > div > div {
+    /* Sledgehammer: override mọi overflow:hidden + line-height tight trong cells */
+    [data-pdf-chart-offscreen] .chart-grid * {
       overflow: visible !important;
       line-height: 1.5 !important;
+      text-overflow: clip !important;
+    }
+    /* Phi-hóa rows: cho text wrap nếu cần, không clip */
+    [data-pdf-chart-offscreen] .chart-grid div[style*="white-space"] {
+      white-space: normal !important;
     }
   `;
-  container.appendChild(styleOverride);
+  document.head.appendChild(styleOverride);
   document.body.appendChild(container);
 
   // Save + force light theme (PDF design tokens mirror light mode).
@@ -175,6 +182,11 @@ export async function rasterizeChart(
     }
     try {
       container.remove();
+    } catch {
+      /* idem */
+    }
+    try {
+      styleOverride.remove();
     } catch {
       /* idem */
     }
