@@ -1,6 +1,6 @@
 import type { Astrolabe, PeriodInfo, PhiHoaLanding, MutagenKey } from "../iztro-service";
 
-export type Layer = "tuvi" | "truyenthong" | "tamly" | "tamlinh";
+export type Layer = "truyenthong" | "tamly" | "tamlinh";
 
 /**
  * Frame = lăng kính diễn giải. User xoay được để chuyển góc nhìn:
@@ -20,14 +20,12 @@ export type Frame = "lesson" | "nature";
  */
 export const LAYER_LABELS_BY_FRAME: Record<Frame, Record<Layer, string>> = {
   lesson: {
-    tuvi: "Tử Vi cổ điển",
-    truyenthong: "Bài học đời thường",
+    truyenthong: "Truyền thống",
     tamly: "Bài học tâm lý",
     tamlinh: "Bài học linh hồn",
   },
   nature: {
-    tuvi: "Tử Vi cổ điển",
-    truyenthong: "Biểu hiện đời thường",
+    truyenthong: "Truyền thống",
     tamly: "Cấu trúc tâm lý",
     tamlinh: "Thiết kế linh hồn",
   },

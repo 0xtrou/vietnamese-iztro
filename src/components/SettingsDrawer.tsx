@@ -6,7 +6,7 @@
  *
  * Bao gồm:
  *  - Khung diễn giải (frame): Bản chất / Bài học
- *  - Tầng đọc (layer): Tử Vi cổ điển / Biểu hiện đời thường / Cấu trúc tâm lý / Thiết kế linh hồn
+ *  - Tầng đọc (layer): Truyền thống / Tâm lý / Tâm linh
  *  - Description từ DB cho mỗi lựa chọn
  */
 
@@ -17,7 +17,7 @@ import type { Frame, Layer } from "@/lib/interpretation/types";
 import { Markdown } from "./Markdown";
 
 const FRAMES: Frame[] = ["nature", "lesson"];
-const LAYERS: Layer[] = ["tuvi", "truyenthong", "tamly", "tamlinh"];
+const LAYERS: Layer[] = ["truyenthong", "tamly", "tamlinh"];
 
 export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { frame, layer, setFrame, setLayer } = useSettings();

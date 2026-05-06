@@ -89,7 +89,7 @@ export interface PhiHoaReceiveRow {
 }
 
 export type FrameKey = "nature" | "lesson";
-export type LayerKey = "tuvi" | "truyenthong" | "tamly" | "tamlinh";
+export type LayerKey = "truyenthong" | "tamly" | "tamlinh";
 
 export interface FrameRow {
   key: FrameKey;

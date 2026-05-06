@@ -23,7 +23,7 @@ const STORAGE_KEY = "tuvi-app:settings";
 
 const DEFAULTS: { frame: Frame; layer: Layer } = {
   frame: "nature",
-  layer: "tuvi",
+  layer: "truyenthong",
 };
 
 interface Settings {
@@ -47,10 +47,12 @@ function loadFromStorage(): Settings {
     return {
       frame: parsed.frame === "lesson" || parsed.frame === "nature" ? parsed.frame : DEFAULTS.frame,
       layer:
-        parsed.layer === "tuvi" || parsed.layer === "truyenthong" ||
+        parsed.layer === "truyenthong" ||
         parsed.layer === "tamly" || parsed.layer === "tamlinh"
           ? parsed.layer
-          : DEFAULTS.layer,
+          : parsed.layer === "tuvi"
+            ? "truyenthong" // legacy migration: tuvi merged into truyenthong (voice-guide v1.1)
+            : DEFAULTS.layer,
     };
   } catch {
     return DEFAULTS;
