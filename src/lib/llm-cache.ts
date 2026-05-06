@@ -6,7 +6,7 @@
  * exports the key shape + version so client + server agree on key format.
  */
 
-const PROMPT_VERSION = "p6.1-thuan-viet"; // voice-guide v1.2: register 30/70 cổ điển + hiện đại, brightness sáng/tối narrative, thuần Việt strict (no English code-switch dù 1 từ)
+const PROMPT_VERSION = "p6.2-no-phai-compare"; // voice-guide v1.2: cấm surface phái Bắc/Trung comparison cho user — chỉ luận Nam phái direct, không "khác phái Bắc đọc là X"
 
 export interface CacheKeyParts {
   chartId: string;

@@ -134,11 +134,12 @@ const VIET_PHAI_GROUNDING = [
   "- Phái chính: Thái Thứ Lang (đọc độ sáng, cách cục, phi hóa).",
   "- Tham chiếu phụ: Thiên Lương + Nguyễn Phát Lộc.",
   "- Thư viện iztro dựa vào phái Bắc + Trung Châu — chỉ dùng đối chiếu, KHÔNG đọc làm chính.",
-  "Khi iztro lệch với phái Việt — đọc theo phái VIỆT làm chính. Có thể ghi chú '(theo phái Trung là X)' nếu hữu ích.",
-  "Ví dụ thường gặp:",
-  "- Thiên Lương tại Thân: Trung = Hãm | Việt = Vượng (cách Lương Mã giao trì)",
-  "- Thiên Lương tại Dậu: Trung = Đắc/Bình | Việt = Hãm (mất phù tá Thái Dương)",
-  "- Triệt / Tuần phái Việt phủ 2 cung kề (không 1 cung như iztro).",
+  "Khi iztro lệch với phái Việt — đọc theo phái VIỆT làm chính.",
+  "**CẤM TUYỆT ĐỐI** đưa so sánh phái Bắc/Trung vào output user-facing. KHÔNG '(theo phái Trung là X)', KHÔNG 'khác phái Bắc đọc là Y'. User chỉ cần Nam phái reading. Tập trung vào LUẬN GIẢI, không phải so sánh truyền thống.",
+  "Khác biệt phái nội bộ (LLM tham chiếu — KHÔNG output ra prose):",
+  "- Thiên Lương tại Thân: Việt = Vượng (cách Lương Mã giao trì)",
+  "- Thiên Lương tại Dậu: Việt = Hãm (mất phù tá Thái Dương)",
+  "- Triệt / Tuần phái Việt phủ 2 cung kề.",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 

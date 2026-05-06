@@ -109,7 +109,7 @@ async function main() {
 
   console.log("📚 Loading knowledge index từ Supabase...");
   const index = await loadKnowledgeIndex();
-  console.log(`   ${index.stars?.length || 0} sao, ${index.palaces?.length || 0} cung\n`);
+  console.log(`   ${index.starByName?.size ?? 0} sao, ${index.palaceByName?.size ?? 0} cung\n`);
 
   const pack = buildPalaceKnowledgePack({ astrolabe, palace, period, index });
 
