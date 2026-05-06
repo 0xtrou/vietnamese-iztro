@@ -72,7 +72,7 @@ export function buildChartFrame(
       kvRow("Thân chủ", `${center.thanChu} — định khí của thân`),
     ];
     out.push(
-      { text: "Cốt khung", style: "h2" },
+      { text: "Cấu trúc", style: "h2" },
       {
         table: { widths: ["auto", "*"], body: centerRows },
         layout: KV_LAYOUT,
@@ -81,7 +81,7 @@ export function buildChartFrame(
     );
   } else {
     out.push({
-      text: "Chưa tính được cốt khung — bạn có thể xem lại dữ liệu sinh.",
+      text: "Chưa tính được cấu trúc — bạn có thể xem lại dữ liệu sinh.",
       style: "mutedItalic",
     });
   }

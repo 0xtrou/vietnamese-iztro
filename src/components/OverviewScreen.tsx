@@ -1005,7 +1005,7 @@ function ChartFrameSynthesis({
             textAlign: "center",
           }}
         >
-          Bạn có thể bấm &quot;Luận giải khung&quot; để xem phân tích cốt khung
+          Bạn có thể bấm &quot;Luận giải khung&quot; để xem phân tích cấu trúc
           lá số (Mệnh × Cục × Thân × Mệnh chủ × Thân chủ).
         </div>
       ) : error ? (

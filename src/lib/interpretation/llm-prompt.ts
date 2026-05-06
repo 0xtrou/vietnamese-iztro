@@ -347,20 +347,20 @@ const BRIGHTNESS_TRADITION_NOTE = [
 
 const LAYER_GUIDANCE_LESSON: Partial<Record<Layer, string>> = {
   truyenthong:
-    "Tầng BÀI HỌC ĐỜI THƯỜNG — bài học về lĩnh vực vật chất cụ thể (sức khỏe, tài, tình, sự nghiệp, gia đình). Ngôn ngữ thực tiễn, gần đời sống. Hỏi: 'Đương số đang học bài gì trong lĩnh vực này, biểu hiện thấy được trong đời thường.'",
+    "Tầng BÀI HỌC ĐỜI THƯỜNG — bài học về lĩnh vực vật chất cụ thể (sức khỏe, tài, tình, sự nghiệp, gia đình). Ngôn ngữ thực tiễn, gần đời sống. Mô tả bài học đương số đang học trong lĩnh vực này, qua biểu hiện thấy được trong đời thường.",
   tamly:
-    "Tầng BÀI HỌC TÂM LÝ — cách cục tâm lý cần thấy + chữa lành. Vô thức, mặt khuất, cơ chế phòng vệ, khuôn mẫu nghiệp truyền. Hỏi: 'Bài học này phát sinh từ tổn thương / niềm tin nào? Cần chữa lành ở đâu để chuyển hóa?'",
+    "Tầng BÀI HỌC TÂM LÝ — cách cục tâm lý cần thấy + chữa lành. Vô thức, mặt khuất, cơ chế phòng vệ, khuôn mẫu nghiệp truyền. Mô tả nguồn của bài học (tổn thương / niềm tin) và vùng cần chữa lành để chuyển hóa.",
   tamlinh:
     "Tầng BÀI HỌC LINH HỒN — quy luật nhân quả + thức tỉnh. Tại sao linh hồn chọn cách cục này? Bài học xuyên kiếp nào đang được hoàn tất? Khung viết: 'Cách cục này có thể đọc như một bài học nghiệp về [X]. Khi hoàn thành, linh hồn được tự do hơn ở chiều nào?'",
 };
 
 const LAYER_GUIDANCE_NATURE: Partial<Record<Layer, string>> = {
   truyenthong:
-    "Tầng BIỂU HIỆN ĐỜI THƯỜNG — cách cục này biểu hiện trong lĩnh vực vật chất nào, thuận dòng ở môi trường nào, nén lại ở môi trường nào. Ngôn ngữ thực tiễn. Hỏi: 'Đất nào cách cục này tỏa sáng — sự nghiệp, quan hệ, tài, gia đình? Đặt sai đất sẽ thành dạng gì?'",
+    "Tầng BIỂU HIỆN ĐỜI THƯỜNG — cách cục này biểu hiện trong lĩnh vực vật chất nào, thuận dòng ở môi trường nào, nén lại ở môi trường nào. Ngôn ngữ thực tiễn. Mô tả các đất cách cục tỏa sáng (sự nghiệp / quan hệ / tài / gia đình) và biểu hiện khi đặt sai đất.",
   tamly:
-    "Tầng CẤU TRÚC TÂM LÝ — mô thức nội tâm bẩm sinh, chiều sâu cảm xúc, cơ chế phản ứng tự nhiên. KHÔNG phải tổn thương cần chữa. Hỏi: 'Cách cục tâm lý gốc của họ có thiên hướng gì? Vùng nhạy cảm + giàu chất liệu nào sẵn có? Hướng nuôi dưỡng + môi trường cộng hưởng là gì?'",
+    "Tầng CẤU TRÚC TÂM LÝ — mô thức nội tâm bẩm sinh, chiều sâu cảm xúc, cơ chế phản ứng tự nhiên. KHÔNG phải tổn thương cần chữa. Mô tả thiên hướng cách cục tâm lý gốc, vùng nhạy cảm và giàu chất liệu sẵn có, hướng nuôi dưỡng + môi trường cộng hưởng.",
   tamlinh:
-    "Tầng THIẾT KẾ LINH HỒN — cách cục gốc tinh thần, lý do linh hồn chọn ngữ pháp này. Hỏi: 'Linh hồn chọn cách cục này để phát huy chiều [X] trong kiếp này. Đất phát triển + hướng đời cộng hưởng là gì để cách cục này nở trọn?'",
+    "Tầng THIẾT KẾ LINH HỒN — cách cục gốc tinh thần, lý do linh hồn chọn ngữ pháp này. Mô tả chiều linh hồn chọn cách cục này để phát huy trong kiếp này, đất phát triển + hướng đời cộng hưởng để cách cục nở trọn.",
 };
 
 function getLayerGuidance(layer: Layer, frame: Frame): string {
