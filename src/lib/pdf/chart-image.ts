@@ -56,7 +56,7 @@ export interface ChartImageResult {
   heightPx: number;
 }
 
-const DEFAULT_WIDTH = 720;
+const DEFAULT_WIDTH = 1200;  // wider source = bigger cells = phi-hóa/decadal/changsheng12 không overlap
 const RENDER_TIMEOUT_MS = 5000;
 const CAPTURE_SCALE = 2;
 
