@@ -111,10 +111,22 @@ export function PDFEmbedView({
       pdf.addFont("Roboto-Bold.ttf", "Roboto", "bold");
       pdf.setFont("Roboto", "normal");
 
-      // Wait for browser to load Roboto from CSS @font-face (so html2canvas measures
-      // with same font jsPDF uses) — document.fonts.ready resolves khi all fonts loaded.
+      // Wait for browser to load Roboto from CSS @font-face. document.fonts.ready
+      // resolves khi all loaded fonts done, NHƯNG layout có thể chưa reflow với Roboto.
+      // Explicit load + force reflow để CSS measurements khớp jsPDF Roboto VFS metrics.
       if (typeof document !== "undefined" && document.fonts) {
+        await Promise.all([
+          document.fonts.load("400 9pt Roboto"),
+          document.fonts.load("700 9pt Roboto"),
+          document.fonts.load("400 14pt Roboto"),
+          document.fonts.load("700 14pt Roboto"),
+        ]);
         await document.fonts.ready;
+        // Force layout reflow + paint với new font — getBoundingClientRect dùng
+        // measurements mới nhất.
+        targetRef.current.getBoundingClientRect();
+        await new Promise((r) => requestAnimationFrame(() => r(null)));
+        await new Promise((r) => requestAnimationFrame(() => r(null)));
       }
 
       // ── Pseudo progress ──

@@ -27,14 +27,14 @@
   font-family: 'Roboto';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: block;     /* block = wait for Roboto, no FOUT — measurements khớp jsPDF */
   src: url('/fonts/Roboto-Regular-v2.ttf') format('truetype');
 }
 @font-face {
   font-family: 'Roboto';
   font-style: normal;
   font-weight: 700;
-  font-display: swap;
+  font-display: block;
   src: url('/fonts/Roboto-Bold-v2.ttf') format('truetype');
 }
 
