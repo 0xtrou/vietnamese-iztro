@@ -3,21 +3,27 @@
 import { useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { computeAstrolabe, resolvePeriod } from "@/lib/iztro-service";
-import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import type { ChartRow } from "@/lib/actions/chart";
 import { PrintToolbar } from "@/components/print/PrintToolbar";
-import { PrintChartGrid } from "@/components/print/PrintChartGrid";
+import { ChartView } from "@/components/chart/ChartView";
 import { PrintLegend } from "@/components/print/PrintLegend";
 
 export function PrintChartOnly({ chart }: { chart: ChartRow }) {
   const router = useRouter();
+  const refYear = new Date().getFullYear();
   const astrolabe = useMemo(() => computeAstrolabe(chart.input), [chart.input]);
   const period = useMemo(() => resolvePeriod(astrolabe, "natal", new Date()), [astrolabe]);
-  const center = useMemo(() => buildChartCenterInfo(astrolabe), [astrolabe]);
 
   useEffect(() => {
     document.body.classList.add("print-landscape");
-    return () => { document.body.classList.remove("print-landscape"); };
+    // Force light theme cho print (CSS vars resolve light values)
+    const html = document.documentElement;
+    const prevClass = html.className;
+    html.className = "theme-light";
+    return () => {
+      document.body.classList.remove("print-landscape");
+      html.className = prevClass;
+    };
   }, []);
 
   return (
@@ -28,12 +34,13 @@ export function PrintChartOnly({ chart }: { chart: ChartRow }) {
         onClose={() => router.push(`/chart/${chart.id}`)}
       />
       <div className="print-page print-page-landscape">
-        <PrintChartGrid
+        <ChartView
           astrolabe={astrolabe}
-          center={center}
           input={chart.input}
-          periodLabel={period.label}
-          size="small"
+          period={period}
+          periodKind="natal"
+          refYear={refYear}
+          size="compact"
         />
 
         <PrintLegend compact />

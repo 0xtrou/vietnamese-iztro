@@ -30,7 +30,7 @@ import {
 } from "@/components/print/PrintSections";
 import { Markdown } from "@/components/Markdown";
 import { PrintLoadingOverlay } from "@/components/print/PrintLoadingOverlay";
-import { PrintChartGrid } from "@/components/print/PrintChartGrid";
+import { ChartView } from "@/components/chart/ChartView";
 import { PrintLegend } from "@/components/print/PrintLegend";
 
 const DOMAIN_ORDER: OverviewDomain[] = ["spiritual", "social", "career-family", "legacy"];
@@ -97,6 +97,14 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
   const router = useRouter();
   const { frame, layer } = useSettings();
   const { status: knStatus, index } = useKnowledge();
+
+  // Force light theme cho print
+  useEffect(() => {
+    const html = document.documentElement;
+    const prevClass = html.className;
+    html.className = "theme-light";
+    return () => { html.className = prevClass; };
+  }, []);
 
   const astrolabe = useMemo(() => computeAstrolabe(chart.input), [chart.input]);
   const period = useMemo(() => resolvePeriod(astrolabe, "natal", new Date()), [astrolabe]);
@@ -384,15 +392,15 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
         <PrintCover input={chart.input} center={center} />
         <PrintForeword />
 
-        {/* Chart map full-fidelity */}
+        {/* Chart map full-fidelity — dùng cùng ChartView như trang lá số */}
         <section className="print-page-break">
           <h1>Lá số 12 cung</h1>
-          <PrintChartGrid
+          <ChartView
             astrolabe={astrolabe}
-            center={center}
             input={chart.input}
-            periodLabel={period.label}
-            size="large"
+            period={period}
+            periodKind="natal"
+            refYear={new Date().getFullYear()}
           />
           <PrintLegend compact />
         </section>
