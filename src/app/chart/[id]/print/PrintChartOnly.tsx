@@ -30,31 +30,22 @@ export function PrintChartOnly({ chart }: { chart: ChartRow }) {
 
   return (
     <>
-      {/* HTML content cho html2pdf rasterize — ẩn off-screen, không hiện cho user */}
-      <div
-        style={{
-          position: "fixed",
-          left: "-9999px",
-          top: 0,
-          width: "297mm", // A4 landscape
-          background: "#fffef9",
-        }}
-        aria-hidden="true"
-      >
-        <div ref={targetRef} className="print-page print-page-landscape">
-          <ChartView
-            astrolabe={astrolabe}
-            input={chart.input}
-            period={period}
-            periodKind="natal"
-            refYear={refYear}
-            size="compact"
-          />
-          <PrintLegend compact />
-          <div style={{ marginTop: "3mm", fontSize: "8pt", color: "#5A554F", textAlign: "center", display: "flex", justifyContent: "space-between" }}>
-            <span>iztro.solo.engineer</span>
-            <span>In: {new Date().toISOString().slice(0, 10)}</span>
-          </div>
+      {/* HTML content render in normal flow — html2canvas cần element ở trong viewport
+          mới rasterize được. PDFEmbedView overlay full-screen che bên trên nên user
+          không thấy. */}
+      <div ref={targetRef} className="print-page print-page-landscape" style={{ width: "297mm" }}>
+        <ChartView
+          astrolabe={astrolabe}
+          input={chart.input}
+          period={period}
+          periodKind="natal"
+          refYear={refYear}
+          size="compact"
+        />
+        <PrintLegend compact />
+        <div style={{ marginTop: "3mm", fontSize: "8pt", color: "#5A554F", textAlign: "center", display: "flex", justifyContent: "space-between" }}>
+          <span>iztro.solo.engineer</span>
+          <span>In: {new Date().toISOString().slice(0, 10)}</span>
         </div>
       </div>
 

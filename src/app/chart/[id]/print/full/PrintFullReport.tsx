@@ -327,12 +327,9 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
         ready={knStatus === "ready" && !!index && cacheStatus.done}
         onClose={() => router.push(`/chart/${chart.id}`)}
       />
-      {/* HTML content cho html2pdf rasterize — ẩn off-screen */}
-      <div
-        style={{ position: "fixed", left: "-9999px", top: 0, width: "210mm", background: "#fffef9" }}
-        aria-hidden="true"
-      >
-        <div ref={targetRef} className="print-page">
+      {/* HTML content render in normal flow — html2canvas cần element trong viewport
+          mới rasterize. PDFEmbedView overlay full-screen che bên trên. */}
+      <div ref={targetRef} className="print-page" style={{ width: "210mm", margin: "0 auto" }}>
         <PrintCover input={chart.input} center={center} />
         <PrintForeword />
 
@@ -422,7 +419,6 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
 
         <PrintLegend />
         {index && <PrintGlossary index={index} />}
-        </div>
       </div>
     </>
   );
