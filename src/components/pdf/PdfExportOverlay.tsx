@@ -17,10 +17,7 @@ import { useEffect, useRef, useState } from "react";
 import { useKnowledge } from "@/lib/knowledge-context";
 import { useSettings } from "@/lib/settings-context";
 import { generatePdfBlob } from "@/lib/pdf/runtime";
-import {
-  buildFullReportDocDefinition,
-  buildChartOnlyDocDefinition,
-} from "@/lib/pdf/build-full-report";
+import { buildFullReportDocDefinition } from "@/lib/pdf/build-full-report";
 import type { ChartRow } from "@/lib/actions/chart";
 
 export type PdfExportKind = "full" | "chart-only";
@@ -72,25 +69,18 @@ export function PdfExportOverlay({ chart, kind, onClose }: Props) {
 
     (async () => {
       try {
-        let docDef;
-        if (kind === "full") {
-          docDef = await buildFullReportDocDefinition({
-            chart,
-            frame,
-            layer,
-            index: index!,
-            onProgress: (step) => {
-              if (cancelled) return;
-              setState({ kind: "loading", progress: step });
-            },
-          });
-        } else {
-          setState({
-            kind: "loading",
-            progress: { phase: "Đang vẽ lá số", done: 0, total: 1 },
-          });
-          docDef = await buildChartOnlyDocDefinition({ chart });
-        }
+        const docDef = await buildFullReportDocDefinition({
+          chart,
+          mode: kind === "full" ? "full" : "chart-only",
+          // frame/layer/index chỉ dùng khi mode === "full" (cache probe)
+          frame: kind === "full" ? frame : undefined,
+          layer: kind === "full" ? layer : undefined,
+          index: kind === "full" ? index! : undefined,
+          onProgress: (step) => {
+            if (cancelled) return;
+            setState({ kind: "loading", progress: step });
+          },
+        });
 
         if (cancelled) return;
         setState({
