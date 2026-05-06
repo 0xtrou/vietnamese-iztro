@@ -71,7 +71,7 @@ export function PDFEmbedView({
       const { default: jsPDF } = await import("jspdf");
 
       const pageW = orientation === "landscape" ? 297 : 210;
-      const margin = 5;
+      const margin = 8;
       const contentW = pageW - margin * 2;
 
       const pdf = new jsPDF({
@@ -131,7 +131,7 @@ export function PDFEmbedView({
           x: margin,
           y: margin,
           width: contentW,
-          windowWidth: targetRef.current.scrollWidth || (orientation === "landscape" ? 1280 : 920),
+          windowWidth: targetRef.current.scrollWidth || (orientation === "landscape" ? 1400 : 1100),
           autoPaging: "text",
           margin: [margin, margin, margin + 3, margin],
           html2canvas: {

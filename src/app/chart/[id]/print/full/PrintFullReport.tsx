@@ -329,12 +329,12 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
       />
       {/* HTML content render in normal flow — html2canvas cần element trong viewport
           mới rasterize. PDFEmbedView overlay full-screen che bên trên. */}
-      <div ref={targetRef} className="print-page" style={{ width: "210mm", margin: "0 auto" }}>
+      <div ref={targetRef} className="print-page" style={{ width: "1100px", margin: "0 auto" }}>
         <PrintCover input={chart.input} center={center} />
         <PrintForeword />
 
         {/* Chart map — section riêng cho chart fit gọn 1 trang */}
-        <section className="print-page-break">
+        <section className="print-page-break print-no-break">
           <h1>Lá số 12 cung</h1>
           <ChartView
             astrolabe={astrolabe}
