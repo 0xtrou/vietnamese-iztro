@@ -32,6 +32,7 @@ import type {
   PalaceDimension,
   PalaceMutagenRow,
 } from "./knowledge-types";
+import { normalizeBrightness } from "./annotations";
 
 const BRANCH_ORDER = [
   "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ",
@@ -213,7 +214,7 @@ export function buildPalaceKnowledgePack({
     return {
       name: s.name,
       category,
-      brightnessLabel: s.brightness ?? null,
+      brightnessLabel: normalizeBrightness(s.brightness),
       brightness,
       natalMutagen,
       info,
@@ -429,7 +430,7 @@ export function buildPalaceKnowledgePack({
         const star = s as { name: string; brightness?: string; mutagen?: string };
         return {
           name: star.name,
-          brightnessLabel: star.brightness ?? null,
+          brightnessLabel: normalizeBrightness(star.brightness),
           mutagen: star.mutagen ? mutagenToKey(star.mutagen) : null,
         };
       })

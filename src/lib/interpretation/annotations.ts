@@ -7,8 +7,10 @@
  *  - in:    [To⟵From]+Mutagen                   ví dụ: [Tật Ách⟵Tử Nữ]+Lộc
  *  - axis:  [PalaceA↔PalaceB]+Triệt/Tuần        ví dụ: [Tật Ách↔Tài Bạch]+Triệt
  *
- * Brightness viết tắt → đầy đủ:
- *  M=Miếu V=Vượng Đ=Đắc B=Bình L=Lợi H=Hãm Hạ=Hạ địa Hạn=Hãm
+ * Brightness 5 cấp chuẩn (voice-guide v1.2):
+ *  M=Miếu  V=Vượng  Đ=Đắc  B=Bình  H=Hãm
+ * Legacy 7 cấp (Lợi/Bất/Hạ/Hạn) tự động normalize về 5 cấp qua
+ * `normalizeBrightness()` — Lợi → Đắc, Bất/Hạ/Hạn → Hãm.
  */
 
 export type AnnotationKind = "star" | "out" | "in" | "axis";

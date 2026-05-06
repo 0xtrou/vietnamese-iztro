@@ -246,7 +246,7 @@ export const CITATION_RULES = [
   "═══ QUY TẮC CITATION ═══",
   "Khi viết, cite cụ thể bằng cú pháp:",
   "  [Cung]                  → 1 cung           vd: [Mệnh]",
-  "  [Cung×Sao]              → 1 sao tại 1 cung vd: [Mệnh×Thái Dương(Hạ)]",
+  "  [Cung×Sao]              → 1 sao tại 1 cung vd: [Mệnh×Thái Dương(H)]",
   "  [Cung→Cung]+Hóa         → 1 phi hóa OUT    vd: [Mệnh→Phu Thê]+Quyền",
   "  [Cung⟵Cung]+Hóa         → 1 phi hóa IN     vd: [Mệnh⟵Phụ Mẫu]+Lộc",
   "  [Cung↔Cung]             → đối/tam hợp      vd: [Mệnh↔Thiên Di]",

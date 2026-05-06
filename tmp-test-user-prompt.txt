@@ -1,0 +1,130 @@
+# Luận giải cách cục cung Mệnh
+Chi: Dậu · Can: Đinh · Giai đoạn: Bản Mệnh
+
+═══ QUY ƯỚC RÚT GỌN ═══
+Cú pháp sao:  <Tên>(<độ sáng>)+<Hóa natal><⟲tự hóa>
+Độ sáng:      M=Miếu V=Vượng Đ=Đắc B=Bình H=Hãm  (5 cấp chuẩn)
+Hóa natal:    +Lộc · +Quyền · +Khoa · +Kỵ
+Tự hóa:       sao⟲ (cung tự sinh Hóa qua chính can mình)
+Tier sao:     ⊕ Cát · ⊖ Sát · ◇ Phụ · ○ Vòng (Tướng/Tử/Thái Tuế/Trường Sinh)
+Triệt/Tuần:   ⊘Triệt↔<chi đối>  ·  ⊙Tuần↔<chi đối>
+Phi hóa:      <Hóa>→<đích cung> via <sao mang Hóa>  (⟲ = tự hóa)
+Cung tag:     [<TênCung>|<chi>|<can>]
+
+═══ CUNG [Mệnh] LÀ GÌ ═══
+Bản chất: Lớp học chính của linh hồn — 'tôi là ai trong đời này'.
+Đời thường: Bài học về căn tính: tính cách cốt lõi, khí chất, cách bạn xuất hiện trên đời. Khi học được = sống đúng bản chất; khi chưa học = vận hành theo vai diễn người khác mong đợi.
+Tâm lý: Khoảng cách giữa cái tôi tự nhận thức và bản thể thật là vùng cần chữa lành. Tổn thương nguyên thủy ('nguyên ngã') ẩn ở đây, chờ được nhìn thấy và tích hợp.
+Linh hồn: Bài học karmic cốt lõi mà linh hồn đến học trong kiếp này. Cấu trúc Mệnh = bản thiết kế bài học chung. Khi hoàn thành, linh hồn được tự do hơn ở chiều bản thể.
+
+═══ CHI Dậu ═══
+Kim âm — kim loại đã rèn, giữa thu — Cung tại Dậu mang phẩm chất tinh-luyện, sắc nhưng đẹp, hoàng hôn. Có xu hướng hoàn thiện chi tiết, gu thẩm mỹ cao. Mặt trời đang lặn — pha 'rút về trong'.
+Nhị hợp Thìn: Hợp Kim — đất luyện kim loại, hoàn thiện
+Lục xung Mão: Mộc ↔ Kim — mềm vs sắc, lụa vs đao
+Lục hại Tuất: ngầm ngại — kim luyện vs đất nóng (méo)
+
+═══ BẢN ĐỒ SAO 12 CUNG ═══
+[Nô Bộc|Dần|Canh] Phá Quân(Đ) │ ⊖ Hỏa Tinh(M) │ ◇ Thiên Mã · Phong Cáo · Cô Thần │ ○ Giải Thần · Thiên Thương
+[Thiên Di|Mão|Tân] (vô chính tinh) │ ⊕ Hữu Bật │ ◇ Hồng Loan
+[Tật Ách|Thìn|Nhâm] Liêm Trinh(Đ)+Kỵ · Thiên Phủ(M) │ ⊕ Văn Khúc(Đ) │ ⊖ Đà La(M) │ ◇ Long Trì · Thiên Hình │ ○ Hoa Cái · Thiên Sứ │ ⊘Triệt↔Tỵ
+[Tài Bạch|Tỵ|Quý] Thái Âm(H) │ ⊕ Lộc Tồn │ ◇ Thiên Quan · Phá Toái │ ○ Ân Quang · Nguyệt Đức │ ⊘Triệt↔Thìn
+[Tử Nữ|Ngọ|Giáp] Tham Lang(V) │ ⊖ Kình Dương(H) │ ◇ Đài Phụ · Thiên Khốc · Thiên Hư
+[Phu Thê|Mùi|Ất] Thiên Đồng(H)+Lộc · Cự Môn(H) │ ◇ Tam Thai · Bát Tọa │ ○ Thiên Nguyệt
+[Huynh Đệ|Thân|Bính] Vũ Khúc(Đ) · Thiên Tướng(M) │ ◇ Thiên Diêu │ ○ Phi Liêm │ ⊙Tuần↔Dậu
+[Mệnh|Dậu|Đinh] Thái Dương(H) · Thiên Lương(Đ) │ ⊕ Thiên Việt │ ◇ Thiên Đức │ ○ Thiên Hỷ · Hàm Trì · Thiên Tài · Thiên Thọ │ ⊙Tuần↔Thân
+[Phụ Mẫu|Tuất|Mậu] Thất Sát(M) │ ⊕ Văn Xương(H)+Khoa │ ⊖ Linh Tinh(M) │ ◇ Quả Tú │ ○ Phụng Các · Niên Giải
+[Phúc Đức|Hợi|Kỷ] Thiên Cơ(B)+Quyền │ ⊕ Tả Phù · Thiên Khôi │ ◇ Địa Không · Địa Kiếp │ ○ Thiên Quý · Thiên Vu
+[Điền Trạch|Tý|Canh] Tử Vi(B) │ ◇ Thiên Phúc │ ○ Thiên Trù · Âm Sát
+[Quan Lộc|Sửu|Tân] (vô chính tinh) │ ○ Thiên Không
+
+═══ PHI HÓA XUẤT (12 cung × 4 Hóa) ═══
+[Nô Bộc|Canh] Lộc→Mệnh via Thái Dương │ Quyền→Huynh Đệ via Vũ Khúc │ Khoa→Tật Ách via Thiên Phủ │ Kỵ→Phu Thê via Thiên Đồng
+[Thiên Di|Tân] Lộc→Phu Thê via Cự Môn │ Quyền→Mệnh via Thái Dương │ Khoa→Tật Ách via Văn Khúc │ Kỵ→Phụ Mẫu via Văn Xương
+[Tật Ách|Nhâm] Lộc→Mệnh via Thiên Lương │ Quyền→Điền Trạch via Tử Vi │ Khoa→Phúc Đức via Tả Phù │ Kỵ→Huynh Đệ via Vũ Khúc
+[Tài Bạch|Quý] Lộc→Nô Bộc via Phá Quân │ Quyền→Phu Thê via Cự Môn │ Khoa→Tài Bạch⟲ via Thái Âm │ Kỵ→Tử Nữ via Tham Lang
+[Tử Nữ|Giáp] Lộc→Tật Ách via Liêm Trinh │ Quyền→Nô Bộc via Phá Quân │ Khoa→Huynh Đệ via Vũ Khúc │ Kỵ→Mệnh via Thái Dương
+[Phu Thê|Ất] Lộc→Phúc Đức via Thiên Cơ │ Quyền→Mệnh via Thiên Lương │ Khoa→Điền Trạch via Tử Vi │ Kỵ→Tài Bạch via Thái Âm
+[Huynh Đệ|Bính] Lộc→Phu Thê via Thiên Đồng │ Quyền→Phúc Đức via Thiên Cơ │ Khoa→Phụ Mẫu via Văn Xương │ Kỵ→Tật Ách via Liêm Trinh
+[Mệnh|Đinh] Lộc→Tài Bạch via Thái Âm │ Quyền→Phu Thê via Thiên Đồng │ Khoa→Phúc Đức via Thiên Cơ │ Kỵ→Phu Thê via Cự Môn
+[Phụ Mẫu|Mậu] Lộc→Tử Nữ via Tham Lang │ Quyền→Tài Bạch via Thái Âm │ Khoa→Thiên Di via Hữu Bật │ Kỵ→Phúc Đức via Thiên Cơ
+[Phúc Đức|Kỷ] Lộc→Huynh Đệ via Vũ Khúc │ Quyền→Tử Nữ via Tham Lang │ Khoa→Mệnh via Thiên Lương │ Kỵ→Tật Ách via Văn Khúc
+[Điền Trạch|Canh] Lộc→Mệnh via Thái Dương │ Quyền→Huynh Đệ via Vũ Khúc │ Khoa→Tật Ách via Thiên Phủ │ Kỵ→Phu Thê via Thiên Đồng
+[Quan Lộc|Tân] Lộc→Phu Thê via Cự Môn │ Quyền→Mệnh via Thái Dương │ Khoa→Tật Ách via Văn Khúc │ Kỵ→Phụ Mẫu via Văn Xương
+
+═══ TAM PHƯƠNG TỨ CHÍNH của [Mệnh] ═══
+Tự:  [Mệnh|Dậu|Đinh] Thái Dương(H) · Thiên Lương(Đ) │ ⊕ Thiên Việt │ ◇ Thiên Đức │ ○ Thiên Hỷ · Hàm Trì · Thiên Tài · Thiên Thọ │ ⊙Tuần↔Thân
+Đối:  [Thiên Di|Mão|Tân] (vô chính tinh) │ ⊕ Hữu Bật │ ◇ Hồng Loan
+Tam-3:  [Quan Lộc|Sửu|Tân] (vô chính tinh) │ ○ Thiên Không
+Tam-9:  [Tài Bạch|Tỵ|Quý] Thái Âm(H) │ ⊕ Lộc Tồn │ ◇ Thiên Quan · Phá Toái │ ○ Ân Quang · Nguyệt Đức │ ⊘Triệt↔Thìn
+
+═══ PHI HÓA NHẬP vào [Mệnh] ═══
+Lộc⟵Nô Bộc(Canh) via Thái Dương
+Quyền⟵Thiên Di(Tân) via Thái Dương
+Lộc⟵Tật Ách(Nhâm) via Thiên Lương
+Kỵ⟵Tử Nữ(Giáp) via Thái Dương
+Quyền⟵Phu Thê(Ất) via Thiên Lương
+Khoa⟵Phúc Đức(Kỷ) via Thiên Lương
+Lộc⟵Điền Trạch(Canh) via Thái Dương
+Quyền⟵Quan Lộc(Tân) via Thái Dương
+
+═══ Ý NGHĨA PHI HÓA — chi tiết cung [Mệnh] ═══
+
+## Phi hóa xuất từ Mệnh
+### Hóa loc → Tài Bạch qua sao Thái Âm
+(chưa có nội dung)
+
+### Hóa quyen → Phu Thê qua sao Thiên Đồng
+(chưa có nội dung)
+
+### Hóa khoa → Phúc Đức qua sao Thiên Cơ
+(chưa có nội dung)
+
+### Hóa ki → Phu Thê qua sao Cự Môn
+(chưa có nội dung)
+
+## Phi hóa nhập vào Mệnh
+### Hóa loc ⟵ Nô Bộc qua sao Thái Dương
+(chưa có nội dung)
+
+### Hóa loc ⟵ Tật Ách qua sao Thiên Lương
+(chưa có nội dung)
+
+### Hóa quyen ⟵ Thiên Di qua sao Thái Dương
+(chưa có nội dung)
+
+### Hóa quyen ⟵ Phu Thê qua sao Thiên Lương
+(chưa có nội dung)
+
+### Hóa khoa ⟵ Phúc Đức qua sao Thiên Lương
+(chưa có nội dung)
+
+### Hóa ki ⟵ Tử Nữ qua sao Thái Dương
+(chưa có nội dung)
+
+═══ QUY TẮC CITATION ═══
+Khi viết, cite cụ thể bằng cú pháp:
+  [Cung]                  → 1 cung           vd: [Mệnh]
+  [Cung×Sao]              → 1 sao tại 1 cung vd: [Mệnh×Thái Dương(Hạ)]
+  [Cung→Cung]+Hóa         → 1 phi hóa OUT    vd: [Mệnh→Phu Thê]+Quyền
+  [Cung⟵Cung]+Hóa         → 1 phi hóa IN     vd: [Mệnh⟵Phụ Mẫu]+Lộc
+  [Cung↔Cung]             → đối/tam hợp      vd: [Mệnh↔Thiên Di]
+  [Cung↔Cung]+Triệt/Tuần  → trục Triệt/Tuần  vd: [Mệnh↔Huynh Đệ]+Tuần
+
+PHẢI cite ít nhất:
+  - TẤT CẢ chính tinh trong cung Mệnh
+  - TẤT CẢ chính tinh + sát/cát tại 3 cung tam phương tứ chính (Đối + Tam-3 + Tam-9)
+  - 4/4 mũi tên Phi hóa XUẤT từ Mệnh
+  - TẤT CẢ 6 Phi hóa NHẬP vào Mệnh
+  - Triệt/Tuần nếu có ở cung này hoặc cung tam phương
+Coverage citation ≥ 80% trong văn bản.
+
+═══ ANTI-FABRICATION ═══
+1. KHÔNG nhắc sao KHÔNG có trong BẢN ĐỒ SAO trên.
+2. KHÔNG đặt tên cách cục cổ điển (Sát Phá Liêm Tham, Tử Phủ Vũ Tướng, ...) trừ khi
+   ĐỦ 4 sao đó hiện trong tam phương tứ chính của cung được luận.
+3. KHÔNG tiên đoán năm/sự kiện cụ thể.
+4. KHÔNG khẳng định bản chất linh hồn ("bạn LÀ Old Soul").
+5. Khi không chắc → cite nhiều, KHÔNG bịa thêm.
+
+---
+Hãy phân tích cách cục theo ĐỊNH DẠNG ĐẦU RA đã quy định trong văn bản chỉ dẫn.

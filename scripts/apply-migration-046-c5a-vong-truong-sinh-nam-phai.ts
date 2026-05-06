@@ -485,6 +485,7 @@ function validatePhase(p: PhaseRecord): string[] {
   const now = new Date().toISOString();
   const rows = toUpsert.map((p) => ({
     name: p.name,
+    category: "adjective" as const,   // Vòng Trường Sinh = adjective stars
     ngu_hanh: p.ngu_hanh,
     archetype: p.archetype,
     description: p.description,

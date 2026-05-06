@@ -35,6 +35,7 @@ import {
 import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import { ChartCenterInfoCard } from "@/components/ChartCenterInfoCard";
+import { normalizeBrightness } from "@/lib/interpretation/annotations";
 
 const BRANCH_GRID: Record<string, [number, number]> = {
   "Tỵ": [0, 0], "Ngọ": [0, 1], "Mùi": [0, 2], "Thân": [0, 3],
@@ -146,7 +147,7 @@ export function ChartView({
               <div style={{ marginTop: isCompact ? 4 : 8, flex: 1, display: "flex", flexDirection: "column", gap: 1 }}>
                 {palace.majorStars.map((s) => {
                   const name = String(s.name);
-                  const brightness = (s as { brightness?: string }).brightness;
+                  const brightness = normalizeBrightness((s as { brightness?: string }).brightness);
                   return (
                     <div key={name} style={{ color: starColor(name), fontWeight: 600, fontSize: f.major, lineHeight: 1.35 }}>
                       {name}
@@ -160,7 +161,7 @@ export function ChartView({
                 })}
                 {palace.minorStars.map((s) => {
                   const name = String(s.name);
-                  const brightness = (s as { brightness?: string }).brightness;
+                  const brightness = normalizeBrightness((s as { brightness?: string }).brightness);
                   return (
                     <div key={name} style={{ fontSize: f.minor, color: starColor(name), lineHeight: 1.35 }}>
                       {name}
