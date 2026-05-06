@@ -15,6 +15,21 @@
 import { useState } from "react";
 import type { PdfDocDefinition } from "@/lib/pdf/types";
 import { generatePdfBlob, PALETTE } from "@/lib/pdf/runtime";
+import { rasterizeChart } from "@/lib/pdf/chart-image";
+import {
+  computeAstrolabe,
+  resolvePeriod,
+  type BirthInput,
+} from "@/lib/iztro-service";
+
+// Hardcoded sample chart for chart-image smoke test.
+const SMOKE_BIRTH: BirthInput = {
+  name: "Smoke Test",
+  gender: "male",
+  calendar: "solar",
+  date: "1990-6-15",
+  timeIndex: 6, // Ngọ
+};
 
 function buildSmokeDoc(): PdfDocDefinition {
   return {
@@ -106,6 +121,12 @@ export default function PdfSmokePage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [chartImageUrl, setChartImageUrl] = useState<string | null>(null);
+  const [chartImageMeta, setChartImageMeta] = useState<{
+    widthPx: number;
+    heightPx: number;
+    bytes: number;
+  } | null>(null);
 
   async function handleGenerate() {
     setBusy(true);
@@ -118,6 +139,37 @@ export default function PdfSmokePage() {
       setPreviewUrl(url);
     } catch (err) {
       console.error("[pdf-smoke] generation failed:", err);
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleRasterizeChart() {
+    setBusy(true);
+    setError(null);
+    try {
+      const astrolabe = computeAstrolabe(SMOKE_BIRTH);
+      const period = resolvePeriod(astrolabe, "natal", new Date());
+      const result = await rasterizeChart({
+        astrolabe,
+        input: SMOKE_BIRTH,
+        period,
+        periodKind: "natal",
+        refYear: new Date().getFullYear(),
+        widthPx: 720,
+      });
+      setChartImageUrl(result.dataUrl);
+      // Roughly compute payload size from base64 length.
+      const base64 = result.dataUrl.split(",", 2)[1] ?? "";
+      const bytes = Math.floor((base64.length * 3) / 4);
+      setChartImageMeta({
+        widthPx: result.widthPx,
+        heightPx: result.heightPx,
+        bytes,
+      });
+    } catch (err) {
+      console.error("[pdf-smoke] chart rasterize failed:", err);
       setError(err instanceof Error ? err.message : String(err));
     } finally {
       setBusy(false);
@@ -171,6 +223,23 @@ export default function PdfSmokePage() {
             Tải xuống
           </a>
         )}
+        <button
+          type="button"
+          onClick={handleRasterizeChart}
+          disabled={busy}
+          style={{
+            background: "var(--paper-2, #E8DFC9)",
+            color: "var(--ink, #2A2520)",
+            border: "1px solid var(--rule, #C9BFA7)",
+            borderRadius: 6,
+            padding: "8px 16px",
+            fontSize: 14,
+            cursor: busy ? "wait" : "pointer",
+            opacity: busy ? 0.6 : 1,
+          }}
+        >
+          Test chart image
+        </button>
       </div>
 
       {error && (
@@ -201,6 +270,30 @@ export default function PdfSmokePage() {
             background: "white",
           }}
         />
+      )}
+
+      {chartImageUrl && (
+        <div style={{ marginTop: 24 }}>
+          <h2 style={{ fontSize: 16, marginBottom: 8 }}>Chart image preview</h2>
+          {chartImageMeta && (
+            <div style={{ fontSize: 12, color: "var(--ink-faint)", marginBottom: 8 }}>
+              {chartImageMeta.widthPx} × {Math.round(chartImageMeta.heightPx)} CSS px
+              {" · "}
+              ~{(chartImageMeta.bytes / 1024).toFixed(0)} KB JPEG
+            </div>
+          )}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={chartImageUrl}
+            alt="Rasterized chart"
+            style={{
+              width: "100%",
+              border: "1px solid var(--rule)",
+              borderRadius: 6,
+              background: "white",
+            }}
+          />
+        </div>
       )}
     </main>
   );

@@ -16,6 +16,7 @@
     "@supabase/ssr": "^0.10.2",
     "@supabase/supabase-js": "^2.105.1",
     "@types/pdfmake": "^0.3.2",
+    "html2canvas": "^1.4.1",
     "iztro": "^2.5.4",
     "next": "14.2.15",
     "pdfmake": "^0.3.7",
