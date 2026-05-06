@@ -101,8 +101,8 @@ export function PDFEmbedView({
       }
 
       const [regular, bold] = await Promise.all([
-        fetchAsBase64("/fonts/Roboto-Regular.ttf"),
-        fetchAsBase64("/fonts/Roboto-Bold.ttf"),
+        fetchAsBase64("/fonts/Roboto-Regular.ttf?v=2"),
+        fetchAsBase64("/fonts/Roboto-Bold.ttf?v=2"),
       ]);
 
       pdf.addFileToVFS("Roboto-Regular.ttf", regular);
