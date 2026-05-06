@@ -350,7 +350,7 @@ function SynthesisPanel({
             }}
           >
             {frame === "nature"
-              ? "Phân tích cách cục theo bản chất sẵn có — cấu hình + môi trường phù hợp + hướng phát triển. Không phải tiên đoán."
+              ? "Phân tích cách cục theo bản chất sẵn có — bộ sao + môi trường phù hợp + hướng phát triển. Không phải tiên đoán."
               : "Phân tích cách cục theo bài học nghiệp — thấy bài học → chấp nhận → chữa lành. Không phải tiên đoán."}
           </div>
         </>

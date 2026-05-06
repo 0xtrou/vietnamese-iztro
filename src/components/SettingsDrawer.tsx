@@ -233,7 +233,7 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
               background: "var(--paper-deep)",
             }}
           >
-            Cấu hình được lưu trên trình duyệt của bạn. Các luận giải đã tạo trước đó vẫn dùng lại được. Nếu cấu hình mới chưa có sẵn luận giải, bạn có thể bấm &quot;Luận giải&quot; để tạo mới.
+            Tuỳ chỉnh được lưu trên trình duyệt của bạn. Các luận giải đã tạo trước đó vẫn dùng lại được. Nếu tuỳ chỉnh mới chưa có sẵn luận giải, bạn có thể bấm &quot;Luận giải&quot; để tạo mới.
           </div>
         </div>
       </aside>

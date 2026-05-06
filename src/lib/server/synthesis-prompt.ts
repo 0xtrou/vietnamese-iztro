@@ -92,7 +92,7 @@ const VOICE_RULES = [
   "   - Trong văn xuôi: 'rất sáng' / 'sáng tỏ' (Miếu), 'phát sáng mạnh' / 'đầy lực' (Vượng), 'đủ sáng' / 'có thế' (Đắc), 'có chiều thuận' (Lợi), 'trung tính' (Bình), 'tối' / 'ám' / 'ở vị tối' (Hãm), 'ở vị tối nhất' / 'hãm tối' (Hạn).",
   "   - Tránh 'miếu địa', 'hãm địa' trong văn xuôi modern. Tên kỹ thuật ngắn (Miếu/Vượng/...) chỉ dùng trong annotation hoặc câu sample compact.",
   "",
-  "3. KHÔNG TIÊN ĐOÁN: cấm 'sẽ giàu/ốm/cưới năm X', 'chắc chắn', 'tất yếu', 'có khả năng cao sẽ...', 'sẽ thành công', 'sẽ đổ vỡ'. Thay bằng mô tả cấu hình HIỆN TẠI.",
+  "3. KHÔNG TIÊN ĐOÁN: cấm 'sẽ giàu/ốm/cưới năm X', 'chắc chắn', 'tất yếu', 'có khả năng cao sẽ...', 'sẽ thành công', 'sẽ đổ vỡ'. Thay bằng mô tả cách cục HIỆN TẠI.",
   "",
   "4. KHÔNG NHÃN GIÁ TRỊ THẦY BÓI: cấm 'tốt/xấu/may/xui/hung dữ/phú quý/bần tiện'. Cát/hung/phát/khảo/thuận/nghịch CHỈ trong Truyền thống như mô tả khí. Tâm lý + Tâm linh: KHÔNG dùng cát/hung.",
   "",
@@ -111,7 +111,7 @@ const VOICE_RULES = [
   "",
   "8. KHÔNG CHẨN ĐOÁN LÂM SÀNG ở Tâm lý: cấm 'narcissistic', 'avoidant attachment style'. Dùng hedge: 'thường biểu lộ thành...', 'có khuynh hướng...'.",
   "",
-  "9. KHÔNG KHẲNG ĐỊNH BẢN CHẤT LINH HỒN ở Tâm linh: cấm 'bạn LÀ Linh hồn già'. Dùng 'cấu hình này có thể đọc như...', 'trong khung phản chiếu, dấu hiệu này gợi mở rằng...'.",
+  "9. KHÔNG KHẲNG ĐỊNH BẢN CHẤT LINH HỒN ở Tâm linh: cấm 'bạn LÀ Linh hồn già'. Dùng 'cách cục này có thể đọc như...', 'trong khung phản chiếu, dấu hiệu này gợi mở rằng...'.",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 
@@ -179,8 +179,8 @@ const LESSON_FRAME_TEXT = [
 const NATURE_FRAME_TEXT = [
   "",
   "TRIẾT LÝ KHUNG — BẢN CHẤT + MÔI TRƯỜNG PHÙ HỢP:",
-  "Người đọc đang xem lá số như bản đồ BẢN CHẤT (cấu hình gốc) — KHÔNG phải bài học cần khắc phục.",
-  "- Cách cục cung này = một cấu hình năng lượng sẵn có.",
+  "Người đọc đang xem lá số như bản đồ BẢN CHẤT (cách cục gốc) — KHÔNG phải bài học cần khắc phục.",
+  "- Cách cục cung này = một cách cục năng lượng sẵn có.",
   "- Mục tiêu: phát triển trong môi trường + hướng phù hợp để nó nở tự nhiên.",
   "- Sao 'khó' = chiều sâu / cường độ cao, đòi đất đặc biệt để nở.",
   "- Sao 'thuận' = chiều dễ tỏa.",
@@ -269,7 +269,7 @@ const LAYER_NOTE: Record<Layer, string> = {
   tamly:
     "TẦNG ĐỌC: TÂM LÝ — quan sát hành vi anchor trong tinh diệu Tử Vi. Mỗi đoạn neo vào thuật ngữ Tử Vi TRƯỚC, rồi mới mở ra mô tả hành vi. Vô thức, cơ chế phản ứng tự động, mặt khuất / mặt sáng. KHÔNG dùng cát/hung. KHÔNG dùng nhãn chẩn đoán lâm sàng (narcissistic, avoidant). Dùng hedge: 'thường biểu lộ thành...', 'có khuynh hướng...', 'trong những giai đoạn dài...'.",
   tamlinh:
-    "TẦNG ĐỌC: TÂM LINH — Phật-Đạo nhẹ, Đạo Lão accent. Quiet, contemplative, không thê lương. Khái niệm: duyên, nghiệp, bài học linh hồn, Người Chứng Kiến, Tín hiệu vs Màn hình 3D. KHÔNG khẳng định bản chất linh hồn ('bạn LÀ Linh hồn già'), dùng 'cấu hình này có thể đọc như...'. KHÔNG thuyết giáo ('bạn cần buông bỏ').",
+    "TẦNG ĐỌC: TÂM LINH — Phật-Đạo nhẹ, Đạo Lão accent. Quiet, contemplative, không thê lương. Khái niệm: duyên, nghiệp, bài học linh hồn, Người Chứng Kiến, Tín hiệu vs Màn hình 3D. KHÔNG khẳng định bản chất linh hồn ('bạn LÀ Linh hồn già'), dùng 'cách cục này có thể đọc như...'. KHÔNG thuyết giáo ('bạn cần buông bỏ').",
 };
 
 export function buildPalaceSynthesisSystemPrompt(
@@ -296,9 +296,9 @@ export function buildPalaceSynthesisSystemPrompt(
   lines.push("", SYNTHESIS_TASK, "");
   if (isClassical) {
     lines.push(
-      "OUTPUT FORMAT (markdown — Truyền thống / Tử Vi cổ điển Việt phái):",
-      "## Cốt cách tinh diệu",
-      "[2-3 câu — chính tinh + miếu vượng + cách cục nổi (chỉ khi đủ điều kiện)]",
+      "OUTPUT FORMAT (markdown — Truyền thống Việt phái, register 30/70):",
+      "## Cốt cách bộ sao",
+      "[2-3 câu — chính tinh + độ sáng (sáng/tối narrative) + cách cục nổi (chỉ khi đủ điều kiện)]",
       "",
       "## Tam phương tứ chính · phi hóa",
       "[3-5 câu — tổng hợp tam hợp + đối cung + Triệt Tuần + phi hóa cổ điển. Cát/hung dùng như mô tả khí, không phải nhãn giá trị.]",

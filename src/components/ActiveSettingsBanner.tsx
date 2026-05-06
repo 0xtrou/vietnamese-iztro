@@ -51,7 +51,7 @@ export function ActiveSettingsBanner() {
       }}
       onMouseEnter={(e) => { e.currentTarget.style.background = "var(--paper)"; }}
       onMouseLeave={(e) => { e.currentTarget.style.background = "var(--paper-deep)"; }}
-      title="Bạn có thể bấm để đổi cấu hình luận giải"
+      title="Bạn có thể bấm để đổi tuỳ chỉnh luận giải"
     >
       <span style={{ textTransform: "uppercase", letterSpacing: 0.6, fontSize: 10 }}>
         Đang áp dụng
