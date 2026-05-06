@@ -393,6 +393,14 @@ body.print-landscape {
   body.print-landscape { size: A4 landscape; }
 }
 
+/* ChartView text inheritance — chart cells dùng inline color (MUTAGEN_COLORS hex)
+   không bị đè bởi .print-page strong/em color rules */
+.print-page .chart-grid strong,
+.print-page .chart-grid em {
+  color: inherit;
+  font-style: inherit;
+}
+
 /* ChartView (.chart-grid) sizing inside print pages — fit A4 page */
 .print-page .chart-grid {
   display: grid;
