@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Banner top — hiện cấu hình luận giải đang áp dụng (frame + layer).
+ * Banner top — hiện tuỳ chỉnh luận giải đang áp dụng (frame + layer).
  * Render full-width ngay dưới AppHeader.
  *
  * Ẩn nếu chưa load knowledge index. Click vào banner → mở Settings drawer

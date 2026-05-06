@@ -415,7 +415,7 @@ function ReadyPanel({
             fontFamily: "var(--sans)",
           }}
         >
-          Mở trong tab mới
+          Mở trong cửa sổ mới
         </a>
         <span
           style={{

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Settings drawer — toàn cục, áp dụng cho mọi LLM request luận giải.
+ * Settings drawer — toàn cục, áp dụng cho mọi luận giải sâu.
  * Mở qua nút gear ở AppHeader.
  *
  * Bao gồm:
@@ -58,7 +58,7 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
       {/* Drawer */}
       <aside
         role="dialog"
-        aria-label="Cài đặt luận giải"
+        aria-label="Tuỳ chỉnh luận giải"
         style={{
           position: "fixed",
           top: 0,
@@ -89,8 +89,8 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
           }}
         >
           <div>
-            <div className="label-eyebrow">Cài đặt</div>
-            <div style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500 }}>Cấu hình luận giải</div>
+            <div className="label-eyebrow">Tuỳ chỉnh</div>
+            <div style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500 }}>Tuỳ chỉnh luận giải</div>
           </div>
           <button
             onClick={onClose}
@@ -114,7 +114,7 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
         {/* Body */}
         <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 22 }}>
           <div style={{ fontSize: 12, color: "var(--ink-faint)", lineHeight: 1.5, fontStyle: "italic" }}>
-            Cấu hình áp dụng cho TẤT CẢ luận giải sâu trong ứng dụng — Cung Mệnh, Khía cạnh, Khung lá số, Đại Hạn / Lưu Niên / Tiểu Hạn.
+            Tuỳ chỉnh này áp dụng cho TOÀN BỘ luận giải sâu trong ứng dụng — Cung Mệnh, Khía cạnh, Khung lá số, Đại Hạn / Lưu Niên / Tiểu Hạn.
           </div>
 
           {/* Khung */}
@@ -245,8 +245,8 @@ export function SettingsButton({ onClick }: { onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      aria-label="Cài đặt"
-      title="Cài đặt luận giải"
+      aria-label="Tuỳ chỉnh"
+      title="Tuỳ chỉnh luận giải"
       style={{
         background: "transparent",
         border: "1px solid var(--line)",

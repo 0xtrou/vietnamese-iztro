@@ -50,7 +50,7 @@ export function HomeShell({ userEmail, userId, dbCharts }: Props) {
       if ("id" in result) {
         router.push(`/chart/${result.id}`);
       } else {
-        alert(result.error ?? "Tạo lá số thất bại");
+        alert(result.error ?? "Chưa lập được lá số");
       }
     });
   }
