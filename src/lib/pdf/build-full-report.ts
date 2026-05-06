@@ -445,11 +445,11 @@ export async function buildFullReportDocDefinition(
       subject: `Lá số Tử Vi Đẩu Số — báo cáo phản chiếu — ${docName}`,
     },
     pageSize: "A4",
-    pageMargins: [40, 60, 40, 50],
+    pageMargins: [28, 38, 28, 36],   // L T R B (pt) — gọn hơn để dành space cho content
     defaultStyle: {
       font: "BeVietnamPro",
-      fontSize: 10,
-      lineHeight: 1.4,
+      fontSize: 9.5,
+      lineHeight: 1.35,
     },
     header: (currentPage: number) => {
       // Skip header on cover page (page 1)
@@ -545,11 +545,11 @@ export async function buildChartOnlyDocDefinition(opts: {
     },
     pageSize: "A4",
     pageOrientation: "landscape",
-    pageMargins: [40, 32, 40, 32],
+    pageMargins: [28, 24, 28, 24],
     defaultStyle: {
       font: "BeVietnamPro",
-      fontSize: 10,
-      lineHeight: 1.4,
+      fontSize: 9.5,
+      lineHeight: 1.35,
     },
     content,
   };

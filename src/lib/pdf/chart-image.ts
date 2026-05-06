@@ -112,18 +112,31 @@ export async function rasterizeChart(
   styleOverride.textContent = `
     [data-pdf-chart-offscreen] .chart-grid {
       min-width: 0 !important;
-      grid-template-rows: repeat(4, minmax(260px, auto)) !important;
+      grid-template-rows: repeat(4, minmax(220px, auto)) !important;
     }
     /* Sledgehammer: override mọi overflow:hidden + line-height tight trong cells */
     [data-pdf-chart-offscreen] .chart-grid * {
       overflow: visible !important;
-      line-height: 1.5 !important;
+      line-height: 1.45 !important;
       text-overflow: clip !important;
     }
     /* Phi-hóa rows: cho text wrap nếu cần, không clip */
     [data-pdf-chart-offscreen] .chart-grid div[style*="white-space"] {
       white-space: normal !important;
     }
+    /* Cell padding gọn hơn để dành space cho text */
+    [data-pdf-chart-offscreen] .chart-grid > div[style*="padding"] {
+      padding: 4px 6px !important;
+    }
+    /* Font sizes — giảm ~15% so với compactFonts của ChartView để fit dày hơn.
+       React inline serialize thành "font-size: Npx" → match qua style*=... */
+    [data-pdf-chart-offscreen] .chart-grid [style*="font-size: 11px"] { font-size: 9.5px !important; }
+    [data-pdf-chart-offscreen] .chart-grid [style*="font-size: 10.5px"] { font-size: 9px !important; }
+    [data-pdf-chart-offscreen] .chart-grid [style*="font-size: 10px"] { font-size: 8.5px !important; }
+    [data-pdf-chart-offscreen] .chart-grid [style*="font-size: 9px"] { font-size: 7.5px !important; }
+    [data-pdf-chart-offscreen] .chart-grid [style*="font-size: 8.5px"] { font-size: 7px !important; }
+    [data-pdf-chart-offscreen] .chart-grid [style*="font-size: 7.5px"] { font-size: 6.5px !important; }
+    [data-pdf-chart-offscreen] .chart-grid [style*="font-size: 7px"] { font-size: 6px !important; }
   `;
   document.head.appendChild(styleOverride);
   document.body.appendChild(container);
