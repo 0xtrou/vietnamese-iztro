@@ -1,14 +1,20 @@
 "use client";
 
 /**
- * PDF Embed View — auto-generate PDF binary từ element ref khi `ready`,
- * show iframe full-screen với chỉ Download + Đóng button.
+ * PDF Embed View — auto-generate PDF binary section-by-section to handle
+ * very long reports (100+ pages) without hitting canvas size limits.
  *
- * Single-step UX:
- *  - User vào print route
- *  - Component mount + targetRef sẵn sàng → auto-trigger generation
- *  - Loading overlay với progress
- *  - Khi xong → iframe blob URL fullscreen + Download button
+ * Pipeline:
+ *  1. Wait until ready (parent signals via prop)
+ *  2. Get all direct children of targetRef (each = 1 PDF page)
+ *  3. For each child: html2canvas rasterize → addImage to jsPDF
+ *  4. addPage() between sections, last one no addPage
+ *  5. Output blob → URL.createObjectURL → iframe src
+ *
+ * Why section-by-section:
+ *  - Browser canvas max ~32K pixels per axis. Full report ~150 trang × 297mm
+ *    = 35m ≈ 130K pixels @ scale 1.5. Single canvas FAILS silently.
+ *  - Rendering each section separately keeps every canvas under limit.
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -16,15 +22,10 @@ import { useEffect, useRef, useState } from "react";
 type Stage = "waiting" | "generating" | "ready" | "error";
 
 interface PDFEmbedViewProps {
-  /** Tham chiếu DOM element cần render thành PDF */
   targetRef: React.RefObject<HTMLElement>;
-  /** Tên file PDF khi download */
   filename: string;
-  /** Chế độ trang */
   orientation?: "portrait" | "landscape";
-  /** Khi nào sẵn sàng generate (vd: cache đã probe xong). Default true. */
   ready?: boolean;
-  /** Callback khi user đóng */
   onClose?: () => void;
 }
 
@@ -38,92 +39,137 @@ export function PDFEmbedView({
   const [stage, setStage] = useState<Stage>("waiting");
   const [blobUrl, setBlobUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState({ done: 0, total: 0 });
   const startedRef = useRef(false);
 
-  // Auto-trigger khi ready chuyển sang true
   useEffect(() => {
     if (!ready) return;
     if (startedRef.current) return;
     if (!targetRef.current) {
-      // Đợi 1 tick cho ref attach
       const t = setTimeout(() => {
         if (targetRef.current && !startedRef.current) {
           startedRef.current = true;
-          generatePDF();
+          generate();
         }
-      }, 100);
+      }, 200);
       return () => clearTimeout(t);
     }
     startedRef.current = true;
-    generatePDF();
+    generate();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
 
-  async function generatePDF() {
+  async function generate() {
     if (!targetRef.current) {
       setError("Không tìm thấy nội dung để dựng PDF.");
       setStage("error");
       return;
     }
     setStage("generating");
-    setProgress(0);
 
     try {
-      const html2pdf = (await import("html2pdf.js")).default;
-      const opts = {
-        margin: [10, 10, 12, 10] as [number, number, number, number],
-        filename,
-        image: { type: "jpeg" as const, quality: 0.92 },
-        html2canvas: {
-          scale: 1.5,
+      const [{ default: jsPDF }, { default: html2canvas }] = await Promise.all([
+        import("jspdf"),
+        import("html2canvas"),
+      ]);
+
+      // Lấy children của print-page làm các "page" của PDF.
+      // Mỗi top-level <section> = 1 page (có thể spawn multiple pages nếu content dài).
+      const sections = Array.from(targetRef.current.children) as HTMLElement[];
+      if (sections.length === 0) {
+        // Fallback: render toàn bộ targetRef
+        sections.push(targetRef.current);
+      }
+
+      setProgress({ done: 0, total: sections.length });
+
+      // A4 dimensions in mm
+      const pageW = orientation === "landscape" ? 297 : 210;
+      const pageH = orientation === "landscape" ? 210 : 297;
+      const margin = 8; // mm
+      const contentW = pageW - margin * 2;
+      const contentH = pageH - margin * 2;
+
+      const pdf = new jsPDF({
+        unit: "mm",
+        format: "a4",
+        orientation,
+        compress: true,
+      });
+
+      const SCALE = 2; // upscale for sharpness; section ~297mm = ~600mm @ 2x scale ≈ 2300px → safe
+
+      for (let i = 0; i < sections.length; i++) {
+        const section = sections[i];
+        if (!section) continue;
+
+        // Render section to canvas
+        const canvas = await html2canvas(section, {
+          scale: SCALE,
           useCORS: true,
           logging: false,
           backgroundColor: "#fffef9",
-        },
-        jsPDF: {
-          unit: "mm" as const,
-          format: "a4" as const,
-          orientation,
-          compress: true,
-        },
-        pagebreak: { mode: ["css", "legacy"] as ("css" | "legacy")[] },
-      };
+          // Force trở về screen-paint để CSS @media screen apply (bao gồm
+          // các rule ngũ hành color, mutagen color, v.v.)
+          windowWidth: section.offsetWidth || pageW * 3.78, // mm to px
+        });
 
-      // Progress simulation
-      const startTime = Date.now();
-      const progressTimer = setInterval(() => {
-        const elapsed = Date.now() - startTime;
-        const fakePct = Math.min(92, Math.round((elapsed / 30000) * 92));
-        setProgress(fakePct);
-      }, 200);
+        const imgData = canvas.toDataURL("image/jpeg", 0.92);
 
-      const blob = await html2pdf()
-        .from(targetRef.current!)
-        .set(opts)
-        .toPdf()
-        .output("blob");
+        // Tính scale để fit width content area, có thể cao hơn 1 trang → split
+        const imgWmm = contentW;
+        const imgHmm = (canvas.height / canvas.width) * contentW;
 
-      clearInterval(progressTimer);
+        if (imgHmm <= contentH) {
+          // Fit 1 page
+          if (i > 0) pdf.addPage();
+          pdf.addImage(imgData, "JPEG", margin, margin, imgWmm, imgHmm, undefined, "FAST");
+        } else {
+          // Section dài hơn 1 page → split image bằng cách dịch y offset
+          let y = 0;
+          const pageHpx = (contentH / contentW) * canvas.width; // h px tương ứng 1 page
+          while (y < canvas.height) {
+            if (i > 0 || y > 0) pdf.addPage();
+            // Crop canvas slice
+            const sliceCanvas = document.createElement("canvas");
+            sliceCanvas.width = canvas.width;
+            sliceCanvas.height = Math.min(pageHpx, canvas.height - y);
+            const ctx = sliceCanvas.getContext("2d");
+            if (!ctx) break;
+            ctx.fillStyle = "#fffef9";
+            ctx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
+            ctx.drawImage(
+              canvas,
+              0, y, canvas.width, sliceCanvas.height,
+              0, 0, canvas.width, sliceCanvas.height,
+            );
+            const sliceData = sliceCanvas.toDataURL("image/jpeg", 0.92);
+            const sliceHmm = (sliceCanvas.height / sliceCanvas.width) * contentW;
+            pdf.addImage(sliceData, "JPEG", margin, margin, contentW, sliceHmm, undefined, "FAST");
+            y += pageHpx;
+          }
+        }
 
-      const url = URL.createObjectURL(blob as Blob);
+        setProgress({ done: i + 1, total: sections.length });
+      }
+
+      const blob = pdf.output("blob");
+      const url = URL.createObjectURL(blob);
       setBlobUrl(url);
-      setProgress(100);
       setStage("ready");
     } catch (e) {
-      setError((e as Error).message);
+      console.error("PDF generation failed:", e);
+      setError((e as Error).message || "Unknown error");
       setStage("error");
     }
   }
 
-  // Cleanup blob khi unmount
   useEffect(() => {
     return () => {
       if (blobUrl) URL.revokeObjectURL(blobUrl);
     };
   }, [blobUrl]);
 
-  // ESC để close
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape" && onClose) onClose();
@@ -131,6 +177,8 @@ export function PDFEmbedView({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
+
+  const percent = progress.total > 0 ? Math.round((progress.done / progress.total) * 100) : 0;
 
   return (
     <div
@@ -144,7 +192,6 @@ export function PDFEmbedView({
         flexDirection: "column",
       }}
     >
-      {/* Top toolbar — chỉ Download + Đóng */}
       <div
         style={{
           padding: "10px 18px",
@@ -202,18 +249,12 @@ export function PDFEmbedView({
         </div>
       </div>
 
-      {/* Body — luôn show iframe nếu có blob, overlay loading nếu chưa */}
       <div style={{ flex: 1, position: "relative", overflow: "hidden" }}>
         {blobUrl && (
           <iframe
             src={blobUrl}
             title={filename}
-            style={{
-              width: "100%",
-              height: "100%",
-              border: "none",
-              background: "#3A3530",
-            }}
+            style={{ width: "100%", height: "100%", border: "none", background: "#3A3530" }}
           />
         )}
 
@@ -237,7 +278,7 @@ export function PDFEmbedView({
             <div style={{ width: 360, height: 6, background: "rgba(255,254,249,0.15)", borderRadius: 3, overflow: "hidden" }}>
               <div
                 style={{
-                  width: stage === "waiting" ? "20%" : `${progress}%`,
+                  width: stage === "waiting" ? "20%" : `${percent}%`,
                   height: "100%",
                   background: "#993C1D",
                   transition: "width 0.3s ease",
@@ -246,12 +287,13 @@ export function PDFEmbedView({
             </div>
             <div style={{ fontSize: 12, color: "rgba(255,254,249,0.7)" }}>
               {stage === "waiting" && "Đang tải kiến thức + kiểm tra cache LLM…"}
-              {stage === "generating" && `${progress}% — báo cáo dài có thể mất 30-90 giây`}
+              {stage === "generating" && progress.total > 0 && (
+                <>Trang {progress.done} / {progress.total} ({percent}%)</>
+              )}
             </div>
             {stage === "generating" && (
               <div style={{ fontSize: 11, color: "rgba(255,254,249,0.5)", maxWidth: 480, textAlign: "center", lineHeight: 1.55, marginTop: 8 }}>
-                Trình duyệt rasterize từng trang thành ảnh + đóng gói thành file PDF.
-                Vietnamese fonts giữ nguyên qua canvas.
+                Render từng section thành ảnh + đóng gói PDF. Vietnamese fonts giữ qua canvas.
               </div>
             )}
           </div>
@@ -280,7 +322,7 @@ export function PDFEmbedView({
                 startedRef.current = false;
                 setStage("waiting");
                 setError(null);
-                generatePDF();
+                generate();
               }}
               style={{
                 marginTop: 12,
