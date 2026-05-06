@@ -369,11 +369,11 @@ const STARS: StarRecord[] = [
     ngu_hanh: "Không thuộc ngũ hành",
     archetype: "Sao án ngữ — khí trễ, hoãn phát, làm chậm chứ không cắt.",
     description:
-      "Tuần Không là sao án ngữ trong Tử Vi Đẩu Số, an theo can năm sinh từ vòng Hoa Giáp lục thập — mỗi tuần có hai chi không thuộc về, gọi là không vong của tuần. Tuần phủ hai cung kề tạo thành cặp dương-âm liền nhau, bao trùm cả vùng đất chứ không chỉ một cung lẻ. Khí của Tuần là khí trễ — như màn sương mỏng phủ trên cung: không cắt đứt, không ngăn hẳn, chỉ làm chậm nhịp, kéo dài thời gian phát, đẩy chuyện về phía sau. Sao đứng trong vùng Tuần phủ vẫn còn nguyên bản chất, song khí phát ra mờ đi, đến chậm hơn nhịp tự nhiên. Tuần đặc biệt thấm trong giai đoạn hậu vận: sức án của Tuần rõ nhất sau bốn mươi tuổi, khi đời người bắt đầu cần thu hoạch — Tuần làm cho mùa thu hoạch đến muộn, kéo dài, đôi khi phải đợi rất lâu mới thấy quả. Tuần là sao của thời gian giãn ra, không phải sao của đường bị chặn.",
+      "Tuần Không là sao án ngữ trong Tử Vi Đẩu Số, an theo can năm sinh từ vòng Hoa Giáp lục thập — mỗi tuần có hai chi không thuộc về, gọi là không vong của tuần. Tuần phủ hai cung kề tạo thành cặp dương-âm liền nhau, bao trùm cả vùng đất chứ không chỉ một cung lẻ. Khí của Tuần là khí trễ — như màn sương mỏng phủ trên cung: không cắt đứt, không ngăn hẳn, chỉ làm chậm nhịp, kéo dài thời gian phát, đẩy chuyện về phía sau. Sao đứng trong vùng Tuần phủ vẫn còn nguyên bản chất, song khí phát ra mờ đi, đến chậm hơn nhịp tự nhiên. Tác động của Tuần phụ thuộc vào trạng thái sao bị án ngữ: sao đang ở vị sáng gặp Tuần thì khí phát chậm lại, đến muộn hơn nhịp xã hội, mùa thu hoạch dời ra phía sau; sao đang ở vị tối gặp Tuần thì khí xấu cũng bị hoãn, dồn lại lâu rồi xả từ từ thay vì đổ ập một lúc — Việt phái gọi là khả giải hung khả giải cát theo nghĩa làm dịu. Sao trung bình ít chịu tác động đáng kể. Tuần đặc biệt thấm trong giai đoạn hậu vận: sức án rõ nhất sau bốn mươi tuổi, khi đời người bắt đầu cần thu hoạch — Tuần kéo mùa thu hoạch đến muộn, đôi khi phải đợi rất lâu mới thấy quả. Tuần là sao của thời gian giãn ra, không phải sao của đường bị chặn.",
     light_side:
-      "Khi án ngữ trên cung có cát tinh đắc thời, Tuần biểu hiện thành quãng đệm có ích — buộc dừng lại, chiêm nghiệm, không vội tiêu hao thành quả. Người có Tuần phủ Mệnh thường phát muộn nhưng phát bền: thành tựu đến chậm, song khi đến thì đã chín, không bốc lên rồi xẹp xuống. Tuần cũng làm dịu các sao quá nóng — ám tinh, sát tinh đứng cùng vùng Tuần thì khí sát giảm, bớt cắt, bớt va. Trong hậu vận, Tuần cho không gian để sống chậm có chiều sâu.",
+      "Khi án ngữ trên sao đang ở vị sáng, Tuần biểu hiện thành quãng đệm có ích — buộc dừng lại, chiêm nghiệm, không vội tiêu hao thành quả. Người có Tuần phủ Mệnh thường phát muộn nhưng phát bền: thành tựu đến chậm, song khi đến thì đã chín. Khi án ngữ trên sao ở vị tối hoặc trên sát tinh, Tuần lại làm dịu — khí xấu không đổ ập một lúc, sát tinh bớt cắt; cấu hình vốn nghiệt được giãn thành nhiều đợt nhỏ dễ xoay sở hơn. Trong hậu vận, Tuần cho không gian sống chậm có chiều sâu.",
     shadow_side:
-      "Khi án ngữ trên cung quan trọng đơn độc, Tuần dễ kéo dài cảm giác lửng — chuyện đáng xong không xong, thành quả đáng có thì chưa thấy, đời như bị giãn ra. Người có Tuần phủ Mệnh hoặc phủ Quan Lộc dễ rơi vào trạng thái chờ đợi không tên, làm nhiều mà thấy ít kết quả, dễ nản giữa chừng vì không đo được tiến độ. Trong hậu vận, nếu cách cục thiếu sao trợ, Tuần có thể chuyển thành dấu hoãn dài — kéo việc nên xong sang giai đoạn sau, đôi khi quá muộn để hưởng.",
+      "Khi án ngữ trên sao đang ở vị sáng đơn độc, Tuần dễ kéo dài cảm giác lửng — chuyện đáng xong không xong, sao tốt phát chậm hơn nhịp xã hội đến mức người mang dễ tưởng mình kém cỏi. Người có Tuần phủ Mệnh hoặc phủ Quan Lộc dễ rơi vào chờ đợi không tên, làm nhiều mà thấy ít kết quả. Khi án ngữ trên sao ở vị tối, Tuần làm sự nghiệt kéo dài — nỗi mệt bị giãn thành nhiều năm âm ỉ thay vì gãy nhanh để hồi phục. Trong hậu vận, nếu cách cục thiếu sao trợ, Tuần có thể chuyển thành dấu hoãn dài, kéo việc nên xong sang giai đoạn sau.",
     brightness_notes: FLAT_BINH,
     citation: null,
   },
@@ -385,11 +385,11 @@ const STARS: StarRecord[] = [
     ngu_hanh: "Không thuộc ngũ hành",
     archetype: "Sao án ngữ — khí cắt, chặn đường, gãy chiều đột ngột.",
     description:
-      "Triệt Lộ là sao án ngữ trong Tử Vi Đẩu Số, an theo can năm sinh — Triệt nghĩa là cắt, Lộ là đường, hợp lại đọc thành 'cắt đường'. Triệt phủ hai cung kề tạo thành cặp dương-âm liền nhau, bao trùm cả vùng đất chứ không chỉ một cung lẻ. Khí của Triệt là khí lưỡi cắt — đến đột ngột, không báo trước, ngắt dòng đang chạy, gãy chiều đang đi. Khác Tuần làm chậm, Triệt cắt thẳng: chuyện đang êm bỗng đứt, đường đang mở bỗng bít, kế hoạch đang chạy bỗng ngừng. Sao đứng trong vùng Triệt phủ chịu khí ngắt mạnh nhất ở mặt phát ra ngoài — nội lực sao vẫn còn, song hành động cụ thể bị chặn lại. Triệt đặc biệt cảm rõ trong giai đoạn đầu đời: sức án của Triệt mạnh nhất khoảng ba mươi năm đầu, sau đó giảm dần. Triệt là sao của khúc gãy đột ngột, không phải sao của thời gian giãn ra.",
+      "Triệt Lộ là sao án ngữ trong Tử Vi Đẩu Số, an theo can năm sinh — Triệt nghĩa là cắt, Lộ là đường, hợp lại đọc thành 'cắt đường'. Triệt phủ hai cung kề tạo thành cặp dương-âm liền nhau, bao trùm cả vùng đất chứ không chỉ một cung lẻ. Khí của Triệt là khí lưỡi cắt — đến đột ngột, không báo trước, ngắt dòng đang chạy, gãy chiều đang đi. Khác Tuần làm chậm, Triệt cắt thẳng: chuyện đang êm bỗng đứt, đường đang mở bỗng bít, kế hoạch đang chạy bỗng ngừng. Tác động của Triệt phụ thuộc vào trạng thái sao bị án ngữ: sao đang ở vị sáng gặp Triệt thì khí phát giảm rõ — sao tốt không tỏa hết khí, đôi khi chỉ còn nửa lực, người mang cảm giác có lực mà không phát được ra; sao đang ở vị tối gặp Triệt thì sự nghiệt cũng dịu rõ — khí xấu bị cắt khúc, không hành ác hết, đôi khi đỡ nặng hơn cấu hình không có Triệt. Đây là nghĩa Việt phái của câu khả giải hung khả giải cát: Triệt cắt cả hai chiều, không phân biệt tốt xấu. Sao trung bình ít chịu tác động đáng kể. Triệt cảm rõ nhất trong giai đoạn đầu đời, sức án mạnh khoảng ba mươi năm đầu, sau đó giảm dần. Triệt là sao của khúc gãy đột ngột, không phải sao của thời gian giãn ra.",
     light_side:
-      "Khi án ngữ trên cung có sát tinh hoặc ám tinh quá nặng, Triệt biểu hiện thành lưỡi phanh đúng lúc — cắt được dòng phá hoại, ngắt được chuỗi tổn thương lặp lại, buộc người đó đổi hướng. Người có Triệt phủ Mệnh trong giai đoạn đầu đời thường gãy nhiều lần, song mỗi lần gãy là một lần được trao cơ hội bắt đầu lại từ con số không. Trong cách cục có Hỏa-Tham hay Tham-Linh, Triệt có thể đóng vai bộ chế ngự, biến khí khao khát rời rạc thành lực phát đột biến có hướng.",
+      "Khi án ngữ trên sát tinh hoặc trên sao đang ở vị tối, Triệt biểu hiện thành lưỡi phanh đúng lúc — cắt được dòng phá hoại, ngắt được chuỗi tổn thương lặp lại, buộc người mang đổi hướng. Sát khí bị Triệt làm gãy giữa chừng, không kịp hành ác đến tận cùng; cấu hình vốn nghiệt trở thành các khúc gián đoạn dễ thở hơn. Người có Triệt phủ Mệnh trong giai đoạn đầu đời thường gãy nhiều lần, song mỗi lần gãy là một lần được trao cơ hội bắt đầu lại, không bị quán tính cũ kéo theo. Trong các cấu hình có khí khao khát quá mạnh, Triệt có thể đóng vai bộ chế ngự, biến lực rời rạc thành đợt phát đột biến có hướng.",
     shadow_side:
-      "Khi án ngữ trên cung Mệnh hoặc cung quan trọng đơn độc, Triệt dễ tạo thành chuỗi đứt gãy đầu đời — định hướng không rõ, học hành dở dang, công việc đầu tiên không trụ được, quan hệ đầu tiên đứt sớm. Người có Triệt phủ Mệnh dễ mang cảm giác 'mọi thứ tự nhiên đều bị bẻ gãy', sinh ra mệt mỏi ngầm về việc bắt đầu lại nhiều lần. Trong cung Tật Ách hoặc cung Tài Bạch đơn độc, Triệt có thể biểu hiện thành các đợt khủng hoảng đột ngột — sức khỏe đứt khúc, tiền bạc tổn thất bất ngờ — không có dấu hiệu báo trước.",
+      "Khi án ngữ trên sao đang ở vị sáng đơn độc, Triệt cắt thẳng vào khí phát của sao tốt — sao đắc thời lẽ ra phải tỏa rõ thì chỉ tỏa được nửa lực, đôi khi mất hẳn cơ hội phát ở đầu đời. Người mang dễ thấy có nội lực mà không biểu hiện được ra: ý hay không thành lời, dự định không thành hình. Khi án ngữ trên cung Mệnh hoặc cung quan trọng, Triệt dễ tạo chuỗi đứt gãy đầu đời — định hướng không rõ, học hành dở dang, công việc đầu tiên không trụ, quan hệ đầu tiên đứt sớm. Trong cung Tật Ách hoặc Tài Bạch đơn độc, Triệt có thể biểu hiện thành các đợt khủng hoảng đột ngột — sức khỏe đứt khúc, tiền bạc tổn thất bất ngờ.",
     brightness_notes: FLAT_BINH,
     citation: null,
   },
@@ -447,13 +447,24 @@ function validateStar(s: StarRecord): string[] {
   const englishLeak = /\b(focus|level|frame|layer|vibe|energy|pattern|insight|share|deep ?dive)\b/i;
   if (englishLeak.test(all)) issues.push(`English leak detected`);
 
-  // length checks
+  // length checks — sao án ngữ (adjective: Tuần / Triệt) cần extended targets
+  // để cover dual-edge nuance theo brightness state (Việt phái khả giải hung khả
+  // giải cát). Chính tinh giữ target chuẩn.
+  const isAdjective = s.category === "adjective";
+  const descMax = isAdjective ? 290 : 220;
+  const sideMax = isAdjective ? 140 : 130;
   const dw = wordCount(desc);
-  if (dw < 110 || dw > 220) issues.push(`description ${dw} từ (target 130-180, soft 110-220)`);
+  if (dw < 110 || dw > descMax) {
+    issues.push(`description ${dw} từ (target ${isAdjective ? "220-280 (adjective)" : "130-180"}, soft 110-${descMax})`);
+  }
   const lw = wordCount(lite);
-  if (lw < 50 || lw > 130) issues.push(`light_side ${lw} từ (target 60-100, soft 50-130)`);
+  if (lw < 50 || lw > sideMax) {
+    issues.push(`light_side ${lw} từ (target ${isAdjective ? "80-120" : "60-100"}, soft 50-${sideMax})`);
+  }
   const sw = wordCount(shdw);
-  if (sw < 50 || sw > 130) issues.push(`shadow_side ${sw} từ (target 60-100, soft 50-130)`);
+  if (sw < 50 || sw > sideMax) {
+    issues.push(`shadow_side ${sw} từ (target ${isAdjective ? "80-120" : "60-100"}, soft 50-${sideMax})`);
+  }
 
   // brightness shape: 12 entries
   const bn = s.brightness_notes;
