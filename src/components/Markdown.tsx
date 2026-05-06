@@ -13,6 +13,8 @@
  */
 
 import React from "react";
+import { parseAnnotation } from "@/lib/interpretation/annotations";
+import { AnnotationChip } from "./AnnotationChip";
 
 type Block =
   | { kind: "heading"; level: number; content: string }
@@ -137,21 +139,31 @@ function parseBlocks(text: string): Block[] {
 
 function renderInline(s: string, keyPrefix = ""): React.ReactNode {
   const out: React.ReactNode[] = [];
-  // Tokenize: code, bold, italic, link
-  const re = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*\n]+\*|_[^_\n]+_|\[[^\]]+\]\([^)]+\))/g;
+  // Tokenize: code, bold, italic, markdown link, annotation tag (with optional +Mutagen suffix)
+  // Annotation: [content]+Word — content chứa × / → / ⟵ / ↔. Suffix optional.
+  const re =
+    /(`[^`]+`|\*\*[^*]+\*\*|\*[^*\n]+\*|_[^_\n]+_|\[[^\]]+\]\([^)]+\)|\[[^\]]+\](?:\+\p{L}+)?)/gu;
   let last = 0;
   let i = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(s)) !== null) {
-    if (m.index > last) out.push(<React.Fragment key={`${keyPrefix}t${i++}`}>{s.slice(last, m.index)}</React.Fragment>);
+    if (m.index > last)
+      out.push(
+        <React.Fragment key={`${keyPrefix}t${i++}`}>
+          {s.slice(last, m.index)}
+        </React.Fragment>,
+      );
     const tok = m[0];
     if (tok.startsWith("`")) {
       out.push(<code key={`${keyPrefix}c${i++}`}>{tok.slice(1, -1)}</code>);
     } else if (tok.startsWith("**")) {
-      out.push(<strong key={`${keyPrefix}b${i++}`}>{tok.slice(2, -2)}</strong>);
+      out.push(
+        <strong key={`${keyPrefix}b${i++}`}>{tok.slice(2, -2)}</strong>,
+      );
     } else if (tok.startsWith("*") || tok.startsWith("_")) {
       out.push(<em key={`${keyPrefix}e${i++}`}>{tok.slice(1, -1)}</em>);
     } else if (tok.startsWith("[")) {
+      // Markdown link: [text](url)
       const lm = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok);
       if (lm) {
         out.push(
@@ -166,12 +178,32 @@ function renderInline(s: string, keyPrefix = ""): React.ReactNode {
           </a>,
         );
       } else {
-        out.push(<React.Fragment key={`${keyPrefix}r${i++}`}>{tok}</React.Fragment>);
+        // Annotation tag: [...]+Word? — try parse
+        const am = /^\[([^\]]+)\](?:\+(\p{L}+))?$/u.exec(tok);
+        if (am) {
+          const ann = parseAnnotation(am[1], am[2]);
+          if (ann) {
+            out.push(<AnnotationChip key={`${keyPrefix}a${i++}`} ann={ann} />);
+          } else {
+            out.push(
+              <React.Fragment key={`${keyPrefix}r${i++}`}>{tok}</React.Fragment>,
+            );
+          }
+        } else {
+          out.push(
+            <React.Fragment key={`${keyPrefix}r${i++}`}>{tok}</React.Fragment>,
+          );
+        }
       }
     }
     last = m.index + tok.length;
   }
-  if (last < s.length) out.push(<React.Fragment key={`${keyPrefix}t${i++}`}>{s.slice(last)}</React.Fragment>);
+  if (last < s.length)
+    out.push(
+      <React.Fragment key={`${keyPrefix}t${i++}`}>
+        {s.slice(last)}
+      </React.Fragment>,
+    );
   return out;
 }
 
