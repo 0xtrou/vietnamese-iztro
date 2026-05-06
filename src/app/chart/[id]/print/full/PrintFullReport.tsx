@@ -18,7 +18,6 @@ import {
 } from "@/lib/interpretation/domain-pack";
 import { buildPeriodKnowledgePack } from "@/lib/interpretation/period-pack";
 import type { ChartRow } from "@/lib/actions/chart";
-import { PrintToolbar } from "@/components/print/PrintToolbar";
 import {
   PrintCover,
   PrintForeword,
@@ -29,7 +28,6 @@ import {
   PrintGlossary,
 } from "@/components/print/PrintSections";
 import { Markdown } from "@/components/Markdown";
-import { PrintLoadingOverlay } from "@/components/print/PrintLoadingOverlay";
 import { ChartView } from "@/components/chart/ChartView";
 import { PrintLegend } from "@/components/print/PrintLegend";
 import { PDFEmbedView } from "@/components/print/PDFEmbedView";
@@ -185,7 +183,6 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
   const [cacheStatus, setCacheStatus] = useState({ done: false, hit: 0, total: 0 });
   const [probeItems, setProbeItems] = useState<{ label: string; status: "pending" | "hit" | "miss" }[]>([]);
   const targetRef = useRef<HTMLDivElement>(null);
-  const [pdfTrigger, setPdfTrigger] = useState(0);
 
   useEffect(() => {
     if (!index || palacePacks.length === 0) return;
@@ -319,87 +316,23 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
     periodPacks.yearly.length * 2 +
     8;
 
-  // Stage state cho loading overlay
-  const stage: "loading-knowledge" | "probing" | "rendering" | "done" =
-    knStatus !== "ready" || !index
-      ? "loading-knowledge"
-      : !cacheStatus.done
-        ? (cacheStatus.total === 0 ? "loading-knowledge" : "probing")
-        : "done";
-
-  const showOverlay = stage !== "done";
-
-  if (knStatus !== "ready" || !index) {
-    return (
-      <>
-        <PrintToolbar title={`Lá số ${chart.input.name} — Báo cáo đầy đủ`} onClose={() => router.push(`/chart/${chart.id}`)} />
-        <PrintLoadingOverlay
-          stage="loading-knowledge"
-          progress={{ done: 0, total: 0 }}
-        />
-      </>
-    );
-  }
-
+  // Single-step UX: render PDF embedded view ngay; HTML render off-screen
+  // để html2pdf rasterize. User chỉ thấy iframe + Download button.
   return (
     <>
-      {showOverlay && (
-        <PrintLoadingOverlay
-          stage={stage}
-          progress={{ done: cacheStatus.hit + (probeItems.filter((i) => i.status === "miss").length), total: cacheStatus.total }}
-          items={probeItems}
-          estimatedPages={undefined}
-        />
-      )}
-      <PrintToolbar
-        title={`Lá số ${chart.input.name} — Báo cáo đầy đủ`}
-        estimatedPages={estimatedPages}
-        cacheStatus={cacheStatus.done ? { hit: cacheStatus.hit, total: cacheStatus.total } : undefined}
-        onClose={() => router.push(`/chart/${chart.id}`)}
-        onGeneratePDF={() => setPdfTrigger((v) => v + 1)}
-        pdfReady={cacheStatus.done}
-      />
       <PDFEmbedView
         targetRef={targetRef}
         filename={`la-so-${chart.input.name.replace(/\s+/g, "-")}-bao-cao-day-du.pdf`}
         orientation="portrait"
-        triggerKey={pdfTrigger}
+        ready={knStatus === "ready" && !!index && cacheStatus.done}
+        onClose={() => router.push(`/chart/${chart.id}`)}
       />
-      {/* In-doc status banner — chỉ hiện trên screen, ẩn khi in */}
-      {cacheStatus.done && (
-        <div
-          className="no-print"
-          style={{
-            background: cacheStatus.hit === cacheStatus.total ? "#E8F0DC" : cacheStatus.hit > 0 ? "#FBF1D6" : "#F5DDD9",
-            borderBottom: "1px solid var(--rule)",
-            padding: "10px 24px",
-            fontSize: 13,
-            color: "var(--ink-2)",
-            textAlign: "center",
-          }}
-        >
-          {cacheStatus.hit === cacheStatus.total && (
-            <>✓ Đã có luận giải LLM cho tất cả {cacheStatus.total} mục — báo cáo đầy đủ.</>
-          )}
-          {cacheStatus.hit > 0 && cacheStatus.hit < cacheStatus.total && (
-            <>
-              ⚠ Đã có {cacheStatus.hit}/{cacheStatus.total} luận giải LLM. {cacheStatus.total - cacheStatus.hit} mục
-              chưa được tạo (sẽ hiện placeholder trong báo cáo).{" "}
-              <strong>
-                Để có nội dung đầy đủ: vào màn hình tương ứng (cung, khía cạnh, đại hạn, v.v.), bấm
-                &quot;Luận giải&quot; → quay lại tab này → reload.
-              </strong>
-            </>
-          )}
-          {cacheStatus.hit === 0 && (
-            <>
-              ⚠ Chưa có luận giải LLM nào. Báo cáo chỉ hiển thị dữ liệu sao + phi hóa từ kho dữ liệu Tử Vi.
-              Vào các màn hình &quot;Luận giải&quot; trước để tạo nội dung sâu hơn.
-            </>
-          )}
-        </div>
-      )}
-      <div ref={targetRef} className="print-page">
+      {/* HTML content cho html2pdf rasterize — ẩn off-screen */}
+      <div
+        style={{ position: "fixed", left: "-9999px", top: 0, width: "210mm", background: "#fffef9" }}
+        aria-hidden="true"
+      >
+        <div ref={targetRef} className="print-page">
         <PrintCover input={chart.input} center={center} />
         <PrintForeword />
 
@@ -488,7 +421,8 @@ export function PrintFullReport({ chart }: { chart: ChartRow }) {
         ))}
 
         <PrintLegend />
-        <PrintGlossary index={index} />
+        {index && <PrintGlossary index={index} />}
+        </div>
       </div>
     </>
   );
