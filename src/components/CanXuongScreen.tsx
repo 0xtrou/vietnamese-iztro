@@ -1,15 +1,18 @@
 import { AppHeader } from "./AppHeader";
 
 import type { CanXuongPart, CanXuongResult } from "@/lib/can-xuong";
+import type { CanXuongPublicInterpretation } from "@/lib/can-xuong-interpretation";
 
 interface CanXuongScreenProps {
   name?: string;
   result: CanXuongResult;
+  interpretation?: CanXuongPublicInterpretation | null;
   onBack: () => void;
 }
 
-export function CanXuongScreen({ name, result, onBack }: CanXuongScreenProps) {
+export function CanXuongScreen({ name, result, interpretation, onBack }: CanXuongScreenProps) {
   const summary =
+    interpretation?.observation_text ??
     result.summary ??
     "Cân lượng này nên được đọc như một gợi ý để quan sát nhịp sống, mức chịu áp lực và cách bạn phân bổ nguồn lực. Nó không kết luận phẩm chất, vị thế hay kết quả đời người.";
 
@@ -122,6 +125,16 @@ export function CanXuongScreen({ name, result, onBack }: CanXuongScreenProps) {
             <div className="label-eyebrow" style={{ marginBottom: 8 }}>
               Gợi ý quan sát
             </div>
+            {interpretation && (
+              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
+                <span style={tagStyle("var(--accent)")}>{interpretation.band_label_vi}</span>
+                {interpretation.themes.slice(0, 4).map((theme) => (
+                  <span key={theme} style={tagStyle("var(--ink-soft)")}>
+                    {theme}
+                  </span>
+                ))}
+              </div>
+            )}
             <p
               style={{
                 margin: 0,
@@ -133,6 +146,37 @@ export function CanXuongScreen({ name, result, onBack }: CanXuongScreenProps) {
               {summary}
             </p>
           </section>
+
+          {interpretation && (
+            <section
+              className="card"
+              style={{
+                padding: "16px 18px",
+                display: "grid",
+                gap: 12,
+              }}
+            >
+              <div className="label-eyebrow">Hai mặt cần đọc cùng nhau</div>
+              <SideNote title="Khi đi đúng nhịp" text={interpretation.light_side} />
+              <SideNote title="Khi lệch nhịp" text={interpretation.shadow_side} />
+              <div
+                style={{
+                  padding: "12px 14px",
+                  borderRadius: 10,
+                  background: "var(--paper-deep)",
+                  color: "var(--ink-2)",
+                  fontSize: 14,
+                  lineHeight: 1.6,
+                }}
+              >
+                <strong style={{ color: "var(--ink)", fontWeight: 600 }}>Điểm quan sát: </strong>
+                {interpretation.observation_hint}
+              </div>
+              <div style={{ color: "var(--ink-faint)", fontSize: 12, lineHeight: 1.55 }}>
+                {interpretation.safety_note}
+              </div>
+            </section>
+          )}
 
           <section
             style={{
@@ -159,6 +203,28 @@ export function CanXuongScreen({ name, result, onBack }: CanXuongScreenProps) {
           </section>
         </div>
       </main>
+    </div>
+  );
+}
+
+function tagStyle(color: string) {
+  return {
+    padding: "4px 8px",
+    border: "1px solid var(--rule)",
+    borderRadius: 999,
+    color,
+    fontSize: 12,
+    lineHeight: 1.3,
+  };
+}
+
+function SideNote({ title, text }: { title: string; text: string }) {
+  return (
+    <div className="surface" style={{ padding: "12px 14px" }}>
+      <div style={{ color: "var(--ink)", fontSize: 13, fontWeight: 650, marginBottom: 4 }}>
+        {title}
+      </div>
+      <div style={{ color: "var(--ink-2)", fontSize: 14, lineHeight: 1.6 }}>{text}</div>
     </div>
   );
 }
