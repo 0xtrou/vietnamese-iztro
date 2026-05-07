@@ -3,13 +3,13 @@ import { AppHeader } from "@/components/AppHeader";
 
 export const metadata: Metadata = {
   title: "Điều khoản sử dụng",
-  description: "Điều khoản sử dụng dịch vụ Tra Cứu Tử Vi AI.",
+  description: "Điều khoản sử dụng dịch vụ Tử Vi Đẩu Số Việt.",
 };
 
 export default function TermsPage() {
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader title="Tra Cứu Tử Vi AI" />
+      <AppHeader title="Tử Vi Đẩu Số Việt" />
       <main className="screen-main" style={{ maxWidth: 720 }}>
         <div className="label-eyebrow" style={{ marginBottom: 8 }}>Tài liệu</div>
         <h1 className="h1-screen" style={{ fontFamily: "var(--serif)", marginBottom: 24 }}>
@@ -20,35 +20,34 @@ export default function TermsPage() {
         </p>
 
         <article style={{ fontSize: 15, lineHeight: 1.7, color: "var(--ink-2)", display: "grid", gap: 24 }}>
-          <Section title="1. Bản chất của Dịch vụ">
+          <Section title="1. Bản chất của dịch vụ">
             <p>
-              <strong>Tra Cứu Tử Vi AI</strong> là công cụ tham khảo dùng <strong>các gợi ý quan sát</strong> dựa trên
-              cấu trúc Tử Vi Đẩu Số. Dịch vụ KHÔNG phải bói toán, KHÔNG tiên đoán tương lai, KHÔNG cam kết bất kỳ
-              kết quả nào về tài chính, tình duyên, sức khoẻ, sự nghiệp.
+              <strong>Tử Vi Đẩu Số Việt</strong> là công cụ tham khảo dùng <strong>gợi ý quan sát</strong> dựa trên
+              cấu trúc Tử Vi Đẩu Số. Dịch vụ không phải bói toán, không tiên đoán tương lai và không cam kết
+              kết quả về tài chính, tình duyên, sức khoẻ hay sự nghiệp.
             </p>
             <p>
-              Phép tính lá số dựa trên thư viện iztro (lịch pháp chính xác). Phần luận giải sâu do mô hình ngôn ngữ
-              sinh ra theo khung hướng dẫn do tác giả thiết kế — có thể chứa sai sót, mâu thuẫn, hoặc văn phong không
-              phù hợp với một số bạn đọc.
+              Phép tính lá số dựa trên thư viện iztro. Phần luận giải sâu do hệ thống tạo theo khung diễn giải đã định sẵn
+              của tác giả, nên có thể sai, mâu thuẫn hoặc chưa hợp với cách đọc của một số bạn đọc.
             </p>
           </Section>
 
           <Section title="2. Phạm vi sử dụng">
             <ul>
               <li><strong>Khám phá bản thân</strong>: dùng như công cụ gợi ý quan sát để tự nhìn nhận, không phải lời tiên tri.</li>
-              <li><strong>Học hỏi</strong>: tham khảo cấu trúc Tử Vi truyền thống + cách tiếp cận hiện đại.</li>
+              <li><strong>Học hỏi</strong>: tham khảo cấu trúc Tử Vi truyền thống và cách tiếp cận hiện đại.</li>
               <li><strong>Chia sẻ</strong>: gửi đường dẫn lá số cho bạn bè / người thân (chỉ chủ lá số xem được luận giải chi tiết).</li>
             </ul>
             <p style={{ marginTop: 12 }}>
-              Dịch vụ KHÔNG thay thế tư vấn y tế, tài chính, pháp lý, hoặc tâm lý chuyên nghiệp. Khi gặp vấn đề
-              nghiêm trọng, hãy tìm chuyên gia phù hợp.
+              Dịch vụ không thay thế tư vấn y tế, tài chính, pháp lý hoặc tâm lý chuyên nghiệp. Khi vấn đề có rủi ro
+              thực tế, hãy tìm chuyên gia phù hợp.
             </p>
           </Section>
 
-          <Section title="3. Tài khoản + trách nhiệm">
+          <Section title="3. Tài khoản và trách nhiệm">
             <ul>
               <li>Đăng nhập miễn phí qua đường dẫn xác thực gửi đến thư điện tử hoặc tài khoản Google.</li>
-              <li>Bạn chịu trách nhiệm bảo mật địa chỉ thư + thiết bị đăng nhập.</li>
+              <li>Bạn chịu trách nhiệm bảo mật địa chỉ thư và thiết bị đăng nhập.</li>
               <li>Mỗi tài khoản có hạn mức: 30 yêu cầu luận giải sâu / giờ, 100 / ngày (lượt đọc lại từ dữ liệu đã lưu không tính).</li>
               <li>Không tạo tài khoản giả, không gửi tràn lan, không cố trích xuất khung hướng dẫn của hệ thống.</li>
             </ul>
@@ -65,10 +64,10 @@ export default function TermsPage() {
 
           <Section title="5. Hành vi cấm">
             <ul>
-              <li>Lạm dụng đường dẫn dịch vụ luận giải sâu để khai thác (gửi tràn lan, làm cạn ngân sách dịch vụ, sao chép trái phép).</li>
+              <li>Lạm dụng dịch vụ luận giải sâu, bao gồm gửi yêu cầu tràn lan, làm cạn ngân sách vận hành hoặc sao chép trái phép.</li>
               <li>Cố tạo nhiều tài khoản để vượt hạn mức.</li>
               <li>Sao chép toàn bộ nội dung luận giải để tái phân phối với mục đích thương mại.</li>
-              <li>Gửi câu lệnh gài bẫy nhằm thao túng đầu ra của hệ thống.</li>
+              <li>Gửi nội dung nhằm đánh lừa hoặc thao túng cách hệ thống luận giải.</li>
               <li>Sử dụng Dịch vụ để tạo nội dung gây hại, phỉ báng, vi phạm pháp luật Việt Nam.</li>
             </ul>
           </Section>
@@ -83,20 +82,20 @@ export default function TermsPage() {
 
           <Section title="7. Giới hạn trách nhiệm">
             <p>
-              Dịch vụ cung cấp ở trạng thái hiện có, không bảo hành về tính chính xác, hoàn chỉnh, hoặc mức độ
-              phù hợp cho mục đích cụ thể nào. Tác giả KHÔNG chịu trách nhiệm cho:
+              Dịch vụ được cung cấp theo tình trạng hiện có, không bảo đảm luôn chính xác, đầy đủ hoặc phù hợp với mọi mục đích.
+              Tác giả không chịu trách nhiệm cho:
             </p>
             <ul>
               <li>Quyết định bạn đưa ra dựa vào nội dung của Dịch vụ.</li>
               <li>Mất mát tài chính, sức khoẻ, quan hệ phát sinh từ hành động dựa trên luận giải sâu.</li>
               <li>Gián đoạn dịch vụ tạm thời (ngưng hoạt động, bảo trì, sự cố từ phía nhà cung cấp luận giải sâu).</li>
-              <li>Lỗi nội dung do hệ thống sinh ra (có thể bịa, mâu thuẫn, hoặc lệch ngữ cảnh).</li>
+              <li>Lỗi nội dung do hệ thống sinh ra (có thể không chính xác, mâu thuẫn, hoặc lệch ngữ cảnh).</li>
             </ul>
           </Section>
 
           <Section title="8. Chấm dứt">
             <p>
-              Chúng tôi có quyền tạm khoá hoặc xoá tài khoản nếu phát hiện hành vi cấm (mục 5). Bạn có thể tự xoá
+              Chúng tôi có quyền tạm khoá hoặc xoá tài khoản nếu phát hiện hành vi thuộc nhóm bị cấm ở mục 5. Bạn có thể tự xoá
               tài khoản bất cứ lúc nào (xem Chính sách bảo mật mục 4).
             </p>
           </Section>

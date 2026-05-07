@@ -3,13 +3,13 @@ import { AppHeader } from "@/components/AppHeader";
 
 export const metadata: Metadata = {
   title: "Chính sách bảo mật",
-  description: "Tra Cứu Tử Vi AI thu thập + lưu trữ dữ liệu thế nào.",
+  description: "Tử Vi Đẩu Số Việt thu thập và lưu trữ dữ liệu thế nào.",
 };
 
 export default function PrivacyPage() {
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader title="Tra Cứu Tử Vi AI" />
+      <AppHeader title="Tử Vi Đẩu Số Việt" />
       <main className="screen-main" style={{ maxWidth: 720 }}>
         <div className="label-eyebrow" style={{ marginBottom: 8 }}>Tài liệu</div>
         <h1 className="h1-screen" style={{ fontFamily: "var(--serif)", marginBottom: 24 }}>
@@ -22,8 +22,8 @@ export default function PrivacyPage() {
         <article style={{ fontSize: 15, lineHeight: 1.7, color: "var(--ink-2)", display: "grid", gap: 24 }}>
           <Section title="1. Phạm vi">
             <p>
-              Chính sách này áp dụng cho website <strong>iztro.solo.engineer</strong> và các dịch vụ liên quan
-              ("Dịch vụ"). Truy cập Dịch vụ đồng nghĩa với việc bạn chấp nhận các điều khoản dưới đây.
+              Chính sách này áp dụng cho trang web <strong>iztro.solo.engineer</strong> và các dịch vụ liên quan
+              (gọi chung là “Dịch vụ”). Truy cập Dịch vụ đồng nghĩa với việc bạn chấp nhận các điều khoản dưới đây.
             </p>
           </Section>
 
@@ -31,30 +31,30 @@ export default function PrivacyPage() {
             <ul>
               <li><strong>Tài khoản</strong>: địa chỉ thư điện tử (qua đường dẫn xác thực một lần hoặc đăng nhập Google). Không lưu mật khẩu.</li>
               <li><strong>Hồ sơ tài khoản Google</strong>: tên, ảnh đại diện do Google trả về (nếu đăng nhập bằng Google).</li>
-              <li><strong>Lá số</strong>: tên, giới tính, ngày-giờ-loại lịch sinh, nơi sinh (tuỳ chọn) — lưu dạng tệp JSON trong cơ sở dữ liệu.</li>
-              <li><strong>Tương tác luận giải sâu</strong>: nội dung luận giải đã sinh được lưu lại (chữ + thời gian + định danh lá số) để dùng lại nhanh.</li>
+              <li><strong>Lá số</strong>: tên, giới tính, ngày sinh, giờ sinh, loại lịch và nơi sinh tuỳ chọn; được lưu trong cơ sở dữ liệu.</li>
+              <li><strong>Luận giải sâu</strong>: nội dung đã tạo, thời điểm tạo và định danh lá số được lưu để bạn mở lại nhanh.</li>
               <li><strong>Nhật ký kiểm tra</strong>: thời điểm + phạm vi của mỗi yêu cầu luận giải sâu (giúp phát hiện lạm dụng).</li>
-              <li><strong>Cookies</strong>: cookie phiên đăng nhập của Supabase (httpOnly).</li>
+              <li><strong>Cookie</strong>: cookie phiên đăng nhập do Supabase đặt, được cấu hình để mã trên trang không đọc được trực tiếp.</li>
             </ul>
             <p style={{ marginTop: 12 }}>
-              <strong>Không thu thập</strong>: địa chỉ IP cá nhân (chỉ có nhật ký truy cập mặc định của Caddy),
-              nhật ký nhật trình thiền của bạn, dữ liệu thanh toán (chưa có thanh toán).
+              <strong>Không lưu trong hồ sơ tài khoản</strong>: địa chỉ mạng cá nhân (IP), ngoài nhật ký kỹ thuật tạm thời của máy chủ;
+              nhật ký quan sát lưu trên thiết bị của bạn; dữ liệu thanh toán (chưa có thanh toán).
             </p>
           </Section>
 
           <Section title="3. Bên thứ ba có quyền tiếp cận dữ liệu">
             <ul>
               <li>
-                <strong>Supabase</strong>: lưu trữ tài khoản + lá số + dữ liệu luận giải đã lưu + nhật ký kiểm tra.
+                <strong>Supabase</strong>: lưu trữ tài khoản, lá số, dữ liệu luận giải đã lưu và nhật ký kiểm tra.
                 Hệ thống của Supabase đặt tại Mỹ hoặc châu Âu (tuỳ vùng máy chủ).
               </li>
               <li>
-                <strong>Dịch vụ luận giải sâu</strong> (llm.solo.engineer): khi bạn yêu cầu luận giải chi tiết,
-                cấu trúc lá số (sao trong cung, độ sáng, phi hóa, tên hiển thị) được gửi tới dịch vụ này để sinh
-                nội dung. Tên đầy đủ và ngày sinh KHÔNG được gửi đi, trừ khi cần thiết cho ngữ cảnh.
+                <strong>Máy chủ luận giải sâu</strong> (llm.solo.engineer): khi bạn yêu cầu luận giải chi tiết,
+                hệ thống gửi cấu trúc lá số như cung, sao, độ sáng, phi hóa và tên hiển thị để tạo nội dung.
+                Tên đầy đủ và ngày sinh không được gửi đi, trừ khi thật sự cần cho ngữ cảnh bạn yêu cầu.
               </li>
               <li>
-                <strong>Caddy + Cloudflare</strong>: reverse proxy + DNS-only — không proxy dữ liệu user.
+                <strong>Caddy + Cloudflare</strong>: hạ tầng kết nối và tên miền; Cloudflare chỉ phân giải tên miền, không trung chuyển dữ liệu người dùng.
               </li>
             </ul>
             <p style={{ marginTop: 12 }}>
@@ -64,27 +64,27 @@ export default function PrivacyPage() {
 
           <Section title="4. Quyền của bạn">
             <ul>
-              <li><strong>Xem + xoá lá số</strong>: bất cứ lúc nào, từ trang home (đăng nhập).</li>
-              <li><strong>Xoá tài khoản</strong>: liên hệ qua thư điện tử bên dưới — chúng tôi xoá địa chỉ thư + toàn bộ lá số + dữ liệu luận giải đã lưu + nhật ký kiểm tra liên quan trong 7 ngày.</li>
-              <li><strong>Xuất dữ liệu</strong>: yêu cầu xuất tệp JSON các lá số bạn sở hữu — phản hồi trong 7 ngày.</li>
-              <li><strong>Ngưng nhận thư</strong>: chỉ gửi đường dẫn xác thực khi đăng nhập, không gửi thư quảng cáo.</li>
+              <li><strong>Xem và xoá lá số</strong>: thực hiện bất cứ lúc nào từ trang chính sau khi đăng nhập.</li>
+              <li><strong>Xoá tài khoản</strong>: liên hệ qua thư điện tử bên dưới; chúng tôi xoá địa chỉ thư, lá số, luận giải đã lưu và nhật ký kiểm tra liên quan trong 7 ngày.</li>
+              <li><strong>Xuất dữ liệu</strong>: yêu cầu xuất dữ liệu các lá số bạn sở hữu; chúng tôi phản hồi trong 7 ngày.</li>
+              <li><strong>Ngưng nhận thư</strong>: hệ thống chỉ gửi thư đăng nhập, không gửi thư quảng cáo.</li>
             </ul>
           </Section>
 
           <Section title="5. Bảo mật dữ liệu">
             <ul>
-              <li>HTTPS toàn bộ trang (chứng chỉ Let&apos;s Encrypt tự động qua Caddy).</li>
-              <li>Phân quyền theo dòng (Row Level Security) trên Supabase — mỗi người dùng chỉ truy cập được lá số của mình.</li>
-              <li>Khoá truy cập (API key) và khoá bảo mật (secret key) lưu phía máy chủ, không lộ ra trình duyệt.</li>
-              <li>Cookie phiên có cờ httpOnly + Secure.</li>
+              <li>Mã hóa kết nối toàn trang bằng chứng chỉ tự động qua Caddy.</li>
+              <li>Phân quyền theo từng dòng dữ liệu trên Supabase — mỗi người dùng chỉ truy cập được lá số của mình.</li>
+              <li>Các khoá vận hành nhạy cảm được lưu phía máy chủ, không lộ ra trình duyệt.</li>
+              <li>Cookie phiên được thiết lập để hạn chế truy cập từ mã trên trang và chỉ gửi qua kết nối an toàn.</li>
             </ul>
           </Section>
 
-          <Section title="6. Cookies và theo dõi">
+          <Section title="6. Cookie và theo dõi">
             <ul>
-              <li>1 cookie phiên Supabase (cần thiết để đăng nhập).</li>
-              <li>Bộ nhớ cục bộ trên trình duyệt (localStorage) để lưu lại nội dung luận giải sâu và tuỳ chỉnh hiển thị (giao diện, tầng đọc, khung diễn giải).</li>
-              <li>Không dùng Google Analytics, Facebook Pixel, hoặc công cụ theo dõi quảng cáo nào.</li>
+              <li>Một cookie phiên do Supabase đặt, cần thiết để đăng nhập.</li>
+              <li>Bộ nhớ cục bộ trên trình duyệt để lưu lại nội dung luận giải sâu và tuỳ chỉnh hiển thị (giao diện, tầng đọc, khung diễn giải).</li>
+              <li>Không dùng công cụ phân tích hoặc theo dõi quảng cáo của bên thứ ba.</li>
             </ul>
           </Section>
 
