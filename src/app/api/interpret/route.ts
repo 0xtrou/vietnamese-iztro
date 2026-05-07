@@ -187,7 +187,12 @@ export async function POST(req: NextRequest) {
   }
 
   // Cần LLM call (force=true hoặc cache miss). Check quota.
-  let quotaConsumed = false;
+  let quotaSlotsConsumed = 0;
+  const releaseConsumedQuota = async () => {
+    const releases = quotaSlotsConsumed;
+    quotaSlotsConsumed = 0;
+    for (let i = 0; i < releases; i++) await releaseInFlight(user.id);
+  };
   if (config.features.rate_limit_enabled) {
     const passes = body.force ? FORCE_HOURLY_RATIO : 1;
     let blockedReason: Record<string, unknown> | null = null;
@@ -200,7 +205,7 @@ export async function POST(req: NextRequest) {
       );
       if (!quota.allowed) {
         // Release any partial consumption for force
-        for (let j = 0; j < i; j++) await releaseInFlight(user.id);
+        await releaseConsumedQuota();
         blockedReason = {
           reason: quota.reason,
           hourly: quota.hourly,
@@ -209,6 +214,7 @@ export async function POST(req: NextRequest) {
         };
         break;
       }
+      quotaSlotsConsumed += 1;
     }
     if (blockedReason) {
       // Quota fail. Nếu có cache cho version hiện tại → fallback.
@@ -254,7 +260,7 @@ export async function POST(req: NextRequest) {
       console.warn("[api/interpret] quota blocked", blockedReason);
       return jsonError(429, SYNTHESIS_RATE_LIMIT_USER_ERROR);
     }
-    quotaConsumed = true;
+
   }
 
   // Force regen passed quota → wipe old cache, sẽ regen.
@@ -265,7 +271,7 @@ export async function POST(req: NextRequest) {
   // ── 8. Budget cap
   const budget = await checkAndConsumeBudget(config);
   if (!budget.allowed) {
-    if (quotaConsumed) await releaseInFlight(user.id);
+    await releaseConsumedQuota();
     if (cached.hit && cached.text) {
       return new Response(replayAsStream(cached.text), {
         headers: {
@@ -372,7 +378,7 @@ export async function POST(req: NextRequest) {
       payloadForCache = { branch: params.branch, periodKey: `${params.periodKind}:${period.label}` };
     }
   } catch (e) {
-    if (quotaConsumed) await releaseInFlight(user.id);
+    await releaseConsumedQuota();
     console.warn("[api/interpret] build synthesis payload failed", e);
     return jsonError(400, SYNTHESIS_DATA_USER_ERROR);
   }
@@ -401,14 +407,14 @@ export async function POST(req: NextRequest) {
     });
   } catch (e) {
     clearTimeout(upstreamTimeout);
-    if (quotaConsumed) await releaseInFlight(user.id);
+    await releaseConsumedQuota();
     console.error("[api/interpret] synthesis service request failed", e);
     return jsonError(502, SYNTHESIS_USER_ERROR);
   }
 
   if (!upstream.ok || !upstream.body) {
     clearTimeout(upstreamTimeout);
-    if (quotaConsumed) await releaseInFlight(user.id);
+    await releaseConsumedQuota();
     console.error("[api/interpret] synthesis service non-ok", {
       status: upstream.status,
       statusText: upstream.statusText,
@@ -485,10 +491,7 @@ export async function POST(req: NextRequest) {
           }).catch(() => {});
         }
 
-        // Always release concurrency slot
-        if (quotaConsumed) {
-          releaseInFlight(user.id).catch(() => {});
-        }
+        releaseConsumedQuota().catch(() => {});
       }
     },
   });
