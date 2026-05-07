@@ -32,7 +32,8 @@ export async function createChart(input: BirthInput): Promise<{ id: string } | {
     .single();
 
   if (error || !data) {
-    return { error: error?.message ?? "Tạo lá số thất bại" };
+    console.warn("[chart/create] insert failed", error);
+    return { error: "Chưa an được lá số. Bạn có thể thử lại sau ít phút." };
   }
 
   revalidatePath("/");
@@ -77,7 +78,10 @@ export async function getChart(id: string): Promise<ChartRow | null> {
 export async function deleteChart(id: string) {
   const supabase = createClient();
   const { error } = await supabase.from("charts").delete().eq("id", id);
-  if (error) return { error: error.message };
+  if (error) {
+    console.warn("[chart/delete] delete failed", error);
+    return { error: "Chưa xoá được lá số. Bạn có thể thử lại sau ít phút." };
+  }
   revalidatePath("/");
   redirect("/");
 }

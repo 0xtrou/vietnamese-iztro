@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { loadKnowledgeDump, KNOWLEDGE_VERSION } from "@/lib/server/knowledge-db";
+import { KNOWLEDGE_USER_ERROR } from "@/lib/user-facing-errors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -38,8 +39,8 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Unknown error";
-    return new Response(JSON.stringify({ error: message }), {
+    console.error("[api/knowledge] load failed", err);
+    return new Response(JSON.stringify({ error: KNOWLEDGE_USER_ERROR }), {
       status: 500,
       headers: { "Content-Type": "application/json" },
     });

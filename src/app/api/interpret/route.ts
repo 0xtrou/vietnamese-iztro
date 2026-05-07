@@ -47,6 +47,13 @@ import {
   type ThinClientParams,
 } from "@/lib/server/build-payload";
 import { getChart } from "@/lib/actions/chart";
+import {
+  SYNTHESIS_DAILY_LIMIT_USER_ERROR,
+  SYNTHESIS_DATA_USER_ERROR,
+  SYNTHESIS_RATE_LIMIT_USER_ERROR,
+  SYNTHESIS_REQUEST_USER_ERROR,
+  SYNTHESIS_USER_ERROR,
+} from "@/lib/user-facing-errors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -92,23 +99,32 @@ export async function POST(req: NextRequest) {
   const baseUrl = process.env.LLM_BASE_URL;
   const model = process.env.LLM_MODEL;
   if (!apiKey || !baseUrl || !model) {
-    return jsonError(500, "LLM credentials not configured");
+    console.error("[api/interpret] luận giải config missing", {
+      hasApiKey: Boolean(apiKey),
+      hasBaseUrl: Boolean(baseUrl),
+      hasModel: Boolean(model),
+    });
+    return jsonError(500, SYNTHESIS_USER_ERROR);
   }
 
   let body: RequestEnvelope;
   try {
     body = (await req.json()) as RequestEnvelope;
   } catch {
-    return jsonError(400, "Yêu cầu không hợp lệ");
+    return jsonError(400, SYNTHESIS_REQUEST_USER_ERROR);
   }
 
   // ── 1. Validate thin client params (enum check + bounds)
   const validation = validateParams(body);
-  if (!validation.ok) return jsonError(400, validation.error);
+  if (!validation.ok) {
+    console.warn("[api/interpret] invalid params", validation.error);
+    return jsonError(400, SYNTHESIS_REQUEST_USER_ERROR);
+  }
   const params = validation.params;
 
   if (!body.chartId || typeof body.chartId !== "string") {
-    return jsonError(400, "Thiếu chartId");
+    console.warn("[api/interpret] missing chart id");
+    return jsonError(400, SYNTHESIS_REQUEST_USER_ERROR);
   }
   const chartId = body.chartId;
 
@@ -130,7 +146,8 @@ export async function POST(req: NextRequest) {
   try {
     ({ astrolabe, period } = deriveAstrolabeAndPeriod(chart, params));
   } catch (e) {
-    return jsonError(500, `Không tính được lá số: ${(e as Error).message}`);
+    console.error("[api/interpret] derive astrolabe/period failed", e);
+    return jsonError(500, SYNTHESIS_DATA_USER_ERROR);
   }
 
   // ── 4. Build cacheKey deterministically (server-side, never trust client)
@@ -234,7 +251,8 @@ export async function POST(req: NextRequest) {
           },
         });
       }
-      return jsonError(429, `Đã đạt giới hạn ${blockedReason.reason}`, blockedReason);
+      console.warn("[api/interpret] quota blocked", blockedReason);
+      return jsonError(429, SYNTHESIS_RATE_LIMIT_USER_ERROR);
     }
     quotaConsumed = true;
   }
@@ -275,8 +293,13 @@ export async function POST(req: NextRequest) {
         },
       });
     }
-    return jsonError(503, "Hôm nay đã đạt giới hạn budget. Thử lại ngày mai.", {
-      count: budget.count, limit: budget.limit, resetAt: budget.resetAt,
+    console.warn("[api/interpret] generation limit blocked", {
+      count: budget.count,
+      limit: budget.limit,
+      resetAt: budget.resetAt,
+    });
+    return jsonError(503, SYNTHESIS_DAILY_LIMIT_USER_ERROR, {
+      resetAt: budget.resetAt,
     });
   }
 
@@ -350,7 +373,8 @@ export async function POST(req: NextRequest) {
     }
   } catch (e) {
     if (quotaConsumed) await releaseInFlight(user.id);
-    return jsonError(400, (e as Error).message);
+    console.warn("[api/interpret] build synthesis payload failed", e);
+    return jsonError(400, SYNTHESIS_DATA_USER_ERROR);
   }
 
   // ── 10. Upstream LLM with timeout
@@ -378,14 +402,18 @@ export async function POST(req: NextRequest) {
   } catch (e) {
     clearTimeout(upstreamTimeout);
     if (quotaConsumed) await releaseInFlight(user.id);
-    const msg = (e as Error).name === "AbortError" ? "LLM upstream timeout" : "LLM upstream error";
-    return jsonError(502, msg);
+    console.error("[api/interpret] synthesis service request failed", e);
+    return jsonError(502, SYNTHESIS_USER_ERROR);
   }
 
   if (!upstream.ok || !upstream.body) {
     clearTimeout(upstreamTimeout);
     if (quotaConsumed) await releaseInFlight(user.id);
-    return jsonError(502, `LLM upstream lỗi (${upstream.status})`);
+    console.error("[api/interpret] synthesis service non-ok", {
+      status: upstream.status,
+      statusText: upstream.statusText,
+    });
+    return jsonError(502, SYNTHESIS_USER_ERROR);
   }
 
   // ── 11. Stream + accumulate. Cache only on clean completion.
@@ -426,8 +454,8 @@ export async function POST(req: NextRequest) {
           }
         }
       } catch (e) {
-        const msg = e instanceof Error ? e.message : "stream error";
-        controller.enqueue(encoder.encode(`data: ${JSON.stringify({ error: msg })}\n\n`));
+        console.error("[api/interpret] synthesis stream failed", e);
+        controller.enqueue(encoder.encode(`data: ${JSON.stringify({ error: SYNTHESIS_USER_ERROR })}\n\n`));
       } finally {
         clearTimeout(upstreamTimeout);
         controller.close();
