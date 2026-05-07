@@ -6,7 +6,7 @@
  * exports the key shape + version so client + server agree on key format.
  */
 
-const PROMPT_VERSION = "p6.5-cach-cuc-injection"; // p6.5: inject matched cách cục từ tuvi_cach_cuc table (~280 records, M056-M070) vào palace + overview synthesis user prompts để LLM refer theo tên thay vì bịa cách cục. Sát tinh duality (p6.4) + brightness 5-cấp (p6.3) vẫn áp dụng.
+const PROMPT_VERSION = "p6.5.1-fix-self-receive-merge"; // p6.5.1: fix bug merge phi hoa receive — landing entry trước đó dùng self-receive fallback (target=source), khi merge với outgoing entry thật phải re-fetch cross-palace receive meaning thay vì giữ self text.
 
 export interface CacheKeyParts {
   chartId: string;

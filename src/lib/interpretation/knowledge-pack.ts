@@ -351,12 +351,16 @@ export function buildPalaceKnowledgePack({
             mutagenInfo,
           });
         } else {
-          // Nếu trùng nhưng sourcePalace chưa set → cập nhật
+          // Nếu trùng nhưng sourcePalace chưa set → cập nhật cả sourcePalaceName
+          // VÀ receiveMeaning (landing-only entry trước đó dùng self-receive
+          // fallback vì source unknown — giờ có source thật thì re-fetch cross-palace
+          // receive meaning để tránh prose nói "từ chính {tgt}" khi nguồn thật là cung khác).
           const existing = phiHoaIn.find(
             (p) => p.key === o.key && p.starName === o.starName,
           );
           if (existing && !existing.sourcePalaceName) {
             existing.sourcePalaceName = sourceName;
+            existing.receiveMeaning = receiveMeaning;
           }
         }
       });
