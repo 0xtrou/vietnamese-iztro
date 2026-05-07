@@ -1,342 +1,362 @@
 # DEPLOYMENT.md
 
-Production deployment cho `tuvi-app` — Next.js 14 + iztro + LLM streaming.
+Production deployment cho `tuvi-app` từ local desktop này lên server `omniroute`.
+
+Current verified facts, 2026-05-07:
+
+- Local repo: `/home/khangtd/Workspace/Cabin/iztro`
+- Server SSH alias: `omniroute`
+- Server host: `172.93.218.221`
+- Server user: `ubuntu`
+- App root on server: `/opt/tuvi-app`
+- Runtime: PM2 process `tuvi-app`
+- Public URL: `https://iztro.solo.engineer`
+- App binds only to `127.0.0.1:3000`; Caddy fronts public HTTPS.
+
+Do not document or paste real secret values here. `.env.local` is gitignored.
 
 ## Architecture
 
-```
-Internet → Cloudflare DNS (A iztro.solo.engineer → 172.93.218.221, DNS-only)
-        → Caddy (omniroute:443, auto Let's Encrypt cert)
-        → reverse_proxy localhost:3000 (flush_interval -1 cho SSE)
-        → next-server (pm2-managed, bind 127.0.0.1:3000 only)
-        → Next.js dotenv reads /opt/tuvi-app/.env.local at boot
+```text
+Internet
+  → Cloudflare DNS, A iztro.solo.engineer → 172.93.218.221, DNS-only
+  → Caddy on omniroute :443
+  → reverse_proxy localhost:3000 with flush_interval -1 for SSE
+  → Next.js production server managed by PM2
+  → /opt/tuvi-app/.env.local loaded at boot
+  → Supabase + OpenAI-compatible LLM upstreams
 ```
 
-**Cloudflare DNS-only (gray cloud)** — không proxy vì SSE/streaming bị buffer ở Cloudflare free tier. Nếu cần bật proxy → Enterprise plan với "Disable Buffering" hoặc dùng workaround chunked-encoding.
+Cloudflare should stay **DNS-only** for this app unless streaming buffering has been tested. `/api/interpret` uses SSE streaming, and proxy buffering can break perceived streaming.
 
-## Server
+## Server inventory
 
 | Field | Value |
-|---|---|
-| Host | `omniroute` (172.93.218.221) |
-| OS | Ubuntu 24.04.4 LTS |
-| User | `ubuntu` (passwordless sudo) |
-| Access | qua gumpbox MCP — server_id `0DDE5068-7716-4EBE-AB78-0D2A3154AD38` |
+| --- | --- |
+| SSH alias | `omniroute` |
+| Host | `172.93.218.221` |
+| User | `ubuntu` |
+| App path | `/opt/tuvi-app` |
+| PM2 process | `tuvi-app` |
+| Node | `20.20.2` |
+| npm | `10.8.2` |
+| App version | `0.1.0` |
+| PM2 mode | `fork` |
+| PM2 cwd | `/opt/tuvi-app` |
+| PM2 script | `/opt/tuvi-app/node_modules/.bin/next` |
+| PM2 args | `start -H 127.0.0.1 -p 3000` |
+| Logs | `/home/ubuntu/.pm2/logs/tuvi-app-{out,error}.log` |
 
-## Paths
+Current server also runs Docker services `openclaw` and `omniroute`; both were healthy on the last check. They are separate from the Next.js PM2 app.
 
-| Path | Notes |
-|---|---|
-| `/opt/tuvi-app/` | Project root (perms `750 ubuntu:ubuntu`) |
-| `/opt/tuvi-app/.env.local` | Secrets (perms `600 ubuntu:ubuntu`) — KHÔNG commit |
-| `/opt/tuvi-app/ecosystem.config.js` | PM2 deployment config |
-| `/home/ubuntu/.pm2/dump.pm2` | PM2 process list (resurrect on reboot) |
-| `/home/ubuntu/.pm2/logs/tuvi-app-{out,error}.log` | Runtime logs |
-| `/etc/caddy/Caddyfile` | Reverse proxy config (root only) |
-| `/etc/systemd/system/pm2-ubuntu.service` | systemd unit for pm2 daemon |
+## Local desktop setup
 
-## Stack versions
-
-```
-Node     20.20.2  (NodeSource apt repo)
-npm      10.8.2
-pm2      7.0.1
-Caddy    via apt
-Next.js  14.2.15  (project)
-iztro    2.5.x    (project)
-```
-
-## Initial deployment (đã làm — reference)
+Use this local working copy:
 
 ```bash
-# 1. Provision (one-time, on server)
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt-get install -y nodejs unzip
-sudo npm install -g pm2
-sudo mkdir -p /opt/tuvi-app && sudo chown ubuntu:ubuntu /opt/tuvi-app
-
-# 2. Upload code (zip from local — repo private, không clone từ github được)
-# Local:
-cd ~/Workspace/Cabin/tuvi-app
-zip -rq /tmp/tuvi-app-deploy.zip . \
-  -x 'node_modules/*' '.next/*' '.git/*' '.env.local' '.claude/*' '*.tsbuildinfo' '.DS_Store' 'next-env.d.ts'
-# (Upload qua gumpbox upload_file → /tmp/tuvi-app-deploy.zip)
-
-# Server:
-cd /opt/tuvi-app && unzip -q /tmp/tuvi-app-deploy.zip
-rm /tmp/tuvi-app-deploy.zip
-
-# 3. Secrets (server)
-cat > /opt/tuvi-app/.env.local <<EOF
-LLM_BASE_URL=https://llm.solo.engineer/v1
-LLM_API_KEY=<redacted>
-LLM_MODEL=mastermind
-EOF
-chmod 600 /opt/tuvi-app/.env.local
-
-# 4. Build + start
-cd /opt/tuvi-app
-npm ci
-npm run build
-sudo systemctl start pm2-ubuntu  # kick the systemd-managed pm2 daemon
-pm2 start ecosystem.config.js
-pm2 save --force
-
-# 5. Caddy reverse proxy (append to /etc/caddy/Caddyfile)
-sudo tee -a /etc/caddy/Caddyfile <<'EOF'
-
-iztro.solo.engineer {
-    reverse_proxy localhost:3000 {
-        flush_interval -1
-    }
-}
-EOF
-sudo caddy validate --config /etc/caddy/Caddyfile
-sudo systemctl reload caddy
-# Cert auto-obtain via tls-alpn-01 trên request đầu tiên
-
-# 6. Tighten dir perms
-sudo chmod 750 /opt/tuvi-app
+cd /home/khangtd/Workspace/Cabin/iztro
 ```
 
-## Update production (redeploy procedure)
-
-Pipeline đầy đủ từ code change → live trên `iztro.solo.engineer` qua **git pull**:
-
-### 1. Local — verify + push
+Install and validate locally:
 
 ```bash
-cd ~/Workspace/Cabin/tuvi-app
-
-# Type check (block deploy nếu fail)
+npm install
+npm test
 npx tsc --noEmit
+npm run build
+```
 
-# Commit + push
+Notes:
+
+- `npm run lint` exists, but Next lint availability may depend on the local Next.js lint setup.
+- The repo has operational TypeScript scripts under `scripts/`; LSP diagnostics may show script-only errors if dependencies/types are not resolved in the editor. Prefer `npm test`, `npx tsc --noEmit`, and `npm run build` for deploy gates.
+
+## Environment variables
+
+Local `.env.local` and server `/opt/tuvi-app/.env.local` should have the same shape, with different values allowed per environment.
+
+Required for Supabase:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxx
+SUPABASE_SECRET_KEY=sb_secret_xxx
+```
+
+Required for LLM synthesis:
+
+```env
+LLM_BASE_URL=https://llm.solo.engineer/v1
+LLM_API_KEY=sk-...
+LLM_MODEL=mastermind
+```
+
+Rules:
+
+- `NEXT_PUBLIC_*` values can be bundled into client code.
+- `SUPABASE_SECRET_KEY` and `LLM_API_KEY` are server-only.
+- Never commit `.env`, `.env.local`, real keys, SSH passphrases, cookies, or PM2 env dumps.
+- If changing env on server, use `pm2 restart tuvi-app`, not reload, so the process re-reads env.
+
+## SSH access from this desktop
+
+Check server access:
+
+```bash
+ssh omniroute 'hostname && whoami && pwd'
+```
+
+The SSH key may require a local passphrase. Use your SSH agent if possible:
+
+```bash
+ssh-add
+ssh omniroute
+```
+
+Do not put the passphrase in scripts or docs. If it was pasted into chat or logs, rotate the key/passphrase.
+
+## Deployment flow from this desktop
+
+### 1. Local validation
+
+```bash
+cd /home/khangtd/Workspace/Cabin/iztro
+
+npm test
+npx tsc --noEmit
+npm run build
+```
+
+For docs-only changes, `npm test`/build can be skipped if the diff only touches Markdown, but run them before code deploys.
+
+### 2. Commit and push
+
+```bash
+git status --short
 git add <changed-files>
 git commit -m "<message>"
 git push origin main
 ```
 
-### 2. Server — git pull + build + reload
+Commit style in this repo is plain descriptive, often mixed English/Vietnamese, for example:
 
-`/opt/tuvi-app` là git clone trên server, dùng SSH deploy key (`~/.ssh/tuvi_deploy`)
-đã add vào GitHub repo Deploy Keys (read-only). Chạy qua gumpbox `execute_command`:
+```text
+Fix phi hóa receive merge — re-fetch cross-palace meaning khi merge với landing entry
+Add unified Sprint 3 cách cục migration runner
+Migration 057 + p6.4: Sát tinh brightness duality + Thiên Không
+```
+
+### 3. Server pull, install, build, reload
+
+Run from local desktop:
 
 ```bash
-set -e
+ssh omniroute 'set -e
 cd /opt/tuvi-app
 
-# Pull mới nhất (fast-forward only, fail nếu local diverge)
 git pull --ff-only
-
-# .env.local trên server gitignored → không bị overwrite
-
-# Cài deps (skip nếu package-lock không đổi — npm ci sẽ tự detect)
 npm ci
-
-# Production build
 npm run build
-
-# Zero-downtime reload (graceful)
 pm2 reload tuvi-app
-```
-
-Verify:
-```bash
-pm2 list
-curl -s -o /dev/null -w "%{http_code}\n" https://iztro.solo.engineer/
-```
-
-### Choosing reload vs restart vs hard restart
-
-| Command | Khi dùng | Behavior |
-|---|---|---|
-| `pm2 reload tuvi-app` | Code-only changes (mặc định) | Zero-downtime — drain connections cũ trước khi swap process |
-| `pm2 restart tuvi-app` | Khi update `.env.local` (secrets) | Hard restart — kill + start lại để re-read env |
-| `pm2 stop && pm2 start ecosystem.config.js` | Đổi ecosystem config | Full re-init |
-
-### One-shot script
-
-Có sẵn `scripts/deploy.sh` ở repo. Setup 1 lần:
-
-```bash
-mkdir -p ~/.config/tuvi-app
-cp scripts/deploy.env.example ~/.config/tuvi-app/deploy.env
-chmod 600 ~/.config/tuvi-app/deploy.env
-# Edit fill in GUMPBOX_URL + GUMPBOX_SESSION (xem comments trong file)
-```
-
-Sau đó mỗi lần update:
-
-```bash
-./scripts/deploy.sh                # full: bundle + upload + ci + build + reload
-./scripts/deploy.sh --no-build     # chỉ upload + reload (khi rebuild không cần)
-./scripts/deploy.sh --restart      # dùng pm2 restart (re-read env) thay reload
-```
-
-Script tự làm bước 2-5 (bundle + upload + server-side commands + cleanup). Bạn vẫn nên `git push` trước (bước 1) để repo và server đồng bộ.
-
-**Setup gumpbox session lần đầu** (chỉ cần làm 1 lần):
-
-1. `claude mcp add` đã có (xem comments trong `deploy.env.example`)
-2. List servers để tìm `server_id` của omniroute:
-   ```
-   invoke_resource_action(resource=servers, action=list)
-   ```
-3. Request session:
-   ```
-   invoke_resource_action(resource=sessions, action=request_session,
-     params={server_id: "<from-step-2>", client_name: "tuvi-app deploy"})
-   ```
-4. Copy `session_id` từ response → paste vào `deploy.env`. Session lasts cho đến khi bị xóa thủ công trong gumpbox UI.
-
-**Gotcha — SSH idle disconnect**:
-
-Gumpbox tự đóng SSH connection sau idle timeout. Khi script báo:
-```
-Error: Session not authorized. Use request_session action first to get user approval.
-```
-hoặc
-```
-Error: Server not connected. Use connect_and_open_feature on servers resource first.
-```
-
-**Cách fix**: mở gumpbox UI → omniroute → click "Connect". Sau đó retry script (session_id cũ vẫn dùng được). Hoặc gọi `invoke_resource_action(resource=servers, action=connect_and_open_feature, params={server_id, feature:"general"})` để bật UI cho user click.
-
-### Lưu ý quan trọng
-
-- **`.env.local`** không có trong zip → file trên server giữ nguyên. Nếu cần update secrets:
-  1. Edit `/opt/tuvi-app/.env.local` trên server (qua gumpbox `execute_command` với heredoc)
-  2. `chmod 600 /opt/tuvi-app/.env.local`
-  3. `pm2 restart tuvi-app` (NOT reload — cần re-read env)
-- **PROMPT_VERSION** trong `src/lib/llm-cache.ts` — bump khi thay đổi system prompt LLM. Cache cũ trên client (localStorage) tự invalidate; user lần đọc tới sẽ regenerate.
-- **Build failures** → pm2 vẫn chạy code cũ (vì `pm2 reload` chỉ swap khi process mới ready). Fix lỗi rồi build lại.
-
-## PM2 ecosystem config
-
-File `/opt/tuvi-app/ecosystem.config.js`:
-
-```js
-module.exports = {
-  apps: [{
-    name: "tuvi-app",
-    script: "./node_modules/.bin/next",
-    args: "start -H 127.0.0.1 -p 3000",
-    cwd: "/opt/tuvi-app",
-    exec_mode: "fork",
-    instances: 1,
-    autorestart: true,
-    max_memory_restart: "500M",
-    max_restarts: 10,
-    min_uptime: "30s",
-    env: { NODE_ENV: "production" },
-    error_file: "/home/ubuntu/.pm2/logs/tuvi-app-error.log",
-    out_file: "/home/ubuntu/.pm2/logs/tuvi-app-out.log",
-    log_date_format: "YYYY-MM-DD HH:mm:ss",
-    merge_logs: true,
-  }],
-};
-```
-
-**Key decisions**:
-- `script: "./node_modules/.bin/next"` (không qua `npm start`) — pm2 args pass thẳng vào next binary, không bị npm nuốt.
-- `args: "-H 127.0.0.1"` — bind loopback, expose qua Caddy thôi.
-- `max_memory_restart: 500M` — phòng leak; Next.js prod thường ~80-150MB.
-
-## Persistence (reboot survival)
-
-```
-systemd pm2-ubuntu.service (enabled)
-  → on boot: pm2 resurrect
-    → reads /home/ubuntu/.pm2/dump.pm2
-      → starts từ ecosystem config đã save
-```
-
-Để verify enable: `systemctl is-enabled pm2-ubuntu` → `enabled`.
-
-**Nếu cần re-setup**:
-```bash
-sudo env PATH=$PATH pm2 startup systemd -u ubuntu --hp /home/ubuntu
 pm2 save --force
+'
 ```
 
-## Common ops
+Use `pm2 reload tuvi-app` for normal code-only deploys. It performs a graceful reload.
+
+Use `pm2 restart tuvi-app` when:
+
+- `/opt/tuvi-app/.env.local` changed
+- Node process env must be re-read
+- reload does not pick up runtime config
+
+### 4. Verify deployment
 
 ```bash
-# Status
+ssh omniroute 'set -e
 pm2 list
-pm2 info tuvi-app
+pm2 describe tuvi-app
+curl -s -o /dev/null -w "local HTTP %{http_code}\n" http://127.0.0.1:3000/
+'
 
-# Logs
-pm2 logs tuvi-app             # tail live
-pm2 logs tuvi-app --lines 100 --nostream   # last 100, exit
-tail -f /home/ubuntu/.pm2/logs/tuvi-app-error.log
+curl -s -o /dev/null -w "public HTTP %{http_code}\n" https://iztro.solo.engineer/
+```
 
-# Restart variants
-pm2 reload tuvi-app           # zero-downtime (graceful)
-pm2 restart tuvi-app          # hard restart (re-reads env)
-pm2 stop tuvi-app             # stop process
-pm2 delete tuvi-app           # remove from list
+Expected:
 
-# Caddy
-sudo caddy validate --config /etc/caddy/Caddyfile
-sudo systemctl reload caddy   # apply Caddyfile changes
-sudo journalctl -u caddy -f   # live logs
+- PM2 process `tuvi-app` is `online`
+- script path is `/opt/tuvi-app/node_modules/.bin/next`
+- args are `start -H 127.0.0.1 -p 3000`
+- local health returns `200` or an expected redirect/status
+- public URL returns `200` or an expected redirect/status
 
-# Health
+## One-shot deploy command
+
+For a normal deploy after pushing `main`:
+
+```bash
+ssh omniroute 'set -e
+cd /opt/tuvi-app
+git pull --ff-only
+npm ci
+npm run build
+pm2 reload tuvi-app
+pm2 save --force
+pm2 list
 curl -s -o /dev/null -w "HTTP %{http_code}\n" http://127.0.0.1:3000/
+'
+```
+
+Then verify public URL from local:
+
+```bash
 curl -s -o /dev/null -w "HTTP %{http_code}\n" https://iztro.solo.engineer/
 ```
 
-## Security audit (verified ngày deploy)
+## PM2 ecosystem config
 
-| Item | Status |
-|---|---|
-| `.env.local` perms | `600 ubuntu:ubuntu` ✓ |
-| `/opt/tuvi-app` perms | `750 ubuntu:ubuntu` ✓ |
-| `LLM_API_KEY` trong dump.pm2 | KHÔNG có ✓ (Next.js dotenv loads runtime, không qua pm2 spawn env) |
-| `pm2 env <id>` expose secret | KHÔNG ✓ (chỉ NODE_ENV, USER, HOME) |
-| pm2 logs leak secret | KHÔNG ✓ (grep `sk-` → 0 matches) |
-| systemd unit reference secret | KHÔNG ✓ |
-| `/tmp/*.zip` cleanup | Đã xóa ✓ |
-| App bind public | KHÔNG ✓ (chỉ `127.0.0.1:3000`) |
+Tracked file: `ecosystem.config.js`.
 
-**Mô hình**: secret chỉ tồn tại 1 chỗ trên server (`/opt/tuvi-app/.env.local` chmod 600) → load vào process memory bởi Next.js → không leak qua pm2/logs/dump.
+Server process uses:
 
-## Update secrets
+```js
+module.exports = {
+  apps: [
+    {
+      name: "tuvi-app",
+      script: "./node_modules/.bin/next",
+      args: "start -H 127.0.0.1 -p 3000",
+      cwd: "/opt/tuvi-app",
+      exec_mode: "fork",
+      instances: 1,
+      autorestart: true,
+      watch: false,
+      max_memory_restart: "500M",
+      max_restarts: 10,
+      min_uptime: "30s",
+      kill_timeout: 5000,
+      env: {
+        NODE_ENV: "production",
+      },
+      error_file: "/home/ubuntu/.pm2/logs/tuvi-app-error.log",
+      out_file: "/home/ubuntu/.pm2/logs/tuvi-app-out.log",
+      log_date_format: "YYYY-MM-DD HH:mm:ss",
+      merge_logs: true,
+    },
+  ],
+};
+```
+
+Key decisions:
+
+- `script: "./node_modules/.bin/next"`, PM2 calls the Next binary directly.
+- `args: "start -H 127.0.0.1 -p 3000"`, bind only loopback.
+- `cwd: "/opt/tuvi-app"`, server deploy path.
+- `max_memory_restart: "500M"`, guardrail for leaks.
+
+If `ecosystem.config.js` changes:
 
 ```bash
-# Edit file (trên server)
-sudo nano /opt/tuvi-app/.env.local
-# hoặc upload file mới qua gumpbox upload_file rồi mv
-
-chmod 600 /opt/tuvi-app/.env.local
-chown ubuntu:ubuntu /opt/tuvi-app/.env.local
-
-# Restart để re-read env
-pm2 restart tuvi-app
+ssh omniroute 'set -e
+cd /opt/tuvi-app
+git pull --ff-only
+pm2 delete tuvi-app || true
+pm2 start ecosystem.config.js
+pm2 save --force
+pm2 list
+'
 ```
+
+## Common operations
+
+```bash
+# Status
+ssh omniroute 'pm2 list'
+ssh omniroute 'pm2 describe tuvi-app'
+
+# Logs, non-streaming
+ssh omniroute 'pm2 logs tuvi-app --lines 100 --nostream'
+ssh omniroute 'tail -n 100 /home/ubuntu/.pm2/logs/tuvi-app-error.log'
+
+# Logs, live stream
+ssh omniroute 'pm2 logs tuvi-app'
+
+# Reload/restart
+ssh omniroute 'pm2 reload tuvi-app'
+ssh omniroute 'pm2 restart tuvi-app'
+
+# Caddy
+ssh omniroute 'sudo caddy validate --config /etc/caddy/Caddyfile'
+ssh omniroute 'sudo systemctl reload caddy'
+ssh omniroute 'sudo journalctl -u caddy -n 100 --no-pager'
+
+# Health
+ssh omniroute 'curl -s -o /dev/null -w "HTTP %{http_code}\n" http://127.0.0.1:3000/'
+curl -s -o /dev/null -w "HTTP %{http_code}\n" https://iztro.solo.engineer/
+```
+
+## Persistence after reboot
+
+PM2 should be managed by the `pm2-ubuntu` systemd service and restored from PM2's saved process list.
+
+Verify:
+
+```bash
+ssh omniroute 'systemctl is-enabled pm2-ubuntu && systemctl status pm2-ubuntu --no-pager'
+ssh omniroute 'pm2 save --force'
+```
+
+If PM2 startup needs to be recreated:
+
+```bash
+ssh omniroute 'sudo env PATH=$PATH pm2 startup systemd -u ubuntu --hp /home/ubuntu'
+ssh omniroute 'pm2 save --force'
+```
+
+## Security checks
+
+Useful read-only checks:
+
+```bash
+ssh omniroute 'set -e
+ls -ld /opt/tuvi-app
+ls -l /opt/tuvi-app/.env.local
+pm2 describe tuvi-app | sed -n "1,80p"
+pm2 logs tuvi-app --lines 200 --nostream | grep -E "sk-|sb_secret_" || true
+'
+```
+
+Expected:
+
+- `/opt/tuvi-app/.env.local` exists and is not world-readable.
+- PM2 env should not expose `LLM_API_KEY` or `SUPABASE_SECRET_KEY` through copied shell env.
+- Logs should not contain real keys.
 
 ## Troubleshooting
 
-| Symptom | Check |
-|---|---|
-| 502 from domain | `pm2 list` (online?), `curl http://127.0.0.1:3000/` (app reachable?) |
-| 503/timeout | Caddy logs `journalctl -u caddy -n 50` |
-| App start fail | `pm2 logs tuvi-app --err --lines 50` |
-| Cert error | Caddy logs filter `tls.obtain` — Let's Encrypt rate limit hay DNS issue |
-| SSE bị buffer | Verify Caddy block có `flush_interval -1`; verify Cloudflare DNS-only (gray) |
-| OOM | `pm2 info tuvi-app` xem memory; tăng `max_memory_restart` trong ecosystem |
-| Reboot không tự up | `systemctl status pm2-ubuntu`; `pm2 save --force` lại |
+| Symptom | Check | Likely fix |
+| --- | --- | --- |
+| SSH fails with `Permission denied (publickey)` | `ssh -v omniroute` | Load the right key with `ssh-add`; verify alias/user. |
+| Build fails on server | `npm run build` output | Fix code locally, push, pull again. PM2 keeps old app until reload. |
+| Domain returns 502 | `pm2 list`; local curl to `127.0.0.1:3000` | Start/reload PM2 app. |
+| Local curl works, public URL fails | Caddy logs and config | Validate/reload Caddy, check DNS. |
+| SSE feels buffered | Caddy reverse proxy block | Ensure `flush_interval -1`; keep Cloudflare DNS-only. |
+| Env changed but app still uses old values | `pm2 restart tuvi-app` | Restart, not reload. |
+| High PM2 restart count | `pm2 logs tuvi-app --lines 200 --nostream`; `pm2 describe tuvi-app` | Inspect crashes or memory restarts. |
+| Reboot does not restore app | `systemctl status pm2-ubuntu`; `pm2 resurrect` | Re-run PM2 startup and `pm2 save --force`. |
 
-## Live URL
+## Legacy deployment notes
 
-- **Production**: https://iztro.solo.engineer
-- **Internal**: http://127.0.0.1:3000 (loopback only, Caddy front)
+Older notes referenced gumpbox/MCP upload flow and a local path `~/Workspace/Cabin/tuvi-app`. For this desktop, use:
 
-## Repo
+```bash
+/home/khangtd/Workspace/Cabin/iztro
+```
 
-- Git: `git@github.com:0xtrou/iztro.git` (private?)
-- Local working copy: `~/Workspace/Cabin/tuvi-app`
+The server path remains:
 
-`.env.local` KHÔNG commit (gitignore pattern `.env*.local`).
+```bash
+/opt/tuvi-app
+```
+
+Prefer the SSH + git pull flow in this file unless the server loses GitHub access or deploy keys.
