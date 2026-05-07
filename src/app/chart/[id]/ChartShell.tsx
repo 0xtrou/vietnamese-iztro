@@ -18,7 +18,7 @@ export function ChartShell({ chart }: { chart: ChartRow }) {
       input={chart.input}
       chartId={chart.id}
       chart={chart}
-      canXuongPreview={{ totalChi: canXuong.totalChi, totalWeight: canXuong.totalWeight }}
+      canXuongPreview={{ totalWeight: canXuong.totalWeight }}
       onPalaceClick={(branch, period, refYear) => {
         router.push(
           `/chart/${chart.id}/palace/${encodeURIComponent(branch)}?periodKind=${period.kind}&refYear=${refYear}`,

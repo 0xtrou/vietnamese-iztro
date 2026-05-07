@@ -52,7 +52,7 @@ interface ChartProps {
   chartId: string;
   /** Full chart row — needed by ExportMenu to build PDF without re-fetching. */
   chart?: ChartRow;
-  canXuongPreview?: { totalChi: number; totalWeight: string };
+  canXuongPreview?: { totalWeight: string };
   onPalaceClick: (branch: string, periodInfo: PeriodInfo, refYear: number) => void;
   onOverview: (periodInfo: PeriodInfo, refYear: number) => void;
   onCanXuong: () => void;
@@ -428,7 +428,7 @@ function OverviewLinkCard({ label, onOpen }: { label: string; onOpen: () => void
   );
 }
 
-function CanXuongLinkCard({ preview, onOpen }: { preview?: { totalChi: number; totalWeight: string }; onOpen: () => void }) {
+function CanXuongLinkCard({ preview, onOpen }: { preview?: { totalWeight: string }; onOpen: () => void }) {
   return (
     <NavigationLinkCard
       eyebrow="Cân xương"
@@ -437,7 +437,7 @@ function CanXuongLinkCard({ preview, onOpen }: { preview?: { totalChi: number; t
           Lăng kính dân gian
           {preview && (
             <span style={{ color: "var(--accent)", marginLeft: 8, whiteSpace: "nowrap" }}>
-              · {preview.totalChi} chỉ · {preview.totalWeight}
+              · {preview.totalWeight}
             </span>
           )}
         </>

@@ -88,7 +88,7 @@ export function CanXuongScreen({ name, result, interpretation, onBack }: CanXuon
                 {result.totalWeight}
               </div>
               <div style={{ fontSize: 13, color: "var(--ink-faint)", lineHeight: 1.5 }}>
-                Kết quả quy đổi theo bảng cân xương đang được dùng bởi hệ thống.
+                Cách gọi cổ truyền của tổng cân lượng theo bảng Cân xương.
               </div>
             </div>
           </section>
