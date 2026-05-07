@@ -6,7 +6,7 @@
  * exports the key shape + version so client + server agree on key format.
  */
 
-const PROMPT_VERSION = "p6.3-brightness-5-cap"; // voice-guide v1.2: brightness 5-cấp normalize at input layer (ChartView + knowledge-pack) — Lợi → Đắc, Bất/Hạ/Hạn → Hãm
+const PROMPT_VERSION = "p6.4-sat-tinh-brightness"; // voice-guide v1.2 + sát tinh brightness duality (Migration 057): sát tinh tại Miếu/Vượng = lực dụng tích cực, KHÔNG mặc định kết luận sao xấu. Sát tinh tại Hãm mới là phá hoại. Thiên Không (NEW) added làm bại tinh vòng Thái Tuế.
 
 export interface CacheKeyParts {
   chartId: string;

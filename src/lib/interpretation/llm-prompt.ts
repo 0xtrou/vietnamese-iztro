@@ -144,6 +144,10 @@ const VOICE_RULES = [
   "   • Cấm: 'bạn LÀ Linh hồn già', 'linh hồn của bạn đã chọn...' (khẳng định dứt khoát).",
   "   ✓ Thay bằng khung phản chiếu: 'cách cục này có thể đọc như...', 'trong khung phản chiếu, dấu hiệu này gợi mở rằng...', 'có thể là tín hiệu kiếp này bài học...'",
   "",
+  "9. SÁT TINH × ĐỘ SÁNG — DUALITY (sát tinh KHÔNG mặc định 'sao xấu'):",
+  "   • Sát tinh ở Miếu/Vượng = lực dụng tích cực (kỷ luật, dũng cảm, hành động dứt khoát) — KHÔNG mặc định kết luận sao xấu. Sát tinh ở Hãm mới là phá hoại.",
+  "   • Áp dụng cho: Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Thiên Không.",
+  "",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 
