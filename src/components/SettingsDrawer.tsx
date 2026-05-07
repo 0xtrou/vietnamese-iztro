@@ -58,7 +58,7 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
       {/* Drawer */}
       <aside
         role="dialog"
-        aria-label="Tuỳ chỉnh luận giải"
+        aria-label="Cách luận giải"
         style={{
           position: "fixed",
           top: 0,
@@ -89,8 +89,8 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
           }}
         >
           <div>
-            <div className="label-eyebrow">Tuỳ chỉnh</div>
-            <div style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500 }}>Tuỳ chỉnh luận giải</div>
+            <div className="label-eyebrow">Cách luận giải</div>
+            <div style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500 }}>Cách luận giải lá số</div>
           </div>
           <button
             onClick={onClose}
@@ -114,7 +114,7 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
         {/* Body */}
         <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 22 }}>
           <div style={{ fontSize: 12, color: "var(--ink-faint)", lineHeight: 1.5, fontStyle: "italic" }}>
-            Tuỳ chỉnh này áp dụng cho TOÀN BỘ luận giải sâu trong ứng dụng — Cung Mệnh, Khía cạnh, Khung lá số, Đại Hạn / Lưu Niên / Tiểu Hạn.
+            Cách luận giải này áp dụng cho mọi phần luận giải sâu: Cung Mệnh, khía cạnh tổng hợp, khung lá số, Đại Hạn, Lưu Niên và Tiểu Hạn.
           </div>
 
           {/* Khung */}
@@ -233,7 +233,7 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
               background: "var(--paper-deep)",
             }}
           >
-            Tuỳ chỉnh được lưu trên trình duyệt của bạn. Các luận giải đã tạo trước đó vẫn dùng lại được. Nếu tuỳ chỉnh mới chưa có sẵn luận giải, bạn có thể bấm &quot;Luận giải&quot; để tạo mới.
+            Cách luận giải được lưu trên trình duyệt này. Luận giải đã tạo trước đó vẫn mở lại được. Nếu chưa có bản theo cách luận giải mới, hãy chọn &quot;Đọc luận giải&quot; để tạo.
           </div>
         </div>
       </aside>
@@ -245,8 +245,8 @@ export function SettingsButton({ onClick }: { onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      aria-label="Tuỳ chỉnh"
-      title="Tuỳ chỉnh luận giải"
+      aria-label="Cách luận giải"
+      title="Đổi cách luận giải"
       className="compact-action"
       style={{
         background: "transparent",

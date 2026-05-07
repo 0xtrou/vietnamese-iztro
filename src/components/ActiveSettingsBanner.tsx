@@ -51,16 +51,16 @@ export function ActiveSettingsBanner() {
       }}
       onMouseEnter={(e) => { e.currentTarget.style.background = "var(--paper)"; }}
       onMouseLeave={(e) => { e.currentTarget.style.background = "var(--paper-deep)"; }}
-      title="Bạn có thể bấm để đổi tuỳ chỉnh luận giải"
+      title="Chọn để đổi cách luận giải"
     >
       <span style={{ textTransform: "uppercase", letterSpacing: 0.6, fontSize: 10 }}>
-        Đang áp dụng
+        Cách luận giải đang dùng
       </span>
       <span style={{ color: "var(--ink-2)", fontWeight: 600, fontSize: 13 }}>{frameLabel}</span>
       <span style={{ color: "var(--ink-faint)" }}>·</span>
       <span style={{ color: "var(--ink-2)", fontWeight: 600, fontSize: 13 }}>{layerLabel}</span>
       <span style={{ color: "var(--ink-faint)", fontStyle: "italic", marginLeft: 4 }}>
-        — đổi ở ⚙
+        — chọn để đổi cách luận giải
       </span>
     </button>
   );
