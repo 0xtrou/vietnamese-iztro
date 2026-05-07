@@ -74,19 +74,18 @@ async function resetBudget(): Promise<void> {
 }
 
 async function releaseInFlight(): Promise<void> {
-  // Set in_flight = 0 cho tất cả user (nếu có column này)
   const { error } = await sb
     .from("llm_quota")
-    .update({ hourly_count: 0, daily_count: 0 })
+    .update({ in_flight: 0 })
     .neq("user_id", "00000000-0000-0000-0000-000000000000");
   if (error) console.warn(`⚠ Release in-flight warn: ${error.message}`);
-  else console.log("✓ Release in-flight slots (hourly_count + daily_count = 0)");
+  else console.log("✓ Release in-flight slots (in_flight = 0)");
 }
 
 async function status(): Promise<void> {
   const { data: quotas } = await sb
     .from("llm_quota")
-    .select("user_id, hourly_count, daily_count");
+    .select("user_id, hourly_count, daily_count, in_flight");
   const { data: budget } = await sb
     .from("app_config")
     .select("value")
@@ -99,7 +98,9 @@ async function status(): Promise<void> {
     const totalHourly = (quotas ?? []).reduce((s, q) => s + (q.hourly_count ?? 0), 0);
     const totalDaily = (quotas ?? []).reduce((s, q) => s + (q.daily_count ?? 0), 0);
     console.log(`  total hourly: ${totalHourly}`);
+    const totalInFlight = (quotas ?? []).reduce((s, q) => s + (q.in_flight ?? 0), 0);
     console.log(`  total daily:  ${totalDaily}`);
+    console.log(`  in flight:    ${totalInFlight}`);
   }
   if (budget?.value) {
     console.log(`budget_state:    used=${budget.value.used ?? "?"} · reset_at=${(budget.value.reset_at ?? "").slice(0, 16)}`);
