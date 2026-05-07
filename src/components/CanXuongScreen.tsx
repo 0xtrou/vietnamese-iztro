@@ -14,12 +14,12 @@ export function CanXuongScreen({ name, result, interpretation, onBack }: CanXuon
   const summary =
     interpretation?.observation_text ??
     result.summary ??
-    "Cân lượng này nên được đọc như một gợi ý để quan sát nhịp sống, mức chịu áp lực và cách bạn phân bổ nguồn lực. Nó không kết luận phẩm chất, vị thế hay kết quả đời người.";
+    "Cân lượng chỉ là tham chiếu dân gian về nhịp sống, sức chịu áp lực và cách dùng nguồn lực. Không dùng kết quả này để xếp hạng con người, đoán vận hạn hoặc thay bạn ra quyết định.";
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
       <AppHeader
-        title={name ?? "Tra Cứu Tử Vi AI"}
+        title={name ?? "Tử Vi Đẩu Số Việt"}
         rightSlot={
           <button onClick={onBack} className="btn btn-ghost">
             ← Lá số
@@ -41,7 +41,7 @@ export function CanXuongScreen({ name, result, interpretation, onBack }: CanXuon
             Lăng kính dân gian
           </div>
           <h1 className="h1-screen" style={{ fontFamily: "var(--serif)" }}>
-            Cân xương
+            Cân xương, cân lượng
           </h1>
           <p
             style={{
@@ -51,10 +51,7 @@ export function CanXuongScreen({ name, result, interpretation, onBack }: CanXuon
               color: "var(--ink-2)",
             }}
           >
-            Cân xương là một cách đọc dân gian về <strong>cân lượng</strong> từ dữ
-            liệu sinh. Trong ứng dụng này, phần này chỉ là một tham chiếu dân gian:
-            dùng như gợi ý quan sát khuynh hướng sống, không dùng để xếp hạng con
-            người hay khẳng định tương lai.
+            Cân xương quy đổi năm, tháng, ngày và giờ sinh âm lịch thành <strong>cân lượng</strong> theo bảng dân gian. Ứng dụng chỉ dùng kết quả này như một gợi ý quan sát về nhịp sống và cách dùng nguồn lực, không để xếp hạng con người hay khẳng định tương lai.
           </p>
         </section>
 
@@ -67,7 +64,7 @@ export function CanXuongScreen({ name, result, interpretation, onBack }: CanXuon
               gap: 10,
             }}
           >
-            <div className="label-eyebrow">Tổng cân lượng</div>
+            <div className="label-eyebrow">Tổng cân lượng tham chiếu</div>
             <div
               style={{
                 display: "flex",
@@ -88,7 +85,7 @@ export function CanXuongScreen({ name, result, interpretation, onBack }: CanXuon
                 {result.totalWeight}
               </div>
               <div style={{ fontSize: 13, color: "var(--ink-faint)", lineHeight: 1.5 }}>
-                Cách gọi cổ truyền của tổng cân lượng theo bảng Cân xương.
+                Tổng cân lượng theo bảng Cân xương, dùng để đọc phần tham chiếu dân gian tương ứng.
               </div>
             </div>
           </section>
@@ -96,13 +93,13 @@ export function CanXuongScreen({ name, result, interpretation, onBack }: CanXuon
           <section className="card" style={{ padding: "16px 18px" }}>
             <header style={{ marginBottom: 12 }}>
               <div className="label-eyebrow" style={{ marginBottom: 4 }}>
-                Thành phần cấu thành
+                Các phần được cộng
               </div>
               <h2
                 className="h2-screen"
                 style={{ fontFamily: "var(--serif)", fontSize: "clamp(20px, 5vw, 26px)" }}
               >
-                Cách cân lượng được cộng lại
+                Cách cộng cân lượng
               </h2>
             </header>
 
@@ -123,7 +120,7 @@ export function CanXuongScreen({ name, result, interpretation, onBack }: CanXuon
             }}
           >
             <div className="label-eyebrow" style={{ marginBottom: 8 }}>
-              Gợi ý quan sát
+              Gợi ý quan sát tham chiếu
             </div>
             {interpretation && (
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
@@ -156,9 +153,9 @@ export function CanXuongScreen({ name, result, interpretation, onBack }: CanXuon
                 gap: 12,
               }}
             >
-              <div className="label-eyebrow">Hai mặt cần đọc cùng nhau</div>
-              <SideNote title="Khi đi đúng nhịp" text={interpretation.light_side} />
-              <SideNote title="Khi lệch nhịp" text={interpretation.shadow_side} />
+              <div className="label-eyebrow">Khi thuận và khi lệch nhịp</div>
+              <SideNote title="Khi vận hành thuận nhịp" text={interpretation.light_side} />
+              <SideNote title="Khi mất cân bằng" text={interpretation.shadow_side} />
               <div
                 style={{
                   padding: "12px 14px",
@@ -169,7 +166,7 @@ export function CanXuongScreen({ name, result, interpretation, onBack }: CanXuon
                   lineHeight: 1.6,
                 }}
               >
-                <strong style={{ color: "var(--ink)", fontWeight: 600 }}>Điểm quan sát: </strong>
+                <strong style={{ color: "var(--ink)", fontWeight: 600 }}>Gợi ý quan sát: </strong>
                 {interpretation.observation_hint}
               </div>
               <div style={{ color: "var(--ink-faint)", fontSize: 12, lineHeight: 1.55 }}>
@@ -189,10 +186,9 @@ export function CanXuongScreen({ name, result, interpretation, onBack }: CanXuon
             }}
           >
             <strong style={{ color: "var(--ink-soft)", fontWeight: 600 }}>
-              Phương pháp:
+              Cách tính tham chiếu:
             </strong>{" "}
-            Tính theo ngày giờ sinh âm lịch, dùng bảng {result.version}. Nếu ngày sinh
-            được nhập theo dương lịch, hệ thống quy đổi sang âm lịch trước khi tính.
+            Tra theo năm, tháng, ngày và giờ sinh âm lịch trong bảng Cân xương phổ thông. Phiên bản bảng được ghi nhận nội bộ để đối chiếu khi cần. Nếu bạn nhập ngày dương lịch, hệ thống quy đổi sang âm lịch trước khi tra. Kết quả chỉ là tham chiếu dân gian, không phải thước đo phẩm chất hay vận hạn.
             {result.caveats.length > 0 && (
               <ul style={{ margin: "8px 0 0", paddingLeft: 18 }}>
                 {result.caveats.map((caveat) => (
