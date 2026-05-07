@@ -24,7 +24,7 @@ import {
 
 // Hardcoded sample chart for chart-image smoke test.
 const SMOKE_BIRTH: BirthInput = {
-  name: "Smoke Test",
+  name: "Bản kiểm tra",
   gender: "male",
   calendar: "solar",
   date: "1990-6-15",
@@ -34,14 +34,14 @@ const SMOKE_BIRTH: BirthInput = {
 function buildSmokeDoc(): PdfDocDefinition {
   return {
     info: {
-      title: "Tử Vi — Smoke Test",
-      author: "tuvi-app",
-      subject: "pdfmake Vietnamese font smoke test",
+      title: "Tử Vi — Kiểm tra tệp PDF",
+      author: "Tử Vi Đẩu Số Việt",
+      subject: "Kiểm tra phông tiếng Việt cho tệp PDF",
     },
     content: [
-      { text: "Hello Tử Vi Đẩu Số", style: "h1" },
+      { text: "Chào Tử Vi Đẩu Số", style: "h1" },
       {
-        text: "chào mừng bạn đến với báo cáo luận giải — một cách quan sát cách cục năng lượng bản mệnh.",
+        text: "chào mừng bạn đến với báo cáo luận giải — một cách quan sát cách cục và mạch bản mệnh.",
         style: "body",
         margin: [0, 0, 0, 12],
       },
@@ -137,9 +137,9 @@ export default function PdfSmokePage() {
       if (previewUrl) URL.revokeObjectURL(previewUrl);
       const url = URL.createObjectURL(blob);
       setPreviewUrl(url);
-    } catch (err) {
+      } catch (err) {
       console.error("[pdf-smoke] generation failed:", err);
-      setError(err instanceof Error ? err.message : String(err));
+      setError("Chưa tạo được tệp PDF kiểm tra. Bạn có thể thử lại sau ít phút.");
     } finally {
       setBusy(false);
     }
@@ -170,7 +170,7 @@ export default function PdfSmokePage() {
       });
     } catch (err) {
       console.error("[pdf-smoke] chart rasterize failed:", err);
-      setError(err instanceof Error ? err.message : String(err));
+      setError("Chưa kiểm tra được ảnh lá số. Bạn có thể thử lại sau ít phút.");
     } finally {
       setBusy(false);
     }
@@ -190,10 +190,9 @@ export default function PdfSmokePage() {
         color: "var(--ink)",
       }}
     >
-      <h1 style={{ fontSize: 22, marginBottom: 8 }}>PDF smoke test</h1>
+      <h1 style={{ fontSize: 22, marginBottom: 8 }}>Kiểm tra nhanh tệp PDF</h1>
       <p style={{ color: "var(--ink-faint)", fontSize: 13, marginBottom: 16 }}>
-        Sanity check cho pdfmake + Be Vietnam Pro. Bấm nút để render 1 trang
-        kiểm tra dấu tiếng Việt + bold/italic + table.
+        Kiểm tra nhanh phần tạo tệp PDF. Bấm nút để tạo một trang thử dấu tiếng Việt, chữ đậm, chữ nghiêng và bảng.
       </p>
 
       <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16 }}>
@@ -212,19 +211,19 @@ export default function PdfSmokePage() {
             opacity: busy ? 0.6 : 1,
           }}
         >
-          {busy ? "Đang tạo…" : "Generate test PDF"}
+          {busy ? "Đang tạo…" : "Tạo tệp PDF kiểm tra"}
         </button>
         {previewUrl && (
           <a
             href={previewUrl}
-            download="tuvi-pdf-smoke.pdf"
+            download="tu-vi-ban-kiem-tra.pdf"
             style={{
               fontSize: 13,
               color: "var(--accent)",
               textDecoration: "underline",
             }}
           >
-            Tải xuống
+            Tải tệp PDF kiểm tra
           </a>
         )}
         <button
@@ -242,7 +241,7 @@ export default function PdfSmokePage() {
             opacity: busy ? 0.6 : 1,
           }}
         >
-          Test chart image
+          Kiểm tra ảnh lá số
         </button>
       </div>
 
@@ -264,7 +263,7 @@ export default function PdfSmokePage() {
 
       {previewUrl && (
         <iframe
-          title="PDF preview"
+          title="Xem trước tệp PDF"
           src={previewUrl}
           style={{
             width: "100%",
@@ -278,18 +277,18 @@ export default function PdfSmokePage() {
 
       {chartImageUrl && (
         <div style={{ marginTop: 24 }}>
-          <h2 style={{ fontSize: 16, marginBottom: 8 }}>Chart image preview</h2>
+          <h2 style={{ fontSize: 16, marginBottom: 8 }}>Xem trước ảnh lá số</h2>
           {chartImageMeta && (
             <div style={{ fontSize: 12, color: "var(--ink-faint)", marginBottom: 8 }}>
-              {chartImageMeta.widthPx} × {Math.round(chartImageMeta.heightPx)} CSS px
+              Kích thước ảnh: {chartImageMeta.widthPx} × {Math.round(chartImageMeta.heightPx)} điểm ảnh
               {" · "}
-              ~{(chartImageMeta.bytes / 1024).toFixed(0)} KB JPEG
+              dung lượng khoảng {(chartImageMeta.bytes / 1024).toFixed(0)} KB
             </div>
           )}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={chartImageUrl}
-            alt="Rasterized chart"
+            alt="Ảnh lá số đã dựng"
             style={{
               width: "100%",
               border: "1px solid var(--rule)",

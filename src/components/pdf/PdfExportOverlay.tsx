@@ -34,6 +34,8 @@ interface Props {
   onClose: () => void;
 }
 
+const PDF_EXPORT_USER_ERROR = "Chưa tạo được tệp PDF lúc này. Bạn có thể thử lại sau ít phút.";
+
 type Status =
   | { kind: "loading"; progress: Progress | null }
   | { kind: "ready"; blobUrl: string; filename: string }
@@ -112,10 +114,8 @@ export function PdfExportOverlay({ chart, kind, onClose }: Props) {
         setState({ kind: "ready", blobUrl: url, filename });
       } catch (err) {
         if (cancelled) return;
-        const message =
-          err instanceof Error ? err.message : "Có sự cố không xác định";
         console.error("[PdfExportOverlay] build failed:", err);
-        setState({ kind: "error", message });
+        setState({ kind: "error", message: PDF_EXPORT_USER_ERROR });
       }
     })();
 
@@ -153,7 +153,7 @@ export function PdfExportOverlay({ chart, kind, onClose }: Props) {
     >
       <header className="pdf-overlay-header">
         <div className="pdf-overlay-title" style={{ fontFamily: "var(--serif)", fontSize: 18 }}>
-          {kind === "full" ? "Báo cáo đầy đủ" : "Lá số"} — {chart.input.name}
+          {kind === "full" ? "Tệp PDF luận giải đầy đủ" : "Tệp PDF lá số"} — {chart.input.name}
         </div>
         <button
           onClick={onClose}
@@ -204,7 +204,7 @@ function LoadingPanel({
 }) {
   const phase =
     progress?.phase ??
-    (knowledgeStatus === "loading" ? "Đang đọc dữ liệu Tử Vi" : "Đang chuẩn bị");
+    (knowledgeStatus === "loading" ? "Đang đọc dữ liệu Tử Vi" : "Đang chuẩn bị tệp PDF");
   const pct =
     progress && progress.total > 0
       ? Math.round((progress.done / progress.total) * 100)
@@ -265,7 +265,7 @@ function LoadingPanel({
           fontFamily: "var(--sans)",
         }}
       >
-        Quá trình này chạy ngay trên trình duyệt — chỉ đọc lại các luận giải sâu đã được lưu trước đó.
+        Tệp PDF được tạo ngay trong trình duyệt này và chỉ dùng các luận giải sâu đã lưu trước đó.
       </div>
     </div>
   );
@@ -298,22 +298,23 @@ function ErrorPanel({
       >
         Chưa tạo được tệp PDF
       </div>
-      <pre
+      <p
         style={{
           maxWidth: "min(600px, 100%)",
+          margin: 0,
           padding: 14,
           background: "rgba(163, 45, 45, 0.18)",
           border: "1px solid rgba(163, 45, 45, 0.5)",
           borderRadius: 6,
-          fontSize: 12,
+          fontSize: 13,
+          lineHeight: 1.6,
           color: "#F5EFE3",
-          whiteSpace: "pre-wrap",
-          wordBreak: "break-word",
-          fontFamily: "var(--mono, monospace)",
+          textAlign: "center",
+          fontFamily: "var(--sans)",
         }}
       >
         {message}
-      </pre>
+      </p>
       <div className="pdf-error-actions">
         <button
           onClick={onRetry}
@@ -390,7 +391,7 @@ function ReadyPanel({
             alignItems: "center",
           }}
         >
-          Tải về tệp PDF
+          Tải tệp PDF
         </a>
         <a
           href={blobUrl}
@@ -407,7 +408,7 @@ function ReadyPanel({
             alignItems: "center",
           }}
         >
-          Mở trong cửa sổ mới
+          Mở tệp PDF ở cửa sổ mới
         </a>
         <span
           className="pdf-filename"

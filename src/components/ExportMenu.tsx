@@ -87,13 +87,13 @@ export function ExportMenu({ chart }: { chart: ChartRow }) {
             }}
           >
             <MenuItem
-              label="Chỉ lá số"
-              hint="Một trang A4 ngang — lá số kèm thông tin gọn"
+              label="Tệp PDF lá số"
+              hint="Một trang A4 ngang, gồm lá số và thông tin chính."
               onClick={() => handlePick("chart-only")}
             />
             <MenuItem
-              label="Đầy đủ luận giải"
-              hint="Báo cáo nhiều trang — 12 cung, 4 khía cạnh, Đại Hạn, Lưu Niên"
+              label="Tệp PDF luận giải đầy đủ"
+              hint="Tệp nhiều trang, gồm 12 cung, bốn khía cạnh, Đại Hạn và Lưu Niên."
               onClick={() => handlePick("full")}
             />
           </div>
