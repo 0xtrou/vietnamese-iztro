@@ -6,7 +6,7 @@
  * exports the key shape + version so client + server agree on key format.
  */
 
-const PROMPT_VERSION = "p6.4-sat-tinh-brightness"; // voice-guide v1.2 + sát tinh brightness duality (Migration 057): sát tinh tại Miếu/Vượng = lực dụng tích cực, KHÔNG mặc định kết luận sao xấu. Sát tinh tại Hãm mới là phá hoại. Thiên Không (NEW) added làm bại tinh vòng Thái Tuế.
+const PROMPT_VERSION = "p6.5-cach-cuc-injection"; // p6.5: inject matched cách cục từ tuvi_cach_cuc table (~280 records, M056-M070) vào palace + overview synthesis user prompts để LLM refer theo tên thay vì bịa cách cục. Sát tinh duality (p6.4) + brightness 5-cấp (p6.3) vẫn áp dụng.
 
 export interface CacheKeyParts {
   chartId: string;

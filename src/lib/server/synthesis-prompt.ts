@@ -27,6 +27,69 @@ import {
   buildCompactPhiHoaIn,
   buildCitationChecklist,
 } from "./compact-format";
+import type { CachCucMatch } from "./cach-cuc-matcher";
+
+const CATEGORY_LABELS: Record<string, string> = {
+  chinh_tinh_bo: "Bộ chính tinh",
+  chinh_tinh_doi: "Đôi chính tinh",
+  brightness_mod: "Cách độ sáng",
+  sat_chinh_tinh: "Sát + chính tinh",
+  tai_loc: "Tài lộc",
+  dao_hoa: "Đào hoa",
+  vong_thai_tue: "Vòng Thái Tuế",
+  vong_truong_sinh: "Vòng Trường Sinh",
+  phu_tinh_giap: "Phụ tinh giáp",
+  la_vong_tuan_triet: "La Võng / Tuần / Triệt",
+};
+
+const POSITION_LABELS: Record<string, string> = {
+  toa_thu: "tọa thủ",
+  dong_cung: "đồng cung",
+  tam_phuong: "tam phương",
+  doi_xung: "đối xung",
+  giap: "giáp",
+  tu_chinh: "tam phương tứ chính",
+};
+
+function buildCachCucBlock(
+  matches: CachCucMatch[],
+  scopeNote: string,
+): string {
+  if (matches.length === 0) {
+    return [
+      "═══ CÁCH CỤC ĐANG NỔI LÊN — kho dữ liệu Tử Vi ═══",
+      `Lá số ${scopeNote} KHÔNG khớp cách cục có tên nào trong kho dữ liệu.`,
+      "→ KHÔNG bịa cách cục cổ điển. Mô tả cách cục như hiện tượng vận động ('cách cục này có chiều X tỏa ra Y vùng...').",
+      "",
+    ].join("\n");
+  }
+
+  const lines: string[] = [];
+  lines.push("═══ CÁCH CỤC ĐANG NỔI LÊN — kho dữ liệu Tử Vi ═══");
+  lines.push(
+    `Lá số ${scopeNote} khớp ${matches.length} cách cục dưới đây. KHI luận giải có thể tham chiếu các cách cục này theo TÊN, kèm ý nghĩa từ kho dữ liệu — KHÔNG bịa cách cục ngoài danh sách. Khi không phù hợp với mạch luận giải có thể bỏ qua.`,
+  );
+  lines.push("");
+  matches.forEach((cc, i) => {
+    const catLabel = CATEGORY_LABELS[cc.category] ?? cc.category;
+    const posLabel = POSITION_LABELS[cc.position_type] ?? cc.position_type;
+    const requiredStarStr = cc.required_stars.join(" + ");
+    lines.push(`### ${i + 1}. ${cc.vi_label} [${catLabel} · ${posLabel}]`);
+    lines.push(`Sao yêu cầu: ${requiredStarStr}`);
+    if (cc.brightness_conditions) {
+      const bs = Object.entries(cc.brightness_conditions)
+        .map(([s, b]) => `${s}=${b}`)
+        .join(", ");
+      lines.push(`Điều kiện độ sáng: ${bs}`);
+    }
+    lines.push(`Bản chất: ${cc.description}`);
+    if (cc.light_side) lines.push(`Mặt sáng: ${cc.light_side}`);
+    if (cc.shadow_side) lines.push(`Mặt khuất: ${cc.shadow_side}`);
+    if (cc.outcome_summary) lines.push(`Tổng: ${cc.outcome_summary}`);
+    lines.push("");
+  });
+  return lines.join("\n");
+}
 
 /** Labels resolved từ DB qua resolveFrameLayerLabels(). Truyền vào builder để tránh
  *  prompt builder phải biết về Supabase. */
@@ -356,6 +419,7 @@ export function buildPalaceSynthesisUserPrompt(
   pack: PalaceKnowledgePack,
   astrolabe: Astrolabe,
   period: PeriodInfo,
+  cachCucMatches: CachCucMatch[] = [],
 ): string {
   const lines: string[] = [];
 
@@ -429,6 +493,10 @@ export function buildPalaceSynthesisUserPrompt(
     });
   }
 
+  // Cách cục matched từ kho dữ liệu — chèn TRƯỚC citation rules để
+  // LLM thấy sớm và refer theo tên trong luận giải.
+  lines.push(buildCachCucBlock(cachCucMatches, `tại cung ${pack.palaceName}`));
+
   // Citation rules
   lines.push(CITATION_RULES);
   lines.push("");
@@ -438,6 +506,9 @@ export function buildPalaceSynthesisUserPrompt(
     `${pack.phiHoaOut.length}/4 mũi tên Phi hóa XUẤT từ ${pack.palaceName}`,
     `TẤT CẢ ${pack.phiHoaIn.length} Phi hóa NHẬP vào ${pack.palaceName}`,
     "Triệt/Tuần nếu có ở cung này hoặc cung tam phương",
+    cachCucMatches.length > 0
+      ? `${cachCucMatches.length} cách cục từ kho dữ liệu (đã liệt kê — refer theo tên, không bịa thêm)`
+      : "Cách cục từ kho dữ liệu (không có — KHÔNG bịa cách cục có tên)",
   ]));
   lines.push("");
   lines.push(ANTI_FABRICATION);
@@ -548,6 +619,7 @@ export function buildOverviewSynthesisUserPrompt(
   centerInfo: ChartCenterInfo | null,
   astrolabe: Astrolabe,
   period: PeriodInfo,
+  cachCucMatches: CachCucMatch[] = [],
 ): string {
   const lines: string[] = [];
 
@@ -623,6 +695,14 @@ export function buildOverviewSynthesisUserPrompt(
     }
   });
 
+  // Cách cục matched từ kho dữ liệu — multi-cung trong khía cạnh.
+  lines.push(
+    buildCachCucBlock(
+      cachCucMatches,
+      `qua ${pack.palaces.length} cung của khía cạnh ${DOMAIN_LABELS[pack.domain]}`,
+    ),
+  );
+
   // Citation rules
   lines.push(CITATION_RULES);
   lines.push("");
@@ -632,6 +712,9 @@ export function buildOverviewSynthesisUserPrompt(
     `Phi hóa xuất từ ${pack.palaces.length} cung của khía cạnh (${pack.palaces.length * 4} mũi tên)`,
     `${pack.internalFlows.length} mũi tên Phi hóa nội bộ trong khía cạnh (nếu có)`,
     "Triệt/Tuần ở các cung của khía cạnh hoặc cung đối/tam hợp của chúng",
+    cachCucMatches.length > 0
+      ? `${cachCucMatches.length} cách cục từ kho dữ liệu (đã liệt kê — refer theo tên, không bịa thêm)`
+      : "Cách cục từ kho dữ liệu (không có — KHÔNG bịa cách cục có tên)",
   ]));
   lines.push("");
   lines.push(ANTI_FABRICATION);

@@ -25,6 +25,10 @@ import {
 } from "@/lib/interpretation/knowledge-types";
 import { buildPalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
 import { buildDomainKnowledgePack } from "@/lib/interpretation/domain-pack";
+import {
+  findMatchingCachCucForPalace,
+  findMatchingCachCucForOverview,
+} from "@/lib/server/cach-cuc-matcher";
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import { createClient } from "@/lib/supabase/server";
 import { loadConfig } from "@/lib/server/config";
@@ -303,8 +307,9 @@ export async function POST(req: NextRequest) {
       const index = buildKnowledgeIndex(dump);
       const pack = buildPalaceKnowledgePack({ astrolabe, palace, period, index });
       const labels = resolveFrameLayerLabels(index, params.frame, params.layer);
+      const cachCuc = await findMatchingCachCucForPalace(astrolabe, params.branch);
       systemPrompt = buildPalaceSynthesisSystemPrompt(params.layer, params.frame, labels);
-      userPrompt = buildPalaceSynthesisUserPrompt(pack, astrolabe, period);
+      userPrompt = buildPalaceSynthesisUserPrompt(pack, astrolabe, period, cachCuc);
       payloadForCache = { branch: params.branch, periodKey: `${params.periodKind}:${period.label}` };
     } else if (params.scope === "period-synthesis") {
       const dump = await loadKnowledgeDump();
@@ -331,8 +336,10 @@ export async function POST(req: NextRequest) {
       if (pack.palaces.length === 0) throw new Error("Không xây dựng được dữ liệu khía cạnh");
       const labels = resolveFrameLayerLabels(index, params.frame, params.layer);
       const centerInfo = buildChartCenterInfo(astrolabe);
+      const palaceBranches = pack.palaces.map((p) => p.branch);
+      const cachCuc = await findMatchingCachCucForOverview(astrolabe, palaceBranches);
       systemPrompt = buildOverviewSynthesisSystemPrompt(params.layer, params.domain, params.frame, labels);
-      userPrompt = buildOverviewSynthesisUserPrompt(pack, centerInfo, astrolabe, period);
+      userPrompt = buildOverviewSynthesisUserPrompt(pack, centerInfo, astrolabe, period, cachCuc);
       payloadForCache = { domain: params.domain, periodKey: `${params.periodKind}:${period.label}` };
     } else {
       const payload = buildPalacePayload(chart, params, astrolabe, period);
