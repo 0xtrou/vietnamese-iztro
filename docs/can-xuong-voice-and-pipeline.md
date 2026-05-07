@@ -139,7 +139,7 @@ Use this row as the tone anchor for seed generation and human review.
     "Các bản Cân xương phổ biến đọc 5 lượng 5 chỉ qua hình tượng “thúc ngựa tranh danh lợi”: phần đầu nhiều bôn ba, công sức chưa dễ tụ; phần sau dùng hình ảnh phước lộc như dòng nước có nguồn. Đây là mô-típ cổ truyền, không phải lời phán hậu vận.",
 
   observation_text:
-    "Trong phép Cân xương dân gian, 5 lượng 5 chỉ gợi hình tượng người sớm có chí tiến thủ, từng bôn ba giữa đường danh lợi nhưng chưa dễ thấy thành quả ngay. Lời cổ nói đến cảnh thúc ngựa vung roi, hao tâm vì muốn dựng một chỗ đứng rõ ràng; đặt vào đời sống hiện đại, đây là hình ảnh của nội lực cần thời gian để tụ, không phải lời hứa về phú quý. Điểm sáng của cân lượng này là khả năng học nhanh từ va chạm, càng đi lâu càng biết gom người, gom việc, gom nguồn lực thành thế đứng. Mặt khuất là dễ chạy theo hư danh, để sự công nhận kéo mình đi nhanh hơn nhịp chín của chính mình. Thành quả ở đây nên được hiểu như sức tích lũy có nguồn, không phải món quà rơi xuống từ trời.",
+    "Trong phép Cân xương dân gian, 5 lượng 5 chỉ gợi hình tượng người sớm có chí tiến thủ, từng bôn ba giữa đường danh lợi nhưng chưa dễ thấy thành quả ngay. Lời cổ nói đến cảnh thúc ngựa vung roi, hao tâm vì muốn dựng một chỗ đứng rõ ràng; đặt vào đời sống hiện đại, đây là hình ảnh của nội lực cần thời gian để tụ, không phải lời hứa về địa vị hay tài lộc. Điểm sáng của cân lượng này là khả năng học nhanh từ va chạm, càng đi lâu càng biết gom người, gom việc, gom nguồn lực thành thế đứng. Mặt khuất là dễ chạy theo hư danh, để sự công nhận kéo mình đi nhanh hơn nhịp chín của chính mình. Thành quả ở đây nên được hiểu như sức tích lũy có nguồn, không phải món quà rơi xuống từ trời.",
 
   light_side:
     "Khi đi đúng nhịp, người này có thể tạo nền vững nhờ kiên trì, học hỏi và giữ chữ tín trong việc dài hơi. Lực không đến từ một lần phát sáng, mà từ khả năng bền bỉ gom từng phần rời thành một thế đứng có thật.",
@@ -191,37 +191,37 @@ Do not seed directly from raw LLM output.
 
 Pipeline:
 
-1. Curate source reference JSON.
-2. Generate LLM drafts row-by-row.
+1. Curate source reference data.
+2. Generate LLM drafts row-by-row if new rows need rewriting.
 3. Run deterministic validators.
-4. Write draft JSON.
+4. Write draft JSON only for review, not for direct seed.
 5. Human review and edit.
-6. Seed approved JSON with idempotent upsert.
+6. Seed approved typed source with `--apply --confirm-reviewed`, which injects live approval metadata.
 7. Verify DB completeness and voice safety.
 
 ### Source reference file
 
 ```text
-scripts/can-xuong-reference.json
+scripts/can-xuong-approved.ts
 ```
 
-52 entries, one for every total `21..72`.
+51 entries, one for every reachable total `21..71` under `yuan-tiangang-common-cn-v1`. Some Chinese tables include `7 lượng 2 chỉ`, but the current calculation table does not produce 72 chỉ.
 
-Each entry:
+Each entry preserves:
 
-```json
+```ts
 {
-  "total_chi": 55,
-  "weight_label_vi": "5 lượng 5 chỉ",
-  "weight_label_zh": "五两五钱",
-  "source_summary": "Tuổi đầu bôn ba vì danh lợi; lực tụ muộn; phước lộc được ví như dòng nước có nguồn.",
-  "traditional_motif": "走马扬鞭争名利...",
-  "traditional_keywords": ["danh lợi", "bôn ba", "tụ muộn", "phước lộc"],
-  "citations": [
-    { "source": "Lịch Vạn Sự", "url": "https://lichvansu.wap.vn/..." },
-    { "source": "Shen88", "url": "https://services.shen88.cn/..." }
+  total_chi: 55,
+  weight_label_vi: "5 lượng 5 chỉ",
+  weight_label_zh: "五两五钱",
+  source_summary: "Tuổi đầu bôn ba vì danh lợi; lực tụ muộn; phước lộc được ví như dòng nước có nguồn.",
+  traditional_motif: "走马扬鞭争利名...",
+  traditional_keywords: ["danh lợi", "bôn ba", "tụ muộn", "phước lộc"],
+  citations: [
+    { source: "Lịch Vạn Sự", url: "https://lichvansu.wap.vn/..." },
+    { source: "袁天罡称骨歌 / Chinese public reference tables" }
   ],
-  "source_confidence": "medium"
+  source_confidence: "high"
 }
 ```
 
@@ -261,7 +261,7 @@ npx tsx scripts/generate-can-xuong-interpretations.ts --verify scripts/can-xuong
 
 Generation prompt rules:
 
-- Input is source-backed reference JSON.
+- Input is source-backed reference data.
 - Output JSON only.
 - Preserve traditional motif at theme level.
 - Convert to `gợi ý quan sát`.
@@ -274,8 +274,8 @@ Generation prompt rules:
 
 Completeness:
 
-- exactly 52 rows
-- every `total_chi` from 21 to 72 appears once
+- exactly 51 rows
+- every reachable `total_chi` from 21 to 71 appears once
 - no extra keys
 
 Banned tokens in user-facing fields:
@@ -332,19 +332,34 @@ Structure:
 
 ### Review gate
 
-Generated draft:
+Generated draft, if regenerated later:
 
 ```text
 scripts/can-xuong-generated-draft.json
 ```
 
-Approved file after human edit:
+Approved source used by tests and seed tooling:
 
 ```text
-scripts/can-xuong-approved.json
+scripts/can-xuong-approved.ts
 ```
 
-Both should be gitignored until the team decides whether seed data should live in repo.
+Raw generated drafts should stay uncommitted until reviewed. The approved typed source may live in repo because it is validated, cited, and product-safe.
+
+### Migration script
+
+```text
+scripts/apply-migration-039-can-xuong-interpretations.ts
+```
+
+Modes:
+
+```bash
+npx tsx scripts/apply-migration-039-can-xuong-interpretations.ts
+npx tsx scripts/apply-migration-039-can-xuong-interpretations.ts --verify
+```
+
+Default mode prints the SQL from `supabase/migrations/039_can_xuong_interpretations.sql` for manual Supabase SQL editor apply. It does not apply live DB changes automatically.
 
 ### Seed script
 
@@ -356,7 +371,7 @@ Modes:
 
 ```bash
 npx tsx scripts/seed-can-xuong-interpretations.ts --dry-run
-npx tsx scripts/seed-can-xuong-interpretations.ts --live
+npx tsx scripts/seed-can-xuong-interpretations.ts --apply --confirm-reviewed
 npx tsx scripts/seed-can-xuong-interpretations.ts --verify
 ```
 
@@ -368,20 +383,22 @@ total_chi
 
 After seed:
 
-- verify 52/52 rows
-- verify public select RLS
+- live seed requires `--apply --confirm-reviewed`
+- verify 51/51 rows
+- verify every row has approval metadata and matching table version
 - verify UI only loads user-facing columns
-- verify raw traditional text stays server/admin-only
+- verify raw traditional text and projection view stay server/admin-only unless a later migration explicitly grants client access
 
 ## 8. Runtime loading plan
 
-Add table later:
+Schema migration adds:
 
 ```text
 tuvi_can_xuong_interpretations
+tuvi_can_xuong_public
 ```
 
-Expose only user-facing columns through knowledge dump:
+Expose only user-facing columns through the server loader. The SQL view is a projection aid, not granted to browser roles by default:
 
 - `total_chi`
 - `weight_label_vi`
@@ -404,7 +421,7 @@ Do not select or send to browser:
 Fallback:
 
 - If DB row missing, use current `summary` from `src/lib/can-xuong.ts`.
-- If DB query fails, Cân xương route still renders calculation and method caveat.
+- If DB query fails or migration has not been applied yet, Cân xương route still renders calculation and method caveat.
 
 ## 9. Approval rule
 
