@@ -247,6 +247,7 @@ export function SettingsButton({ onClick }: { onClick: () => void }) {
       onClick={onClick}
       aria-label="Tuỳ chỉnh"
       title="Tuỳ chỉnh luận giải"
+      className="compact-action"
       style={{
         background: "transparent",
         border: "1px solid var(--line)",
@@ -257,7 +258,7 @@ export function SettingsButton({ onClick }: { onClick: () => void }) {
         cursor: "pointer",
         fontFamily: "var(--sans)",
         lineHeight: 1,
-        minWidth: 32,
+        minWidth: 36,
       }}
     >
       ⚙

@@ -50,17 +50,7 @@ export function AppHeader({ title, onTitleClick, rightSlot }: HeaderProps) {
   ];
 
   return (
-    <header
-      style={{
-        borderBottom: "1px solid var(--line)",
-        background: "var(--paper)",
-        padding: "16px 24px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 16,
-      }}
-    >
+    <header className="app-header">
       <a
         href="/"
         onClick={(e) => {
@@ -69,6 +59,7 @@ export function AppHeader({ title, onTitleClick, rightSlot }: HeaderProps) {
             onTitleClick();
           }
         }}
+        className="app-header-title"
         style={{
           display: "flex",
           alignItems: "center",
@@ -86,6 +77,7 @@ export function AppHeader({ title, onTitleClick, rightSlot }: HeaderProps) {
           style={{ display: "block", borderRadius: 7 }}
         />
         <span
+          className="app-header-title-text"
           style={{
             fontFamily: "var(--serif)",
             fontWeight: 500,
@@ -97,7 +89,7 @@ export function AppHeader({ title, onTitleClick, rightSlot }: HeaderProps) {
           {title}
         </span>
       </a>
-      <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "flex-end" }}>
+      <div className="app-header-actions">
         {rightSlot}
         <SettingsButton onClick={() => setSettingsOpen(true)} />
         <SettingsDrawer open={settingsOpen} onClose={() => setSettingsOpen(false)} />
@@ -105,6 +97,7 @@ export function AppHeader({ title, onTitleClick, rightSlot }: HeaderProps) {
         <div
           role="group"
           aria-label="Giao diện"
+          className="compact-action-group"
           style={{
             display: "inline-flex",
             border: "1px solid var(--line)",
@@ -129,7 +122,7 @@ export function AppHeader({ title, onTitleClick, rightSlot }: HeaderProps) {
                 cursor: "pointer",
                 fontFamily: "var(--sans)",
                 lineHeight: 1,
-                minWidth: 32,
+                minWidth: 36,
               }}
             >
               {t.icon}
