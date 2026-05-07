@@ -491,7 +491,7 @@ export default function PalaceCircuitMobile({
               <Section title="Bài học cung">
                 <BlockField label="Đời thường" body={pack.palaceInfo.domain} />
                 <BlockField label="Tâm lý" body={pack.palaceInfo.psychological} />
-                <BlockField label="Linh hồn" body={pack.palaceInfo.spiritual} />
+                <BlockField label="Nghiệp duyên" body={pack.palaceInfo.spiritual} />
               </Section>
             )}
             {pack.branchInfo && (

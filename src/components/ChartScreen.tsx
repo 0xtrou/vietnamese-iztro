@@ -29,6 +29,7 @@ import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import { ChartCenterInfoCard } from "./ChartCenterInfoCard";
 import { AppHeader } from "./AppHeader";
+import { SYNTHESIS_USER_ERROR } from "@/lib/user-facing-errors";
 import { ActiveSettingsBanner } from "./ActiveSettingsBanner";
 import { ExportMenu } from "./ExportMenu";
 import { ChartView } from "./chart/ChartView";
@@ -119,13 +120,13 @@ export function ChartScreen({ astrolabe, input, chartId, chart, canXuongPreview,
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader title="Tra Cứu Tử Vi AI" />
+      <AppHeader title="Tử Vi Đẩu Số Việt" />
       <ActiveSettingsBanner />
 
       <main className="screen-main" style={{ maxWidth: 1100, paddingBottom: 48 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20, flexWrap: "wrap", gap: 12 }}>
           <div className="chart-topbar-left" style={{ display: "flex", alignItems: "center", gap: 16, minWidth: 0, flexWrap: "wrap" }}>
-            <button onClick={onBack} className="compact-action" style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, fontFamily: "var(--sans)", padding: "6px 0" }}>← Lá số khác</button>
+            <button onClick={onBack} className="compact-action" style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, fontFamily: "var(--sans)", padding: "6px 0" }}>← An lá số khác</button>
             <div style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{input.name}</div>
           </div>
           <div className="chart-topbar-actions" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
@@ -235,7 +236,7 @@ function DecadalTimeline({ astrolabe, activeKind, activePeriod, onSelectDecadal 
 
   return (
     <div className="surface" style={{ padding: "10px 14px", marginBottom: 12 }}>
-      <div className="label-eyebrow" style={{ marginBottom: 6 }}>Đại Hạn (12 vận mỗi 10 năm)</div>
+      <div className="label-eyebrow" style={{ marginBottom: 6 }}>Đại hạn · 12 vận, mỗi vận 10 năm</div>
       <div className="decadal-timeline-row">
         {ranges.map((r) => {
           const isActive = activeRange && activeRange[0] === r.range![0] && activeRange[1] === r.range![1];
@@ -321,7 +322,7 @@ function CenterCard({ astrolabe, input, period, phiHoa }: {
       </div>
 
       <div style={{ marginTop: "auto", paddingTop: 10, fontSize: 11, color: "var(--ink-3)", fontStyle: "italic", lineHeight: 1.5 }}>
-        Bạn có thể bấm vào một cung để mở luận giải.
+        Chọn một cung để xem phần luận giải riêng.
       </div>
     </div>
   );
@@ -414,14 +415,13 @@ function NavigationLinkCard({
 function OverviewLinkCard({ label, onOpen }: { label: string; onOpen: () => void }) {
   return (
     <NavigationLinkCard
-      eyebrow="Luận giải chung"
+      eyebrow="Tổng quan lá số"
       title={<>Bốn khía cạnh · {label}</>}
-      actionLabel="Mở luận giải chung →"
+      actionLabel="Xem tổng quan →"
       onOpen={onOpen}
       description={
         <>
-          4 khía cạnh: Linh hồn · Xã hội · Sự nghiệp - Gia đình · Di sản —
-          cùng Khung lá số (nạp âm × Cục × Thân × Mệnh chủ × Thân chủ).
+          Bốn khía cạnh: Nội tâm · Xã hội · Sự nghiệp - Gia đình · Di sản, cùng khung lá số: nạp âm × Cục × Thân × Mệnh chủ × Thân chủ.
         </>
       }
     />
@@ -444,7 +444,7 @@ function CanXuongLinkCard({ preview, onOpen }: { preview?: { totalWeight: string
       }
       actionLabel="Mở Cân xương →"
       onOpen={onOpen}
-      description="Một lăng kính dân gian để tham khảo thêm nhịp khí và biểu tượng đời sống, không phải kết luận số phận."
+      description="Một lối xem dân gian để tham khảo thêm khí vận và biểu tượng đời sống, không dùng để kết luận số phận."
     />
   );
 }
@@ -524,8 +524,8 @@ function PeriodSynthesisCard({
           return;
         }
         if (!res.ok || !res.body) {
-          const msg = await res.text().catch(() => "");
-          throw new Error(`API ${res.status}: ${msg.slice(0, 200)}`);
+          await res.text().catch(() => "");
+          throw new Error(SYNTHESIS_USER_ERROR);
         }
         if (res.headers.get("x-cache")?.startsWith("HIT")) setFromCache(true);
         const reader = res.body.getReader();
@@ -545,16 +545,17 @@ function PeriodSynthesisCard({
               setDone(true);
               continue;
             }
+            let j: { error?: unknown; delta?: unknown };
             try {
-              const j = JSON.parse(data);
-              if (j.error) throw new Error(j.error);
-              if (typeof j.delta === "string") {
-                acc += j.delta;
-                if (firstDelta) { setLoading(false); firstDelta = false; }
-                setText(acc);
-              }
+              j = JSON.parse(data);
             } catch {
-              /* ignore */
+              continue;
+            }
+            if (j.error) throw new Error(SYNTHESIS_USER_ERROR);
+            if (typeof j.delta === "string") {
+              acc += j.delta;
+              if (firstDelta) { setLoading(false); firstDelta = false; }
+              setText(acc);
             }
           }
         }
@@ -562,7 +563,7 @@ function PeriodSynthesisCard({
         setLoading(false);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
-        setError((e as Error).message);
+        setError(SYNTHESIS_USER_ERROR);
         setLoading(false);
       }
     })();
@@ -631,12 +632,12 @@ function PeriodSynthesisCard({
             className="btn btn-accent"
             style={{ padding: "8px 16px", fontSize: 13 }}
           >
-            Luận giải
+            Đọc luận giải giai đoạn
           </button>
         )}
         {loading && !started && (
           <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-3)" }}>
-            <span className="synth-spinner" /> Đang luận giải…
+            <span className="synth-spinner" /> Đang đọc luận giải giai đoạn…
           </span>
         )}
         {(done || error) && (
@@ -652,7 +653,7 @@ function PeriodSynthesisCard({
       {loading && !started ? (
         <div className="synth-loading-row">
           <span className="synth-spinner" />
-          <span>Đang luận giải {label.toLowerCase()}… (thường mất 30-60s)</span>
+          <span>Đang đọc luận giải {label.toLowerCase()}… (thường mất 30-60 giây)</span>
         </div>
       ) : !started ? (
         <div
@@ -667,9 +668,7 @@ function PeriodSynthesisCard({
             fontStyle: "italic",
           }}
         >
-          Bạn có thể bấm để xem luận giải sâu chiều khí giai đoạn {label.toLowerCase()} —
-          Mệnh giai đoạn dịch về đâu, bốn Hóa phi tinh nhập về vùng đời sống nào,
-          tương tác với Bản Mệnh ra sao.
+          Chọn để mở luận giải giai đoạn {label.toLowerCase()}: Mệnh giai đoạn an tại đâu, bốn Hóa của giai đoạn nhập về cung nào, và giai đoạn này tương tác với Bản Mệnh ra sao.
         </div>
       ) : error ? (
         <div
@@ -681,7 +680,7 @@ function PeriodSynthesisCard({
             borderRadius: 8,
           }}
         >
-          Có sự cố: {error}
+          {error}
         </div>
       ) : (
         <article
@@ -697,7 +696,7 @@ function PeriodSynthesisCard({
           {!done && text && <span className="streaming-cursor" />}
           {!done && !text && (
             <div style={{ color: "var(--ink-3)", fontSize: 13 }}>
-              Đang luận giải {label.toLowerCase()}…
+              Đang đọc luận giải {label.toLowerCase()}…
             </div>
           )}
         </article>

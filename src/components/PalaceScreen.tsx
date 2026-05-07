@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { KNOWLEDGE_USER_ERROR, SYNTHESIS_USER_ERROR } from "@/lib/user-facing-errors";
 import {
   Astrolabe,
   BirthInput,
@@ -42,7 +43,7 @@ export function PalaceScreen({
     [astrolabe, branch],
   );
 
-  const { status: knowledgeStatus, index, error: knowledgeError } = useKnowledge();
+  const { status: knowledgeStatus, index } = useKnowledge();
   const { frame, layer } = useSettings();
 
   const pack = useMemo(() => {
@@ -83,7 +84,7 @@ export function PalaceScreen({
                 fontSize: 13,
               }}
             >
-              Chưa đọc được dữ liệu Tử Vi: {knowledgeError ?? "không rõ nguyên nhân"}.
+              {KNOWLEDGE_USER_ERROR}
             </div>
           )}
           {knowledgeStatus === "ready" && pack && (
@@ -102,8 +103,7 @@ export function PalaceScreen({
                 textAlign: "center",
               }}
             >
-              Phân tích cách cục chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ
-              cấu trúc bên trên.
+              Đọc luận giải cung chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ cấu trúc bên trên.
             </div>
           )}
 
@@ -215,8 +215,8 @@ function SynthesisPanel({
           return;
         }
         if (!res.ok || !res.body) {
-          const msg = await res.text().catch(() => "");
-          throw new Error(`API ${res.status}: ${msg.slice(0, 200)}`);
+          await res.text().catch(() => "");
+          throw new Error(SYNTHESIS_USER_ERROR);
         }
         if (res.headers.get("x-cache") === "HIT") setFromCache(true);
         const reader = res.body.getReader();
@@ -233,22 +233,25 @@ function SynthesisPanel({
             if (!line.startsWith("data:")) continue;
             const data = line.slice(5).trim();
             if (data === "[DONE]") { setDone(true); continue; }
+            let j: { error?: unknown; delta?: unknown };
             try {
-              const j = JSON.parse(data);
-              if (j.error) throw new Error(j.error);
-              if (typeof j.delta === "string") {
-                acc += j.delta;
-                if (firstDelta) { setLoading(false); firstDelta = false; }
-                setText(acc);
-              }
-            } catch { /* ignore parse errors */ }
+              j = JSON.parse(data);
+            } catch {
+              continue;
+            }
+            if (j.error) throw new Error(SYNTHESIS_USER_ERROR);
+            if (typeof j.delta === "string") {
+              acc += j.delta;
+              if (firstDelta) { setLoading(false); firstDelta = false; }
+              setText(acc);
+            }
           }
         }
         setDone(true);
         setLoading(false);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
-        setError((e as Error).message);
+        setError(SYNTHESIS_USER_ERROR);
         setLoading(false);
       }
     })();
@@ -293,7 +296,7 @@ function SynthesisPanel({
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           <div className="label-eyebrow">
-            Cách cục cung
+            Luận giải cách cục cung
             {fromCache && done && (
               <span
                 style={{
@@ -326,7 +329,7 @@ function SynthesisPanel({
       {loading && !started ? (
         <div className="synth-loading-row">
           <span className="synth-spinner" />
-          <span>Đang phân tích cách cục… (thường mất 30-60s)</span>
+          <span>Đang đọc luận giải cung… (thường mất 30-60 giây)</span>
         </div>
       ) : !started ? (
         <>
@@ -335,7 +338,7 @@ function SynthesisPanel({
             className="btn btn-accent"
             style={{ width: "100%", justifyContent: "center", minHeight: 42 }}
           >
-            Phân tích cách cục
+            Đọc luận giải cung
           </button>
           <div
             style={{
@@ -350,8 +353,8 @@ function SynthesisPanel({
             }}
           >
             {frame === "nature"
-              ? "Phân tích cách cục theo bản chất sẵn có — bộ sao + môi trường phù hợp + hướng phát triển. Không phải tiên đoán."
-              : "Phân tích cách cục theo bài học nghiệp — thấy bài học → chấp nhận → chữa lành. Không phải tiên đoán."}
+              ? "Đọc luận giải cung theo bản chất sẵn có — bộ sao, môi trường phù hợp và hướng phát triển. Đây là gợi ý quan sát, không phải tiên đoán."
+              : "Đọc luận giải cung theo khung bài học nghiệp — nhận diện bài học, nhịp lệch và hướng tự quan sát. Đây là gợi ý quan sát, không phải tiên đoán."}
           </div>
         </>
       ) : error ? (
@@ -364,7 +367,7 @@ function SynthesisPanel({
             borderRadius: 8,
           }}
         >
-          Có sự cố: {error}
+          {error}
         </div>
       ) : (
         <article
@@ -380,7 +383,7 @@ function SynthesisPanel({
           {!done && text && <span className="streaming-cursor" />}
           {!done && !text && (
             <div style={{ color: "var(--ink-faint)", fontSize: 13 }}>
-              Đang phân tích cách cục…
+              Đang đọc luận giải cung…
             </div>
           )}
         </article>

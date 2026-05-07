@@ -81,17 +81,16 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader title="Tra Cứu Tử Vi AI" />
+      <AppHeader title="Tử Vi Đẩu Số Việt" />
 
       <main className="screen-main" style={{ maxWidth: 720 }}>
         <div style={{ marginBottom: 40 }}>
-          <div className="label-eyebrow" style={{ marginBottom: 8 }}>Khởi đầu</div>
+          <div className="label-eyebrow" style={{ marginBottom: 8 }}>Nhập thông tin sinh</div>
           <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(26px, 6vw, 38px)", fontWeight: 400, lineHeight: 1.15, margin: 0, letterSpacing: -0.3 }}>
-            Lập lá số <em style={{ fontStyle: "italic", color: "var(--accent)" }}>Tử Vi</em>
+            An lá số <em style={{ fontStyle: "italic", color: "var(--accent)" }}>Tử Vi</em>
           </h1>
           <p style={{ marginTop: 16, fontSize: 16, color: "var(--ink-2)", maxWidth: 520 }}>
-            Phép tính dựa trên thư viện <code style={{ fontFamily: "var(--sans)", fontSize: 13 }}>iztro</code>{" "}
-            (lịch pháp chuẩn xác). Diễn giải là <strong>gợi ý quan sát</strong>, không phải tiên đoán.
+            Lá số được an theo lịch pháp chuẩn. Phần luận giải là <strong>gợi ý quan sát</strong>, không phải lời tiên đoán.
           </p>
         </div>
 
@@ -121,7 +120,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
         {savedCharts.length > 0 && (
           <section style={{ marginBottom: 36 }}>
             <div className="label-eyebrow" style={{ marginBottom: 12 }}>
-              {signedIn ? "Lá số trên trình duyệt (đang chuyển vào tài khoản)" : "Lá số đã lưu trên trình duyệt"}
+              {signedIn ? "Lá số trong trình duyệt này (đang đưa vào tài khoản)" : "Lá số đã lưu trong trình duyệt này"}
             </div>
             <div style={{ display: "grid", gap: 8 }}>
               {savedCharts.map((c) => (
@@ -154,13 +153,13 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
 
         {!signedIn && (
           <div style={{ marginBottom: 24, padding: "12px 16px", border: "1px solid var(--accent)", borderRadius: 8, background: "var(--paper-2)", fontSize: 13, color: "var(--ink-2)", lineHeight: 1.5 }}>
-            <strong style={{ color: "var(--ink)" }}>Mẹo:</strong> đăng nhập để lưu lá số vào tài khoản và chia sẻ qua đường dẫn.{" "}
+            <strong style={{ color: "var(--ink)" }}>Gợi ý:</strong> đăng nhập để lưu lá số vào tài khoản và chia sẻ bằng đường dẫn riêng.{" "}
             <a href="/auth/signin" style={{ color: "var(--accent)", textDecoration: "underline" }}>Đăng nhập</a>
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="surface onboard-form" style={{ padding: 24 }}>
-          <div className="label-eyebrow" style={{ marginBottom: 18 }}>Lá số mới</div>
+          <div className="label-eyebrow" style={{ marginBottom: 18 }}>Thông tin an lá số</div>
 
           <Field label="Họ và tên" error={errors.name}>
             <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Vd. Trần Văn A" />
@@ -213,11 +212,11 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
           <div style={{ marginTop: 20, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
             <div style={{ fontSize: 12, color: "var(--ink-3)", maxWidth: 360 }}>
               {signedIn
-                ? "Lá số sẽ lưu vào tài khoản + 1 đường dẫn chia sẻ riêng."
-                : "Mẹo: đăng nhập để lưu lá số dài hạn + có đường dẫn chia sẻ."}
+                ? "Lá số sẽ được lưu vào tài khoản và có đường dẫn chia sẻ riêng."
+                : "Đăng nhập để lưu lá số lâu dài và có đường dẫn chia sẻ riêng."}
             </div>
             <button type="submit" className="btn btn-accent" disabled={submitting} style={{ marginLeft: "auto" }}>
-              {submitting ? "Đang lập..." : "Lập lá số"}
+              {submitting ? "Đang an..." : "An lá số"}
             </button>
           </div>
         </form>

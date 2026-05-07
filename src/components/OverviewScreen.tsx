@@ -27,6 +27,7 @@ import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import { Markdown } from "./Markdown";
 import { ChartCenterInfoCard } from "./ChartCenterInfoCard";
 import { AppHeader } from "./AppHeader";
+import { KNOWLEDGE_USER_ERROR, SYNTHESIS_USER_ERROR } from "@/lib/user-facing-errors";
 import { ActiveSettingsBanner } from "./ActiveSettingsBanner";
 
 const DOMAIN_ORDER: OverviewDomain[] = [
@@ -86,7 +87,7 @@ export function OverviewScreen({
   onBack,
 }: OverviewProps) {
   const { frame, layer } = useSettings();
-  const { status: knowledgeStatus, index, error: knowledgeError } = useKnowledge();
+  const { status: knowledgeStatus, index } = useKnowledge();
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
@@ -159,7 +160,7 @@ export function OverviewScreen({
                 fontSize: 13,
               }}
             >
-              Chưa đọc được dữ liệu Tử Vi: {knowledgeError ?? "không rõ nguyên nhân"}
+              {KNOWLEDGE_USER_ERROR}
             </div>
           )}
 
@@ -529,8 +530,8 @@ function DomainPhase2({
           return;
         }
         if (!res.ok || !res.body) {
-          const msg = await res.text().catch(() => "");
-          throw new Error(`API ${res.status}: ${msg.slice(0, 200)}`);
+          await res.text().catch(() => "");
+          throw new Error(SYNTHESIS_USER_ERROR);
         }
         if (res.headers.get("x-cache") === "HIT") setFromCache(true);
         const reader = res.body.getReader();
@@ -550,22 +551,25 @@ function DomainPhase2({
               setDone(true);
               continue;
             }
+            let j: { error?: unknown; delta?: unknown };
             try {
-              const j = JSON.parse(data);
-              if (j.error) throw new Error(j.error);
-              if (typeof j.delta === "string") {
-                acc += j.delta;
-                if (firstDelta) { setLoading(false); firstDelta = false; }
-                setText(acc);
-              }
-            } catch { /* ignore parse errors */ }
+              j = JSON.parse(data);
+            } catch {
+              continue;
+            }
+            if (j.error) throw new Error(SYNTHESIS_USER_ERROR);
+            if (typeof j.delta === "string") {
+              acc += j.delta;
+              if (firstDelta) { setLoading(false); firstDelta = false; }
+              setText(acc);
+            }
           }
         }
         setDone(true);
         setLoading(false);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
-        setError((e as Error).message);
+        setError(SYNTHESIS_USER_ERROR);
         setLoading(false);
       }
     })();
@@ -632,7 +636,7 @@ function DomainPhase2({
             fontWeight: 600,
           }}
         >
-          Tổng hợp khía cạnh
+          Luận giải khía cạnh
           {fromCache && done && (
             <span
               style={{
@@ -654,12 +658,12 @@ function DomainPhase2({
             className="btn btn-accent"
             style={{ padding: "6px 14px", fontSize: 12 }}
           >
-            Luận giải
+            Đọc luận giải khía cạnh
           </button>
         )}
         {loading && !started && (
           <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-faint)" }}>
-            <span className="synth-spinner" /> Đang luận giải…
+            <span className="synth-spinner" /> Đang đọc luận giải…
           </span>
         )}
         {(done || error) && (
@@ -675,7 +679,7 @@ function DomainPhase2({
       {loading && !started ? (
         <div className="synth-loading-row">
           <span className="synth-spinner" />
-          <span>Đang luận giải khía cạnh… (thường mất 30-60s)</span>
+          <span>Đang đọc luận giải khía cạnh… (thường mất 30-60 giây)</span>
         </div>
       ) : !started ? (
         <div
@@ -691,8 +695,7 @@ function DomainPhase2({
             textAlign: "center",
           }}
         >
-          Bạn có thể bấm &quot;Luận giải khía cạnh&quot; để xem phân tích bức
-          tranh đan xen giữa các cung trong khía cạnh này.
+          Bạn có thể bấm &quot;Đọc luận giải khía cạnh&quot; để xem bức tranh đan xen giữa các cung trong khía cạnh này.
         </div>
       ) : error ? (
         <div
@@ -704,7 +707,7 @@ function DomainPhase2({
             borderRadius: 8,
           }}
         >
-          Có sự cố: {error}
+          {error}
         </div>
       ) : (
         <div
@@ -720,7 +723,7 @@ function DomainPhase2({
           {!done && text && <span className="streaming-cursor" />}
           {!done && !text && (
             <div style={{ color: "var(--ink-faint)", fontSize: 13 }}>
-              Đang phân tích khía cạnh…
+              Đang đọc luận giải khía cạnh…
             </div>
           )}
         </div>
@@ -862,8 +865,8 @@ function ChartFrameSynthesis({
           return;
         }
         if (!res.ok || !res.body) {
-          const msg = await res.text().catch(() => "");
-          throw new Error(`API ${res.status}: ${msg.slice(0, 200)}`);
+          await res.text().catch(() => "");
+          throw new Error(SYNTHESIS_USER_ERROR);
         }
         if (res.headers.get("x-cache") === "HIT") setFromCache(true);
         const reader = res.body.getReader();
@@ -883,16 +886,17 @@ function ChartFrameSynthesis({
               setDone(true);
               continue;
             }
+            let j: { error?: unknown; delta?: unknown };
             try {
-              const j = JSON.parse(data);
-              if (j.error) throw new Error(j.error);
-              if (typeof j.delta === "string") {
-                acc += j.delta;
-                if (firstDelta) { setLoading(false); firstDelta = false; }
-                setText(acc);
-              }
+              j = JSON.parse(data);
             } catch {
-              /* ignore */
+              continue;
+            }
+            if (j.error) throw new Error(SYNTHESIS_USER_ERROR);
+            if (typeof j.delta === "string") {
+              acc += j.delta;
+              if (firstDelta) { setLoading(false); firstDelta = false; }
+              setText(acc);
             }
           }
         }
@@ -900,7 +904,7 @@ function ChartFrameSynthesis({
         setLoading(false);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
-        setError((e as Error).message);
+        setError(SYNTHESIS_USER_ERROR);
         setLoading(false);
       }
     })();
@@ -947,7 +951,7 @@ function ChartFrameSynthesis({
         }}
       >
         <div className="label-eyebrow">
-          Luận giải khung
+          Luận giải khung lá số
           {fromCache && done && (
             <span
               style={{
@@ -968,12 +972,12 @@ function ChartFrameSynthesis({
             className="btn btn-accent"
             style={{ padding: "6px 14px", fontSize: 12 }}
           >
-            Luận giải khung
+            Đọc luận giải khung lá số
           </button>
         )}
         {loading && !started && (
           <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-faint)" }}>
-            <span className="synth-spinner" /> Đang luận giải…
+            <span className="synth-spinner" /> Đang đọc luận giải…
           </span>
         )}
         {(done || error) && (
@@ -989,7 +993,7 @@ function ChartFrameSynthesis({
       {loading && !started ? (
         <div className="synth-loading-row">
           <span className="synth-spinner" />
-          <span>Đang luận giải khung lá số… (thường mất 30-60s)</span>
+          <span>Đang đọc luận giải khung lá số… (thường mất 30-60 giây)</span>
         </div>
       ) : !started ? (
         <div
@@ -1005,8 +1009,7 @@ function ChartFrameSynthesis({
             textAlign: "center",
           }}
         >
-          Bạn có thể bấm &quot;Luận giải khung&quot; để xem phân tích cấu trúc
-          lá số (Mệnh × Cục × Thân × Mệnh chủ × Thân chủ).
+          Bạn có thể bấm &quot;Đọc luận giải khung lá số&quot; để xem cấu trúc lá số (Mệnh × Cục × Thân × Mệnh chủ × Thân chủ).
         </div>
       ) : error ? (
         <div
@@ -1018,7 +1021,7 @@ function ChartFrameSynthesis({
             borderRadius: 8,
           }}
         >
-          Có sự cố: {error}
+          {error}
         </div>
       ) : (
         <div

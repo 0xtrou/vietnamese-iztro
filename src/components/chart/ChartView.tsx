@@ -348,7 +348,7 @@ export function ChartView({
                             padding: "2px 6px", background: "var(--indigo)",
                             color: "white", borderRadius: 2,
                           }}
-                          title={`Tuần — cặp với cung ${tuanPartner} (theo phái Việt 2 cung)`}
+                          title={`Tuần — cặp với cung ${tuanPartner}`}
                         >Tuần ↔ {tuanPartner}</span>
                       )}
                     </div>
