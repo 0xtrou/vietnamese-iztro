@@ -149,30 +149,15 @@ export function PdfExportOverlay({ chart, kind, onClose }: Props) {
       role="dialog"
       aria-modal="true"
       aria-label="Xuất tệp PDF"
-      style={{
-        position: "fixed",
-        inset: 0,
-        background: "rgba(15, 13, 10, 0.78)",
-        zIndex: 1000,
-        display: "flex",
-        flexDirection: "column",
-        padding: 24,
-      }}
+      className="pdf-overlay"
     >
-      <header
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          marginBottom: 16,
-          color: "#F5EFE3",
-        }}
-      >
-        <div style={{ fontFamily: "var(--serif)", fontSize: 18 }}>
+      <header className="pdf-overlay-header">
+        <div className="pdf-overlay-title" style={{ fontFamily: "var(--serif)", fontSize: 18 }}>
           {kind === "full" ? "Báo cáo đầy đủ" : "Lá số"} — {chart.input.name}
         </div>
         <button
           onClick={onClose}
+          className="compact-action"
           style={{
             background: "transparent",
             color: "#F5EFE3",
@@ -234,6 +219,7 @@ function LoadingPanel({
         justifyContent: "center",
         color: "#F5EFE3",
         gap: 14,
+        minWidth: 0,
       }}
     >
       <div
@@ -242,8 +228,8 @@ function LoadingPanel({
         {phase}…
       </div>
       <div
+        className="pdf-progress-bar"
         style={{
-          width: 320,
           height: 6,
           background: "rgba(245, 239, 227, 0.18)",
           borderRadius: 3,
@@ -271,10 +257,10 @@ function LoadingPanel({
         </div>
       )}
       <div
+        className="pdf-panel-copy"
         style={{
           fontSize: 11,
           color: "rgba(245, 239, 227, 0.55)",
-          maxWidth: 360,
           textAlign: "center",
           fontFamily: "var(--sans)",
         }}
@@ -304,6 +290,7 @@ function ErrorPanel({
         justifyContent: "center",
         color: "#F5EFE3",
         gap: 18,
+        minWidth: 0,
       }}
     >
       <div
@@ -313,7 +300,7 @@ function ErrorPanel({
       </div>
       <pre
         style={{
-          maxWidth: 600,
+          maxWidth: "min(600px, 100%)",
           padding: 14,
           background: "rgba(163, 45, 45, 0.18)",
           border: "1px solid rgba(163, 45, 45, 0.5)",
@@ -327,9 +314,10 @@ function ErrorPanel({
       >
         {message}
       </pre>
-      <div style={{ display: "flex", gap: 12 }}>
+      <div className="pdf-error-actions">
         <button
           onClick={onRetry}
+          className="compact-action"
           style={{
             background: "#BA7517",
             color: "#fff",
@@ -339,12 +327,15 @@ function ErrorPanel({
             fontSize: 13,
             cursor: "pointer",
             fontFamily: "var(--sans)",
+            display: "inline-flex",
+            alignItems: "center",
           }}
         >
           Thử lại
         </button>
         <button
           onClick={onClose}
+          className="compact-action"
           style={{
             background: "transparent",
             color: "#F5EFE3",
@@ -354,6 +345,8 @@ function ErrorPanel({
             fontSize: 13,
             cursor: "pointer",
             fontFamily: "var(--sans)",
+            display: "inline-flex",
+            alignItems: "center",
           }}
         >
           Đóng
@@ -380,17 +373,11 @@ function ReadyPanel({
         minHeight: 0,
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          gap: 12,
-          alignItems: "center",
-          color: "#F5EFE3",
-        }}
-      >
+      <div className="pdf-ready-toolbar" style={{ color: "#F5EFE3", minWidth: 0 }}>
         <a
           href={blobUrl}
           download={filename}
+          className="compact-action"
           style={{
             background: "#BA7517",
             color: "#fff",
@@ -399,25 +386,31 @@ function ReadyPanel({
             padding: "8px 16px",
             fontSize: 13,
             fontFamily: "var(--sans)",
+            display: "inline-flex",
+            alignItems: "center",
           }}
         >
-          ⬇︎ Tải về tệp PDF
+          Tải về tệp PDF
         </a>
         <a
           href={blobUrl}
           target="_blank"
           rel="noopener noreferrer"
+          className="compact-action"
           style={{
             background: "transparent",
             color: "#F5EFE3",
             textDecoration: "underline",
             fontSize: 13,
             fontFamily: "var(--sans)",
+            display: "inline-flex",
+            alignItems: "center",
           }}
         >
           Mở trong cửa sổ mới
         </a>
         <span
+          className="pdf-filename"
           style={{
             fontSize: 11,
             color: "rgba(245, 239, 227, 0.6)",

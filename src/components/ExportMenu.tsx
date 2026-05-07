@@ -45,9 +45,10 @@ export function ExportMenu({ chart }: { chart: ChartRow }) {
 
   return (
     <>
-      <div ref={ref} style={{ position: "relative", display: "inline-block" }}>
+      <div ref={ref} style={{ position: "relative", display: "inline-block", maxWidth: "100%" }}>
         <button
           onClick={() => setOpen((v) => !v)}
+          className="compact-action"
           style={{
             background: "transparent",
             border: "1px solid var(--line)",
@@ -60,6 +61,7 @@ export function ExportMenu({ chart }: { chart: ChartRow }) {
             display: "flex",
             alignItems: "center",
             gap: 6,
+            maxWidth: "100%",
           }}
           aria-expanded={open}
           aria-haspopup="menu"
@@ -79,6 +81,7 @@ export function ExportMenu({ chart }: { chart: ChartRow }) {
               borderRadius: 8,
               padding: 6,
               minWidth: 220,
+              maxWidth: "calc(100vw - 28px)",
               zIndex: 50,
               boxShadow: "0 4px 16px rgba(0,0,0,0.12)",
             }}
@@ -126,7 +129,8 @@ function MenuItem({
         background: "transparent",
         border: "none",
         borderRadius: 6,
-        padding: "8px 10px",
+        padding: "10px 10px",
+        minHeight: 44,
         textAlign: "left",
         fontFamily: "var(--sans)",
         cursor: "pointer",
@@ -143,7 +147,7 @@ function MenuItem({
       <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 2 }}>
         {label}
       </div>
-      <div style={{ fontSize: 11, color: "var(--ink-faint)" }}>{hint}</div>
+      <div style={{ fontSize: 11, color: "var(--ink-faint)", lineHeight: 1.35 }}>{hint}</div>
     </button>
   );
 }

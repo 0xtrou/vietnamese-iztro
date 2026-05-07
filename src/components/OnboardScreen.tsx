@@ -128,7 +128,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
                 <div
                   key={c.id}
                   onClick={() => loadSaved(c)}
-                  className="surface"
+                  className="surface saved-chart-row"
                   style={{ padding: "12px 16px", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}
                 >
                   <div>
@@ -142,7 +142,8 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
                   </div>
                   <button
                     onClick={(e) => removeSaved(c.id, e)}
-                    style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, padding: 6 }}
+                    className="compact-action"
+                    style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, padding: 6, minWidth: 36 }}
                     title="Xoá lá số này"
                   >✕</button>
                 </div>
@@ -158,14 +159,14 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="surface" style={{ padding: 24 }}>
+        <form onSubmit={handleSubmit} className="surface onboard-form" style={{ padding: 24 }}>
           <div className="label-eyebrow" style={{ marginBottom: 18 }}>Lá số mới</div>
 
           <Field label="Họ và tên" error={errors.name}>
             <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Vd. Trần Văn A" />
           </Field>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+          <div className="form-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
             <Field label="Giới tính">
               <select className="select" value={gender} onChange={(e) => setGender(e.target.value as Gender)}>
                 <option value="male">Nam</option>
@@ -181,7 +182,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
           </div>
 
           <Field label="Ngày sinh" error={errors.date}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
+            <div className="form-3col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
               <input className="input" type="number" value={year} onChange={(e) => setYear(e.target.value)} placeholder="Năm" />
               <input className="input" type="number" value={month} onChange={(e) => setMonth(e.target.value)} placeholder="Tháng" min={1} max={12} />
               <input className="input" type="number" value={day} onChange={(e) => setDay(e.target.value)} placeholder="Ngày" min={1} max={31} />
@@ -215,7 +216,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
                 ? "Lá số sẽ lưu vào tài khoản + 1 đường dẫn chia sẻ riêng."
                 : "Mẹo: đăng nhập để lưu lá số dài hạn + có đường dẫn chia sẻ."}
             </div>
-            <button type="submit" className="btn btn-accent" disabled={submitting}>
+            <button type="submit" className="btn btn-accent" disabled={submitting} style={{ marginLeft: "auto" }}>
               {submitting ? "Đang lập..." : "Lập lá số"}
             </button>
           </div>

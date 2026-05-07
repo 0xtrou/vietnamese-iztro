@@ -122,11 +122,11 @@ export function ChartScreen({ astrolabe, input, chartId, chart, onPalaceClick, o
 
       <main className="screen-main" style={{ maxWidth: 1100, paddingBottom: 48 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20, flexWrap: "wrap", gap: 12 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <button onClick={onBack} style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, fontFamily: "var(--sans)" }}>← Lá số khác</button>
-            <div style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500 }}>{input.name}</div>
+          <div className="chart-topbar-left" style={{ display: "flex", alignItems: "center", gap: 16, minWidth: 0, flexWrap: "wrap" }}>
+            <button onClick={onBack} className="compact-action" style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, fontFamily: "var(--sans)", padding: "6px 0" }}>← Lá số khác</button>
+            <div style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{input.name}</div>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          <div className="chart-topbar-actions" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
             <ExportMenu chart={chartForExport} />
             <PeriodSelector kind={periodKind} year={refYear} onKindChange={setPeriodKind} onYearChange={setRefYear} />
           </div>
@@ -187,12 +187,13 @@ function PeriodSelector({ kind, year, onKindChange, onYearChange }: {
   ];
 
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-      <div style={{ display: "flex", border: "1px solid var(--line)" }}>
+    <div className="period-controls">
+      <div className="period-button-group">
         {options.map((o) => (
           <button
             key={o.kind}
             onClick={() => onKindChange(o.kind)}
+            className="period-button"
             style={{
               fontFamily: "var(--sans)", fontSize: 12, letterSpacing: 0.6, padding: "7px 12px",
               background: kind === o.kind ? "var(--ink)" : "transparent",
@@ -207,6 +208,7 @@ function PeriodSelector({ kind, year, onKindChange, onYearChange }: {
           type="number"
           value={year}
           onChange={(e) => onYearChange(Number(e.target.value))}
+          className="period-year-input"
           style={{
             width: 80, fontFamily: "var(--sans)", fontSize: 13,
             background: "var(--paper)", color: "var(--ink)",
@@ -231,13 +233,14 @@ function DecadalTimeline({ astrolabe, activeKind, activePeriod, onSelectDecadal 
   return (
     <div className="surface" style={{ padding: "10px 14px", marginBottom: 12 }}>
       <div className="label-eyebrow" style={{ marginBottom: 6 }}>Đại Hạn (12 vận mỗi 10 năm)</div>
-      <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
+      <div className="decadal-timeline-row">
         {ranges.map((r) => {
           const isActive = activeRange && activeRange[0] === r.range![0] && activeRange[1] === r.range![1];
           return (
             <button
               key={r.branch}
               onClick={() => onSelectDecadal(r.branch)}
+              className="decadal-timeline-button"
               style={{
                 fontFamily: "var(--sans)", fontSize: 11, padding: "4px 8px",
                 background: isActive ? "var(--accent)" : "transparent",
