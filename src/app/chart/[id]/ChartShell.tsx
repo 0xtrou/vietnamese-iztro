@@ -3,12 +3,14 @@
 import { useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { computeAstrolabe } from "@/lib/iztro-service";
+import { calculateCanXuongFromBirthInput } from "@/lib/can-xuong";
 import { ChartScreen } from "@/components/ChartScreen";
 import type { ChartRow } from "@/lib/actions/chart";
 
 export function ChartShell({ chart }: { chart: ChartRow }) {
   const router = useRouter();
   const astrolabe = useMemo(() => computeAstrolabe(chart.input), [chart.input]);
+  const canXuong = useMemo(() => calculateCanXuongFromBirthInput(chart.input), [chart.input]);
 
   return (
     <ChartScreen
@@ -16,6 +18,7 @@ export function ChartShell({ chart }: { chart: ChartRow }) {
       input={chart.input}
       chartId={chart.id}
       chart={chart}
+      canXuongPreview={{ totalChi: canXuong.totalChi, totalWeight: canXuong.totalWeight }}
       onPalaceClick={(branch, period, refYear) => {
         router.push(
           `/chart/${chart.id}/palace/${encodeURIComponent(branch)}?periodKind=${period.kind}&refYear=${refYear}`,
@@ -26,6 +29,7 @@ export function ChartShell({ chart }: { chart: ChartRow }) {
           `/chart/${chart.id}/overview?periodKind=${period.kind}&refYear=${refYear}`,
         );
       }}
+      onCanXuong={() => router.push(`/chart/${chart.id}/can-xuong`)}
       onBack={() => router.push("/")}
     />
   );

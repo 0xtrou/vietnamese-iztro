@@ -52,8 +52,10 @@ interface ChartProps {
   chartId: string;
   /** Full chart row — needed by ExportMenu to build PDF without re-fetching. */
   chart?: ChartRow;
+  canXuongPreview?: { totalChi: number; totalWeight: string };
   onPalaceClick: (branch: string, periodInfo: PeriodInfo, refYear: number) => void;
   onOverview: (periodInfo: PeriodInfo, refYear: number) => void;
+  onCanXuong: () => void;
   onBack: () => void;
 }
 
@@ -64,7 +66,7 @@ const BRANCH_GRID: Record<string, [number, number]> = {
   "Dần": [3, 0], "Sửu": [3, 1], "Tý": [3, 2], "Hợi": [3, 3],
 };
 
-export function ChartScreen({ astrolabe, input, chartId, chart, onPalaceClick, onOverview, onBack }: ChartProps) {
+export function ChartScreen({ astrolabe, input, chartId, chart, canXuongPreview, onPalaceClick, onOverview, onCanXuong, onBack }: ChartProps) {
   // Synthesize a ChartRow shim if caller didn't pass the full row — this keeps
   // ExportMenu working when the screen is mounted in legacy contexts (homepage
   // session-storage flow). The shim has the fields ExportMenu needs.
@@ -153,6 +155,7 @@ export function ChartScreen({ astrolabe, input, chartId, chart, onPalaceClick, o
             label={periodKind === "natal" ? "Bản Mệnh" : period.label}
             onOpen={() => onOverview(period, refYear)}
           />
+          <CanXuongLinkCard preview={canXuongPreview} onOpen={onCanXuong} />
           {periodKind !== "natal" && (
             <PeriodSynthesisCard
               chartId={chartId}
@@ -318,7 +321,7 @@ function CenterCard({ astrolabe, input, period, phiHoa }: {
       </div>
 
       <div style={{ marginTop: "auto", paddingTop: 10, fontSize: 11, color: "var(--ink-3)", fontStyle: "italic", lineHeight: 1.5 }}>
-        Bạn có thể bấm vào một cung để mở khung phản chiếu.
+        Bạn có thể bấm vào một cung để mở luận giải.
       </div>
     </div>
   );
@@ -344,7 +347,19 @@ function CenterInfoBlock({ astrolabe }: { astrolabe: Astrolabe }) {
 // Overview link card — navigate sang /chart/[id]/overview
 // Cùng layout với PeriodSynthesisCard cho consistency UX.
 
-function OverviewLinkCard({ label, onOpen }: { label: string; onOpen: () => void }) {
+function NavigationLinkCard({
+  eyebrow,
+  title,
+  description,
+  actionLabel,
+  onOpen,
+}: {
+  eyebrow: string;
+  title: React.ReactNode;
+  description: React.ReactNode;
+  actionLabel: string;
+  onOpen: () => void;
+}) {
   return (
     <div
       style={{
@@ -365,9 +380,9 @@ function OverviewLinkCard({ label, onOpen }: { label: string; onOpen: () => void
         }}
       >
         <div>
-          <div className="label-eyebrow">Luận giải chung</div>
+          <div className="label-eyebrow">{eyebrow}</div>
           <div style={{ fontFamily: "var(--serif)", fontSize: 17, marginTop: 2 }}>
-            Bốn khía cạnh · {label}
+            {title}
           </div>
         </div>
         <button
@@ -375,7 +390,7 @@ function OverviewLinkCard({ label, onOpen }: { label: string; onOpen: () => void
           className="btn btn-accent"
           style={{ padding: "8px 16px", fontSize: 13 }}
         >
-          Mở luận giải chung →
+          {actionLabel}
         </button>
       </div>
       <div
@@ -390,10 +405,47 @@ function OverviewLinkCard({ label, onOpen }: { label: string; onOpen: () => void
           fontStyle: "italic",
         }}
       >
-        4 khía cạnh: Linh hồn · Xã hội · Sự nghiệp - Gia đình · Di sản —
-        cùng Khung lá số (nạp âm × Cục × Thân × Mệnh chủ × Thân chủ).
+        {description}
       </div>
     </div>
+  );
+}
+
+function OverviewLinkCard({ label, onOpen }: { label: string; onOpen: () => void }) {
+  return (
+    <NavigationLinkCard
+      eyebrow="Luận giải chung"
+      title={<>Bốn khía cạnh · {label}</>}
+      actionLabel="Mở luận giải chung →"
+      onOpen={onOpen}
+      description={
+        <>
+          4 khía cạnh: Linh hồn · Xã hội · Sự nghiệp - Gia đình · Di sản —
+          cùng Khung lá số (nạp âm × Cục × Thân × Mệnh chủ × Thân chủ).
+        </>
+      }
+    />
+  );
+}
+
+function CanXuongLinkCard({ preview, onOpen }: { preview?: { totalChi: number; totalWeight: string }; onOpen: () => void }) {
+  return (
+    <NavigationLinkCard
+      eyebrow="Cân xương"
+      title={
+        <>
+          Lăng kính dân gian
+          {preview && (
+            <span style={{ color: "var(--accent)", marginLeft: 8, whiteSpace: "nowrap" }}>
+              · {preview.totalChi} chỉ · {preview.totalWeight}
+            </span>
+          )}
+        </>
+      }
+      actionLabel="Mở Cân xương →"
+      onOpen={onOpen}
+      description="Một lăng kính dân gian để tham khảo thêm nhịp khí và biểu tượng đời sống, không phải kết luận số phận."
+    />
   );
 }
 
