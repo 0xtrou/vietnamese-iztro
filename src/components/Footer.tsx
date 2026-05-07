@@ -15,13 +15,13 @@ export function Footer() {
         alignItems: "center",
       }}
     >
-      <span>© {new Date().getFullYear()} Tra Cứu Tử Vi AI</span>
+      <span>© {new Date().getFullYear()} Tử Vi Đẩu Số Việt</span>
       <span style={{ opacity: 0.4 }}>·</span>
       <a href="/privacy" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Chính sách bảo mật</a>
       <span style={{ opacity: 0.4 }}>·</span>
       <a href="/terms" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Điều khoản sử dụng</a>
       <span style={{ opacity: 0.4 }}>·</span>
-      <a href="/science" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Khoa học</a>
+      <a href="/science" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Khung đọc tỉnh táo</a>
     </footer>
   );
 }

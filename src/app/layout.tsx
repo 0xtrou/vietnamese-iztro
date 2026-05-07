@@ -7,10 +7,10 @@ import { AppSplashScreen } from "@/components/AppSplashScreen";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 
 const SITE_URL = "https://iztro.solo.engineer";
-const SITE_NAME = "Tra Cứu Tử Vi AI";
+const SITE_NAME = "Tử Vi Đẩu Số Việt";
 const TAGLINE = "Đọc lá số theo bản chất + bài học";
 const DESCRIPTION =
-  "Ứng dụng tra cứu lá số Tử Vi Đẩu Số tiếng Việt — khung Bản chất × Bài học × ba tầng đọc (truyền thống / tâm lý / tâm linh). Luận giải sâu theo phái Việt và phái Trung Châu. Gợi ý quan sát, không phải bói.";
+  "Ứng dụng tra cứu lá số Tử Vi Đẩu Số tiếng Việt — khung Bản chất × Bài học × ba tầng đọc (truyền thống / tâm lý / tâm linh). Gợi ý quan sát, không phải bói.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -22,9 +22,8 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   keywords: [
     "tử vi", "tử vi đẩu số", "lá số tử vi", "tử vi việt nam",
-    "tử vi online", "đọc lá số", "phái trung châu", "phái việt nam",
-    "tử vi đương đại", "vietnamese astrology", "ziwei doushu",
-    "karmic curriculum", "gợi ý quan sát", "bản chất linh hồn", "bài học karmic",
+    "tử vi online", "đọc lá số", "tử vi đương đại",
+    "ziwei doushu", "gợi ý quan sát", "bản chất", "bài học nghiệp duyên",
   ],
   authors: [{ name: "0xtrou", url: "https://github.com/0xtrou" }],
   creator: "0xtrou",
@@ -78,7 +77,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/manifest.webmanifest",
-    appleWebApp: {
+  appleWebApp: {
     capable: true,
     title: SITE_NAME,
     statusBarStyle: "default",

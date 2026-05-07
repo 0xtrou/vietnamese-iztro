@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 /**
- * Service Worker for Tra Cứu Tử Vi AI
+ * Service Worker for Tử Vi Đẩu Số Việt
  *
  * Privacy-safe, dependency-free. Caches ONLY the offline shell and public
  * icons. Never caches personal chart data, API responses, auth requests,

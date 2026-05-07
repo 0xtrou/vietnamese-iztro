@@ -37,7 +37,7 @@
   </g>
 
   <!-- Title (single text element, Helvetica handles Vietnamese natively) -->
-  <text x="420" y="270" font-family="Helvetica" font-size="78" font-weight="500" fill="#F0E8D8">Tra Cứu Tử Vi AI</text>
+  <text x="420" y="270" font-family="Helvetica" font-size="78" font-weight="500" fill="#F0E8D8">Tử Vi Đẩu Số Việt</text>
 
   <!-- Subtitle accent -->
   <text x="420" y="335" font-family="Helvetica" font-size="30" font-style="italic" fill="#E68954">đọc lá số theo bản chất + bài học</text>
