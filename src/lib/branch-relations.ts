@@ -32,8 +32,8 @@ const BRANCH_CHARACTERS: Record<string, BranchCharacter> = {
     monthLunar: 11,
     hourRange: "23h-1h",
     dayPhase: "đêm",
-    archetype: "Thủy dương — nguồn sâu giữa đêm đông",
-    tendencies: "Cung tại Tý mang phẩm chất ẩn-sâu, suy ngẫm, tinh anh ngầm. Năng lượng tập trung vào nội tại, ít phô trương ra ngoài. Có xu hướng quan sát kỹ trước khi hành động.",
+    archetype: "Thủy dương — dòng nước sâu giữa đêm đông",
+    tendencies: "Cung tại Tý thiên về chiều sâu, suy ngẫm và sự nhạy bén kín đáo. Trọng tâm đặt vào bên trong, ít phô trương. Thường quan sát kỹ trước khi hành động.",
   },
   "Sửu": {
     branch: "Sửu",
@@ -44,7 +44,7 @@ const BRANCH_CHARACTERS: Record<string, BranchCharacter> = {
     hourRange: "1h-3h",
     dayPhase: "đêm",
     archetype: "Thổ âm — đất ẩm cuối đông",
-    tendencies: "Cung tại Sửu mang phẩm chất bền-chậm, tích trữ, cần cù. Nhịp đi không nhanh nhưng dày. Có xu hướng giữ và xây nền.",
+    tendencies: "Cung tại Sửu thiên về bền bỉ, tích lũy và chịu khó. Nhịp phát triển chậm nhưng chắc. Thường giữ gìn và xây nền trước khi mở rộng.",
   },
   "Dần": {
     branch: "Dần",
@@ -55,7 +55,7 @@ const BRANCH_CHARACTERS: Record<string, BranchCharacter> = {
     hourRange: "3h-5h",
     dayPhase: "sáng",
     archetype: "Mộc dương — cây mạnh đầu xuân",
-    tendencies: "Cung tại Dần mang phẩm chất khởi-đầu, vươn cao, can đảm. Năng lượng tăng tốc nhanh. Có xu hướng đi đầu, mở đường.",
+    tendencies: "Cung tại Dần thiên về khởi đầu, vươn lên và dám làm. Đà phát triển thường đến nhanh. Dễ đi trước, mở đường hoặc nhận việc khó.",
   },
   "Mão": {
     branch: "Mão",
@@ -66,7 +66,7 @@ const BRANCH_CHARACTERS: Record<string, BranchCharacter> = {
     hourRange: "5h-7h",
     dayPhase: "sáng",
     archetype: "Mộc âm — cây mềm giữa xuân",
-    tendencies: "Cung tại Mão mang phẩm chất mềm-dẻo, uốn theo, sinh trưởng tinh tế. Có xu hướng kết nối, tạo vẻ đẹp, thiên hướng nghệ thuật.",
+    tendencies: "Cung tại Mão thiên về mềm dẻo, biết thích nghi và phát triển tinh tế. Thường giỏi kết nối, tạo sự hài hòa và có cảm quan thẩm mỹ.",
   },
   "Thìn": {
     branch: "Thìn",
@@ -76,8 +76,8 @@ const BRANCH_CHARACTERS: Record<string, BranchCharacter> = {
     monthLunar: 3,
     hourRange: "7h-9h",
     dayPhase: "sáng",
-    archetype: "Thổ dương — đất ẩm cuối xuân, kho Thủy",
-    tendencies: "Cung tại Thìn mang phẩm chất biến-hóa, ấp ủ, năng lượng dồi dào nhưng cần kích hoạt. Là một trong 4 'kho' (mộ khố). Trên trục Thiên La (Thìn-Tuất) — có cảm giác bị 'lưới' nghiệp quả.",
+    archetype: "Thổ dương — đất ẩm cuối xuân, chứa Thủy",
+    tendencies: "Cung tại Thìn thiên về ấp ủ, chuyển hóa và tích trữ lực. Đây là một trong bốn mộ khố. Trên trục Thìn–Tuất, dễ có cảm giác bị ràng buộc bởi hoàn cảnh, trách nhiệm hoặc khuôn nếp cũ.",
   },
   "Tỵ": {
     branch: "Tỵ",
@@ -87,8 +87,8 @@ const BRANCH_CHARACTERS: Record<string, BranchCharacter> = {
     monthLunar: 4,
     hourRange: "9h-11h",
     dayPhase: "trưa",
-    archetype: "Hỏa âm — lửa nội đầu hạ",
-    tendencies: "Cung tại Tỵ mang phẩm chất sắc-bén ngầm, trí tuệ chiến lược, lửa được kiểm soát. Có xu hướng quan sát rồi mới đốt cháy đúng chỗ.",
+    archetype: "Hỏa âm — lửa kín đầu hạ",
+    tendencies: "Cung tại Tỵ thiên về sắc sảo kín đáo, tính toán đường dài và biết giữ lực. Thường quan sát kỹ rồi mới ra tay đúng lúc.",
   },
   "Ngọ": {
     branch: "Ngọ",
@@ -99,7 +99,7 @@ const BRANCH_CHARACTERS: Record<string, BranchCharacter> = {
     hourRange: "11h-13h",
     dayPhase: "trưa",
     archetype: "Hỏa dương — mặt trời đỉnh trưa",
-    tendencies: "Cung tại Ngọ mang phẩm chất rạng-rỡ, công khai, năng lượng đỉnh điểm. Có xu hướng biểu hiện ra ngoài rõ, cần được nhìn thấy.",
+    tendencies: "Cung tại Ngọ thiên về sáng rõ, công khai và dễ bộc lộ. Thường muốn thể hiện năng lực ra bên ngoài và được ghi nhận.",
   },
   "Mùi": {
     branch: "Mùi",
@@ -110,7 +110,7 @@ const BRANCH_CHARACTERS: Record<string, BranchCharacter> = {
     hourRange: "13h-15h",
     dayPhase: "chiều",
     archetype: "Thổ âm — đất khô cuối hạ, kho Mộc",
-    tendencies: "Cung tại Mùi mang phẩm chất bao-dung, ngọt, cuối chu kỳ chuyển sang nghỉ. Là kho Mộc. Tính cách dịu, nuôi dưỡng người khác.",
+    tendencies: "Cung tại Mùi thiên về bao dung, mềm lại và biết chăm lo. Đây là kho Mộc. Thường có khuynh hướng nâng đỡ, nuôi dưỡng hoặc giữ hòa khí.",
   },
   "Thân": {
     branch: "Thân",
@@ -120,8 +120,8 @@ const BRANCH_CHARACTERS: Record<string, BranchCharacter> = {
     monthLunar: 7,
     hourRange: "15h-17h",
     dayPhase: "chiều",
-    archetype: "Kim dương — kim loại tinh đầu thu",
-    tendencies: "Cung tại Thân mang phẩm chất sắc-cứng, dứt khoát, biến hóa thông minh. Là 'sinh địa' của Thủy. Có xu hướng chuyển động nhiều, di chuyển vật lý hoặc tinh thần.",
+    archetype: "Kim dương — kim khí sắc đầu thu",
+    tendencies: "Cung tại Thân thiên về sắc bén, dứt khoát và linh hoạt. Đây là sinh địa của Thủy. Thường dễ dịch chuyển, đổi hướng hoặc xử lý tình huống nhanh.",
   },
   "Dậu": {
     branch: "Dậu",
@@ -132,7 +132,7 @@ const BRANCH_CHARACTERS: Record<string, BranchCharacter> = {
     hourRange: "17h-19h",
     dayPhase: "chiều",
     archetype: "Kim âm — kim loại đã rèn, giữa thu",
-    tendencies: "Cung tại Dậu mang phẩm chất tinh-luyện, sắc nhưng đẹp, hoàng hôn. Có xu hướng hoàn thiện chi tiết, gu thẩm mỹ cao. Mặt trời đang lặn — pha 'rút về trong'.",
+    tendencies: "Cung tại Dậu thiên về tinh luyện, sắc sảo và chú ý hình thức. Thường chăm chút chi tiết, có cảm quan thẩm mỹ rõ. Đây là thời điểm ánh sáng thu về, nên dễ thiên về chọn lọc và giữ lại phần cốt lõi.",
   },
   "Tuất": {
     branch: "Tuất",
@@ -143,7 +143,7 @@ const BRANCH_CHARACTERS: Record<string, BranchCharacter> = {
     hourRange: "19h-21h",
     dayPhase: "đêm",
     archetype: "Thổ dương — đất khô cuối thu, kho Hỏa",
-    tendencies: "Cung tại Tuất mang phẩm chất chứa-giữ, bảo vệ, là kho Hỏa. Trên trục Địa Võng (Thìn-Tuất) — cảm thức 'lưới' nghiệp quả từ tổ tiên + môi trường.",
+    tendencies: "Cung tại Tuất thiên về gìn giữ, bảo vệ và tích lũy kinh nghiệm. Đây là kho Hỏa. Trên trục Thìn–Tuất, dễ chịu sức nặng từ gia đình, môi trường sống hoặc những trách nhiệm đã có từ trước.",
   },
   "Hợi": {
     branch: "Hợi",
@@ -154,38 +154,38 @@ const BRANCH_CHARACTERS: Record<string, BranchCharacter> = {
     hourRange: "21h-23h",
     dayPhase: "đêm",
     archetype: "Thủy âm — biển sâu đầu đông",
-    tendencies: "Cung tại Hợi mang phẩm chất sâu-rộng, chứa nhiều, nội quan. Có xu hướng hấp thu, không phô. Là 'tuyệt địa' của Hỏa — pha tĩnh.",
+    tendencies: "Cung tại Hợi thiên về sâu rộng, tiếp nhận và hướng nội. Thường hấp thu nhiều nhưng ít phô bày. Đây là nơi Hỏa suy, nên sắc thái thường trầm và lắng.",
   },
 };
 
 // 6 cặp Nhị Hợp (六合) — cộng hưởng tự nhiên
 const NHI_HOP_PAIRS: Array<[string, string, string]> = [
-  ["Tý", "Sửu", "Hợp Thổ — nước thấm đất, ổn định nền"],
-  ["Dần", "Hợi", "Hợp Mộc — gỗ + nước, sinh khí mới"],
-  ["Mão", "Tuất", "Hợp Hỏa — gỗ + đất khô, lửa bừng"],
-  ["Thìn", "Dậu", "Hợp Kim — đất luyện kim loại, hoàn thiện"],
-  ["Tỵ", "Thân", "Hợp Thủy — lửa + kim, hóa nước (rất tinh tế)"],
-  ["Ngọ", "Mùi", "Hợp Hỏa-Thổ — đỉnh dương + chuyển âm, ngọt cuối"],
+  ["Tý", "Sửu", "Hợp Thổ — nước thấm vào đất, giúp nền ổn định"],
+  ["Dần", "Hợi", "Hợp Mộc — Mộc gặp Thủy, sinh khí được nuôi dưỡng"],
+  ["Mão", "Tuất", "Hợp Hỏa — Mộc gặp đất khô, Hỏa dễ phát"],
+  ["Thìn", "Dậu", "Hợp Kim — Thổ nuôi Kim, thiên về tinh luyện và hoàn thiện"],
+  ["Tỵ", "Thân", "Hợp Thủy — Hỏa và Kim chuyển hóa thành Thủy, sự hợp này kín và khó thấy"],
+  ["Ngọ", "Mùi", "Hợp Hỏa-Thổ — dương khí đạt đỉnh rồi chuyển dần sang âm, thiên về gom lại và nuôi dưỡng"],
 ];
 
 // 6 cặp Lục Xung (六冲) — đối pha, đối xung 180°
 const LUC_XUNG_PAIRS: Array<[string, string, string]> = [
-  ["Tý", "Ngọ", "Thủy ↔ Hỏa — đối cực âm/dương, ẩn/hiện"],
-  ["Sửu", "Mùi", "Thổ ↔ Thổ — 2 kho đối nhau (Thủy khố ↔ Mộc khố)"],
-  ["Dần", "Thân", "Mộc ↔ Kim — sinh khí ↔ cắt tỉa"],
-  ["Mão", "Dậu", "Mộc ↔ Kim — mềm vs sắc, lụa vs đao"],
-  ["Thìn", "Tuất", "Thổ ↔ Thổ — Thiên La ↔ Địa Võng (lưới đầy nghiệp)"],
-  ["Tỵ", "Hợi", "Hỏa ↔ Thủy — chiến lược ↔ tĩnh sâu"],
+  ["Tý", "Ngọ", "Thủy ↔ Hỏa — đối cực giữa kín và rõ, tĩnh và động"],
+  ["Sửu", "Mùi", "Thổ ↔ Thổ — hai kho đối nhau: kho Thủy và kho Mộc"],
+  ["Dần", "Thân", "Mộc ↔ Kim — sức vươn lên gặp lực cắt gọt, chỉnh sửa"],
+  ["Mão", "Dậu", "Mộc ↔ Kim — mềm gặp sắc, uyển chuyển gặp nguyên tắc"],
+  ["Thìn", "Tuất", "Thổ ↔ Thổ — trục Thiên La, Địa Võng; dễ vướng ràng buộc và trách nhiệm cũ"],
+  ["Tỵ", "Hợi", "Hỏa ↔ Thủy — chủ động kín gặp chiều sâu tĩnh lặng"],
 ];
 
 // 6 cặp Lục Hại (六害) — gây trở ngại tinh tế, không xung
 const LUC_HAI_PAIRS: Array<[string, string, string]> = [
-  ["Tý", "Mùi", "ngầm ngại — nước đêm vs đất ngọt cuối hạ"],
-  ["Sửu", "Ngọ", "ngầm ngại — đất đêm vs lửa đỉnh"],
-  ["Dần", "Tỵ", "ngầm ngại — gỗ mới vs lửa âm (gỗ bị thiêu)"],
-  ["Mão", "Thìn", "ngầm ngại — gỗ mềm vs đất ẩm (kẹt)"],
-  ["Thân", "Hợi", "ngầm ngại — kim chuyển vs nước sâu (ngộp)"],
-  ["Dậu", "Tuất", "ngầm ngại — kim luyện vs đất nóng (méo)"],
+  ["Tý", "Mùi", "ngầm ngại — nước đêm gặp đất cuối hạ, dễ khó hòa nhịp"],
+  ["Sửu", "Ngọ", "ngầm ngại — đất đêm gặp lửa đỉnh, dễ sinh căng thẳng kín"],
+  ["Dần", "Tỵ", "ngầm ngại — Mộc mới gặp Hỏa kín, dễ hao lực trước khi kịp lớn"],
+  ["Mão", "Thìn", "ngầm ngại — Mộc mềm gặp đất ẩm, dễ bị giữ lại hoặc chậm phát"],
+  ["Thân", "Hợi", "ngầm ngại — Kim động gặp nước sâu, dễ mất hướng hoặc khó thoát ra"],
+  ["Dậu", "Tuất", "ngầm ngại — Kim đã luyện gặp đất nóng, dễ biến dạng hoặc lệch chuẩn"],
 ];
 
 export interface BranchRelation {
