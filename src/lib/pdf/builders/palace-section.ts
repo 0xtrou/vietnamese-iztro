@@ -125,7 +125,7 @@ function buildStarsBlock(pack: PalaceKnowledgePack): PdfContent[] {
 
   // Adjective stars — compact muted
   if (pack.stars.adjective.length > 0) {
-    out.push({ text: "Thần sát · sao lẻ · vòng", style: "h3" });
+    out.push({ text: "Thần sát · tạp diệu · vòng sao", style: "h3" });
     const adjParts = pack.stars.adjective
       .map((s) => s.name + (s.brightnessLabel ? ` (${s.brightnessLabel})` : ""))
       .join(" · ");
@@ -193,6 +193,12 @@ function buildPhiHoaBlock(pack: PalaceKnowledgePack): PdfContent[] {
 function buildRelatedBlock(pack: PalaceKnowledgePack): PdfContent[] {
   const out: PdfContent[] = [];
   if (pack.related.length === 0) return out;
+  const roleLabels: Record<string, string> = {
+    self: "Cung đang đọc",
+    opposite: "Đối cung",
+    "trine-3": "Tam hợp thứ nhất",
+    "trine-9": "Tam hợp thứ hai",
+  };
   out.push({ text: "Tam phương tứ chính", style: "h2" });
   pack.related.forEach((r) => {
     const starsLabel =
@@ -208,7 +214,7 @@ function buildRelatedBlock(pack: PalaceKnowledgePack): PdfContent[] {
             .join(" · ");
     out.push({
       text: [
-        { text: `${r.role}: `, bold: true },
+        { text: `${roleLabels[r.role] ?? r.role}: `, bold: true },
         `${r.palaceName} (${r.branch}) — ${starsLabel}`,
       ],
       style: "body",
@@ -222,7 +228,7 @@ function buildLlmBlock(title: string, llmText: string | null): PdfContent[] {
   if (!llmText) {
     return [
       {
-        text: `Chưa có luận giải sâu cho ${title}. Bạn có thể vào màn hình "Luận giải chung" hoặc mở cung trong lá số để tạo + lưu.`,
+        text: `Chưa có luận giải sâu cho ${title}. Mở “Luận giải chung” hoặc vào trực tiếp cung này để lập bản đọc mới.`,
         style: "mutedItalic",
         margin: [0, 8, 0, 4],
       },
@@ -272,7 +278,7 @@ export function buildPalaceSection(
       kvCells("Bản chất", pack.palaceInfo.essence),
       kvCells("Đời thường", pack.palaceInfo.domain),
       kvCells("Tâm lý", pack.palaceInfo.psychological),
-      kvCells("Linh hồn", pack.palaceInfo.spiritual),
+      kvCells("Nghiệp duyên", pack.palaceInfo.spiritual),
     ];
     out.push({
       table: { widths: ["auto", "*"], body: rows },

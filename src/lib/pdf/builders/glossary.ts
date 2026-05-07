@@ -1,5 +1,5 @@
 /**
- * Glossary appendix — 14 chính tinh, Tứ Hóa, Độ sáng, thuật ngữ phái Việt.
+ * Glossary appendix — 14 chính tinh, Tứ Hóa, Độ sáng, thuật ngữ nền.
  * Sources from KnowledgeIndex (built from Supabase dump).
  */
 import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
@@ -133,23 +133,23 @@ export function buildGlossary(index: KnowledgeIndex): PdfContent[] {
     });
   }
 
-  // Thuật ngữ phái Việt — static
-  out.push({ text: "Thuật ngữ phái Việt", style: "h2" });
+  // Thuật ngữ nền — static
+  out.push({ text: "Thuật ngữ nền", style: "h2" });
   const vietRows: PdfTableCell[][] = [
     termRow("Triệt", {
-      text: "Cánh cửa đột ngột đóng lại để mở hướng khác. Phái Việt đọc Triệt thành cặp 2 cung kề (Triệt Lộ + Không Vong).",
+      text: "Cánh cửa đột ngột đóng lại để mở hướng khác. Trong cách đọc của ứng dụng, Triệt được nhìn như một cặp 2 cung kề: Triệt Lộ và Không Vong.",
       style: "body",
     }),
     termRow("Tuần", {
-      text: "Giai đoạn lửng để chiêm nghiệm trước khi định hình. Phái Việt: Tuần ngăn 2 cung kề.",
+      text: "Giai đoạn lửng để chiêm nghiệm trước khi định hình. Trong cách đọc của ứng dụng, Tuần làm chậm khí ở 2 cung kề.",
       style: "body",
     }),
     termRow("Tam phương tứ chính", {
-      text: "Cách cục 4 cung: cung tự + cung đối (cách 6) + 2 cung tam hợp (cách 4 và cách 8). Cát hung của 1 cung phải nhìn cả 4.",
+      text: "Cách cục 4 cung: cung tự, cung đối (cách 6) và 2 cung tam hợp (cách 4 và cách 8). Khí thuận, khí nghịch của một cung cần nhìn đủ cả bốn điểm.",
       style: "body",
     }),
     termRow("Phi hóa", {
-      text: "Bốn Hóa Lộc / Quyền / Khoa / Kỵ xuất phát từ thiên can của một cung, nhập vào các sao tương ứng trong lá số. Tạo dòng chảy năng lượng giữa các cung.",
+      text: "Phi hóa là bốn Hóa Lộc, Quyền, Khoa, Kỵ xuất phát từ thiên can rồi nhập vào sao tương ứng trong lá số, tạo mạch liên hệ giữa các cung.",
       style: "body",
     }),
   ];

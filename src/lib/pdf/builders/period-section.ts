@@ -77,7 +77,7 @@ export function buildPeriodSection(
     if (at) {
       text.push(" Vị trí Bản Mệnh tại đây là ");
       text.push({ text: at.natalName, bold: true });
-      text.push(" — trong giai đoạn này khoác vai Mệnh.");
+      text.push(" — trong giai đoạn này được đọc như trọng tâm Mệnh.");
     }
     out.push({ text, style: "body", margin: [0, 0, 0, 8] });
   }
@@ -102,7 +102,7 @@ export function buildPeriodSection(
 
   // 4 Hóa flying
   if (pack.flyingMutagens.length > 0) {
-    out.push({ text: "Bốn Hóa phi tinh giai đoạn", style: "h2" });
+    out.push({ text: "Tứ Hóa phi tinh của giai đoạn", style: "h2" });
     out.push({
       ul: pack.flyingMutagens.map((m) => {
         const parts: PdfContent[] = [
@@ -135,7 +135,7 @@ export function buildPeriodSection(
     out.push(...buildMarkdownContent(llmText));
   } else {
     out.push({
-      text: `Chưa có luận giải sâu cho ${title}. Bạn có thể vào màn hình lá số, chọn giai đoạn này và bấm "Luận giải" để tạo + lưu.`,
+      text: `Chưa có luận giải sâu cho ${title}. Chọn giai đoạn này trên lá số rồi bấm “Luận giải” để lập bản đọc mới.`,
       style: "mutedItalic",
       margin: [0, 8, 0, 4],
     });

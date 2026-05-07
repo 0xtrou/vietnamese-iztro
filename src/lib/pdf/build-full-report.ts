@@ -402,7 +402,7 @@ export async function buildFullReportDocDefinition(
   } else {
     content.push({
       text:
-        'Chưa có luận giải sâu cho Khung lá số. Bạn có thể vào màn hình "Luận giải chung" → bấm "Luận giải khung" để tạo + lưu.',
+        'Chưa có luận giải sâu cho Khung lá số. Bạn có thể vào màn hình “Luận giải chung” → bấm “Luận giải khung” để lập và lưu bản đọc.',
       style: "mutedItalic",
       margin: [0, 6, 0, 0],
     });
@@ -490,7 +490,7 @@ function buildDocShell(
 
   return {
     info: {
-      title: `Tử Vi — ${docName} — ${titleSuffix}`,
+      title: `Tử Vi Đẩu Số — ${docName} — ${titleSuffix}`,
       author: "tuvi.solo.engineer",
       subject: subjectText,
     },
@@ -504,7 +504,7 @@ function buildDocShell(
     header: (currentPage: number) => {
       if (currentPage <= 1) return { text: "" };
       return {
-        text: `Tử Vi · ${docName}`,
+        text: `Tử Vi Đẩu Số · ${docName}`,
         alignment: "center",
         style: "footer",
         margin: [40, 24, 40, 0],

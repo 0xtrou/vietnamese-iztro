@@ -56,8 +56,8 @@ export function buildChartFrame(
 
   if (center) {
     const thanValue = center.thanCuMenh
-      ? "Cư Mệnh — bản thể và hành trình đồng quy"
-      : `Cư cung ${center.thanPalaceName ?? "?"} (chi ${center.bodyBranch}) — bản thể và hành trình tách hai vùng`;
+      ? "Cư Mệnh — trọng tâm hành động trùng với Cung Mệnh"
+      : `Cư cung ${center.thanPalaceName ?? "?"} (chi ${center.bodyBranch}) — trọng tâm hành động đặt ở một vùng khác Cung Mệnh`;
     const centerRows: PdfTableCell[][] = [
       kvRow("Năm Hoa Giáp", center.hoaGiapYear),
       kvRow(
@@ -68,8 +68,8 @@ export function buildChartFrame(
       kvRow("Cục", center.cuc),
       kvRow("Quan hệ Mệnh-Cục", center.menhCucRelation),
       kvRow("Vị trí Thân", thanValue),
-      kvRow("Mệnh chủ", `${center.menhChu} — định khí gốc của linh hồn`),
-      kvRow("Thân chủ", `${center.thanChu} — định khí của thân`),
+      kvRow("Mệnh chủ", `${center.menhChu} — sao chủ khí của Cung Mệnh`),
+      kvRow("Thân chủ", `${center.thanChu} — sao chủ khí của vị trí Thân`),
     ];
     out.push(
       { text: "Cấu trúc", style: "h2" },

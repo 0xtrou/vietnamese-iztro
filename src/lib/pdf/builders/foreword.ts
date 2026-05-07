@@ -9,24 +9,24 @@ export function buildForeword(): PdfContent[] {
     { text: "Lời mở", style: "h1", pageBreak: "before" },
     {
       text: [
-        "Lá số Tử Vi Đẩu Số trong báo cáo này được trình bày như ",
+        "Báo cáo này đọc lá số Tử Vi Đẩu Số như ",
         { text: "gợi ý quan sát", bold: true },
-        ", không phải lời tiên đoán. Mỗi sao, mỗi cung, mỗi phi hóa là một lát cắt của cách cục năng lượng bản mệnh — lát cắt nào cũng có chiều cát, chiều khảo, chiều phát, chiều nén.",
+        ", không phải lời tiên đoán. Mỗi cung, sao và phi hóa chỉ là một góc nhìn về khuynh hướng sống: chỗ thuận, chỗ vướng, chỗ nên nuôi dưỡng và chỗ cần tiết chế.",
       ],
       style: "body",
       margin: [0, 0, 0, 8],
     },
     {
       text: [
-        "Báo cáo cố tình giữ ngôn ngữ ",
+        "Báo cáo cố ý dùng ngôn ngữ ",
         { text: "quan sát", italics: true },
         " thay vì ",
         { text: "phán quyết", italics: true },
-        ". Khi sách phú dùng chữ ",
-        { text: "đại quý", italics: true },
+        ". Những chữ như ",
+        { text: "thuận", italics: true },
         ", ",
-        { text: "đại hung", italics: true },
-        " — đây là dấu chỉ chiều mạnh của cách cục, không phải nhãn số phận. Đọc một bản mệnh là đọc bản đồ tiềm năng + khảo nghiệm: đất nào thuận dòng, đất nào nén lại; chiều nào cần nuôi, chiều nào cần buông.",
+        { text: "nặng", italics: true },
+        " chỉ nói về độ nổi bật của một khuynh hướng, không phải nhãn số phận. Đọc lá số là nhìn lại thế mạnh, điểm dễ mắc kẹt và lựa chọn có thể thay đổi.",
       ],
       style: "body",
       margin: [0, 0, 0, 8],
@@ -52,7 +52,7 @@ export function buildForeword(): PdfContent[] {
         {
           text: [
             { text: "Bốn khía cạnh tổng hợp", bold: true },
-            " — Linh hồn, Xã hội, Sự nghiệp - Gia đình, Di sản",
+            " — Nội tâm, Xã hội, Sự nghiệp - Gia đình, Di sản",
           ],
         },
         {
@@ -72,7 +72,7 @@ export function buildForeword(): PdfContent[] {
       margin: [0, 0, 0, 10],
     },
     {
-      text: "Đọc chậm. Mỗi cung là một lớp học. Mỗi phi hóa là một dòng chảy.",
+      text: "Đọc chậm. Mỗi cung là một câu hỏi; mỗi phi hóa là một hướng cần quan sát.",
       style: "mutedItalic",
       margin: [0, 4, 0, 0],
     },
