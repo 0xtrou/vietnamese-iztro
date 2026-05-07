@@ -22,12 +22,12 @@ export const LAYER_LABELS_BY_FRAME: Record<Frame, Record<Layer, string>> = {
   lesson: {
     truyenthong: "Truyền thống",
     tamly: "Bài học tâm lý",
-    tamlinh: "Bài học linh hồn",
+    tamlinh: "Bài học nghiệp duyên",
   },
   nature: {
     truyenthong: "Truyền thống",
     tamly: "Cấu trúc tâm lý",
-    tamlinh: "Thiết kế linh hồn",
+    tamlinh: "Cấu trúc tinh thần",
   },
 };
 

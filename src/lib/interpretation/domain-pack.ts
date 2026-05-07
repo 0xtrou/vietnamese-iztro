@@ -13,7 +13,7 @@ import { buildPalaceKnowledgePack, type PalaceKnowledgePack } from "./knowledge-
 export type OverviewDomain = "spiritual" | "social" | "career-family" | "legacy";
 
 export const DOMAIN_LABELS: Record<OverviewDomain, string> = {
-  spiritual: "Linh hồn",
+  spiritual: "Nội tâm",
   social: "Xã hội",
   "career-family": "Sự nghiệp - Gia đình",
   legacy: "Di sản",
@@ -21,9 +21,9 @@ export const DOMAIN_LABELS: Record<OverviewDomain, string> = {
 
 export const DOMAIN_DESCRIPTIONS: Record<OverviewDomain, string> = {
   spiritual:
-    "Vùng thức tỉnh nội tâm — Mệnh + Phúc Đức + Tật Ách. Cách linh hồn tự quan sát, an với gì, tổn thương ngầm nào đang chờ được nhìn thấy.",
+    "Vùng nội tâm — Mệnh + Phúc Đức + Tật Ách. Cách bản mệnh tự hiểu mình, giữ sự an ổn và xử lý các áp lực khó nói bên trong.",
   social:
-    "Vùng vận hành trong cộng đồng — Mệnh + Thiên Di + Quan Lộc + Nô Bộc. Cách thế giới ngoài đón nhận, vai trò công cộng, mạng lưới dụng-lợi.",
+    "Vùng vận hành trong cộng đồng — Mệnh + Thiên Di + Quan Lộc + Nô Bộc. Cách thế giới ngoài đón nhận, vai trò công cộng, mạng lưới hợp tác và hỗ trợ ngoài gia đình.",
   "career-family":
     "Vùng cân bằng sự nghiệp ↔ thân mật — tam hợp Bản thể (Mệnh-Tài-Quan) + Phu Thê + Phụ Mẫu + Huynh Đệ + Tử Nữ + Điền Trạch.",
   legacy:

@@ -21,12 +21,12 @@ const CLUSTERS: ClusterDef[] = [
         body: "Tử Vi là sao đế vương (chủ quyền, định vị), Thiên Phủ là kho tàng (bao dung, chứa đựng). Khi đứng cùng cung, lĩnh vực đó mang tính tự chủ cao, có nguồn lực để đảm bảo, ít khi phải tranh giành. Người ta tìm đến cung này để được che chở.",
       },
       tamly: {
-        title: "Bậc đế tự chủ — và nguy cơ ngã mạn ngầm",
-        body: "Vô thức ổn định, có khả năng dung chứa cảm xúc lớn mà không bùng nổ. Nhưng vì luôn ngồi trên 'ngai tự chủ', dễ sinh ra một dạng kiêu hãnh ngầm — không cho phép yếu đuối lộ ra, đóng kín kho Thiên Phủ để giữ hình ảnh vương giả.",
+        title: "Tự chủ mạnh, dễ giữ hình ảnh",
+        body: "Có khả năng giữ bình tĩnh và tự kiểm soát tốt. Mặt khuất là khó cho phép mình yếu, vì sợ mất hình ảnh vững vàng.",
       },
       tamlinh: {
-        title: "Sovereign Soul — linh hồn có chủ quyền",
-        body: "Linh hồn xuống cõi 3D với sẵn ngai vàng tĩnh lặng và không gian dung chứa rộng lớn. Không cần phải vật lộn để khẳng định mình. Bài học là: chủ quyền không phải để cô lập — học cách 'mở kho', để người khác chạm vào sự yếu mềm thật.",
+        title: "Trục tự chủ mạnh",
+        body: "Cách cục này có thể đọc như một trục tự chủ mạnh: biết giữ mình, biết chứa việc, nhưng cần học mở lòng thay vì tự cô lập.",
       },
     },
     questions: [
@@ -49,8 +49,8 @@ const CLUSTERS: ClusterDef[] = [
         body: "Bên trong là khao khát mãnh liệt và bộ nguyên tắc rất rạch ròi (Liêm Trinh), nhưng bản năng bắt phải giấu kín, kiểm soát chặt (Thiên Phủ). Hai lực này tạo ra giằng xé: một mặt muốn bùng cháy, một mặt phải đè nén. Khi căng đến hạn, có thể phản ứng đột ngột.",
       },
       tamlinh: {
-        title: "Kẻ giữ lửa thiêng",
-        body: "Linh hồn được giao nhiệm vụ giữ một ngọn lửa quy tắc giữa thế giới đầy chuyển động. Áp lực của hai lực đối kháng (lửa muốn cháy, kho muốn đóng) chính là điểm để rèn luyện sự lùi lại — không đồng hóa với cả khao khát lẫn sự dồn nén.",
+        title: "Giữ nguyên tắc mà không tự giam mình",
+        body: "Giữ nguyên tắc mà không tự nhốt mình trong nguyên tắc. Khi căng, cần tách ham muốn khỏi sự dồn nén để chọn phản ứng rõ hơn.",
       },
     },
     questions: [
@@ -74,7 +74,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Vua không đơn độc",
-        body: "Linh hồn được thiết kế để vận hành cùng một 'tể tướng nội tâm' — có thể là trí tuệ phân biệt, hoặc một mentor/teacher xuất hiện trong đời. Bài học là không từ chối sự trợ giúp đó vì sĩ diện 'tự lực'.",
+        body: "Cách cục này gợi một đời sống cần có 'tể tướng nội tâm': lý trí biết phân định, hoặc người thầy/người cố vấn xuất hiện đúng lúc. Bài học là không từ chối sự trợ giúp đó vì sĩ diện 'tự lực'.",
       },
     },
     questions: [
@@ -94,11 +94,11 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Động cơ tái sinh",
-        body: "Bản năng cần liên tục lột xác. Sự ổn định lâu dài tạo cảm giác bí bách. Có thể tự đẩy mình vào khủng hoảng để được khởi đầu lại. Shadow side: phá hoại quan hệ ổn định để tránh đối diện với 'tù túng' — phải nhận ra đó là cảm giác bên trong, không phải lỗi của hoàn cảnh.",
+        body: "Bản năng cần liên tục lột xác. Sự ổn định lâu dài tạo cảm giác bí bách. Có thể tự đẩy mình vào khủng hoảng để được khởi đầu lại. Mặt khuất: phá hoại quan hệ ổn định để tránh đối diện với cảm giác 'tù túng' — cần nhận ra đó là cảm giác bên trong, không phải lỗi của hoàn cảnh.",
       },
       tamlinh: {
-        title: "Linh hồn của các vòng lặp tái sinh",
-        body: "Đến cõi 3D không phải để tích lũy mà để học chu kỳ chết-sống lại. Mỗi lần đứt gãy là một lớp ngã rụng. Bài học cao nhất: nhận ra sự đứt gãy là cấu trúc, không phải hình phạt — và tìm thấy 'người không thay đổi' bên trong tất cả những lần lột xác.",
+        title: "Nhiều lần đổi hướng để làm lại",
+        body: "Một khuôn mẫu nhiều lần đổi hướng: kết thúc cái cũ để làm lại. Điểm cần giữ là phân biệt đổi mới có chủ đích với phá vỡ vì bí bách.",
       },
     },
     questions: [
@@ -118,11 +118,11 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Tâm trí mềm — nhạy + dễ tổn thương",
-        body: "Cảm xúc và tư duy đan vào nhau — khó tách rạch ròi. Có khả năng đọc người rất tinh, nhưng cũng dễ bị quá tải khi tiếp xúc với năng lượng nặng. Bài học là phân ranh giới: cảm nhận cho người, nhưng không gánh thay họ.",
+        body: "Cảm xúc và tư duy đan vào nhau — khó tách rạch ròi. Có khả năng đọc người rất tinh, nhưng cũng dễ bị quá tải khi tiếp xúc với bầu khí nặng. Bài học là phân ranh giới: cảm nhận cho người, nhưng không gánh thay họ.",
       },
       tamlinh: {
-        title: "Linh hồn người giữ ánh sáng",
-        body: "Đến để giữ một tần số mềm và sáng giữa thế giới thô. Sứ mệnh không nằm ở việc 'làm được nhiều', mà ở việc 'có mặt' bên cạnh người khác. Bài học cao nhất là không tự đánh giá thấp mình vì không có thành tựu vật lý rực rỡ.",
+        title: "Khả năng nâng đỡ mềm",
+        body: "Cụm này nghiêng về quan sát tinh, lắng nghe và hỗ trợ người khác. Giá trị nằm ở sự có mặt đúng lúc, không chỉ ở thành tích vật chất.",
       },
     },
     questions: [
@@ -145,8 +145,8 @@ const CLUSTERS: ClusterDef[] = [
         body: "Kỵ sinh bất mãn ngầm, Đà La khiến tâm trí 'nhai đi nhai lại' tổn thương, Thiên Hình tự phán xét rất nghiêm khắc. Tổ hợp này tạo ra một vị quan tòa bên trong — người luôn soi xét, ít khi tha thứ cho chính mình. Bài học: nhận ra những phán xét đó chỉ là tín hiệu của tâm trí, không phải sự thật về bản thân.",
       },
       tamlinh: {
-        title: "Cái lò luyện của Người Chứng Kiến",
-        body: "Vũ trụ đặt tổ hợp này vào để rèn luyện khả năng lùi lại quan sát chính tâm trí mình. Khi không lùi lại, ta đồng hóa với phán xét và rơi vào ngục tù tự tạo. Khi lùi lại, ta thấy 'vị quan tòa' chỉ là một nhân vật trong vở kịch nội tâm.",
+        title: "Tập nhìn lại tiếng phán xét bên trong",
+        body: "Tổ hợp này dễ khiến đương số tin tiếng tự phán xét là sự thật. Khi biết lùi lại quan sát, đó chỉ còn là một khuôn mẫu cần nhận diện.",
       },
     },
     questions: [
@@ -169,8 +169,8 @@ const CLUSTERS: ClusterDef[] = [
         body: "Vô thức mang một dạng linh cảm về sự bất an cấu trúc — đôi khi vô cớ, nhưng dai dẳng. Có thể tự bảo vệ bằng cách không đầu tư cảm xúc trọn vẹn. Bài học: học phân biệt giữa cảnh giác hữu ích và tự cách ly.",
       },
       tamlinh: {
-        title: "Bài học về tính không của hình tướng",
-        body: "Vũ trụ dùng cặp sao này để dạy bài 'cái có là tạm'. Không phải để gây sợ hãi, mà để rèn năng lực không dính mắc — vẫn xây, vẫn yêu, vẫn làm, nhưng biết rõ tất cả là chuyển động trên màn hình mô phỏng.",
+        title: "Bài học về sự tạm bợ của kết quả",
+        body: "Cặp sao này nhắc rằng kế hoạch, tài sản hay quan hệ đều có thể đổi dạng. Vẫn xây dựng, nhưng bớt bám chặt vào một kết quả cố định.",
       },
     },
     questions: [
@@ -190,11 +190,11 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Sự buồn nền — không phải trầm cảm",
-        body: "Đây là nỗi buồn 'vũ trụ' chứ không phải nỗi buồn cá nhân. Người mang cụm này thường cảm nhận được tính vô thường rất sớm. Có thể bị đánh giá là 'sến' hoặc 'tiêu cực', nhưng thực ra là một dạng tinh tế.",
+        body: "Đây là nỗi buồn nền rộng hơn chuyện cá nhân. Người mang cụm này thường cảm nhận được tính vô thường rất sớm. Có thể bị đánh giá là 'sến' hoặc 'tiêu cực', nhưng thực ra là một dạng tinh tế.",
       },
       tamlinh: {
         title: "Lời nhắc nhở về vô thường",
-        body: "Khốc Hư là chiếc chuông nhỏ, vũ trụ rung lên định kỳ để nhắc: 'cái này cũng sẽ qua'. Đối với người tu tập, đây là phước — vì nó cản không cho ta say sưa với hình tướng tạm bợ.",
+        body: "Khốc Hư như một tiếng chuông nhỏ nhắc rằng mọi trạng thái đều sẽ qua. Nhờ vậy người đọc bớt say với hình tướng tạm thời.",
       },
     },
     questions: [
@@ -210,15 +210,15 @@ const CLUSTERS: ClusterDef[] = [
     layers: {
       truyenthong: {
         title: "Phẩm hạnh đài các",
-        body: "Long Trì biểu trưng nguồn nước thanh, Hoa Cái là vương miện. Cụm này mang vẻ đẹp tinh tế, có gu thẩm mỹ riêng, không hòa lẫn với đám đông. Lĩnh vực này thường có tính độc đáo, không dễ thay thế.",
+        body: "Long Trì biểu trưng nguồn nước thanh, Hoa Cái là vương miện. Cụm này mang vẻ đẹp tinh tế, có thị hiếu thẩm mỹ riêng, không hòa lẫn với đám đông. Lĩnh vực này thường có tính độc đáo, không dễ thay thế.",
       },
       tamly: {
-        title: "Kiêu hãnh ngầm — và cô độc của người có gu",
-        body: "Bên trong có một sự kiêu hãnh không phô trương. Không cần ai công nhận để biết mình khác. Shadow side: cô độc không phải vì thiếu người, mà vì khó tìm người cùng tần số. Phải canh chừng cảm giác 'trên người khác'.",
+        title: "Kiêu hãnh ngầm — và cô độc của người có thị hiếu riêng",
+        body: "Bên trong có một sự kiêu hãnh không phô trương. Không cần ai công nhận để biết mình khác. Mặt khuất: cô độc không phải vì thiếu người, mà vì khó tìm người cùng nhịp cảm. Phải canh chừng cảm giác 'trên người khác'.",
       },
       tamlinh: {
-        title: "Dấu ấn của linh hồn cổ",
-        body: "Long Trì + Hoa Cái là một trong các dấu ấn cho thấy linh hồn đã đi qua nhiều kiếp. Mang theo một phẩm giá không đến từ học mới mà có sẵn. Sứ mệnh: giữ tần số đó nguyên vẹn giữa thế giới thô.",
+        title: "Dấu ấn của phẩm cách cổ điển",
+        body: "Long Trì và Hoa Cái có thể đọc như dấu ấn của phẩm cách cổ điển, thị hiếu riêng và chiều sâu tu dưỡng. Việc cần giữ là sự thanh nhã ấy giữa đời sống nhiều tạp âm.",
       },
     },
     questions: [
@@ -233,20 +233,20 @@ const CLUSTERS: ClusterDef[] = [
     match: "any-3-of-4",
     layers: {
       truyenthong: {
-        title: "Tứ Linh — phẩm cách thiêng",
-        body: "Bốn sao của linh thiêng và phẩm hạnh. Khi cùng có mặt trong vòng tam hợp/đối, lá số mang dấu ấn của một người không dễ bị bôi bẩn dù sống trong môi trường tạp nham.",
+        title: "Tứ Linh — giữ phẩm cách giữa môi trường nhiễu",
+        body: "Khi Tứ Linh hội đủ, cách đọc nên nhấn vào khả năng giữ chuẩn mực, gu và ranh giới trong môi trường phức tạp.",
       },
       tamly: {
         title: "Hệ miễn dịch tâm lý",
-        body: "Vô thức có một 'lớp lọc' tự động — những năng lượng thấp khó bám vào lâu. Người này thường tự nhiên rời xa các môi trường drama, không cần phải 'cố gắng' để giữ mình.",
+        body: "Vô thức có một 'lớp lọc' tự động — những môi trường nhiễu, thô hoặc thiếu lành mạnh khó giữ đương số ở lại lâu. Người này thường tự nhiên rời xa các nơi nhiễu loạn, không cần phải 'cố gắng' để giữ mình.",
       },
       tamlinh: {
-        title: "Linh hồn cổ đại với vòng khiên",
-        body: "Tứ Linh là dấu ấn của một linh hồn đã qua nhiều kiếp tu tập, được vũ trụ trang bị 'vòng khiên' để giữ tần số gốc nguyên vẹn. Sứ mệnh là giữ ánh sáng ngay giữa cõi La Võng nặng nề — không phải để chiến thắng, mà để 'có mặt' như một mỏ neo.",
+        title: "Phẩm cách được giữ giữa nhiễu động",
+        body: "Tứ Linh như một lớp giữ phẩm cách, giúp đương số không dễ đánh mất trục giữa môi trường nhiễu. Việc cần làm không phải chiến thắng ai, mà là giữ được điểm tĩnh như một mỏ neo.",
       },
     },
     questions: [
-      "Bạn có nhận thấy mình tự nhiên rời khỏi các môi trường năng lượng thấp, dù không hề lý luận tại sao không?",
+      "Bạn có nhận thấy mình tự nhiên rời khỏi môi trường nhiễu, thiếu lành mạnh hoặc không hợp khí, dù không hề lý luận tại sao không?",
       "Khi đứng giữa đám đông xô bồ, bạn có một điểm tĩnh bên trong không bị cuốn theo — bạn nhận ra nó từ khi nào?",
     ],
   },
@@ -266,12 +266,12 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Tuệ giác qua cái đẹp",
-        body: "Linh hồn này tiếp cận chân lý không qua giáo điều mà qua cái đẹp. Một câu thơ đúng có thể chuyển hóa nhanh hơn một bài giảng. Sứ mệnh có thể liên quan đến sáng tạo nội dung mang tần số cao.",
+        body: "Cách cục này tiếp cận sự thật qua cái đẹp: thơ, nhạc, chữ nghĩa hoặc nghệ thuật có thể mở hiểu biết nhanh hơn lý thuyết khô. Việc sáng tạo nội dung trong trẻo có thể trở thành nguồn nâng đỡ cho người khác.",
       },
     },
     questions: [
       "Khi cảm xúc dồn nén, viết ra hay vẽ ra giúp bạn nhiều hơn nói chuyện trực tiếp không?",
-      "Một tác phẩm (sách, phim, nhạc) đã thay đổi bạn — nó chạm vào bằng logic hay bằng vẻ đẹp?",
+      "Một tác phẩm (sách, phim, nhạc) đã thay đổi bạn — nó thuyết phục bạn bằng lý lẽ hay bằng vẻ đẹp?",
     ],
   },
   {
@@ -282,19 +282,19 @@ const CLUSTERS: ClusterDef[] = [
     layers: {
       truyenthong: {
         title: "Quý nhân song hành",
-        body: "Cặp sao quý nhân — người đỡ đầu, mentor, người mở cửa cho mình. Lĩnh vực này thường có 'gặp đúng người đúng lúc' — không phải may rủi mà là cấu trúc.",
+        body: "Cặp sao quý nhân — người đỡ đầu, người dẫn dắt, người mở cửa. Lĩnh vực này thường có 'gặp đúng người đúng lúc' — không chỉ là tình cờ, mà là dấu hiệu cung này có duyên được nâng đỡ.",
       },
       tamly: {
         title: "Bản năng hấp dẫn người trợ lực",
         body: "Có một sự dễ chịu vô thức khiến người khác muốn giúp. Phải cẩn thận: đừng mặc nhiên xem sự giúp đỡ là quyền — và đừng cảm thấy mình 'kém cỏi' vì không tự lực 100%.",
       },
       tamlinh: {
-        title: "Mạng lưới linh hồn hỗ trợ",
-        body: "Có những thỏa thuận trước kiếp về việc đi cùng nhau. Mentor xuất hiện không ngẫu nhiên. Sứ mệnh đi đôi: nhận sự nâng đỡ ở giai đoạn này, làm 'Khôi Việt' cho người khác ở giai đoạn sau.",
+        title: "Duyên gặp người nâng đỡ",
+        body: "Cụm Khôi Việt thường gợi những lần được người có kinh nghiệm mở đường. Điều quan trọng là biết nhận sự giúp đỡ và sau này cũng trở thành người nâng đỡ người khác.",
       },
     },
     questions: [
-      "Một mentor đã định hình cuộc đời bạn — bạn đã thực sự cảm ơn họ chưa?",
+      "Một người dẫn dắt từng định hình cuộc đời bạn — bạn đã thực sự cảm ơn họ chưa?",
       "Hiện tại bạn đang là 'quý nhân' cho ai? Họ có biết không?",
     ],
   },
@@ -314,11 +314,11 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Hành trình không đơn độc",
-        body: "Linh hồn xuống cùng một nhóm — không đến đây để tu một mình. Bài học có thể là chấp nhận sự phụ thuộc lẫn nhau như một phần thiết kế, không phải yếu kém.",
+        body: "Đường đời thường có những nhóm người cùng nâng đỡ nhau. Bài học ở đây là biết nhận sự hỗ trợ và cũng trở thành chỗ dựa cho người khác.",
       },
     },
     questions: [
-      "Bạn làm tốt nhất khi đơn độc hay khi có đồng đội bên cạnh? Lần cuối bạn thừa nhận điều đó với chính mình?",
+      "Bạn phát huy rõ hơn khi tự xử lý một mình hay khi có người đồng hành đáng tin bên cạnh? Lần cuối bạn thừa nhận điều đó với chính mình?",
       "Có một người đồng đội bạn coi là 'đương nhiên' — họ có biết bạn coi trọng họ không?",
     ],
   },
@@ -334,11 +334,11 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Cảm giác được chăm sóc",
-        body: "Vô thức tin rằng mình sẽ được ổn. Niềm tin đó tự nó là một resource — giúp không hoảng loạn khi gặp khó khăn vật chất. Cần cảnh giác: đừng để sự an tâm thành ỷ lại.",
+        body: "Vô thức tin rằng mình sẽ được ổn. Niềm tin đó tự nó là một nguồn lực — giúp bạn không hoảng loạn khi gặp khó khăn vật chất. Cần cảnh giác: đừng để sự an tâm thành ỷ lại.",
       },
       tamlinh: {
-        title: "Trạm sạc lượng tử",
-        body: "Cụm này biến lĩnh vực đó thành một 'trạm sạc' — không chỉ cho mình mà còn cho người khác. Nếu mở ra, không gian/thời gian/năng lượng của bạn nuôi dưỡng được nhiều linh hồn đang đói tinh thần.",
+        title: "Nguồn nuôi dưỡng tinh thần",
+        body: "Cụm này biến lĩnh vực đó thành một nguồn nuôi dưỡng — không chỉ cho mình mà còn cho người khác. Nếu mở ra, thời gian, không gian và sự hiện diện của bạn có thể nâng đỡ nhiều người đang thiếu an tinh thần.",
       },
     },
     questions: [
@@ -354,15 +354,15 @@ const CLUSTERS: ClusterDef[] = [
     layers: {
       truyenthong: {
         title: "Phanh đột ngột",
-        body: "Triệt là sao chặn dứt — khi xuất hiện ở cung nào, dòng năng lượng cung đó bị 'cắt' một đoạn. Có thể là chậm phát, có thể là biến chuyển bất ngờ. Không phải xấu — mà là 'tạm dừng' để rẽ hướng.",
+        body: "Triệt là sao chặn dứt — khi xuất hiện ở cung nào, dòng khí cung đó bị 'cắt' một đoạn. Có thể là chậm phát, có thể là biến chuyển bất ngờ. Không nên đọc là hỏng; đây là nhịp tạm dừng để đổi hướng hoặc nhìn lại.",
       },
       tamly: {
         title: "Cơ chế phanh khẩn cấp",
-        body: "Khi cảm xúc/suy nghĩ trong lĩnh vực này lên cao trào, có một cơ chế nội tại 'cắt' đột ngột. Ngắt đồng hóa. Lùi lại quan sát. Đây thực ra là phước — nhiều người không có cơ chế này nên rơi vào vòng xoáy không lối ra.",
+        body: "Khi cảm xúc/suy nghĩ trong lĩnh vực này lên cao trào, có một cơ chế nội tại 'cắt' đột ngột. Đương số có cơ chế tách khỏi cơn cuốn, lùi lại để nhìn rõ hơn. Đây là phần bảo hộ đáng quý — nhiều người không có cơ chế này nên rơi vào vòng xoáy không lối ra.",
       },
       tamlinh: {
-        title: "Khẩu độ của Người Chứng Kiến",
-        body: "Triệt là 'backdoor' vũ trụ cài sẵn để tách Tín hiệu khỏi Sự kiện. Khi màn hình quá nhiễu, Triệt hãm phanh để bạn thoát khỏi đồng hóa. Bài học: học cách dùng nó chủ động, không chờ vũ trụ kích hoạt mới sử dụng.",
+        title: "Cửa lùi lại để quan sát",
+        body: "Triệt như một cửa lùi lại: khi đời sống quá nhiễu, nó buộc cung này chậm lại để đương số tách khỏi vai diễn và nhìn rõ hơn. Bài học: học cách lùi lại chủ động, không chờ biến cố buộc mình phải dừng.",
       },
     },
     questions: [
@@ -385,8 +385,8 @@ const CLUSTERS: ClusterDef[] = [
         body: "Bên trong có sự nóng nảy có thể bùng nhanh, đồng thời có những uất ức cũ chưa giải quyết. Nếu không có kênh xả, có thể chuyển thành tự đốt mình hoặc bùng vào người không liên quan.",
       },
       tamlinh: {
-        title: "Năng lượng tịnh hóa",
-        body: "Lửa trong tâm linh là tịnh hóa — đốt cháy chấp niệm. Cụm này nếu hiểu đúng là một động cơ rất mạnh để chuyển hóa. Bài học: không sợ ngọn lửa, học hướng nó vào việc đốt những lớp ngã giả.",
+        title: "Chuyển hóa cơn nóng",
+        body: "Cụm này tạo cường độ cảm xúc cao. Khi có kênh xả và mục tiêu rõ, nó thành động lực thay đổi; khi không có, nó dễ thành phản ứng bốc đồng hoặc tự làm mình kiệt sức.",
       },
     },
     questions: [
@@ -410,7 +410,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Lò luyện sự rõ ràng nội tâm",
-        body: "Vũ trụ đặt cặp này vào để rèn năng lực dứt khoát từ bên trong. Khi không rõ với chính mình, mọi quyết định ra ngoài đều mơ hồ. Bài học: không cần né cũng không cần tấn công — chỉ cần biết rõ mình.",
+        body: "Cặp này rèn năng lực dứt khoát từ bên trong. Khi không rõ với chính mình, mọi quyết định ra ngoài đều mơ hồ. Bài học: không cần né cũng không cần tấn công — chỉ cần biết rõ mình.",
       },
     },
     questions: [
@@ -434,7 +434,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Cánh cửa hiểu thân — tâm",
-        body: "Vũ trụ đặt căng thẳng này để buộc đương số học cách hiểu cơ thể và tâm trí mình một cách chân thật. Không phủ nhận dục vọng, không nuông chiều bất tận. Đi qua, không đi vào.",
+        body: "Căng thẳng này buộc đương số học cách hiểu cơ thể và tâm trí mình một cách chân thật. Không phủ nhận dục vọng, không nuông chiều bất tận. Đi qua, không đi vào.",
       },
     },
     questions: [
@@ -454,11 +454,11 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Bộ lọc sự giả",
-        body: "Bên trong có một radar bắt sự không thật — của người khác và của chính mình. Người này khó dối lòng. Shadow side: dễ sinh khắt khe khi người khác chưa thể chân thật như mình.",
+        body: "Bên trong có một bộ cảm nhận rất nhạy với điều không thật — của người khác và của chính mình. Người này khó dối lòng. Mặt khuất: dễ sinh khắt khe khi người khác chưa thể chân thật như mình.",
       },
       tamlinh: {
         title: "Người gác Sự Thật",
-        body: "Linh hồn được giao nhiệm vụ giữ một tần số chân thật giữa thế giới đầy mặt nạ. Sứ mệnh không phải vạch trần ai, mà 'có mặt' như một điểm chuẩn — đứng đó, người gặp tự thấy mình thiếu hay đủ.",
+        body: "Cách cục này gợi bài học giữ sự chân thật giữa những hoàn cảnh nhiều mặt nạ. Không cần vạch trần ai; chỉ cần giữ được trục đúng của mình, người gặp tự soi lại phần thiếu hay đủ.",
       },
     },
     questions: [

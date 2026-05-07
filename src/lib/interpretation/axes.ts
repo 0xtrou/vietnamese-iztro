@@ -23,8 +23,8 @@ const AXES: AxisDef[] = [
         body: "Khi ở nhà, các vai trò xã hội che một phần con người thật. Đi xa lột bỏ những lớp đó — bạn thấy mình ngoài cấu trúc cũ. Mâu thuẫn giữa Mệnh và Thiên Di chính là khoảng cách giữa con người bạn nghĩ mình là, và con người xuất hiện khi không ai biết bạn.",
       },
       tamlinh: {
-        title: "Tín hiệu di chuyển qua các Màn hình",
-        body: "Bản thể không thay đổi. Nhưng tín hiệu đi qua các bối cảnh khác nhau, bóng đổ xuống mỗi nơi một dạng. Nhận ra điểm bất biến đằng sau các vai diễn là cốt lõi của việc tu tập tự chứng.",
+        title: "Bản thể đi qua nhiều bối cảnh",
+        body: "Bối cảnh thay đổi làm lộ ra các phiên bản khác nhau của mình. Điểm cần quan sát là phần nào vẫn nhất quán dù vai trò và môi trường thay đổi.",
       },
     },
     questions: [
@@ -39,15 +39,15 @@ const AXES: AxisDef[] = [
     layers: {
       truyenthong: {
         title: "Cha mẹ ↔ Sức khỏe",
-        body: "Cách cha mẹ đối xử (Phụ Mẫu) ảnh hưởng trực tiếp đến cơ thể và sức khỏe (Tật Ách). Stress di truyền không chỉ qua gen mà qua khuôn mẫu phản ứng. Bệnh tật cơ thể nhiều khi là tiếng nói của sang chấn không kịp xử lý.",
+        body: "Cách cha mẹ đối xử (Phụ Mẫu) ảnh hưởng trực tiếp đến cơ thể và sức khỏe (Tật Ách). Áp lực truyền đời không chỉ đi qua dòng máu mà còn qua khuôn mẫu phản ứng. Bệnh tật cơ thể nhiều khi là tiếng nói của sang chấn không kịp xử lý.",
       },
       tamly: {
-        title: "Input từ người lớn → Output trong vô thức",
-        body: "Phụ Mẫu là dữ liệu đầu vào — niềm tin, kỳ vọng, tổn thương được truyền lại. Tật Ách là phản ứng vô thức — cơ thể và bản năng phản hồi như thế nào với dữ liệu đó. Trục này là đường ống nhân quả thế hệ.",
+        title: "Khuôn mẫu từ người lớn → phản ứng thân tâm",
+        body: "Phụ Mẫu cho thấy niềm tin, kỳ vọng và áp lực được trao từ người lớn. Tật Ách cho thấy cơ thể và bản năng đáp lại các khuôn mẫu đó ra sao.",
       },
       tamlinh: {
-        title: "Cổng kết nối với Vũ trụ",
-        body: "Phụ Mẫu = nguyên tắc vũ trụ (bối cảnh được lập trình sẵn). Tật Ách = khẩu độ nơi bản thể quan sát và phản ứng với bối cảnh đó. Trục này là cổng nơi nghiệp quả từ vũ trụ chảy vào và ra qua bạn. Bài học: không kẹt vào cả hai đầu — không oán trách input, không đồng hóa với phản ứng.",
+        title: "Cổng nối bối cảnh được trao và phản ứng bên trong",
+        body: "Phụ Mẫu là bối cảnh được trao: gia đình, quyền uy, niềm tin nền. Tật Ách là nơi cơ thể và vô thức phản ứng với bối cảnh ấy. Bài học của trục này là không oán trách điều được trao, cũng không để phản ứng cũ điều khiển mình.",
       },
     },
     questions: [
@@ -62,15 +62,15 @@ const AXES: AxisDef[] = [
     layers: {
       truyenthong: {
         title: "Phước ngầm ↔ Tài hữu hình",
-        body: "Phúc Đức là phước báu vô hình (an, may, được trợ lực). Tài Bạch là tiền hữu hình. Hai cung đối nhau cho thấy: tiền không phải nguồn an toàn duy nhất, và phước không phải lúc nào cũng thành tiền.",
+        body: "Phúc Đức là phước nền vô hình: cảm giác an, duyên được trợ lực, phần nâng đỡ không luôn đo được bằng tiền. Tài Bạch là tiền hữu hình. Hai cung đối nhau cho thấy: tiền không phải nguồn an toàn duy nhất, và phước không phải lúc nào cũng thành tiền.",
       },
       tamly: {
         title: "Cảm giác 'đủ' không tỉ lệ thuận với số dư tài khoản",
         body: "Người nặng cung Tài Bạch thường tính giá trị bản thân qua thu nhập. Người nặng Phúc Đức tính qua cảm giác bình an. Trục này tiết lộ: bạn đo 'giàu' bằng tiền hay bằng cảm giác — và cái đo đó có dẫn đến hạnh phúc thực sự không.",
       },
       tamlinh: {
-        title: "Phước là dòng chảy, tiền là kết tinh tạm",
-        body: "Phước là dòng năng lượng đang chảy. Tiền là một dạng kết tinh tạm thời của dòng đó trên màn hình 3D. Tập trung vào kết tinh sẽ làm tắc dòng. Tập trung vào dòng, kết tinh tự đến.",
+        title: "Nền an ổn và dòng tiền cụ thể",
+        body: "Phúc Đức nói về cảm giác đủ và nền nâng đỡ; Tài Bạch nói về dòng tiền cụ thể. Khi chỉ nhìn tiền, đương số dễ bỏ qua các nguồn an ổn không đo bằng số dư.",
       },
     },
     questions: [
@@ -93,7 +93,7 @@ const AXES: AxisDef[] = [
       },
       tamlinh: {
         title: "Di sản kiến tạo và sự tiếp nối tinh thần",
-        body: "Điền Trạch là 'vương quốc' bạn dựng trên màn hình 3D. Tử Nữ là dấu vết bạn để lại sau khi bạn đi — không nhất thiết qua con sinh học, mà qua bất cứ ai bạn nuôi dưỡng. Hai cung này chỉ đầy đủ khi đi cùng: kiến tạo vì có ai đó sẽ bước vào.",
+        body: "Điền Trạch là 'lãnh địa' bạn dựng trong đời sống vật chất. Tử Nữ là dấu vết bạn để lại sau khi bạn đi — không nhất thiết qua con sinh học, mà qua bất cứ ai bạn nuôi dưỡng. Hai cung này chỉ đầy đủ khi đi cùng: kiến tạo vì có ai đó sẽ bước vào.",
       },
     },
     questions: [
@@ -112,11 +112,11 @@ const AXES: AxisDef[] = [
       },
       tamly: {
         title: "Bạn có dùng cùng một phong cách ở cả hai sân?",
-        body: "Một số người ngoài cứng cỏi, ở nhà mềm; ngược lại có người ngoài hiền, về nhà bùng. Trục này soi cách bạn phân chia năng lượng — và liệu sự phân chia đó là cân bằng lành mạnh hay là mặt nạ tiêu hao.",
+        body: "Một số người ngoài cứng cỏi, ở nhà mềm; ngược lại có người ngoài hiền, về nhà bùng. Trục này soi cách bạn phân chia lực sống — và liệu sự phân chia đó là cân bằng lành mạnh hay là mặt nạ tiêu hao.",
       },
       tamlinh: {
         title: "Hai dạng hành động — công và mật",
-        body: "Hành động ngoài (Quan Lộc) là cách tín hiệu bạn ảnh hưởng lên màn hình tập thể. Hành động trong (Phu Thê) là cách tín hiệu bạn cộng hưởng với một tần số khác. Cả hai đều là sự thực thi — và tính chân thật phải đồng nhất ở cả hai.",
+        body: "Hành động ngoài (Quan Lộc) là cách khí của bạn ảnh hưởng lên đời sống chung. Hành động trong (Phu Thê) là cách khí ấy cộng hưởng với một người khác trong quan hệ thân mật. Cả hai đều là sự thực thi — và tính chân thật phải đồng nhất ở cả hai.",
       },
     },
     questions: [
@@ -130,21 +130,21 @@ const AXES: AxisDef[] = [
     pair: ["Huynh Đệ", "Nô Bộc"],
     layers: {
       truyenthong: {
-        title: "Đồng đẳng gốc (tình-nghĩa) ↔ Vận hành xã hội (dụng-lợi)",
-        body: "Huynh Đệ = quan hệ tình-nghĩa-gốc rễ (anh chị em ruột, bạn cốt cán cùng tầng) — vững, ổn định, ít cô độc, nhưng giới hạn (không tự mở rộng). Nô Bộc = quan hệ dụng-lợi-vận hành (đối tác, cấp trên, cấp dưới, quý nhân ngoài xã hội) — mở rộng nhanh, lên cơ hội, nhưng biến động + rủi ro phản bội/chiếm đoạt cao. Trục này là 'lực hỗ trợ con người' trong khung 5 trục: Phúc-Tài (gốc/dòng) → **Nô-Huynh (tạo lực)** → Điền-Tử (kết quả/kế thừa). Quan trọng: hai cung XUNG CHIẾU 180° nên ÍT KHI cùng đẹp — số nhiều rơi vào pattern bù trừ. 4 cách cục thường gặp: (1) **cả 2 đẹp** = 'nhân hòa' lý tưởng, đi đâu cũng có người đỡ — hiếm gặp; (2) **cả 2 xấu** = cô lập, khó gặp người thật lòng, làm gì cũng thiếu lực đỡ; (3) **Huynh tốt-Nô xấu** = trong nhà có gốc, nhưng ra ngoài bị đối tác/cộng sự phản, cấp trên chiếm công, hợp tác sai người → 'ít mà chất' tốt hơn 'nhiều mà loạn', cẩn trọng chọn bạn + giữ nguyên tắc rõ ràng; (4) **Huynh xấu-Nô tốt** = 'ra ngoài mà nên', gia đình không phải điểm tựa (có khi áp lực) nhưng quý nhân/đồng nghiệp ngoài xã hội nâng đỡ → sớm độc lập, xây 'gia đình thứ hai' bên ngoài, vẫn giữ ranh giới tránh lệ thuộc.",
+        title: "Quan hệ tình nghĩa gốc ↔ mạng lưới vận hành ngoài xã hội",
+        body: "Huynh Đệ là vòng tình nghĩa gốc: anh chị em ruột, bạn cốt cán cùng tầng, những người tạo cảm giác có gốc. Nô Bộc là mạng lưới vận hành ngoài xã hội: cộng sự, cấp trên, cấp dưới, quý nhân và người cùng làm việc. Hai cung thường tạo thế bù trừ: Huynh vững mà Nô rối thì nên chọn quan hệ ít nhưng chắc; Nô rộng mà Huynh thiếu gốc thì dễ 'ra ngoài mà nên', nhưng cần giữ ranh giới để không lệ thuộc vào người ngoài.",
       },
       tamly: {
-        title: "Tình-nghĩa (vững nhưng giới hạn) ↔ Lợi-dụng (mở nhưng biến động)",
-        body: "Hai cung mang hai tính chất tâm lý đối lập. **Huynh Đệ** = chỗ dựa cảm xúc nguyên thủy, an toàn nội tâm, 'cùng tầng cùng gốc' — stable but limited. **Nô Bộc** = mở rộng cơ hội, dùng người được, hấp dẫn duyên xã hội — expand but volatile (lợi đến nhanh thì cũng đi nhanh, partnership tan nhanh, rủi ro phản bội cao). Khuôn mẫu quan hệ với anh chị em từ nhỏ thường lan ra cách xây mạng lưới sau này: Huynh là cạnh tranh ngầm → Nô dễ thành môi trường so bì + đề phòng; Huynh là hỗ trợ → Nô dễ thành cộng đồng nuôi dưỡng. Khi **Huynh yếu mà Nô mạnh** → nội tâm thường thiếu chỗ dựa kín, quan hệ rộng nhưng không sâu, dễ cô đơn giữa đám đông. Khi **Huynh mạnh mà Nô yếu** → có gốc cảm xúc nhưng dễ bị 'người ngoài' lừa do mặc định mọi quan hệ đều là tình nghĩa, cả nể → vùng cần tỉnh táo là phân biệt 'tình' với 'dụng'.",
+        title: "Có gốc tình nghĩa ↔ có mạng lưới vận hành",
+        body: "Hai cung mang hai tính chất tâm lý đối lập. **Huynh Đệ** là chỗ dựa cảm xúc nguyên thủy, an toàn nội tâm, 'cùng tầng cùng gốc' — vững nhưng không tự mở rộng. **Nô Bộc** mở cơ hội, tạo duyên xã hội và khả năng hợp tác — rộng nhưng nhiều biến động. Khuôn mẫu quan hệ với anh chị em từ nhỏ thường lan ra cách xây mạng lưới sau này: Huynh cạnh tranh ngầm → Nô dễ thành môi trường so bì và đề phòng; Huynh hỗ trợ → Nô dễ thành cộng đồng nuôi dưỡng. Khi thiếu gốc mà mạng lưới rộng, nội tâm dễ cô đơn giữa đám đông. Khi có gốc nhưng mạng lưới rối, vùng cần tỉnh táo là phân biệt tình nghĩa với vai trò vận hành.",
       },
       tamlinh: {
-        title: "Vòng trong Soul Group (contract cũ) ↔ Vòng ngoài (contract kiếp này)",
-        body: "Huynh Đệ là Soul Group cốt lõi — linh hồn đi cùng nhiều kiếp, contract đã ký từ trước. Nô Bộc là vòng tương tác rộng — linh hồn cùng giai đoạn, contract cụ thể cho kiếp này (mài giũa, dạy bài, hoặc hoàn tất). Pattern bù trừ ở trục này phản ánh thiết kế linh hồn: kiếp này linh hồn cần học bài về 'gia đình ruột thịt' → Huynh nặng + Nô nhẹ; cần học bài 'tự lực, ra ngoài tìm nâng đỡ' → Huynh nhẹ + Nô nặng. Cả hai đều là tấm gương — không ngẫu nhiên trong việc gặp ai. Nhân hòa = trục **Nhân** trong Thiên-Địa-Nhân, quyết định cùng năng lực mà người đi nhanh người chậm.",
+        title: "Vòng thân thuộc ↔ vòng quan hệ xã hội",
+        body: "Huynh Đệ là vòng gần, bền và giàu tình nghĩa. Nô Bộc là vòng rộng, nhiều cơ hội nhưng biến động hơn. Trục này giúp đọc cách đương số chọn người để dựa, hợp tác và giữ ranh giới.",
       },
     },
     questions: [
-      "Khi gặp khó khăn lớn, ai là người bạn gọi đầu tiên — anh em ruột/bạn từ thuở nhỏ, hay đối tác/quý nhân ngoài xã hội? Câu trả lời cho biết bạn đang ở cách cục Huynh-trội hay Nô-trội.",
-      "Trong các lần hợp tác/làm chung gần nhất — bạn được nâng đỡ hay bị chiếm công nhiều hơn? Pattern đó nói gì về cung Nô Bộc của bạn?",
+      "Khi gặp khó khăn lớn, ai là người bạn gọi đầu tiên — anh em ruột/bạn từ thuở nhỏ, hay đối tác/quý nhân ngoài xã hội? Câu trả lời cho biết bạn đang dựa nhiều hơn vào vòng Huynh hay vòng Nô.",
+      "Trong các lần hợp tác/làm chung gần nhất — bạn được nâng đỡ hay bị chiếm công nhiều hơn? Khuôn mẫu đó nói gì về cung Nô Bộc của bạn?",
       "Mạng lưới hiện tại nuôi dưỡng đôi bên hay là sân khấu so bì? Khuôn mẫu này có liên quan đến quan hệ với anh chị em từ nhỏ không?",
     ],
   },

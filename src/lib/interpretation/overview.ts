@@ -20,21 +20,21 @@ import { dimensionsOf, type PalaceDimension } from "../palace-meanings";
 export type OverviewDomain = "spiritual" | "social" | "career-family" | "legacy";
 
 export const DOMAIN_LABELS: Record<OverviewDomain, string> = {
-  spiritual: "Bài học linh hồn",
+  spiritual: "Bài học nội tâm",
   social: "Bài học xã hội",
-  "career-family": "Bài học action (sự nghiệp - gia đình)",
-  legacy: "Bài học di sản (Phụ - Tử - Nô)",
+  "career-family": "Bài học hành động (sự nghiệp - gia đình)",
+  legacy: "Dòng truyền thừa (Phụ - Tử - Nô)",
 };
 
 export const DOMAIN_DESCRIPTIONS: Record<OverviewDomain, string> = {
   spiritual:
-    "Bài học karmic về thức tỉnh nội tâm — linh hồn đến học gì về tự nhận thức? Đọc qua Mệnh + Phúc Đức + Tật Ách + các pattern thiêng (Tứ Linh, Triệt, La Võng).",
+    "Mệnh, Phúc Đức và Tật Ách cho thấy cách đương số tự hiểu mình, giữ sự an ổn và xử lý các vùng khó nói bên trong. Các cách cục như Tứ Linh, Triệt, La Võng chỉ là dấu hiệu cần đọc kỹ, không phải nhãn tâm linh.",
   social:
     "Bài học khi vận hành trong cộng đồng — giao tiếp, lan tỏa, làm nhóm. Đọc qua Mệnh + Thiên Di + Quan Lộc + Nô Bộc.",
   "career-family":
     "Bài học cân bằng vai trò công cộng (sự nghiệp) ↔ vai trò thân mật (gia đình/đối tác). Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan) + trục Phu-Thê + Phụ Mẫu + Huynh Đệ + Tử Nữ + Điền Trạch.",
   legacy:
-    "Bài học truyền thừa — nhận từ ai (Phụ Mẫu), đi cùng ai (Nô Bộc), nuôi/truyền cho ai (Tử Nữ). Vòng tam hợp Truyền thừa + Điền Trạch. Karmic lesson: cắt vòng lặp gì + truyền tiếp tần số nào?",
+    "Dòng truyền thừa — nhận từ ai (Phụ Mẫu), đi cùng ai (Nô Bộc), nuôi/truyền cho ai (Tử Nữ). Đọc xem khuôn mẫu nào từ gia đình hoặc quan hệ nên được nhận diện, và giá trị nào nên được giữ lại để truyền tiếp.",
 };
 
 const DOMAIN_PALACES: Record<OverviewDomain, string[]> = {

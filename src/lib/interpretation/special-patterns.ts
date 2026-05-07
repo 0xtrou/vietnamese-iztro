@@ -23,8 +23,8 @@ const PATTERNS: Record<string, PatternBundle> = {
         body: "Vô thức cảm thấy có những sợi dây vô hình trói buộc — gia đình, hoàn cảnh, niềm tin được truyền lại. Càng vùng vẫy, lưới càng siết. Bài học: ngừng dùng sức bản ngã chống trả.",
       },
       tamlinh: {
-        title: "Ma trận nghiệp quả đậm đặc",
-        body: "Trục La Võng là không gian nghiệp lực dày — vũ trụ đặt linh hồn vào đây không phải để trừng phạt mà để ép thức tỉnh. Lối thoát duy nhất là lùi về Người Chứng Kiến — đứng tách khỏi Sự kiện. Khi tâm trí đạt tĩnh tuyệt đối, lưới tự khắc vô hiệu.",
+        title: "Vùng ràng buộc khó gỡ",
+        body: "Trục La Võng gợi những tình huống càng cố dùng sức càng dễ rối. Cách đọc nên nhấn vào việc nhận diện đúng ràng buộc, giảm phản ứng đối kháng và chọn lối đi thực tế hơn.",
       },
     },
   },
@@ -39,11 +39,11 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamly: {
         title: "Bộ lọc tự động",
-        body: "Bên trong có một radar phân biệt năng lượng — người này tự nhiên rút khỏi các môi trường drama, không cần lý luận. Phẩm cách giữ vững dù áp lực bên ngoài.",
+        body: "Bên trong có một cảm biến phân biệt khí chất — người này tự nhiên rút khỏi các môi trường nhiễu loạn, không cần lý luận. Phẩm cách giữ vững dù áp lực bên ngoài.",
       },
       tamlinh: {
-        title: "Linh hồn cổ đại với vòng khiên thiêng",
-        body: "Đây là dấu ấn của một linh hồn đã đi qua nhiều kiếp tu tập. Tứ Linh chầu Thái Tuế = sức mạnh thiêng quy phục Sự Thật. La bàn đạo đức và tâm linh cực kỳ sắc, không thể tự lừa dối. Sứ mệnh: 'có mặt' như một mỏ neo của ánh sáng giữa cõi La Võng.",
+        title: "Phẩm cách được rèn lâu",
+        body: "Cách cục này gợi người nhạy với điều lệch chuẩn, khó tự lừa dối mình và có xu hướng giữ trục riêng giữa áp lực bên ngoài.",
       },
     },
   },
@@ -57,12 +57,12 @@ const PATTERNS: Record<string, PatternBundle> = {
         body: "Tử Vi + Thiên Phủ + Vũ Khúc + Thiên Tướng + Liêm Trinh trên một vòng tam hợp. Đây là bộ cách của những người có cấu trúc lãnh đạo bẩm sinh — chủ quyền (Tử), kho tàng (Phủ), thực thi (Vũ), nguyên tắc (Tướng), động cơ (Liêm).",
       },
       tamly: {
-        title: "Hệ điều hành tự chủ tuyệt đối",
-        body: "Vô thức không dễ bị hoàn cảnh xô đẩy. Có khả năng tự định vị, tự dung chứa, tự thực thi, tự kiểm soát, tự cháy. Shadow side: dễ rơi vào ngã mạn ngầm, khó tiếp nhận sự giúp đỡ vì 'tự đủ'.",
+        title: "Cấu trúc tự chủ mạnh",
+        body: "Đương số khó bị hoàn cảnh kéo lệch, có năng lực định vị, chứa việc, thực thi và giữ nguyên tắc. Mặt khuất là dễ tự đủ quá mức, khó nhận hỗ trợ.",
       },
       tamlinh: {
-        title: "Sovereign Soul — Linh hồn có chủ quyền",
-        body: "Linh hồn được trang bị bộ giáp trụ kiên cố nhất. Xuống cõi 3D không phải làm nạn nhân mà làm người làm chủ, người kiến tạo. Sứ mệnh có thể đòi hỏi gánh trọng trách lớn cho cộng đồng — và bài học là không cô lập trên đỉnh.",
+        title: "Khí tự chủ rõ",
+        body: "Cách cục này cho thấy khí tự chủ và năng lực gánh việc lớn. Điểm cần học là biết làm chủ mà không cô lập mình trên đỉnh.",
       },
     },
   },
@@ -80,8 +80,8 @@ const PATTERNS: Record<string, PatternBundle> = {
         body: "Bản năng từ chối sự ổn định lâu dài. Dùng khủng hoảng như công cụ tái tạo. Phải cẩn thận: đừng nhầm 'phá hoại' với 'tái sinh' — không phải biến động nào cũng có ý nghĩa.",
       },
       tamlinh: {
-        title: "Linh hồn của các vòng tử-sinh",
-        body: "Đến đây để học chu kỳ chết-sống lại. Mỗi đứt gãy là một lớp ngã rụng. Sứ mệnh: tìm 'người không thay đổi' đằng sau tất cả những lần lột xác — đó là Tín hiệu thật.",
+        title: "Chu kỳ kết thúc và làm lại",
+        body: "Cách cục này gợi một đời sống nhiều lần đổi pha: kết thúc, tái cấu trúc, rồi bắt đầu lại. Điều cần giữ là một trục ổn định bên trong để không biến mọi khủng hoảng thành lý do phá bỏ.",
       },
     },
   },
@@ -96,11 +96,11 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamly: {
         title: "Cơ chế tạm dừng tự thân",
-        body: "Mỗi khi cái tôi sắp đồng hóa với một vai diễn, có cơ chế cắt đột ngột. Đôi khi gây hoang mang ('tôi là ai?'), nhưng thực ra là lời mời lùi lại quan sát.",
+        body: "Mỗi khi cái tôi sắp nhập quá sâu vào một vai diễn, có cơ chế cắt đột ngột. Đôi khi gây hoang mang ('tôi là ai?'), nhưng thực ra là lời mời lùi lại quan sát.",
       },
       tamlinh: {
-        title: "Khẩu độ ngay tại bản thể",
-        body: "Triệt ở Mệnh = vũ trụ cài backdoor ngay tại lõi. Khi tâm trí kẹt vào căn tính, Triệt mở khẩu độ để bạn nhớ: bạn là Người Chứng Kiến, không phải nhân vật. Đây là phước lớn — nhiều người không có cơ chế này nên kẹt cả đời trong vai diễn.",
+        title: "Khoảng lùi trong cách tự nhận diện",
+        body: "Triệt ở Mệnh thường tạo cảm giác ngắt nhịp trong việc xác định mình là ai. Nếu dùng đúng, đó là khả năng lùi lại trước khi đồng nhất quá sâu với một vai diễn.",
       },
     },
   },
@@ -111,15 +111,15 @@ const PATTERNS: Record<string, PatternBundle> = {
     layers: {
       truyenthong: {
         title: "Phanh ở vô thức",
-        body: "Triệt tại Tật Ách thường biểu hiện qua cơ thể: đột ngột bị bệnh, đột ngột khỏi. Hệ thần kinh có những lần 'reset' bất ngờ. Không phải xấu — mà là tín hiệu chỉnh.",
+        body: "Triệt tại Tật Ách thường biểu hiện qua cơ thể: đột ngột bị bệnh, đột ngột khỏi. Hệ thần kinh có những lần 'tái lập nhịp' bất ngờ. Không nên đọc là hỏng; đây là dấu hiệu cơ thể và vô thức đang tự điều chỉnh nhịp.",
       },
       tamly: {
         title: "Cắt đứt vòng xoáy nội tâm",
-        body: "Khi Kỵ + Đà + Hình định nuốt chửng tâm trí, Triệt phanh phẹc. Người này có khả năng 'thoát ra giữa cơn bão' nội tâm theo cách người khác không có. Đây là phước vô giá.",
+        body: "Khi Kỵ + Đà + Hình định nuốt chửng tâm trí, Triệt hãm lại rất nhanh. Người này có khả năng 'thoát ra giữa cơn bão' nội tâm theo cách người khác không có. Đây là một cơ chế bảo hộ đáng quý, nếu đương số biết nhận ra và dùng đúng.",
       },
       tamlinh: {
-        title: "Phòng vệ tâm linh ngay tại khẩu độ",
-        body: "Vũ trụ đặt Triệt tại Tật Ách như một bộ phanh khẩn cấp ngay tại điểm vô thức tiếp xúc với Màn hình 3D. Khi sự kiện quá nhiễu, Triệt ngắt kết nối, đẩy bạn về đúng vị trí của Người Chứng Kiến. Lùi lại tự nhiên, không cần cố.",
+        title: "Cơ chế phòng vệ ở cửa ngõ vô thức",
+        body: "Triệt tại Tật Ách giống một bộ phanh khẩn cấp ở cửa ngõ vô thức. Khi sự kiện quá nhiễu, Triệt giúp bạn tách khỏi cơn cuốn và quay lại vị trí quan sát. Lùi lại tự nhiên, không cần cố.",
       },
     },
   },
@@ -130,15 +130,15 @@ const PATTERNS: Record<string, PatternBundle> = {
     layers: {
       truyenthong: {
         title: "Cung điểm nóng",
-        body: "Cung này nhận nhiều mutagen (Lộc/Quyền/Khoa/Kỵ) cùng một thời điểm — là điểm nóng của giai đoạn. Lĩnh vực này là nơi hành động, không phải nơi để yên.",
+        body: "Cung này nhận nhiều Tứ Hóa (Lộc/Quyền/Khoa/Kỵ) cùng một thời điểm — là điểm nóng của giai đoạn. Lĩnh vực này là nơi hành động, không phải nơi để yên.",
       },
       tamly: {
         title: "Tâm điểm chú ý của giai đoạn",
-        body: "Năng lượng tâm trí dồn vào lĩnh vực này. Có thể là cơ hội, có thể là khủng hoảng, có thể cả hai. Không né được — chỉ chọn cách đi vào.",
+        body: "Lực chú ý dồn vào lĩnh vực này. Có thể là cơ hội, có thể là khủng hoảng, có thể cả hai. Không né được — chỉ chọn cách đi vào.",
       },
       tamlinh: {
-        title: "Điểm hội tụ của dòng nghiệp",
-        body: "Vũ trụ đẩy nhiều dòng năng lượng vào một điểm để ép sự thức tỉnh. Càng nhiều mutagen hội tụ, càng nhiều bài học cùng lúc. Bài học không phải 'làm cho xong' mà 'có mặt trọn vẹn'.",
+        title: "Điểm tập trung của giai đoạn",
+        body: "Nhiều Tứ Hóa nhập cùng một cung cho thấy lĩnh vực đó đang được kích hoạt mạnh. Cần đọc rõ từng Hóa để phân biệt đâu là cơ hội, áp lực, nhu cầu thể hiện hay vướng mắc.",
       },
     },
   },

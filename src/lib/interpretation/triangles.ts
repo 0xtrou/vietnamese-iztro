@@ -23,12 +23,12 @@ const TRIANGLES: TriangleDef[] = [
         body: "Mệnh nói bạn nghĩ mình là ai. Quan Lộc nói bạn hành động ra sao. Tài Bạch nói thế giới phản hồi bạn thế nào. Khi ba cái khớp = an. Khi lệch = cảm giác 'không phải mình'. Trục này là chỗ đầu tiên cần soi khi thấy đời 'không đúng'.",
       },
       tamlinh: {
-        title: "Bộ ba thực thi của Tín hiệu",
-        body: "Tín hiệu (Mệnh) phóng chiếu ra hành động (Quan Lộc), thế giới phản hồi bằng dòng tài (Tài Bạch). Cả ba phải đồng tần. Khi lệch, vũ trụ gửi tín hiệu chỉnh — thường qua khủng hoảng nghề nghiệp hoặc tài chính. Đó không phải hình phạt, là feedback.",
+        title: "Bộ ba đưa bản thể vào đời sống",
+        body: "Mệnh đặt khí bản thể, Quan Lộc đưa khí ấy thành hành động, Tài Bạch cho thấy đời sống phản hồi ra sao. Khi ba cung lệch nhịp, thường xuất hiện khủng hoảng nghề nghiệp hoặc tiền bạc để buộc đương số chỉnh lại hướng đi.",
       },
     },
     questions: [
-      "Mệnh - Quan - Tài của bạn có khớp không, hay có một cái đang lệch tone với hai cái còn lại?",
+      "Mệnh - Quan - Tài của bạn có khớp không, hay có một phần đang lệch nhịp với hai cái còn lại?",
       "Khi nghề và tiền cùng đến nhưng bạn vẫn không cảm thấy 'là mình' — bạn nghĩ Mệnh đang nói gì?",
     ],
   },
@@ -46,12 +46,12 @@ const TRIANGLES: TriangleDef[] = [
         body: "Cách cha mẹ đối xử với bạn → trở thành mẫu mực vô thức cách bạn đối xử với bạn bè → và cách bạn nuôi con (sinh học hoặc tinh thần). Vòng này có thể truyền tổn thương hoặc truyền chữa lành. Bạn ở giữa — quyết định gì đi qua, gì dừng lại.",
       },
       tamlinh: {
-        title: "Dòng chảy nghiệp quả thế hệ",
-        body: "Bạn là một mắt xích trong dòng chảy linh hồn rộng. Những gì cha mẹ chưa giải quyết được giao cho bạn. Những gì bạn không giải sẽ giao cho thế hệ sau. Bài học cao: nhận ra bạn có quyền chọn cắt đứt vòng lặp tổn thương.",
+        title: "Dòng khuôn mẫu qua các thế hệ",
+        body: "Những gì cha mẹ chưa xử lý có thể thành khuôn mẫu đương số tiếp nhận. Phần cần đọc là điều gì nên được giữ, điều gì nên dừng lại trước khi truyền sang thế hệ sau.",
       },
     },
     questions: [
-      "Một khuôn mẫu từ cha mẹ → bạn → con cái (hoặc người bạn cố vấn) — nó đang truyền tốt hay xấu?",
+      "Một khuôn mẫu từ cha mẹ → bạn → con cái (hoặc người bạn cố vấn) — nó đang nâng đỡ hay đang lặp lại điều cần dừng?",
       "Bạn của bạn hôm nay có giống cha mẹ bạn ngày nhỏ không? Bạn đang lặp lại quan hệ cũ hay đang sửa nó?",
     ],
   },
@@ -65,17 +65,17 @@ const TRIANGLES: TriangleDef[] = [
         body: "Phước báu (Phúc Đức) ảnh hưởng cách bạn di chuyển (Thiên Di) và cách bạn yêu (Phu Thê). Đi đúng nơi gặp đúng người. Người đời gọi đó là 'duyên', cấu trúc gọi là tam hợp.",
       },
       tamly: {
-        title: "Trường nghiệp quả tương tác",
-        body: "Cảm giác 'đủ' (Phúc) → cách bạn cởi mở khi gặp người mới (Thiên Di) → kiểu đối tác bạn thu hút (Phu Thê). Khi Phúc đứt, di chuyển thành chạy trốn, thân mật thành bám víu. Khi Phúc đầy, di chuyển là cuộc khám phá, thân mật là sự cộng hưởng.",
+        title: "Trạng thái bên trong khi gặp người",
+        body: "Phúc Đức cho thấy nền an ổn, Thiên Di là cách mở ra với môi trường mới, Phu Thê là kiểu thân mật được thu hút. Khi nền an ổn yếu, di chuyển dễ thành chạy trốn, thân mật dễ thành bám víu.",
       },
       tamlinh: {
-        title: "Trường gặp gỡ của các linh hồn",
-        body: "Phúc Đức + Thiên Di + Phu Thê = nơi gia đình linh hồn (Soulmates, karmic, twinflame) tìm thấy nhau. Bạn không 'tìm' người đúng — bạn ở đúng tần số, người đúng tự đến. Ai đến đời bạn = phản chiếu trạng thái tần số bạn lúc đó.",
+        title: "Cách đương số bước vào các mối duyên",
+        body: "Tam hợp này đọc trạng thái bên trong trước khi gặp người và đi xa. Người đến thường phản chiếu nhịp sống, nhu cầu tình cảm và mức an ổn của đương số ở thời điểm đó.",
       },
     },
     questions: [
       "Người bạn đời gần nhất xuất hiện khi bạn đang ở trạng thái nào — đủ, hay thiếu?",
-      "Có chuyến đi nào dẫn bạn đến một mối quan hệ định mệnh? Bạn đang ở 'tần số' gì trước chuyến đi đó?",
+      "Có chuyến đi nào dẫn bạn đến một mối duyên sâu? Trước chuyến đi đó, trạng thái bên trong của bạn là gì?",
     ],
   },
   {
@@ -92,12 +92,12 @@ const TRIANGLES: TriangleDef[] = [
         body: "Tật Ách là vô thức của bạn. Huynh Đệ là tấm gương phản chiếu vô thức đó qua người khác. Điền Trạch là kết quả vật chất hóa từ vô thức. Vòng này: nội tâm bạn → người xung quanh phản chiếu → kết tinh thành không gian.",
       },
       tamlinh: {
-        title: "Hệ sinh thái linh hồn",
-        body: "Tật Ách là khẩu độ (nơi bạn quan sát). Huynh Đệ là gia đình linh hồn (soulmate, karmic, twinflame) — những mảnh ghép được lập trình để mài giũa bạn. Điền Trạch là di sản kiến tạo — vương quốc bạn xây trên màn hình 3D. Cả ba tạo thành một hệ sinh thái khép kín cho linh hồn trải nghiệm sự sáng tạo. Bạn không thể có Điền sạch nếu Tật còn nhiễu, hoặc nếu liên tục lao vào quan hệ nghiệp quả ở Huynh.",
+        title: "Không gian sống, cơ thể và quan hệ gần",
+        body: "Tật Ách cho thấy phản ứng thân tâm; Huynh Đệ cho thấy người gần phản chiếu điều đó; Điền Trạch là không gian sống kết tinh từ nhịp sống bên trong.",
       },
     },
     questions: [
-      "Không gian sống của bạn có phản chiếu trạng thái nội tâm không, hay đang lệch tone?",
+      "Không gian sống của bạn có phản chiếu trạng thái nội tâm không, hay đang lệch nhịp?",
       "Một người 'tấm gương' đã đến đời bạn để buộc bạn nhìn thấy điều gì trong vô thức?",
     ],
   },

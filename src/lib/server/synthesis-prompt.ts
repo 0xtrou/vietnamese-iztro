@@ -236,7 +236,7 @@ const SYNTHESIS_TASK = [
   "4. Ngôn ngữ động:",
   "   - 'Cách cục này...', 'Khi cụm sao A gặp dòng B, biểu hiện thường là...'",
   "   - 'Tương tác giữa cung này và xung chiếu cho ra cảm thức...'",
-  "   - 'Đặt vào môi trường chi này, năng lượng cốt lõi nén lại / nở ra theo chiều...'",
+  "   - 'Đặt vào môi trường chi này, khí chất cốt lõi nén lại / nở ra theo chiều...'",
   "",
   "ĐỘ DÀI: 350-550 từ. Chia 3-4 phần có tiêu đề.",
 ].join("\n");
@@ -244,7 +244,7 @@ const SYNTHESIS_TASK = [
 const LESSON_FRAME_TEXT = [
   "",
   "TRIẾT LÝ KHUNG — BÀI HỌC NGHIỆP + THỨC TỈNH:",
-  "Người đọc đang xem lá số như bản đồ BÀI HỌC linh hồn đến học trong kiếp này.",
+  "Người đọc đang xem lá số như bản đồ bài học nghiệp duyên có thể quan sát trong đời sống này.",
   "- Cách cục cung này = một bài học cụ thể đang chạy.",
   "- Mục tiêu: thấy → chấp nhận → chuyển hóa.",
   "- Khó khăn = khảo nghiệm; thuận lợi = nguồn lực vượt bài học.",
@@ -255,7 +255,7 @@ const NATURE_FRAME_TEXT = [
   "",
   "TRIẾT LÝ KHUNG — BẢN CHẤT + MÔI TRƯỜNG PHÙ HỢP:",
   "Người đọc đang xem lá số như bản đồ BẢN CHẤT (cách cục gốc) — KHÔNG phải bài học cần khắc phục.",
-  "- Cách cục cung này = một cách cục năng lượng sẵn có.",
+  "- Cách cục cung này = một khí chất / cấu trúc sẵn có.",
   "- Mục tiêu: phát triển trong môi trường + hướng phù hợp để nó nở tự nhiên.",
   "- Sao 'khó' = chiều sâu / cường độ cao, đòi đất đặc biệt để nở.",
   "- Sao 'thuận' = chiều dễ tỏa.",
@@ -344,7 +344,7 @@ const LAYER_NOTE: Record<Layer, string> = {
   tamly:
     "TẦNG ĐỌC: TÂM LÝ — quan sát hành vi neo vào sao Tử Vi. Mỗi đoạn neo vào thuật ngữ Tử Vi TRƯỚC, rồi mới mở ra mô tả hành vi. Vô thức, cơ chế phản ứng tự động, mặt khuất / mặt sáng. KHÔNG dùng cát/hung. KHÔNG dùng nhãn chẩn đoán lâm sàng. Dùng câu rào: 'thường biểu lộ thành...', 'có khuynh hướng...', 'trong những giai đoạn dài...'.",
   tamlinh:
-    "TẦNG ĐỌC: TÂM LINH — Phật-Đạo nhẹ, có chất Đạo Lão. Tĩnh, chiêm nghiệm, không thê lương. Khái niệm: duyên, nghiệp, bài học linh hồn, Người Chứng Kiến, Tín hiệu vs Màn hình 3D. KHÔNG khẳng định bản chất linh hồn ('bạn LÀ Linh hồn già'), dùng 'cách cục này có thể đọc như...'. KHÔNG thuyết giáo ('bạn cần buông bỏ').",
+    "TẦNG ĐỌC: TÂM LINH — Phật-Đạo nhẹ, có chất Đạo Lão. Tĩnh, chiêm nghiệm, không thê lương. Khái niệm: duyên, nghiệp, lớp biểu tượng, tín hiệu bên trong và biểu hiện ngoài đời sống. KHÔNG khẳng định các mệnh đề tâm linh như sự thật; dùng 'ở lớp biểu tượng, cách cục này gợi...'. KHÔNG thuyết giáo ('bạn cần buông bỏ').",
 };
 
 export function buildPalaceSynthesisSystemPrompt(
@@ -440,7 +440,7 @@ export function buildPalaceSynthesisUserPrompt(
     lines.push(`Bản chất: ${pack.palaceInfo.essence}`);
     lines.push(`Đời thường: ${pack.palaceInfo.domain}`);
     lines.push(`Tâm lý: ${pack.palaceInfo.psychological}`);
-    lines.push(`Linh hồn: ${pack.palaceInfo.spiritual}`);
+    lines.push(`Nghiệp duyên: ${pack.palaceInfo.spiritual}`);
     lines.push("");
   }
   if (pack.branchInfo) {
@@ -735,7 +735,7 @@ const CHART_FRAME_TASK = [
   "NHIỆM VỤ — LUẬN GIẢI KHUNG LÁ SỐ (CẤP TOÀN BẢN):",
   "Đây là tầng sâu nhất của lá số: Năm sinh + Âm Dương Giới Tính + Mệnh nạp âm + Cục +",
   "quan hệ Mệnh-Cục + Thân vị + Mệnh chủ + Thân chủ. Không phải chi tiết từng cung,",
-  "mà là CẤU TRÚC chung của bản mệnh — chỗ đứng của linh hồn trong cấu trúc 60 Hoa Giáp.",
+  "mà là CẤU TRÚC chung của bản mệnh — chỗ đứng của bản mệnh trong cấu trúc 60 Hoa Giáp.",
   "",
   "1. Đặt trọng tâm vào TƯƠNG TÁC giữa các yếu tố KHUNG:",
   "   - Mệnh nạp âm (vd Giản Hạ Thủy) gặp Cục (vd Hỏa Lục Cục) như thế nào?",
@@ -744,7 +744,7 @@ const CHART_FRAME_TASK = [
   "     lăng kính phái Việt: thuận = thuận lý, nghịch = vận hành đảo chiều quy ước.",
   "   - Thân cư Mệnh hay cư cung khác? Thân cư Mệnh = bản thể và hành trình đời thường",
   "     đồng quy; cư khác = trục bản thể và trục đời sống tách thành 2 vùng riêng.",
-  "   - Mệnh chủ + Thân chủ là gì? Hai sao này định khí gốc của linh hồn (Mệnh chủ) và",
+  "   - Mệnh chủ + Thân chủ là gì? Hai sao này định khí gốc của bản mệnh (Mệnh chủ) và",
   "     khí thân (Thân chủ).",
   "",
   "2. Nêu CẤU TRÚC đang nổi lên — không liệt kê từng yếu tố mà thấy được cấu trúc đan xen.",
