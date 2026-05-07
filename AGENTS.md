@@ -402,6 +402,107 @@ npm run audit-phi-hoa
 
 Before reporting a code change as done, run the smallest relevant validation first. For high-risk shared logic, run tests plus typecheck/build when feasible.
 
+## Deployment and PM2 deploy
+
+Production is deployed from this desktop to server alias `omniroute`.
+
+Current production facts, verified 2026-05-07:
+
+- Public URL: `https://iztro.solo.engineer`
+- PM2 process: `tuvi-app`
+- PM2 deploy config: `ecosystem.config.js`
+- PM2 deploy environment: `production`
+- Deploy root: `/opt/tuvi-app`
+- Runtime cwd: `/opt/tuvi-app/current`
+- PM2 deploy source: `/opt/tuvi-app/source`
+- Shared server env: `/opt/tuvi-app/shared/.env.local`
+- Runtime command: `next start -H 127.0.0.1 -p 3000`
+- Caddy fronts public HTTPS and reverse-proxies to `127.0.0.1:3000`.
+
+PM2 deploy layout is now the source of truth on the server:
+
+```text
+/opt/tuvi-app/
+  current -> /opt/tuvi-app/source
+  source/
+  shared/.env.local
+```
+
+Use PM2 deploy for normal production deploys:
+
+```bash
+pm2 deploy ecosystem.config.js production update
+```
+
+The production post-deploy script does:
+
+```bash
+ln -sfn ../shared/.env.local .env.local
+npm ci
+npm run build
+pm2 startOrReload ecosystem.config.js --env production --only tuvi-app
+pm2 save --force
+```
+
+If PM2 keeps stale process metadata after a deploy config change, reset only `tuvi-app` from the deployed current directory:
+
+```bash
+ssh omniroute 'set -e
+cd /opt/tuvi-app/current
+pm2 delete tuvi-app || true
+pm2 start ecosystem.config.js --only tuvi-app
+pm2 save --force
+curl -s -o /dev/null -w "HTTP %{http_code}\n" http://127.0.0.1:3000/
+'
+```
+
+Verify production after deploy:
+
+```bash
+ssh omniroute 'set -e
+pm2 describe tuvi-app
+curl -s -o /dev/null -w "local HTTP %{http_code}\n" http://127.0.0.1:3000/
+curl -s -o /dev/null -w "manifest HTTP %{http_code}\n" http://127.0.0.1:3000/manifest.webmanifest
+curl -s -o /dev/null -w "sw HTTP %{http_code}\n" http://127.0.0.1:3000/sw.js
+'
+
+curl -s -o /dev/null -w "public HTTP %{http_code}\n" https://iztro.solo.engineer/
+curl -s -o /dev/null -w "public manifest HTTP %{http_code}\n" https://iztro.solo.engineer/manifest.webmanifest
+curl -s -o /dev/null -w "public sw HTTP %{http_code}\n" https://iztro.solo.engineer/sw.js
+```
+
+Staging deploy was tested with:
+
+- Deploy root: `/opt/tuvi-app-pm2-staging`
+- PM2 process: `tuvi-app-staging`
+- Port: `127.0.0.1:3001`
+- Status: setup/update/build/start verified, then cleaned up after production switch.
+
+To re-test staging in the future, recreate `shared/.env.local` from production first, then run PM2 deploy setup/update:
+
+```bash
+ssh omniroute 'set -e
+sudo rm -rf /opt/tuvi-app-pm2-staging
+sudo mkdir -p /opt/tuvi-app-pm2-staging/shared
+sudo chown -R ubuntu:ubuntu /opt/tuvi-app-pm2-staging
+cp /opt/tuvi-app/shared/.env.local /opt/tuvi-app-pm2-staging/shared/.env.local
+chmod 600 /opt/tuvi-app-pm2-staging/shared/.env.local
+'
+
+pm2 deploy ecosystem.config.js staging setup
+pm2 deploy ecosystem.config.js staging update
+```
+
+Rollback options:
+
+```bash
+pm2 deploy ecosystem.config.js production revert 1
+pm2 deploy ecosystem.config.js production list
+pm2 deploy ecosystem.config.js production current
+```
+
+Do not put SSH passphrases or private keys into `.env.local`, docs, scripts, or chat logs. Use `ssh-agent` locally when GitHub or `omniroute` SSH access needs a passphrase.
+
 ## Documentation status
 
 Several docs are stale. Do not treat them as source of truth without checking code.
