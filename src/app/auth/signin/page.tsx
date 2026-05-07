@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { AppHeader } from "@/components/AppHeader";
+import { AUTH_USER_ERROR } from "@/lib/user-facing-errors";
 
 type Provider = "google";
 
@@ -30,7 +31,8 @@ export default function SignInPage() {
       options: { emailRedirectTo: redirectTo },
     });
     if (error) {
-      setStatus({ kind: "error", message: error.message });
+      console.warn("[auth/signin] magic link failed", error);
+      setStatus({ kind: "error", message: AUTH_USER_ERROR });
     } else {
       setStatus({ kind: "sent" });
     }
@@ -42,13 +44,16 @@ export default function SignInPage() {
       provider,
       options: { redirectTo },
     });
-    if (error) setStatus({ kind: "error", message: error.message });
+    if (error) {
+      console.warn("[auth/signin] provider sign-in failed", error);
+      setStatus({ kind: "error", message: AUTH_USER_ERROR });
+    }
     // OAuth redirects browser — no need to handle success here
   }
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader title="Tra Cứu Tử Vi AI" />
+      <AppHeader title="Tử Vi Đẩu Số Việt" />
 
       <main className="screen-main" style={{ maxWidth: 420 }}>
         <div style={{ marginBottom: 28 }}>
@@ -57,7 +62,7 @@ export default function SignInPage() {
             Lưu lá số <em style={{ fontStyle: "italic", color: "var(--accent)" }}>của bạn</em>
           </h1>
           <p style={{ marginTop: 12, fontSize: 14, color: "var(--ink-2)", lineHeight: 1.6 }}>
-            Đăng nhập để lưu lá số + chia sẻ qua đường dẫn. Không cần mật khẩu.
+            Đăng nhập để lưu lá số và chia sẻ qua đường dẫn riêng. Không cần mật khẩu.
           </p>
         </div>
 

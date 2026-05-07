@@ -36,7 +36,7 @@ export function HomeShell({ userEmail, userId, dbCharts }: Props) {
         local.forEach((c) => deleteLocalChart(c.id));
         router.refresh();
       })
-      .catch((e) => setMigrationStatus({ kind: "error", message: String(e) }));
+      .catch(() => setMigrationStatus({ kind: "error", message: "Chưa đưa được lá số từ trình duyệt vào tài khoản. Bạn có thể thử lại sau." }));
   }, [userId, router]);
 
   async function handleSubmit(input: BirthInput) {
@@ -50,7 +50,7 @@ export function HomeShell({ userEmail, userId, dbCharts }: Props) {
       if ("id" in result) {
         router.push(`/chart/${result.id}`);
       } else {
-        alert(result.error ?? "Chưa lập được lá số");
+        alert(result.error ?? "Chưa an được lá số lúc này. Bạn có thể thử lại sau ít phút.");
       }
     });
   }
@@ -59,7 +59,7 @@ export function HomeShell({ userEmail, userId, dbCharts }: Props) {
     <>
       {migrationStatus.kind === "done" && migrationStatus.imported > 0 && (
         <div style={{ background: "var(--accent)", color: "var(--paper)", padding: "10px 16px", textAlign: "center", fontSize: 13 }}>
-          ✓ Đã chuyển {migrationStatus.imported} lá số từ trình duyệt vào tài khoản.
+          ✓ Đã đưa {migrationStatus.imported} lá số từ trình duyệt này vào tài khoản.
         </div>
       )}
       <OnboardScreen

@@ -84,7 +84,7 @@ export function AuthButton() {
           cursor: "pointer",
         }}
       >
-        Thoát
+        Đăng xuất
       </button>
     </form>
   );
