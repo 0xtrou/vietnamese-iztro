@@ -44,7 +44,7 @@ export function AppSplashScreen() {
         <img className="app-splash__logo" src="/logo.svg" alt="" width={86} height={86} />
         <div className="app-splash__rule" />
         <div className="app-splash__title">Tra Cứu Tử Vi AI</div>
-        <div className="app-splash__caption">Phản chiếu, không phải bói</div>
+        <div className="app-splash__caption">Gợi ý quan sát, không phải bói</div>
       </div>
     </div>
   );

@@ -22,7 +22,7 @@ export function ScienceScreen({ onBack }: ScienceProps) {
 
         <div className="label-eyebrow" style={{ marginBottom: 8 }}>Khung khoa học</div>
         <h1 style={{ fontFamily: "var(--serif)", fontSize: 38, fontWeight: 400, margin: 0, letterSpacing: -0.3, lineHeight: 1.1 }}>
-          Phản chiếu, không phải <em style={{ fontStyle: "italic", color: "var(--accent)" }}>bói</em>
+          Gợi ý quan sát, không phải <em style={{ fontStyle: "italic", color: "var(--accent)" }}>bói</em>
         </h1>
         <p style={{ marginTop: 18, fontSize: 17, color: "var(--ink-2)", lineHeight: 1.6 }}>
           Ứng dụng này coi Tử Vi như một <strong>hệ thống biểu tượng văn hoá</strong> — giống MBTI, Big Five, hay enneagram — không phải kênh thông tin từ vũ trụ. Mục tiêu là giúp bạn <em>đặt câu hỏi đúng về chính mình</em>, không phải nhận câu trả lời từ một tờ giấy.
@@ -37,7 +37,7 @@ export function ScienceScreen({ onBack }: ScienceProps) {
           body="Mô tả tính cách càng chung chung càng dễ thấy 'đúng với tôi' — hiện tượng được nhà tâm lý Bertram Forer ghi nhận năm 1949. Khi đọc một mô tả về cung Mệnh, hãy hỏi: 'Điều này có thật cụ thể với mình, hay nó đúng với 70% người tôi quen?' Chỉ giữ lại những điểm đặc thù." />
 
         <Principle number="03" title="Đặt câu hỏi, không nhận câu trả lời"
-          body="Mỗi cung trong ứng dụng này có 3 câu hỏi phản chiếu thay vì 'lời tiên tri'. Vai trò của lá số là gợi ý vùng nào trong cuộc sống đáng để bạn nhìn lại — không phải nói trước điều gì sẽ xảy ra. Câu trả lời tốt nhất đến từ kinh nghiệm thực tế của chính bạn." />
+          body="Mỗi cung trong ứng dụng này có 3 câu hỏi quan sát thay vì 'lời tiên tri'. Vai trò của lá số là gợi ý vùng nào trong cuộc sống đáng để bạn nhìn lại — không phải nói trước điều gì sẽ xảy ra. Câu trả lời tốt nhất đến từ kinh nghiệm thực tế của chính bạn." />
 
         <Principle number="04" title="Tránh tự ứng nghiệm"
           body="Khi bạn tin một dự đoán, bạn có xu hướng hành động theo nó (lời tiên tri tự thành). Nếu lá số nói 'năm nay khó khăn về sự nghiệp', bạn có thể thận trọng quá mức và bỏ lỡ cơ hội. Đọc khung này như một biển báo, không phải bản đồ định mệnh." />
@@ -62,7 +62,7 @@ export function ScienceScreen({ onBack }: ScienceProps) {
           Vương Đình Chi & <em style={{ fontStyle: "italic", color: "var(--accent)" }}>Trung Châu phái</em>
         </h2>
         <p style={{ marginTop: 12, fontSize: 15, color: "var(--ink-2)", lineHeight: 1.6 }}>
-          Khung &quot;phản chiếu, không phải bói&quot; trong ứng dụng này không phải tâm lý học phương Tây chụp lên Tử Vi — nó kế thừa di sản của <strong>Vương Đình Chi (Đàm Tích Vĩnh, sinh 1935)</strong>, truyền nhân đời thứ tư của Trung Châu phái. Ông là người đầu tiên đưa bí truyền của trường phái này ra công chúng, hệ thống hóa Đẩu Số bằng tư duy phản biện và logic học hiện đại — biến nó từ &quot;dự đoán thụ động&quot; thành &quot;phân tích xu thế&quot;.
+          Tinh thần &quot;gợi ý quan sát, không phải bói&quot; trong ứng dụng này không phải tâm lý học phương Tây chụp lên Tử Vi — nó kế thừa di sản của <strong>Vương Đình Chi (Đàm Tích Vĩnh, sinh 1935)</strong>, truyền nhân đời thứ tư của Trung Châu phái. Ông là người đầu tiên đưa bí truyền của trường phái này ra công chúng, hệ thống hóa Đẩu Số bằng tư duy phản biện và logic học hiện đại — biến nó từ &quot;dự đoán thụ động&quot; thành &quot;phân tích xu thế&quot;.
         </p>
 
         <div style={{ marginTop: 24 }}>

@@ -41,7 +41,7 @@ function buildSmokeDoc(): PdfDocDefinition {
     content: [
       { text: "Hello Tử Vi Đẩu Số", style: "h1" },
       {
-        text: "chào mừng bạn đến với báo cáo phản chiếu — tấm gương quan sát cấu hình năng lượng bản mệnh.",
+        text: "chào mừng bạn đến với báo cáo luận giải — một cách quan sát cách cục năng lượng bản mệnh.",
         style: "body",
         margin: [0, 0, 0, 12],
       },
@@ -104,7 +104,7 @@ function buildSmokeDoc(): PdfDocDefinition {
       },
 
       {
-        text: "Phản chiếu, không phải bói. Cấu hình này mời bạn quan sát chính mình — không tiên đoán điều gì cả.",
+        text: "Gợi ý quan sát, không phải bói. Cách cục này mời bạn quan sát chính mình — không tiên đoán điều gì cả.",
         style: "mutedItalic",
       },
     ],

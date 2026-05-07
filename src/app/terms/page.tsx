@@ -22,7 +22,7 @@ export default function TermsPage() {
         <article style={{ fontSize: 15, lineHeight: 1.7, color: "var(--ink-2)", display: "grid", gap: 24 }}>
           <Section title="1. Bản chất của Dịch vụ">
             <p>
-              <strong>Tra Cứu Tử Vi AI</strong> là công cụ tham khảo dùng <strong>khung phản chiếu</strong> dựa trên
+              <strong>Tra Cứu Tử Vi AI</strong> là công cụ tham khảo dùng <strong>các gợi ý quan sát</strong> dựa trên
               cấu trúc Tử Vi Đẩu Số. Dịch vụ KHÔNG phải bói toán, KHÔNG tiên đoán tương lai, KHÔNG cam kết bất kỳ
               kết quả nào về tài chính, tình duyên, sức khoẻ, sự nghiệp.
             </p>
@@ -35,7 +35,7 @@ export default function TermsPage() {
 
           <Section title="2. Phạm vi sử dụng">
             <ul>
-              <li><strong>Khám phá bản thân</strong>: dùng như công cụ phản chiếu để tự nhìn nhận, không phải lời tiên tri.</li>
+              <li><strong>Khám phá bản thân</strong>: dùng như công cụ gợi ý quan sát để tự nhìn nhận, không phải lời tiên tri.</li>
               <li><strong>Học hỏi</strong>: tham khảo cấu trúc Tử Vi truyền thống + cách tiếp cận hiện đại.</li>
               <li><strong>Chia sẻ</strong>: gửi đường dẫn lá số cho bạn bè / người thân (chỉ chủ lá số xem được luận giải chi tiết).</li>
             </ul>

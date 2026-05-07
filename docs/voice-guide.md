@@ -10,7 +10,7 @@
 - **Register cổ điển + hiện đại 30/70** (NEW — v1.2): Hán-Việt **chỉ chiếm ~30%** — dành cho **tên sao**, **tên cách cục**, **tên cung**, **Tứ Hóa**, và **các thuật ngữ kỹ thuật không thể không dùng** (tọa thủ, tá thủ, tam phương tứ chính, đại hạn, lưu niên...). 70% còn lại là **tiếng Việt hiện đại** mô tả hành động, năng lượng, dynamic. Mục tiêu: đọc cảm thấy có cốt cách Tử Vi, nhưng không bí hiểm, không học giả hoá. Xem Section 3.1 để thấy cụ thể.
 - **Brightness — 5 cấp chuẩn** (NEW — v1.2): **Miếu (M) > Vượng (V) > Đắc (Đ) > Bình (B) > Hãm (H)**. Bỏ hệ 7 cấp cũ. Mapping: **Lợi → Đắc** (round up), **Bất / Hạ địa / Hạn → Hãm** (round down). Bảng `tuvi_brightness` migrate 7→5 rows; `brightness_notes` JSONB normalize. Code `normalizeBrightness()` ở `lib/interpretation/annotations.ts` xử lý legacy input từ iztro.
 - **CẤM TUYỆT ĐỐI surface phái comparison cho user** (NEW — v1.2 — HARD RULE): iztro = compute layer (Bắc/Trung phái), luận giải = Nam phái cho user dễ hiểu. Quyết định kiến trúc này KHÔNG được lộ ra user-facing content. **Cấm trong description, light_side, shadow_side, brightness narrative, luận giải LLM, UI hint**: "khác phái Bắc đọc là X", "theo phái Việt là Y, theo phái Trung là Z", "iztro tính ra Z nhưng theo Việt phái...", "đối chiếu Bắc/Trung phái". User chỉ cần đọc Nam phái reading directly — KHÔNG dữ kiện dư thừa. Phái comparison metadata thuộc về dev doc / migration commit message / system prompt internal, không phải prose output. **LLM phải tập trung vào luận giải, không phải so sánh truyền thống.**
-- **Star fundamental fields = NATURE only, KHÔNG cách cục formation** (NEW — v1.2 — HARD RULE): `description / light_side / shadow_side` của tuvi_stars phải mô tả **bản chất sao** (ngũ hành, vai trò trong Tử Vi, khí chất tự nhiên, lĩnh vực hoạt động) — KHÔNG được nói "Hợp X / Không hợp Y" với sao khác cụ thể. Cách cục formation là **contextual** — thuộc về layer composer/cluster knowledge / luận giải khi LLM thấy cấu hình cụ thể. Nếu bake "hợp/không hợp" vào fundamental description, LLM khi luận tổng hợp sẽ pull các phán đoán hợp/không hợp này ra như fact, gây bias + dư thừa. Sai.
+- **Star fundamental fields = NATURE only, KHÔNG cách cục formation** (NEW — v1.2 — HARD RULE): `description / light_side / shadow_side` của tuvi_stars phải mô tả **bản chất sao** (ngũ hành, vai trò trong Tử Vi, khí chất tự nhiên, lĩnh vực hoạt động) — KHÔNG được nói "Hợp X / Không hợp Y" với sao khác cụ thể. Cách cục formation là **contextual** — thuộc về layer composer/cluster knowledge / luận giải khi LLM thấy cách cục cụ thể. Nếu bake "hợp/không hợp" vào fundamental description, LLM khi luận tổng hợp sẽ pull các phán đoán hợp/không hợp này ra như fact, gây bias + dư thừa. Sai.
   - ❌ Cấm: "Hợp đồng cung Thiên Phủ", "Không hợp gặp Hỏa Linh nặng", "Hợp các cách Tử Phủ Vũ Tướng (đồng cung Thiên Phủ...)"
   - ✅ OK: "Vũ Khúc thuộc Âm Kim, đi cùng nhóm Tử Phủ Vũ Tướng" (chỉ name nhóm sao thuộc về, không phán đoán)
   - ✅ OK: "Tại Dậu là 'nhật lạc tây sơn' — ở vị tối" (brightness fact tại branch cụ thể)
@@ -68,10 +68,10 @@ Tử Vi here is a reflection, not a prophecy. The following phrasings are banned
 
 - **Future-determinative**: "sẽ giàu", "sẽ ốm", "sẽ cưới năm 28", "đến năm X bạn sẽ...", "tất sẽ phát"
 - **Determinative modals**: "chắc chắn", "tất yếu", "phải", "không thể tránh", "đã định"
-- **Soft prediction (still banned)**: "có khả năng cao sẽ...", "thường thì sẽ..." → restate as observation about configuration, not future
+- **Soft prediction (still banned)**: "có khả năng cao sẽ...", "thường thì sẽ..." → restate as observation about the present cách cục, not future
 - **Outcome promises**: "sẽ thành công", "sẽ đổ vỡ", "sẽ vượt qua"
 
-Replace with descriptions of the configuration that is present *now*:
+Replace with descriptions of the cách cục that is present *now*:
 
 - Bad: "Đại Hạn 34–43 sẽ là giai đoạn phát tài."
 - Good: "Đại Hạn 34–43 cư tại cung có Vũ Khúc Hóa Lộc tọa thủ — giai đoạn này khí tài tụ về vùng năng lực hành động cá nhân."
@@ -110,7 +110,25 @@ Exceptions (whitelisted):
 
 When a tech word leaks into user copy, replace with thuần Việt — see Section 2.3 mapping table.
 
-#### 2.1.4 No predictive imperative tone
+#### 2.1.4 Terminology surface rule
+
+`Phản chiếu, không phải bói` remains the internal philosophy and LLM guardrail. In user-facing helper text, avoid using `khung phản chiếu` as a product label because it reads abstract. Prefer:
+
+- `gợi ý quan sát` for default user-facing copy
+- `mở luận giải` for navigation/action copy
+- `tham chiếu dân gian` for Cân xương and similar folk-table supplements
+- `quán chiếu` only sparingly in the Tâm linh layer
+
+Examples:
+
+- Bad: `Bạn có thể mở khung phản chiếu.`
+- Good: `Bạn có thể mở luận giải.`
+- Bad: `Đây là khung phản chiếu Cân xương.`
+- Good: `Đây là tham chiếu dân gian, dùng như gợi ý quan sát.`
+
+Do not mechanically replace `phản chiếu` when it literally means mirroring, or when it appears inside internal philosophy docs and safety prompts.
+
+#### 2.1.5 No predictive imperative tone
 
 Avoid commanding the user. The frame is invitational.
 
@@ -143,8 +161,8 @@ The Tâm linh layer never asserts what the user *is* in soul terms. Banned:
 
 Replace with reflective framing:
 
-- "cấu hình này có thể đọc như..."
-- "trong khung phản chiếu, dấu hiệu này gợi mở rằng..."
+- "cách cục này có thể đọc như..."
+- "dấu hiệu này gợi mở rằng..."
 - "có thể là tín hiệu kiếp này bài học..."
 
 #### 2.1.7 No open-ended questions at the end of any luận giải block
@@ -153,7 +171,7 @@ This is a hard rule that will surprise authors used to "facilitative" writing. *
 
 Why: questions at the end break the user's reading vibe — they shift the user from receiving reflection to performing self-interrogation. The reflection should land. The user can sit with it. If they want to journal, they will.
 
-- Bad ending: "Bạn nghĩ sao về cấu hình này?"
+- Bad ending: "Bạn nghĩ sao về cách cục này?"
 - Bad ending: "Liệu bạn có nhận ra mình trong điều này không?"
 - Bad ending: "Câu hỏi gợi mở: bạn cảm thấy thế nào khi đọc đoạn này?"
 - Good ending (Truyền thống): "Phận Mệnh hoàn toàn dựa vào bản thể tinh diệu của Dương Lương."
@@ -164,7 +182,7 @@ The legacy `palace-questions.ts` (12 cung × 3 câu hỏi) is a separate **journ
 
 #### 2.1.8 No hypotheticals about stars or mutagens not present in the chart
 
-The chart is a concrete configuration. Luận giải must read **what is**, not what could be. Banned:
+The chart is a concrete cách cục. Luận giải must read **what is**, not what could be. Banned:
 
 - "nếu gặp Tả Hữu thì..."
 - "nếu Hóa Khoa hội chiếu thì cách này sẽ thành..."
@@ -346,10 +364,10 @@ Each layer has a distinct register. The same chart fact reads differently in eac
 **Recommended structure:**
 
 1. **Vị trí + chính tinh** — đặt khung: "Mệnh nằm tại cung X, chính tinh là Y..."
-2. **Sao phụ trợ + cấu hình đồng cung** — "Cùng cung có Thiên Việt, Thiên Hỷ..."
+2. **Sao phụ trợ + cách cục đồng cung** — "Cùng cung có Thiên Việt, Thiên Hỷ..."
 3. **Tam phương tứ chính** — đọc bốn-cung-trọng-yếu: "Đối cung là Z; tam hợp Tài Quan có..."
 4. **Phi hóa** — đọc Tứ Hóa (Lộc / Quyền / Khoa / Kỵ): "Hóa Lộc nhập Phu Thê, Hóa Quyền nhập Phúc Đức..."
-5. **Tổng kết** — một quan sát declarative về cấu hình tích hợp.
+5. **Tổng kết** — một quan sát declarative về cách cục tích hợp.
 
 **Tone rules:**
 
@@ -358,7 +376,7 @@ Each layer has a distinct register. The same chart fact reads differently in eac
 - Khi iztro lệch với Việt phái về brightness, theo Việt phái; có thể note "(theo phái Trung là X)" khi cần.
 - **THUẦN VIỆT TUYỆT ĐỐI** — không lẫn tiếng Anh trong văn xuôi (energy, vibe, level, focus, frame, layer...). Hán-Việt OK theo whitelist 2.2.3.
 
-**Ending:** Một quan sát declarative về cấu hình. **Không bao giờ là câu hỏi.**
+**Ending:** Một quan sát declarative về cách cục. **Không bao giờ là câu hỏi.**
 
 ### 3.2 Layer: Tâm lý
 
@@ -366,7 +384,7 @@ Each layer has a distinct register. The same chart fact reads differently in eac
 
 - **Anchor in the Tử Vi term FIRST**, then translate to a behavioral observation in modern Vietnamese. The Tử Vi anchor must be recognizable — this is not "psychology that happens to mention some star names". It is "Tử Vi behavior reading expressed in modern terms".
 - Modern psychology vocabulary is permitted: Big Five, attachment style, cognitive bias, secondary attachment, regulation, repair. Use sparingly, as glosses.
-- Avoid Jungian shadow vocabulary unless the configuration genuinely calls for it. "Mặt khuất" and "mặt sáng" are the project's house terms.
+- Avoid Jungian shadow vocabulary unless the cách cục genuinely calls for it. "Mặt khuất" and "mặt sáng" are the project's house terms.
 - **Not diagnostic.** Behavior observation, not clinical labeling.
 
 **Audience:** Readers who want to understand themselves through the chart, not necessarily fluent in Tử Vi terminology. They will accept Hán-Việt anchors with brief unpacking.
@@ -402,11 +420,11 @@ Each layer has a distinct register. The same chart fact reads differently in eac
 
 **Tone rules:**
 
-- Use reflective framing: "trong khung phản chiếu...", "có thể là tín hiệu kiếp này...", "cấu hình này có thể đọc như...", "ánh sáng nội tại này có dịp..."
-- The Witness reference ("Người Chứng Kiến nơi đây có dịp quan sát...") is a signature move of this layer — use it when the chart configuration genuinely invites the dual-perspective read (ego pull vs deeper noticing). Do not over-use.
+- Use careful observation framing: "có thể là tín hiệu kiếp này...", "cách cục này có thể đọc như...", "dấu hiệu này gợi mở rằng...", "ánh sáng nội tại này có dịp..."
+- The Witness reference ("Người Chứng Kiến nơi đây có dịp quan sát...") is a signature move of this layer — use it when the chart cách cục genuinely invites the dual-perspective read (ego pull vs deeper noticing). Do not over-use.
 - Not preaching: do not write "bạn cần buông bỏ", "bạn nên tha thứ", "bạn phải chấp nhận".
 - Not claiming soul nature: do not write "bạn LÀ Linh hồn già", "bạn LÀ Old Soul", "linh hồn của bạn đã sống nhiều kiếp".
-- Frame the hardest configurations as soul-chosen curriculum without making it sound deserved or punitive. "Linh hồn đã chọn cấu trúc này để..." is acceptable as a frame; "bạn bị nghiệp nặng" is not.
+- Frame the hardest cách cục as soul-chosen curriculum without making it sound deserved or punitive. "Linh hồn đã chọn cấu trúc này để..." is acceptable as a frame; "bạn bị nghiệp nặng" is not.
 
 **Ending:** A contemplative declarative. Often a short, balanced, slightly aphoristic sentence. **Never a question.**
 
@@ -469,21 +487,21 @@ These three paragraphs are the gold standard. They have been approved by the pro
 
 ### 4.3 Sample — Tâm linh
 
-> Cấu hình Dương Lương cùng Hãm tại Dậu, **không Hóa nào nhập Mệnh hay tam phương** — đây là dấu hiệu của một bản mệnh dựa hoàn toàn vào tinh diệu gốc, không có "gió thuận" từ Tứ Hóa năm sinh phù trợ trực tiếp.
+> Cách cục Dương Lương cùng Hãm tại Dậu, **không Hóa nào nhập Mệnh hay tam phương** — đây là dấu hiệu của một bản mệnh dựa hoàn toàn vào tinh diệu gốc, không có "gió thuận" từ Tứ Hóa năm sinh phù trợ trực tiếp.
 >
-> Trong khung phản chiếu, cấu hình này có thể là tín hiệu kiếp này **bài học không nằm ở việc được Tứ Hóa nâng đỡ**, mà ở việc học cách tự giữ ánh sáng và lòng nhân khi không ai phong cho vai trò.
+> Cách cục này có thể là tín hiệu kiếp này **bài học không nằm ở việc được Tứ Hóa nâng đỡ**, mà ở việc học cách tự giữ ánh sáng và lòng nhân khi không ai phong cho vai trò.
 >
 > **Thân cư Mệnh**: bài học cũng không tách thành hai luồng — bản thể và hành trình là một. Mỗi việc làm đều chạm thẳng vào lõi, không có vai diễn để rút về.
 >
 > Người Chứng Kiến nơi đây có dịp quan sát: ego muốn có sân khấu, muốn ai đó công nhận lòng tốt — và phần sâu hơn biết rằng ánh sáng không sinh ra để được công nhận.
 >
-> Đây là một cấu hình của ánh sáng nội tại không cần khán giả: lòng nhân không cần được nhận để vẫn là lòng nhân, và ánh sáng không cần soi để vẫn là ánh sáng.
+> Đây là một cách cục của ánh sáng nội tại không cần khán giả: lòng nhân không cần được nhận để vẫn là lòng nhân, và ánh sáng không cần soi để vẫn là ánh sáng.
 
 **What to notice:**
 
 - Compression — shorter than the other two samples, but with no loss of depth.
-- "Trong khung phản chiếu..." is a hedge that signals the reflective frame — never claims soul nature.
-- The Witness reference is used once, where the configuration genuinely invites it (the Mệnh-anchored Thân tightens ego/Witness duality).
+- "Cách cục này có thể đọc như..." is a hedge that signals the reflective frame — never claims soul nature.
+- The Witness reference is used once, where the cách cục genuinely invites it (the Mệnh-anchored Thân tightens ego/Witness duality).
 - The closing aphorism is balanced and slightly tautological by design — a contemplative landing, not a moral.
 - The word "ego" is permitted in this layer as a thin import; it carries the precise meaning needed and there is no good Vietnamese single-word equivalent for "small-self ego pull". Use sparingly.
 
@@ -498,7 +516,7 @@ Eight to ten representative strings drawn from `docs/ui-text-audit.md`, with bef
 | `ExportMenu.tsx:67` | "Xuất PDF" | "Xuất tệp PDF" hoặc "Xuất lá số" (chế độ "Chỉ lá số") | "Xuất PDF" reads as code-switch. "Xuất tệp PDF" anchors in Vietnamese. "Xuất lá số" is even better when context is clear — it speaks the domain. |
 | `PdfExportOverlay.tsx` (status) | "Đang dựng PDF" | "Đang dựng tệp PDF" | Same anchor; small but consistent. "Đang dựng" is fine as the verb. |
 | `OnboardScreen.tsx:146` | `title="Xoá"` | `title="Xoá lá số này"` (no question mark; declarative-imperative tooltip) | A bare "Xoá" tooltip is fine on the button surface but the title attribute is read by assistive tech as a sentence — the longer form reads more humanely. Question marks in tooltips invite uncertainty; avoid. |
-| `ChartScreen.tsx:318` | "Bấm vào một cung để đọc khung phản chiếu." | "Bạn có thể bấm vào một cung để mở khung phản chiếu." | Imperative → invitational. "Mở" is closer to the affordance than "đọc" for the action of opening the palace screen. |
+| `ChartScreen.tsx:318` | "Bấm vào một cung để đọc khung phản chiếu." | "Bạn có thể bấm vào một cung để mở luận giải." | Imperative → invitational. Also removes `khung phản chiếu` from app chrome; `mở luận giải` names the action more clearly. |
 | `OverviewScreen.tsx:694` | 'Bấm "Luận giải khía cạnh" để LLM phân tích bức tranh đan xen giữa các cung trong khía cạnh này.' | 'Bạn có thể bấm "Luận giải khía cạnh" để xem phân tích bức tranh đan xen giữa các cung trong khía cạnh này.' | Removes the user-visible "LLM" (code-switch + leaks implementation) and softens the imperative. |
 | `OverviewScreen.tsx:162` | "Không tải được kiến thức: {error}" | "Chưa đọc được dữ liệu Tử Vi: {error}" | "Tải được" reads tech-y. "Đọc được dữ liệu" is gentler and consistent with the reflective register. |
 | `SignInPage.tsx:70` | "Em đã gửi đường dẫn xác thực đến..." | "Đường dẫn xác thực đã được gửi tới..." | First-person "Em" is overly casual for a Tử Vi reflection app. Passive voice is neutral and respectful. |
@@ -507,7 +525,7 @@ Eight to ten representative strings drawn from `docs/ui-text-audit.md`, with bef
 | `foreword.ts:42` (PDF section title) | "Khung lá số — nạp âm, Mệnh-Cục, Thân vị, Mệnh chủ và Thân chủ" | (keep — no change needed) | Already on-voice: thuần Việt + Hán-Việt domain terms held. |
 | LLM system prompt directive | "Output should be in Vietnamese only." | "Toàn bộ kết quả PHẢI bằng tiếng Việt." | Both intent identical, but the Vietnamese instruction in a Vietnamese-output system prompt is stronger — the model anchors register from instructions. The current prompt at `src/lib/interpretation/llm-prompt.ts:78–99` already does this; preserve it during Sprint 1. |
 | LLM directive — endings | (none) | "Mỗi luận giải KẾT BẰNG MỘT CÂU QUAN SÁT TRẦN THUẬT — KHÔNG kết bằng câu hỏi mở." | New rule per Section 2.1.7. The current prompt does not enforce no-question-at-end; Sprint 1 must add this directive. |
-| LLM directive — hypotheticals | (none explicit) | "Luận giải PHẢI bám đúng cấu hình thực tế của lá số. KHÔNG dùng giả định 'nếu có X thì...' về sao hay Tứ Hóa không có trong lá số. Được phép quan sát sự vắng mặt: 'Tứ Hóa không nhập Mệnh.'" | New rule per Section 2.1.8. Add to system prompt during Sprint 1. |
+| LLM directive — hypotheticals | (none explicit) | "Luận giải PHẢI bám đúng cách cục thực tế của lá số. KHÔNG dùng giả định 'nếu có X thì...' về sao hay Tứ Hóa không có trong lá số. Được phép quan sát sự vắng mặt: 'Tứ Hóa không nhập Mệnh.'" | New rule per Section 2.1.8. Add to system prompt during Sprint 1. |
 
 ---
 

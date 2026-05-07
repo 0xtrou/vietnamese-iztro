@@ -44,7 +44,7 @@
 
   <!-- Captions -->
   <text x="420" y="430" font-family="Helvetica" font-size="22" fill="#C5BBA8">12 cung × 3 tầng × 2 góc nhìn</text>
-  <text x="420" y="465" font-family="Helvetica" font-size="22" fill="#C5BBA8">Phản chiếu, không phải bói.</text>
+  <text x="420" y="465" font-family="Helvetica" font-size="22" fill="#C5BBA8">Gợi ý quan sát, không phải bói.</text>
 
   <!-- Bottom URL -->
   <text x="80" y="585" font-family="Helvetica" font-size="18" fill="#8B8579" letter-spacing="2">IZTRO.SOLO.ENGINEER</text>

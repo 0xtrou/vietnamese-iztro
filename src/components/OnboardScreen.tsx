@@ -91,7 +91,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
           </h1>
           <p style={{ marginTop: 16, fontSize: 16, color: "var(--ink-2)", maxWidth: 520 }}>
             Phép tính dựa trên thư viện <code style={{ fontFamily: "var(--sans)", fontSize: 13 }}>iztro</code>{" "}
-            (lịch pháp chuẩn xác). Diễn giải là <strong>khung phản chiếu</strong>, không phải tiên đoán.
+            (lịch pháp chuẩn xác). Diễn giải là <strong>gợi ý quan sát</strong>, không phải tiên đoán.
           </p>
         </div>
 

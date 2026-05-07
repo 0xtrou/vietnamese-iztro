@@ -145,7 +145,7 @@ export function buildGlossary(index: KnowledgeIndex): PdfContent[] {
       style: "body",
     }),
     termRow("Tam phương tứ chính", {
-      text: "Cấu hình 4 cung: cung tự + cung đối (cách 6) + 2 cung tam hợp (cách 4 và cách 8). Cát hung của 1 cung phải nhìn cả 4.",
+      text: "Cách cục 4 cung: cung tự + cung đối (cách 6) + 2 cung tam hợp (cách 4 và cách 8). Cát hung của 1 cung phải nhìn cả 4.",
       style: "body",
     }),
     termRow("Phi hóa", {

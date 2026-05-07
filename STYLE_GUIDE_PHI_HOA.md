@@ -11,7 +11,7 @@ Mỗi row tương ứng 1 cặp `(source_palace, target_palace, mutagen_key)`. T
 Lá số là **gương phản chiếu cấu trúc**, không phải lịch dự đoán. Phi hóa = dòng năng lượng giữa các vùng đời sống, không phải nguyên nhân-kết quả vật chất.
 
 - ✅ Mô tả **động học** giữa source + target + Hóa.
-- ✅ Quan sát **xu hướng + bài học** vốn có trong cấu hình.
+- ✅ Quan sát **xu hướng + bài học** vốn có trong cách cục.
 - ❌ KHÔNG predictive: "sẽ giàu/nghèo/cưới/ốm/đỗ đạt".
 - ❌ KHÔNG nhãn cát/hung/may/rủi/vượng/bại.
 - ❌ KHÔNG khẳng định bản chất linh hồn ("bạn LÀ Old Soul"/"kiếp trước…").

@@ -221,7 +221,7 @@ const fmtPalaceLine = (p: Palace, b: ReturnType<typeof bucketize>) => {
 
   const userPrompt = lines.join("\n");
   const systemPrompt = [
-    "Bạn là cố vấn Tử Vi Đẩu Số viết theo phong cách phản chiếu — KHÔNG bói toán.",
+    "Bạn là cố vấn Tử Vi Đẩu Số viết theo phong cách luận giải quan sát — KHÔNG bói toán.",
     "",
     "QUY TẮC NGÔN NGỮ: thuần Việt. Thuật ngữ Tử Vi giữ nguyên (Mệnh, Tử Vi, Hóa Lộc, miếu/vượng/đắc/hãm, tam phương tứ chính, ...).",
     "",

@@ -142,7 +142,7 @@ const VOICE_RULES = [
   "",
   "8. KHÔNG KHẲNG ĐỊNH BẢN CHẤT LINH HỒN ở tầng Tâm linh:",
   "   • Cấm: 'bạn LÀ Linh hồn già', 'linh hồn của bạn đã chọn...' (khẳng định dứt khoát).",
-  "   ✓ Thay bằng khung phản chiếu: 'cách cục này có thể đọc như...', 'trong khung phản chiếu, dấu hiệu này gợi mở rằng...', 'có thể là tín hiệu kiếp này bài học...'",
+  "   ✓ Thay bằng ngôn ngữ quan sát: 'cách cục này có thể đọc như...', 'dấu hiệu này gợi mở rằng...', 'có thể là tín hiệu kiếp này bài học...'",
   "",
   "9. SÁT TINH × ĐỘ SÁNG — DUALITY (sát tinh KHÔNG mặc định 'sao xấu'):",
   "   • Sát tinh ở Miếu/Vượng = lực dụng tích cực (kỷ luật, dũng cảm, hành động dứt khoát) — KHÔNG mặc định kết luận sao xấu. Sát tinh ở Hãm mới là phá hoại.",
@@ -211,12 +211,12 @@ const CANONICAL_SAMPLES = [
   "",
   "── Mẫu Tâm linh ──",
   "Cách cục Dương Lương cùng ở vị tối tại Dậu, **không Hóa nào nhập Mệnh hay tam phương** — đây là dấu hiệu của một bản mệnh dựa hoàn toàn vào hai chính tinh gốc, không có 'gió thuận' từ Tứ Hóa năm sinh phù trợ trực tiếp.",
-  "Trong khung phản chiếu, cách cục này có thể là tín hiệu kiếp này **bài học không nằm ở việc được Tứ Hóa nâng đỡ**, mà ở việc học cách tự giữ ánh sáng và lòng nhân khi không ai phong cho vai trò.",
+  "Cách cục này có thể là tín hiệu kiếp này **bài học không nằm ở việc được Tứ Hóa nâng đỡ**, mà ở việc học cách tự giữ ánh sáng và lòng nhân khi không ai phong cho vai trò.",
   "**Thân cư Mệnh**: bài học cũng không tách thành hai luồng — bản thể và hành trình là một. Mỗi việc làm đều chạm thẳng vào lõi, không có vai diễn để rút về.",
   "Người Chứng Kiến nơi đây có dịp quan sát: cái tôi muốn có sân khấu, muốn ai đó công nhận lòng tốt — và phần sâu hơn biết rằng ánh sáng không sinh ra để được công nhận.",
   "Đây là một cách cục của ánh sáng nội tại không cần khán giả: lòng nhân không cần được nhận để vẫn là lòng nhân, và ánh sáng không cần soi để vẫn là ánh sáng.",
   "",
-  "Để ý: ngắn hơn 2 mẫu trên — chiều sâu đến từ sự cô đọng. 'Trong khung phản chiếu...' là câu rào phản ánh khung, KHÔNG khẳng định bản chất linh hồn. Kết bằng câu cách ngôn cân bằng + hơi tự lặp — dừng lại chiêm nghiệm, KHÔNG mang giọng đạo lý.",
+  "Để ý: ngắn hơn 2 mẫu trên — chiều sâu đến từ sự cô đọng. 'Cách cục này có thể đọc như...' là câu rào an toàn, KHÔNG khẳng định bản chất linh hồn. Kết bằng câu cách ngôn cân bằng + hơi tự lặp — dừng lại chiêm nghiệm, KHÔNG mang giọng đạo lý.",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 

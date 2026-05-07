@@ -10,8 +10,8 @@ export function buildForeword(): PdfContent[] {
     {
       text: [
         "Lá số Tử Vi Đẩu Số trong báo cáo này được trình bày như ",
-        { text: "tấm gương phản chiếu", bold: true },
-        ", không phải lời tiên đoán. Mỗi sao, mỗi cung, mỗi phi hóa là một lát cắt của cấu hình năng lượng bản mệnh — lát cắt nào cũng có chiều cát, chiều khảo, chiều phát, chiều nén.",
+        { text: "gợi ý quan sát", bold: true },
+        ", không phải lời tiên đoán. Mỗi sao, mỗi cung, mỗi phi hóa là một lát cắt của cách cục năng lượng bản mệnh — lát cắt nào cũng có chiều cát, chiều khảo, chiều phát, chiều nén.",
       ],
       style: "body",
       margin: [0, 0, 0, 8],
@@ -26,7 +26,7 @@ export function buildForeword(): PdfContent[] {
         { text: "đại quý", italics: true },
         ", ",
         { text: "đại hung", italics: true },
-        " — đây là dấu chỉ chiều mạnh của cấu hình, không phải nhãn số phận. Đọc một bản mệnh là đọc bản đồ tiềm năng + khảo nghiệm: đất nào thuận dòng, đất nào nén lại; chiều nào cần nuôi, chiều nào cần buông.",
+        " — đây là dấu chỉ chiều mạnh của cách cục, không phải nhãn số phận. Đọc một bản mệnh là đọc bản đồ tiềm năng + khảo nghiệm: đất nào thuận dòng, đất nào nén lại; chiều nào cần nuôi, chiều nào cần buông.",
       ],
       style: "body",
       margin: [0, 0, 0, 8],

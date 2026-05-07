@@ -185,7 +185,7 @@ const VOICE_RULES = [
   "",
   "8. KHÔNG CHẨN ĐOÁN LÂM SÀNG ở Tâm lý: cấm các nhãn rối loạn nhân cách (kiểu 'ái kỷ', 'gắn bó né tránh' dùng như chẩn đoán). Dùng câu rào: 'thường biểu lộ thành...', 'có khuynh hướng...'.",
   "",
-  "9. KHÔNG KHẲNG ĐỊNH BẢN CHẤT LINH HỒN ở Tâm linh: cấm 'bạn LÀ Linh hồn già'. Dùng 'cách cục này có thể đọc như...', 'trong khung phản chiếu, dấu hiệu này gợi mở rằng...'.",
+  "9. KHÔNG KHẲNG ĐỊNH BẢN CHẤT LINH HỒN ở Tâm linh: cấm 'bạn LÀ Linh hồn già'. Dùng 'cách cục này có thể đọc như...', 'dấu hiệu này gợi mở rằng...'.",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 
@@ -334,7 +334,7 @@ const TRUYENTHONG_CLASSICAL_STYLE = [
   "   • KHÔNG tiên đoán năm/sự kiện cụ thể (\"năm X sẽ giàu/ốm/cưới\")",
   "   • KHÔNG nhãn \"đại cát/đại hung/sướng/khổ\"",
   "   • Cách cục có tên CHỈ khi đủ sao điều kiện",
-  "   • KHÔNG kết bằng câu hỏi phản chiếu — luận giải dừng tự nhiên ở phần kết",
+  "   • KHÔNG kết bằng câu hỏi mở — luận giải dừng tự nhiên ở phần kết",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 
@@ -379,7 +379,7 @@ export function buildPalaceSynthesisSystemPrompt(
       "[3-5 câu — tổng hợp tam hợp + đối cung + Triệt Tuần + phi hóa cổ điển. Cát/hung dùng như mô tả khí, không phải nhãn giá trị.]",
       "",
       "## " + (frame === "nature" ? "Khí thế cách cục · đất phát huy" : "Khảo nghiệm bản mệnh"),
-      "[3-5 câu — Hán-Việt cổ điển, có nhịp song hành. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi phản chiếu.]",
+      "[3-5 câu — Hán-Việt cổ điển, có nhịp song hành. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
     );
   } else {
     lines.push(
@@ -391,7 +391,7 @@ export function buildPalaceSynthesisSystemPrompt(
       "[3-5 câu nêu các tương tác chính: cụm sao × phi hóa × tam phương × chi]",
       "",
       "## " + (frame === "nature" ? "Hướng phát triển" : "Bài học cốt lõi"),
-      "[3-5 câu — nếu khung Bản chất: đất phù hợp + hướng nở; nếu khung Bài học: bài học cần thấy + chữa lành. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi phản chiếu.]",
+      "[3-5 câu — nếu khung Bản chất: đất phù hợp + hướng nở; nếu khung Bài học: bài học cần thấy + chữa lành. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
     );
   }
   return lines.join("\n");
@@ -583,7 +583,7 @@ export function buildOverviewSynthesisSystemPrompt(
       "[3-5 câu — phi hóa giữa các cung trong khía cạnh, có nhịp song hành]",
       "",
       "## " + (frame === "nature" ? "Khí thế cách cục · đất phát huy" : "Khảo nghiệm khía cạnh"),
-      "[3-5 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi phản chiếu.]",
+      "[3-5 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
     );
   } else {
     lines.push(
@@ -595,7 +595,7 @@ export function buildOverviewSynthesisSystemPrompt(
       "[3-5 câu nêu các tương tác chính + phi hóa nội bộ giữa cung]",
       "",
       "## " + (frame === "nature" ? "Đất phát triển + hướng nở" : "Bài học cốt lõi"),
-      "[3-5 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi phản chiếu.]",
+      "[3-5 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
     );
   }
   return lines.join("\n");
@@ -791,7 +791,7 @@ export function buildChartFrameSynthesisSystemPrompt(
       "[3-5 câu — quan hệ Mệnh nạp âm với Cục, Thân vị, Mệnh chủ + Thân chủ với độ sáng]",
       "",
       "## " + (frame === "nature" ? "Khí thế khung · đất phát huy" : "Khảo nghiệm cấu trúc"),
-      "[3-4 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi phản chiếu.]",
+      "[3-4 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
     );
   } else {
     lines.push(
@@ -803,7 +803,7 @@ export function buildChartFrameSynthesisSystemPrompt(
       "[3-5 câu phân tích quan hệ Mệnh nạp âm với Cục, vị trí Thân, ý nghĩa Mệnh chủ + Thân chủ]",
       "",
       "## " + (frame === "nature" ? "Đất phát triển + hướng nở" : "Bài học cốt lõi của khung"),
-      "[3-4 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi phản chiếu.]",
+      "[3-4 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
     );
   }
   return lines.join("\n");
@@ -944,7 +944,7 @@ export function buildPeriodSynthesisSystemPrompt(
       "[3-5 câu — 4 Hóa phi tinh đáp xuống cung nào, vị trí Bản Mệnh mang sao gì, có tạo cách cục giai đoạn không]",
       "",
       "## " + (frame === "nature" ? "Khí thế giai đoạn · đất phát huy" : "Khảo nghiệm giai đoạn"),
-      "[3-4 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi phản chiếu.]",
+      "[3-4 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
     );
   } else {
     lines.push(
@@ -956,7 +956,7 @@ export function buildPeriodSynthesisSystemPrompt(
       "[3-5 câu nêu 4 Hóa phi tinh đáp xuống đâu, vùng nào tô màu mạnh nhất]",
       "",
       "## " + (frame === "nature" ? "Đất phát triển trong giai đoạn" : "Bài học giai đoạn"),
-      "[3-4 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi phản chiếu.]",
+      "[3-4 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
     );
   }
   return lines.join("\n");

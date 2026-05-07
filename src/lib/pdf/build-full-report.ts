@@ -485,7 +485,7 @@ function buildDocShell(
   const titleSuffix = mode === "full" ? "Báo cáo đầy đủ" : "Lá số";
   const subjectText =
     mode === "full"
-      ? `Lá số Tử Vi Đẩu Số — báo cáo phản chiếu — ${docName}`
+      ? `Lá số Tử Vi Đẩu Số — báo cáo quan sát — ${docName}`
       : `Lá số Tử Vi Đẩu Số — ${docName}`;
 
   return {

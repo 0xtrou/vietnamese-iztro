@@ -1,6 +1,6 @@
-# Tử Vi Đẩu Số · phản chiếu, không phải bói
+# Tử Vi Đẩu Số · gợi ý quan sát, không phải bói
 
-Ứng dụng web bằng tiếng Việt để lập lá số Tử Vi Đẩu Số và đọc nó như một **khung phản chiếu**, không phải tiên đoán.
+Ứng dụng web bằng tiếng Việt để lập lá số Tử Vi Đẩu Số và đọc nó như một **hệ gợi ý quan sát**, không phải tiên đoán.
 
 Triết lý: tách rigorous calendar math (do thư viện [iztro](https://github.com/SylarLong/iztro) xử lý) khỏi diễn giải hành vi (được trình bày như khung quan sát có thể kiểm chứng, kèm chú giải về hiệu ứng Barnum, tự ứng nghiệm, và ba lăng kính đọc văn hoá / tâm lý / tổ chức).
 
@@ -31,9 +31,9 @@ Triết lý: tách rigorous calendar math (do thư viện [iztro](https://github
 - 14 archetype sao chính, mỗi sao có:
   - Equivalent hiện đại (sovereign / steward / strategist / ...)
   - 3 khuôn mẫu hành vi quan sát được, có cả mặt sáng và mặt tối
-- 12 bộ câu hỏi phản chiếu riêng cho từng cung (Mệnh, Phụ Mẫu, Quan Lộc, ...)
+- 12 bộ câu hỏi quan sát riêng cho từng cung (Mệnh, Phụ Mẫu, Quan Lộc, ...)
 - Tam phương tứ chính: cung đối + 2 cung tam hợp
-- **Nhật ký phản chiếu** với tự lưu sau 1 giây gõ phím (debounced)
+- **Nhật ký quan sát** với tự lưu sau 1 giây gõ phím (debounced)
 - Lịch sử ghi chú đầy đủ theo cung × lá số
 
 **Khung khoa học:**
@@ -71,14 +71,14 @@ src/
   lib/
     iztro-service.ts    # Façade: validate, compute, periods, phi hóa, persistence
     archetypes.ts       # 14 sao chính với 3 khuôn mẫu/sao
-    palace-questions.ts # 12 cung × 3 câu hỏi phản chiếu
+    palace-questions.ts # 12 cung × 3 câu hỏi quan sát
 ```
 
 ## Các quyết định thiết kế
 
 **Tại sao Tứ Hóa chỉ hiện giai đoạn đang xem (không overlay)?** Khi học, dễ nhầm hóa natal với hóa phi tinh. Hiển thị riêng từng giai đoạn buộc người đọc nhận biết "hiện tôi đang xem hóa của thiên can nào".
 
-**Tại sao có 12 bộ câu hỏi riêng cho từng cung?** Cung Tài Bạch và Cung Phu Thê có nội dung phản chiếu khác hẳn. Câu hỏi chung chung dễ rơi vào hiệu ứng Barnum.
+**Tại sao có 12 bộ câu hỏi riêng cho từng cung?** Cung Tài Bạch và Cung Phu Thê có nội dung quan sát khác hẳn. Câu hỏi chung chung dễ rơi vào hiệu ứng Barnum.
 
 **Tại sao không có "tự hóa" và đọc tương tác giữa các cung?** Đó là phạm vi giai đoạn 2. v1 ưu tiên: rigorous calculation, archetype rõ ràng, journal hoạt động được, framing trung thực.
 
