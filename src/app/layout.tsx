@@ -3,6 +3,8 @@ import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { KnowledgeProvider } from "@/lib/knowledge-context";
 import { SettingsProvider } from "@/lib/settings-context";
+import { AppSplashScreen } from "@/components/AppSplashScreen";
+import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 
 const SITE_URL = "https://iztro.solo.engineer";
 const SITE_NAME = "Tra Cứu Tử Vi AI";
@@ -76,6 +78,12 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/manifest.webmanifest",
+    appleWebApp: {
+    capable: true,
+    title: SITE_NAME,
+    statusBarStyle: "default",
+    startupImage: ["/apple-touch-icon.png"],
+  },
   category: "lifestyle",
   formatDetection: {
     telephone: false,
@@ -122,6 +130,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <AppSplashScreen />
+        <ServiceWorkerRegistrar />
         <KnowledgeProvider>
           <SettingsProvider>
             {children}

@@ -84,6 +84,7 @@ html, body {
   color: var(--ink);
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 * { box-sizing: border-box; }
@@ -164,6 +165,90 @@ html, body {
 .synth-spinner-lg { width: 22px; height: 22px; border-width: 2.5px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+.app-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 6vw, 32px);
+  pointer-events: auto;
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--paper) 88%, var(--gold) 12%) 0%, transparent 38%),
+    linear-gradient(135deg, var(--paper), var(--paper-deep));
+  color: var(--ink);
+  animation: app-splash-enter 220ms ease-out both;
+}
+
+.app-splash--leaving {
+  pointer-events: none;
+  animation: app-splash-exit 360ms ease forwards;
+}
+
+.app-splash__card {
+  width: min(320px, 100%);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 30px clamp(22px, 7vw, 34px);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  box-shadow: 0 18px 56px var(--shadow);
+  text-align: center;
+}
+
+.app-splash__logo {
+  width: clamp(66px, 22vw, 86px);
+  height: clamp(66px, 22vw, 86px);
+  display: block;
+  border-radius: 16px;
+  box-shadow: 0 1px 0 var(--rule-soft);
+}
+
+.app-splash__rule {
+  width: 72px;
+  height: 1px;
+  margin-top: 4px;
+  background: linear-gradient(90deg, transparent, var(--rule), transparent);
+}
+
+.app-splash__title {
+  font-family: var(--serif);
+  font-size: clamp(22px, 7vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -0.2px;
+  color: var(--ink);
+}
+
+.app-splash__caption {
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+@keyframes app-splash-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes app-splash-exit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-splash,
+  .app-splash--leaving {
+    animation-duration: 120ms;
+  }
+}
+
 .synth-loading-row {
   display: flex;
   align-items: center;
@@ -222,6 +307,20 @@ html, body {
   margin-right: calc(-1 * clamp(14px, 4vw, 24px));
   padding-left: clamp(14px, 4vw, 24px);
   padding-right: clamp(14px, 4vw, 24px);
+  position: relative;
+}
+.chart-grid-scroll::after {
+  content: "";
+  position: sticky;
+  right: 0;
+  bottom: 0;
+  display: block;
+  width: 44px;
+  height: 1px;
+  margin-left: auto;
+  margin-top: -1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--paper));
 }
 .chart-grid {
   min-width: 680px;
@@ -238,19 +337,212 @@ html, body {
 .h1-screen { font-size: clamp(22px, 5vw, 34px); line-height: 1.15; letter-spacing: -0.3px; font-weight: 400; margin: 0; }
 .h2-screen { font-size: clamp(20px, 4.5vw, 30px); line-height: 1.15; letter-spacing: -0.2px; font-weight: 400; margin: 0; }
 
-/* Mobile-only adjustments for fixed inline styles we can't easily make fluid */
-@media (max-width: 640px) {
-  /* Form 2-col grid → stack */
-  .form-2col { grid-template-columns: 1fr !important; }
-  /* Hide non-essential secondary text on tight screens */
-  .hide-sm { display: none !important; }
-  /* Reduce decorative whitespace */
-  .label-eyebrow { letter-spacing: 0.08em; }
+.app-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.app-header-title {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.app-header-title-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.compact-action,
+.compact-action-group button {
+  min-height: 36px;
+}
+.auth-button-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.auth-email {
+  max-width: 18ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.period-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.period-button-group {
+  display: flex;
+  border: 1px solid var(--line);
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.period-button {
+  min-height: 36px;
+}
+.decadal-timeline-row {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.decadal-timeline-button {
+  min-height: 32px;
+}
+.pdf-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 13, 10, 0.78);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 4vw, 24px);
+}
+.pdf-overlay-header,
+.pdf-ready-toolbar,
+.pdf-error-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pdf-overlay-header {
+  justify-content: space-between;
+  margin-bottom: 16px;
+  color: #F5EFE3;
+}
+.pdf-overlay-title,
+.pdf-filename {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pdf-progress-bar {
+  width: min(320px, 100%);
+}
+.pdf-panel-copy {
+  max-width: min(360px, 100%);
 }
 
-/* Tap targets — ensure 44px on touch devices for buttons/links */
+@media (max-width: 640px) {
+  .form-2col,
+  .form-3col {
+    grid-template-columns: 1fr !important;
+  }
+  .onboard-form {
+    padding: 18px !important;
+  }
+  .saved-chart-row {
+    align-items: flex-start !important;
+    gap: 10px;
+  }
+  .onboard-form .btn[type="submit"] {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0 !important;
+  }
+  .hide-sm { display: none !important; }
+  .label-eyebrow { letter-spacing: 0.08em; }
+  .app-header {
+    padding: 12px 14px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .app-header-title {
+    flex-basis: 100%;
+  }
+  .app-header-title img {
+    width: 28px;
+    height: 28px;
+  }
+  .app-header-title-text {
+    font-size: 16px !important;
+  }
+  .app-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .auth-email {
+    max-width: 14ch;
+  }
+  .chart-topbar-left,
+  .chart-topbar-actions,
+  .period-controls,
+  .period-button-group {
+    width: 100%;
+  }
+  .chart-topbar-actions > * {
+    max-width: 100%;
+  }
+  .period-button-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .period-button {
+    border-bottom: 1px solid var(--line) !important;
+    white-space: normal;
+  }
+  .period-year-input {
+    min-height: 40px;
+    width: 100% !important;
+  }
+  .decadal-timeline-button {
+    min-height: 40px;
+    flex: 1 0 calc(25% - 4px);
+  }
+  .pdf-overlay-header {
+    align-items: flex-start;
+  }
+  .pdf-overlay-title {
+    flex: 1 1 180px;
+    white-space: normal;
+  }
+  .pdf-ready-toolbar {
+    align-items: stretch;
+  }
+  .pdf-ready-toolbar > * {
+    min-height: 40px;
+  }
+  .pdf-ready-toolbar a {
+    flex: 1 1 150px;
+    justify-content: center;
+  }
+  .pdf-filename {
+    flex-basis: 100%;
+    margin-left: 0 !important;
+  }
+  .pdf-error-actions {
+    justify-content: center;
+  }
+}
+
 @media (hover: none) and (pointer: coarse) {
-  .btn { min-height: 40px; }
+  .btn,
+  .compact-action,
+  .compact-action-group button,
+  .period-button,
+  .decadal-timeline-button {
+    min-height: 44px;
+  }
+  .input,
+  .select {
+    min-height: 44px;
+  }
 }
 
 /* LLM drawer full-width on mobile */

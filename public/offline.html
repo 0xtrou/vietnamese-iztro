@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Không có kết nối — Tử Vi AI</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0F0D0B;
+      --text: #E8E0D0;
+      --muted: #8B8070;
+      --accent: #C4A86B;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #F5EFE3;
+        --text: #1A1714;
+        --muted: #6B6360;
+        --accent: #7B6A3E;
+      }
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+    .card {
+      max-width: 420px;
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border: 1px solid var(--muted);
+      border-radius: 8px;
+    }
+    .card h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--accent);
+    }
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .card a {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .card a:hover { opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Không có kết nối mạng</h1>
+    <p>
+      Ứng dụng cần mạng để tải lá số và luận giải.
+      Vui lòng kiểm tra kết nối rồi thử lại.
+    </p>
+    <a href="/">Thử lại</a>
+  </div>
+</body>
+</html>
