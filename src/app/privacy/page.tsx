@@ -84,7 +84,7 @@ export default function PrivacyPage() {
             <ul>
               <li>Một cookie phiên do Supabase đặt, cần thiết để đăng nhập.</li>
               <li>Bộ nhớ cục bộ trên trình duyệt để lưu lại nội dung luận giải sâu và tuỳ chỉnh hiển thị (giao diện, tầng đọc, khung diễn giải).</li>
-              <li>Không dùng công cụ phân tích hoặc theo dõi quảng cáo của bên thứ ba.</li>
+              <li>Không dùng công cụ đo lường hoặc theo dõi quảng cáo của bên thứ ba.</li>
             </ul>
           </Section>
 

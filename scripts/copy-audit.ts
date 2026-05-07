@@ -433,11 +433,17 @@ function runScreenRules(items: CopyItem[]): CopyFinding[] {
     if (hasKhiaCanh && hasTruc) {
       findings.push(screenFinding(screen, screenItems[0], "mixed-taxonomy", "warn", "Screen mixes 'khía cạnh' and 'trục'.", "Mixed labels make the rewritten UI feel assembled string-by-string.", "Choose one taxonomy for the screen, likely 'trục tổng luận' if approved.", 0.78));
     }
-    for (const group of [["Luận giải", "Phân tích", "Tổng hợp", "Đọc", "Tạo"], ["lá số", "chart", "biểu đồ", "bản đồ sao"], ["đường dẫn", "liên kết"]]) {
+    for (const group of [["lá số", "chart", "biểu đồ", "bản đồ sao"], ["đường dẫn", "liên kết"]]) {
       const hits = group.filter((term) => new RegExp(escapeRegExp(term), "i").test(screenText));
       if (hits.length >= 3) {
         findings.push(screenFinding(screen, screenItems[0], "synonym-roulette", "warn", `Multiple labels for related actions/concepts: ${hits.join(", ")}.`, "Synonym roulette is a common AI rewrite smell: every string is acceptable alone, but the flow loses one voice.", "Pick canonical terms for this screen and apply them consistently.", 0.72));
       }
+    }
+    const actionCopyScreens = new Set(["auth", "canXuong", "chart", "legal", "metadata", "onboarding", "overview", "palace", "pdf", "science", "settings"]);
+    const hasReadCopy = /(?:Đọc|Luận giải)/i.test(screenText);
+    const hasAnalysisCopy = /Phân tích/i.test(screenText);
+    if (actionCopyScreens.has(screen) && hasReadCopy && hasAnalysisCopy) {
+      findings.push(screenFinding(screen, screenItems[0], "synonym-roulette", "warn", "Screen mixes 'đọc/luận giải' with 'phân tích'.", "The primary action should feel like one product voice, not alternating translations.", "Use 'Đọc luận giải' for user actions; reserve 'phân tích' for internal prompts or technical descriptions.", 0.78));
     }
   }
   return findings;
