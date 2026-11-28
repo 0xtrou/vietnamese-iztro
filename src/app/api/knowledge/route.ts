@@ -16,6 +16,36 @@ export const dynamic = "force-dynamic";
  *
  * Client gửi `If-None-Match: <version>` header để skip body khi version trùng.
  */
+let bodyCache: { version: string; body: string } | null = null;
+const EDGE_CACHE_URL = `https://knowledge.cache/${KNOWLEDGE_VERSION}`;
+
+function edgeCache(): Cache | null {
+  try {
+    return (globalThis as unknown as { caches?: { default?: Cache } }).caches?.default ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function knowledgeBody(): Promise<string> {
+  if (bodyCache?.version === KNOWLEDGE_VERSION) return bodyCache.body;
+  const cache = edgeCache();
+  const hit = cache ? await cache.match(EDGE_CACHE_URL).catch(() => undefined) : undefined;
+  let body: string;
+  if (hit) {
+    body = await hit.text();
+  } else {
+    body = JSON.stringify(await loadKnowledgeDump());
+    if (cache) {
+      await cache
+        .put(EDGE_CACHE_URL, new Response(body, { headers: { "Cache-Control": "public, max-age=86400" } }))
+        .catch(() => {});
+    }
+  }
+  bodyCache = { version: KNOWLEDGE_VERSION, body };
+  return body;
+}
+
 export async function GET(req: NextRequest) {
   const ifNoneMatch = req.headers.get("if-none-match");
   if (ifNoneMatch === KNOWLEDGE_VERSION) {
@@ -26,8 +56,11 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const dump = await loadKnowledgeDump();
-    return new Response(JSON.stringify(dump), {
+    // Knowledge chỉ đổi khi deploy / seed lại → giữ sẵn chuỗi JSON (~2MB) trong isolate,
+    // và trong Cache API của Cloudflare (dùng chung giữa các isolate cùng colo).
+    // JSON.stringify + parse lại bộ dump mỗi request tốn ~170ms CPU.
+    const body = await knowledgeBody();
+    return new Response(body, {
       status: 200,
       headers: {
         "Content-Type": "application/json",
