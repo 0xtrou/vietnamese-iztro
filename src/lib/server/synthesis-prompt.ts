@@ -37,7 +37,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   tai_loc: "Tài lộc",
   dao_hoa: "Đào hoa",
   vong_thai_tue: "Vòng Thái Tuế",
-  vong_truong_sinh: "Vòng Trường Sinh",
+  vong_truong_sinh: "Vòng Tràng Sinh",
   phu_tinh_giap: "Phụ tinh giáp",
   la_vong_tuan_triet: "La Võng / Tuần / Triệt",
 };

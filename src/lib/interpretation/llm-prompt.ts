@@ -40,7 +40,7 @@ export interface LLMRequestPayload {
     suiqian12: string;     // Vòng Thái Tuế
     jiangqian12: string;   // Vòng Tướng Tiền
     boshi12: string;       // Vòng Bác Sĩ
-    changsheng12: string;  // Vòng Trường Sinh
+    changsheng12: string;  // Vòng Tràng Sinh
   };
   branchContext?: {
     archetype: string;
@@ -204,7 +204,7 @@ const CANONICAL_SAMPLES = [
   "Mệnh có Thái Dương và Thiên Lương cùng tọa thủ tại Dậu, cả hai ở vị Hãm theo Việt phái. Hai dòng năng lượng chính của bản thể là **muốn soi sáng** (Thái Dương) và **muốn bảo bọc** (Thiên Lương) — cả hai đều mạnh trong tâm, song thường không tìm được sân khấu xứng tầm.",
   "Đối cung Thiên Di không có chính tinh — môi trường ngoài thường không định hình rõ vai trò. **Hữu Bật, Hồng Loan tá thủ Thiên Di** nói rằng có duyên gặp người, có người trợ, nhưng vai diễn ngoài đường không cố định.",
   "Tài Bạch tọa Thái Âm Hãn đồng cung Lộc Tồn — **tài đến từ tích tụ đều, từ kỹ năng và đồng hành dài hạn**, không đến từ phát nổ.",
-  "Hàm Trì + Thiên Hỷ đồng cung Mệnh: dễ kết nối, có sức hút mềm — nhưng cũng dễ bị cuốn theo người khác. **Thân cư Mệnh**: không có mặt nạ tách khỏi bản thể — nội tâm và hình tướng đồng quy, mỗi việc làm đều chạm thẳng vào lõi.",
+  "Đào Hoa + Thiên Hỷ đồng cung Mệnh: dễ kết nối, có sức hút mềm — nhưng cũng dễ bị cuốn theo người khác. **Thân cư Mệnh**: không có mặt nạ tách khỏi bản thể — nội tâm và hình tướng đồng quy, mỗi việc làm đều chạm thẳng vào lõi.",
   "Đây là kiểu người mà sân khấu không quyết định được sức tỏa. Sức tỏa đến từ chiều sâu, từ thời gian, và từ những người tin cậy lâu năm — không phải từ khán đài đông.",
   "",
   "Để ý: mỗi đoạn neo thuật ngữ Tử Vi TRƯỚC, rồi mới mở ra mô tả hành vi. Có cả mặt sáng + mặt khuất ('có sức hút mềm — nhưng cũng dễ bị cuốn'). Kết bằng quan sát chắc tay, KHÔNG câu hỏi, KHÔNG kê đơn.",
@@ -344,8 +344,8 @@ const BRIGHTNESS_TRADITION_NOTE = [
   "- Khi dữ liệu lệch với phái Việt, luận theo PHÁI VIỆT làm chính. KHÔNG ghi chú phái khác. KHÔNG đưa so sánh phái Bắc/Trung vào prose.",
   "",
   "LƯU Ý VỀ TRIỆT VÀ TUẦN:",
-  "- iztro chia Triệt thành 2 sao tên khác ('Triệt Lộ' + 'Không Vong') ở 2 cung kề. Phái Việt coi cả 2 là một Triệt — bài học về 'cánh cửa đột ngột đóng lại để mở hướng khác'.",
-  "- iztro đặt Tuần Không ở 1 cung (phái Trung). Phái Việt: Tuần ngăn 2 cung kề — bài học về 'giai đoạn lửng để chiêm nghiệm trước khi định hình'.",
+  "- Triệt (phái Việt) án ngữ 2 cung kề, dữ liệu ghi \"Triệt\" ở cả 2 cung — bài học về 'cánh cửa đột ngột đóng lại để mở hướng khác'.",
+  "- Tuần (phái Việt) ngăn 2 cung kề, dữ liệu ghi \"Tuần\" ở cả 2 cung — bài học về 'giai đoạn lửng để chiêm nghiệm trước khi định hình'.",
   "- Năm sinh can-chi: ứng dụng đã đặt 'chính xác' = bắt đầu từ Lập Xuân (đúng phái Việt).",
 ].join("\n");
 
@@ -433,7 +433,7 @@ export function buildSystemPrompt(layer: Layer, frame: Frame): string {
     "Cho MỖI thần sát có ý nghĩa đáng kể (Triệt, Tuần, Hoa Cái, Đào Hoa, Hồng Loan, Thiên Mã, Long Trì, Phượng Các, Khôi Việt, Quan Phù, Thiên Hình...), viết 1-2 câu giải thích cụ thể tại cung này.",
     "",
     "## Bốn vòng 12 sao tại cung",
-    "Cho MỖI vòng (Thái Tuế, Tướng Tiền, Bác Sĩ, Trường Sinh) có sao tại cung này — 1-2 câu giải thích.",
+    "Cho MỖI vòng (Thái Tuế, Tướng Tiền, Bác Sĩ, Tràng Sinh) có sao tại cung này — 1-2 câu giải thích.",
     "",
     "## Cụm sao đồng cung — tương tác nội bộ",
     "Khi các sao đồng cung tương tác, chúng tạo ra động lực gì? Có cách cục đặc biệt nào không? Phân tích cụm sao chứ không phán xét sao đơn lẻ.",
@@ -540,7 +540,7 @@ export function buildUserPrompt(payload: LLMRequestPayload): string {
     if (payload.rings.suiqian12) lines.push(`- Vòng Thái Tuế: **${payload.rings.suiqian12}**`);
     if (payload.rings.jiangqian12) lines.push(`- Vòng Tướng Tiền: ${payload.rings.jiangqian12}`);
     if (payload.rings.boshi12) lines.push(`- Vòng Bác Sĩ: ${payload.rings.boshi12}`);
-    if (payload.rings.changsheng12) lines.push(`- Vòng Trường Sinh: ${payload.rings.changsheng12}`);
+    if (payload.rings.changsheng12) lines.push(`- Vòng Tràng Sinh: ${payload.rings.changsheng12}`);
   }
 
   if (payload.selfMutagens && payload.selfMutagens.length) {
@@ -812,7 +812,7 @@ function describeSnapshot(p: PalaceSnapshot): string[] {
     if (p.rings.suiqian12) ringParts.push(`Thái Tuế: ${p.rings.suiqian12}`);
     if (p.rings.jiangqian12) ringParts.push(`Tướng Tiền: ${p.rings.jiangqian12}`);
     if (p.rings.boshi12) ringParts.push(`Bác Sĩ: ${p.rings.boshi12}`);
-    if (p.rings.changsheng12) ringParts.push(`Trường Sinh: ${p.rings.changsheng12}`);
+    if (p.rings.changsheng12) ringParts.push(`Tràng Sinh: ${p.rings.changsheng12}`);
     if (ringParts.length) lines.push(`Vòng 12: ${ringParts.join(" · ")}`);
   }
   if (p.detectedClusterNames.length) {
@@ -901,7 +901,7 @@ export interface StarLLMPayload {
     brightness?: string;
     mutagen?: string;
     element?: Element;
-    ringName?: string; // "Vòng Thái Tuế" / "Vòng Tướng Tiền" / "Vòng Bác Sĩ" / "Vòng Trường Sinh"
+    ringName?: string; // "Vòng Thái Tuế" / "Vòng Tướng Tiền" / "Vòng Bác Sĩ" / "Vòng Tràng Sinh"
   };
   palace: {
     name: string;

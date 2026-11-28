@@ -4,7 +4,7 @@
  *
  * Pool sao của một cung gồm:
  *   - majorStars / minorStars / adjectiveStars của iztro
- *   - 4 vòng iztro lưu riêng trên palace: changsheng12 (Trường Sinh), boshi12 (Bác Sĩ),
+ *   - 4 vòng iztro lưu riêng trên palace: changsheng12 (Tràng Sinh), boshi12 (Bác Sĩ),
  *     jiangqian12 (Tướng Tinh), suiqian12 (Thái Tuế — đổi sang tên phái Việt, xem SUIQIAN_VN)
  *   - Tứ Hoá natal dưới dạng sao giả "Hóa Lộc" / "Hóa Quyền" / "Hóa Khoa" / "Hóa Kỵ"
  *
@@ -20,6 +20,7 @@
  */
 
 import { normalizeBrightness } from "@/lib/interpretation/annotations";
+import { VIET_STAR_NAME } from "./viet-names";
 
 export interface CachCucRule {
   name: string;
@@ -53,19 +54,11 @@ export interface AstrolabeLike {
   palaces: PalaceLike[];
 }
 
-/** Tên trong content (phái Việt / chính tả khác) → tên iztro vi-VN. */
-export const STAR_ALIASES: Record<string, string> = {
-  "Hỉ Thần": "Hỷ Thần",
-  "Mộc Dục": "Mục Dục",
-  "Phượng Các": "Phụng Các",
-  "Thiên Riêu": "Thiên Diêu",
-  "Bác Sĩ": "Bác Sỹ",
-  "Lực Sĩ": "Lực Sỹ",
-  // Đào Hoa (an theo tam hợp chi năm: Thân Tý Thìn → Dậu ...) trùng vị trí với 咸池 — iztro gọi Hàm Trì.
-  "Đào Hoa": "Hàm Trì",
-  Tuần: "Tuần Không",
-  Triệt: "Triệt Lộ",
-};
+/**
+ * Lá số đã được đổi sang tên phái Việt ở computeAstrolabe (viet-names.ts). Alias ở đây đưa MỌI tên
+ * (tên iztro cũ trong content/test cũ, tên vòng Thái Tuế bản Trung) về tên phái Việt, áp cho cả luật lẫn sao trong cung.
+ */
+export const STAR_ALIASES: Record<string, string> = { ...VIET_STAR_NAME };
 
 /**
  * Vòng Thái Tuế: iztro suiqian12 (theo sách Trung) → tên phái Việt.
@@ -88,6 +81,10 @@ export function canonicalStarName(name: string): string {
   return STAR_ALIASES[name] ?? name;
 }
 
+function canonicalRingName(name: string): string {
+  return canonicalStarName(SUIQIAN_VN[name] ?? name);
+}
+
 const MUTAGEN_VI: Record<string, string> = {
   Lộc: "Lộc", Quyền: "Quyền", Khoa: "Khoa", Kỵ: "Kỵ",
   禄: "Lộc", 权: "Quyền", 科: "Khoa", 忌: "Kỵ",
@@ -101,14 +98,14 @@ interface StarSnapshot {
 export function palaceStarPool(p: PalaceLike): StarSnapshot[] {
   const out: StarSnapshot[] = [];
   for (const s of [...p.majorStars, ...p.minorStars, ...p.adjectiveStars]) {
-    out.push({ name: s.name, brightness: s.brightness || null });
+    out.push({ name: canonicalStarName(s.name), brightness: s.brightness || null });
     const m = s.mutagen ? MUTAGEN_VI[s.mutagen] : undefined;
     if (m) out.push({ name: `Hóa ${m}`, brightness: null });
   }
-  if (p.changsheng12) out.push({ name: p.changsheng12, brightness: null });
-  if (p.boshi12) out.push({ name: p.boshi12, brightness: null });
-  if (p.jiangqian12) out.push({ name: p.jiangqian12, brightness: null });
-  if (p.suiqian12) out.push({ name: SUIQIAN_VN[p.suiqian12] ?? p.suiqian12, brightness: null });
+  if (p.changsheng12) out.push({ name: canonicalStarName(p.changsheng12), brightness: null });
+  if (p.boshi12) out.push({ name: canonicalStarName(p.boshi12), brightness: null });
+  if (p.jiangqian12) out.push({ name: canonicalStarName(p.jiangqian12), brightness: null });
+  if (p.suiqian12) out.push({ name: canonicalRingName(p.suiqian12), brightness: null });
   return out;
 }
 

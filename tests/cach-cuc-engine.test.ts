@@ -27,11 +27,11 @@ describe("cach-cuc-engine", () => {
   it("pool includes rings (Việt names for Thái Tuế ring) + mutagen pseudo-stars", () => {
     const a = chart({ Tý: { major: [["Thái Âm", "Miếu", "Lộc"]], changsheng12: "Mục Dục", boshi12: "Hỷ Thần", suiqian12: "Đại Hao" } });
     const names = palaceStarPool(a.palaces[0]).map((s) => s.name);
-    expect(names).toEqual(expect.arrayContaining(["Thái Âm", "Hóa Lộc", "Mục Dục", "Hỷ Thần", "Tuế Phá"]));
+    expect(names).toEqual(expect.arrayContaining(["Thái Âm", "Hóa Lộc", "Mộc Dục", "Hỷ Thần", "Tuế Phá"]));
     expect(names).not.toContain("Đại Hao"); // Đại Hao của vòng Thái Tuế ≠ Đại Hao vòng Bác Sĩ
   });
 
-  it("aliases content names to iztro names", () => {
+  it("đưa tên iztro cũ (Mục Dục, Hàm Trì, Triệt Lộ) về tên phái Việt", () => {
     const a = chart({ Tý: { changsheng12: "Mục Dục", adj: ["Hàm Trì", "Triệt Lộ"] } });
     expect(ruleMatchesPalace(rule({ required_stars: ["Mộc Dục", "Đào Hoa", "Triệt"] }), a, "Tý")).toBe(true);
   });

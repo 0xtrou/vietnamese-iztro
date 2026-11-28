@@ -132,9 +132,13 @@ const STAR_ELEMENTS: Record<string, Element> = {
   "Thiên Trù": "tho",
   "Thiên Vu": "moc",
   "Quốc Ấn": "tho",
+  // Tên phái Việt (sau vietnamize) — cùng hành với tên iztro tương ứng
+  "Đào Hoa": "thuy",
+  "Triệt": "kim",
+  "Tuần": "kim",
   "Đường Phù": "moc",
 
-  // Vòng Trường Sinh (changsheng12) — không có ngũ hành theo lý thuyết, skip
+  // Vòng Tràng Sinh (changsheng12) — không có ngũ hành theo lý thuyết, skip
 };
 
 export function elementOf(starName: string): Element | null {

@@ -63,9 +63,9 @@ const TIER_PHU = new Set([
   "Thiên Mã", "Hồng Loan", "Hỉ Thần", "Hỷ Thần",
   "Long Trì", "Phượng Các", "Long Đức", "Thiên Đức",
   "Thiên Quan", "Thiên Phúc",
-  "Tam Thai", "Bát Tọa", "Đài Phụ", "Phong Cáo",
+  "Tam Thai", "Bát Tọa", "Thai Phụ", "Đài Phụ", "Phong Cáo",
   "Thiên Khốc", "Thiên Hư", "Cô Thần", "Quả Tú",
-  "Thiên Hình", "Thiên Diêu", "Đẩu Quân", "Phá Toái", "Phỉ Liêm",
+  "Thiên Hình", "Thiên Riêu", "Thiên Diêu", "Đẩu Quân", "Phá Toái", "Phỉ Liêm",
   "Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Hóa Kỵ",
 ]);
 
@@ -161,7 +161,7 @@ export const COMPACT_LEGEND = [
   "Độ sáng:      M=Miếu V=Vượng Đ=Đắc B=Bình H=Hãm  (5 cấp chuẩn)",
   "Hóa natal:    +Lộc · +Quyền · +Khoa · +Kỵ",
   "Tự hóa:       sao⟲ (cung tự sinh Hóa qua chính can mình)",
-  "Tier sao:     ⊕ Cát · ⊖ Sát · ◇ Phụ · ○ Vòng (Tướng/Tử/Thái Tuế/Trường Sinh)",
+  "Tier sao:     ⊕ Cát · ⊖ Sát · ◇ Phụ · ○ Vòng (Tướng/Tử/Thái Tuế/Tràng Sinh)",
   "Triệt/Tuần:   ⊘Triệt↔<chi đối>  ·  ⊙Tuần↔<chi đối>",
   "Phi hóa:      <Hóa>→<đích cung> via <sao mang Hóa>  (⟲ = tự hóa)",
   "Cung tag:     [<TênCung>|<chi>|<can>]",

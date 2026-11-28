@@ -12,6 +12,8 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { astro } from "iztro";
+import { addVietStars, vietnamize } from "../../src/lib/viet-stars";
+import { applyKnownCorrections } from "../../src/lib/iztro-corrections";
 import { ruleMatchesPalace, KNOWN_POSITION_TYPES, canonicalStarName, type CachCucRule, type AstrolabeLike } from "../../src/lib/cach-cuc-engine";
 
 const args = process.argv.slice(2);
@@ -20,7 +22,9 @@ const rows: (CachCucRule & { vi_label?: string })[] = readFileSync(resolve(__dir
 
 const charts: AstrolabeLike[] = [];
 for (let y = 1930; y < 2015; y++) for (const m of [1, 4, 7, 10]) for (const h of [0, 2, 5, 8, 11]) {
-  charts.push(astro.bySolar(`${y}-${m}-${((y * 7 + m) % 27) + 1}`, h, (y + h) % 2 ? "male" : "female", true, "vi-VN") as unknown as AstrolabeLike);
+  // Cùng đường an sao với app: iztro → phái Việt (tên sao, độ sáng, Tuần/Triệt) → sao phái Việt bổ sung.
+  const raw = astro.bySolar(`${y}-${m}-${((y * 7 + m) % 27) + 1}`, h, (y + h) % 2 ? "male" : "female", true, "vi-VN");
+  charts.push(addVietStars(vietnamize(applyKnownCorrections(raw))) as unknown as AstrolabeLike);
 }
 
 // Tập tên sao iztro thực sự sinh ra (để bắt tên sai chính tả)

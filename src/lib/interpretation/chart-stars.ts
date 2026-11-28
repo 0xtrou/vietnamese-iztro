@@ -40,7 +40,7 @@ export function buildChartStars(astrolabe: Astrolabe): ChartStars {
     }
     const ring = getPalaceRings(p).suiqian12;
     if (ring) add(p.earthlyBranch, ring);
-    if (ring === "Tuế Kiện" || ring === "Tuế Kiến") add(p.earthlyBranch, "Thái Tuế");
+    if (ring === "Thái Tuế" || ring === "Tuế Kiện" || ring === "Tuế Kiến") add(p.earthlyBranch, "Thái Tuế");
   }
 
   const { triet, tuan } = resolveTrietTuanPairs(astrolabe);
