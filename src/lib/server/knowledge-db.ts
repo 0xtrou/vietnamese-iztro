@@ -1,11 +1,12 @@
 /**
  * Server-side knowledge fetcher.
- * Source of truth = Supabase tables (migrations 004-010).
+ * Source of truth = D1 knowledge tables (migrations/0002_knowledge.sql).
  * Module-scope cache only for perf — invalidated when KNOWLEDGE_VERSION bumps
  * or via invalidateKnowledgeCache().
  */
 
-import { adminClient } from "@/lib/supabase/admin";
+import { getDB, parseJsonColumns } from "@/lib/db/d1";
+import { KNOWLEDGE_JSON_COLUMNS } from "@/lib/db/knowledge-json-columns";
 import type {
   KnowledgeDump,
   StarRow,
@@ -36,40 +37,36 @@ export async function loadKnowledgeDump(): Promise<KnowledgeDump> {
     return cached.dump;
   }
 
-  const sb = adminClient();
-  const [stars, palaces, mutagens, brightness, branchRel, emit, receive, frames, layerFrames] = await Promise.all([
-    sb.from("tuvi_stars").select("name, category, ngu_hanh, archetype, description, light_side, shadow_side, brightness_notes, partners"),
-    sb.from("tuvi_palaces").select("name, essence, domain, psychological, spiritual, dimensions"),
-    sb.from("tuvi_mutagens").select("key, vi_label, description, outgoing_meaning, self_meaning, landing_meaning, light_side, shadow_side"),
-    sb.from("tuvi_brightness").select("key, vi_label, energy_level, description, meaning"),
-    sb.from("tuvi_branch_relations").select("branch, archetype, tendencies, ngu_hanh, yang_yin, season, nhi_hop_partner, nhi_hop_meaning, luc_xung_partner, luc_xung_meaning, luc_hai_partner, luc_hai_meaning"),
-    sb.from("tuvi_phi_hoa_emit").select("source_palace, target_palace, mutagen_key, meaning"),
-    sb.from("tuvi_phi_hoa_receive").select("target_palace, source_palace, mutagen_key, meaning"),
-    sb.from("tuvi_frames").select("key, vi_label, description"),
-    sb.from("tuvi_layer_frames").select("frame_key, layer_key, vi_label, description"),
-  ]);
-
-  if (stars.error) throw new Error(`tuvi_stars: ${stars.error.message}`);
-  if (palaces.error) throw new Error(`tuvi_palaces: ${palaces.error.message}`);
-  if (mutagens.error) throw new Error(`tuvi_mutagens: ${mutagens.error.message}`);
-  if (brightness.error) throw new Error(`tuvi_brightness: ${brightness.error.message}`);
-  if (branchRel.error) throw new Error(`tuvi_branch_relations: ${branchRel.error.message}`);
-  if (emit.error) throw new Error(`tuvi_phi_hoa_emit: ${emit.error.message}`);
-  if (receive.error) throw new Error(`tuvi_phi_hoa_receive: ${receive.error.message}`);
-  if (frames.error) throw new Error(`tuvi_frames: ${frames.error.message}`);
-  if (layerFrames.error) throw new Error(`tuvi_layer_frames: ${layerFrames.error.message}`);
+  const db = getDB();
+  const q = (table: string, cols: string) => db.prepare(`select ${cols} from ${table}`);
+  const specs: [string, string][] = [
+    ["tuvi_stars", "name, category, ngu_hanh, archetype, description, light_side, shadow_side, brightness_notes, partners"],
+    ["tuvi_palaces", "name, essence, domain, psychological, spiritual, dimensions"],
+    ["tuvi_mutagens", "key, vi_label, description, outgoing_meaning, self_meaning, landing_meaning, light_side, shadow_side"],
+    ["tuvi_brightness", "key, vi_label, energy_level, description, meaning"],
+    ["tuvi_branch_relations", "branch, archetype, tendencies, ngu_hanh, yang_yin, season, nhi_hop_partner, nhi_hop_meaning, luc_xung_partner, luc_xung_meaning, luc_hai_partner, luc_hai_meaning"],
+    ["tuvi_phi_hoa_emit", "source_palace, target_palace, mutagen_key, meaning"],
+    ["tuvi_phi_hoa_receive", "target_palace, source_palace, mutagen_key, meaning"],
+    ["tuvi_frames", "key, vi_label, description"],
+    ["tuvi_layer_frames", "frame_key, layer_key, vi_label, description"],
+  ];
+  // batch() = 1 round-trip cho 9 query; lỗi bảng nào thì throw (giữ hành vi cũ).
+  const results = await db.batch<Record<string, unknown>>(specs.map(([t, c]) => q(t, c)));
+  const [stars, palaces, mutagens, brightness, branchRel, emit, receive, frames, layerFrames] = results.map(
+    (r, i) => (r.results ?? []).map((row) => parseJsonColumns<unknown>(row, KNOWLEDGE_JSON_COLUMNS[specs[i][0]] ?? [])),
+  );
 
   const dump: KnowledgeDump = {
     version: KNOWLEDGE_VERSION,
-    stars: (stars.data ?? []) as StarRow[],
-    palaces: (palaces.data ?? []) as PalaceRow[],
-    mutagens: (mutagens.data ?? []) as MutagenRow[],
-    brightness: (brightness.data ?? []) as BrightnessRow[],
-    branchRelations: (branchRel.data ?? []) as BranchRelationRow[],
-    phiHoaEmit: (emit.data ?? []) as PhiHoaEmitRow[],
-    phiHoaReceive: (receive.data ?? []) as PhiHoaReceiveRow[],
-    frames: (frames.data ?? []) as FrameRow[],
-    layerFrames: (layerFrames.data ?? []) as LayerFrameRow[],
+    stars: stars as StarRow[],
+    palaces: palaces as PalaceRow[],
+    mutagens: mutagens as MutagenRow[],
+    brightness: brightness as BrightnessRow[],
+    branchRelations: branchRel as BranchRelationRow[],
+    phiHoaEmit: emit as PhiHoaEmitRow[],
+    phiHoaReceive: receive as PhiHoaReceiveRow[],
+    frames: frames as FrameRow[],
+    layerFrames: layerFrames as LayerFrameRow[],
   };
 
   cached = { dump, loadedAt: now };

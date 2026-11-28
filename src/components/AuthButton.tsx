@@ -1,31 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
-
-interface AuthState {
-  email: string | null;
-  loading: boolean;
-}
+import { authClient } from "@/lib/auth/client";
 
 export function AuthButton() {
-  const [state, setState] = useState<AuthState>({ email: null, loading: true });
-  const supabase = createClient();
-
-  useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      setState({ email: data.user?.email ?? null, loading: false });
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setState({ email: session?.user?.email ?? null, loading: false });
-    });
-
-    return () => subscription.unsubscribe();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const { data: session, isPending } = authClient.useSession();
+  const state = { email: session?.user?.email ?? null, loading: isPending };
 
   if (state.loading) {
     return (

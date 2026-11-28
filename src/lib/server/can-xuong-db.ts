@@ -1,4 +1,4 @@
-import { adminClient } from "@/lib/supabase/admin";
+import { getDB, parseJsonColumns } from "@/lib/db/d1";
 import type { CanXuongPublicInterpretation } from "@/lib/can-xuong-interpretation";
 
 const PUBLIC_COLUMNS = [
@@ -20,20 +20,15 @@ const PUBLIC_COLUMNS = [
 
 export async function loadCanXuongInterpretation(totalChi: number, tableVersion: string): Promise<CanXuongPublicInterpretation | null> {
   try {
-    const { data, error } = await adminClient()
-      .from("tuvi_can_xuong_interpretations")
-      .select(PUBLIC_COLUMNS)
-      .eq("total_chi", totalChi)
-      .eq("table_version", tableVersion)
-      .not("approved_at", "is", null)
-      .maybeSingle();
-
-    if (error) {
-      console.warn(`[can-xuong-db] load failed: ${error.message}`);
-      return null;
-    }
-    if (!data) return null;
-    return data as unknown as CanXuongPublicInterpretation;
+    const row = await getDB()
+      .prepare(
+        `select ${PUBLIC_COLUMNS} from tuvi_can_xuong_interpretations
+         where total_chi = ?1 and table_version = ?2 and approved_at is not null`,
+      )
+      .bind(totalChi, tableVersion)
+      .first<Record<string, unknown>>();
+    if (!row) return null;
+    return parseJsonColumns<CanXuongPublicInterpretation>(row, ["themes"]);
   } catch (error) {
     console.warn(`[can-xuong-db] unexpected load failure: ${error instanceof Error ? error.message : String(error)}`);
     return null;

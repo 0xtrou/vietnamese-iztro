@@ -19,7 +19,8 @@
  * palace branch phải nằm trong danh sách hoặc palace name khớp.
  */
 
-import { adminClient } from "@/lib/supabase/admin";
+import { getDB, parseJsonColumns } from "@/lib/db/d1";
+import { KNOWLEDGE_JSON_COLUMNS } from "@/lib/db/knowledge-json-columns";
 import type { Astrolabe } from "@/lib/iztro-service";
 import { branchIndex } from "@/lib/iztro-service";
 import { normalizeBrightness } from "@/lib/interpretation/annotations";
@@ -54,21 +55,19 @@ async function loadAllCachCuc(): Promise<CachCucMatch[]> {
   const now = Date.now();
   if (cached && now - cached.loadedAt < TTL_MS) return cached.rows;
 
-  const sb = adminClient();
-  const { data, error } = await sb
-    .from("tuvi_cach_cuc")
-    .select(
-      "name, vi_label, category, subcategory, required_stars, brightness_conditions, excluded_stars, position_type, branch_constraints, modifiers, description, light_side, shadow_side, outcome_summary, archetype",
-    )
-    .order("name");
-
-  if (error) {
-    console.warn(`[cach-cuc-matcher] table not ready: ${error.message}`);
+  let rows: CachCucMatch[];
+  try {
+    const { results } = await getDB()
+      .prepare(
+        "select name, vi_label, category, subcategory, required_stars, brightness_conditions, excluded_stars, position_type, branch_constraints, modifiers, description, light_side, shadow_side, outcome_summary, archetype from tuvi_cach_cuc order by name",
+      )
+      .all<Record<string, unknown>>();
+    rows = results.map((r) => parseJsonColumns<CachCucMatch>(r, KNOWLEDGE_JSON_COLUMNS.tuvi_cach_cuc));
+  } catch (error) {
+    console.warn(`[cach-cuc-matcher] table not ready: ${error instanceof Error ? error.message : String(error)}`);
     cached = { rows: [], loadedAt: now };
     return [];
   }
-
-  const rows = (data ?? []) as CachCucMatch[];
   cached = { rows, loadedAt: now };
   return rows;
 }
