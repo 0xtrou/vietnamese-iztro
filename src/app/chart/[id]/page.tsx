@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getChart } from "@/lib/actions/chart";
 import { loadChartOrSignIn } from "@/lib/auth/require-chart";
-import { ChartShell } from "./ChartShell";
+import { ChartShell } from "./ChartShellLazy";
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
   const chart = await getChart(params.id);

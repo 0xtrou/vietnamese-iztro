@@ -1,6 +1,6 @@
 import { listMyCharts } from "@/lib/actions/chart";
 import { getSessionUser } from "@/lib/auth/server";
-import { HomeShell } from "./HomeShell";
+import { HomeShell } from "./HomeShellLazy";
 
 export const dynamic = "force-dynamic"; // session-aware
 
