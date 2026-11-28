@@ -131,6 +131,8 @@ const STAR_ELEMENTS: Record<string, Element> = {
   "Thiên Không": "hoa",
   "Thiên Trù": "tho",
   "Thiên Vu": "moc",
+  "Quốc Ấn": "tho",
+  "Đường Phù": "moc",
 
   // Vòng Trường Sinh (changsheng12) — không có ngũ hành theo lý thuyết, skip
 };

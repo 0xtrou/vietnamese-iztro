@@ -33,8 +33,8 @@ export const IconList = ({ size = 22 }: P) => <svg {...base(size)}><path d="M4 5
 export const IconScale = ({ size = 22 }: P) => <svg {...base(size)}><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z" /></svg>;
 export const IconLock = ({ size = 16 }: P) => <svg {...base(size)}><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>;
 export const IconUser = ({ size = 18 }: P) => <svg {...base(size)}><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>;
-export const IconLogo = ({ size = 26 }: P) => (
-  <svg width={size} height={size} viewBox="0 0 64 64" fill="none" stroke="var(--accent)" strokeWidth="3" aria-hidden="true" style={{ flexShrink: 0 }}>
-    <circle cx="32" cy="32" r="27" /><path d="M32 6 L37 32 L32 58 L27 32 Z" />
-  </svg>
+/** Logo chính thức của app (public/logo.svg — cùng bộ với favicon, icon PWA). */
+export const IconLogo = ({ size = 32 }: P) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src="/logo.svg" width={size} height={size} alt="" aria-hidden="true" style={{ flexShrink: 0, borderRadius: Math.round(size * 0.22), display: "block" }} />
 );
