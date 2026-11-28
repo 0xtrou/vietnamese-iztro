@@ -70,7 +70,7 @@ export function LensTab() {
               <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0, flexGrow: 1 }}>
                 <span style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
                   <span style={{ fontSize: 14, fontWeight: 600, whiteSpace: "nowrap" }}>{LAYER_NAME[l]}</span>
-                  {l === "tamly" && (
+                  {l === "truyenthong" && (
                     <span style={{ fontSize: 11, padding: "1px 8px", borderRadius: 999, background: "var(--paper-band)", color: "var(--ink-soft)", whiteSpace: "nowrap" }}>
                       Mặc định
                     </span>
