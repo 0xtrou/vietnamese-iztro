@@ -126,7 +126,7 @@ export function ReadingsBar({ chartId, isOwner, input }: { chartId: string; isOw
   );
 
   return (
-    <div ref={wrapRef} className="rb-wrap">
+    <div ref={wrapRef} className="rb-wrap" data-open={open ? "1" : undefined}>
       <div className="rb-row" role="group" aria-label="Luận giải">
         <span className="rb-title">Luận giải</span>
         {linkBtn(`${base}/overview?periodKind=natal#khung-la-so`, "Khung lá số", done(hasFrameReading(list, f), false))}
