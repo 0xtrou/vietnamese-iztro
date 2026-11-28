@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { Newsreader, Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
+
+// Font tự host lúc build (next/font) — có subset tiếng Việt.
+const serif = Newsreader({ subsets: ["latin", "vietnamese"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-serif", display: "swap", adjustFontFallback: false });
+const sans = Be_Vietnam_Pro({ subsets: ["latin", "vietnamese"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
 import { Footer } from "@/components/Footer";
 import { KnowledgeProvider } from "@/lib/knowledge-context";
 import { SettingsProvider } from "@/lib/settings-context";
@@ -121,7 +126,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="vi" className="theme-auto">
+    <html lang="vi" className={`theme-auto ${serif.variable} ${sans.variable}`}>
       <head>
         <script
           type="application/ld+json"

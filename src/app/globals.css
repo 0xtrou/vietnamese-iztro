@@ -29,8 +29,21 @@
   --ink-2: var(--ink-soft);
   --ink-3: var(--ink-faint);
   --line: var(--rule-soft);
-  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --serif: ui-serif, Georgia, serif;
+  --sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: var(--font-serif), ui-serif, Georgia, serif;
+
+  /* ── Bản đồ cuộc đời (UI 2026-11) ── */
+  --paper-raised: #FBF8F1;   /* panel, drawer */
+  --paper-band: #EFE7D6;     /* thanh lăng kính, con đường thời gian */
+  --accent-soft: #F8EDE6;    /* nền lựa chọn đang bật */
+  --mien-noitam: #E5D4B2;    /* Miền Nội tâm: Mệnh, Phúc Đức, Tật Ách */
+  --mien-xahoi: #D5DEC8;     /* Miền Xã hội: Thiên Di, Quan Lộc, Nô Bộc */
+  --mien-giadinh: #EAD3C5;   /* Miền Gia đình: Phu Thê, Huynh Đệ, Tài Bạch, Tử Nữ */
+  --mien-disan: #D3DBE2;     /* Miền Di sản: Phụ Mẫu, Điền Trạch */
+  --hoa-loc: #3B6D11;
+  --hoa-quyen: #185FA5;
+  --hoa-khoa: #8A560F;       /* đậm hơn #BA7517 để chữ đạt tương phản */
+  --hoa-ki: #A32D2D;
 }
 
 .theme-dark {
@@ -53,6 +66,18 @@
   --el-thuy: #5FA8B8;
   --el-hoa: #E08560;
   --el-tho: #D9A24A;
+
+  --paper-raised: #221E1A;
+  --paper-band: #14110F;
+  --accent-soft: #3A2219;
+  --mien-noitam: #3A3122;
+  --mien-xahoi: #2B3327;
+  --mien-giadinh: #3A2A24;
+  --mien-disan: #262D33;
+  --hoa-loc: #6FB544;
+  --hoa-quyen: #6BA4DD;
+  --hoa-khoa: #E0A04A;
+  --hoa-ki: #E07070;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -76,13 +101,25 @@
     --el-thuy: #5FA8B8;
     --el-hoa: #E08560;
     --el-tho: #D9A24A;
+
+    --paper-raised: #221E1A;
+    --paper-band: #14110F;
+    --accent-soft: #3A2219;
+    --mien-noitam: #3A3122;
+    --mien-xahoi: #2B3327;
+    --mien-giadinh: #3A2A24;
+    --mien-disan: #262D33;
+    --hoa-loc: #6FB544;
+    --hoa-quyen: #6BA4DD;
+    --hoa-khoa: #E0A04A;
+    --hoa-ki: #E07070;
   }
 }
 
 html, body {
   background: var(--paper);
   color: var(--ink);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
