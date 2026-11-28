@@ -11,7 +11,7 @@ import {
   deleteChart,
   SavedChart,
 } from "@/lib/iztro-service";
-import type { ChartRow } from "@/lib/actions/chart";
+import { deleteChart as deleteDbChart, type ChartRow } from "@/lib/actions/chart";
 import { AppHeader } from "./AppHeader";
 
 interface OnboardProps {
@@ -105,11 +105,27 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
                   className="surface"
                   style={{ padding: "12px 16px", cursor: "pointer" }}
                 >
-                  <div style={{ fontSize: 15, fontWeight: 500 }}>{c.name || c.input.name}</div>
-                  <div style={{ fontSize: 13, color: "var(--ink-3)", marginTop: 2 }}>
-                    {c.input.calendar === "solar" ? "DL" : "AL"} {c.input.date}
-                    {" · "}{TIME_BRANCHES[c.input.timeIndex]?.label}
-                    {" · "}{c.input.gender === "male" ? "Nam" : "Nữ"}
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontSize: 15, fontWeight: 500 }}>{c.name || c.input.name}</div>
+                      <div style={{ fontSize: 13, color: "var(--ink-3)", marginTop: 2 }}>
+                        {c.input.calendar === "solar" ? "DL" : "AL"} {c.input.date}
+                        {" · "}{TIME_BRANCHES[c.input.timeIndex]?.label}
+                        {" · "}{c.input.gender === "male" ? "Nam" : "Nữ"}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      aria-label={`Xoá lá số ${c.name || c.input.name}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (!confirm(`Xoá lá số "${c.name || c.input.name}"? Không khôi phục được.`)) return;
+                        void deleteDbChart(c.id);
+                      }}
+                      style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, padding: "4px 6px", flexShrink: 0 }}
+                    >
+                      Xoá
+                    </button>
                   </div>
                 </div>
               ))}

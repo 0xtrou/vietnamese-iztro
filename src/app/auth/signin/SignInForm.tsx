@@ -7,7 +7,7 @@ import { AUTH_USER_ERROR } from "@/lib/user-facing-errors";
 
 type Provider = "google";
 
-export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
+export function SignInForm({ googleEnabled, next = "/" }: { googleEnabled: boolean; next?: string }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<
     | { kind: "idle" }
@@ -23,8 +23,8 @@ export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
     setStatus({ kind: "loading" });
     const { error } = await authClient.signIn.magicLink({
       email: email.trim(),
-      callbackURL: "/",
-      errorCallbackURL: "/auth/signin?error=callback",
+      callbackURL: next,
+      errorCallbackURL: `/auth/signin?error=callback&next=${encodeURIComponent(next)}`,
     });
     if (error) {
       console.warn("[auth/signin] magic link failed", error);
@@ -38,8 +38,8 @@ export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
     setStatus({ kind: "loading" });
     const { error } = await authClient.signIn.social({
       provider,
-      callbackURL: "/",
-      errorCallbackURL: "/auth/signin?error=callback",
+      callbackURL: next,
+      errorCallbackURL: `/auth/signin?error=callback&next=${encodeURIComponent(next)}`,
     });
     if (error) {
       console.warn("[auth/signin] provider sign-in failed", error);

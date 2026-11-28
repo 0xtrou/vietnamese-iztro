@@ -1,5 +1,6 @@
 "use client";
 
+import { SignInHint } from "./SignInHint";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { KNOWLEDGE_USER_ERROR, SYNTHESIS_USER_ERROR } from "@/lib/user-facing-errors";
 import {
@@ -104,6 +105,7 @@ export function PalaceScreen({
               }}
             >
               Đọc luận giải cung chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ cấu trúc bên trên.
+        <SignInHint />
             </div>
           )}
 

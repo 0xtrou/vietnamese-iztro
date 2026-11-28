@@ -1,7 +1,6 @@
-import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getChart } from "@/lib/actions/chart";
-import { getSessionUser } from "@/lib/auth/server";
+import { loadChartOrSignIn } from "@/lib/auth/require-chart";
 import { ChartShell } from "./ChartShell";
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
@@ -14,8 +13,6 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
 }
 
 export default async function ChartPage({ params }: { params: { id: string } }) {
-  const chart = await getChart(params.id);
-  if (!chart) notFound();
-  const user = await getSessionUser();
+  const { chart, user } = await loadChartOrSignIn(params.id, `/chart/${params.id}`);
   return <ChartShell chart={chart} isOwner={user?.id === chart.user_id} />;
 }

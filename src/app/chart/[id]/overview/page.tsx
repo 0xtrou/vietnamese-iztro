@@ -1,6 +1,5 @@
-import { notFound } from "next/navigation";
-import { getChart } from "@/lib/actions/chart";
-import { getSessionUser } from "@/lib/auth/server";
+import { loadChartOrSignIn } from "@/lib/auth/require-chart";
+import { pathWithQuery } from "@/lib/auth/next-path";
 import { OverviewShell } from "./OverviewShell";
 
 export default async function OverviewPage({
@@ -10,9 +9,10 @@ export default async function OverviewPage({
   params: { id: string };
   searchParams: { periodKind?: string; refYear?: string };
 }) {
-  const chart = await getChart(params.id);
-  if (!chart) notFound();
-  const user = await getSessionUser();
+  const { chart, user } = await loadChartOrSignIn(
+    params.id,
+    pathWithQuery(`/chart/${params.id}/overview`, searchParams),
+  );
   const isOwner = user?.id === chart.user_id;
   return (
     <OverviewShell

@@ -17,7 +17,7 @@ import {
   type ChartOptions,
   type Gender,
 } from "@/lib/iztro-service";
-import { updateChart } from "@/lib/actions/chart";
+import { deleteChart, updateChart } from "@/lib/actions/chart";
 
 interface OptionDef<K extends keyof ChartOptions> {
   key: K;
@@ -141,6 +141,16 @@ export function ChartSettingsDrawer({
       }
       onClose();
       router.refresh();
+    });
+  }
+
+  function handleDelete() {
+    if (!confirm(`Xoá lá số "${input.name}"? Không khôi phục được.`)) return;
+    setServerError(null);
+    startTransition(async () => {
+      // deleteChart redirect về trang chủ khi thành công; chỉ trả về khi lỗi.
+      const res = await deleteChart(chartId);
+      if (res && "error" in res) setServerError(res.error ?? "Chưa xoá được lá số.");
     });
   }
 
@@ -269,6 +279,21 @@ export function ChartSettingsDrawer({
             Lưu thay đổi sẽ an lại lá số. Các luận giải chi tiết đã tạo cho lá số này sẽ được xoá vì không còn khớp.
           </div>
           {serverError && <div style={{ marginTop: 12, fontSize: 13, color: "var(--crimson)" }}>{serverError}</div>}
+
+          <Section title="Xoá lá số">
+            <div style={{ fontSize: 13, color: "var(--ink-2)", lineHeight: 1.5, marginBottom: 10 }}>
+              Xoá vĩnh viễn lá số này cùng các luận giải đã tạo. Đường dẫn chia sẻ sẽ không còn mở được.
+            </div>
+            <button
+              type="button"
+              className="btn"
+              disabled={pending}
+              onClick={handleDelete}
+              style={{ color: "var(--crimson)", borderColor: "var(--crimson)" }}
+            >
+              Xoá lá số
+            </button>
+          </Section>
         </div>
 
         <div
