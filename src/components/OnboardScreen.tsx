@@ -13,12 +13,30 @@ import {
 } from "@/lib/iztro-service";
 import { deleteChart as deleteDbChart, type ChartRow } from "@/lib/actions/chart";
 import { AppNav } from "./nav/AppNav";
+import { Skel, SkelRegion } from "./skeleton/Skel";
+
+// Gợi ý theo từng trình duyệt: số lá số lần trước, để skeleton có đúng số hàng (không nhảy layout).
+const COUNT_KEY = "tuvi:db-chart-count";
+function lastChartCount(): number {
+  try {
+    const n = Number(localStorage.getItem(COUNT_KEY));
+    return Number.isFinite(n) && n > 0 ? Math.min(Math.floor(n), 8) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+// Kích thước dòng tiêu đề / dòng meta của hàng lá số thật (serif 17px, sans 13px) — để skeleton khớp.
+const ROW_TITLE_H = 22;
+const ROW_META_H = 20;
 
 interface OnboardProps {
   /** Receive validated input. Parent decides where to persist (DB / localStorage) + nav. */
   onSubmit: (input: BirthInput) => void;
   /** Optional pre-loaded DB charts (when signed in). Listed above localStorage charts. */
-  dbCharts?: ChartRow[];
+  dbCharts?: ChartRow[] | null;
+  /** Gọi sau khi xoá lá số DB xong (để cha cập nhật danh sách). */
+  onDbDeleted?: (id: string) => void;
   /** Click DB chart → navigate (router.push("/chart/[id]")). */
   onPickDb?: (id: string) => void;
   /** Show CTA hint if not signed in. */
@@ -27,7 +45,7 @@ interface OnboardProps {
   submitting?: boolean;
 }
 
-export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitting }: OnboardProps) {
+export function OnboardScreen({ onSubmit, dbCharts, onDbDeleted, onPickDb, signedIn, submitting }: OnboardProps) {
   const [name, setName] = useState("");
   const [gender, setGender] = useState<Gender>("male");
   const [calendar, setCalendar] = useState<CalendarType>("solar");
@@ -40,9 +58,17 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [savedCharts, setSavedCharts] = useState<SavedChart[]>([]);
 
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [skelRows] = useState(lastChartCount);
+
   useEffect(() => {
     setSavedCharts(loadCharts());
   }, []);
+
+  useEffect(() => {
+    if (!dbCharts) return;
+    try { localStorage.setItem(COUNT_KEY, String(dbCharts.length)); } catch { /* bỏ qua */ }
+  }, [dbCharts]);
 
   function buildInput(): BirthInput {
     return {
@@ -94,6 +120,25 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
           </p>
         </div>
 
+        {dbCharts === null && skelRows > 0 && (
+          <section style={{ marginBottom: 36 }}>
+            <div className="label-eyebrow" style={{ marginBottom: 12 }}>Lá số trong tài khoản</div>
+            <SkelRegion label="Đang tải danh sách lá số" style={{ display: "grid", gap: 8 }}>
+              {Array.from({ length: skelRows }, (_, i) => (
+                <div key={i} className="surface" style={{ padding: "12px 16px", borderRadius: 12, background: "var(--paper-raised)", minWidth: 0 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+                    <div style={{ minWidth: 0, flex: 1 }}>
+                      <div style={{ height: ROW_TITLE_H, display: "flex", alignItems: "center" }}><Skel w="45%" h={16} /></div>
+                      <div style={{ height: ROW_META_H, marginTop: 2, display: "flex", alignItems: "center" }}><Skel w="65%" h={12} /></div>
+                    </div>
+                    <span aria-hidden="true" style={{ width: 44, height: 44, flexShrink: 0 }} />
+                  </div>
+                </div>
+              ))}
+            </SkelRegion>
+          </section>
+        )}
+
         {dbCharts && dbCharts.length > 0 && (
           <section style={{ marginBottom: 36 }}>
             <div className="label-eyebrow" style={{ marginBottom: 12 }}>Lá số trong tài khoản</div>
@@ -102,6 +147,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
                 <div
                   key={c.id}
                   onClick={() => onPickDb?.(c.id)}
+                  data-cta
                   className="surface"
                   style={{ padding: "12px 16px", cursor: "pointer", borderRadius: 12, background: "var(--paper-raised)", minWidth: 0 }}
                 >
@@ -119,12 +165,18 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
                       aria-label={`Xoá lá số ${c.name || c.input.name}`}
                       onClick={(e) => {
                         e.stopPropagation();
+                        if (deletingId) return;
                         if (!confirm(`Xoá lá số "${c.name || c.input.name}"? Không khôi phục được.`)) return;
-                        void deleteDbChart(c.id);
+                        setDeletingId(c.id);
+                        deleteDbChart(c.id)
+                          .then(() => onDbDeleted?.(c.id))
+                          .catch(() => {})
+                          .finally(() => setDeletingId(null));
                       }}
+                      disabled={deletingId === c.id}
                       style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, padding: "4px 6px", flexShrink: 0, minHeight: 44, minWidth: 44, whiteSpace: "nowrap" }}
                     >
-                      Xoá
+                      {deletingId === c.id ? <span className="spinner" aria-label="Đang xoá" /> : "Xoá"}
                     </button>
                   </div>
                 </div>
@@ -232,7 +284,8 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
                 : "Đăng nhập để lưu lá số lâu dài và có đường dẫn chia sẻ riêng."}
             </div>
             <button type="submit" className="btn btn-accent" disabled={submitting} style={{ marginLeft: "auto" }}>
-              {submitting ? "Đang an..." : "An lá số"}
+              {submitting && <span className="spinner" aria-hidden="true" />}
+              {submitting ? "Đang an…" : "An lá số"}
             </button>
           </div>
         </form>

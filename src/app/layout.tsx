@@ -10,6 +10,7 @@ import { KnowledgeProvider } from "@/lib/knowledge-context";
 import { SettingsProvider } from "@/lib/settings-context";
 import { DrawerProvider } from "@/components/nav/drawer-context";
 import { AppSplashScreen } from "@/components/AppSplashScreen";
+import { NavPending } from "@/components/nav/NavPending";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 
 const SITE_URL = "https://iztro.solo.engineer";
@@ -137,6 +138,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <AppSplashScreen />
         <ServiceWorkerRegistrar />
+        <NavPending />
         <KnowledgeProvider>
           <SettingsProvider>
             <DrawerProvider>

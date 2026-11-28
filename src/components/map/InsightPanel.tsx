@@ -23,6 +23,7 @@ import { resolveFrameLayerLabels } from "@/lib/interpretation/knowledge-types";
 import type { Layer } from "@/lib/interpretation/types";
 import { promptsFor } from "@/lib/palace-questions";
 import { Markdown } from "@/components/Markdown";
+import { Skel, SkelRegion } from "@/components/skeleton/Skel";
 import { HoaPill, fadedStarColor, starColor } from "./MapCell";
 import { relationsOf, type CellModel } from "./map-data";
 
@@ -161,7 +162,11 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
           Theo tầng {layerLabel}
         </div>
         {status === "loading" || status === "idle" ? (
-          <p style={{ margin: "10px 0 0", fontSize: 13, color: "var(--ink-soft)" }}>Đang tải đoạn luận…</p>
+          <SkelRegion label="Đang tải đoạn luận" style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 10 }}>
+            <Skel h={18} />
+            <Skel h={18} />
+            <Skel w="70%" h={18} />
+          </SkelRegion>
         ) : reading.length > 0 ? (
           <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 8, fontFamily: "var(--serif)", fontSize: sheet ? 16 : 17, lineHeight: 1.6, color: "var(--ink)" }}>
             {reading.map((r, i) => (
@@ -189,6 +194,7 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
         <button
           type="button"
           onClick={() => onDeepRead(cell.branch)}
+          data-cta
           style={{
             flex: "1 1 160px", minHeight: 46, padding: "0 16px", borderRadius: 8, border: "none", background: "var(--accent)",
             color: "#FFF8EE", fontFamily: "var(--sans)", fontSize: 14, fontWeight: 500, cursor: "pointer", whiteSpace: "nowrap",
@@ -199,6 +205,7 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
         <button
           type="button"
           onClick={onOverview}
+          data-cta
           style={{
             flex: "1 1 140px", minHeight: 46, padding: "0 16px", borderRadius: 8, border: "1px solid var(--rule)", background: "transparent",
             color: "var(--ink)", fontFamily: "var(--sans)", fontSize: 14, cursor: "pointer", whiteSpace: "nowrap",

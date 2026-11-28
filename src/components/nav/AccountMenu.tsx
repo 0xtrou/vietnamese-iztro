@@ -98,7 +98,7 @@ export function AccountMenu({ canConnect, compact }: { canConnect: boolean; comp
           </button>
           <MenuDivider />
           <form action="/auth/signout" method="post" style={{ display: "flex" }}>
-            <button type="submit" role="menuitem" className="nav-item" style={{ ...menuItemStyle, color: "var(--ink-soft)" }}>
+            <button type="submit" role="menuitem" data-cta className="nav-item" style={{ ...menuItemStyle, color: "var(--ink-soft)" }}>
               Đăng xuất
             </button>
           </form>

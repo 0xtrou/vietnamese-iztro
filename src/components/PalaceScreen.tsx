@@ -9,6 +9,8 @@ import {
   PeriodInfo,
 } from "@/lib/iztro-service";
 import { useKnowledge } from "@/lib/knowledge-context";
+import { Skel, SkelRegion } from "@/components/skeleton/Skel";
+import { LlmBlockSkeleton } from "@/components/skeleton/LlmBlockSkeleton";
 import { useSettings } from "@/lib/settings-context";
 import { buildPalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
 import PalaceCircuitResponsive from "./PalaceCircuitResponsive";
@@ -130,7 +132,7 @@ export function PalaceScreen({
               {palace.decadal?.range ? ` · Đại hạn ${palace.decadal.range[0]}–${palace.decadal.range[1]}` : ""}
             </p>
           </header>
-          {knowledgeStatus === "loading" && <SkeletonCircuit />}
+          {(knowledgeStatus === "loading" || knowledgeStatus === "idle") && <SkeletonCircuit />}
           {knowledgeStatus === "error" && (
             <div
               style={{
@@ -166,6 +168,11 @@ export function PalaceScreen({
             </div>
           )}
 
+          {isOwner && !pack && (knowledgeStatus === "loading" || knowledgeStatus === "idle") && (
+            <SkelRegion label="Đang tải khối luận giải cung">
+              <Skel h={170} r={14} />
+            </SkelRegion>
+          )}
           {isOwner && index && pack && (
             <SynthesisPanel
               pack={pack}
@@ -188,18 +195,9 @@ export function PalaceScreen({
 
 function SkeletonCircuit() {
   return (
-    <div
-      style={{
-        padding: 24,
-        background: "var(--paper-deep)",
-        borderRadius: 10,
-        color: "var(--ink-faint)",
-        fontSize: 13,
-        textAlign: "center",
-      }}
-    >
-      Đang chuẩn bị kiến thức Tử Vi…
-    </div>
+    <SkelRegion label="Đang tải kiến thức Tử Vi">
+      <Skel h={360} r={14} />
+    </SkelRegion>
   );
 }
 
@@ -228,6 +226,7 @@ function SynthesisPanel({
   const [done, setDone] = useState(false);
   const [fromCache, setFromCache] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [probing, setProbing] = useState(true); // đang dò bản đã lưu
   const abortRef = useRef<AbortController | null>(null);
 
   const cacheKey = buildCacheKey({
@@ -248,6 +247,7 @@ function SynthesisPanel({
     setDone(false);
     setFromCache(false);
     if (!probe) setLoading(true);
+    if (probe) setProbing(true);
 
     (async () => {
       let acc = "";
@@ -270,7 +270,7 @@ function SynthesisPanel({
           signal: ctrl.signal,
         });
         if (res.status === 204) {
-          setLoading(false);
+          setLoading(false); setProbing(false);
           return;
         }
         if (!res.ok || !res.body) {
@@ -301,17 +301,17 @@ function SynthesisPanel({
             if (j.error) throw new Error(SYNTHESIS_USER_ERROR);
             if (typeof j.delta === "string") {
               acc += j.delta;
-              if (firstDelta) { setLoading(false); firstDelta = false; }
+              if (firstDelta) { setLoading(false); setProbing(false); firstDelta = false; }
               setText(acc);
             }
           }
         }
         setDone(true);
-        setLoading(false);
+        setLoading(false); setProbing(false);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         setError(SYNTHESIS_USER_ERROR);
-        setLoading(false);
+        setLoading(false); setProbing(false);
       }
     })();
   }
@@ -384,13 +384,25 @@ function SynthesisPanel({
             Luận lại
           </button>
         )}
+        {started && !done && !error && (
+          <button type="button" disabled className="btn btn-ghost" style={{ padding: "4px 10px", fontSize: 12 }}>
+            <span className="spinner" /> Đang luận…
+          </button>
+        )}
       </div>
 
-      {loading && !started ? (
-        <div className="synth-loading-row">
-          <span className="synth-spinner" />
-          <span>Đang luận giải cung… (thường mất 30-60 giây)</span>
-        </div>
+      {probing && !started ? (
+        <LlmBlockSkeleton lines={4} label="Đang kiểm tra bản luận đã lưu" />
+      ) : loading && !started ? (
+        <>
+          <button type="button" disabled className="btn btn-accent" style={{ width: "100%", justifyContent: "center", minHeight: 42 }}>
+            <span className="spinner" /> Luận chi tiết cung này
+          </button>
+          <div className="synth-loading-row">
+            <span className="synth-spinner" />
+            <span>Đang luận giải cung… (thường mất 30-60 giây)</span>
+          </div>
+        </>
       ) : !started ? (
         <>
           <button

@@ -10,6 +10,8 @@ import type { PeriodInfo, PeriodKind } from "@/lib/iztro-service";
 import { SYNTHESIS_USER_ERROR } from "@/lib/user-facing-errors";
 import { Markdown } from "@/components/Markdown";
 import { useSettings } from "@/lib/settings-context";
+import { Skel } from "@/components/skeleton/Skel";
+import { LlmBlockSkeleton } from "@/components/skeleton/LlmBlockSkeleton";
 
 // ---------------------------------------------------------------------------
 // Overview link card — navigate sang /chart/[id]/overview
@@ -55,6 +57,7 @@ function NavigationLinkCard({
         </div>
         <button
           onClick={onOpen}
+          data-cta
           className="btn btn-accent"
           style={{ padding: "8px 16px", fontSize: 13 }}
         >
@@ -142,6 +145,7 @@ export function PeriodSynthesisCard({
   const [done, setDone] = useState(false);
   const [fromCache, setFromCache] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [probing, setProbing] = useState(true); // đang dò bản đã lưu (chưa biết có sẵn hay không)
   const abortRef = useRef<AbortController | null>(null);
   const { frame, layer } = useSettings();
 
@@ -167,6 +171,7 @@ export function PeriodSynthesisCard({
     setDone(false);
     setFromCache(false);
     if (!probe) setLoading(true);
+    if (probe) setProbing(true);
     (async () => {
       let acc = "";
       let firstDelta = true;
@@ -187,7 +192,7 @@ export function PeriodSynthesisCard({
           signal: ctrl.signal,
         });
         if (res.status === 204) {
-          setLoading(false);
+          setLoading(false); setProbing(false);
           return;
         }
         if (!res.ok || !res.body) {
@@ -221,17 +226,17 @@ export function PeriodSynthesisCard({
             if (j.error) throw new Error(SYNTHESIS_USER_ERROR);
             if (typeof j.delta === "string") {
               acc += j.delta;
-              if (firstDelta) { setLoading(false); firstDelta = false; }
+              if (firstDelta) { setLoading(false); setProbing(false); firstDelta = false; }
               setText(acc);
             }
           }
         }
         setDone(true);
-        setLoading(false);
+        setLoading(false); setProbing(false);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         setError(SYNTHESIS_USER_ERROR);
-        setLoading(false);
+        setLoading(false); setProbing(false);
       }
     })();
   }
@@ -292,7 +297,7 @@ export function PeriodSynthesisCard({
             {period.label}
           </div>
         </div>
-        {!started && !loading && (
+        {!started && !loading && !probing && (
           <button
             onClick={() => fetchAndStream()}
             className="btn btn-accent"
@@ -301,10 +306,11 @@ export function PeriodSynthesisCard({
             Luận giải vận hạn
           </button>
         )}
+        {probing && !started && <Skel w={140} h={34} r={8} />}
         {loading && !started && (
-          <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-3)" }}>
-            <span className="synth-spinner" /> Đang luận giải vận hạn…
-          </span>
+          <button type="button" disabled className="btn btn-accent" style={{ padding: "8px 16px", fontSize: 13 }}>
+            <span className="spinner" /> Luận giải vận hạn
+          </button>
         )}
         {(done || error) && (
           <button
@@ -315,8 +321,15 @@ export function PeriodSynthesisCard({
             Luận lại
           </button>
         )}
+        {started && !done && !error && (
+          <button type="button" disabled className="btn btn-ghost" style={{ padding: "4px 10px", fontSize: 12 }}>
+            <span className="spinner" /> Đang luận…
+          </button>
+        )}
       </div>
-      {loading && !started ? (
+      {probing && !started ? (
+        <LlmBlockSkeleton lines={3} label="Đang kiểm tra bản luận đã lưu" />
+      ) : loading && !started ? (
         <div className="synth-loading-row">
           <span className="synth-spinner" />
           <span>Đang luận giải {label.toLowerCase()}… (thường mất 30-60 giây)</span>

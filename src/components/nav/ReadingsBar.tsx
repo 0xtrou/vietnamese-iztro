@@ -11,6 +11,7 @@ import { listSavedReadings, type SavedReadingRef } from "@/lib/actions/readings"
 import { useSettings } from "@/lib/settings-context";
 import { starAnchorId } from "@/components/detail/anchors";
 import { IconChevronDown, IconClose } from "./icons";
+import { Skel } from "@/components/skeleton/Skel";
 import {
   countPeriodReadings,
   countStarReadings,
@@ -20,6 +21,8 @@ import {
   hasPeriodReading,
   hasStarReading,
 } from "./readings-match";
+
+const COUNTER_W = 28;
 
 type GroupKey = "domain" | "palace" | "star" | "period";
 const DOMAINS: OverviewDomain[] = ["spiritual", "social", "career-family", "legacy"];
@@ -81,6 +84,13 @@ export function ReadingsBar({ chartId, isOwner, input }: { chartId: string; isOw
 
   const base = `/chart/${chartId}`;
 
+  // Mục trong bảng: sang trang khác thì GIỮ bảng mở (để spinner của mục còn thấy, trang tải xong sẽ thay hẳn);
+  // chỉ đóng ngay khi nhảy neo (#) trong cùng trang.
+  const onItemClick = (e: React.MouseEvent<HTMLElement>) => {
+    const a = e.currentTarget as HTMLAnchorElement;
+    if (!a.pathname || a.pathname + a.search === location.pathname + location.search) close();
+  };
+
   const done = (on: boolean, text = true) =>
     showStatus && on ? (
       <span title="Đã luận" aria-label="Đã luận" style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11, color: "var(--hoa-loc)", whiteSpace: "nowrap", flexShrink: 0 }}>
@@ -89,12 +99,15 @@ export function ReadingsBar({ chartId, isOwner, input }: { chartId: string; isOw
       </span>
     ) : null;
 
+  // Bộ đếm có chiều rộng cố định (COUNTER_W) — placeholder shimmer lúc chưa có dữ liệu → số hiện ra không làm nút nhảy.
   const counter = (n: number, total?: number | null) =>
-    showStatus ? (
-      <span style={{ fontSize: 11, color: n > 0 ? "var(--hoa-loc)" : "var(--ink-faint)", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
+    !isOwner ? null : showStatus ? (
+      <span style={{ display: "inline-block", minWidth: COUNTER_W, textAlign: "center", fontSize: 11, color: n > 0 ? "var(--hoa-loc)" : "var(--ink-faint)", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
         {total ? `${n}/${total}` : n}
       </span>
-    ) : null;
+    ) : (
+      <Skel w={COUNTER_W} h={11} r={4} style={{ flexShrink: 0 }} />
+    );
 
   const domainDone = DOMAINS.filter((d) => hasDomainReading(list, f, d)).length;
   const palaceDone = astrolabe
@@ -153,7 +166,7 @@ export function ReadingsBar({ chartId, isOwner, input }: { chartId: string; isOw
             {open === "domain" && (
               <div className="rb-list">
                 {DOMAINS.map((d) => (
-                  <a key={d} href={`${base}/overview?periodKind=natal#khia-canh-${d}`} className="rb-item" onClick={() => close()}>
+                  <a key={d} href={`${base}/overview?periodKind=natal#khia-canh-${d}`} className="rb-item" onClick={onItemClick}>
                     <span>{DOMAIN_LABELS[d]}</span>
                     {done(hasDomainReading(list, f, d))}
                   </a>
@@ -167,7 +180,7 @@ export function ReadingsBar({ chartId, isOwner, input }: { chartId: string; isOw
                   const p = astrolabe.palaces.find((x) => x.earthlyBranch === b);
                   if (!p) return <span key={i} className="rb-grid-gap" aria-hidden="true" />;
                   return (
-                    <a key={b} href={`${base}/palace/${encodeURIComponent(b)}?periodKind=natal&refYear=${year}#luan-giai-cung`} className="rb-item rb-cell" onClick={() => close()}>
+                    <a key={b} href={`${base}/palace/${encodeURIComponent(b)}?periodKind=natal&refYear=${year}#luan-giai-cung`} className="rb-item rb-cell" onClick={onItemClick}>
                       <span style={{ fontWeight: 600 }}>{p.name}</span>
                       <span style={{ fontSize: 12, color: "var(--ink-faint)" }}>{b}</span>
                       {done(hasPalaceReading(list, f, b))}
@@ -188,7 +201,7 @@ export function ReadingsBar({ chartId, isOwner, input }: { chartId: string; isOw
                       <h3>{p.name} <span>{p.earthlyBranch}</span></h3>
                       <div className="rb-chips">
                         {stars.map((s) => (
-                          <a key={s.name} href={`${base}/palace/${encodeURIComponent(p.earthlyBranch)}#${starAnchorId(s.name)}`} className="rb-item rb-chip" onClick={() => close()}>
+                          <a key={s.name} href={`${base}/palace/${encodeURIComponent(p.earthlyBranch)}#${starAnchorId(s.name)}`} className="rb-item rb-chip" onClick={onItemClick}>
                             <span>{s.name}</span>
                             {done(hasStarReading(list, f, p.earthlyBranch, s.name), false)}
                           </a>
@@ -201,7 +214,7 @@ export function ReadingsBar({ chartId, isOwner, input }: { chartId: string; isOw
             )}
 
             {open === "period" && astrolabe && (
-              <PeriodPanel base={base} chartId={chartId} astrolabe={astrolabe} refs={list} f={f} done={done} onNavigate={() => close()} />
+              <PeriodPanel base={base} chartId={chartId} astrolabe={astrolabe} refs={list} f={f} done={done} onNavigate={onItemClick} />
             )}
           </div>
         </>
@@ -228,7 +241,7 @@ function PeriodPanel({
   refs: SavedReadingRef[];
   f: { layer: string; frame: string };
   done: (on: boolean, text?: boolean) => ReactNode;
-  onNavigate: () => void;
+  onNavigate: (e: React.MouseEvent<HTMLElement>) => void;
 }) {
   const nowYear = new Date().getFullYear();
   const [year, setYear] = useState(nowYear);

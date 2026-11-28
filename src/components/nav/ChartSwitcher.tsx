@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import { listMyCharts, type ChartRow } from "@/lib/actions/chart";
 import { IconChevronDown, IconPlus } from "./icons";
+import { Skel, SkelRegion } from "@/components/skeleton/Skel";
 import { MenuDivider, MenuPanel, menuItemStyle, useDismiss } from "./popover";
 
 function meta(c: ChartRow["input"]): string {
@@ -65,7 +66,16 @@ export function ChartSwitcher({
       </button>
       {open && (
         <MenuPanel width={300}>
-          {charts === null && <div style={{ ...menuItemStyle, color: "var(--ink-faint)", cursor: "default" }}>Đang tải…</div>}
+          {charts === null && (
+            <SkelRegion label="Đang tải danh sách lá số">
+              {[0, 1].map((i) => (
+                <div key={i} style={{ ...menuItemStyle, minHeight: 48, cursor: "default" }}>
+                  <Skel w="55%" h={14} />
+                  <Skel w={52} h={12} style={{ marginLeft: "auto", flexShrink: 0 }} />
+                </div>
+              ))}
+            </SkelRegion>
+          )}
           {charts?.length === 0 && (
             <div style={{ ...menuItemStyle, color: "var(--ink-faint)", cursor: "default" }}>Chưa có lá số nào của bạn</div>
           )}
