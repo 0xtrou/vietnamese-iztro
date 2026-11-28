@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Các card luận giải dưới bản đồ: Tổng quan (Luận giải chung), Cân xương, Luận giải giai đoạn (LLM).
+ * Các card luận giải dưới bản đồ: Luận giải chung, Cân xương, Luận giải vận hạn (LLM).
  * Chuyển nguyên từ ChartScreen cũ — KHÔNG đổi logic gọi /api/interpret, cache key, prompt.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -82,9 +82,9 @@ function NavigationLinkCard({
 export function OverviewLinkCard({ label, onOpen }: { label: string; onOpen: () => void }) {
   return (
     <NavigationLinkCard
-      eyebrow="Tổng quan lá số"
+      eyebrow="Luận giải chung"
       title={<>Bốn khía cạnh · {label}</>}
-      actionLabel="Xem tổng quan →"
+      actionLabel="Xem luận giải chung →"
       onOpen={onOpen}
       description={
         <>
@@ -298,12 +298,12 @@ export function PeriodSynthesisCard({
             className="btn btn-accent"
             style={{ padding: "8px 16px", fontSize: 13 }}
           >
-            Đọc luận giải giai đoạn
+            Luận giải vận hạn
           </button>
         )}
         {loading && !started && (
           <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-3)" }}>
-            <span className="synth-spinner" /> Đang đọc luận giải giai đoạn…
+            <span className="synth-spinner" /> Đang luận giải vận hạn…
           </span>
         )}
         {(done || error) && (
@@ -312,14 +312,14 @@ export function PeriodSynthesisCard({
             className="btn btn-ghost"
             style={{ padding: "4px 10px", fontSize: 12 }}
           >
-            Đọc lại
+            Luận lại
           </button>
         )}
       </div>
       {loading && !started ? (
         <div className="synth-loading-row">
           <span className="synth-spinner" />
-          <span>Đang đọc luận giải {label.toLowerCase()}… (thường mất 30-60 giây)</span>
+          <span>Đang luận giải {label.toLowerCase()}… (thường mất 30-60 giây)</span>
         </div>
       ) : !started ? (
         <div
@@ -334,7 +334,7 @@ export function PeriodSynthesisCard({
             fontStyle: "italic",
           }}
         >
-          Chọn để mở luận giải giai đoạn {label.toLowerCase()}: Mệnh giai đoạn an tại đâu, bốn Hóa của giai đoạn nhập về cung nào, và giai đoạn này tương tác với Bản Mệnh ra sao.
+          Chọn để mở luận giải vận hạn {label.toLowerCase()}: Mệnh vận hạn an tại đâu, bốn Hóa của vận hạn nhập về cung nào, và vận hạn này tương tác với Bản Mệnh ra sao.
         </div>
       ) : error ? (
         <div
@@ -360,7 +360,7 @@ export function PeriodSynthesisCard({
           {!done && text && <span className="streaming-cursor" />}
           {!done && !text && (
             <div style={{ color: "var(--ink-3)", fontSize: 13 }}>
-              Đang đọc luận giải {label.toLowerCase()}…
+              Đang luận giải {label.toLowerCase()}…
             </div>
           )}
         </article>

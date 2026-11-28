@@ -59,8 +59,8 @@ export function LensTab() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-      <section role="radiogroup" aria-label="Tầng đọc" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <span style={eyebrow}>Tầng đọc</span>
+      <section role="radiogroup" aria-label="Tầng luận" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <span style={eyebrow}>Tầng luận</span>
         {LAYERS.map((l) => {
           const checked = layer === l;
           const desc = index?.layerFrameByCombo.get(`${frame}|${l}`)?.description;
@@ -87,8 +87,8 @@ export function LensTab() {
         })}
       </section>
 
-      <section role="radiogroup" aria-label="Khung diễn giải" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <span style={eyebrow}>Khung diễn giải</span>
+      <section role="radiogroup" aria-label="Khung luận" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <span style={eyebrow}>Khung luận</span>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
           {FRAMES.map((f) => {
             const checked = frame === f;
@@ -113,7 +113,7 @@ export function LensTab() {
           {comboRow?.vi_label ?? `${LAYER_NAME[layer]} · ${FRAME_NAME[frame]}`}
         </span>
         <span style={{ ...clamp2, fontSize: 12, lineHeight: 1.45, color: "var(--ink-soft)" }}>
-          Mọi luận giải mới sẽ đọc theo {LAYER_NAME[layer].toLowerCase()} · {FRAME_NAME[frame].toLowerCase()}.
+          Mọi luận giải mới sẽ luận theo {LAYER_NAME[layer].toLowerCase()} · {FRAME_NAME[frame].toLowerCase()}.
         </span>
       </section>
     </div>

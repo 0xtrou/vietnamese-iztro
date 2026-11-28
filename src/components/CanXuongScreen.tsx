@@ -45,7 +45,7 @@ export function CanXuongScreen({ chartId, input, isOwner = false, result, interp
           }}
         >
           <div className="label-eyebrow" style={{ marginBottom: 8 }}>
-            Lăng kính dân gian
+            Cách luận dân gian
           </div>
           <h1 className="h1-screen" style={{ fontFamily: "var(--serif)", fontWeight: 500 }}>
             Cân xương, cân lượng
@@ -132,7 +132,7 @@ export function CanXuongScreen({ chartId, input, isOwner = false, result, interp
             {interpretation && (
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
                 <span style={tagStyle("var(--accent)")}>{interpretation.band_label_vi}</span>
-                {interpretation.themes.slice(0, 4).map((theme) => (
+                {interpretation.themes.map((theme) => (
                   <span key={theme} style={tagStyle("var(--ink-soft)")}>
                     {theme}
                   </span>

@@ -267,7 +267,7 @@ function FullBody({ cell }: { cell: CellModel }) {
             {cell.landings.map((ph, i) => (
               <span
                 key={i}
-                title={`Phi hóa giai đoạn: ${PHI_HOA_LABELS[ph.key]} → ${ph.starName} (nhập về cung này)`}
+                title={`Phi Hóa vận hạn: ${PHI_HOA_LABELS[ph.key]} → ${ph.starName} (nhập về cung này)`}
                 style={{ fontSize: 10, padding: "0 6px", borderRadius: 4, background: HOA_VAR[ph.key], color: "var(--paper)", maxWidth: "100%", ...ellipsis }}
               >
                 ↓ Hóa {MUTAGEN_LABELS[ph.key]} {ph.starName}

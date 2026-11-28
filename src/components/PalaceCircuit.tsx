@@ -538,14 +538,14 @@ export default function PalaceCircuit({ pack }: PalaceCircuitProps) {
             </Section>
           )}
           {pack.stars.adjective.length > 0 && (
-            <Section title={`Thần sát · sao lẻ (${pack.stars.adjective.length})`}>
+            <Section title={`Sao khác · thần sát (${pack.stars.adjective.length})`}>
               {pack.stars.adjective.map((s, i) => (
                 <CompactStarRow key={i} star={s} />
               ))}
             </Section>
           )}
           {pack.rings.length > 0 && (
-            <Section title={`Vòng (${pack.rings.length})`}>
+            <Section title={`Vòng sao (${pack.rings.length})`}>
               {pack.rings.map((r, i) => (
                 <RingRow key={i} ring={r} />
               ))}
@@ -614,14 +614,14 @@ export default function PalaceCircuit({ pack }: PalaceCircuitProps) {
         }}
         className="palace-circuit-phihoa"
       >
-        <Section title={`Phi hóa xuất (${pack.phiHoaOut.length})`}>
+        <Section title={`Phi Hóa từ cung này (${pack.phiHoaOut.length})`}>
           {pack.phiHoaOut.length === 0 ? (
             <Empty />
           ) : (
             pack.phiHoaOut.map((o, i) => <PhiHoaOutItem key={i} item={o} />)
           )}
         </Section>
-        <Section title={`Phi hóa nhập (${pack.phiHoaIn.length})`}>
+        <Section title={`Phi Hóa vào cung này (${pack.phiHoaIn.length})`}>
           {pack.phiHoaIn.length === 0 ? (
             <Empty />
           ) : (

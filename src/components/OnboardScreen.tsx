@@ -107,7 +107,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{c.name || c.input.name}</div>
+                      <div style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, overflowWrap: "anywhere" }}>{c.name || c.input.name}</div>
                       <div style={{ fontSize: 13, color: "var(--ink-3)", marginTop: 2 }}>
                         {c.input.calendar === "solar" ? "DL" : "AL"} {c.input.date}
                         {" · "}{TIME_BRANCHES[c.input.timeIndex]?.label}
@@ -147,7 +147,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
                   style={{ padding: "12px 16px", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderRadius: 12, background: "var(--paper-raised)", minWidth: 0 }}
                 >
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{c.input.name}</div>
+                    <div style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, overflowWrap: "anywhere" }}>{c.input.name}</div>
                     <div style={{ fontSize: 13, color: "var(--ink-3)", marginTop: 2 }}>
                       {c.input.calendar === "solar" ? "DL" : "AL"} {c.input.date}
                       {" · "}{TIME_BRANCHES[c.input.timeIndex]?.label}

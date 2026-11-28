@@ -2,7 +2,7 @@
 
 /**
  * PalaceCircuitMobile — full-screen mobile layout cho 1 cung.
- * Tabs để tránh scroll dài: Tổng quan / Sao / Phi hóa / Liên quan.
+ * Tabs để tránh scroll dài: Luận cung / Tinh đẩu / Phi Hóa / Tam phương tứ chính.
  * Không sticky: cả trang cuộn; tiêu đề cung nằm ở PalaceScreen.
  */
 
@@ -23,10 +23,10 @@ import { starAnchorId } from "./detail/anchors";
 type Tab = "overview" | "stars" | "phihoa" | "related";
 
 const TAB_LABELS: Record<Tab, string> = {
-  overview: "Tổng quan",
-  stars: "Sao",
-  phihoa: "Phi hóa",
-  related: "Liên quan",
+  overview: "Luận cung",
+  stars: "Tinh đẩu",
+  phihoa: "Phi Hóa",
+  related: "Tam phương tứ chính",
 };
 
 const RELATED_LABELS: Record<RelatedPalaceSlot["role"], string> = {
@@ -546,14 +546,14 @@ export default function PalaceCircuitMobile({
               </Section>
             )}
             {pack.stars.adjective.length > 0 && (
-              <Section title={`Thần sát · sao lẻ (${pack.stars.adjective.length})`}>
+              <Section title={`Sao khác · thần sát (${pack.stars.adjective.length})`}>
                 {pack.stars.adjective.map((s, i) => (
                   <StarBlock key={i} star={s} compact={true} />
                 ))}
               </Section>
             )}
             {pack.rings.length > 0 && (
-              <Section title={`Vòng (${pack.rings.length})`}>
+              <Section title={`Vòng sao (${pack.rings.length})`}>
                 {pack.rings.map((r, i) => (
                   <RingRow key={i} ring={r} />
                 ))}
@@ -620,14 +620,14 @@ export default function PalaceCircuitMobile({
 
         {tab === "phihoa" && (
           <>
-            <Section title={`Phi hóa xuất (${pack.phiHoaOut.length})`}>
+            <Section title={`Phi Hóa từ cung này (${pack.phiHoaOut.length})`}>
               {pack.phiHoaOut.length === 0 ? (
                 <Empty />
               ) : (
                 pack.phiHoaOut.map((o, i) => <PhiHoaOutItem key={i} item={o} />)
               )}
             </Section>
-            <Section title={`Phi hóa nhập (${pack.phiHoaIn.length})`}>
+            <Section title={`Phi Hóa vào cung này (${pack.phiHoaIn.length})`}>
               {pack.phiHoaIn.length === 0 ? (
                 <Empty />
               ) : (

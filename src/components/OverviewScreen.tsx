@@ -443,7 +443,7 @@ function PalaceMini({ pack }: { pack: PalaceKnowledgePack }) {
           ))
         ) : (
           <div style={{ fontSize: 11, color: "var(--ink-faint)", fontStyle: "italic" }}>
-            (không có chính tinh — mượn cung đối)
+            (không có chính tinh — mượn từ cung xung chiếu)
           </div>
         )}
         {/* Phi hóa OUT compact */}
@@ -684,12 +684,12 @@ function DomainPhase2({
             className="btn btn-accent"
             style={{ padding: "6px 14px", fontSize: 12 }}
           >
-            Đọc luận giải khía cạnh
+            Luận giải khía cạnh
           </button>
         )}
         {loading && !started && (
           <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-faint)" }}>
-            <span className="synth-spinner" /> Đang đọc luận giải…
+            <span className="synth-spinner" /> Đang luận giải…
           </span>
         )}
         {(done || error) && (
@@ -698,14 +698,14 @@ function DomainPhase2({
             className="btn btn-ghost"
             style={{ padding: "4px 10px", fontSize: 12 }}
           >
-            Đọc lại
+            Luận lại
           </button>
         )}
       </div>
       {loading && !started ? (
         <div className="synth-loading-row">
           <span className="synth-spinner" />
-          <span>Đang đọc luận giải khía cạnh… (thường mất 30-60 giây)</span>
+          <span>Đang luận giải khía cạnh… (thường mất 30-60 giây)</span>
         </div>
       ) : !started ? (
         <div
@@ -721,7 +721,7 @@ function DomainPhase2({
             textAlign: "center",
           }}
         >
-          Bạn có thể bấm &quot;Đọc luận giải khía cạnh&quot; để xem bức tranh đan xen giữa các cung trong khía cạnh này.
+          Bạn có thể bấm &quot;Luận giải khía cạnh&quot; để xem bức tranh đan xen giữa các cung trong khía cạnh này.
         </div>
       ) : error ? (
         <div
@@ -747,7 +747,7 @@ function DomainPhase2({
           {!done && text && <span className="streaming-cursor" />}
           {!done && !text && (
             <div style={{ color: "var(--ink-faint)", fontSize: 13 }}>
-              Đang đọc luận giải khía cạnh…
+              Đang luận giải khía cạnh…
             </div>
           )}
         </div>
@@ -999,12 +999,12 @@ function ChartFrameSynthesis({
             className="btn btn-accent"
             style={{ padding: "6px 14px", fontSize: 12 }}
           >
-            Đọc luận giải khung lá số
+            Luận giải khung lá số
           </button>
         )}
         {loading && !started && (
           <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-faint)" }}>
-            <span className="synth-spinner" /> Đang đọc luận giải…
+            <span className="synth-spinner" /> Đang luận giải…
           </span>
         )}
         {(done || error) && (
@@ -1013,14 +1013,14 @@ function ChartFrameSynthesis({
             className="btn btn-ghost"
             style={{ padding: "4px 10px", fontSize: 12 }}
           >
-            Đọc lại
+            Luận lại
           </button>
         )}
       </div>
       {loading && !started ? (
         <div className="synth-loading-row">
           <span className="synth-spinner" />
-          <span>Đang đọc luận giải khung lá số… (thường mất 30-60 giây)</span>
+          <span>Đang luận giải khung lá số… (thường mất 30-60 giây)</span>
         </div>
       ) : !started ? (
         <div
@@ -1036,7 +1036,7 @@ function ChartFrameSynthesis({
             textAlign: "center",
           }}
         >
-          Bạn có thể bấm &quot;Đọc luận giải khung lá số&quot; để xem cấu trúc lá số (Mệnh × Cục × Thân × Mệnh chủ × Thân chủ).
+          Bạn có thể bấm &quot;Luận giải khung lá số&quot; để xem cấu trúc lá số (Mệnh × Cục × Thân × Mệnh chủ × Thân chủ).
         </div>
       ) : error ? (
         <div

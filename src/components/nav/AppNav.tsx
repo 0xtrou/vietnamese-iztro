@@ -14,6 +14,7 @@ import type { BirthInput } from "@/lib/iztro-service";
 import { useSettings } from "@/lib/settings-context";
 import { AccountMenu } from "./AccountMenu";
 import { ChartSwitcher } from "./ChartSwitcher";
+import { ReadingsBar } from "./ReadingsBar";
 import { useDrawer } from "./drawer-context";
 import { IconLens, IconLogo, IconSliders } from "./icons";
 import { FRAME_NAME, LAYER_NAME } from "./lens-labels";
@@ -49,8 +50,8 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
     : null;
   const tabs = tabHref
     ? ([
-        { key: "map", label: "Bản đồ", href: tabHref.map },
-        { key: "overview", label: "Luận giải", href: tabHref.overview },
+        { key: "map", label: "Lá số", href: tabHref.map },
+        { key: "overview", label: "Luận giải chung", href: tabHref.overview },
         { key: "canxuong", label: "Cân xương", href: tabHref.canxuong },
       ] as const)
     : [];
@@ -59,7 +60,7 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
   const lensBtn = (compact: boolean) => (
     <button
       type="button"
-      aria-label={`Mở lăng kính: ${lensLabel}`}
+      aria-label={`Mở cách luận: ${lensLabel}`}
       onClick={() => openDrawer("lens")}
       style={{
         height: compact ? 44 : 40,
@@ -129,7 +130,7 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
                     }}
                   >
                     {t.label}
-                    {t.key === "overview" && <span className="nav-hide-md">{"\u00a0chung"}</span>}
+                    
                   </a>
                 ))}
               </nav>
@@ -162,6 +163,7 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
           <AccountMenu canConnect={canOwner} compact />
         </div>
       </header>
+      {chart && <ReadingsBar chartId={chart.id} isOwner={isOwner} input={input} />}
       {subBar}
       <RightDrawer chart={chart} isOwner={isOwner} input={input} />
       {chart && <MobileTabBar chartId={chart.id} active={active} isOwner={canOwner} />}

@@ -88,9 +88,9 @@ export function CompassFull({ astrolabe, input, period, phiHoa, onOverview }: Co
             )}
           </div>
           <div>
-            <div style={eyebrow}>{period.kind === "natal" ? "Tứ Hóa Bản Mệnh" : "Tứ Hóa Phi Tinh"}</div>
+            <div style={eyebrow}>{period.kind === "natal" ? "Tứ Hóa Bản Mệnh" : "Phi Hóa"}</div>
             {phiHoa.length === 0 ? (
-              <div style={{ fontSize: 12, color: "var(--ink-soft)" }}>(Không có hóa tinh ở giai đoạn này)</div>
+              <div style={{ fontSize: 12, color: "var(--ink-soft)" }}>(Không có hóa tinh ở vận hạn này)</div>
             ) : (
               <div style={{ display: "grid", gap: 5 }}>
                 {phiHoa.map((ph, i) => (
@@ -113,7 +113,7 @@ export function CompassFull({ astrolabe, input, period, phiHoa, onOverview }: Co
             )}
             {period.kind !== "natal" && (
               <div style={{ marginTop: 6, fontSize: 11, fontStyle: "italic", color: "var(--ink-soft)", lineHeight: 1.5 }}>
-                Bốn hóa từ thiên can {period.heavenlyStem} của giai đoạn này nhập về vị trí các sao tương ứng.
+                Bốn hóa từ thiên can {period.heavenlyStem} của vận hạn này nhập về vị trí các sao tương ứng.
               </div>
             )}
           </div>

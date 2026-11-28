@@ -20,7 +20,7 @@ export function ScienceScreen({ onBack }: ScienceProps) {
           }}
         >← Quay lại</button>
 
-        <div className="label-eyebrow" style={{ marginBottom: 8 }}>Khung đọc tỉnh táo</div>
+        <div className="label-eyebrow" style={{ marginBottom: 8 }}>Khung luận tỉnh táo</div>
         <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(28px, 7vw, 38px)", fontWeight: 500, margin: 0, letterSpacing: -0.3, lineHeight: 1.1 }}>
           Đọc để quan sát, không phải <em style={{ fontStyle: "italic", color: "var(--accent)" }}>phán mệnh</em>
         </h1>
@@ -45,19 +45,19 @@ export function ScienceScreen({ onBack }: ScienceProps) {
         <div className="divider" style={{ margin: "32px 0" }} />
 
         <h2 style={{ fontFamily: "var(--serif)", fontSize: 24, fontWeight: 500, margin: "0 0 18px" }}>
-          Ba lăng kính khi đọc lá số
+          Ba cách luận khi xem lá số
         </h2>
 
-        <Lens color="var(--indigo)" title="Lăng kính văn hoá"
-          body="Tử Vi dùng cung, sao, ngũ hành và can chi để mô tả khuynh hướng con người trong bối cảnh sống. Lăng kính này giúp ta hiểu cách người xưa hệ thống hoá kinh nghiệm, không biến nó thành chân lý tuyệt đối." />
-        <Lens color="var(--emerald)" title="Lăng kính tự quan sát"
+        <Lens color="var(--indigo)" title="Cách luận văn hoá"
+          body="Tử Vi dùng cung, sao, ngũ hành và can chi để mô tả khuynh hướng con người trong bối cảnh sống. Cách luận này giúp ta hiểu cách người xưa hệ thống hoá kinh nghiệm, không biến nó thành chân lý tuyệt đối." />
+        <Lens color="var(--emerald)" title="Cách luận tự quan sát"
           body="Các sao và cung có thể được đọc như những mẫu hành vi lặp lại: cách phản ứng khi có áp lực, cách chọn quan hệ, cách dùng quyền lực hay nguồn lực. Khi áp dụng, hãy luôn hỏi: tôi có bằng chứng nào trong đời sống cho mô tả này?" />
-        <Lens color="var(--amber)" title="Lăng kính thực hành"
+        <Lens color="var(--amber)" title="Cách luận thực hành"
           body="Một lá số hữu ích khi nó giúp bạn gọi tên khuynh hướng và mở thêm lựa chọn hành động. Nó không nên được dùng để dán nhãn cố định, thay người khác ra quyết định, hoặc biến khác biệt giữa người với người thành hơn — kém." />
 
         <div className="divider" style={{ margin: "32px 0" }} />
 
-        <div className="label-eyebrow" style={{ marginBottom: 8 }}>Cách đọc trong ứng dụng</div>
+        <div className="label-eyebrow" style={{ marginBottom: 8 }}>Cách luận trong ứng dụng</div>
         <h2 style={{ fontFamily: "var(--serif)", fontSize: 28, fontWeight: 400, margin: "0 0 8px", letterSpacing: -0.2, lineHeight: 1.15 }}>
           Tính toán rõ ràng, diễn giải <em style={{ fontStyle: "italic", color: "var(--accent)" }}>thận trọng</em>
         </h2>
@@ -79,7 +79,7 @@ export function ScienceScreen({ onBack }: ScienceProps) {
         </p>
 
         <div style={{ marginTop: 28, padding: "14px 16px", borderLeft: "3px solid var(--indigo)", borderRadius: 4, background: "var(--paper-raised)", fontSize: 14, lineHeight: 1.6, color: "var(--ink-2)" }}>
-          <strong style={{ color: "var(--ink)" }}>Cách đọc Tứ Hóa:</strong> Khi xem từng giai đoạn, ứng dụng ưu tiên Tứ Hóa của giai đoạn và tự hóa của cung bên cạnh cụm chính tinh. Các thần sát phụ được lược bớt để người đọc tập trung vào đại cục.
+          <strong style={{ color: "var(--ink)" }}>Cách luận Tứ Hóa:</strong> Khi xem từng giai đoạn, ứng dụng ưu tiên Tứ Hóa của giai đoạn và tự hóa của cung bên cạnh cụm chính tinh. Các thần sát phụ được lược bớt để người đọc tập trung vào đại cục.
         </div>
 
         <div style={{ marginTop: 36, padding: "16px 18px", border: "1px solid var(--rule)", borderLeft: "3px solid var(--accent)", borderRadius: 12, background: "var(--paper-raised)", fontSize: 14, lineHeight: 1.6, color: "var(--ink-2)" }}>

@@ -161,7 +161,7 @@ export function PalaceScreen({
                 textAlign: "center",
               }}
             >
-              Đọc luận giải cung chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ cấu trúc bên trên.
+              Luận giải cung chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ cấu trúc bên trên.
               <SignInHint />
             </div>
           )}
@@ -356,7 +356,7 @@ function SynthesisPanel({
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           <div className="label-eyebrow">
-            Luận giải cách cục cung
+            Luận giải cung
             {fromCache && done && (
               <span
                 style={{
@@ -381,7 +381,7 @@ function SynthesisPanel({
             className="btn btn-ghost"
             style={{ padding: "4px 10px", fontSize: 12 }}
           >
-            Đọc lại
+            Luận lại
           </button>
         )}
       </div>
@@ -389,7 +389,7 @@ function SynthesisPanel({
       {loading && !started ? (
         <div className="synth-loading-row">
           <span className="synth-spinner" />
-          <span>Đang đọc luận giải cung… (thường mất 30-60 giây)</span>
+          <span>Đang luận giải cung… (thường mất 30-60 giây)</span>
         </div>
       ) : !started ? (
         <>
@@ -398,7 +398,7 @@ function SynthesisPanel({
             className="btn btn-accent"
             style={{ width: "100%", justifyContent: "center", minHeight: 42 }}
           >
-            Đọc luận giải cung
+            Luận chi tiết cung này
           </button>
           <div
             style={{
@@ -413,8 +413,8 @@ function SynthesisPanel({
             }}
           >
             {frame === "nature"
-              ? "Đọc luận giải cung theo bản chất sẵn có — bộ sao, môi trường phù hợp và hướng phát triển. Đây là gợi ý quan sát, không phải tiên đoán."
-              : "Đọc luận giải cung theo khung bài học nghiệp — nhận diện bài học, nhịp lệch và hướng tự quan sát. Đây là gợi ý quan sát, không phải tiên đoán."}
+              ? "Luận giải cung theo bản chất sẵn có — bộ sao, môi trường phù hợp và hướng phát triển. Đây là gợi ý quan sát, không phải tiên đoán."
+              : "Luận giải cung theo khung bài học nghiệp — nhận diện bài học, nhịp lệch và hướng tự quan sát. Đây là gợi ý quan sát, không phải tiên đoán."}
           </div>
         </>
       ) : error ? (
@@ -441,7 +441,7 @@ function SynthesisPanel({
           {!done && text && <span className="streaming-cursor" />}
           {!done && !text && (
             <div style={{ color: "var(--ink-faint)", fontSize: 13 }}>
-              Đang đọc luận giải cung…
+              Đang luận giải cung…
             </div>
           )}
         </article>

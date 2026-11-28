@@ -60,7 +60,7 @@ export function TimePath({ astrolabe, input, kind, year, period, onKindChange, o
         <span style={{ fontSize: 11, letterSpacing: 1.4, textTransform: "uppercase", color: "var(--ink-soft)", fontWeight: 600, whiteSpace: "nowrap" }}>
           Vận hạn
         </span>
-        <div role="group" aria-label="Lớp thời gian" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+        <div role="group" aria-label="Loại vận hạn" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
           {KINDS.map((o) => {
             const on = kind === o.kind;
             return (
@@ -102,7 +102,7 @@ export function TimePath({ astrolabe, input, kind, year, period, onKindChange, o
       <div style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.5 }}>
         Đang xem <strong style={{ color: "var(--ink)" }}>{period.label}</strong>
         {kind === "natal" ? ` · hôm nay ${thisYear}, ${todayAge} tuổi` : ` · năm ${focusYear}, ${focusAge} tuổi`}
-        {period.startBranch ? ` · Mệnh giai đoạn tại ${period.startBranch}` : ""}
+        {period.startBranch ? ` · Mệnh vận hạn tại ${period.startBranch}` : ""}
       </div>
 
       <div style={{ overflowX: touch ? "auto" : "visible", paddingBottom: touch ? 6 : 0, scrollSnapType: touch ? "x proximity" : undefined }}>

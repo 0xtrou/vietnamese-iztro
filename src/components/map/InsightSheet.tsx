@@ -56,7 +56,7 @@ export function InsightSheet({ peek, children }: { peek: ReactNode; children: Re
       <div
         style={{
           flex: 1, minHeight: 0, overflowY: open ? "auto" : "hidden", padding: "6px 20px 24px",
-          visibility: open ? "visible" : "hidden",
+          display: open ? "block" : "none",
         }}
       >
         {children}

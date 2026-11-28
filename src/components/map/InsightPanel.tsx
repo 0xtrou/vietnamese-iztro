@@ -161,7 +161,7 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
           Theo tầng {layerLabel}
         </div>
         {status === "loading" || status === "idle" ? (
-          <p style={{ margin: "10px 0 0", fontSize: 13, color: "var(--ink-soft)" }}>Đang tải đoạn đọc…</p>
+          <p style={{ margin: "10px 0 0", fontSize: 13, color: "var(--ink-soft)" }}>Đang tải đoạn luận…</p>
         ) : reading.length > 0 ? (
           <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 8, fontFamily: "var(--serif)", fontSize: sheet ? 16 : 17, lineHeight: 1.6, color: "var(--ink)" }}>
             {reading.map((r, i) => (
@@ -173,7 +173,7 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
           </div>
         ) : (
           <p style={{ margin: "10px 0 0", fontSize: 13, color: "var(--ink-soft)", fontStyle: "italic" }}>
-            {status === "error" ? "Chưa tải được đoạn đọc. Thử tải lại trang." : "Chưa có đoạn đọc tĩnh cho cung này. Mở \"Luận chi tiết cung này\" để xem đầy đủ."}
+            {status === "error" ? "Chưa tải được đoạn luận. Thử tải lại trang." : "Chưa có đoạn luận tĩnh cho cung này. Mở \"Luận chi tiết cung này\" để xem đầy đủ."}
           </p>
         )}
       </section>
