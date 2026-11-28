@@ -16,7 +16,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
     return new Response("Tham số vận hạn không hợp lệ", { status: 400 });
   }
   try {
-    const { markdown } = await exportChart(loaded.chart, { periodKind: kind, refYear, level: "full" });
+    const { markdown } = await exportChart(loaded.chart, { periodKind: kind, refYear, level: sp.get("level") === "overview" ? "overview" : "full" });
     return new Response(markdown, {
       headers: {
         "Content-Type": "text/markdown; charset=utf-8",

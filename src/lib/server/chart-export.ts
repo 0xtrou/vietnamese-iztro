@@ -463,11 +463,21 @@ function fmtStar(s: ExportStar): string {
   return `${s.name}${bits ? ` (${bits})` : ""}${s.mutagen ? ` [${s.mutagen}]` : ""}`;
 }
 
-function layersMd(layers: unknown, h: string): string[] {
+type LayerKey = "truyenthong" | "tamly" | "tamlinh";
+const ALL_LAYERS: LayerKey[] = ["truyenthong", "tamly", "tamlinh"];
+
+interface ProseOpts {
+  /** Tầng đọc đưa vào văn xuôi. */
+  layers: LayerKey[];
+  /** Mục đã in văn xuôi ở cung trước → chỉ nhắc tên (cùng cụm/cách cục xuất hiện ở nhiều cung). */
+  seen?: Set<string>;
+}
+
+function layersMd(layers: unknown, h: string, only: LayerKey[] = ALL_LAYERS): string[] {
   const out: string[] = [];
   const l = (layers ?? {}) as Record<string, { title: string; body: string } | undefined>;
   const names: Record<string, string> = { truyenthong: "Truyền thống", tamly: "Tâm lý", tamlinh: "Tâm linh" };
-  for (const k of ["truyenthong", "tamly", "tamlinh"]) {
+  for (const k of only) {
     if (l[k]) out.push(`${h} ${names[k]} — ${l[k]!.title}`, "", l[k]!.body, "");
   }
   return out;
@@ -475,7 +485,7 @@ function layersMd(layers: unknown, h: string): string[] {
 
 function renderPeriod(p: ExportPeriod): string {
   const lines = [
-    `- Giai đoạn: ${p.kindLabel} — ${p.label} (năm tham chiếu ${p.refYear})`,
+    `- Giai đoạn: ${p.label.includes(p.kindLabel) ? p.label : `${p.kindLabel} — ${p.label}`} (năm tham chiếu ${p.refYear})`,
     ...(p.ageRange ? [`- Tuổi: ${p.ageRange[0]}–${p.ageRange[1]}`] : []),
     ...(p.stem ? [`- Thiên can giai đoạn: ${p.stem}`] : []),
     ...(p.soulPalaceName && p.startBranch ? [`- Mệnh giai đoạn: ${p.soulPalaceName} tại ${p.startBranch}`] : []),
@@ -490,10 +500,17 @@ function renderPeriod(p: ExportPeriod): string {
 }
 
 export function palaceToMarkdown(p: ExportPalace, level: ExportLevel, depth: number): string {
-  return renderPalace(p, level, depth);
+  return renderPalace(p, level, depth, { layers: ALL_LAYERS });
 }
 
-function renderPalace(p: ExportPalace, level: ExportLevel, depth: number): string {
+function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose: ProseOpts = { layers: ALL_LAYERS }): string {
+  // Trả true nếu mục này CHƯA in văn xuôi (và đánh dấu đã in).
+  const first = (key: string) => {
+    if (!prose.seen) return true;
+    if (prose.seen.has(key)) return false;
+    prose.seen.add(key);
+    return true;
+  };
   const h = "#".repeat(depth);
   const h2 = "#".repeat(depth + 1);
   const L: string[] = [];
@@ -555,14 +572,20 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number): strin
       for (const i of k.phiHoaIn) if (i.receiveMeaning) L.push(`- Hóa ${mutagenLabel(i.key)} (${i.starName}${i.sourcePalaceName ? `, từ ${i.sourcePalaceName}` : ""}): ${i.receiveMeaning}`);
       L.push("");
     }
+    const L3 = "#".repeat(depth + 2);
     for (const c of p.clusters) {
-      L.push(`${h2} Cụm sao: ${c.name}`, "", ...layersMd(c.layers, "#".repeat(depth + 2)));
+      if (!first(`cl:${c.id}`)) { L.push(`${h2} Cụm sao: ${c.name} (văn xuôi ở cung đã nêu trước)`, ""); continue; }
+      L.push(`${h2} Cụm sao: ${c.name}`, "", ...layersMd(c.layers, L3, prose.layers));
       if (c.questions.length) L.push(...c.questions.map((q) => `- Câu hỏi: ${q}`), "");
     }
-    if (p.axis) L.push(`${h2} Trục đối: ${p.axis.name}`, "", ...layersMd(p.axis.layers, "#".repeat(depth + 2)));
-    if (p.triangle) L.push(`${h2} Vòng tam hợp: ${p.triangle.name}`, "", ...layersMd(p.triangle.layers, "#".repeat(depth + 2)));
-    for (const s of p.specialPatterns) L.push(`${h2} Cách cục đặc biệt: ${s.name}`, "", `Bằng chứng: ${s.evidence}`, "", ...layersMd(s.layers, "#".repeat(depth + 2)));
+    if (p.axis && first(`ax:${p.axis.id}`)) L.push(`${h2} Trục đối: ${p.axis.name}`, "", ...layersMd(p.axis.layers, L3, prose.layers));
+    if (p.triangle && first(`tr:${p.triangle.id}`)) L.push(`${h2} Vòng tam hợp: ${p.triangle.name}`, "", ...layersMd(p.triangle.layers, L3, prose.layers));
+    for (const s of p.specialPatterns) {
+      if (!first(`sp:${s.id}`)) { L.push(`${h2} Cách cục đặc biệt: ${s.name}`, "", `Bằng chứng: ${s.evidence}`, ""); continue; }
+      L.push(`${h2} Cách cục đặc biệt: ${s.name}`, "", `Bằng chứng: ${s.evidence}`, "", ...layersMd(s.layers, L3, prose.layers));
+    }
     for (const c of p.cachCuc) {
+      if (!first(`cc:${c.name}`)) continue; // đã mô tả ở cung trước; tên vẫn nằm trong danh sách "Cách cục khớp" phía trên
       L.push(`${h2} Cách cục: ${c.label || c.name}`, "", c.description, "");
       if (c.lightSide) L.push(`- Mặt sáng: ${c.lightSide}`);
       if (c.shadowSide) L.push(`- Mặt bóng: ${c.shadowSide}`);
@@ -614,7 +637,9 @@ function renderChartMarkdown(j: ChartExportJson, level: ExportLevel): string {
   L.push("");
 
   L.push("## Mười hai cung", "");
-  for (const p of j.palaces) L.push(renderPalace(p, level, 3));
+  if (level === "full") L.push("Văn xuôi diễn giải chọn tầng Tâm lý; cụm sao / cách cục lặp ở nhiều cung chỉ mô tả ở lần đầu. Dùng tool get_palace (MCP) để lấy đủ ba tầng cho từng cung.", "");
+  const prose: ProseOpts = { layers: ["tamly"], seen: new Set() };
+  for (const p of j.palaces) L.push(renderPalace(p, level, 3, prose));
 
   L.push("---", "", "Nguồn: Tử Vi Đẩu Số Việt (iztro + kiến thức biên soạn). Dữ liệu tính tự động; phần diễn giải là gợi ý quan sát, không phải tiên đoán.");
   return L.join("\n");

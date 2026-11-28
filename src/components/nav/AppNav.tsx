@@ -138,7 +138,7 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
           <div style={{ flexGrow: 1 }} />
           {lensBtn(false)}
           {canOwner && (
-            <button type="button" aria-label="Cài đặt lá số" title="Cài đặt lá số" onClick={() => openDrawer("chart")} style={iconBtn}>
+            <button type="button" aria-label="Cài đặt lá số" title="Cài đặt lá số" className="nav-hide-900" onClick={() => openDrawer("chart")} style={iconBtn}>
               <IconSliders />
             </button>
           )}
