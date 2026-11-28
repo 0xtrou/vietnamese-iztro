@@ -96,7 +96,7 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
           {chart && (
             <>
               <span aria-hidden="true" style={{ width: 1, height: 28, background: "var(--line)", flexShrink: 0 }} />
-              <div style={{ flex: "0 1 240px", minWidth: 120, display: "flex" }}><ChartSwitcher chart={chart} /></div>
+              <div style={{ flex: "0 1 auto", minWidth: 120, display: "flex" }}><ChartSwitcher chart={chart} /></div>
 
             </>
           )}

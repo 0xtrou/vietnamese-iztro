@@ -3,7 +3,7 @@
 import { useCallback, useState } from "react";
 import { listMyCharts, type ChartRow } from "@/lib/actions/chart";
 import { IconChevronDown, IconPlus } from "./icons";
-import { MenuDivider, MenuPanel, ellipsis, menuItemStyle, useDismiss } from "./popover";
+import { MenuDivider, MenuPanel, menuItemStyle, useDismiss } from "./popover";
 
 function meta(c: ChartRow["input"]): string {
   const year = c.date?.split("-")[0] ?? "";
@@ -39,9 +39,8 @@ export function ChartSwitcher({
         aria-expanded={open}
         onClick={toggle}
         style={{
-          height: compact ? 44 : 40,
-          maxWidth: compact ? "100%" : 240,
-          width: compact ? undefined : "100%",
+          minHeight: compact ? 44 : 40,
+          maxWidth: compact ? "100%" : 560,
           minWidth: 0,
           padding: "0 12px",
           borderRadius: 8,
@@ -55,7 +54,8 @@ export function ChartSwitcher({
           cursor: "pointer",
         }}
       >
-        <span style={{ ...ellipsis, fontSize: 14, fontWeight: 500 }}>{chart.name}</span>
+        {/* Tên lá số không cắt "…": hiện đủ, chật thì xuống tối đa 2 dòng. */}
+        <span style={{ fontSize: compact ? 13 : 14, fontWeight: 500, lineHeight: 1.25, textAlign: "left", minWidth: 0, overflowWrap: "anywhere", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{chart.name}</span>
         {chart.subtitle && (
           <span className="nav-hide-md" style={{ fontSize: 12, color: "var(--ink-faint)", whiteSpace: "nowrap", flexShrink: 0 }}>
             {chart.subtitle}
@@ -83,7 +83,7 @@ export function ChartSwitcher({
                 fontWeight: c.id === chart.id ? 500 : 400,
               }}
             >
-              <span style={{ ...ellipsis, flexGrow: 1 }}>{c.name}</span>
+              <span style={{ flexGrow: 1, minWidth: 0, overflowWrap: "anywhere", lineHeight: 1.3 }}>{c.name}</span>
               <span style={{ fontSize: 12, color: "var(--ink-faint)", whiteSpace: "nowrap", flexShrink: 0 }}>{meta(c.input)}</span>
             </a>
           ))}

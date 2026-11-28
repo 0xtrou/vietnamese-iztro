@@ -6,11 +6,10 @@
  * Kỳ đang chọn đồng bộ lên URL (?periodKind=&refYear=) để chia sẻ được và để mở đúng kỳ trên Lá số.
  */
 import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Astrolabe, BirthInput, PeriodKind, resolvePeriod } from "@/lib/iztro-service";
 import { AppNav } from "./nav/AppNav";
 import { TimePath } from "./map/TimePath";
-import { CanXuongLinkCard, OverviewLinkCard, PeriodSynthesisCard } from "./map/PeriodCards";
+import { PeriodSynthesisCard } from "./map/PeriodCards";
 import { useLayoutMode } from "./map/use-layout-mode";
 
 export function VanHanScreen({
@@ -24,7 +23,6 @@ export function VanHanScreen({
   initialYear?: number;
   canXuongPreview?: { totalWeight: string };
 }) {
-  const router = useRouter();
   const { phone } = useLayoutMode();
   const [periodKind, setPeriodKind] = useState<PeriodKind>(initialKind ?? "decadal");
   const [refYear, setRefYear] = useState<number>(initialYear ?? new Date().getFullYear());
@@ -91,14 +89,11 @@ export function VanHanScreen({
         />
 
         <div id="van-han" style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 24, scrollMarginTop: 72 }}>
-          {periodKind !== "natal" && (
+          {periodKind !== "natal" ? (
             <PeriodSynthesisCard chartId={chartId} period={period} periodKind={periodKind} refYear={refYear} />
+          ) : (
+            <p style={{ margin: 0, fontSize: 14, color: "var(--ink-soft)" }}>Chọn Đại hạn, Lưu niên hoặc Tiểu hạn để xem luận giải vận hạn.</p>
           )}
-          <OverviewLinkCard
-            label={periodKind === "natal" ? "Bản Mệnh" : period.label}
-            onOpen={() => router.push(`/chart/${chartId}/overview?${q}`)}
-          />
-          <CanXuongLinkCard preview={canXuongPreview} onOpen={() => router.push(`/chart/${chartId}/can-xuong`)} />
         </div>
       </main>
     </div>

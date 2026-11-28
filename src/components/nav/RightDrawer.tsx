@@ -58,7 +58,7 @@ export function RightDrawer({
       <aside className="rd-panel" role="dialog" aria-modal="true" aria-label={tabs.find((t) => t.key === active)?.label}>
         <span className="rd-grip" aria-hidden="true" />
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "14px 20px 8px" }}>
-          <span style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 }}>
+          <span style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500, overflowWrap: "anywhere", minWidth: 0 }}>
             {chart?.name ?? "Cách luận"}
           </span>
           <button

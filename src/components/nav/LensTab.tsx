@@ -109,7 +109,7 @@ export function LensTab() {
 
       <section style={{ display: "flex", flexDirection: "column", gap: 6, padding: "12px 14px", borderRadius: 10, background: "var(--paper-deep)", border: "1px dashed var(--rule)" }}>
         <span style={eyebrow}>Xem trước</span>
-        <span style={{ fontFamily: "var(--serif)", fontSize: 15, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+        <span style={{ fontFamily: "var(--serif)", fontSize: 15, fontWeight: 500, overflowWrap: "anywhere" }}>
           {comboRow?.vi_label ?? `${LAYER_NAME[layer]} · ${FRAME_NAME[frame]}`}
         </span>
         <span style={{ ...clamp2, fontSize: 12, lineHeight: 1.45, color: "var(--ink-soft)" }}>
