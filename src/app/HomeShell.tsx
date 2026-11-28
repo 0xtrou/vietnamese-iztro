@@ -1,21 +1,27 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useCallback, useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { OnboardScreen } from "@/components/OnboardScreen";
-import { createChart, importLocalCharts, type ChartRow } from "@/lib/actions/chart";
+import { createChart, importLocalCharts, listMyCharts, type ChartRow } from "@/lib/actions/chart";
 import { loadCharts as loadLocalCharts, deleteChart as deleteLocalChart } from "@/lib/iztro-service";
 import type { BirthInput } from "@/lib/iztro-service";
 
 interface Props {
   userEmail: string | null;
   userId: string | null;
-  dbCharts: ChartRow[];
 }
 
-export function HomeShell({ userEmail, userId, dbCharts }: Props) {
+export function HomeShell({ userEmail, userId }: Props) {
   const router = useRouter();
   const [creating, startCreate] = useTransition();
+  // null = đang tải (OnboardScreen hiện skeleton); tải phía client sau khi mount để trang hiện ngay.
+  const [dbCharts, setDbCharts] = useState<ChartRow[] | null>(userId ? null : []);
+  const reloadCharts = useCallback(() => {
+    if (!userId) return Promise.resolve();
+    return listMyCharts().then(setDbCharts).catch(() => setDbCharts((cur) => cur ?? []));
+  }, [userId]);
+  useEffect(() => { void reloadCharts(); }, [reloadCharts]);
   const [migrationStatus, setMigrationStatus] = useState<
     | { kind: "idle" }
     | { kind: "migrating" }
@@ -34,10 +40,10 @@ export function HomeShell({ userEmail, userId, dbCharts }: Props) {
         setMigrationStatus({ kind: "done", imported: res.imported });
         // Clear localStorage charts after successful migration
         local.forEach((c) => deleteLocalChart(c.id));
-        router.refresh();
+        void reloadCharts();
       })
       .catch(() => setMigrationStatus({ kind: "error", message: "Chưa đưa được lá số từ trình duyệt vào tài khoản. Bạn có thể thử lại sau." }));
-  }, [userId, router]);
+  }, [userId, reloadCharts]);
 
   async function handleSubmit(input: BirthInput) {
     if (!userEmail) {
@@ -66,6 +72,7 @@ export function HomeShell({ userEmail, userId, dbCharts }: Props) {
         onSubmit={handleSubmit}
         dbCharts={dbCharts}
         onPickDb={(id) => router.push(`/chart/${id}`)}
+        onDbDeleted={(id) => setDbCharts((cur) => (cur ? cur.filter((c) => c.id !== id) : cur))}
         signedIn={!!userEmail}
         submitting={creating}
       />

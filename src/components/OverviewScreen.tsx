@@ -11,6 +11,8 @@ import {
 } from "@/lib/iztro-service";
 import type { MutagenKey } from "@/lib/iztro-service";
 import { useKnowledge } from "@/lib/knowledge-context";
+import { Skel, SkelRegion } from "@/components/skeleton/Skel";
+import { LlmBlockSkeleton } from "@/components/skeleton/LlmBlockSkeleton";
 import { useSettings } from "@/lib/settings-context";
 import {
   buildDomainKnowledgePack,
@@ -150,19 +152,12 @@ export function OverviewScreen({
             isOwner={isOwner}
           />
 
-          {knowledgeStatus === "loading" && (
-            <div
-              style={{
-                padding: 24,
-                background: "var(--paper-deep)",
-                borderRadius: 10,
-                color: "var(--ink-faint)",
-                fontSize: 13,
-                textAlign: "center",
-              }}
-            >
-              Đang chuẩn bị kiến thức Tử Vi…
-            </div>
+          {(knowledgeStatus === "loading" || knowledgeStatus === "idle") && (
+            <SkelRegion label="Đang tải kiến thức Tử Vi" style={{ display: "grid", gap: 18 }}>
+              {DOMAIN_ORDER.map((d) => (
+                <Skel key={d} h={260} r={14} />
+              ))}
+            </SkelRegion>
           )}
           {knowledgeStatus === "error" && (
             <div
@@ -505,6 +500,7 @@ function DomainPhase2({
   const [done, setDone] = useState(false);
   const [fromCache, setFromCache] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [probing, setProbing] = useState(true); // đang dò bản đã lưu (chưa biết có sẵn hay không)
   const abortRef = useRef<AbortController | null>(null);
 
   const cacheKey = useMemo(
@@ -529,6 +525,7 @@ function DomainPhase2({
     setDone(false);
     setFromCache(false);
     if (!probe) setLoading(true);
+    if (probe) setProbing(true);
 
     (async () => {
       let acc = "";
@@ -551,7 +548,7 @@ function DomainPhase2({
           signal: ctrl.signal,
         });
         if (res.status === 204) {
-          setLoading(false);
+          setLoading(false); setProbing(false);
           return;
         }
         if (!res.ok || !res.body) {
@@ -585,17 +582,17 @@ function DomainPhase2({
             if (j.error) throw new Error(SYNTHESIS_USER_ERROR);
             if (typeof j.delta === "string") {
               acc += j.delta;
-              if (firstDelta) { setLoading(false); firstDelta = false; }
+              if (firstDelta) { setLoading(false); setProbing(false); firstDelta = false; }
               setText(acc);
             }
           }
         }
         setDone(true);
-        setLoading(false);
+        setLoading(false); setProbing(false);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         setError(SYNTHESIS_USER_ERROR);
-        setLoading(false);
+        setLoading(false); setProbing(false);
       }
     })();
   }
@@ -678,7 +675,7 @@ function DomainPhase2({
             </span>
           )}
         </div>
-        {!started && !loading && (
+        {!started && !loading && !probing && (
           <button
             onClick={() => fetchAndStream()}
             className="btn btn-accent"
@@ -687,10 +684,11 @@ function DomainPhase2({
             Luận giải khía cạnh
           </button>
         )}
+        {probing && !started && <Skel w={150} h={30} r={8} />}
         {loading && !started && (
-          <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-faint)" }}>
-            <span className="synth-spinner" /> Đang luận giải…
-          </span>
+          <button type="button" disabled className="btn btn-accent" style={{ padding: "6px 14px", fontSize: 12 }}>
+            <span className="spinner" /> Đang luận giải…
+          </button>
         )}
         {(done || error) && (
           <button
@@ -701,12 +699,22 @@ function DomainPhase2({
             Luận lại
           </button>
         )}
+        {started && !done && !error && (
+          <button type="button" disabled className="btn btn-ghost" style={{ padding: "4px 10px", fontSize: 12 }}>
+            <span className="spinner" /> Đang luận…
+          </button>
+        )}
       </div>
-      {loading && !started ? (
-        <div className="synth-loading-row">
+      {probing && !started ? (
+        <LlmBlockSkeleton lines={3} label="Đang kiểm tra bản luận đã lưu" />
+      ) : loading && !started ? (
+        <>
+          <LlmBlockSkeleton lines={3} label="Đang luận giải" />
+          <div className="synth-loading-row">
           <span className="synth-spinner" />
           <span>Đang luận giải khía cạnh… (thường mất 30-60 giây)</span>
-        </div>
+          </div>
+        </>
       ) : !started ? (
         <div
           style={{
@@ -843,6 +851,7 @@ function ChartFrameSynthesis({
   const [done, setDone] = useState(false);
   const [fromCache, setFromCache] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [probing, setProbing] = useState(true); // đang dò bản đã lưu (chưa biết có sẵn hay không)
   const abortRef = useRef<AbortController | null>(null);
 
   const cacheKey = useMemo(
@@ -867,6 +876,7 @@ function ChartFrameSynthesis({
     setDone(false);
     setFromCache(false);
     if (!probe) setLoading(true);
+    if (probe) setProbing(true);
     (async () => {
       let acc = "";
       let firstDelta = true;
@@ -887,7 +897,7 @@ function ChartFrameSynthesis({
           signal: ctrl.signal,
         });
         if (res.status === 204) {
-          setLoading(false);
+          setLoading(false); setProbing(false);
           return;
         }
         if (!res.ok || !res.body) {
@@ -921,17 +931,17 @@ function ChartFrameSynthesis({
             if (j.error) throw new Error(SYNTHESIS_USER_ERROR);
             if (typeof j.delta === "string") {
               acc += j.delta;
-              if (firstDelta) { setLoading(false); firstDelta = false; }
+              if (firstDelta) { setLoading(false); setProbing(false); firstDelta = false; }
               setText(acc);
             }
           }
         }
         setDone(true);
-        setLoading(false);
+        setLoading(false); setProbing(false);
       } catch (e) {
         if ((e as Error).name === "AbortError") return;
         setError(SYNTHESIS_USER_ERROR);
-        setLoading(false);
+        setLoading(false); setProbing(false);
       }
     })();
   }
@@ -993,7 +1003,7 @@ function ChartFrameSynthesis({
             </span>
           )}
         </div>
-        {!started && !loading && (
+        {!started && !loading && !probing && (
           <button
             onClick={() => fetchAndStream()}
             className="btn btn-accent"
@@ -1002,10 +1012,11 @@ function ChartFrameSynthesis({
             Luận giải khung lá số
           </button>
         )}
+        {probing && !started && <Skel w={150} h={30} r={8} />}
         {loading && !started && (
-          <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-faint)" }}>
-            <span className="synth-spinner" /> Đang luận giải…
-          </span>
+          <button type="button" disabled className="btn btn-accent" style={{ padding: "6px 14px", fontSize: 12 }}>
+            <span className="spinner" /> Đang luận giải…
+          </button>
         )}
         {(done || error) && (
           <button
@@ -1016,12 +1027,22 @@ function ChartFrameSynthesis({
             Luận lại
           </button>
         )}
+        {started && !done && !error && (
+          <button type="button" disabled className="btn btn-ghost" style={{ padding: "4px 10px", fontSize: 12 }}>
+            <span className="spinner" /> Đang luận…
+          </button>
+        )}
       </div>
-      {loading && !started ? (
-        <div className="synth-loading-row">
+      {probing && !started ? (
+        <LlmBlockSkeleton lines={3} label="Đang kiểm tra bản luận đã lưu" />
+      ) : loading && !started ? (
+        <>
+          <LlmBlockSkeleton lines={3} label="Đang luận giải" />
+          <div className="synth-loading-row">
           <span className="synth-spinner" />
           <span>Đang luận giải khung lá số… (thường mất 30-60 giây)</span>
-        </div>
+          </div>
+        </>
       ) : !started ? (
         <div
           style={{
@@ -1067,4 +1088,5 @@ function ChartFrameSynthesis({
     </div>
   );
 }
+
 

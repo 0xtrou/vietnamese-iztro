@@ -648,3 +648,32 @@ html, body {
   .rb-grid { gap: 6px; }
   .rb-cell { padding: 6px 8px; font-size: 13px; }
 }
+
+/* ── Skeleton + spinner (UI 2026-11) ───────────────────────────────── */
+@keyframes sk-shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.sk {
+  display: block;
+  border-radius: 6px;
+  background-color: var(--paper-deep);
+  background-image: linear-gradient(90deg, transparent 0, rgba(255,255,255,0.35) 50%, transparent 100%);
+  background-size: 400px 100%;
+  background-repeat: no-repeat;
+  animation: sk-shimmer 1.3s ease-in-out infinite;
+}
+.theme-dark .sk { background-image: linear-gradient(90deg, transparent 0, rgba(255,255,255,0.06) 50%, transparent 100%); }
+@media (prefers-color-scheme: dark) { .theme-auto .sk { background-image: linear-gradient(90deg, transparent 0, rgba(255,255,255,0.06) 50%, transparent 100%); } }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  display: inline-block; width: 14px; height: 14px; flex-shrink: 0;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 999px;
+  animation: spin 0.7s linear infinite; vertical-align: -2px;
+}
+/* CTA đang chờ điều hướng (NavPending đặt data-pending): hiện spinner trước chữ, chặn bấm lặp. */
+[data-pending="1"] { pointer-events: none; opacity: 0.85; }
+[data-pending="1"]::before {
+  content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 8px; flex-shrink: 0;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 999px;
+  animation: spin 0.7s linear infinite; vertical-align: -2px;
+}
