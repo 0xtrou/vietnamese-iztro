@@ -12,7 +12,7 @@ import { applyKnownCorrections } from "./iztro-corrections";
 // iztro default 'normal' = mồng 1 âm — sai cho Việt tradition.
 // 'exact' = Lập Xuân — match Việt.
 // Tác động: ai sinh giữa Lập Xuân và Tết Nguyên Đán sẽ có năm sinh can-chi đúng.
-astro.config({ yearDivide: "exact", horoscopeDivide: "exact" });
+// Mặc định giữ đúng hành vi cũ; mỗi lá số có thể đổi qua BirthInput.options (xem ChartOptions).
 
 export type Astrolabe = IFunctionalAstrolabe;
 export type Palace = IFunctionalPalace;
@@ -39,14 +39,62 @@ export const TIME_BRANCHES = [
 export type Gender = "male" | "female";
 export type CalendarType = "solar" | "lunar";
 
+/**
+ * Tuỳ chọn an sao theo từng lá số (lưu trong BirthInput.options, không cần cột DB riêng).
+ * - yearDivide: năm can chi bắt đầu từ Lập Xuân ("exact") hay Mùng 1 Tết ("normal").
+ * - horoscopeDivide: đại hạn / lưu niên đổi năm từ Lập Xuân hay Mùng 1 Tết.
+ * - ageDivide: tiểu hạn đổi theo năm tự nhiên ("normal") hay theo sinh nhật ("birthday").
+ * - dayDivide: giờ Tý muộn (23h–24h) tính sang ngày hôm sau ("forward") hay vẫn là ngày hôm đó ("current").
+ * - fixLeap: sinh tháng nhuận — nửa đầu (đến ngày 15) tính tháng trước, nửa sau tính tháng sau (true),
+ *   hay cả tháng nhuận tính theo tháng trước (false).
+ */
+export interface ChartOptions {
+  yearDivide: "exact" | "normal";
+  horoscopeDivide: "exact" | "normal";
+  ageDivide: "normal" | "birthday";
+  dayDivide: "forward" | "current";
+  fixLeap: boolean;
+}
+
+export const DEFAULT_CHART_OPTIONS: ChartOptions = {
+  yearDivide: "exact",
+  horoscopeDivide: "exact",
+  ageDivide: "normal",
+  dayDivide: "forward",
+  fixLeap: true,
+};
+
+export function resolveChartOptions(input: Pick<BirthInput, "options">): ChartOptions {
+  return { ...DEFAULT_CHART_OPTIONS, ...(input.options ?? {}) };
+}
+
+/** Các tuỳ chọn khác mặc định — để hiện nhãn nhỏ trên lá số. */
+export function nonDefaultOptionKeys(input: Pick<BirthInput, "options">): (keyof ChartOptions)[] {
+  const o = resolveChartOptions(input);
+  return (Object.keys(DEFAULT_CHART_OPTIONS) as (keyof ChartOptions)[]).filter((k) => o[k] !== DEFAULT_CHART_OPTIONS[k]);
+}
+
+// iztro giữ config ở biến module (toàn cục) và đọc lại khi gọi horoscope(),
+// nên phải đặt lại config ngay trước mỗi lần an sao / tính vận hạn.
+function applyIztroConfig(o: ChartOptions) {
+  astro.config({
+    yearDivide: o.yearDivide,
+    horoscopeDivide: o.horoscopeDivide,
+    ageDivide: o.ageDivide,
+    dayDivide: o.dayDivide,
+  });
+}
+applyIztroConfig(DEFAULT_CHART_OPTIONS);
+
 export interface BirthInput {
   name: string;
   gender: Gender;
   calendar: CalendarType;
   date: string;        // YYYY-M-D
-  timeIndex: number;   // 0-11
+  timeIndex: number;   // 0-12
   isLeapMonth?: boolean;
   birthPlace?: string;
+  options?: Partial<ChartOptions>;
 }
 
 export interface ValidationResult {
@@ -80,7 +128,9 @@ export function validateBirthInput(input: BirthInput): ValidationResult {
 
 export function computeAstrolabe(input: BirthInput): Astrolabe {
   const locale = "vi-VN";
-  const fixLeap = true;
+  const opts = resolveChartOptions(input);
+  const fixLeap = opts.fixLeap;
+  applyIztroConfig(opts);
   const raw = input.calendar === "solar"
     ? astro.bySolar(input.date, input.timeIndex, input.gender, fixLeap, locale)
     : astro.byLunar(
@@ -91,7 +141,13 @@ export function computeAstrolabe(input: BirthInput): Astrolabe {
         fixLeap,
         locale,
       );
-  return applyKnownCorrections(raw);
+  const astrolabe = applyKnownCorrections(raw);
+  const horoscope = astrolabe.horoscope.bind(astrolabe);
+  astrolabe.horoscope = ((...args: Parameters<typeof horoscope>) => {
+    applyIztroConfig(opts);
+    return horoscope(...args);
+  }) as typeof astrolabe.horoscope;
+  return astrolabe;
 }
 
 // ---------------------------------------------------------------------------
