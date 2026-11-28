@@ -1,6 +1,6 @@
 import { loadChartOrSignIn } from "@/lib/auth/require-chart";
 import { pathWithQuery } from "@/lib/auth/next-path";
-import { OverviewShell } from "./OverviewShell";
+import { OverviewShell } from "./OverviewShellLazy";
 
 export default async function OverviewPage({
   params,

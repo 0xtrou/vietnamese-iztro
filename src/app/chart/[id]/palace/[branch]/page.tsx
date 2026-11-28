@@ -1,6 +1,6 @@
 import { loadChartOrSignIn } from "@/lib/auth/require-chart";
 import { pathWithQuery } from "@/lib/auth/next-path";
-import { PalaceShell } from "./PalaceShell";
+import { PalaceShell } from "./PalaceShellLazy";
 
 export default async function PalacePage({
   params,

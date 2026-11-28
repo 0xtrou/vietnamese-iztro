@@ -408,8 +408,23 @@ export function buildStarPayload(
 // ─────────────────────────────────────────────────────────────────────────────
 // Top-level orchestrator
 // ─────────────────────────────────────────────────────────────────────────────
+// An sao + tính vận hạn tốn vài chục ms CPU; một trang lá số gửi nhiều request (probe cache từng mục)
+// cho cùng lá số + giai đoạn → nhớ kết quả trong isolate. Key gồm cả input nên sửa lá số là key mới.
+const DERIVE_CACHE_MAX = 32;
+const deriveCache = new Map<string, { astrolabe: ReturnType<typeof computeAstrolabe>; period: ReturnType<typeof resolvePeriod> }>();
+
 export function deriveAstrolabeAndPeriod(chart: ChartRow, params: ValidatedParams) {
+  const key = `${JSON.stringify(chart.input)}|${params.periodKind}|${params.refYear ?? ""}`;
+  const hit = deriveCache.get(key);
+  if (hit) {
+    deriveCache.delete(key);
+    deriveCache.set(key, hit); // LRU: đẩy lên cuối
+    return hit;
+  }
   const astrolabe = computeAstrolabe(chart.input);
   const period = resolvePeriod(astrolabe, params.periodKind, refDateForPeriod(params.periodKind, params.refYear));
-  return { astrolabe, period };
+  const value = { astrolabe, period };
+  deriveCache.set(key, value);
+  if (deriveCache.size > DERIVE_CACHE_MAX) deriveCache.delete(deriveCache.keys().next().value as string);
+  return value;
 }
