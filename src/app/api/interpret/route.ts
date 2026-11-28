@@ -31,6 +31,16 @@ import {
 } from "@/lib/server/cach-cuc-matcher";
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import { getSessionUser } from "@/lib/auth/server";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+
+/** Giữ Worker sống tới khi promise xong (phòng client ngắt kết nối giữa chừng). */
+function keepAlive(p: Promise<unknown>) {
+  try {
+    getCloudflareContext().ctx.waitUntil(p);
+  } catch {
+    /* ngoài Workers (dev/test) — bỏ qua */
+  }
+}
 import { loadConfig } from "@/lib/server/config";
 import { getCachedText, getCachedTextByParams, saveCachedText, deleteCachedText } from "@/lib/server/llm-cache-db";
 import { checkAndConsumeQuota, releaseInFlight } from "@/lib/server/llm-quota";
@@ -463,11 +473,14 @@ export async function POST(req: NextRequest) {
         controller.enqueue(encoder.encode(`data: ${JSON.stringify({ error: SYNTHESIS_USER_ERROR })}\n\n`));
       } finally {
         clearTimeout(upstreamTimeout);
-        controller.close();
+
+        // Ghi cache / audit / nhả quota TRƯỚC khi đóng stream: trên Cloudflare Workers,
+        // promise còn treo sau khi response đóng sẽ bị huỷ → trước đây không dòng cache nào được lưu.
+        const pending: Promise<unknown>[] = [];
 
         // Persist cache ONLY on clean completion. Truncated streams = no cache write.
         if (completed && config.features.cache_enabled && accumulated.length >= 50) {
-          saveCachedText({
+          pending.push(saveCachedText({
             cacheKey,
             chartId,
             scope: params.scope,
@@ -479,18 +492,27 @@ export async function POST(req: NextRequest) {
             promptVersion: PROMPT_VERSION,
             text: accumulated,
             tokenEstimate: Math.round(accumulated.length / 3.5),
-          }).catch(() => {});
+          }));
         }
 
         if (config.features.audit_enabled) {
-          logRequest({
+          pending.push(logRequest({
             userId: user.id, chartId, cacheKey, cached: false,
             scope: params.scope, layer: params.layer, frame: params.frame,
             durationMs: Date.now() - startedAt,
-          }).catch(() => {});
+          }));
         }
 
-        releaseConsumedQuota().catch(() => {});
+        pending.push(releaseConsumedQuota());
+
+        const settled = Promise.allSettled(pending).then((rs) => {
+          rs.forEach((r) => {
+            if (r.status === "rejected") console.error("[api/interpret] persist failed", r.reason);
+          });
+        });
+        keepAlive(settled);
+        await settled;
+        controller.close();
       }
     },
   });

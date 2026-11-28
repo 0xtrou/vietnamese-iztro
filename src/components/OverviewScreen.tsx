@@ -1,5 +1,6 @@
 "use client";
 
+import { SignInHint } from "./SignInHint";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Astrolabe,
@@ -609,6 +610,7 @@ function DomainPhase2({
         }}
       >
         Luận giải khía cạnh chỉ dành cho chủ lá số.
+        <SignInHint />
       </div>
     );
   }
@@ -932,6 +934,7 @@ function ChartFrameSynthesis({
         }}
       >
         Luận giải khung lá số chỉ dành cho chủ lá số.
+        <SignInHint />
       </div>
     );
   }

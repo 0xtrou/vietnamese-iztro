@@ -1,5 +1,4 @@
-import { notFound } from "next/navigation";
-import { getChart } from "@/lib/actions/chart";
+import { loadChartOrSignIn } from "@/lib/auth/require-chart";
 import { calculateCanXuongFromBirthInput } from "@/lib/can-xuong";
 import { loadCanXuongInterpretation } from "@/lib/server/can-xuong-db";
 import { CanXuongShell } from "./CanXuongShell";
@@ -9,8 +8,7 @@ export default async function CanXuongPage({
 }: {
   params: { id: string };
 }) {
-  const chart = await getChart(params.id);
-  if (!chart) notFound();
+  const { chart } = await loadChartOrSignIn(params.id, `/chart/${params.id}/can-xuong`);
 
   const result = calculateCanXuongFromBirthInput(chart.input);
   const interpretation = await loadCanXuongInterpretation(result.totalChi, result.version);
