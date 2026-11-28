@@ -1,10 +1,21 @@
 import type { ClusterMatch, Layer, NarrativeBlock } from "./types";
+import { type ChartStars, giapBranches, starsAt, tamPhuongBranches } from "./chart-stars";
+
+/**
+ * scope:
+ * - "dong-cung": các sao cùng đóng ở cung đang xem.
+ * - "tam-phuong": các sao nằm trong tam phương tứ chính của cung, và cung đang xem
+ *   phải có ít nhất một sao của bộ (để cụm gắn với cung đó, không nổ đều cả 4 cung).
+ * - "giap": các sao đứng ở hai cung kề, kẹp cung đang xem.
+ */
+type ClusterScope = "dong-cung" | "tam-phuong" | "giap";
 
 interface ClusterDef {
   id: string;
   name: string;
   stars: string[];
   match: "all" | "any-2-of-3" | "any-3-of-4";
+  scope: ClusterScope;
   layers: Partial<Record<Layer, NarrativeBlock>>;
   questions: string[];
 }
@@ -15,6 +26,7 @@ const CLUSTERS: ClusterDef[] = [
     name: "Tử Vi – Thiên Phủ",
     stars: ["Tử Vi", "Thiên Phủ"],
     match: "all",
+    scope: "dong-cung",
     layers: {
       truyenthong: {
         title: "Tử Phủ đồng cung: người cầm lái và cái kho",
@@ -39,6 +51,7 @@ const CLUSTERS: ClusterDef[] = [
     name: "Liêm Trinh – Thiên Phủ",
     stars: ["Liêm Trinh", "Thiên Phủ"],
     match: "all",
+    scope: "dong-cung",
     layers: {
       truyenthong: {
         title: "Liêm Phủ đồng cung: lửa giữ trong kho",
@@ -63,6 +76,7 @@ const CLUSTERS: ClusterDef[] = [
     name: "Tử Vi – Thiên Tướng",
     stars: ["Tử Vi", "Thiên Tướng"],
     match: "all",
+    scope: "dong-cung",
     layers: {
       truyenthong: {
         title: "Tử Tướng đồng cung: vua có tể tướng",
@@ -86,7 +100,8 @@ const CLUSTERS: ClusterDef[] = [
     id: "sat-pha-tham",
     name: "Sát Phá Tham",
     stars: ["Thất Sát", "Phá Quân", "Tham Lang"],
-    match: "any-2-of-3",
+    match: "all",
+    scope: "tam-phuong",
     layers: {
       truyenthong: {
         title: "Bộ Sát Phá Tham: đổi thay và khai phá",
@@ -110,7 +125,8 @@ const CLUSTERS: ClusterDef[] = [
     id: "co-nguyet-dong-luong",
     name: "Cơ Nguyệt Đồng Lương",
     stars: ["Thiên Cơ", "Thái Âm", "Thiên Đồng", "Thiên Lương"],
-    match: "any-3-of-4",
+    match: "all",
+    scope: "tam-phuong",
     layers: {
       truyenthong: {
         title: "Cách Cơ Nguyệt Đồng Lương: nghĩ sâu và nâng đỡ",
@@ -135,6 +151,7 @@ const CLUSTERS: ClusterDef[] = [
     name: "Hóa Kỵ – Đà La – Thiên Hình",
     stars: ["Hóa Kỵ", "Đà La", "Thiên Hình"],
     match: "any-2-of-3",
+    scope: "dong-cung",
     layers: {
       truyenthong: {
         title: "Vướng mắc kéo dài và kỷ luật khắt khe",
@@ -158,7 +175,8 @@ const CLUSTERS: ClusterDef[] = [
     id: "khong-kiep",
     name: "Địa Không – Địa Kiếp",
     stars: ["Địa Không", "Địa Kiếp"],
-    match: "any-2-of-3",
+    match: "all",
+    scope: "dong-cung",
     layers: {
       truyenthong: {
         title: "Không Kiếp: hụt hẫng bất ngờ",
@@ -183,6 +201,7 @@ const CLUSTERS: ClusterDef[] = [
     name: "Thiên Khốc – Thiên Hư",
     stars: ["Thiên Khốc", "Thiên Hư"],
     match: "all",
+    scope: "dong-cung",
     layers: {
       truyenthong: {
         title: "Khốc Hư: một nốt buồn nền",
@@ -207,6 +226,7 @@ const CLUSTERS: ClusterDef[] = [
     name: "Long Trì – Hoa Cái",
     stars: ["Long Trì", "Hoa Cái"],
     match: "all",
+    scope: "dong-cung",
     layers: {
       truyenthong: {
         title: "Long Trì gặp Hoa Cái: vẻ thanh và sự trang trọng",
@@ -231,6 +251,7 @@ const CLUSTERS: ClusterDef[] = [
     name: "Tứ Linh (Long Trì, Phượng Các, Bạch Hổ, Hoa Cái)",
     stars: ["Long Trì", "Phượng Các", "Bạch Hổ", "Hoa Cái"],
     match: "any-3-of-4",
+    scope: "tam-phuong",
     layers: {
       truyenthong: {
         title: "Tứ Linh: giữ chuẩn mực giữa môi trường nhiễu",
@@ -255,6 +276,7 @@ const CLUSTERS: ClusterDef[] = [
     name: "Văn Xương – Văn Khúc",
     stars: ["Văn Xương", "Văn Khúc"],
     match: "all",
+    scope: "dong-cung",
     layers: {
       truyenthong: {
         title: "Xương Khúc: chữ nghĩa và nghệ thuật",
@@ -279,6 +301,7 @@ const CLUSTERS: ClusterDef[] = [
     name: "Thiên Khôi – Thiên Việt",
     stars: ["Thiên Khôi", "Thiên Việt"],
     match: "all",
+    scope: "tam-phuong",
     layers: {
       truyenthong: {
         title: "Khôi Việt: người mở cửa",
@@ -303,6 +326,7 @@ const CLUSTERS: ClusterDef[] = [
     name: "Tả Phù – Hữu Bật",
     stars: ["Tả Phù", "Hữu Bật"],
     match: "all",
+    scope: "dong-cung",
     layers: {
       truyenthong: {
         title: "Tả Hữu: hai cánh tay trợ lực",
@@ -327,6 +351,7 @@ const CLUSTERS: ClusterDef[] = [
     name: "Thiên Phúc – Thiên Trù",
     stars: ["Thiên Phúc", "Thiên Trù"],
     match: "all",
+    scope: "dong-cung",
     layers: {
       truyenthong: {
         title: "Phúc Trù: được nuôi dưỡng",
@@ -349,8 +374,9 @@ const CLUSTERS: ClusterDef[] = [
   {
     id: "trietluu",
     name: "Triệt Lộ",
-    stars: ["Triệt Lộ", "Triệt"],
-    match: "any-2-of-3",
+    stars: ["Triệt"],
+    match: "all",
+    scope: "dong-cung",
     layers: {
       truyenthong: {
         title: "Triệt: phanh gấp",
@@ -375,6 +401,7 @@ const CLUSTERS: ClusterDef[] = [
     name: "Hỏa Tinh – Linh Tinh",
     stars: ["Hỏa Tinh", "Linh Tinh"],
     match: "all",
+    scope: "tam-phuong",
     layers: {
       truyenthong: {
         title: "Hỏa Linh: lửa bùng và lửa âm ỉ",
@@ -399,14 +426,15 @@ const CLUSTERS: ClusterDef[] = [
     name: "Kình Dương – Đà La",
     stars: ["Kình Dương", "Đà La"],
     match: "all",
+    scope: "giap",
     layers: {
       truyenthong: {
         title: "Kình Đà: hai kiểu cản trở",
-        body: "Kình Dương và Đà La là cặp sát tinh thuộc Kim, luôn đứng hai bên Lộc Tồn. Kình Dương sắc, thẳng, ra mặt. Đà La chậm, vòng vo, kéo dài. Cặp này tạo những trở ngại có lúc thấy rõ, có lúc ngấm ngầm. Việc ở mảng đời sống liên quan hiếm khi đi đường thẳng, nhưng cũng rèn cho người trong cuộc sức chịu đựng.",
+        body: "Kình Dương và Đà La là cặp sát tinh thuộc Kim, luôn đứng hai bên Lộc Tồn, nên cung có Lộc Tồn bị cặp này kẹp từ hai phía. Kình Dương sắc, thẳng, ra mặt. Đà La chậm, vòng vo, kéo dài. Cặp này tạo những trở ngại có lúc thấy rõ, có lúc ngấm ngầm. Việc ở mảng đời sống liên quan hiếm khi đi đường thẳng, nhưng cũng rèn cho người trong cuộc sức chịu đựng.",
       },
       tamly: {
         title: "Hai kiểu phản ứng phòng vệ",
-        body: "Kình Dương là bản năng đối đầu thẳng khi bị đe doạ. Đà La là bản năng né đi rồi tích lại trong lòng. Khi cả hai cùng có mặt, người này khó dứt khoát: vừa muốn đối mặt, vừa muốn rút lui. Mặt sáng là biết lúc nào nên cứng, lúc nào nên mềm. Mặt tối là dùng dằng giữa hai đường mãi không chọn.",
+        body: "Kình Dương là bản năng đối đầu thẳng khi bị đe doạ. Đà La là bản năng né đi rồi tích lại trong lòng. Bị kẹp giữa hai lực ấy, người này khó dứt khoát: vừa muốn đối mặt, vừa muốn rút lui. Mặt sáng là biết lúc nào nên cứng, lúc nào nên mềm. Mặt tối là dùng dằng giữa hai đường mãi không chọn.",
       },
       tamlinh: {
         title: "Nơi rèn sự rõ ràng bên trong",
@@ -421,8 +449,9 @@ const CLUSTERS: ClusterDef[] = [
   {
     id: "rieu-hinh",
     name: "Thiên Riêu – Thiên Hình",
-    stars: ["Thiên Riêu", "Thiên Diêu", "Thiên Hình"],
-    match: "any-2-of-3",
+    stars: ["Thiên Riêu", "Thiên Hình"],
+    match: "all",
+    scope: "tam-phuong",
     layers: {
       truyenthong: {
         title: "Riêu Hình: ham muốn và giới luật",
@@ -447,6 +476,7 @@ const CLUSTERS: ClusterDef[] = [
     name: "Thái Tuế",
     stars: ["Thái Tuế"],
     match: "all",
+    scope: "dong-cung",
     layers: {
       truyenthong: {
         title: "Thái Tuế: lời nói và lẽ phải",
@@ -468,30 +498,29 @@ const CLUSTERS: ClusterDef[] = [
   },
 ];
 
-const STAR_ALIASES: Record<string, string[]> = {
-  "Triệt": ["Triệt Lộ", "Triệt"],
-  "Triệt Lộ": ["Triệt Lộ", "Triệt"],
-  "Thiên Riêu": ["Thiên Riêu", "Thiên Diêu"],
-  "Thiên Diêu": ["Thiên Riêu", "Thiên Diêu"],
-};
-
-function starsAtPalaceMatch(starsInPalace: Set<string>, target: string): boolean {
-  if (starsInPalace.has(target)) return true;
-  const aliases = STAR_ALIASES[target];
-  if (aliases) return aliases.some((a) => starsInPalace.has(a));
-  return false;
+function isPresent(chart: ChartStars, branches: string[], star: string): boolean {
+  return branches.some((b) => starsAt(chart, b).has(star));
 }
 
-export function detectClusters(starsInPalace: string[]): ClusterMatch[] {
-  const set = new Set(starsInPalace);
+/**
+ * Tìm các cụm sao gắn với cung `branch`. `chart` lấy từ buildChartStars(astrolabe).
+ */
+export function detectClusters(chart: ChartStars, branch: string): ClusterMatch[] {
   const matches: ClusterMatch[] = [];
 
   for (const def of CLUSTERS) {
-    const present = def.stars.filter((s) => starsAtPalaceMatch(set, s));
+    const branches =
+      def.scope === "tam-phuong" ? tamPhuongBranches(branch)
+      : def.scope === "giap" ? giapBranches(branch)
+      : [branch];
+    const present = def.stars.filter((s) => isPresent(chart, branches, s));
     let matched = false;
     if (def.match === "all") matched = present.length === def.stars.length;
     else if (def.match === "any-2-of-3") matched = present.length >= 2;
     else if (def.match === "any-3-of-4") matched = present.length >= 3;
+    if (matched && def.scope === "tam-phuong") {
+      matched = present.some((s) => starsAt(chart, branch).has(s));
+    }
 
     if (matched) {
       matches.push({

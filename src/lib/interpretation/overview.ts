@@ -14,6 +14,7 @@ import {
   resolveTrietTuanPairs,
 } from "../iztro-service";
 import { detectClusters } from "./clusters";
+import { buildChartStars } from "./chart-stars";
 import { detectSpecialPatterns } from "./special-patterns";
 import { elementOf } from "../star-elements";
 import { dimensionsOf, type PalaceDimension } from "../palace-meanings";
@@ -104,7 +105,7 @@ function snapshotPalace(
     ...palace.minorStars.map((s) => s.name),
     ...palace.adjectiveStars.map((s: { name: string }) => s.name),
   ];
-  const clusters = detectClusters(allStars);
+  const clusters = detectClusters(buildChartStars(astrolabe), palace.earthlyBranch);
 
   return {
     name: periodName,

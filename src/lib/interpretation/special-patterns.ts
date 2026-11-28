@@ -1,6 +1,7 @@
 import type { Astrolabe } from "../iztro-service";
 import { resolveTrietTuanPairs } from "../iztro-service";
 import type { Layer, NarrativeBlock, SpecialPatternMatch } from "./types";
+import { buildChartStars, starsAt } from "./chart-stars";
 
 interface PatternBundle {
   id: string;
@@ -148,16 +149,9 @@ const PATTERNS: Record<string, PatternBundle> = {
 export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string): SpecialPatternMatch[] {
   const result: SpecialPatternMatch[] = [];
 
-  // Helper: stars in a palace (combined major + minor + adjective)
-  const allStarsAt = (branch: string): string[] => {
-    const p = astrolabe.palaces.find((x) => x.earthlyBranch === branch);
-    if (!p) return [];
-    return [
-      ...p.majorStars.map((s) => s.name),
-      ...p.minorStars.map((s) => s.name),
-      ...p.adjectiveStars.map((s) => s.name),
-    ];
-  };
+  // Helper: sao trong một cung, đã chuẩn hoá tên (Phượng Các, Thái Tuế, Bạch Hổ, Triệt cặp 2 cung…)
+  const chart = buildChartStars(astrolabe);
+  const allStarsAt = (branch: string): string[] => [...starsAt(chart, branch)];
 
   const palace = astrolabe.palaces.find((p) => p.earthlyBranch === palaceBranch);
   if (!palace) return result;
@@ -223,7 +217,7 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
   // Need to check across the WHOLE chart not just this palace
   let thaiTueBranch: string | null = null;
   for (const p of astrolabe.palaces) {
-    if (p.adjectiveStars.some((s: { name: string }) => s.name === "Thái Tuế")) {
+    if (starsAt(chart, p.earthlyBranch).has("Thái Tuế")) {
       thaiTueBranch = p.earthlyBranch;
       break;
     }
