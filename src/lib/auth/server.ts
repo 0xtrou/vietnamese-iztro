@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
 import { magicLink } from "better-auth/plugins";
+import { dash } from "@better-auth/infra";
 import { nextCookies } from "better-auth/next-js";
 import { headers } from "next/headers";
 import { getDB } from "@/lib/db/d1";
@@ -16,6 +17,7 @@ import { sendMagicLinkEmail } from "./email";
  *   BETTER_AUTH_URL       — origin public, vd https://tuvi.<subdomain>.workers.dev
  *   GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET — tuỳ chọn; thiếu thì ẩn nút Google
  *   RESEND_API_KEY / EMAIL_FROM — gửi magic link
+ *   BETTER_AUTH_API_KEY  — Better Auth Dash (xác minh ownership + analytics)
  */
 function createAuth(db: D1Database) {
   const google = googleConfig();
@@ -31,6 +33,7 @@ function createAuth(db: D1Database) {
       cookieCache: { enabled: true, maxAge: 5 * 60 },
     },
     plugins: [
+      dash({ apiKey: process.env.BETTER_AUTH_API_KEY }),
       magicLink({
         expiresIn: 60 * 15,
         sendMagicLink: async ({ email, url }) => {

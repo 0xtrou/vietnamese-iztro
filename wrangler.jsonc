@@ -19,6 +19,6 @@
   ],
   "vars": {
     "LLM_BASE_URL": "https://llm.solo.engineer/v1",
-    "LLM_MODEL": "mastermind"
+    "LLM_MODEL": "codex"
   }
 }
