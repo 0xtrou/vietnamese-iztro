@@ -8,6 +8,7 @@ const sans = Be_Vietnam_Pro({ subsets: ["latin", "vietnamese"], weight: ["400", 
 import { Footer } from "@/components/Footer";
 import { KnowledgeProvider } from "@/lib/knowledge-context";
 import { SettingsProvider } from "@/lib/settings-context";
+import { DrawerProvider } from "@/components/nav/drawer-context";
 import { AppSplashScreen } from "@/components/AppSplashScreen";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 
@@ -138,8 +139,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ServiceWorkerRegistrar />
         <KnowledgeProvider>
           <SettingsProvider>
-            {children}
-            <Footer />
+            <DrawerProvider>
+              {children}
+              <Footer />
+            </DrawerProvider>
           </SettingsProvider>
         </KnowledgeProvider>
       </body>

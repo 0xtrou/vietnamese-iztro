@@ -12,8 +12,9 @@ import { useKnowledge } from "@/lib/knowledge-context";
 import { useSettings } from "@/lib/settings-context";
 import { buildPalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
 import PalaceCircuitResponsive from "./PalaceCircuitResponsive";
-import { AppHeader } from "./AppHeader";
-import { ActiveSettingsBanner } from "./ActiveSettingsBanner";
+import { AppNav } from "./nav/AppNav";
+import { BRANCH_RING, Crumb, DetailBar, StepButton, chartNavInfo, periodQuery } from "./detail/DetailBar";
+import { MIEN_LABEL, MIEN_VAR, mienOf } from "@/lib/mien";
 import { Markdown } from "./Markdown";
 import type { Frame, Layer } from "@/lib/interpretation/types";
 import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
@@ -27,7 +28,6 @@ interface PalaceProps {
   chartId: string;
   /** Owner thấy nút Phase 2; non-owner chỉ xem Phase 1 (DB knowledge). */
   isOwner: boolean;
-  onBack: () => void;
 }
 
 export function PalaceScreen({
@@ -37,7 +37,6 @@ export function PalaceScreen({
   period,
   chartId,
   isOwner,
-  onBack,
 }: PalaceProps) {
   const palace = useMemo(
     () => astrolabe.palaces.find((p) => p.earthlyBranch === branch),
@@ -52,28 +51,82 @@ export function PalaceScreen({
     return buildPalaceKnowledgePack({ astrolabe, palace, period, index });
   }, [astrolabe, palace, period, index]);
 
+  const navChart = chartNavInfo(chartId, input);
+  const q = periodQuery(period);
+
   if (!palace) {
     return (
-      <div style={{ padding: 32 }}>
-        <AppHeader title={input.name} />
-        <p style={{ color: "var(--ink-faint)" }}>Không tìm thấy cung tại chi {branch}.</p>
+      <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
+        <AppNav chart={navChart} active="palace" isOwner={isOwner} input={input} />
+        <main className="screen-main" style={{ maxWidth: 1120 }}>
+          <p style={{ color: "var(--ink-faint)" }}>Không tìm thấy cung tại chi {branch}.</p>
+        </main>
       </div>
     );
   }
 
+  const mien = mienOf(palace.name);
+  const bi = BRANCH_RING.indexOf(branch);
+  const prevBranch = bi >= 0 ? BRANCH_RING[(bi + 11) % 12] : null;
+  const nextBranch = bi >= 0 ? BRANCH_RING[(bi + 1) % 12] : null;
+  const palaceHref = (b: string) => `/chart/${chartId}/palace/${encodeURIComponent(b)}${q}`;
+  const nameAt = (b: string) => astrolabe.palaces.find((p) => p.earthlyBranch === b)?.name ?? b;
+
   return (
-    <div>
-      <AppHeader
-        title={input.name}
-        rightSlot={
-          <button onClick={onBack} className="btn btn-ghost">
-            ← Lá số
-          </button>
+    <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
+      <AppNav
+        chart={navChart}
+        active="palace"
+        isOwner={isOwner}
+        input={input}
+        subBar={
+          <DetailBar
+            backHref={`/chart/${chartId}${q}`}
+            period={period}
+            trail={[
+              mien ? <Crumb key="m">Miền {MIEN_LABEL[mien]}</Crumb> : null,
+              <Crumb key="p" strong>
+                {palace.name}
+                {" · "}
+                {palace.heavenlyStem} {palace.earthlyBranch}
+              </Crumb>,
+            ].filter(Boolean)}
+            right={
+              prevBranch && nextBranch ? (
+                <span style={{ display: "inline-flex", gap: 6, flexShrink: 0 }}>
+                  <StepButton dir="prev" href={palaceHref(prevBranch)} label={`Cung trước: ${nameAt(prevBranch)}`} />
+                  <StepButton dir="next" href={palaceHref(nextBranch)} label={`Cung sau: ${nameAt(nextBranch)}`} />
+                </span>
+              ) : undefined
+            }
+          />
         }
       />
-      <ActiveSettingsBanner />
-      <main className="screen-main" style={{ maxWidth: 1024 }}>
+      <main className="screen-main" style={{ maxWidth: 1120 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+          <header
+            style={{
+              background: mien ? MIEN_VAR[mien] : "var(--paper-deep)",
+              border: "1px solid var(--rule-soft)",
+              borderRadius: 14,
+              padding: "16px 20px",
+              minWidth: 0,
+            }}
+          >
+            <div className="label-eyebrow" style={{ marginBottom: 6, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+              {mien ? `Miền ${MIEN_LABEL[mien]}` : "Cung"} · {period.label}
+            </div>
+            <h1
+              className="h1-screen"
+              style={{ fontFamily: "var(--serif)", fontWeight: 500, overflowWrap: "anywhere" }}
+            >
+              Cung {palace.name}
+            </h1>
+            <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--ink-soft)" }}>
+              {palace.heavenlyStem} {palace.earthlyBranch}
+              {palace.decadal?.range ? ` · Đại hạn ${palace.decadal.range[0]}–${palace.decadal.range[1]}` : ""}
+            </p>
+          </header>
           {knowledgeStatus === "loading" && <SkeletonCircuit />}
           {knowledgeStatus === "error" && (
             <div
@@ -96,16 +149,16 @@ export function PalaceScreen({
             <div
               style={{
                 padding: "12px 16px",
-                border: "1px solid var(--rule)",
-                borderRadius: 8,
-                background: "var(--paper-deep)",
+                border: "1px solid var(--rule-soft)",
+                borderRadius: 14,
+                background: "var(--paper-raised)",
                 fontSize: 13,
                 color: "var(--ink-soft)",
                 textAlign: "center",
               }}
             >
               Đọc luận giải cung chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ cấu trúc bên trên.
-        <SignInHint />
+              <SignInHint />
             </div>
           )}
 
@@ -278,10 +331,10 @@ function SynthesisPanel({
   return (
     <div
       style={{
-        background: "var(--paper)",
-        border: "1px solid var(--rule)",
-        borderRadius: 10,
-        padding: "12px 14px",
+        background: "var(--paper-raised)",
+        border: "1px solid var(--rule-soft)",
+        borderRadius: 14,
+        padding: "14px 16px",
         display: "flex",
         flexDirection: "column",
         gap: 10,

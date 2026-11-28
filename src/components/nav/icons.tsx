@@ -1,0 +1,40 @@
+import type { CSSProperties } from "react";
+
+interface P { size?: number; style?: CSSProperties }
+const base = (size: number) => ({
+  width: size,
+  height: size,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+  style: { flexShrink: 0 } as CSSProperties,
+});
+
+export const IconChevronDown = ({ size = 14 }: P) => <svg {...base(size)}><path d="M6 9l6 6 6-6" /></svg>;
+export const IconClose = ({ size = 16 }: P) => <svg {...base(size)}><path d="M6 6l12 12M18 6L6 18" /></svg>;
+export const IconPlus = ({ size = 16 }: P) => <svg {...base(size)}><path d="M12 5v14M5 12h14" /></svg>;
+export const IconLens = ({ size = 16 }: P) => <svg {...base(size)}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /></svg>;
+export const IconSliders = ({ size = 18 }: P) => (
+  <svg {...base(size)}><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg>
+);
+export const IconSun = ({ size = 18 }: P) => (
+  <svg {...base(size)}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5" /></svg>
+);
+export const IconMoon = ({ size = 18 }: P) => <svg {...base(size)}><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" /></svg>;
+export const IconAuto = ({ size = 18 }: P) => (
+  <svg {...base(size)}><circle cx="12" cy="12" r="9" /><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" /></svg>
+);
+export const IconMap = ({ size = 22 }: P) => <svg {...base(size)}><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" /><path d="M9 4v14M15 6v14" /></svg>;
+export const IconList = ({ size = 22 }: P) => <svg {...base(size)}><path d="M4 5h16M4 10h16M4 15h10M4 20h7" /></svg>;
+export const IconScale = ({ size = 22 }: P) => <svg {...base(size)}><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z" /></svg>;
+export const IconLock = ({ size = 16 }: P) => <svg {...base(size)}><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>;
+export const IconUser = ({ size = 18 }: P) => <svg {...base(size)}><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>;
+export const IconLogo = ({ size = 26 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 64 64" fill="none" stroke="var(--accent)" strokeWidth="3" aria-hidden="true" style={{ flexShrink: 0 }}>
+    <circle cx="32" cy="32" r="27" /><path d="M32 6 L37 32 L32 58 L27 32 Z" />
+  </svg>
+);

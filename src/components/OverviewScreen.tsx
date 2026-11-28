@@ -27,9 +27,10 @@ import { buildCacheKey } from "@/lib/llm-cache";
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import { Markdown } from "./Markdown";
 import { ChartCenterInfoCard } from "./ChartCenterInfoCard";
-import { AppHeader } from "./AppHeader";
+import { AppNav } from "./nav/AppNav";
+import { Crumb, DetailBar, chartNavInfo, periodQuery } from "./detail/DetailBar";
+import { MIEN_VAR, type Mien } from "@/lib/mien";
 import { KNOWLEDGE_USER_ERROR, SYNTHESIS_USER_ERROR } from "@/lib/user-facing-errors";
-import { ActiveSettingsBanner } from "./ActiveSettingsBanner";
 
 const DOMAIN_ORDER: OverviewDomain[] = [
   "spiritual",
@@ -37,6 +38,14 @@ const DOMAIN_ORDER: OverviewDomain[] = [
   "career-family",
   "legacy",
 ];
+
+/** 4 khía cạnh hiển thị như 4 miền của bản đồ. */
+const DOMAIN_MIEN: Record<OverviewDomain, Mien> = {
+  spiritual: "noitam",
+  social: "xahoi",
+  "career-family": "giadinh",
+  legacy: "disan",
+};
 
 const PILL_CLASS: Record<MutagenKey, string> = {
   loc: "pill-loc",
@@ -76,7 +85,6 @@ interface OverviewProps {
   chartId: string;
   period: PeriodInfo;
   isOwner: boolean;
-  onBack: () => void;
 }
 
 export function OverviewScreen({
@@ -85,31 +93,34 @@ export function OverviewScreen({
   chartId,
   period,
   isOwner,
-  onBack,
 }: OverviewProps) {
   const { frame, layer } = useSettings();
   const { status: knowledgeStatus, index } = useKnowledge();
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader
-        title={input.name}
-        rightSlot={
-          <button onClick={onBack} className="btn btn-ghost">
-            ← Lá số
-          </button>
+      <AppNav
+        chart={chartNavInfo(chartId, input)}
+        active="overview"
+        isOwner={isOwner}
+        input={input}
+        subBar={
+          <DetailBar
+            backHref={`/chart/${chartId}${periodQuery(period)}`}
+            period={period}
+            trail={[<Crumb key="o" strong>Luận giải chung</Crumb>]}
+          />
         }
       />
-      <ActiveSettingsBanner />
 
-      <main className="screen-main" style={{ maxWidth: 1024 }}>
+      <main className="screen-main" style={{ maxWidth: 1120 }}>
         <div style={{ minWidth: 0 }}>
           <div
             style={{
               padding: "16px 20px",
-              background: "var(--paper-deep)",
-              border: "1px solid var(--rule)",
-              borderRadius: 12,
+              background: "var(--paper-raised)",
+              border: "1px solid var(--rule-soft)",
+              borderRadius: 14,
               marginBottom: 18,
             }}
           >
@@ -118,7 +129,7 @@ export function OverviewScreen({
             </div>
             <h1
               className="h2-screen"
-              style={{ fontFamily: "var(--serif)", margin: 0 }}
+              style={{ fontFamily: "var(--serif)", fontWeight: 500, margin: 0 }}
             >
               Bốn khía cạnh —{" "}
               <span style={{ color: "var(--accent)" }}>
@@ -223,22 +234,30 @@ function DomainCard({
   return (
     <article
       style={{
-        background: "var(--paper)",
-        border: "1px solid var(--rule)",
-        borderRadius: 12,
-        padding: "16px 18px",
+        background: "var(--paper-raised)",
+        border: "1px solid var(--rule-soft)",
+        borderRadius: 14,
+        overflow: "hidden",
+        minWidth: 0,
       }}
     >
-      <header style={{ marginBottom: 12 }}>
-        <div className="label-eyebrow" style={{ marginBottom: 4 }}>
+      <header
+        style={{
+          background: MIEN_VAR[DOMAIN_MIEN[domain]],
+          borderBottom: "1px solid var(--rule-soft)",
+          padding: "14px 18px",
+        }}
+      >
+        <div className="label-eyebrow" style={{ marginBottom: 4, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
           {frameLabel} · {layerLabel}
         </div>
         <h2
           style={{
             fontFamily: "var(--serif)",
-            fontSize: 22,
+            fontSize: 24,
             margin: 0,
             fontWeight: 500,
+            overflowWrap: "anywhere",
           }}
         >
           {DOMAIN_LABELS[domain]}
@@ -246,9 +265,13 @@ function DomainCard({
         <p
           style={{
             fontSize: 12,
-            color: "var(--ink-faint)",
+            color: "var(--ink-soft)",
             margin: "4px 0 0",
             lineHeight: 1.5,
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
           }}
         >
           {DOMAIN_DESCRIPTIONS[domain]}
@@ -256,7 +279,7 @@ function DomainCard({
       </header>
 
       {/* 2-col: Phase 1 content | Phase 2 synthesis */}
-      <div className="domain-card-grid">
+      <div className="domain-card-grid" style={{ padding: "14px 18px 18px" }}>
         <div style={{ minWidth: 0 }}>
           <DomainPhase1 pack={pack} />
         </div>
@@ -374,9 +397,10 @@ function PalaceMini({ pack }: { pack: PalaceKnowledgePack }) {
     <div
       style={{
         border: "1px solid var(--rule-soft)",
-        borderRadius: 8,
+        borderRadius: 10,
         padding: 10,
-        background: "var(--paper-deep)",
+        background: "var(--paper)",
+        minWidth: 0,
       }}
     >
       <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 6 }}>
@@ -601,8 +625,8 @@ function DomainPhase2({
       <div
         style={{
           padding: "12px 14px",
-          border: "1px solid var(--rule)",
-          borderRadius: 8,
+          border: "1px solid var(--rule-soft)",
+          borderRadius: 10,
           background: "var(--paper-deep)",
           fontSize: 12,
           color: "var(--ink-soft)",
@@ -760,9 +784,9 @@ function KhungLaSoCard({
   return (
     <div
       style={{
-        background: "var(--paper-deep)",
-        border: "1px solid var(--rule)",
-        borderRadius: 10,
+        background: "var(--paper-raised)",
+        border: "1px solid var(--rule-soft)",
+        borderRadius: 14,
         padding: "14px 18px",
         marginBottom: 18,
       }}

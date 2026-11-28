@@ -1,0 +1,132 @@
+/**
+ * Dữ liệu thuần cho "bản đồ cuộc đời": gom MỌI thông tin ô cung đã có ở ChartView
+ * (sao, độ sáng, Hóa natal, vòng, Tuần/Triệt, phi hóa đi ra, phi hóa nhập về, Đại hạn, sao Lưu)
+ * vào một model/ô để cả ô trên bản đồ lẫn panel "Soi chiếu" dùng chung. Không đổi logic iztro.
+ */
+import {
+  branchIndex,
+  getPalaceRings,
+  RING_LABELS,
+  mutagenToKey,
+  resolveOutgoingPhiHoa,
+  resolveSelfMutagensWithStars,
+  type Astrolabe,
+  type MutagenKey,
+  type OutgoingMutagen,
+  type PeriodInfo,
+  type PhiHoaLanding,
+  type TrietTuanPairs,
+  type YearlyExtras,
+} from "@/lib/iztro-service";
+import { normalizeBrightness } from "@/lib/interpretation/annotations";
+import { mienOf, type Mien } from "@/lib/mien";
+
+export const BRANCH_ORDER = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+
+/** Vị trí [hàng, cột] của từng chi trên lưới 4×4 (Tỵ góc trên trái). */
+export const BRANCH_GRID: Record<string, [number, number]> = {
+  "Tỵ": [0, 0], "Ngọ": [0, 1], "Mùi": [0, 2], "Thân": [0, 3],
+  "Thìn": [1, 0], "Dậu": [1, 3],
+  "Mão": [2, 0], "Tuất": [2, 3],
+  "Dần": [3, 0], "Sửu": [3, 1], "Tý": [3, 2], "Hợi": [3, 3],
+};
+
+export interface StarLine {
+  name: string;
+  brightness: string | null;
+  hoa: MutagenKey | null;
+}
+
+export interface CellModel {
+  branch: string;
+  idx: number;
+  row: number;
+  col: number;
+  stem: string;
+  natalName: string;
+  periodName: string;
+  mien: Mien | null;
+  major: StarLine[];
+  minor: StarLine[];
+  adjective: string[];
+  /** Toàn bộ sao lẻ (không cắt 6 như trên ô) — dùng ở panel Soi chiếu. */
+  adjectiveAll: string[];
+  rings: { label: string; star: string }[];
+  /** 3 vòng trên (Thái Tuế / Tướng Tiền / Bác Sĩ). */
+  topRings: string[];
+  changsheng: string | null;
+  triet: { partner: string } | null;
+  tuan: { partner: string } | null;
+  outgoing: OutgoingMutagen[];
+  selfHoa: { key: MutagenKey; starName: string }[];
+  landings: PhiHoaLanding[];
+  decadalRange: [number, number] | null;
+  yearly: YearlyExtras | null;
+}
+
+const ADJ_DROP = ["Triệt Lộ", "Triệt", "Không Vong", "Tuần Không", "Tuần"];
+
+export function buildCells(
+  astrolabe: Astrolabe,
+  period: PeriodInfo,
+  phiHoa: PhiHoaLanding[],
+  trietTuan: TrietTuanPairs,
+  yearlyExtras: Map<string, YearlyExtras> | null,
+): Record<string, CellModel> {
+  const out: Record<string, CellModel> = {};
+  astrolabe.palaces.forEach((palace) => {
+    const branch = palace.earthlyBranch;
+    const grid = BRANCH_GRID[branch];
+    if (!grid) return;
+    const idx = branchIndex(branch);
+    const rings = getPalaceRings(palace);
+    const ringStarSet = new Set([rings.suiqian12, rings.jiangqian12, rings.boshi12, rings.changsheng12].filter(Boolean));
+    const toLine = (s: unknown): StarLine => {
+      const st = s as { name: string; brightness?: string; mutagen?: string };
+      const k = st.mutagen ? mutagenToKey(st.mutagen) : null;
+      return { name: String(st.name), brightness: normalizeBrightness(st.brightness), hoa: k };
+    };
+    const adjAll = palace.adjectiveStars
+      .map((s) => String((s as { name: string }).name))
+      .filter((n) => !ADJ_DROP.includes(n))
+      .filter((n) => !ringStarSet.has(n));
+    const inTriet = trietTuan.triet?.branches.includes(branch);
+    const inTuan = trietTuan.tuan?.branches.includes(branch);
+    out[branch] = {
+      branch,
+      idx,
+      row: grid[0],
+      col: grid[1],
+      stem: String(palace.heavenlyStem),
+      natalName: palace.name,
+      periodName: period.palaceNamesByBranchIndex[idx] || palace.name,
+      mien: mienOf(palace.name),
+      major: palace.majorStars.map(toLine),
+      minor: palace.minorStars.map(toLine),
+      adjective: adjAll.slice(0, 6),
+      adjectiveAll: adjAll,
+      rings: (Object.keys(rings) as Array<keyof typeof rings>)
+        .filter((k) => rings[k])
+        .map((k) => ({ label: RING_LABELS[k], star: rings[k] })),
+      topRings: [rings.suiqian12, rings.jiangqian12, rings.boshi12].filter(Boolean),
+      changsheng: rings.changsheng12 || null,
+      triet: inTriet ? { partner: trietTuan.triet!.branches.find((b) => b !== branch) ?? "" } : null,
+      tuan: inTuan ? { partner: trietTuan.tuan!.branches.find((b) => b !== branch) ?? "" } : null,
+      outgoing: resolveOutgoingPhiHoa(astrolabe, palace, period.palaceNamesByBranchIndex),
+      selfHoa: resolveSelfMutagensWithStars(palace),
+      landings: phiHoa.filter((ph) => ph.branch === branch),
+      decadalRange: (palace.decadal?.range as [number, number] | undefined) ?? null,
+      yearly: yearlyExtras?.get(branch) ?? null,
+    };
+  });
+  return out;
+}
+
+/** Tam hợp (+4, +8) và xung chiếu (+6) của một chi — cùng quy ước knowledge-pack. */
+export function relationsOf(branch: string): { trine: string[]; opposite: string } {
+  const i = branchIndex(branch);
+  return {
+    trine: [BRANCH_ORDER[(i + 4) % 12], BRANCH_ORDER[(i + 8) % 12]],
+    opposite: BRANCH_ORDER[(i + 6) % 12],
+  };
+}

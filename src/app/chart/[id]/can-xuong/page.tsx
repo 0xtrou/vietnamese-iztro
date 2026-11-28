@@ -8,10 +8,10 @@ export default async function CanXuongPage({
 }: {
   params: { id: string };
 }) {
-  const { chart } = await loadChartOrSignIn(params.id, `/chart/${params.id}/can-xuong`);
+  const { chart, user } = await loadChartOrSignIn(params.id, `/chart/${params.id}/can-xuong`);
 
   const result = calculateCanXuongFromBirthInput(chart.input);
   const interpretation = await loadCanXuongInterpretation(result.totalChi, result.version);
 
-  return <CanXuongShell chart={chart} result={result} interpretation={interpretation} />;
+  return <CanXuongShell chart={chart} result={result} interpretation={interpretation} isOwner={user?.id === chart.user_id} />;
 }

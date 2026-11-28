@@ -1,0 +1,617 @@
+/**
+ * Bộ xuất dữ liệu lá số (JSON + markdown) cho MCP chỉ đọc và bản LLM/GEO của trang public.
+ *
+ * Chỉ GỌI LẠI các builder sẵn có (iztro-service, composer, overview, knowledge-pack, period-pack,
+ * cach-cuc-matcher, chart-center-info) — không đổi logic an sao hay payload gửi LLM. Dữ liệu cấu trúc
+ * đủ như payload LLM: sao + độ sáng + ngũ hành + Hóa natal + tự hoá + 4 vòng + Tuần/Triệt + tuổi Đại hạn
+ * + cụm sao / trục / tam hợp / special patterns / cách cục + phi hoá giai đoạn.
+ *
+ * Hai mức:
+ *  - "overview": toàn bộ dữ liệu cấu trúc (không có văn xuôi kiến thức) — rẻ, dùng cho HTML crawler + get_chart.
+ *  - "full": overview + văn xuôi kiến thức (bản chất cung, mô tả sao, ý nghĩa phi hoá…) — dùng cho llm.md + get_palace.
+ * KHÔNG kèm luận giải LLM đã lưu (chỉ chủ lá số đọc qua tool riêng).
+ */
+
+import {
+  branchIndex,
+  getPalaceRings,
+  mutagenToKey,
+  nonDefaultOptionKeys,
+  resolveChartOptions,
+  resolveOutgoingPhiHoa,
+  resolvePhiHoa,
+  resolveSelfMutagens,
+  resolveTrietTuanPairs,
+  resolveYearlyExtras,
+  MUTAGEN_LABELS,
+  RING_LABELS,
+  TIME_BRANCHES,
+  type Astrolabe,
+  type MutagenKey,
+  type PeriodInfo,
+  type PeriodKind,
+} from "@/lib/iztro-service";
+import { deriveAstrolabeAndPeriod, type ValidatedParams } from "@/lib/server/build-payload";
+import { buildChartCenterInfo, type ChartCenterInfo } from "@/lib/chart-center-info";
+import { compose } from "@/lib/interpretation/composer";
+import { DOMAIN_LABELS, gatherChartHighlights, gatherDomainContext, type OverviewDomain } from "@/lib/interpretation/overview";
+import { buildPalaceKnowledgePack, type PalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
+import { buildPeriodKnowledgePack, type PeriodKnowledgePack } from "@/lib/interpretation/period-pack";
+import { buildKnowledgeIndex } from "@/lib/interpretation/knowledge-types";
+import { loadKnowledgeDump, KNOWLEDGE_VERSION } from "@/lib/server/knowledge-db";
+import { findMatchingCachCucForPalace, type CachCucMatch } from "@/lib/server/cach-cuc-matcher";
+import { dimensionsOf } from "@/lib/palace-meanings";
+import { ELEMENT_LABELS, elementOf } from "@/lib/star-elements";
+import { PROMPT_VERSION } from "@/lib/llm-cache";
+import type { ChartRow } from "@/lib/actions/chart";
+
+export type ExportLevel = "overview" | "full";
+
+export interface ExportOptions {
+  periodKind: PeriodKind;
+  refYear: number;
+  level?: ExportLevel;
+}
+
+export const PERIOD_KINDS: PeriodKind[] = ["natal", "decadal", "yearly", "ageYearly"];
+export const BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"] as const;
+
+export const PERIOD_KIND_LABEL: Record<PeriodKind, string> = {
+  natal: "Bản Mệnh",
+  decadal: "Đại Hạn",
+  yearly: "Lưu Niên",
+  ageYearly: "Tiểu Hạn",
+};
+
+export const FRAME_STATEMENT =
+  "Khung đọc: phản chiếu, không phải bói. Lá số là bản đồ các khuôn mẫu hành vi để tự quan sát — không dự đoán sự kiện, không khẳng định bản chất con người; mọi nhận định nên kết bằng câu hỏi mở.";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Kiểu dữ liệu xuất
+// ─────────────────────────────────────────────────────────────────────────────
+export interface ExportStar {
+  name: string;
+  brightness?: string;
+  element?: string;
+  /** Hóa natal gắn trên sao (Lộc/Quyền/Khoa/Kỵ). */
+  mutagen?: string;
+}
+
+export interface ExportPalace {
+  branch: string;
+  stem: string;
+  /** Tên cung theo giai đoạn đang xem (= tên natal khi Bản Mệnh). */
+  name: string;
+  natalName: string;
+  isBody: boolean;
+  isSoul: boolean;
+  decadal: { range: [number, number]; stem: string; branch: string } | null;
+  /** Các tuổi tiểu hạn rơi vào cung này. */
+  tieuHanAges: number[];
+  dimensions: { name: string; note: string }[];
+  stars: { major: ExportStar[]; minor: ExportStar[]; adjective: ExportStar[] };
+  rings: { label: string; star: string }[];
+  selfMutagens: string[];
+  /** 4 mũi tên phi hoá từ can cung (Lộc/Quyền/Khoa/Kỵ) — tự hoá nếu sao nằm trong chính cung. */
+  phiHoaOut: { key: string; star: string; isSelf: boolean; targetBranch?: string; targetPalace?: string }[];
+  /** Hóa của giai đoạn đang xem đáp xuống cung này (Bản Mệnh = Hóa natal). */
+  phiHoaIn: { key: string; star: string }[];
+  trietTuan: { triet: boolean; tuan: boolean };
+  tamPhuongTuChinh: { role: string; branch: string; palace: string }[];
+  clusters: { id: string; name: string; stars: string[]; layers: unknown; questions: string[] }[];
+  axis: { id: string; name: string; selfPalace: string; oppositePalace: string; layers: unknown; questions: string[] } | null;
+  triangle: { id: string; name: string; palaces: string[]; layers: unknown; questions: string[] } | null;
+  specialPatterns: { id: string; name: string; scope: string; evidence: string; layers: unknown }[];
+  cachCuc: { name: string; label: string; category: string; description: string; outcomeSummary: string | null; lightSide: string | null; shadowSide: string | null }[];
+  questions: string[];
+  /** Lưu sao của năm (chỉ khi Lưu Niên). */
+  yearly?: { suiqianStar: string | null; jiangqianStar: string | null; yearlyMutagens: { key: string; star: string }[]; extraStars: { name: string; type: string }[] };
+  /** Văn xuôi kiến thức (chỉ mức full). */
+  knowledge?: PalaceKnowledgePack;
+}
+
+export interface ExportPeriod {
+  kind: PeriodKind;
+  kindLabel: string;
+  label: string;
+  refYear: number;
+  ageRange: [number, number] | null;
+  stem: string | null;
+  startBranch: string | null;
+  soulPalaceName: string | null;
+  /** Hóa giai đoạn (Bản Mệnh = Hóa natal) và nơi đáp. */
+  phiHoa: { key: string; star: string; branch: string | null; palace: string | null }[];
+  shiftedPalaces: { branch: string; natalName: string; periodName: string; shifted: boolean }[];
+}
+
+export interface ChartExportJson {
+  generatedFor: "mcp" | "llm";
+  promptVersion: string;
+  knowledgeVersion: string;
+  frameStatement: string;
+  birth: {
+    name: string;
+    gender: string;
+    calendar: string;
+    inputDate: string;
+    time: string;
+    timeRange: string;
+    birthPlace?: string;
+    isLeapMonth?: boolean;
+    solarDate: string;
+    lunarDate: string;
+    chineseDate: string;
+    zodiac: string;
+    sign: string;
+    nonDefaultOptions: string[];
+  };
+  frame: (ChartCenterInfo & { fiveElementsClass: string; soulStar: string; bodyStar: string }) | null;
+  period: ExportPeriod;
+  trietTuan: { triet: string[]; tuan: string[] };
+  highlights: ReturnType<typeof gatherChartHighlights>;
+  domains: { key: OverviewDomain; label: string; palaces: string[]; specialPatterns: { name: string; evidence: string }[]; phiHoaInScope: { key: string; star: string; palace: string | null }[] }[];
+  palaces: ExportPalace[];
+}
+
+export interface ChartExport {
+  json: ChartExportJson;
+  markdown: string;
+}
+
+export interface PalaceExport {
+  json: ExportPalace & { chart: { name: string }; period: ExportPeriod };
+  markdown: string;
+}
+
+export interface PeriodExport {
+  json: { period: ExportPeriod; frame: ChartExportJson["frame"]; knowledge: PeriodKnowledgePack };
+  markdown: string;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Cache LRU trong isolate (key gồm input nên sửa lá số là key mới)
+// ─────────────────────────────────────────────────────────────────────────────
+const EXPORT_CACHE_MAX = 24;
+const EXPORT_CACHE_TTL_MS = 5 * 60_000; // cùng nhịp với cache knowledge/cách cục
+const exportCache = new Map<string, { at: number; value: Promise<unknown> }>();
+
+function memo<T>(key: string, make: () => Promise<T>): Promise<T> {
+  const hit = exportCache.get(key);
+  if (hit && Date.now() - hit.at < EXPORT_CACHE_TTL_MS) {
+    exportCache.delete(key);
+    exportCache.set(key, hit); // LRU: đẩy lên cuối
+    return hit.value as Promise<T>;
+  }
+  const value = make();
+  exportCache.set(key, { at: Date.now(), value });
+  value.catch(() => exportCache.delete(key)); // không nhớ lỗi
+  if (exportCache.size > EXPORT_CACHE_MAX) exportCache.delete(exportCache.keys().next().value as string);
+  return value;
+}
+
+export function clearChartExportCache() {
+  exportCache.clear();
+}
+
+function cacheKey(chart: ChartRow, opts: ExportOptions, extra: string): string {
+  return [
+    chart.id, JSON.stringify(chart.input), opts.periodKind, opts.periodKind === "natal" ? "" : opts.refYear,
+    opts.level ?? "overview", KNOWLEDGE_VERSION, PROMPT_VERSION, extra,
+  ].join("|");
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Xây dữ liệu
+// ─────────────────────────────────────────────────────────────────────────────
+function derive(chart: ChartRow, opts: ExportOptions) {
+  return deriveAstrolabeAndPeriod(chart, { periodKind: opts.periodKind, refYear: opts.refYear } as ValidatedParams);
+}
+
+function star(s: { name: string; brightness?: string; mutagen?: string }, withBrightness: boolean): ExportStar {
+  const key = s.mutagen ? mutagenToKey(s.mutagen) : null;
+  const el = elementOf(s.name);
+  return {
+    name: s.name,
+    ...(withBrightness && s.brightness ? { brightness: s.brightness } : {}),
+    ...(el ? { element: ELEMENT_LABELS[el] } : {}),
+    ...(key ? { mutagen: `Hóa ${MUTAGEN_LABELS[key]}` } : {}),
+  };
+}
+
+function mutagenLabel(key: string): string {
+  return MUTAGEN_LABELS[key as MutagenKey] ?? key;
+}
+
+function toCachCuc(m: CachCucMatch): ExportPalace["cachCuc"][number] {
+  return {
+    name: m.name,
+    label: m.vi_label,
+    category: m.category,
+    description: m.description,
+    outcomeSummary: m.outcome_summary,
+    lightSide: m.light_side,
+    shadowSide: m.shadow_side,
+  };
+}
+
+function buildPeriodExport(astrolabe: Astrolabe, period: PeriodInfo): ExportPeriod {
+  const pk = buildPeriodKnowledgePack({ astrolabe, period });
+  const phi = resolvePhiHoa(astrolabe, period);
+  return {
+    kind: period.kind,
+    kindLabel: PERIOD_KIND_LABEL[period.kind],
+    label: period.label,
+    refYear: period.refYear,
+    ageRange: period.ageRange ?? null,
+    stem: period.heavenlyStem,
+    startBranch: period.startBranch,
+    soulPalaceName: pk.periodMingPalaceName,
+    phiHoa: phi.map((p) => ({ key: p.key, star: p.starName, branch: p.branch, palace: p.palaceName })),
+    shiftedPalaces: pk.shiftedPalaces,
+  };
+}
+
+async function buildPalaces(
+  astrolabe: Astrolabe,
+  period: PeriodInfo,
+  refDate: Date,
+  withKnowledge: boolean,
+): Promise<ExportPalace[]> {
+  const phiHoa = resolvePhiHoa(astrolabe, period);
+  const tt = resolveTrietTuanPairs(astrolabe);
+  const trietSet = new Set(tt.triet?.branches ?? []);
+  const tuanSet = new Set(tt.tuan?.branches ?? []);
+  const yearly = period.kind === "yearly" ? resolveYearlyExtras(astrolabe, refDate) : null;
+  const index = withKnowledge ? buildKnowledgeIndex(await loadKnowledgeDump()) : null;
+  const soulBranch = astrolabe.earthlyBranchOfSoulPalace;
+
+  const palaceNameAt = (branch: string) =>
+    period.palaceNamesByBranchIndex[branchIndex(branch)] ||
+    astrolabe.palaces.find((p) => p.earthlyBranch === branch)?.name ||
+    branch;
+
+  const out: ExportPalace[] = [];
+  for (const branch of BRANCHES) {
+    const palace = astrolabe.palaces.find((p) => p.earthlyBranch === branch);
+    if (!palace) continue;
+    const idx = astrolabe.palaces.indexOf(palace);
+    const name = palaceNameAt(branch);
+    const narrative = compose({ astrolabe, palaceBranch: branch, period, phiHoa });
+    const cachCuc = await findMatchingCachCucForPalace(astrolabe, branch);
+    const rings = getPalaceRings(palace);
+    const ringEntries = (Object.keys(rings) as (keyof typeof rings)[])
+      .filter((k) => rings[k])
+      .map((k) => ({ label: RING_LABELS[k], star: rings[k] }));
+    const dec = (palace as unknown as { decadal?: { range: [number, number]; heavenlyStem: string; earthlyBranch: string } }).decadal;
+    const ages = (palace as unknown as { ages?: number[] }).ages ?? [];
+    const y = yearly?.get(branch);
+    const srcIdx = idx;
+    const rel = (off: number, role: string) => {
+      const p = astrolabe.palaces[(srcIdx + off) % 12];
+      return { role, branch: p.earthlyBranch, palace: palaceNameAt(p.earthlyBranch) };
+    };
+
+    out.push({
+      branch,
+      stem: palace.heavenlyStem,
+      name,
+      natalName: palace.name,
+      isBody: palace.isBodyPalace ?? false,
+      isSoul: branch === soulBranch,
+      decadal: dec ? { range: dec.range, stem: dec.heavenlyStem, branch: dec.earthlyBranch } : null,
+      tieuHanAges: ages,
+      dimensions: dimensionsOf(name),
+      stars: {
+        major: palace.majorStars.map((s) => star(s, true)),
+        minor: palace.minorStars.map((s) => star(s, true)),
+        adjective: palace.adjectiveStars.map((s: { name: string }) => star(s, false)),
+      },
+      rings: ringEntries,
+      selfMutagens: resolveSelfMutagens(palace).map(mutagenLabel),
+      phiHoaOut: resolveOutgoingPhiHoa(astrolabe, palace, period.palaceNamesByBranchIndex).map((o) => ({
+        key: mutagenLabel(o.key),
+        star: o.starName,
+        isSelf: o.isSelf,
+        ...(o.targetBranch ? { targetBranch: o.targetBranch } : {}),
+        ...(o.targetPalace ? { targetPalace: o.targetPalace } : {}),
+      })),
+      phiHoaIn: phiHoa.filter((p) => p.branch === branch).map((p) => ({ key: mutagenLabel(p.key), star: p.starName })),
+      trietTuan: { triet: trietSet.has(branch), tuan: tuanSet.has(branch) },
+      tamPhuongTuChinh: [rel(6, "Xung chiếu"), rel(4, "Tam hợp"), rel(8, "Tam hợp")],
+      clusters: (narrative?.detectedClusters ?? []).map((c) => ({ id: c.id, name: c.name, stars: c.stars, layers: c.layers, questions: c.questions })),
+      axis: narrative?.axisContext
+        ? { id: narrative.axisContext.id, name: narrative.axisContext.name, selfPalace: narrative.axisContext.selfPalace, oppositePalace: narrative.axisContext.oppositePalace, layers: narrative.axisContext.layers, questions: narrative.axisContext.questions }
+        : null,
+      triangle: narrative?.triangleContext
+        ? { id: narrative.triangleContext.id, name: narrative.triangleContext.name, palaces: [...narrative.triangleContext.palaces], layers: narrative.triangleContext.layers, questions: narrative.triangleContext.questions }
+        : null,
+      specialPatterns: (narrative?.specialPatterns ?? []).map((s) => ({ id: s.id, name: s.name, scope: s.scope, evidence: s.evidence, layers: s.layers })),
+      cachCuc: cachCuc.map(toCachCuc),
+      questions: narrative?.questions ?? [],
+      ...(y
+        ? {
+            yearly: {
+              suiqianStar: y.suiqianStar,
+              jiangqianStar: y.jiangqianStar,
+              yearlyMutagens: y.yearlyMutagens.map((m) => ({ key: mutagenLabel(m.key), star: m.starName })),
+              extraStars: y.extraStars,
+            },
+          }
+        : {}),
+      ...(index ? { knowledge: buildPalaceKnowledgePack({ astrolabe, palace, period, index }) } : {}),
+    });
+  }
+  return out;
+}
+
+function refDateOf(opts: ExportOptions): Date {
+  return opts.periodKind === "natal" ? new Date() : new Date(`${opts.refYear}-06-15`);
+}
+
+function buildBirth(chart: ChartRow, astrolabe: Astrolabe): ChartExportJson["birth"] {
+  const input = chart.input;
+  const a = astrolabe as unknown as {
+    rawDates?: { lunarDate?: { lunarYear: number; lunarMonth: number; lunarDay: number; isLeap: boolean } };
+    timeRange?: string; zodiac?: string; sign?: string; chineseDate?: unknown; solarDate?: unknown;
+  };
+  const l = a.rawDates?.lunarDate;
+  return {
+    name: input.name || chart.name,
+    gender: input.gender === "male" ? "Nam" : "Nữ",
+    calendar: input.calendar === "solar" ? "Dương lịch" : "Âm lịch",
+    inputDate: input.date,
+    time: TIME_BRANCHES[input.timeIndex]?.label ?? "",
+    timeRange: String(a.timeRange ?? ""),
+    ...(input.birthPlace ? { birthPlace: input.birthPlace } : {}),
+    ...(input.calendar === "lunar" ? { isLeapMonth: !!input.isLeapMonth } : {}),
+    solarDate: String(a.solarDate ?? ""),
+    lunarDate: l ? `${l.lunarDay}/${l.lunarMonth}/${l.lunarYear}${l.isLeap ? " (tháng nhuận)" : ""}` : "",
+    chineseDate: String(a.chineseDate ?? ""),
+    zodiac: String(a.zodiac ?? ""),
+    sign: String(a.sign ?? ""),
+    nonDefaultOptions: nonDefaultOptionKeys(input).map((k) => `${k}=${resolveChartOptions(input)[k]}`),
+  };
+}
+
+function buildFrame(astrolabe: Astrolabe): ChartExportJson["frame"] {
+  const info = buildChartCenterInfo(astrolabe);
+  if (!info) return null;
+  const a = astrolabe as unknown as { fiveElementsClass?: string; soul?: string; body?: string };
+  return { ...info, fiveElementsClass: String(a.fiveElementsClass ?? ""), soulStar: String(a.soul ?? ""), bodyStar: String(a.body ?? "") };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Public API
+// ─────────────────────────────────────────────────────────────────────────────
+export function exportChart(chart: ChartRow, opts: ExportOptions): Promise<ChartExport> {
+  const level = opts.level ?? "overview";
+  return memo(cacheKey(chart, { ...opts, level }, "chart"), async () => {
+    const { astrolabe, period } = derive(chart, opts);
+    const refDate = refDateOf(opts);
+    const palaces = await buildPalaces(astrolabe, period, refDate, level === "full");
+    const phiHoa = resolvePhiHoa(astrolabe, period);
+    const tt = resolveTrietTuanPairs(astrolabe);
+    const domains = (Object.keys(DOMAIN_LABELS) as OverviewDomain[]).map((key) => {
+      const ctx = gatherDomainContext(astrolabe, period, phiHoa, key);
+      return {
+        key,
+        label: DOMAIN_LABELS[key],
+        palaces: ctx.palaces.map((p) => p.name),
+        specialPatterns: ctx.specialPatterns,
+        phiHoaInScope: ctx.phiHoaInScope.map((p) => ({ key: mutagenLabel(p.key), star: p.starName, palace: p.palaceName })),
+      };
+    });
+    const json: ChartExportJson = {
+      generatedFor: level === "full" ? "llm" : "mcp",
+      promptVersion: PROMPT_VERSION,
+      knowledgeVersion: KNOWLEDGE_VERSION,
+      frameStatement: FRAME_STATEMENT,
+      birth: buildBirth(chart, astrolabe),
+      frame: buildFrame(astrolabe),
+      period: buildPeriodExport(astrolabe, period),
+      trietTuan: { triet: tt.triet?.branches ?? [], tuan: tt.tuan?.branches ?? [] },
+      highlights: gatherChartHighlights(astrolabe, period),
+      domains,
+      palaces,
+    };
+    return { json, markdown: renderChartMarkdown(json, level) };
+  });
+}
+
+/** `branchOrName`: chi ("Dần") hoặc tên cung theo giai đoạn ("Tài Bạch"). null nếu không khớp. */
+export async function exportPalace(chart: ChartRow, branchOrName: string, opts: ExportOptions): Promise<PalaceExport | null> {
+  // Dùng lại bản full của cả lá số (đã cache) để hỏi từng cung không phải tính lại.
+  const full = (await exportChart(chart, { ...opts, level: "full" })).json;
+  const q = branchOrName.trim().toLowerCase();
+  const palace =
+    full.palaces.find((p) => p.branch.toLowerCase() === q) ??
+    full.palaces.find((p) => p.name.toLowerCase() === q) ??
+    full.palaces.find((p) => p.natalName.toLowerCase() === q);
+  if (!palace) return null;
+  return {
+    json: { ...palace, chart: { name: chart.name }, period: full.period },
+    markdown: [`# ${chart.name} — cung ${palace.name} (${palace.branch})`, `Giai đoạn: ${full.period.label}`, "", renderPalace(palace, "full", 2)].join("\n"),
+  };
+}
+
+export function exportPeriod(chart: ChartRow, opts: ExportOptions): Promise<PeriodExport> {
+  return memo(cacheKey(chart, { ...opts, level: "full" }, "period"), async () => {
+    const { astrolabe, period } = derive(chart, opts);
+    const pk = buildPeriodKnowledgePack({ astrolabe, period });
+    const periodJson = buildPeriodExport(astrolabe, period);
+    const frame = buildFrame(astrolabe);
+    const palaces = (await exportChart(chart, { ...opts, level: "overview" })).json.palaces;
+    const lines: string[] = [`# ${chart.name} — ${periodJson.label}`, "", renderPeriod(periodJson), ""];
+    lines.push("## Các cung trong giai đoạn", "");
+    for (const p of palaces) {
+      const ins = p.phiHoaIn.map((h) => `${h.key} (${h.star})`).join(", ");
+      const y = p.yearly;
+      const yy = y
+        ? ` · Thái Tuế: ${y.suiqianStar ?? "—"} · Tướng Tiền: ${y.jiangqianStar ?? "—"}${y.extraStars.length ? ` · Lưu: ${y.extraStars.map((s) => s.name).join(", ")}` : ""}`
+        : "";
+      lines.push(`- ${p.branch} · ${p.name}${p.name !== p.natalName ? ` (gốc: ${p.natalName})` : ""}${ins ? ` · Hóa rơi vào: ${ins}` : ""}${yy}`);
+    }
+    return { json: { period: periodJson, frame, knowledge: pk }, markdown: lines.join("\n") };
+  });
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Markdown
+// ─────────────────────────────────────────────────────────────────────────────
+function fmtStar(s: ExportStar): string {
+  const bits = [s.brightness, s.element ? `hành ${s.element}` : null].filter(Boolean).join(", ");
+  return `${s.name}${bits ? ` (${bits})` : ""}${s.mutagen ? ` [${s.mutagen}]` : ""}`;
+}
+
+function layersMd(layers: unknown, h: string): string[] {
+  const out: string[] = [];
+  const l = (layers ?? {}) as Record<string, { title: string; body: string } | undefined>;
+  const names: Record<string, string> = { truyenthong: "Truyền thống", tamly: "Tâm lý", tamlinh: "Tâm linh" };
+  for (const k of ["truyenthong", "tamly", "tamlinh"]) {
+    if (l[k]) out.push(`${h} ${names[k]} — ${l[k]!.title}`, "", l[k]!.body, "");
+  }
+  return out;
+}
+
+function renderPeriod(p: ExportPeriod): string {
+  const lines = [
+    `- Giai đoạn: ${p.kindLabel} — ${p.label} (năm tham chiếu ${p.refYear})`,
+    ...(p.ageRange ? [`- Tuổi: ${p.ageRange[0]}–${p.ageRange[1]}`] : []),
+    ...(p.stem ? [`- Thiên can giai đoạn: ${p.stem}`] : []),
+    ...(p.soulPalaceName && p.startBranch ? [`- Mệnh giai đoạn: ${p.soulPalaceName} tại ${p.startBranch}`] : []),
+  ];
+  if (p.phiHoa.length) {
+    lines.push(`- ${p.kind === "natal" ? "Tứ Hóa natal" : "Phi hóa giai đoạn"}:`);
+    for (const h of p.phiHoa) lines.push(`  - Hóa ${mutagenLabel(h.key)}: ${h.star} → cung ${h.palace ?? "?"}${h.branch ? ` (${h.branch})` : ""}`);
+  }
+  const shifted = p.shiftedPalaces.filter((s) => s.shifted);
+  if (shifted.length) lines.push(`- Cung đổi tên theo giai đoạn: ${shifted.map((s) => `${s.branch}: ${s.natalName} → ${s.periodName}`).join("; ")}`);
+  return lines.join("\n");
+}
+
+function renderPalace(p: ExportPalace, level: ExportLevel, depth: number): string {
+  const h = "#".repeat(depth);
+  const h2 = "#".repeat(depth + 1);
+  const L: string[] = [];
+  L.push(
+    `${h} ${p.name} — ${p.branch} (can ${p.stem})${p.name !== p.natalName ? ` · cung gốc: ${p.natalName}` : ""}${p.isSoul ? " · cung Mệnh gốc" : ""}${p.isBody ? " · cung Thân" : ""}`,
+    "",
+  );
+  if (p.decadal) L.push(`- Đại hạn: ${p.decadal.range[0]}–${p.decadal.range[1]} tuổi (can ${p.decadal.stem})`);
+  if (p.tieuHanAges.length) L.push(`- Tiểu hạn các tuổi: ${p.tieuHanAges.join(", ")}`);
+  L.push(`- Chính tinh: ${p.stars.major.length ? p.stars.major.map(fmtStar).join("; ") : "không có"}`);
+  L.push(`- Phụ tinh: ${p.stars.minor.length ? p.stars.minor.map(fmtStar).join("; ") : "không có"}`);
+  if (p.stars.adjective.length) L.push(`- Sao lẻ / tạp diệu: ${p.stars.adjective.map(fmtStar).join("; ")}`);
+  if (p.rings.length) L.push(`- Bốn vòng: ${p.rings.map((r) => `${r.label}: ${r.star}`).join("; ")}`);
+  if (p.trietTuan.triet || p.trietTuan.tuan) L.push(`- Án ngữ: ${[p.trietTuan.triet ? "Triệt" : "", p.trietTuan.tuan ? "Tuần" : ""].filter(Boolean).join(" + ")}`);
+  if (p.selfMutagens.length) L.push(`- Tự hóa: ${p.selfMutagens.map((m) => `Tự Hóa ${m}`).join(", ")}`);
+  L.push(
+    `- Phi hóa đi ra (can ${p.stem}): ${p.phiHoaOut.map((o) => `Hóa ${o.key} ${o.star} → ${o.isSelf ? "tự hóa (trong cung)" : `${o.targetPalace ?? "?"}${o.targetBranch ? ` (${o.targetBranch})` : ""}`}`).join("; ")}`,
+  );
+  if (p.phiHoaIn.length) L.push(`- Hóa giai đoạn đáp vào cung này: ${p.phiHoaIn.map((i) => `Hóa ${i.key} (${i.star})`).join(", ")}`);
+  if (p.yearly) {
+    L.push(`- Lưu niên: Thái Tuế ${p.yearly.suiqianStar ?? "—"} · Tướng Tiền ${p.yearly.jiangqianStar ?? "—"}${p.yearly.yearlyMutagens.length ? ` · Hóa lưu: ${p.yearly.yearlyMutagens.map((m) => `Hóa ${m.key} (${m.star})`).join(", ")}` : ""}${p.yearly.extraStars.length ? ` · Lưu sao: ${p.yearly.extraStars.map((s) => s.name).join(", ")}` : ""}`);
+  }
+  L.push(`- Tam phương tứ chính: ${p.tamPhuongTuChinh.map((t) => `${t.role} ${t.palace} (${t.branch})`).join("; ")}`);
+  if (p.dimensions.length) L.push(`- Chiều đời sống: ${p.dimensions.map((d) => `${d.name}${d.note ? ` (${d.note})` : ""}`).join("; ")}`);
+  if (p.clusters.length) L.push(`- Cụm sao: ${p.clusters.map((c) => `${c.name} [${c.stars.join(" + ")}]`).join("; ")}`);
+  if (p.axis) L.push(`- Trục đối: ${p.axis.name} (${p.axis.selfPalace} ⇄ ${p.axis.oppositePalace})`);
+  if (p.triangle) L.push(`- Vòng tam hợp: ${p.triangle.name} (${p.triangle.palaces.join(" – ")})`);
+  if (p.specialPatterns.length) L.push(`- Cách cục đặc biệt: ${p.specialPatterns.map((s) => `${s.name} — ${s.evidence}`).join("; ")}`);
+  if (p.cachCuc.length) L.push(`- Cách cục khớp: ${p.cachCuc.map((c) => `${c.label || c.name}${c.outcomeSummary ? ` — ${c.outcomeSummary}` : ""}`).join("; ")}`);
+  L.push("");
+
+  if (level === "full") {
+    const k = p.knowledge;
+    if (k?.palaceInfo) {
+      L.push(`${h2} Cung ${p.name} là gì`, "", `- Bản chất: ${k.palaceInfo.essence}`, `- Đời thường: ${k.palaceInfo.domain}`, `- Tâm lý: ${k.palaceInfo.psychological}`, `- Nghiệp duyên: ${k.palaceInfo.spiritual}`, "");
+    }
+    if (k?.branchInfo) {
+      L.push(`${h2} Chi ${p.branch}`, "", `${k.branchInfo.archetype} — ${k.branchInfo.tendencies}`, "");
+    }
+    const starInfo = [...(k?.stars.major ?? []), ...(k?.stars.minor ?? []), ...(k?.stars.adjective ?? [])].filter((s) => s.info);
+    if (starInfo.length) {
+      L.push(`${h2} Sao trong cung`, "");
+      for (const s of starInfo) {
+        const i = s.info!;
+        L.push(`- **${s.name}** (${i.archetype}): ${i.description}${i.light_side ? ` Mặt sáng: ${i.light_side}` : ""}${i.shadow_side ? ` Mặt bóng: ${i.shadow_side}` : ""}${s.brightness ? ` Độ sáng ${s.brightnessLabel ?? ""}: ${s.brightness.description}` : ""}`);
+      }
+      L.push("");
+    }
+    if (k?.phiHoaOut.some((o) => o.emitMeaning || o.selfMeaning)) {
+      L.push(`${h2} Ý nghĩa phi hóa đi ra`, "");
+      for (const o of k.phiHoaOut) {
+        const m = o.isSelf ? o.selfMeaning : o.emitMeaning;
+        if (m) L.push(`- Hóa ${mutagenLabel(o.key)} (${o.starName}): ${m}`);
+      }
+      L.push("");
+    }
+    if (k?.phiHoaIn.some((i) => i.receiveMeaning)) {
+      L.push(`${h2} Ý nghĩa Hóa đáp vào`, "");
+      for (const i of k.phiHoaIn) if (i.receiveMeaning) L.push(`- Hóa ${mutagenLabel(i.key)} (${i.starName}${i.sourcePalaceName ? `, từ ${i.sourcePalaceName}` : ""}): ${i.receiveMeaning}`);
+      L.push("");
+    }
+    for (const c of p.clusters) {
+      L.push(`${h2} Cụm sao: ${c.name}`, "", ...layersMd(c.layers, "#".repeat(depth + 2)));
+      if (c.questions.length) L.push(...c.questions.map((q) => `- Câu hỏi: ${q}`), "");
+    }
+    if (p.axis) L.push(`${h2} Trục đối: ${p.axis.name}`, "", ...layersMd(p.axis.layers, "#".repeat(depth + 2)));
+    if (p.triangle) L.push(`${h2} Vòng tam hợp: ${p.triangle.name}`, "", ...layersMd(p.triangle.layers, "#".repeat(depth + 2)));
+    for (const s of p.specialPatterns) L.push(`${h2} Cách cục đặc biệt: ${s.name}`, "", `Bằng chứng: ${s.evidence}`, "", ...layersMd(s.layers, "#".repeat(depth + 2)));
+    for (const c of p.cachCuc) {
+      L.push(`${h2} Cách cục: ${c.label || c.name}`, "", c.description, "");
+      if (c.lightSide) L.push(`- Mặt sáng: ${c.lightSide}`);
+      if (c.shadowSide) L.push(`- Mặt bóng: ${c.shadowSide}`);
+      if (c.lightSide || c.shadowSide) L.push("");
+    }
+    if (p.questions.length) L.push(`${h2} Câu hỏi để tự quan sát`, "", ...p.questions.map((q) => `- ${q}`), "");
+  }
+  return L.join("\n");
+}
+
+function renderChartMarkdown(j: ChartExportJson, level: ExportLevel): string {
+  const L: string[] = [];
+  const b = j.birth;
+  L.push(`# Lá số Tử Vi Đẩu Số — ${b.name}`, "", `> ${j.frameStatement}`, "");
+  L.push("## Thông tin sinh", "");
+  L.push(`- Họ tên / biệt danh: ${b.name}`, `- Giới tính: ${b.gender}`);
+  L.push(`- Ngày sinh nhập (${b.calendar}): ${b.inputDate}${b.isLeapMonth ? " (tháng nhuận)" : ""}`);
+  L.push(`- Giờ sinh: ${b.time}${b.timeRange ? ` (${b.timeRange})` : ""}`);
+  if (b.birthPlace) L.push(`- Nơi sinh: ${b.birthPlace}`);
+  L.push(`- Dương lịch: ${b.solarDate} · Âm lịch: ${b.lunarDate}`, `- Can chi: ${b.chineseDate}`, `- Con giáp: ${b.zodiac} · Cung hoàng đạo: ${b.sign}`);
+  if (b.nonDefaultOptions.length) L.push(`- Tuỳ chọn an sao khác mặc định: ${b.nonDefaultOptions.join(", ")}`);
+  L.push("");
+
+  if (j.frame) {
+    const f = j.frame;
+    L.push("## Khung lá số", "");
+    L.push(`- Năm Hoa Giáp: ${f.hoaGiapYear} · ${f.amDuongGioiTinh} (${f.amDuongNghichLy ? "nghịch lý" : "thuận lý"})`);
+    L.push(`- Mệnh nạp âm: ${f.menhNapAm} (hành ${f.menhNapAmElement}) · Cục: ${f.cuc} · ${f.menhCucRelation}`);
+    L.push(`- Cung Mệnh: ${f.soulBranch} · cung Thân: ${f.bodyBranch} (${f.thanCuMenh ? "Thân cư Mệnh" : `Thân cư ${f.thanPalaceName ?? "?"}`})`);
+    L.push(`- Mệnh chủ: ${f.menhChu} · Thân chủ: ${f.thanChu}`);
+    L.push(`- Sao Mệnh: ${f.soulStar} · Sao Thân: ${f.bodyStar}`, "");
+  }
+  if (j.trietTuan.triet.length || j.trietTuan.tuan.length) {
+    L.push(`- Triệt án ngữ: ${j.trietTuan.triet.join(" + ") || "không"} · Tuần án ngữ: ${j.trietTuan.tuan.join(" + ") || "không"}`, "");
+  }
+
+  L.push(`## Giai đoạn đang xem`, "", renderPeriod(j.period), "");
+
+  const hl = j.highlights;
+  L.push("## Điểm nhấn toàn lá số", "");
+  L.push(`- Thái Tuế tại: ${hl.thaiTueBranch ?? "—"} · La Võng: ${hl.laVongBranches.join(", ") || "—"} · Triệt: ${hl.trietBranches.join(", ") || "—"} · Tuần: ${hl.tuanBranches.join(", ") || "—"}`);
+  if (hl.topPatterns.length) L.push(`- Cách cục nổi bật: ${hl.topPatterns.map((p) => `${p.name} — ${p.evidence}`).join("; ")}`);
+  L.push("");
+
+  L.push("## Bốn khía cạnh (luận giải chung)", "");
+  for (const d of j.domains) {
+    L.push(`- ${d.label}: cung ${d.palaces.join(" · ")}${d.specialPatterns.length ? ` · cách cục: ${d.specialPatterns.map((p) => p.name).join(", ")}` : ""}${d.phiHoaInScope.length ? ` · Hóa rơi vào: ${d.phiHoaInScope.map((p) => `Hóa ${p.key} ${p.star}→${p.palace ?? "?"}`).join(", ")}` : ""}`);
+  }
+  L.push("");
+
+  L.push("## Mười hai cung", "");
+  for (const p of j.palaces) L.push(renderPalace(p, level, 3));
+
+  L.push("---", "", "Nguồn: Tử Vi Đẩu Số Việt (iztro + kiến thức biên soạn). Dữ liệu tính tự động; phần diễn giải là gợi ý quan sát, không phải tiên đoán.");
+  return L.join("\n");
+}

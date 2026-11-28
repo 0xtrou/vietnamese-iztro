@@ -12,7 +12,7 @@ import {
   SavedChart,
 } from "@/lib/iztro-service";
 import { deleteChart as deleteDbChart, type ChartRow } from "@/lib/actions/chart";
-import { AppHeader } from "./AppHeader";
+import { AppNav } from "./nav/AppNav";
 
 interface OnboardProps {
   /** Receive validated input. Parent decides where to persist (DB / localStorage) + nav. */
@@ -81,12 +81,12 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader title="Tử Vi Đẩu Số Việt" />
+      <AppNav />
 
-      <main className="screen-main" style={{ maxWidth: 720 }}>
+      <main className="screen-main" style={{ maxWidth: 760 }}>
         <div style={{ marginBottom: 40 }}>
           <div className="label-eyebrow" style={{ marginBottom: 8 }}>Nhập thông tin sinh</div>
-          <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(26px, 6vw, 38px)", fontWeight: 400, lineHeight: 1.15, margin: 0, letterSpacing: -0.3 }}>
+          <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(26px, 6vw, 38px)", fontWeight: 500, lineHeight: 1.15, margin: 0, letterSpacing: -0.3 }}>
             An lá số <em style={{ fontStyle: "italic", color: "var(--accent)" }}>Tử Vi</em>
           </h1>
           <p style={{ marginTop: 16, fontSize: 16, color: "var(--ink-2)", maxWidth: 520 }}>
@@ -103,11 +103,11 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
                   key={c.id}
                   onClick={() => onPickDb?.(c.id)}
                   className="surface"
-                  style={{ padding: "12px 16px", cursor: "pointer" }}
+                  style={{ padding: "12px 16px", cursor: "pointer", borderRadius: 12, background: "var(--paper-raised)", minWidth: 0 }}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: 15, fontWeight: 500 }}>{c.name || c.input.name}</div>
+                      <div style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{c.name || c.input.name}</div>
                       <div style={{ fontSize: 13, color: "var(--ink-3)", marginTop: 2 }}>
                         {c.input.calendar === "solar" ? "DL" : "AL"} {c.input.date}
                         {" · "}{TIME_BRANCHES[c.input.timeIndex]?.label}
@@ -122,7 +122,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
                         if (!confirm(`Xoá lá số "${c.name || c.input.name}"? Không khôi phục được.`)) return;
                         void deleteDbChart(c.id);
                       }}
-                      style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, padding: "4px 6px", flexShrink: 0 }}
+                      style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, padding: "4px 6px", flexShrink: 0, minHeight: 44, minWidth: 44, whiteSpace: "nowrap" }}
                     >
                       Xoá
                     </button>
@@ -144,10 +144,10 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
                   key={c.id}
                   onClick={() => loadSaved(c)}
                   className="surface saved-chart-row"
-                  style={{ padding: "12px 16px", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}
+                  style={{ padding: "12px 16px", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderRadius: 12, background: "var(--paper-raised)", minWidth: 0 }}
                 >
-                  <div>
-                    <div style={{ fontSize: 15, fontWeight: 500 }}>{c.input.name}</div>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{c.input.name}</div>
                     <div style={{ fontSize: 13, color: "var(--ink-3)", marginTop: 2 }}>
                       {c.input.calendar === "solar" ? "DL" : "AL"} {c.input.date}
                       {" · "}{TIME_BRANCHES[c.input.timeIndex]?.label}
@@ -158,7 +158,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
                   <button
                     onClick={(e) => removeSaved(c.id, e)}
                     className="compact-action"
-                    style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, padding: 6, minWidth: 36 }}
+                    style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, padding: 6, minWidth: 44, minHeight: 44, flexShrink: 0 }}
                     title="Xoá lá số này"
                   >✕</button>
                 </div>
@@ -168,13 +168,13 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
         )}
 
         {!signedIn && (
-          <div style={{ marginBottom: 24, padding: "12px 16px", border: "1px solid var(--accent)", borderRadius: 8, background: "var(--paper-2)", fontSize: 13, color: "var(--ink-2)", lineHeight: 1.5 }}>
+          <div style={{ marginBottom: 24, padding: "12px 16px", border: "1px solid var(--rule)", borderLeft: "3px solid var(--accent)", borderRadius: 12, background: "var(--paper-raised)", fontSize: 13, color: "var(--ink-2)", lineHeight: 1.5 }}>
             <strong style={{ color: "var(--ink)" }}>Gợi ý:</strong> đăng nhập để lưu lá số vào tài khoản và chia sẻ bằng đường dẫn riêng.{" "}
             <a href="/auth/signin" style={{ color: "var(--accent)", textDecoration: "underline" }}>Đăng nhập</a>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="surface onboard-form" style={{ padding: 24 }}>
+        <form onSubmit={handleSubmit} className="surface onboard-form" style={{ padding: 24, borderRadius: 14, background: "var(--paper-raised)" }}>
           <div className="label-eyebrow" style={{ marginBottom: 18 }}>Thông tin an lá số</div>
 
           <Field label="Họ và tên" error={errors.name}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { AppHeader } from "./AppHeader";
+import { AppNav } from "./nav/AppNav";
 
 interface ScienceProps {
   onBack: () => void;
@@ -9,19 +9,19 @@ interface ScienceProps {
 export function ScienceScreen({ onBack }: ScienceProps) {
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader title="Tử Vi Đẩu Số Việt" />
+      <AppNav />
 
       <main className="screen-main" style={{ maxWidth: 720 }}>
         <button
           onClick={onBack}
           style={{
-            background: "transparent", border: "none", color: "var(--ink-3)",
-            cursor: "pointer", fontSize: 13, fontFamily: "var(--sans)", marginBottom: 24, padding: 0,
+            background: "transparent", border: "none", color: "var(--accent)",
+            cursor: "pointer", fontSize: 13, fontFamily: "var(--sans)", marginBottom: 16, padding: 0, minHeight: 44,
           }}
         >← Quay lại</button>
 
         <div className="label-eyebrow" style={{ marginBottom: 8 }}>Khung đọc tỉnh táo</div>
-        <h1 style={{ fontFamily: "var(--serif)", fontSize: 38, fontWeight: 400, margin: 0, letterSpacing: -0.3, lineHeight: 1.1 }}>
+        <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(28px, 7vw, 38px)", fontWeight: 500, margin: 0, letterSpacing: -0.3, lineHeight: 1.1 }}>
           Đọc để quan sát, không phải <em style={{ fontStyle: "italic", color: "var(--accent)" }}>phán mệnh</em>
         </h1>
         <p style={{ marginTop: 18, fontSize: 17, color: "var(--ink-2)", lineHeight: 1.6 }}>
@@ -78,11 +78,11 @@ export function ScienceScreen({ onBack }: ScienceProps) {
           Bốn nguyên tắc bên trên là cách đưa tinh thần ấy vào sản phẩm: biết để quan sát, biết để chọn, không phải biết để sợ.
         </p>
 
-        <div style={{ marginTop: 28, padding: "14px 16px", borderLeft: "3px solid var(--indigo)", background: "var(--paper-2)", fontSize: 14, lineHeight: 1.6, color: "var(--ink-2)" }}>
+        <div style={{ marginTop: 28, padding: "14px 16px", borderLeft: "3px solid var(--indigo)", borderRadius: 4, background: "var(--paper-raised)", fontSize: 14, lineHeight: 1.6, color: "var(--ink-2)" }}>
           <strong style={{ color: "var(--ink)" }}>Cách đọc Tứ Hóa:</strong> Khi xem từng giai đoạn, ứng dụng ưu tiên Tứ Hóa của giai đoạn và tự hóa của cung bên cạnh cụm chính tinh. Các thần sát phụ được lược bớt để người đọc tập trung vào đại cục.
         </div>
 
-        <div style={{ marginTop: 36, padding: "16px 18px", border: "1px solid var(--accent)", background: "var(--paper-2)", fontSize: 14, lineHeight: 1.6, color: "var(--ink-2)" }}>
+        <div style={{ marginTop: 36, padding: "16px 18px", border: "1px solid var(--rule)", borderLeft: "3px solid var(--accent)", borderRadius: 12, background: "var(--paper-raised)", fontSize: 14, lineHeight: 1.6, color: "var(--ink-2)" }}>
           <strong style={{ color: "var(--ink)" }}>Cam kết:</strong> Ứng dụng không bán may rủi, không giải hạn, không lấy lá số làm lời kết luận đời người. Nội dung chỉ phục vụ tự quan sát và tham khảo văn hoá; nếu bạn cần hỗ trợ tâm lý, y tế, pháp lý hoặc tài chính nghiêm túc, hãy tìm chuyên gia phù hợp.
         </div>
       </main>
@@ -92,7 +92,7 @@ export function ScienceScreen({ onBack }: ScienceProps) {
 
 function Principle({ number, title, body }: { number: string; title: string; body: string }) {
   return (
-    <div style={{ marginBottom: 28, display: "grid", gridTemplateColumns: "60px 1fr", gap: 20 }}>
+    <div style={{ marginBottom: 28, display: "grid", gridTemplateColumns: "44px minmax(0, 1fr)", gap: 16 }}>
       <div style={{ fontFamily: "var(--sans)", fontSize: 13, color: "var(--accent)", letterSpacing: 1, paddingTop: 4 }}>{number}</div>
       <div>
         <h3 style={{ fontFamily: "var(--serif)", fontSize: 19, fontWeight: 500, margin: "0 0 8px" }}>{title}</h3>

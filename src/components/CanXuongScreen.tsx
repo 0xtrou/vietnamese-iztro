@@ -1,16 +1,19 @@
-import { AppHeader } from "./AppHeader";
+import { AppNav } from "./nav/AppNav";
+import { Crumb, DetailBar, chartNavInfo } from "./detail/DetailBar";
+import type { BirthInput } from "@/lib/iztro-service";
 
 import type { CanXuongPart, CanXuongResult } from "@/lib/can-xuong";
 import type { CanXuongPublicInterpretation } from "@/lib/can-xuong-interpretation";
 
 interface CanXuongScreenProps {
-  name?: string;
+  chartId: string;
+  input: BirthInput;
+  isOwner?: boolean;
   result: CanXuongResult;
   interpretation?: CanXuongPublicInterpretation | null;
-  onBack: () => void;
 }
 
-export function CanXuongScreen({ name, result, interpretation, onBack }: CanXuongScreenProps) {
+export function CanXuongScreen({ chartId, input, isOwner = false, result, interpretation }: CanXuongScreenProps) {
   const summary =
     interpretation?.observation_text ??
     result.summary ??
@@ -18,29 +21,33 @@ export function CanXuongScreen({ name, result, interpretation, onBack }: CanXuon
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader
-        title={name ?? "Tử Vi Đẩu Số Việt"}
-        rightSlot={
-          <button onClick={onBack} className="btn btn-ghost">
-            ← Lá số
-          </button>
+      <AppNav
+        chart={chartNavInfo(chartId, input)}
+        active="canxuong"
+        isOwner={isOwner}
+        input={input}
+        subBar={
+          <DetailBar
+            backHref={`/chart/${chartId}`}
+            trail={[<Crumb key="c" strong>Cân xương</Crumb>]}
+          />
         }
       />
 
-      <main className="screen-main" style={{ maxWidth: 760 }}>
+      <main className="screen-main" style={{ maxWidth: 820 }}>
         <section
           style={{
             padding: "18px 20px",
-            background: "var(--paper-deep)",
-            border: "1px solid var(--rule)",
-            borderRadius: 12,
+            background: "var(--mien-noitam)",
+            border: "1px solid var(--rule-soft)",
+            borderRadius: 14,
             marginBottom: 18,
           }}
         >
           <div className="label-eyebrow" style={{ marginBottom: 8 }}>
             Lăng kính dân gian
           </div>
-          <h1 className="h1-screen" style={{ fontFamily: "var(--serif)" }}>
+          <h1 className="h1-screen" style={{ fontFamily: "var(--serif)", fontWeight: 500 }}>
             Cân xương, cân lượng
           </h1>
           <p
@@ -216,7 +223,7 @@ function tagStyle(color: string) {
 
 function SideNote({ title, text }: { title: string; text: string }) {
   return (
-    <div className="surface" style={{ padding: "12px 14px" }}>
+    <div className="surface" style={{ padding: "12px 14px", borderRadius: 10 }}>
       <div style={{ color: "var(--ink)", fontSize: 13, fontWeight: 650, marginBottom: 4 }}>
         {title}
       </div>
@@ -230,6 +237,8 @@ function BreakdownRow({ part }: { part: CanXuongPart }) {
     <div
       className="surface"
       style={{
+        borderRadius: 10,
+        background: "var(--paper)",
         padding: "12px 14px",
         display: "grid",
         gridTemplateColumns: "minmax(0, 1fr) auto",

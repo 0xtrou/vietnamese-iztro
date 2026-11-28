@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo } from "react";
-import { useRouter } from "next/navigation";
 import { computeAstrolabe, resolvePeriod, type PeriodKind } from "@/lib/iztro-service";
 import { PalaceScreen } from "@/components/PalaceScreen";
 import type { ChartRow } from "@/lib/actions/chart";
@@ -19,7 +18,6 @@ export function PalaceShell({
   refYear?: number;
   isOwner: boolean;
 }) {
-  const router = useRouter();
   const astrolabe = useMemo(() => computeAstrolabe(chart.input), [chart.input]);
 
   const period = useMemo(() => {
@@ -37,13 +35,6 @@ export function PalaceShell({
       period={period}
       chartId={chart.id}
       isOwner={isOwner}
-      onBack={() => {
-        const qs = new URLSearchParams();
-        if (periodKind) qs.set("periodKind", periodKind);
-        if (refYear) qs.set("refYear", String(refYear));
-        const search = qs.toString() ? `?${qs}` : "";
-        router.push(`/chart/${chart.id}${search}`);
-      }}
     />
   );
 }

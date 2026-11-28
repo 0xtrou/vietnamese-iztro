@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo } from "react";
-import { useRouter } from "next/navigation";
 import { computeAstrolabe, resolvePeriod, type PeriodKind } from "@/lib/iztro-service";
 import { OverviewScreen } from "@/components/OverviewScreen";
 import type { ChartRow } from "@/lib/actions/chart";
@@ -17,7 +16,6 @@ export function OverviewShell({
   refYear?: number;
   isOwner: boolean;
 }) {
-  const router = useRouter();
   const astrolabe = useMemo(() => computeAstrolabe(chart.input), [chart.input]);
 
   const period = useMemo(() => {
@@ -34,13 +32,6 @@ export function OverviewShell({
       chartId={chart.id}
       period={period}
       isOwner={isOwner}
-      onBack={() => {
-        const qs = new URLSearchParams();
-        if (periodKind) qs.set("periodKind", periodKind);
-        if (refYear) qs.set("refYear", String(refYear));
-        const search = qs.toString() ? `?${qs}` : "";
-        router.push(`/chart/${chart.id}${search}`);
-      }}
     />
   );
 }

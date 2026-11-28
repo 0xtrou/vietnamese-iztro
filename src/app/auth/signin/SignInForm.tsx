@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { authClient } from "@/lib/auth/client";
-import { AppHeader } from "@/components/AppHeader";
+import { AppNav } from "@/components/nav/AppNav";
 import { AUTH_USER_ERROR } from "@/lib/user-facing-errors";
 
 type Provider = "google";
@@ -50,12 +50,12 @@ export function SignInForm({ googleEnabled, next = "/" }: { googleEnabled: boole
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader title="Tử Vi Đẩu Số Việt" />
+      <AppNav />
 
       <main className="screen-main" style={{ maxWidth: 420 }}>
         <div style={{ marginBottom: 28 }}>
           <div className="label-eyebrow" style={{ marginBottom: 8 }}>Đăng nhập</div>
-          <h1 className="h1-screen" style={{ fontFamily: "var(--serif)" }}>
+          <h1 className="h1-screen" style={{ fontFamily: "var(--serif)", fontWeight: 500 }}>
             Lưu lá số <em style={{ fontStyle: "italic", color: "var(--accent)" }}>của bạn</em>
           </h1>
           <p style={{ marginTop: 12, fontSize: 14, color: "var(--ink-2)", lineHeight: 1.6 }}>
@@ -64,9 +64,9 @@ export function SignInForm({ googleEnabled, next = "/" }: { googleEnabled: boole
         </div>
 
         {status.kind === "sent" ? (
-          <div style={{ padding: 18, border: "1px solid var(--accent)", borderRadius: 10, background: "var(--paper-2)" }}>
+          <div style={{ padding: 18, border: "1px solid var(--rule-soft)", borderLeft: "3px solid var(--accent)", borderRadius: 14, background: "var(--paper-raised)" }}>
             <div style={{ fontFamily: "var(--serif)", fontSize: 16, color: "var(--ink)", marginBottom: 8 }}>
-              ✉ Đã gửi đường dẫn xác thực
+              Đã gửi đường dẫn xác thực
             </div>
             <p style={{ fontSize: 13, color: "var(--ink-2)", lineHeight: 1.6 }}>
               Đường dẫn xác thực đã được gửi tới <strong>{email}</strong>. Bạn có thể mở hộp thư và bấm vào đường dẫn để đăng nhập.
