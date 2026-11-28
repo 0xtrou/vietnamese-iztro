@@ -23,7 +23,7 @@ import type {
 /** Bump khi shape table thay đổi (kèm migration). */
 // TĂNG mỗi khi seed lại knowledge (0002_knowledge.sql): /api/knowledge cache body theo version
 // (isolate + Cloudflare Cache API), không bump thì client nhận bản cũ.
-export const KNOWLEDGE_VERSION = "k7"; // k7: tên sao phái Việt (Đào Hoa, Thiên Riêu, Triệt, Tuần, Tràng Sinh…), thêm Nguyệt Đức
+export const KNOWLEDGE_VERSION = "k8"; // k8: bảng độ sáng 14 chính tinh theo phái Việt (Thái Thứ Lang)
 
 interface CacheEntry {
   dump: KnowledgeDump;
