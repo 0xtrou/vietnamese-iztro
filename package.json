@@ -17,7 +17,8 @@
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "db:migrate:local": "wrangler d1 migrations apply tuvi --local",
     "db:migrate:remote": "wrangler d1 migrations apply tuvi --remote",
-    "db:seedgen": "node scripts/d1-seedgen/runner.mjs && node scripts/d1-seedgen/generate-seed.mjs"
+    "content:build": "node scripts/d1-seedgen/generate-seed.mjs",
+    "content:check": "npx tsx scripts/content/cach-cuc-check.ts"
   },
   "dependencies": {
     "@types/pdfmake": "^0.3.2",

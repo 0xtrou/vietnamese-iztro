@@ -1,0 +1,604 @@
+{
+  "tuvi_stars": {
+    "primaryKey": [
+      "name"
+    ],
+    "columns": [
+      {
+        "name": "name",
+        "type": "text"
+      },
+      {
+        "name": "category",
+        "type": "text"
+      },
+      {
+        "name": "ngu_hanh",
+        "type": "text"
+      },
+      {
+        "name": "archetype",
+        "type": "text"
+      },
+      {
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "name": "light_side",
+        "type": "text"
+      },
+      {
+        "name": "shadow_side",
+        "type": "text"
+      },
+      {
+        "name": "brightness_notes",
+        "type": "json"
+      },
+      {
+        "name": "partners",
+        "type": "json"
+      },
+      {
+        "name": "updated_at",
+        "type": "text"
+      },
+      {
+        "name": "phai_authority",
+        "type": "text"
+      },
+      {
+        "name": "viet_source",
+        "type": "text"
+      },
+      {
+        "name": "citation",
+        "type": "json"
+      },
+      {
+        "name": "last_authored_at",
+        "type": "text"
+      },
+      {
+        "name": "authored_by",
+        "type": "text"
+      }
+    ]
+  },
+  "tuvi_palaces": {
+    "primaryKey": [
+      "name"
+    ],
+    "columns": [
+      {
+        "name": "name",
+        "type": "text"
+      },
+      {
+        "name": "essence",
+        "type": "text"
+      },
+      {
+        "name": "domain",
+        "type": "text"
+      },
+      {
+        "name": "psychological",
+        "type": "text"
+      },
+      {
+        "name": "spiritual",
+        "type": "text"
+      },
+      {
+        "name": "dimensions",
+        "type": "json"
+      },
+      {
+        "name": "updated_at",
+        "type": "text"
+      },
+      {
+        "name": "phai_authority",
+        "type": "text"
+      },
+      {
+        "name": "viet_source",
+        "type": "text"
+      },
+      {
+        "name": "last_authored_at",
+        "type": "text"
+      },
+      {
+        "name": "authored_by",
+        "type": "text"
+      }
+    ]
+  },
+  "tuvi_mutagens": {
+    "primaryKey": [
+      "key"
+    ],
+    "columns": [
+      {
+        "name": "key",
+        "type": "text"
+      },
+      {
+        "name": "vi_label",
+        "type": "text"
+      },
+      {
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "name": "outgoing_meaning",
+        "type": "text"
+      },
+      {
+        "name": "self_meaning",
+        "type": "text"
+      },
+      {
+        "name": "landing_meaning",
+        "type": "text"
+      },
+      {
+        "name": "light_side",
+        "type": "text"
+      },
+      {
+        "name": "shadow_side",
+        "type": "text"
+      },
+      {
+        "name": "updated_at",
+        "type": "text"
+      }
+    ]
+  },
+  "tuvi_brightness": {
+    "primaryKey": [
+      "key"
+    ],
+    "columns": [
+      {
+        "name": "key",
+        "type": "text"
+      },
+      {
+        "name": "vi_label",
+        "type": "text"
+      },
+      {
+        "name": "energy_level",
+        "type": "integer"
+      },
+      {
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "name": "meaning",
+        "type": "text"
+      },
+      {
+        "name": "updated_at",
+        "type": "text"
+      },
+      {
+        "name": "phai_authority",
+        "type": "text"
+      },
+      {
+        "name": "viet_source",
+        "type": "text"
+      }
+    ]
+  },
+  "tuvi_branch_relations": {
+    "primaryKey": [
+      "branch"
+    ],
+    "columns": [
+      {
+        "name": "branch",
+        "type": "text"
+      },
+      {
+        "name": "archetype",
+        "type": "text"
+      },
+      {
+        "name": "tendencies",
+        "type": "text"
+      },
+      {
+        "name": "ngu_hanh",
+        "type": "text"
+      },
+      {
+        "name": "yang_yin",
+        "type": "text"
+      },
+      {
+        "name": "season",
+        "type": "text"
+      },
+      {
+        "name": "nhi_hop_partner",
+        "type": "text"
+      },
+      {
+        "name": "nhi_hop_meaning",
+        "type": "text"
+      },
+      {
+        "name": "luc_xung_partner",
+        "type": "text"
+      },
+      {
+        "name": "luc_xung_meaning",
+        "type": "text"
+      },
+      {
+        "name": "luc_hai_partner",
+        "type": "text"
+      },
+      {
+        "name": "luc_hai_meaning",
+        "type": "text"
+      },
+      {
+        "name": "updated_at",
+        "type": "text"
+      }
+    ]
+  },
+  "tuvi_phi_hoa_emit": {
+    "primaryKey": [
+      "source_palace",
+      "target_palace",
+      "mutagen_key"
+    ],
+    "columns": [
+      {
+        "name": "source_palace",
+        "type": "text"
+      },
+      {
+        "name": "target_palace",
+        "type": "text"
+      },
+      {
+        "name": "mutagen_key",
+        "type": "text"
+      },
+      {
+        "name": "meaning",
+        "type": "text"
+      },
+      {
+        "name": "updated_at",
+        "type": "text"
+      },
+      {
+        "name": "phai_authority",
+        "type": "text"
+      },
+      {
+        "name": "viet_source",
+        "type": "text"
+      },
+      {
+        "name": "last_authored_at",
+        "type": "text"
+      },
+      {
+        "name": "authored_by",
+        "type": "text"
+      }
+    ]
+  },
+  "tuvi_phi_hoa_receive": {
+    "primaryKey": [
+      "target_palace",
+      "source_palace",
+      "mutagen_key"
+    ],
+    "columns": [
+      {
+        "name": "target_palace",
+        "type": "text"
+      },
+      {
+        "name": "source_palace",
+        "type": "text"
+      },
+      {
+        "name": "mutagen_key",
+        "type": "text"
+      },
+      {
+        "name": "meaning",
+        "type": "text"
+      },
+      {
+        "name": "updated_at",
+        "type": "text"
+      },
+      {
+        "name": "phai_authority",
+        "type": "text"
+      },
+      {
+        "name": "viet_source",
+        "type": "text"
+      },
+      {
+        "name": "last_authored_at",
+        "type": "text"
+      },
+      {
+        "name": "authored_by",
+        "type": "text"
+      }
+    ]
+  },
+  "tuvi_frames": {
+    "primaryKey": [
+      "key"
+    ],
+    "columns": [
+      {
+        "name": "key",
+        "type": "text"
+      },
+      {
+        "name": "vi_label",
+        "type": "text"
+      },
+      {
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "name": "updated_at",
+        "type": "text"
+      }
+    ]
+  },
+  "tuvi_layer_frames": {
+    "primaryKey": [
+      "frame_key",
+      "layer_key"
+    ],
+    "columns": [
+      {
+        "name": "frame_key",
+        "type": "text"
+      },
+      {
+        "name": "layer_key",
+        "type": "text"
+      },
+      {
+        "name": "vi_label",
+        "type": "text"
+      },
+      {
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "name": "updated_at",
+        "type": "text"
+      }
+    ]
+  },
+  "tuvi_cach_cuc": {
+    "primaryKey": [
+      "name"
+    ],
+    "columns": [
+      {
+        "name": "name",
+        "type": "text"
+      },
+      {
+        "name": "vi_label",
+        "type": "text"
+      },
+      {
+        "name": "category",
+        "type": "text"
+      },
+      {
+        "name": "subcategory",
+        "type": "text"
+      },
+      {
+        "name": "required_stars",
+        "type": "json"
+      },
+      {
+        "name": "brightness_conditions",
+        "type": "json"
+      },
+      {
+        "name": "excluded_stars",
+        "type": "json"
+      },
+      {
+        "name": "position_type",
+        "type": "text"
+      },
+      {
+        "name": "branch_constraints",
+        "type": "json"
+      },
+      {
+        "name": "modifiers",
+        "type": "json"
+      },
+      {
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "name": "light_side",
+        "type": "text"
+      },
+      {
+        "name": "shadow_side",
+        "type": "text"
+      },
+      {
+        "name": "outcome_summary",
+        "type": "text"
+      },
+      {
+        "name": "archetype",
+        "type": "text"
+      },
+      {
+        "name": "citation",
+        "type": "json"
+      },
+      {
+        "name": "phai_authority",
+        "type": "text"
+      },
+      {
+        "name": "viet_source",
+        "type": "text"
+      },
+      {
+        "name": "last_authored_at",
+        "type": "text"
+      },
+      {
+        "name": "authored_by",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "text"
+      },
+      {
+        "name": "updated_at",
+        "type": "text"
+      }
+    ]
+  },
+  "tuvi_can_xuong_interpretations": {
+    "primaryKey": [
+      "total_chi"
+    ],
+    "columns": [
+      {
+        "name": "total_chi",
+        "type": "integer"
+      },
+      {
+        "name": "weight_label_vi",
+        "type": "text"
+      },
+      {
+        "name": "weight_label_zh",
+        "type": "text"
+      },
+      {
+        "name": "liang_decimal",
+        "type": "real"
+      },
+      {
+        "name": "band",
+        "type": "text"
+      },
+      {
+        "name": "band_label_vi",
+        "type": "text"
+      },
+      {
+        "name": "themes",
+        "type": "json"
+      },
+      {
+        "name": "source_summary",
+        "type": "text"
+      },
+      {
+        "name": "traditional_note",
+        "type": "text"
+      },
+      {
+        "name": "traditional_motif",
+        "type": "text"
+      },
+      {
+        "name": "traditional_keywords",
+        "type": "json"
+      },
+      {
+        "name": "citations",
+        "type": "json"
+      },
+      {
+        "name": "source_confidence",
+        "type": "text"
+      },
+      {
+        "name": "observation_text",
+        "type": "text"
+      },
+      {
+        "name": "light_side",
+        "type": "text"
+      },
+      {
+        "name": "shadow_side",
+        "type": "text"
+      },
+      {
+        "name": "observation_hint",
+        "type": "text"
+      },
+      {
+        "name": "safety_note",
+        "type": "text"
+      },
+      {
+        "name": "table_version",
+        "type": "text"
+      },
+      {
+        "name": "content_version",
+        "type": "text"
+      },
+      {
+        "name": "authored_by",
+        "type": "text"
+      },
+      {
+        "name": "approved_by",
+        "type": "text"
+      },
+      {
+        "name": "approved_at",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "text"
+      },
+      {
+        "name": "updated_at",
+        "type": "text"
+      }
+    ]
+  }
+}
