@@ -6,6 +6,7 @@ import { astro } from "iztro";
 import type { IFunctionalAstrolabe } from "iztro/lib/astro/FunctionalAstrolabe";
 import type { IFunctionalPalace } from "iztro/lib/astro/FunctionalPalace";
 import { applyKnownCorrections } from "./iztro-corrections";
+import { addVietStars } from "./viet-stars";
 
 // Năm Tử Vi theo trường phái Việt (cụ Thiên Lương, Vũ Tài Lục) bắt đầu từ Lập Xuân
 // (tiết khí, ~Feb 4-5), KHÔNG phải mồng 1 âm lịch.
@@ -120,7 +121,7 @@ export function computeAstrolabe(input: BirthInput): Astrolabe {
         fixLeap,
         locale,
       );
-  const astrolabe = applyKnownCorrections(raw);
+  const astrolabe = addVietStars(applyKnownCorrections(raw));
   const horoscope = astrolabe.horoscope.bind(astrolabe);
   astrolabe.horoscope = ((...args: Parameters<typeof horoscope>) => {
     applyIztroConfig(opts);
@@ -427,6 +428,8 @@ const HIGH_WEIGHT_ADJECTIVES = new Set<string>([
   "Thiên Khốc", "Thiên Hư",
   // Sang quý / vinh hiển
   "Hoa Cái", "Ân Quang", "Thiên Quý", "Thiên Quan", "Thiên Phúc",
+  // Phái Việt bổ sung (an theo Lộc Tồn — xem viet-stars.ts)
+  "Quốc Ấn", "Đường Phù",
   // Dịch chuyển
   "Thiên Mã",
   // Hình pháp / sát tinh phụ
