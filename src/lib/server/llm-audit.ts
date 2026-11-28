@@ -1,4 +1,4 @@
-import { adminClient } from "@/lib/supabase/admin";
+import { getDB } from "@/lib/db/d1";
 
 export interface AuditEntry {
   userId: string | null;
@@ -17,16 +17,23 @@ export interface AuditEntry {
  */
 export async function logRequest(entry: AuditEntry): Promise<void> {
   try {
-    await adminClient().from("llm_requests").insert({
-      user_id: entry.userId,
-      chart_id: entry.chartId,
-      cache_key: entry.cacheKey,
-      cached: entry.cached,
-      scope: entry.scope,
-      layer: entry.layer,
-      frame: entry.frame,
-      duration_ms: entry.durationMs,
-    });
+    await getDB()
+      .prepare(
+        `insert into llm_requests (id, user_id, chart_id, cache_key, cached, scope, layer, frame, duration_ms)
+         values (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)`,
+      )
+      .bind(
+        crypto.randomUUID(),
+        entry.userId,
+        entry.chartId,
+        entry.cacheKey,
+        entry.cached ? 1 : 0,
+        entry.scope,
+        entry.layer ?? null,
+        entry.frame ?? null,
+        entry.durationMs ?? null,
+      )
+      .run();
   } catch {
     // swallow — audit failure must never block user request
   }

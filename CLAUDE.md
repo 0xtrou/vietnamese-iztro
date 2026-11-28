@@ -13,8 +13,11 @@ Triết lý cốt lõi: tách rigorous calendar math (iztro library) khỏi di�
 - Next.js 14.2.15 App Router + TypeScript
 - iztro 2.5.4 với locale `vi-VN`
 - Tailwind CSS (config có nhưng dùng inline styles + CSS vars chính)
-- localStorage persistence cho charts + journal + prefs
-- **Backend tối thiểu**: 1 API route `/api/interpret` để gọi LLM (OpenAI-compatible). Static narrative compose 100% client-side; chỉ deep-dive mới gọi LLM. Không DB.
+- localStorage persistence cho journal + prefs (charts của user đăng nhập lưu D1)
+- **Hosting**: Cloudflare Workers qua `@opennextjs/cloudflare` (1.15.x — bản cuối hỗ trợ Next 14). Config: `wrangler.jsonc`, `open-next.config.ts`.
+- **DB**: Cloudflare D1 (binding `DB`, truy cập qua `getDB()` ở `src/lib/db/d1.ts`). Schema `migrations/0001_init.sql`; knowledge seed `migrations/0002_knowledge.sql` là GENERATED (`npm run db:seedgen`, xem `scripts/d1-seedgen/`). Không còn Supabase runtime.
+- **Auth**: Better Auth (`src/lib/auth/`) — Google OAuth + magic link (Resend), lưu trên D1.
+- API routes: `/api/interpret` (LLM SSE), `/api/knowledge`, `/api/auth/[...all]` (Better Auth).
 
 ## Architecture
 
@@ -124,18 +127,18 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build    # production build
 npx tsc --noEmit # type check
+npm run db:migrate:local   # apply D1 migrations local (trước npm run dev)
+npm run preview            # build OpenNext + chạy trên workerd local
+npm run deploy             # build + deploy Cloudflare
+npm run db:migrate:remote  # apply D1 migrations production
 ```
 
 ## Env vars
 
-`.env.local` (gitignored):
-```
-LLM_BASE_URL=https://llm.solo.engineer/v1
-LLM_API_KEY=sk-...
-LLM_MODEL=mastermind
-```
+Local: `.dev.vars` (gitignored, mẫu ở `.env.example`). Production: `wrangler secret put <NAME>`.
+`LLM_BASE_URL` + `LLM_MODEL` nằm trong `wrangler.jsonc` vars. Secrets: `LLM_API_KEY`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `GOOGLE_CLIENT_ID/SECRET` (tuỳ chọn), `RESEND_API_KEY` + `EMAIL_FROM`.
 
-Server-side only. Never read trên client. Endpoint là OpenAI-compatible (chat/completions, SSE streaming).
+Server-side only. Never read trên client. LLM endpoint là OpenAI-compatible (chat/completions, SSE streaming).
 
 ## Pending v2 features (theo thứ tự ưu tiên)
 

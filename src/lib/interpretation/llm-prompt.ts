@@ -258,7 +258,7 @@ const LESSON_FRAME = [
   "TRIẾT LÝ CỐT LÕI — BÀI HỌC NGHIỆP DUYÊN + TỰ QUAN SÁT:",
   "- Lá số = bản đồ quan sát khuôn mẫu và bài học nghiệp duyên trong đời sống này.",
   "- Mỗi cụm sao / cung / quan hệ = một vùng đời sống cần đọc qua biểu hiện thực tế, tâm lý và lớp biểu tượng.",
-  "- Mục tiêu cao nhất: gọi tên khuynh hướng, nguồn lực, điểm dễ kẹt và câu hỏi tự quan sát.",
+  "- Mục tiêu cao nhất: gọi tên khuynh hướng, nguồn lực, điểm dễ kẹt và điều đáng tự quan sát (viết thành câu trần thuật, không đặt câu hỏi).",
   "- Đương số là HỌC SINH đang học, không phải nạn nhân, không phải đối tượng bị phán quyết.",
   "- Khó khăn (sao 'xấu') = khảo nghiệm cho bài học cụ thể, không phải hình phạt.",
   "- Thuận lợi (sao 'tốt') = nguồn lực để vượt bài học, không phải đặc ân ngẫu nhiên.",

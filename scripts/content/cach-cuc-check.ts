@@ -1,0 +1,72 @@
+#!/usr/bin/env -S npx tsx
+/**
+ * Kiểm tra logic content/cach_cuc.jsonl trên N lá số iztro sinh tự động.
+ *
+ *   npx tsx scripts/content/cach-cuc-check.ts            # tóm tắt + danh sách dòng chết / quá rộng
+ *   npx tsx scripts/content/cach-cuc-check.ts --json     # toàn bộ tần suất
+ *   npx tsx scripts/content/cach-cuc-check.ts --name "Song Lộc"   # chi tiết 1 dòng
+ *
+ * "Tần suất" = % lá số có ít nhất một cung thành lập cách cục.
+ * Dòng chết (0%) gần như chắc chắn là điều kiện bất khả (vd Kình Đà đồng cung).
+ */
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { astro } from "iztro";
+import { ruleMatchesPalace, KNOWN_POSITION_TYPES, canonicalStarName, type CachCucRule, type AstrolabeLike } from "../../src/lib/cach-cuc-engine";
+
+const args = process.argv.slice(2);
+const rows: (CachCucRule & { vi_label?: string })[] = readFileSync(resolve(__dirname, "../../content/cach_cuc.jsonl"), "utf8")
+  .split("\n").filter(Boolean).map((l) => JSON.parse(l));
+
+const charts: AstrolabeLike[] = [];
+for (let y = 1930; y < 2015; y++) for (const m of [1, 4, 7, 10]) for (const h of [0, 2, 5, 8, 11]) {
+  charts.push(astro.bySolar(`${y}-${m}-${((y * 7 + m) % 27) + 1}`, h, (y + h) % 2 ? "male" : "female", true, "vi-VN") as unknown as AstrolabeLike);
+}
+
+// Tập tên sao iztro thực sự sinh ra (để bắt tên sai chính tả)
+const known = new Set<string>();
+for (const a of charts.slice(0, 400)) for (const p of a.palaces) {
+  for (const s of [...p.majorStars, ...p.minorStars, ...p.adjectiveStars]) known.add(s.name);
+  for (const k of ["changsheng12", "boshi12", "jiangqian12"] as const) if (p[k]) known.add(p[k]!);
+}
+["Thái Tuế", "Thiếu Dương", "Tang Môn", "Thiếu Âm", "Quan Phù", "Tử Phù", "Tuế Phá", "Long Đức", "Bạch Hổ", "Phúc Đức", "Điếu Khách", "Trực Phù",
+ "Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Hóa Kỵ"].forEach((n) => known.add(n));
+
+const freq = new Map<string, { charts: number; palaces: Record<string, number> }>();
+for (const r of rows) freq.set(r.name, { charts: 0, palaces: {} });
+for (const a of charts) {
+  for (const r of rows) {
+    let hit = false;
+    for (const p of a.palaces) if (ruleMatchesPalace(r, a, p.earthlyBranch)) {
+      hit = true;
+      const f = freq.get(r.name)!;
+      f.palaces[p.name] = (f.palaces[p.name] ?? 0) + 1;
+    }
+    if (hit) freq.get(r.name)!.charts++;
+  }
+}
+
+const pct = (n: number) => Math.round((n / charts.length) * 1000) / 10;
+if (args[0] === "--json") {
+  console.log(JSON.stringify(Object.fromEntries([...freq].map(([k, v]) => [k, { pct: pct(v.charts), palaces: v.palaces }])), null, 1));
+  process.exit(0);
+}
+if (args[0] === "--name") {
+  const r = rows.find((x) => x.name === args[1]);
+  console.log(JSON.stringify(r, null, 1), "\n", { pct: pct(freq.get(args[1])?.charts ?? 0), palaces: freq.get(args[1])?.palaces });
+  process.exit(0);
+}
+
+const problems: string[] = [];
+for (const r of rows) {
+  const names = [...(r.required_stars ?? []), ...(r.excluded_stars ?? []), ...Object.keys(r.brightness_conditions ?? {})];
+  const unknown = names.map(canonicalStarName).filter((n) => !known.has(n));
+  if (unknown.length) problems.push(`UNKNOWN_STAR  ${r.name}: ${unknown.join(", ")}`);
+  if (!KNOWN_POSITION_TYPES.has(r.position_type)) problems.push(`BAD_POSITION  ${r.name}: ${r.position_type}`);
+  const p = pct(freq.get(r.name)!.charts);
+  if (p === 0) problems.push(`DEAD          ${r.name} [${r.position_type}] ${JSON.stringify(r.required_stars)} ${JSON.stringify(r.brightness_conditions ?? {})} ${JSON.stringify(r.branch_constraints ?? {})}`);
+  else if (p >= 60) problems.push(`TOO_BROAD ${p}% ${r.name} [${r.position_type}] ${JSON.stringify(r.required_stars)}`);
+}
+console.log(`${rows.length} cách cục × ${charts.length} lá số`);
+console.log(problems.join("\n") || "OK — không có dòng chết / quá rộng / tên lạ");
+process.exit(problems.some((l) => l.startsWith("DEAD") || l.startsWith("UNKNOWN") || l.startsWith("BAD")) ? 1 : 0);

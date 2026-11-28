@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tuvi",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tuvi",
+      "database_id": "c99d7f7f-8583-41aa-a9c3-0f9748dd06fe",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "LLM_BASE_URL": "https://llm.solo.engineer/v1",
+    "LLM_MODEL": "mastermind"
+  }
+}

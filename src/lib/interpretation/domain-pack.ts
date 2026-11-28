@@ -21,13 +21,13 @@ export const DOMAIN_LABELS: Record<OverviewDomain, string> = {
 
 export const DOMAIN_DESCRIPTIONS: Record<OverviewDomain, string> = {
   spiritual:
-    "Vùng nội tâm — Mệnh + Phúc Đức + Tật Ách. Cách bản mệnh tự hiểu mình, giữ sự an ổn và xử lý các áp lực khó nói bên trong.",
+    "Vùng nội tâm: Mệnh, Phúc Đức và Tật Ách. Cách một người tự hiểu mình, giữ sự an ổn và xử lý những áp lực khó nói bên trong.",
   social:
-    "Vùng vận hành trong cộng đồng — Mệnh + Thiên Di + Quan Lộc + Nô Bộc. Cách thế giới ngoài đón nhận, vai trò công cộng, mạng lưới hợp tác và hỗ trợ ngoài gia đình.",
+    "Vùng vận hành trong cộng đồng: Mệnh, Thiên Di, Quan Lộc và Nô Bộc. Cách người ngoài đón nhận, vai trò nơi công cộng, mạng lưới hợp tác và hỗ trợ ngoài gia đình.",
   "career-family":
-    "Vùng cân bằng sự nghiệp ↔ thân mật — tam hợp Bản thể (Mệnh-Tài-Quan) + Phu Thê + Phụ Mẫu + Huynh Đệ + Tử Nữ + Điền Trạch.",
+    "Vùng cân bằng giữa sự nghiệp và đời sống thân mật: tam hợp Bản thể (Mệnh, Tài Bạch, Quan Lộc) cùng Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Nữ và Điền Trạch.",
   legacy:
-    "Vùng truyền thừa — Phụ Mẫu (nhận từ ai) + Tử Nữ (truyền cho ai) + Nô Bộc (đi cùng ai) + Điền Trạch (lãnh địa giữ).",
+    "Vùng truyền thừa: Phụ Mẫu (nhận từ ai), Tử Nữ (truyền lại cho ai), Nô Bộc (đi cùng ai) và Điền Trạch (giữ lại những gì).",
 };
 
 export const DOMAIN_PALACES: Record<OverviewDomain, string[]> = {
@@ -41,6 +41,7 @@ export const DOMAIN_PALACES: Record<OverviewDomain, string[]> = {
     "Tử Nữ",
     "Phụ Mẫu",
     "Huynh Đệ",
+    "Điền Trạch", // CLAUDE.md decision #9 — giữ đồng bộ với overview.ts
   ],
   legacy: ["Phụ Mẫu", "Tử Nữ", "Nô Bộc", "Điền Trạch"],
 };

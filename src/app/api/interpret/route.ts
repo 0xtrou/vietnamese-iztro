@@ -30,7 +30,7 @@ import {
   findMatchingCachCucForOverview,
 } from "@/lib/server/cach-cuc-matcher";
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
-import { createClient } from "@/lib/supabase/server";
+import { getSessionUser } from "@/lib/auth/server";
 import { loadConfig } from "@/lib/server/config";
 import { getCachedText, getCachedTextByParams, saveCachedText, deleteCachedText } from "@/lib/server/llm-cache-db";
 import { checkAndConsumeQuota, releaseInFlight } from "@/lib/server/llm-quota";
@@ -129,8 +129,7 @@ export async function POST(req: NextRequest) {
   const chartId = body.chartId;
 
   // ── 2. Auth + ownership (single 404 — no enumeration via 403/404 split)
-  const supabase = createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getSessionUser(req.headers);
   if (!user) {
     return jsonError(401, "Bạn cần đăng nhập để đọc luận giải chi tiết");
   }

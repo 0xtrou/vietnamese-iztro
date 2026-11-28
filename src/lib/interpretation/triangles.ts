@@ -11,94 +11,94 @@ interface TriangleDef {
 const TRIANGLES: TriangleDef[] = [
   {
     id: "identity",
-    name: "Tam hợp Bản thể (Mệnh - Tài - Quan)",
+    name: "Tam hợp Bản thể (Mệnh – Tài Bạch – Quan Lộc)",
     palaces: ["Mệnh", "Tài Bạch", "Quan Lộc"],
     layers: {
       truyenthong: {
-        title: "Bản thể - Tài lộc - Sự nghiệp",
-        body: "Vòng tam hợp đầu tiên: bạn là ai (Mệnh), bạn kiếm/tiêu thế nào (Tài Bạch), bạn hành động ra sao trong vai trò công cộng (Quan Lộc). Ba cung này tạo nên 'cách bạn xuất hiện trong đời sống vật chất'.",
+        title: "Mệnh, Tài Bạch, Quan Lộc",
+        body: "Đây là tam hợp của chính Mệnh; thêm Thiên Di ở đối cung là thành tam phương tứ chính, bộ cung luôn được đọc trước tiên. Mệnh là con người, Tài Bạch là cách kiếm và tiêu tiền, Quan Lộc là cách làm việc. Sao ở Tài Bạch và Quan Lộc hội chiếu về Mệnh, nên ba cung này cùng cho thấy người này đứng trong đời sống vật chất ra sao.",
       },
       tamly: {
-        title: "Vòng lặp căn tính",
-        body: "Mệnh nói bạn nghĩ mình là ai. Quan Lộc nói bạn hành động ra sao. Tài Bạch nói thế giới phản hồi bạn thế nào. Khi ba cái khớp = an. Khi lệch = cảm giác 'không phải mình'. Trục này là chỗ đầu tiên cần soi khi thấy đời 'không đúng'.",
+        title: "Ba mặt của cùng một người",
+        body: "Mệnh cho thấy người này nghĩ mình là ai. Quan Lộc cho thấy họ làm việc ra sao. Tài Bạch cho thấy đời sống trả lại cho họ những gì. Khi ba cung khớp nhau, công việc và thu nhập có cảm giác là của mình. Khi lệch, có thể kiếm đủ tiền, làm đúng việc mà vẫn thấy không phải mình. Đây là chỗ nên nhìn đầu tiên khi cuộc sống có vẻ ổn mà lòng không yên.",
       },
       tamlinh: {
-        title: "Bộ ba đưa bản thể vào đời sống",
-        body: "Mệnh đặt khí bản thể, Quan Lộc đưa khí ấy thành hành động, Tài Bạch cho thấy đời sống phản hồi ra sao. Khi ba cung lệch nhịp, thường xuất hiện khủng hoảng nghề nghiệp hoặc tiền bạc để buộc đương số chỉnh lại hướng đi.",
+        title: "Đưa con người vào đời sống",
+        body: "Tam hợp này có thể đọc như con đường đưa phần bên trong ra thế giới: Mệnh là điểm xuất phát, Quan Lộc là hành động, Tài Bạch là phản hồi. Khi ba cung lệch nhịp, những lần chững lại trong nghề hay trong tiền bạc có thể đọc như lời nhắc chỉnh hướng. Phản hồi của đời sống không phán xét, chỉ cho biết mình đang đi về đâu.",
       },
     },
     questions: [
-      "Mệnh - Quan - Tài của bạn có khớp không, hay có một phần đang lệch nhịp với hai cái còn lại?",
-      "Khi nghề và tiền cùng đến nhưng bạn vẫn không cảm thấy 'là mình' — bạn nghĩ Mệnh đang nói gì?",
+      "Con người, công việc và chuyện tiền bạc của bạn đang khớp nhau, hay có một phần đang lệch khỏi hai phần kia?",
+      "Khi công việc và thu nhập đều ổn mà bạn vẫn thấy không phải mình, phần nào trong bạn đang chưa được sống?",
     ],
   },
   {
     id: "lineage",
-    name: "Tam hợp Truyền thừa (Phụ Mẫu - Nô Bộc - Tử Nữ)",
+    name: "Tam hợp Truyền thừa (Phụ Mẫu – Nô Bộc – Tử Nữ)",
     palaces: ["Phụ Mẫu", "Nô Bộc", "Tử Nữ"],
     layers: {
       truyenthong: {
-        title: "Cha mẹ - Bạn bè - Con cái",
-        body: "Vòng tam hợp này trải dài qua các thế hệ và các vòng quan hệ: bạn học từ ai (Phụ Mẫu), bạn đi cùng ai (Nô Bộc), bạn nuôi ai (Tử Nữ). Đây là chuỗi truyền thừa.",
+        title: "Phụ Mẫu, Nô Bộc, Tử Nữ",
+        body: "Tam hợp này nối ba vòng người qua các thế hệ: người đi trước dạy dỗ, đỡ đầu (Phụ Mẫu), người đi cùng (Nô Bộc), và người đi sau mà mình nuôi dạy (Tử Nữ). Ba cung hội chiếu nhau, nên cách một người được dạy dỗ thường ảnh hưởng đến cách họ chọn bạn và cách họ dìu dắt lại người nhỏ hơn.",
       },
       tamly: {
-        title: "Khuôn mẫu được nhận, dùng, trao",
-        body: "Cách cha mẹ đối xử với bạn → trở thành mẫu mực vô thức cách bạn đối xử với bạn bè → và cách bạn nuôi con (sinh học hoặc tinh thần). Vòng này có thể truyền tổn thương hoặc truyền chữa lành. Bạn ở giữa — quyết định gì đi qua, gì dừng lại.",
+        title: "Nhận, dùng, rồi trao",
+        body: "Cách cha mẹ đối xử với một người dễ thành khuôn mẫu ngầm cho cách họ đối xử với bạn bè, đồng nghiệp, rồi cho cách họ nuôi con hay dìu dắt người trẻ. Vòng này truyền được cả vết thương lẫn sự chữa lành. Người đứng ở giữa có thể nhận ra điều gì đang đi qua mình, và điều gì có thể dừng lại ở mình.",
       },
       tamlinh: {
         title: "Dòng khuôn mẫu qua các thế hệ",
-        body: "Những gì cha mẹ chưa xử lý có thể thành khuôn mẫu đương số tiếp nhận. Phần cần đọc là điều gì nên được giữ, điều gì nên dừng lại trước khi truyền sang thế hệ sau.",
+        body: "Những điều cha mẹ chưa gỡ được có thể đọc như phần di sản người này nhận lại. Vòng Phụ Mẫu – Nô Bộc – Tử Nữ gợi một câu chuyện dài hơn một đời người: điều gì nên giữ, điều gì nên đặt xuống trước khi trao cho người sau. Đặt xuống được một nếp cũ cũng là một cách trao lại.",
       },
     },
     questions: [
-      "Một khuôn mẫu từ cha mẹ → bạn → con cái (hoặc người bạn cố vấn) — nó đang nâng đỡ hay đang lặp lại điều cần dừng?",
-      "Bạn của bạn hôm nay có giống cha mẹ bạn ngày nhỏ không? Bạn đang lặp lại quan hệ cũ hay đang sửa nó?",
+      "Có khuôn mẫu nào đi từ cha mẹ qua bạn rồi đến con cái (hoặc người bạn dìu dắt) không? Nó đang nâng đỡ, hay đang lặp lại điều bạn muốn dừng?",
+      "Những người bạn thân hôm nay có điểm nào giống cha mẹ bạn hồi bạn còn nhỏ? Bạn đang lặp lại quan hệ cũ hay đang sửa nó?",
     ],
   },
   {
     id: "movement",
-    name: "Tam hợp Trường Nghiệp (Phúc Đức - Thiên Di - Phu Thê)",
+    name: "Tam hợp Gặp gỡ (Phúc Đức – Thiên Di – Phu Thê)",
     palaces: ["Phúc Đức", "Thiên Di", "Phu Thê"],
     layers: {
       truyenthong: {
-        title: "Phước - Đi xa - Hôn nhân",
-        body: "Phước báu (Phúc Đức) ảnh hưởng cách bạn di chuyển (Thiên Di) và cách bạn yêu (Phu Thê). Đi đúng nơi gặp đúng người. Người đời gọi đó là 'duyên', cấu trúc gọi là tam hợp.",
+        title: "Phúc Đức, Thiên Di, Phu Thê",
+        body: "Tam hợp này nối đời sống tinh thần (Phúc Đức), việc ra ngoài, đi xa (Thiên Di) và bạn đời (Phu Thê). Ba cung hội chiếu nhau: sự an lòng bên trong ảnh hưởng đến cách người này bước ra thế giới, và cả kiểu người họ gặp, họ gắn bó. Dân gian gọi chuyện đi đúng nơi, gặp đúng người là duyên; trong lá số, cái duyên ấy được đọc qua vòng tam hợp này.",
       },
       tamly: {
         title: "Trạng thái bên trong khi gặp người",
-        body: "Phúc Đức cho thấy nền an ổn, Thiên Di là cách mở ra với môi trường mới, Phu Thê là kiểu thân mật được thu hút. Khi nền an ổn yếu, di chuyển dễ thành chạy trốn, thân mật dễ thành bám víu.",
+        body: "Phúc Đức cho thấy nền an ổn, Thiên Di cho thấy cách mở lòng với môi trường mới, Phu Thê cho thấy kiểu thân mật người này bị cuốn hút. Khi lòng đủ yên, đi xa là khám phá và gắn bó là lựa chọn. Khi nền an ổn yếu, đi xa dễ thành chạy trốn, còn thân mật dễ thành bám víu.",
       },
       tamlinh: {
-        title: "Cách đương số bước vào các mối duyên",
-        body: "Tam hợp này đọc trạng thái bên trong trước khi gặp người và đi xa. Người đến thường phản chiếu nhịp sống, nhu cầu tình cảm và mức an ổn của đương số ở thời điểm đó.",
+        title: "Bước vào các mối duyên",
+        body: "Tam hợp này có thể đọc như tấm gương của trạng thái bên trong trước mỗi cuộc gặp. Người đến trong đời thường phản chiếu nhịp sống, nhu cầu tình cảm và độ bình yên của người này ở chính thời điểm ấy. Cuộc gặp nào cũng mang dấu của lúc mình đang là ai.",
       },
     },
     questions: [
-      "Người bạn đời gần nhất xuất hiện khi bạn đang ở trạng thái nào — đủ, hay thiếu?",
-      "Có chuyến đi nào dẫn bạn đến một mối duyên sâu? Trước chuyến đi đó, trạng thái bên trong của bạn là gì?",
+      "Người bạn đời gần đây nhất bước vào đời bạn lúc bạn đang thấy đủ, hay đang thấy thiếu?",
+      "Có chuyến đi nào đưa bạn đến một mối quan hệ sâu? Trước chuyến đi ấy, trong lòng bạn đang thế nào?",
     ],
   },
   {
     id: "manifestation",
-    name: "Tam hợp Kiến tạo (Điền Trạch - Tật Ách - Huynh Đệ)",
+    name: "Tam hợp Nền sống (Điền Trạch – Tật Ách – Huynh Đệ)",
     palaces: ["Điền Trạch", "Tật Ách", "Huynh Đệ"],
     layers: {
       truyenthong: {
-        title: "Đất - Sức khỏe - Anh em",
-        body: "Vòng tam hợp này gắn không gian sống (Điền Trạch), cơ thể (Tật Ách), và quan hệ máu mủ (Huynh Đệ). Sức khỏe phụ thuộc vào không gian và mạng lưới gần. Đó không chỉ là môi trường vật lý mà cả 'môi trường người'.",
+        title: "Điền Trạch, Tật Ách, Huynh Đệ",
+        body: "Tam hợp này nối không gian sống (Điền Trạch), cơ thể (Tật Ách) và anh chị em, người ngang hàng thân thiết (Huynh Đệ). Ba cung hội chiếu nhau cho thấy sức khoẻ không tách khỏi nơi ở và những người gần nhất. Môi trường ở đây gồm cả căn nhà lẫn những con người sống quanh mình.",
       },
       tamly: {
-        title: "Vô thức - Tấm gương - Vật chất hóa",
-        body: "Tật Ách là vô thức của bạn. Huynh Đệ là tấm gương phản chiếu vô thức đó qua người khác. Điền Trạch là kết quả vật chất hóa từ vô thức. Vòng này: nội tâm bạn → người xung quanh phản chiếu → kết tinh thành không gian.",
+        title: "Bên trong, người gần và chỗ ở",
+        body: "Tật Ách cho thấy cách cơ thể và phần vô thức chịu áp lực. Huynh Đệ là những người gần, thường phản chiếu lại chính những phản ứng ấy: điều mình khó chịu ở anh chị em hay bạn thân nhiều khi là điều mình chưa nhìn ra ở mình. Điền Trạch là nơi tất cả hiện ra thành nếp nhà, thành độ gọn hay bừa của chỗ ở. Vòng này đi từ bên trong, qua người gần, rồi đọng lại trong không gian sống.",
       },
       tamlinh: {
-        title: "Không gian sống, cơ thể và quan hệ gần",
-        body: "Tật Ách cho thấy phản ứng thân tâm; Huynh Đệ cho thấy người gần phản chiếu điều đó; Điền Trạch là không gian sống kết tinh từ nhịp sống bên trong.",
+        title: "Không gian sống, cơ thể và người gần",
+        body: "Tam hợp này có thể đọc như ba lớp của một nền sống. Tật Ách là phản ứng của thân và tâm, Huynh Đệ là những người gần soi lại điều ấy, Điền Trạch là không gian dần thành hình theo nhịp bên trong. Chạm vào một lớp là chạm cả hai lớp kia.",
       },
     },
     questions: [
-      "Không gian sống của bạn có phản chiếu trạng thái nội tâm không, hay đang lệch nhịp?",
-      "Một người 'tấm gương' đã đến đời bạn để buộc bạn nhìn thấy điều gì trong vô thức?",
+      "Không gian sống của bạn đang phản chiếu trạng thái bên trong, hay đang lệch hẳn khỏi nó?",
+      "Có người thân nào khiến bạn nhìn ra điều mình chưa muốn thấy ở chính mình?",
     ],
   },
 ];

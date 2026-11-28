@@ -1,4 +1,5 @@
 import { detectClusters } from "./clusters";
+import { buildChartStars } from "./chart-stars";
 import { detectAxis } from "./axes";
 import { detectTriangle } from "./triangles";
 import { detectSpecialPatterns, detectPhiHoaHoiTu } from "./special-patterns";
@@ -37,13 +38,7 @@ export function compose(input: ComposerInput): NarrativeSet | null {
   const ctx = getPalaceContext(input);
   if (!ctx) return null;
 
-  const allStars = [
-    ...ctx.majorStars.map((s) => s.name),
-    ...ctx.minorStars.map((s) => s.name),
-    ...ctx.adjectiveStars.map((s) => s.name),
-  ];
-
-  const detectedClusters = detectClusters(allStars);
+  const detectedClusters = detectClusters(buildChartStars(input.astrolabe), ctx.branch);
   const axisContext = detectAxis(ctx.name);
   const triangleContext = detectTriangle(ctx.name);
   const specialPatterns = detectSpecialPatterns(input.astrolabe, ctx.branch);

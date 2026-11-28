@@ -1,5 +1,7 @@
 import type { Astrolabe } from "../iztro-service";
+import { resolveTrietTuanPairs } from "../iztro-service";
 import type { Layer, NarrativeBlock, SpecialPatternMatch } from "./types";
+import { buildChartStars, starsAt } from "./chart-stars";
 
 interface PatternBundle {
   id: string;
@@ -11,20 +13,20 @@ interface PatternBundle {
 const PATTERNS: Record<string, PatternBundle> = {
   laVong: {
     id: "la-vong",
-    name: "Trục La Võng (Thìn - Tuất)",
+    name: "Trục La Võng (Thìn – Tuất)",
     scope: "axis",
     layers: {
       truyenthong: {
-        title: "Lưới Trời - Lưới Đất",
-        body: "Mệnh hoặc các cung quan trọng (Quan, Tài, Tật, Phụ) đặt trên trục Thìn - Tuất tạo ra một bối cảnh có nhiều ràng buộc khó cởi. Cuộc sống có những giai đoạn 'lưới giăng' — không phá được bằng sức.",
+        title: "Thiên La, Địa Võng",
+        body: "Thìn là Thiên La, Tuất là Địa Võng. Cung đặt tại một trong hai chi này nằm trên trục La Võng, cổ thư luận là vùng dễ vướng ràng buộc, trách nhiệm cũ, những việc không gỡ nhanh được. Lĩnh vực của cung ấy hay có những quãng như lưới giăng: càng dùng sức đẩy càng chậm, kiên nhẫn gỡ từng mối thì dễ thông hơn.",
       },
       tamly: {
-        title: "Cảm giác bị giam trong cấu trúc",
-        body: "Vô thức cảm thấy có những sợi dây vô hình trói buộc — gia đình, hoàn cảnh, niềm tin được truyền lại. Càng vùng vẫy, lưới càng siết. Bài học: ngừng dùng sức bản ngã chống trả.",
+        title: "Cảm giác bị cấu trúc giữ lại",
+        body: "Trong lĩnh vực của cung này, người ta dễ thấy như có những sợi dây vô hình: nghĩa vụ gia đình, hoàn cảnh, niềm tin được truyền lại. Phản ứng tự nhiên là vùng ra, nhưng càng vùng càng thấy chặt. Điều thường giúp được là gọi đúng tên từng ràng buộc, phân biệt cái nào thật sự phải giữ, cái nào chỉ còn là thói quen.",
       },
       tamlinh: {
         title: "Vùng ràng buộc khó gỡ",
-        body: "Trục La Võng gợi những tình huống càng cố dùng sức càng dễ rối. Cách đọc nên nhấn vào việc nhận diện đúng ràng buộc, giảm phản ứng đối kháng và chọn lối đi thực tế hơn.",
+        body: "Trục La Võng có thể đọc như một bài học về sức lực. Có những nút thắt không mở bằng lực, chỉ mở khi đủ chậm để thấy nó được thắt thế nào. Người Chứng Kiến nơi đây có dịp quan sát cái tôi muốn vùng thoát, và phần lặng hơn biết chờ. Lưới chỉ chặt với người đang giằng co.",
       },
     },
   },
@@ -34,16 +36,16 @@ const PATTERNS: Record<string, PatternBundle> = {
     scope: "chart",
     layers: {
       truyenthong: {
-        title: "Bộ thiêng quy về sự thật",
-        body: "Long Trì + Phượng Các + Bạch Hổ + Hoa Cái cùng tam hợp/đối với cung có Thái Tuế. Lá số mang một sự sạch, không dễ bị ô nhiễm bởi môi trường tạp.",
+        title: "Long Phượng Hổ Cái quanh Thái Tuế",
+        body: "Long Trì, Phượng Các, Bạch Hổ, Hoa Cái hợp thành bộ Tứ Linh. Ở đây ít nhất ba sao của bộ này đứng ở tam hợp hoặc đối cung của Thái Tuế, và Thái Tuế lại nằm trong tam hợp của cung đang xem. Cách này thường được đọc là thanh: người có nó giữ được nếp riêng, ít bị môi trường tạp kéo theo.",
       },
       tamly: {
-        title: "Bộ lọc tự động",
-        body: "Bên trong có một cảm biến phân biệt khí chất — người này tự nhiên rút khỏi các môi trường nhiễu loạn, không cần lý luận. Phẩm cách giữ vững dù áp lực bên ngoài.",
+        title: "Bộ lọc tự nhiên",
+        body: "Người có cách này thường nhạy với những gì lệch chuẩn: một lời hứa suông, một môi trường thiếu ngay thẳng. Họ hay tự rút khỏi chỗ ồn ào, nhiều thị phi mà không cần lý lẽ dài. Mặt sáng là giữ được phẩm cách trước áp lực. Mặt khuất là dễ khắt khe, khó chấp nhận người chưa trọn vẹn, đôi khi rút lui trước cả khi kịp tìm hiểu.",
       },
       tamlinh: {
         title: "Phẩm cách được rèn lâu",
-        body: "Cách cục này gợi người nhạy với điều lệch chuẩn, khó tự lừa dối mình và có xu hướng giữ trục riêng giữa áp lực bên ngoài.",
+        body: "Cách cục này có thể đọc như dấu hiệu của một nếp sống được mài giũa qua thời gian: khó tự lừa mình, dễ nhận ra khi mình đi lệch. Giữa áp lực bên ngoài, người này có xu hướng giữ một trục riêng. Sự trong sạch ấy là chỗ dựa, khi nó không biến thành bức tường ngăn mình với người khác.",
       },
     },
   },
@@ -53,16 +55,16 @@ const PATTERNS: Record<string, PatternBundle> = {
     scope: "chart",
     layers: {
       truyenthong: {
-        title: "Bộ khung quân vương toàn diện",
-        body: "Tử Vi + Thiên Phủ + Vũ Khúc + Thiên Tướng + Liêm Trinh trên một vòng tam hợp. Đây là bộ cách của những người có cấu trúc lãnh đạo bẩm sinh — chủ quyền (Tử), kho tàng (Phủ), thực thi (Vũ), nguyên tắc (Tướng), động cơ (Liêm).",
+        title: "Tử Phủ Vũ Tướng Liêm hội Mệnh",
+        body: "Ít nhất bốn trong năm sao Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng, Liêm Trinh có mặt trong tam phương tứ chính của Mệnh. Đây là nhóm sao thiên về tổ chức và gánh vác: Tử Vi làm chủ, Thiên Phủ giữ kho, Vũ Khúc thực thi, Thiên Tướng giữ nguyên tắc, Liêm Trinh tạo động lực. Cổ thư luận nhóm này hợp với vai trò quản lý, đứng mũi chịu sào.",
       },
       tamly: {
-        title: "Cấu trúc tự chủ mạnh",
-        body: "Đương số khó bị hoàn cảnh kéo lệch, có năng lực định vị, chứa việc, thực thi và giữ nguyên tắc. Mặt khuất là dễ tự đủ quá mức, khó nhận hỗ trợ.",
+        title: "Sức tự chủ mạnh",
+        body: "Người có cách này khó bị hoàn cảnh kéo lệch. Họ biết mình đứng ở đâu, ôm được nhiều việc, làm đến nơi đến chốn và giữ nguyên tắc. Mặt khuất là dễ tự lo hết mọi thứ, khó mở lời nhờ giúp, và đôi khi coi việc nhận hỗ trợ là yếu.",
       },
       tamlinh: {
-        title: "Khí tự chủ rõ",
-        body: "Cách cục này cho thấy khí tự chủ và năng lực gánh việc lớn. Điểm cần học là biết làm chủ mà không cô lập mình trên đỉnh.",
+        title: "Gánh vác mà không đứng một mình",
+        body: "Cách cục này có thể đọc như một sức gánh vác lớn. Bài học đi kèm là làm chủ mà không tự cô lập mình trên chỗ cao. Người đứng mũi chịu sào vẫn cần có người đứng bên cạnh.",
       },
     },
   },
@@ -72,16 +74,16 @@ const PATTERNS: Record<string, PatternBundle> = {
     scope: "chart",
     layers: {
       truyenthong: {
-        title: "Bộ ba xung Mệnh",
-        body: "Thất Sát + Phá Quân + Tham Lang trên một vòng tam hợp xung Mệnh. Đời sống có tính biến động cao — không đứng yên lâu, lột xác nhiều lần.",
+        title: "Sát Phá Tham hội Mệnh",
+        body: "Thất Sát, Phá Quân, Tham Lang luôn đứng trên cùng một vòng tam hợp. Khi bộ ba này có mặt trong tam phương tứ chính của Mệnh, cổ thư luận là cách biến động: đời sống ít đứng yên lâu, hay đổi hướng, làm lại nhiều lần. Lực mạnh của cách này là dám mở đường; chỗ dễ hụt là sự bền bỉ.",
       },
       tamly: {
-        title: "Động cơ liên tục tái sinh",
-        body: "Bản năng từ chối sự ổn định lâu dài. Dùng khủng hoảng như công cụ tái tạo. Phải cẩn thận: đừng nhầm 'phá hoại' với 'tái sinh' — không phải biến động nào cũng có ý nghĩa.",
+        title: "Đổi mới liên tục",
+        body: "Người có cách này thường khó chịu với sự ổn định kéo dài. Họ hay coi khủng hoảng là dịp làm lại, và thật sự lớn lên qua mỗi lần đổi hướng. Mặt khuất là dễ nhầm phá bỏ với đổi mới: không phải biến động nào cũng có ý nghĩa, có khi đó chỉ là chạy khỏi sự nhàm chán.",
       },
       tamlinh: {
         title: "Chu kỳ kết thúc và làm lại",
-        body: "Cách cục này gợi một đời sống nhiều lần đổi pha: kết thúc, tái cấu trúc, rồi bắt đầu lại. Điều cần giữ là một trục ổn định bên trong để không biến mọi khủng hoảng thành lý do phá bỏ.",
+        body: "Cách cục này có thể đọc như một đời sống nhiều lần đổi mùa: kết thúc, sắp xếp lại, rồi bắt đầu. Điều giữ cho chu kỳ ấy có nghĩa là một trục yên ở bên trong, để không biến mọi khủng hoảng thành lý do đập bỏ. Thay áo nhiều lần mà người mặc vẫn là một.",
       },
     },
   },
@@ -91,16 +93,16 @@ const PATTERNS: Record<string, PatternBundle> = {
     scope: "palace",
     layers: {
       truyenthong: {
-        title: "Phanh ở bản thể",
-        body: "Triệt đóng tại Mệnh thường tạo cảm giác 'phát muộn' — đầu đời gập ghềnh, định hướng không rõ. Sau giai đoạn 'phanh' đó là chuyển hướng quyết định.",
+        title: "Triệt tại Mệnh",
+        body: "Triệt án ngữ Mệnh. Cổ thư luận Triệt tác động mạnh ở nửa đầu đời: thời trẻ dễ gập ghềnh, hướng đi chưa rõ, việc khởi sự hay bị ngắt quãng. Chính những quãng chững ấy cũng là lúc người này dần định ra hướng riêng của mình.",
       },
       tamly: {
-        title: "Cơ chế tạm dừng tự thân",
-        body: "Mỗi khi cái tôi sắp nhập quá sâu vào một vai diễn, có cơ chế cắt đột ngột. Đôi khi gây hoang mang ('tôi là ai?'), nhưng thực ra là lời mời lùi lại quan sát.",
+        title: "Một cơ chế tự ngắt",
+        body: "Mỗi khi người này sắp nhập vai quá sâu vào một hình ảnh về mình, thường có điều gì đó cắt ngang. Những lúc ấy dễ hoang mang, không rõ mình là ai. Nhưng cũng chính những lần ngắt ấy cho họ cơ hội lùi lại nhìn, thay vì đồng nhất hẳn với một vai.",
       },
       tamlinh: {
         title: "Khoảng lùi trong cách tự nhận diện",
-        body: "Triệt ở Mệnh thường tạo cảm giác ngắt nhịp trong việc xác định mình là ai. Nếu dùng đúng, đó là khả năng lùi lại trước khi đồng nhất quá sâu với một vai diễn.",
+        body: "Triệt tại Mệnh có thể đọc như những lần ngắt nhịp trong câu hỏi mình là ai. Nếu dùng đúng, đó là khả năng lùi lại trước khi bám quá chặt vào một vai diễn. Khoảng trống sau mỗi lần ngắt không phải mất mát, mà là chỗ để nhìn rõ hơn.",
       },
     },
   },
@@ -110,16 +112,16 @@ const PATTERNS: Record<string, PatternBundle> = {
     scope: "palace",
     layers: {
       truyenthong: {
-        title: "Phanh ở vô thức",
-        body: "Triệt tại Tật Ách thường biểu hiện qua cơ thể: đột ngột bị bệnh, đột ngột khỏi. Hệ thần kinh có những lần 'tái lập nhịp' bất ngờ. Không nên đọc là hỏng; đây là dấu hiệu cơ thể và vô thức đang tự điều chỉnh nhịp.",
+        title: "Triệt tại Tật Ách",
+        body: "Triệt án ngữ Tật Ách. Cách đọc truyền thống cho rằng chuyện sức khoẻ ở đây hay đến và đi đột ngột: mệt bất ngờ rồi cũng hồi lại nhanh, nhịp ăn ngủ có những lần tự lập lại. Đó không phải dấu hiệu hỏng hóc, mà giống cơ thể tự ngắt để điều chỉnh.",
       },
       tamly: {
-        title: "Cắt đứt vòng xoáy nội tâm",
-        body: "Khi Kỵ + Đà + Hình định nuốt chửng tâm trí, Triệt hãm lại rất nhanh. Người này có khả năng 'thoát ra giữa cơn bão' nội tâm theo cách người khác không có. Đây là một cơ chế bảo hộ đáng quý, nếu đương số biết nhận ra và dùng đúng.",
+        title: "Cắt ngang vòng xoáy bên trong",
+        body: "Khi lo âu hay những suy nghĩ nặng nề bắt đầu cuốn đi, người có Triệt ở Tật Ách thường dừng lại được khá nhanh, như thoát ra giữa cơn bão. Đây là một cơ chế tự bảo vệ có ích khi được nhận ra. Mặt khuất là đôi khi dừng quá sớm, cắt ngang cảm xúc trước khi kịp hiểu nó.",
       },
       tamlinh: {
-        title: "Cơ chế phòng vệ ở cửa ngõ vô thức",
-        body: "Triệt tại Tật Ách giống một bộ phanh khẩn cấp ở cửa ngõ vô thức. Khi sự kiện quá nhiễu, Triệt giúp bạn tách khỏi cơn cuốn và quay lại vị trí quan sát. Lùi lại tự nhiên, không cần cố.",
+        title: "Chiếc phanh ở cửa ngõ vô thức",
+        body: "Triệt tại Tật Ách có thể đọc như một chiếc phanh ở cửa ngõ vô thức. Khi sự việc quá nhiễu, nó giúp tách khỏi cơn cuốn và trở về chỗ đứng của người quan sát. Sự lùi lại ấy đến tự nhiên, không cần gắng sức.",
       },
     },
   },
@@ -129,16 +131,16 @@ const PATTERNS: Record<string, PatternBundle> = {
     scope: "palace",
     layers: {
       truyenthong: {
-        title: "Cung điểm nóng",
-        body: "Cung này nhận nhiều Tứ Hóa (Lộc/Quyền/Khoa/Kỵ) cùng một thời điểm — là điểm nóng của giai đoạn. Lĩnh vực này là nơi hành động, không phải nơi để yên.",
+        title: "Cung hội tụ Tứ Hóa",
+        body: "Cung này nhận từ hai Hóa trở lên trong cùng giai đoạn đang xem: Lộc, Quyền, Khoa hay Kỵ cùng đổ về một chỗ. Đó là điểm nóng của giai đoạn. Lĩnh vực của cung này là nơi nhiều việc diễn ra, khó đứng ngoài.",
       },
       tamly: {
         title: "Tâm điểm chú ý của giai đoạn",
-        body: "Lực chú ý dồn vào lĩnh vực này. Có thể là cơ hội, có thể là khủng hoảng, có thể cả hai. Không né được — chỉ chọn cách đi vào.",
+        body: "Sự chú ý của người này dồn nhiều vào lĩnh vực của cung trong giai đoạn ấy. Nó có thể là cơ hội, là áp lực, hoặc cả hai cùng lúc. Khó mà lờ nó đi; điều còn chọn được là bước vào bằng cách nào.",
       },
       tamlinh: {
         title: "Điểm tập trung của giai đoạn",
-        body: "Nhiều Tứ Hóa nhập cùng một cung cho thấy lĩnh vực đó đang được kích hoạt mạnh. Cần đọc rõ từng Hóa để phân biệt đâu là cơ hội, áp lực, nhu cầu thể hiện hay vướng mắc.",
+        body: "Nhiều Hóa cùng nhập một cung có thể đọc như một lời gọi chú tâm. Mỗi Hóa mang một sắc riêng: Lộc là dòng chảy, Quyền là muốn nắm, Khoa là được nhìn thấy, Kỵ là chỗ vướng. Đọc riêng từng Hóa giúp thấy đâu là cơ hội, đâu là sức ép, đâu là điều đang chờ được buông.",
       },
     },
   },
@@ -147,16 +149,9 @@ const PATTERNS: Record<string, PatternBundle> = {
 export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string): SpecialPatternMatch[] {
   const result: SpecialPatternMatch[] = [];
 
-  // Helper: stars in a palace (combined major + minor + adjective)
-  const allStarsAt = (branch: string): string[] => {
-    const p = astrolabe.palaces.find((x) => x.earthlyBranch === branch);
-    if (!p) return [];
-    return [
-      ...p.majorStars.map((s) => s.name),
-      ...p.minorStars.map((s) => s.name),
-      ...p.adjectiveStars.map((s) => s.name),
-    ];
-  };
+  // Helper: sao trong một cung, đã chuẩn hoá tên (Phượng Các, Thái Tuế, Bạch Hổ, Triệt cặp 2 cung…)
+  const chart = buildChartStars(astrolabe);
+  const allStarsAt = (branch: string): string[] => [...starsAt(chart, branch)];
 
   const palace = astrolabe.palaces.find((p) => p.earthlyBranch === palaceBranch);
   if (!palace) return result;
@@ -165,17 +160,23 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
   if (palaceBranch === "Thìn" || palaceBranch === "Tuất") {
     result.push({
       ...PATTERNS.laVong,
-      evidence: `Cung ${palace.name} đặt tại ${palaceBranch} — trên trục Thìn-Tuất (Thiên La - Địa Võng).`,
+      evidence: `Cung ${palace.name} tại ${palaceBranch} (${palaceBranch === "Thìn" ? "Thiên La" : "Địa Võng"}), thuộc trục La Võng Thìn – Tuất.`,
     });
   }
 
   // ---- Pattern: Triệt ở cung này ----
+  // Phái Việt: Triệt án ngữ CẶP 2 cung kề nhau (iztro: Triệt Lộ + Không Vong).
+  // Cung đang xem thuộc một trong hai cung đó là có Triệt.
   const starsHere = allStarsAt(palaceBranch);
-  if (starsHere.includes("Triệt Lộ") || starsHere.includes("Triệt")) {
+  const trietPair = resolveTrietTuanPairs(astrolabe).triet;
+  const hasTriet = trietPair
+    ? trietPair.branches.includes(palaceBranch)
+    : starsHere.includes("Triệt Lộ") || starsHere.includes("Triệt");
+  if (hasTriet) {
     if (palace.name === "Mệnh") {
-      result.push({ ...PATTERNS.trietOMenh, evidence: "Triệt đóng tại cung Mệnh." });
+      result.push({ ...PATTERNS.trietOMenh, evidence: "Triệt án ngữ cung Mệnh." });
     } else if (palace.name === "Tật Ách") {
-      result.push({ ...PATTERNS.trietOTat, evidence: "Triệt đóng tại cung Tật Ách." });
+      result.push({ ...PATTERNS.trietOTat, evidence: "Triệt án ngữ cung Tật Ách." });
     }
   }
 
@@ -198,7 +199,7 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
     if (found.length >= 4) {
       result.push({
         ...PATTERNS.tuPhuVuTuongLiem,
-        evidence: `Mệnh hội tụ ${found.length}/5 sao Tử Phủ Vũ Tướng Liêm: ${found.join(", ")}.`,
+        evidence: `Tam phương tứ chính của Mệnh có ${found.length}/5 sao bộ Tử Phủ Vũ Tướng Liêm: ${found.join(", ")}.`,
       });
     }
 
@@ -207,7 +208,7 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
     if (spt.length >= 2) {
       result.push({
         ...PATTERNS.satPhaThamTrieuMenh,
-        evidence: `Mệnh có ${spt.length}/3 sao Sát Phá Tham trên vòng tam hợp/đối: ${spt.join(", ")}.`,
+        evidence: `Tam phương tứ chính của Mệnh có ${spt.length}/3 sao Sát Phá Tham: ${spt.join(", ")}.`,
       });
     }
   }
@@ -216,7 +217,7 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
   // Need to check across the WHOLE chart not just this palace
   let thaiTueBranch: string | null = null;
   for (const p of astrolabe.palaces) {
-    if (p.adjectiveStars.some((s: { name: string }) => s.name === "Thái Tuế")) {
+    if (starsAt(chart, p.earthlyBranch).has("Thái Tuế")) {
       thaiTueBranch = p.earthlyBranch;
       break;
     }
@@ -236,7 +237,7 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
     if (tlFound.length >= 3 && triBranches.includes(thaiTueBranch)) {
       result.push({
         ...PATTERNS.tuLinhChauThaiTue,
-        evidence: `Tứ Linh (${tlFound.join(", ")}) tam hợp/đối Thái Tuế tại ${thaiTueBranch}, vòng có liên quan đến cung này.`,
+        evidence: `Tứ Linh (${tlFound.join(", ")}) đứng ở tam hợp hoặc đối cung của Thái Tuế tại ${thaiTueBranch}; Thái Tuế nằm trong tam hợp của cung này.`,
       });
     }
   }
@@ -250,7 +251,7 @@ export function detectPhiHoaHoiTu(palaceBranch: string, phiHoaCount: number): Sp
   if (phiHoaCount >= 2) {
     return {
       ...PATTERNS.phiHoaHoiTu,
-      evidence: `Cung này nhận ${phiHoaCount} hóa cùng giai đoạn — điểm hội tụ.`,
+      evidence: `Cung này nhận ${phiHoaCount} Hóa trong cùng giai đoạn.`,
     };
   }
   return null;

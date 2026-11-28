@@ -1,4 +1,4 @@
-import { adminClient } from "@/lib/supabase/admin";
+import { getDB, parseJson } from "@/lib/db/d1";
 
 export interface AppConfig {
   rate_limits: { hourly: number; daily: number };
@@ -23,8 +23,8 @@ let cached: CacheEntry | null = null;
 const TTL_MS = 60_000; // 60s — admin edits picked up within a minute
 
 /**
- * Load runtime config from app_config table. Cached 60s in-memory.
- * Defaults applied for missing keys (so partial edits in dashboard are safe).
+ * Load runtime config from app_config table. Cached 60s in-memory (per isolate).
+ * Defaults applied for missing keys (so partial edits are safe).
  */
 export async function loadConfig(): Promise<AppConfig> {
   const now = Date.now();
@@ -33,8 +33,10 @@ export async function loadConfig(): Promise<AppConfig> {
   }
 
   try {
-    const { data } = await adminClient().from("app_config").select("key, value");
-    const map = new Map<string, unknown>(data?.map((r) => [r.key, r.value]) ?? []);
+    const { results } = await getDB()
+      .prepare("select key, value from app_config")
+      .all<{ key: string; value: string }>();
+    const map = new Map<string, unknown>(results.map((r) => [r.key, parseJson(r.value, {})]));
     const config: AppConfig = {
       rate_limits: { ...DEFAULTS.rate_limits, ...(map.get("rate_limits") as object || {}) } as AppConfig["rate_limits"],
       budget: { ...DEFAULTS.budget, ...(map.get("budget") as object || {}) } as AppConfig["budget"],
@@ -53,10 +55,14 @@ export function invalidateConfigCache() {
   cached = null;
 }
 
-/** Update a config row. Used by budget increment / state mutations. */
+/** Update a config row. */
 export async function setConfigValue(key: keyof AppConfig, value: AppConfig[typeof key]): Promise<void> {
-  await adminClient()
-    .from("app_config")
-    .upsert({ key, value }, { onConflict: "key" });
+  await getDB()
+    .prepare(
+      `insert into app_config (key, value, updated_at) values (?1, ?2, ?3)
+       on conflict (key) do update set value = excluded.value, updated_at = excluded.updated_at`,
+    )
+    .bind(key, JSON.stringify(value), new Date().toISOString())
+    .run();
   invalidateConfigCache();
 }

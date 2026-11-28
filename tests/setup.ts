@@ -1,9 +1,6 @@
 import { vi } from "vitest";
 
 // Default env for tests — override per-test as needed
-process.env.NEXT_PUBLIC_SUPABASE_URL = "https://test.supabase.co";
-process.env.SUPABASE_SECRET_KEY = "sb_secret_test";
-process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_test";
 process.env.LLM_API_KEY = "test-llm-key";
 process.env.LLM_BASE_URL = "https://llm.test/v1";
 process.env.LLM_MODEL = "test-model";

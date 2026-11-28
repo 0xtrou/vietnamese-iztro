@@ -325,10 +325,9 @@ const TRUYENTHONG_CLASSICAL_STYLE = [
   "   • Triệt = chặn khí, năng lượng cung bị nén lại; sách phú: 'Triệt lộ chi cung, dụng thần bị trở'",
   "   • Tuần  = chậm khí, sự phát huy trì hoãn; phái Việt đọc 2 cung kề là Tuần Không + Triệt Lộ",
   "",
-  "6. SÁCH PHÚ — có thể trích như Hán-Việt cổ, nhưng:",
-  "   - KHÔNG tự bịa tên sách (vd 'theo Tử Vi Đẩu Số toàn thư...')",
-  "   - Khi trích, dùng dạng: 'sách phú ghi: \"<câu Hán-Việt>\"' hoặc 'phú rằng: \"<câu>\"'",
-  "   - Câu phú nên ngắn, có nhịp song hành, có vần điệu",
+  "6. SÁCH PHÚ — KHÔNG trích câu phú nguyên văn và KHÔNG tự bịa câu phú hay tên sách:",
+  "   - Chỉ được nói chung 'cổ thư luận là ...' khi đó là luận điểm phổ biến thật về cách cục đang có",
+  "   - Nếu cần ý của phú, diễn đạt lại bằng tiếng Việt hiện đại",
   "",
   "7. VẪN TUÂN THỦ:",
   "   • KHÔNG tiên đoán năm/sự kiện cụ thể (\"năm X sẽ giàu/ốm/cưới\")",
@@ -340,7 +339,7 @@ const TRUYENTHONG_CLASSICAL_STYLE = [
 
 const LAYER_NOTE: Record<Layer, string> = {
   truyenthong:
-    "TẦNG ĐỌC: TRUYỀN THỐNG — đọc thuần Tử Vi Đẩu Số phái cổ Việt phái (Thái Thứ Lang là phái chính, Thiên Lương + Nguyễn Phát Lộc là phụ). Hán-Việt, câu ngắn nhịp song hành, có nhịp cổ điển. Độ sáng phân tích chuyên sâu, cách cục có tên (chỉ khi đủ điều kiện), phi hóa theo phái phi tinh, Triệt/Tuần phái Việt. Cát/hung/phát/khảo/thuận/nghịch chỉ dùng như mô tả khí, không phải nhãn giá trị. Xem khối VĂN PHONG phía dưới.",
+    "TẦNG ĐỌC: TRUYỀN THỐNG — đọc thuần Tử Vi Đẩu Số phái cổ Việt phái (Thái Thứ Lang là phái chính, Thiên Lương + Nguyễn Phát Lộc là phụ). Giọng Truyền thống nhưng giữ tỷ lệ 30/70: Hán-Việt chỉ cho tên sao, cung, cách cục và thuật ngữ kỹ thuật; phần còn lại là tiếng Việt hiện đại, câu ngắn. Độ sáng phân tích chuyên sâu, cách cục có tên (chỉ khi đủ điều kiện), phi hóa theo phái phi tinh, Triệt/Tuần phái Việt. Cát/hung/phát/khảo/thuận/nghịch chỉ dùng như mô tả khí, không phải nhãn giá trị. Xem khối VĂN PHONG phía dưới.",
   tamly:
     "TẦNG ĐỌC: TÂM LÝ — quan sát hành vi neo vào sao Tử Vi. Mỗi đoạn neo vào thuật ngữ Tử Vi TRƯỚC, rồi mới mở ra mô tả hành vi. Vô thức, cơ chế phản ứng tự động, mặt khuất / mặt sáng. KHÔNG dùng cát/hung. KHÔNG dùng nhãn chẩn đoán lâm sàng. Dùng câu rào: 'thường biểu lộ thành...', 'có khuynh hướng...', 'trong những giai đoạn dài...'.",
   tamlinh:
@@ -379,7 +378,7 @@ export function buildPalaceSynthesisSystemPrompt(
       "[3-5 câu — tổng hợp tam hợp + đối cung + Triệt Tuần + phi hóa cổ điển. Cát/hung dùng như mô tả khí, không phải nhãn giá trị.]",
       "",
       "## " + (frame === "nature" ? "Khí thế cách cục · đất phát huy" : "Khảo nghiệm bản mệnh"),
-      "[3-5 câu — Hán-Việt cổ điển, có nhịp song hành. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
+      "[3-5 câu — giọng Truyền thống theo tỷ lệ 30/70 (Hán-Việt chỉ cho tên sao, cung, cách cục, thuật ngữ). KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
     );
   } else {
     lines.push(
@@ -577,7 +576,7 @@ export function buildOverviewSynthesisSystemPrompt(
     lines.push(
       "ĐỊNH DẠNG ĐẦU RA (markdown — Truyền thống / Tử Vi cổ điển Việt phái):",
       "## Cấu trúc khía cạnh",
-      "[2-3 câu Hán-Việt cổ điển — chủ đề bao trùm các cung và bộ sao trong khía cạnh]",
+      "[2-3 câu giọng Truyền thống theo tỷ lệ 30/70 — chủ đề bao trùm các cung và bộ sao trong khía cạnh]",
       "",
       "## Tam hợp · phi hóa nội bộ",
       "[3-5 câu — phi hóa giữa các cung trong khía cạnh, có nhịp song hành]",
@@ -785,7 +784,7 @@ export function buildChartFrameSynthesisSystemPrompt(
     lines.push(
       "ĐỊNH DẠNG ĐẦU RA (markdown — Truyền thống / Tử Vi cổ điển Việt phái):",
       "## Cấu trúc lá số",
-      "[2-3 câu Hán-Việt cổ điển — chỉnh thể bản mệnh]",
+      "[2-3 câu giọng Truyền thống theo tỷ lệ 30/70 — chỉnh thể bản mệnh]",
       "",
       "## Mệnh × Cục × Thân",
       "[3-5 câu — quan hệ Mệnh nạp âm với Cục, Thân vị, Mệnh chủ + Thân chủ với độ sáng]",
@@ -938,7 +937,7 @@ export function buildPeriodSynthesisSystemPrompt(
     lines.push(
       "ĐỊNH DẠNG ĐẦU RA (markdown — Truyền thống / Tử Vi cổ điển Việt phái):",
       `## Chiều khí ${PERIOD_KIND_LABEL[kind]}`,
-      "[2-3 câu Hán-Việt cổ điển — Mệnh giai đoạn dịch đâu, đăng cung sắc gì]",
+      "[2-3 câu giọng Truyền thống theo tỷ lệ 30/70 — Mệnh của giai đoạn dời về cung nào, cung đó mang sắc thái gì]",
       "",
       "## Phi tinh giai đoạn",
       "[3-5 câu — 4 Hóa phi tinh đáp xuống cung nào, vị trí Bản Mệnh mang sao gì, có tạo cách cục giai đoạn không]",

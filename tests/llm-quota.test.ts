@@ -1,95 +1,80 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { FakeD1 } from "./_d1";
 
-const rpcMock = vi.fn();
-const supabaseMock = { rpc: rpcMock };
-
-vi.mock("@/lib/supabase/admin", () => ({
-  adminClient: () => supabaseMock,
+let db: FakeD1;
+let broken = false;
+vi.mock("@/lib/db/d1", async (orig) => ({
+  ...(await orig<typeof import("@/lib/db/d1")>()),
+  getDB: () => {
+    if (broken) throw new Error("db down");
+    return db;
+  },
 }));
 
 import { checkAndConsumeQuota, releaseInFlight } from "@/lib/server/llm-quota";
 
-describe("llm-quota (atomic SQL via RPC)", () => {
-  it("calls consume_quota RPC with correct params + concurrency", async () => {
-    rpcMock.mockResolvedValueOnce({
-      data: [{
-        status: "ok",
-        hourly_count: 1, hourly_reset_at: "2026-01-01T01:00:00Z",
-        daily_count: 1, daily_reset_at: "2026-01-02T00:00:00Z",
-        in_flight: 1,
-      }],
-      error: null,
-    });
+beforeEach(() => {
+  db = new FakeD1();
+  db.seedUser("user-1");
+  broken = false;
+});
 
-    const result = await checkAndConsumeQuota("user-1", 30, 100, 5);
-    expect(result.allowed).toBe(true);
-    expect(rpcMock).toHaveBeenCalledWith("consume_quota", {
-      p_user_id: "user-1",
-      p_hourly_limit: 30,
-      p_daily_limit: 100,
-      p_concurrency_max: 5,
-    });
+describe("llm-quota (atomic SQL on D1)", () => {
+  it("first call inserts row + increments counters", async () => {
+    const r = await checkAndConsumeQuota("user-1", 30, 100, 5);
+    expect(r.allowed).toBe(true);
+    expect(r.hourly.count).toBe(1);
+    expect(r.daily.count).toBe(1);
+    expect(r.inFlight).toBe(1);
+    const r2 = await checkAndConsumeQuota("user-1", 30, 100, 5);
+    expect(r2.hourly.count).toBe(2);
+    expect(r2.inFlight).toBe(2);
   });
 
-  it("returns allowed=false on hourly_exceeded", async () => {
-    rpcMock.mockResolvedValueOnce({
-      data: [{
-        status: "hourly_exceeded",
-        hourly_count: 30, hourly_reset_at: "2026-01-01T01:00:00Z",
-        daily_count: 50, daily_reset_at: "2026-01-02T00:00:00Z",
-        in_flight: 0,
-      }],
-      error: null,
-    });
-
-    const result = await checkAndConsumeQuota("user-1", 30, 100);
-    expect(result.allowed).toBe(false);
-    expect(result.reason).toBe("hourly_exceeded");
+  it("returns hourly_exceeded at limit, without incrementing", async () => {
+    await checkAndConsumeQuota("user-1", 2, 100, 5);
+    await checkAndConsumeQuota("user-1", 2, 100, 5);
+    const r = await checkAndConsumeQuota("user-1", 2, 100, 5);
+    expect(r.allowed).toBe(false);
+    expect(r.reason).toBe("hourly_exceeded");
+    expect(r.hourly.count).toBe(2);
+    expect(db.get("select in_flight from llm_quota")?.in_flight).toBe(2);
   });
 
-  it("returns allowed=false on daily_exceeded", async () => {
-    rpcMock.mockResolvedValueOnce({
-      data: [{
-        status: "daily_exceeded",
-        hourly_count: 5, hourly_reset_at: "2026-01-01T01:00:00Z",
-        daily_count: 100, daily_reset_at: "2026-01-02T00:00:00Z",
-        in_flight: 0,
-      }],
-      error: null,
-    });
-
-    const result = await checkAndConsumeQuota("user-1", 30, 100);
-    expect(result.allowed).toBe(false);
-    expect(result.reason).toBe("daily_exceeded");
+  it("returns daily_exceeded", async () => {
+    await checkAndConsumeQuota("user-1", 30, 1, 5);
+    const r = await checkAndConsumeQuota("user-1", 30, 1, 5);
+    expect(r.allowed).toBe(false);
+    expect(r.reason).toBe("daily_exceeded");
   });
 
-  it("returns allowed=false on concurrency_exceeded", async () => {
-    rpcMock.mockResolvedValueOnce({
-      data: [{
-        status: "concurrency_exceeded",
-        hourly_count: 5, hourly_reset_at: "2026-01-01T01:00:00Z",
-        daily_count: 5, daily_reset_at: "2026-01-02T00:00:00Z",
-        in_flight: 5,
-      }],
-      error: null,
-    });
-
-    const result = await checkAndConsumeQuota("user-1", 30, 100, 5);
-    expect(result.allowed).toBe(false);
-    expect(result.reason).toBe("concurrency_exceeded");
-    expect(result.inFlight).toBe(5);
+  it("returns concurrency_exceeded (checked first)", async () => {
+    await checkAndConsumeQuota("user-1", 1, 1, 1);
+    const r = await checkAndConsumeQuota("user-1", 1, 1, 1);
+    expect(r.reason).toBe("concurrency_exceeded");
   });
 
-  it("fail-closed on RPC error", async () => {
-    rpcMock.mockResolvedValueOnce({ data: null, error: { message: "db down" } });
-
-    const result = await checkAndConsumeQuota("user-1", 30, 100);
-    expect(result.allowed).toBe(false);
+  it("resets hourly window when expired", async () => {
+    await checkAndConsumeQuota("user-1", 1, 100, 5);
+    db.exec("update llm_quota set hourly_reset_at = '2000-01-01T00:00:00.000Z'");
+    const r = await checkAndConsumeQuota("user-1", 1, 100, 5);
+    expect(r.allowed).toBe(true);
+    expect(r.hourly.count).toBe(1);
+    expect(r.daily.count).toBe(2);
   });
 
-  it("releaseInFlight calls RPC + swallows errors", async () => {
-    rpcMock.mockRejectedValueOnce(new Error("transient"));
+  it("fail-closed on DB error", async () => {
+    broken = true;
+    const r = await checkAndConsumeQuota("user-1", 30, 100);
+    expect(r.allowed).toBe(false);
+  });
+
+  it("releaseInFlight decrements, floors at 0, swallows errors", async () => {
+    await checkAndConsumeQuota("user-1", 30, 100, 5);
+    await releaseInFlight("user-1");
+    await releaseInFlight("user-1");
+    expect(db.get("select in_flight from llm_quota")?.in_flight).toBe(0);
+    broken = true;
     await expect(releaseInFlight("user-1")).resolves.toBeUndefined();
-    expect(rpcMock).toHaveBeenCalledWith("release_in_flight", { p_user_id: "user-1" });
   });
 });

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getChart } from "@/lib/actions/chart";
-import { createClient } from "@/lib/supabase/server";
+import { getSessionUser } from "@/lib/auth/server";
 import { PalaceShell } from "./PalaceShell";
 
 export default async function PalacePage({
@@ -12,8 +12,7 @@ export default async function PalacePage({
 }) {
   const chart = await getChart(params.id);
   if (!chart) notFound();
-  const supabase = createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await getSessionUser();
   const isOwner = user?.id === chart.user_id;
   return (
     <PalaceShell
