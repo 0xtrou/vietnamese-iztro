@@ -79,6 +79,13 @@ export function PalaceSkeleton() {
                   <Section h={180} lines={3} />
                 </div>
               </div>
+              {/* Phi Hóa từ / vào cung (2 cột), Tuần · Triệt, Tam phương tứ chính — đủ chiều dài trang thật */}
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 16 }}>
+                <Section h={968} lines={12} />
+                <Section h={968} lines={12} />
+              </div>
+              <Section h={168} lines={3} />
+              <Section h={380} lines={6} />
             </div>
 
             {/* Mobile: thanh tab full-bleed + thân tab */}

@@ -398,10 +398,13 @@ function SynthesisPanel({
           <button type="button" disabled className="btn btn-accent" style={{ width: "100%", justifyContent: "center", minHeight: 42 }}>
             <span className="spinner" /> Luận chi tiết cung này
           </button>
-          <div className="synth-loading-row">
+          <>
+            <LlmBlockSkeleton lines={4} label="Đang luận giải" />
+            <div className="synth-loading-row">
             <span className="synth-spinner" />
             <span>Đang luận giải cung… (thường mất 30-60 giây)</span>
-          </div>
+            </div>
+          </>
         </>
       ) : !started ? (
         <>

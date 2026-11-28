@@ -330,10 +330,13 @@ export function PeriodSynthesisCard({
       {probing && !started ? (
         <LlmBlockSkeleton lines={3} label="Đang kiểm tra bản luận đã lưu" />
       ) : loading && !started ? (
-        <div className="synth-loading-row">
+        <>
+          <LlmBlockSkeleton lines={3} label="Đang luận giải" />
+          <div className="synth-loading-row">
           <span className="synth-spinner" />
           <span>Đang luận giải {label.toLowerCase()}… (thường mất 30-60 giây)</span>
-        </div>
+          </div>
+        </>
       ) : !started ? (
         <div
           style={{

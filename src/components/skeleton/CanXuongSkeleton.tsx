@@ -79,6 +79,19 @@ export function CanXuongSkeleton() {
                 <Line key={`m${i}`} h={25.5} m w={i === 7 ? "50%" : "100%"} />
               ))}
             </section>
+            {/* Các khối diễn giải còn lại (chiều cao thay đổi theo cân lượng) — giữ đủ chiều dài trang */}
+            <section className="card" style={{ padding: "16px 18px", display: "grid", gap: 10 }}>
+              <div style={{ height: 17, display: "flex", alignItems: "center" }}><Skel w={150} h={11} /></div>
+              {Array.from({ length: 8 }).map((_, i) => (
+                <Line key={`r${i}`} h={25.5} w={i === 7 ? "60%" : "100%"} />
+              ))}
+            </section>
+            <section className="card" style={{ padding: "16px 18px", display: "grid", gap: 10 }}>
+              <div style={{ height: 17, display: "flex", alignItems: "center" }}><Skel w={130} h={11} /></div>
+              {Array.from({ length: 6 }).map((_, i) => (
+                <Line key={`s${i}`} h={25.5} w={i === 5 ? "45%" : "100%"} />
+              ))}
+            </section>
           </div>
         </SkelRegion>
       </main>
