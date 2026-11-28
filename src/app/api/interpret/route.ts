@@ -68,7 +68,10 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const UPSTREAM_TIMEOUT_MS = 300_000; // 5min — prompt compact + meaning text dày, LLM cần thời gian
+// Timeout theo thời gian IM LẶNG của upstream (không có byte nào), reset mỗi khi nhận chunk.
+// Model reasoning có thể nghĩ lâu trước token đầu và stream chậm — không cắt khi còn đang trả chữ.
+const UPSTREAM_IDLE_TIMEOUT_MS = 300_000; // 5 phút không có dữ liệu → huỷ
+const UPSTREAM_TOTAL_TIMEOUT_MS = 900_000; // trần cứng 15 phút cho cả request
 const FORCE_HOURLY_RATIO = 3;        // force=true counts 3x toward quota (rate-limit forced regen harder)
 
 interface RequestEnvelope extends ThinClientParams {
@@ -394,7 +397,16 @@ export async function POST(req: NextRequest) {
 
   // ── 10. Upstream LLM with timeout
   const upstreamCtrl = new AbortController();
-  const upstreamTimeout = setTimeout(() => upstreamCtrl.abort(), UPSTREAM_TIMEOUT_MS);
+  let idleTimer = setTimeout(() => upstreamCtrl.abort(), UPSTREAM_IDLE_TIMEOUT_MS);
+  const totalTimer = setTimeout(() => upstreamCtrl.abort(), UPSTREAM_TOTAL_TIMEOUT_MS);
+  const bumpIdle = () => {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => upstreamCtrl.abort(), UPSTREAM_IDLE_TIMEOUT_MS);
+  };
+  const clearUpstreamTimers = () => {
+    clearTimeout(idleTimer);
+    clearTimeout(totalTimer);
+  };
 
   let upstream: Response;
   try {
@@ -415,14 +427,14 @@ export async function POST(req: NextRequest) {
       signal: upstreamCtrl.signal,
     });
   } catch (e) {
-    clearTimeout(upstreamTimeout);
+    clearUpstreamTimers();
     await releaseConsumedQuota();
     console.error("[api/interpret] synthesis service request failed", e);
     return jsonError(502, SYNTHESIS_USER_ERROR);
   }
 
   if (!upstream.ok || !upstream.body) {
-    clearTimeout(upstreamTimeout);
+    clearUpstreamTimers();
     await releaseConsumedQuota();
     console.error("[api/interpret] synthesis service non-ok", {
       status: upstream.status,
@@ -441,10 +453,15 @@ export async function POST(req: NextRequest) {
       const decoder = new TextDecoder();
       const encoder = new TextEncoder();
       let buf = "";
+      // SSE comment giữ kết nối trình duyệt ↔ Worker khi model đang nghĩ lâu (client bỏ qua dòng không phải "data:").
+      const ping = setInterval(() => {
+        try { controller.enqueue(encoder.encode(": ping\n\n")); } catch { /* stream đã đóng */ }
+      }, 20_000);
       try {
         while (true) {
           const { done, value } = await reader.read();
           if (done) break;
+          bumpIdle();
           buf += decoder.decode(value, { stream: true });
           const lines = buf.split("\n");
           buf = lines.pop() ?? "";
@@ -472,7 +489,8 @@ export async function POST(req: NextRequest) {
         console.error("[api/interpret] synthesis stream failed", e);
         controller.enqueue(encoder.encode(`data: ${JSON.stringify({ error: SYNTHESIS_USER_ERROR })}\n\n`));
       } finally {
-        clearTimeout(upstreamTimeout);
+        clearInterval(ping);
+        clearUpstreamTimers();
 
         // Ghi cache / audit / nhả quota TRƯỚC khi đóng stream: trên Cloudflare Workers,
         // promise còn treo sau khi response đóng sẽ bị huỷ → trước đây không dòng cache nào được lưu.
