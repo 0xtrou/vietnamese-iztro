@@ -16,6 +16,7 @@ import { AppNav } from "./nav/AppNav";
 import { BRANCH_RING, Crumb, DetailBar, StepButton, chartNavInfo, periodQuery } from "./detail/DetailBar";
 import { MIEN_LABEL, MIEN_VAR, mienOf } from "@/lib/mien";
 import { Markdown } from "./Markdown";
+import { useScrollToHash } from "./detail/anchors";
 import type { Frame, Layer } from "@/lib/interpretation/types";
 import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import { buildCacheKey } from "@/lib/llm-cache";
@@ -51,6 +52,8 @@ export function PalaceScreen({
     return buildPalaceKnowledgePack({ astrolabe, palace, period, index });
   }, [astrolabe, palace, period, index]);
 
+  useScrollToHash(knowledgeStatus === "ready" && !!pack);
+
   const navChart = chartNavInfo(chartId, input);
   const q = periodQuery(period);
 
@@ -84,7 +87,7 @@ export function PalaceScreen({
             backHref={`/chart/${chartId}${q}`}
             period={period}
             trail={[
-              mien ? <Crumb key="m">Miền {MIEN_LABEL[mien]}</Crumb> : null,
+              mien ? <Crumb key="m">Nhóm {MIEN_LABEL[mien]}</Crumb> : null,
               <Crumb key="p" strong>
                 {palace.name}
                 {" · "}
@@ -113,8 +116,8 @@ export function PalaceScreen({
               minWidth: 0,
             }}
           >
-            <div className="label-eyebrow" style={{ marginBottom: 6, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-              {mien ? `Miền ${MIEN_LABEL[mien]}` : "Cung"} · {period.label}
+            <div className="label-eyebrow" style={{ marginBottom: 6 }}>
+              {mien ? `Nhóm ${MIEN_LABEL[mien]}` : "Cung"} · {period.label}
             </div>
             <h1
               className="h1-screen"
@@ -147,6 +150,7 @@ export function PalaceScreen({
 
           {!isOwner && knowledgeStatus === "ready" && (
             <div
+              id="luan-giai-cung"
               style={{
                 padding: "12px 16px",
                 border: "1px solid var(--rule-soft)",
@@ -157,7 +161,7 @@ export function PalaceScreen({
                 textAlign: "center",
               }}
             >
-              Đọc luận giải cung chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ cấu trúc bên trên.
+              Luận giải cung chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ cấu trúc bên trên.
               <SignInHint />
             </div>
           )}
@@ -330,6 +334,7 @@ function SynthesisPanel({
 
   return (
     <div
+      id="luan-giai-cung"
       style={{
         background: "var(--paper-raised)",
         border: "1px solid var(--rule-soft)",
@@ -351,7 +356,7 @@ function SynthesisPanel({
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           <div className="label-eyebrow">
-            Luận giải cách cục cung
+            Luận giải cung
             {fromCache && done && (
               <span
                 style={{
@@ -376,7 +381,7 @@ function SynthesisPanel({
             className="btn btn-ghost"
             style={{ padding: "4px 10px", fontSize: 12 }}
           >
-            Đọc lại
+            Luận lại
           </button>
         )}
       </div>
@@ -384,7 +389,7 @@ function SynthesisPanel({
       {loading && !started ? (
         <div className="synth-loading-row">
           <span className="synth-spinner" />
-          <span>Đang đọc luận giải cung… (thường mất 30-60 giây)</span>
+          <span>Đang luận giải cung… (thường mất 30-60 giây)</span>
         </div>
       ) : !started ? (
         <>
@@ -393,7 +398,7 @@ function SynthesisPanel({
             className="btn btn-accent"
             style={{ width: "100%", justifyContent: "center", minHeight: 42 }}
           >
-            Đọc luận giải cung
+            Luận chi tiết cung này
           </button>
           <div
             style={{
@@ -408,8 +413,8 @@ function SynthesisPanel({
             }}
           >
             {frame === "nature"
-              ? "Đọc luận giải cung theo bản chất sẵn có — bộ sao, môi trường phù hợp và hướng phát triển. Đây là gợi ý quan sát, không phải tiên đoán."
-              : "Đọc luận giải cung theo khung bài học nghiệp — nhận diện bài học, nhịp lệch và hướng tự quan sát. Đây là gợi ý quan sát, không phải tiên đoán."}
+              ? "Luận giải cung theo bản chất sẵn có — bộ sao, môi trường phù hợp và hướng phát triển. Đây là gợi ý quan sát, không phải tiên đoán."
+              : "Luận giải cung theo khung bài học nghiệp — nhận diện bài học, nhịp lệch và hướng tự quan sát. Đây là gợi ý quan sát, không phải tiên đoán."}
           </div>
         </>
       ) : error ? (
@@ -428,8 +433,6 @@ function SynthesisPanel({
         <article
           className="prose-llm"
           style={{
-            maxHeight: 600,
-            overflowY: "auto",
             paddingTop: 4,
             borderTop: "1px solid var(--rule-soft)",
           }}
@@ -438,7 +441,7 @@ function SynthesisPanel({
           {!done && text && <span className="streaming-cursor" />}
           {!done && !text && (
             <div style={{ color: "var(--ink-faint)", fontSize: 13 }}>
-              Đang đọc luận giải cung…
+              Đang luận giải cung…
             </div>
           )}
         </article>

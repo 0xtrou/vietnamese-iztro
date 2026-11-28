@@ -15,8 +15,8 @@ export function MobileTabBar({ chartId, active, isOwner }: { chartId: string; ac
   }, []);
 
   const items: { key: AppNavTab; href: string; label: string; icon: React.ReactNode }[] = [
-    { key: "map", href: `/chart/${chartId}`, label: "Bản đồ", icon: <IconMap /> },
-    { key: "overview", href: `/chart/${chartId}/overview?periodKind=natal`, label: "Luận giải", icon: <IconList /> },
+    { key: "map", href: `/chart/${chartId}`, label: "Lá số", icon: <IconMap /> },
+    { key: "overview", href: `/chart/${chartId}/overview?periodKind=natal`, label: "Luận giải chung", icon: <IconList /> },
     { key: "canxuong", href: `/chart/${chartId}/can-xuong`, label: "Cân xương", icon: <IconScale /> },
   ];
   const isActive = (k: AppNavTab) => active === k || (k === "map" && active === "palace");

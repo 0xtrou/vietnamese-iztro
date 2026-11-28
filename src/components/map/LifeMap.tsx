@@ -2,9 +2,9 @@
 
 /**
  * Bản đồ 4×4 (Tỵ góc trên trái) + la bàn ở giữa + lớp SVG:
- *  - đường ngắm nét đứt từ cung đang soi tới tam hợp / xung chiếu,
- *  - dòng chảy phi hóa của giai đoạn đang xem (mũi tên màu Hóa) từ Mệnh giai đoạn tới cung nhận.
- * Lớp SVG chỉ là hình minh họa (aria-hidden); thông tin vẫn nằm đủ ở ô cung + panel Soi chiếu.
+ *  - tam phương tứ chính nét đứt từ cung đang xem tới tam hợp / xung chiếu,
+ *  - Phi Hóa của giai đoạn đang xem (mũi tên màu Hóa) từ Mệnh giai đoạn tới cung nhận.
+ * Lớp SVG chỉ là hình minh họa (aria-hidden); thông tin vẫn nằm đủ ở ô cung + panel Luận cung.
  */
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type {
@@ -54,9 +54,11 @@ export interface LifeMapProps {
   onSelect: (branch: string) => void;
   onOverview: () => void;
   compact: boolean;
+  /** Các chi có bản luận giải đã lưu (ghim "Đã luận"). */
+  pinned?: Set<string>;
 }
 
-export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, selected, onSelect, onOverview, compact }: LifeMapProps) {
+export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, selected, onSelect, onOverview, compact, pinned }: LifeMapProps) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const refs = useRef<Record<string, HTMLDivElement | null>>({});
   const [boxes, setBoxes] = useState<Record<string, Box>>({});
@@ -135,9 +137,9 @@ export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, s
 
   const tagsFor = (c: CellModel): CellTag[] => {
     const t: CellTag[] = [];
-    if (c.branch === selected) t.push({ text: "Đang soi", tone: "accent" });
+    if (c.branch === selected) t.push({ text: "Đang xem", tone: "accent" });
     if (periodTag && c.branch === period.startBranch) t.push({ text: periodTag, tone: "ink" });
-    if (periodKind !== "natal" && c.branch === natalSoul) t.push({ text: "Mệnh gốc", tone: "indigo" });
+    if (periodKind !== "natal" && c.branch === natalSoul) t.push({ text: "Mệnh bản mệnh", tone: "indigo" });
     return t;
   };
 
@@ -148,7 +150,7 @@ export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, s
       <div ref={wrapRef} style={{ position: "relative", paddingTop: 10 }}>
         <div
           role="group"
-          aria-label="Bản đồ 12 cung"
+          aria-label="Lá số 12 cung"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
@@ -165,6 +167,7 @@ export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, s
               dimmed={!relatedSet.has(c.branch)}
               tags={tagsFor(c)}
               onSelect={onSelect}
+              pin={pinned?.has(c.branch)}
               setRef={setRef}
             />
           ))}
@@ -178,18 +181,10 @@ export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, s
           />
         </div>
 
-        {/* Lớp 1: đường ngắm — nằm DƯỚI ô la bàn để không cắt chữ ở giữa */}
+        {/* Lớp phủ trên cùng (trên ô cung + ô giữa, không bắt chuột): tam phương tứ chính + Phi Hóa.
+            Nét mờ vừa phải (opacity ~0.55) để vẫn đọc được chữ bên dưới. */}
         <svg width={size.w} height={size.h} viewBox={`0 0 ${size.w || 1} ${size.h || 1}`} aria-hidden="true" focusable="false"
-          style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none", overflow: "visible", zIndex: 1 }}>
-          <g style={{ stroke: "var(--accent)" }} strokeWidth={compact ? 1.2 : 1.5} strokeDasharray="5 5" opacity={0.8}>
-            {lines.map((l) => (
-              <line key={l.b} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
-            ))}
-          </g>
-        </svg>
-        {/* Lớp 2: dòng chảy phi hóa — nằm TRÊN cùng */}
-        <svg width={size.w} height={size.h} viewBox={`0 0 ${size.w || 1} ${size.h || 1}`} aria-hidden="true" focusable="false"
-          style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none", overflow: "visible", zIndex: 3 }}>
+          style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none", overflow: "visible", zIndex: 10 }}>
           <defs>
             {HOA_ORDER.map(({ k }) => (
               <marker key={k} id={`lm-arrow-${k}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
@@ -197,7 +192,12 @@ export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, s
               </marker>
             ))}
           </defs>
-          <g fill="none" strokeWidth={compact ? 1.8 : 2.4} strokeLinecap="round" opacity={0.9}>
+          <g style={{ stroke: "var(--accent)" }} strokeWidth={compact ? 1.2 : 1.6} strokeDasharray="5 5" opacity={0.55}>
+            {lines.map((l) => (
+              <line key={l.b} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
+            ))}
+          </g>
+          <g fill="none" strokeWidth={compact ? 1.8 : 2.4} strokeLinecap="round" opacity={0.7}>
             {flows.map((f) => (
               <path key={f.id} d={f.d} style={{ stroke: HOA_VAR[f.key] }} markerEnd={`url(#lm-arrow-${f.key})`} />
             ))}
@@ -216,11 +216,11 @@ export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, s
         </span>
         <span style={{ display: "flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}>
           <svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" style={{ stroke: "var(--accent)" }} strokeWidth="1.5" strokeDasharray="5 5" /></svg>
-          Đường ngắm (tam hợp, xung chiếu)
+          Tam phương tứ chính (tam hợp, xung chiếu)
         </span>
         <span style={{ display: "flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}>
           <svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" style={{ stroke: "var(--hoa-loc)" }} strokeWidth="2.4" /></svg>
-          Dòng chảy phi hóa
+          Phi Hóa
           {HOA_ORDER.map(({ k, label }) => (
             <span key={k} style={{ color: HOA_VAR[k], fontWeight: 600 }}>{label}</span>
           ))}

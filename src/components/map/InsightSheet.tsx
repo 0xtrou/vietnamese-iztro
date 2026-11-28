@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Bottom sheet "Soi chiếu" cho mobile: thu gọn (tên cung + sao chính) / kéo lên để đọc hết.
+ * Bottom sheet "Luận cung" cho mobile: thu gọn (tên cung + sao chính) / kéo lên để đọc hết.
  * Đặt ngay trên tab bar dưới của AppNav khi tab bar hiện (<=767px).
  */
 import { useRef, useState, type ReactNode } from "react";
@@ -18,10 +18,10 @@ export function InsightSheet({ peek, children }: { peek: ReactNode; children: Re
 
   return (
     <section
-      aria-label="Soi chiếu cung đang chọn"
+      aria-label="Luận cung đang chọn"
       style={{
         position: "fixed", left: 0, right: 0, bottom: hasTabbar ? "calc(56px + env(safe-area-inset-bottom))" : 0, zIndex: 30,
-        height: open ? "min(78vh, 680px)" : SHEET_PEEK_PX, transition: "height .22s ease",
+        height: open ? "min(78vh, 680px)" : "auto", minHeight: SHEET_PEEK_PX, maxHeight: open ? undefined : "40vh", transition: "height .22s ease",
         background: "var(--paper-raised)", borderTop: "1px solid var(--rule)", borderRadius: "18px 18px 0 0",
         boxShadow: "0 -6px 20px rgba(0,0,0,0.14)", display: "flex", flexDirection: "column", overflow: "hidden",
       }}
@@ -29,7 +29,7 @@ export function InsightSheet({ peek, children }: { peek: ReactNode; children: Re
       <button
         type="button"
         aria-expanded={open}
-        aria-label={open ? "Thu gọn panel Soi chiếu" : "Kéo lên để mở panel Soi chiếu"}
+        aria-label={open ? "Thu gọn panel Luận cung" : "Kéo lên để xem chi tiết cung"}
         onClick={() => {
           if (dragged.current) { dragged.current = false; return; }
           setOpen((v) => !v);
@@ -56,7 +56,7 @@ export function InsightSheet({ peek, children }: { peek: ReactNode; children: Re
       <div
         style={{
           flex: 1, minHeight: 0, overflowY: open ? "auto" : "hidden", padding: "6px 20px 24px",
-          visibility: open ? "visible" : "hidden",
+          display: open ? "block" : "none",
         }}
       >
         {children}

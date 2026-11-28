@@ -10,7 +10,7 @@ export const SYNTHESIS_RATE_LIMIT_USER_ERROR =
   "Đã tới giới hạn luận giải tạm thời. Bạn có thể thử lại sau ít phút.";
 
 export const SYNTHESIS_DAILY_LIMIT_USER_ERROR =
-  "Hôm nay hệ thống đã tạm dừng tạo luận giải mới. Bạn có thể đọc lại phần đã lưu hoặc quay lại vào ngày mai.";
+  "Hôm nay hệ thống đã tạm dừng tạo luận giải mới. Bạn có thể xem lại phần luận giải đã lưu hoặc quay lại vào ngày mai.";
 
 export const KNOWLEDGE_USER_ERROR =
   "Chưa chuẩn bị được dữ liệu Tử Vi lúc này. Vui lòng tải lại trang hoặc thử lại sau ít phút.";

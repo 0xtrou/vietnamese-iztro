@@ -31,6 +31,7 @@ export function periodQuery(period: PeriodInfo): string {
   return s ? `?${s}` : "";
 }
 
+/** Nhãn điều hướng ngắn ("← Lá số"): 1 dòng. */
 const crumbBase = {
   whiteSpace: "nowrap" as const,
   overflow: "hidden",
@@ -38,12 +39,19 @@ const crumbBase = {
   minWidth: 0,
 };
 
+/** Mục đường dẫn chứa tên cung/sao: cho xuống dòng, không cắt. */
+const crumbWrap = {
+  whiteSpace: "normal" as const,
+  overflowWrap: "anywhere" as const,
+  minWidth: 0,
+};
+
 export function Crumb({ children, strong }: { children: ReactNode; strong?: boolean }) {
   return (
     <span
       style={{
-        ...crumbBase,
-        flexShrink: strong ? 0 : 1,
+        ...crumbWrap,
+        flexShrink: strong ? 1 : 1,
         color: strong ? "var(--ink)" : "var(--ink-soft)",
         fontWeight: strong ? 600 : 400,
       }}
@@ -75,11 +83,8 @@ export function PeriodChip({ period }: { period: PeriodInfo }) {
         background: "var(--paper-raised)",
         color: "var(--ink-soft)",
         fontSize: 12,
-        whiteSpace: "nowrap",
         flexShrink: 0,
         maxWidth: "100%",
-        overflow: "hidden",
-        textOverflow: "ellipsis",
       }}
     >
       <span style={{ width: 6, height: 6, borderRadius: 999, background: "var(--accent)", flexShrink: 0 }} />
@@ -130,7 +135,7 @@ export function DetailBar({
   right,
 }: {
   backHref: string;
-  /** Các mục đường dẫn sau "← Bản đồ". */
+  /** Các mục đường dẫn sau "← Lá số". */
   trail: ReactNode[];
   period?: PeriodInfo;
   right?: ReactNode;
@@ -157,7 +162,7 @@ export function DetailBar({
       >
         <nav
           aria-label="Đường dẫn"
-          style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, flex: "1 1 220px" }}
+          style={{ display: "flex", alignItems: "center", flexWrap: "wrap", columnGap: 8, rowGap: 0, minWidth: 0, flex: "1 1 220px" }}
         >
           <Link
             href={backHref}
@@ -171,7 +176,7 @@ export function DetailBar({
               fontWeight: 500,
             }}
           >
-            ← Bản đồ
+            ← Lá số
           </Link>
           {trail.map((t, i) => (
             <span key={i} style={{ display: "contents" }}>

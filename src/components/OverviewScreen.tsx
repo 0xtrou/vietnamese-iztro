@@ -29,6 +29,7 @@ import { Markdown } from "./Markdown";
 import { ChartCenterInfoCard } from "./ChartCenterInfoCard";
 import { AppNav } from "./nav/AppNav";
 import { Crumb, DetailBar, chartNavInfo, periodQuery } from "./detail/DetailBar";
+import { useScrollToHash } from "./detail/anchors";
 import { MIEN_VAR, type Mien } from "@/lib/mien";
 import { KNOWLEDGE_USER_ERROR, SYNTHESIS_USER_ERROR } from "@/lib/user-facing-errors";
 
@@ -96,6 +97,7 @@ export function OverviewScreen({
 }: OverviewProps) {
   const { frame, layer } = useSettings();
   const { status: knowledgeStatus, index } = useKnowledge();
+  useScrollToHash(knowledgeStatus === "ready");
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
@@ -233,22 +235,24 @@ function DomainCard({
   const layerLabel = index.layerFrameByCombo.get(`${frame}|${layer}`)?.vi_label ?? layer;
   return (
     <article
+      id={`khia-canh-${domain}`}
       style={{
         background: "var(--paper-raised)",
         border: "1px solid var(--rule-soft)",
         borderRadius: 14,
-        overflow: "hidden",
         minWidth: 0,
+        scrollMarginTop: 16,
       }}
     >
       <header
         style={{
           background: MIEN_VAR[DOMAIN_MIEN[domain]],
           borderBottom: "1px solid var(--rule-soft)",
+          borderRadius: "14px 14px 0 0",
           padding: "14px 18px",
         }}
       >
-        <div className="label-eyebrow" style={{ marginBottom: 4, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+        <div className="label-eyebrow" style={{ marginBottom: 4 }}>
           {frameLabel} · {layerLabel}
         </div>
         <h2
@@ -268,10 +272,6 @@ function DomainCard({
             color: "var(--ink-soft)",
             margin: "4px 0 0",
             lineHeight: 1.5,
-            display: "-webkit-box",
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: "vertical",
-            overflow: "hidden",
           }}
         >
           {DOMAIN_DESCRIPTIONS[domain]}
@@ -443,7 +443,7 @@ function PalaceMini({ pack }: { pack: PalaceKnowledgePack }) {
           ))
         ) : (
           <div style={{ fontSize: 11, color: "var(--ink-faint)", fontStyle: "italic" }}>
-            (không có chính tinh — mượn cung đối)
+            (không có chính tinh — mượn từ cung xung chiếu)
           </div>
         )}
         {/* Phi hóa OUT compact */}
@@ -471,7 +471,7 @@ function PalaceMini({ pack }: { pack: PalaceKnowledgePack }) {
                 {o.isSelf
                   ? " tự"
                   : o.targetPalace
-                    ? `→${o.targetPalace.split(" ")[0]}`
+                    ? `→${o.targetPalace}`
                     : "·"}
               </span>
             ))}
@@ -684,12 +684,12 @@ function DomainPhase2({
             className="btn btn-accent"
             style={{ padding: "6px 14px", fontSize: 12 }}
           >
-            Đọc luận giải khía cạnh
+            Luận giải khía cạnh
           </button>
         )}
         {loading && !started && (
           <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-faint)" }}>
-            <span className="synth-spinner" /> Đang đọc luận giải…
+            <span className="synth-spinner" /> Đang luận giải…
           </span>
         )}
         {(done || error) && (
@@ -698,14 +698,14 @@ function DomainPhase2({
             className="btn btn-ghost"
             style={{ padding: "4px 10px", fontSize: 12 }}
           >
-            Đọc lại
+            Luận lại
           </button>
         )}
       </div>
       {loading && !started ? (
         <div className="synth-loading-row">
           <span className="synth-spinner" />
-          <span>Đang đọc luận giải khía cạnh… (thường mất 30-60 giây)</span>
+          <span>Đang luận giải khía cạnh… (thường mất 30-60 giây)</span>
         </div>
       ) : !started ? (
         <div
@@ -721,7 +721,7 @@ function DomainPhase2({
             textAlign: "center",
           }}
         >
-          Bạn có thể bấm &quot;Đọc luận giải khía cạnh&quot; để xem bức tranh đan xen giữa các cung trong khía cạnh này.
+          Bạn có thể bấm &quot;Luận giải khía cạnh&quot; để xem bức tranh đan xen giữa các cung trong khía cạnh này.
         </div>
       ) : error ? (
         <div
@@ -741,15 +741,13 @@ function DomainPhase2({
           style={{
             borderTop: "1px solid var(--rule-soft)",
             paddingTop: 10,
-            maxHeight: 600,
-            overflowY: "auto",
           }}
         >
           <Markdown text={text} />
           {!done && text && <span className="streaming-cursor" />}
           {!done && !text && (
             <div style={{ color: "var(--ink-faint)", fontSize: 13 }}>
-              Đang đọc luận giải khía cạnh…
+              Đang luận giải khía cạnh…
             </div>
           )}
         </div>
@@ -783,12 +781,14 @@ function KhungLaSoCard({
   if (!centerInfo) return null;
   return (
     <div
+      id="khung-la-so"
       style={{
         background: "var(--paper-raised)",
         border: "1px solid var(--rule-soft)",
         borderRadius: 14,
         padding: "14px 18px",
         marginBottom: 18,
+        scrollMarginTop: 16,
       }}
     >
       <div className="label-eyebrow" style={{ marginBottom: 10 }}>
@@ -999,12 +999,12 @@ function ChartFrameSynthesis({
             className="btn btn-accent"
             style={{ padding: "6px 14px", fontSize: 12 }}
           >
-            Đọc luận giải khung lá số
+            Luận giải khung lá số
           </button>
         )}
         {loading && !started && (
           <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-faint)" }}>
-            <span className="synth-spinner" /> Đang đọc luận giải…
+            <span className="synth-spinner" /> Đang luận giải…
           </span>
         )}
         {(done || error) && (
@@ -1013,14 +1013,14 @@ function ChartFrameSynthesis({
             className="btn btn-ghost"
             style={{ padding: "4px 10px", fontSize: 12 }}
           >
-            Đọc lại
+            Luận lại
           </button>
         )}
       </div>
       {loading && !started ? (
         <div className="synth-loading-row">
           <span className="synth-spinner" />
-          <span>Đang đọc luận giải khung lá số… (thường mất 30-60 giây)</span>
+          <span>Đang luận giải khung lá số… (thường mất 30-60 giây)</span>
         </div>
       ) : !started ? (
         <div
@@ -1036,7 +1036,7 @@ function ChartFrameSynthesis({
             textAlign: "center",
           }}
         >
-          Bạn có thể bấm &quot;Đọc luận giải khung lá số&quot; để xem cấu trúc lá số (Mệnh × Cục × Thân × Mệnh chủ × Thân chủ).
+          Bạn có thể bấm &quot;Luận giải khung lá số&quot; để xem cấu trúc lá số (Mệnh × Cục × Thân × Mệnh chủ × Thân chủ).
         </div>
       ) : error ? (
         <div
@@ -1053,7 +1053,7 @@ function ChartFrameSynthesis({
       ) : (
         <div
           className="prose-llm"
-          style={{ maxHeight: 500, overflowY: "auto" }}
+          
         >
           <Markdown text={text} />
           {!done && text && <span className="streaming-cursor" />}

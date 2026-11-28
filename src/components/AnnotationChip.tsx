@@ -147,8 +147,8 @@ function Detail({ ann }: { ann: Annotation }) {
     case "out":
       return (
         <div style={{ display: "grid", gap: 3, color: "var(--ink-2)" }}>
-          <KV k="Phi từ" v={ann.fromPalace ?? "—"} />
-          <KV k="Nhập" v={ann.toPalace ?? "—"} />
+          <KV k="Phi Hóa từ" v={ann.fromPalace ?? "—"} />
+          <KV k="Nhập cung" v={ann.toPalace ?? "—"} />
           {ann.mutagen && (
             <KV
               k="Hóa"

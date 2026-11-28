@@ -178,7 +178,7 @@ export function ConnectTab({ chartId, onPublic }: { chartId: string; onPublic?: 
         <span style={{ ...small, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
           Dán vào connector của Claude, ChatGPT… rồi đăng nhập để đồng ý.
         </span>
-        {data.isPublic && <span style={{ ...small, color: "var(--ink-soft)" }}>Lá số public: agent đọc không cần token.</span>}
+        {data.isPublic && <span style={{ ...small, color: "var(--ink-soft)" }}>Lá số công khai: agent đọc không cần token.</span>}
       </section>
 
       <section style={{ display: "flex", flexDirection: "column", gap: 8 }}>

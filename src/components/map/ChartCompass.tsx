@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * "La bàn" ở ô trung tâm: khung lá số (giữ đủ nội dung ChartCenterInfoCard + Tứ Hóa phi tinh + Đang xem)
+ * "Khung lá số" ở ô trung tâm: khung lá số (giữ đủ nội dung ChartCenterInfoCard + Tứ Hóa phi tinh + Đang xem)
  * và link "Luận giải chung". mode "mini" cho điện thoại (ô giữa nhỏ) — bản đầy đủ nằm ở card dưới bản đồ.
  */
 import type { CSSProperties } from "react";
@@ -65,10 +65,10 @@ export function CompassFull({ astrolabe, input, period, phiHoa, onOverview }: Co
           <div style={{ display: "flex", gap: 10, alignItems: "center", minWidth: 0 }}>
             <span style={{ flexShrink: 0 }}><CompassGlyph size={40} /></span>
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontFamily: "var(--serif)", fontSize: 19, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+              <div style={{ fontFamily: "var(--serif)", fontSize: 19, fontWeight: 500, overflowWrap: "anywhere" }}>
                 {input.name}
               </div>
-              <div style={{ fontSize: 11.5, color: "var(--ink-soft)", marginTop: 2, lineHeight: 1.45, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+              <div style={{ fontSize: 11.5, color: "var(--ink-soft)", marginTop: 2, lineHeight: 1.45 }}>
                 {input.calendar === "solar" ? "DL" : "AL"} {input.date}
                 {" · "}{TIME_BRANCHES[input.timeIndex]?.label ?? "Chưa rõ giờ sinh"}
                 {" · "}{input.gender === "male" ? "Nam" : "Nữ"}
@@ -88,9 +88,9 @@ export function CompassFull({ astrolabe, input, period, phiHoa, onOverview }: Co
             )}
           </div>
           <div>
-            <div style={eyebrow}>{period.kind === "natal" ? "Tứ Hóa Bản Mệnh" : "Tứ Hóa Phi Tinh"}</div>
+            <div style={eyebrow}>{period.kind === "natal" ? "Tứ Hóa Bản Mệnh" : "Phi Hóa"}</div>
             {phiHoa.length === 0 ? (
-              <div style={{ fontSize: 12, color: "var(--ink-soft)" }}>(Không có hóa tinh ở giai đoạn này)</div>
+              <div style={{ fontSize: 12, color: "var(--ink-soft)" }}>(Không có hóa tinh ở vận hạn này)</div>
             ) : (
               <div style={{ display: "grid", gap: 5 }}>
                 {phiHoa.map((ph, i) => (
@@ -103,7 +103,7 @@ export function CompassFull({ astrolabe, input, period, phiHoa, onOverview }: Co
                     >
                       {MUTAGEN_LABELS[ph.key]}
                     </span>
-                    <span style={{ minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                    <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>
                       <strong>{ph.starName}</strong>
                       {ph.palaceName && <span style={{ color: "var(--ink-soft)" }}> · {ph.palaceName}</span>}
                     </span>
@@ -113,7 +113,7 @@ export function CompassFull({ astrolabe, input, period, phiHoa, onOverview }: Co
             )}
             {period.kind !== "natal" && (
               <div style={{ marginTop: 6, fontSize: 11, fontStyle: "italic", color: "var(--ink-soft)", lineHeight: 1.5 }}>
-                Bốn hóa từ thiên can {period.heavenlyStem} của giai đoạn này nhập về vị trí các sao tương ứng.
+                Bốn hóa từ thiên can {period.heavenlyStem} của vận hạn này nhập về vị trí các sao tương ứng.
               </div>
             )}
           </div>
@@ -135,7 +135,7 @@ export function CompassFull({ astrolabe, input, period, phiHoa, onOverview }: Co
   );
 }
 
-/** Ô giữa — desktop: bản đầy đủ (cuộn nếu thiếu chỗ). */
+/** Ô giữa — desktop: bản đầy đủ (ô tự cao theo nội dung). */
 export function CompassCell({ astrolabe, input, period, phiHoa, onOverview, mini }: CompassProps & { mini: boolean }) {
   const base: CSSProperties = {
     gridRow: "2 / span 2", gridColumn: "2 / span 2", border: "1px solid var(--rule)", borderRadius: 12,
@@ -145,13 +145,13 @@ export function CompassCell({ astrolabe, input, period, phiHoa, onOverview, mini
     return (
       <div style={{ ...base, padding: 8, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 3, textAlign: "center" }}>
         <CompassGlyph size={30} />
-        <div style={{ fontFamily: "var(--serif)", fontSize: 14, fontWeight: 500, maxWidth: "100%", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+        <div style={{ fontFamily: "var(--serif)", fontSize: 14, fontWeight: 500, maxWidth: "100%", overflowWrap: "anywhere" }}>
           {input.name}
         </div>
-        <div style={{ fontSize: 11, color: "var(--ink-soft)", maxWidth: "100%", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+        <div style={{ fontSize: 11, color: "var(--ink-soft)", maxWidth: "100%", overflowWrap: "anywhere" }}>
           {String(astrolabe.fiveElementsClass)}
         </div>
-        <div style={{ fontSize: 11.5, fontWeight: 500, maxWidth: "100%", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+        <div style={{ fontSize: 11.5, fontWeight: 500, maxWidth: "100%", overflowWrap: "anywhere" }}>
           {period.label}
         </div>
         <button
@@ -169,7 +169,7 @@ export function CompassCell({ astrolabe, input, period, phiHoa, onOverview, mini
     );
   }
   return (
-    <div style={{ ...base, padding: "16px 20px", overflow: "auto" }}>
+    <div style={{ ...base, padding: "16px 20px", }}>
       <CompassFull astrolabe={astrolabe} input={input} period={period} phiHoa={phiHoa} onOverview={onOverview} />
     </div>
   );

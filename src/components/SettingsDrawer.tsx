@@ -17,7 +17,7 @@ export function SettingsButton({ onClick }: { onClick?: () => void }) {
       className="compact-action"
       style={{ background: "transparent", border: "1px solid var(--line)", borderRadius: 6, padding: "6px 10px", color: "var(--ink-2)", cursor: "pointer", whiteSpace: "nowrap" }}
     >
-      Lăng kính
+      Cách luận
     </button>
   );
 }

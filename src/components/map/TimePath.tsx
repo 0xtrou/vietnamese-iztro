@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * "Con đường thời gian" — thay PeriodSelector + DecadalTimeline, giữ đủ chức năng:
+ * "Vận hạn" — thay PeriodSelector + DecadalTimeline, giữ đủ chức năng:
  * chip Bản mệnh / Đại hạn / Lưu niên / Tiểu hạn, chọn năm, dải 12 Đại hạn (tuổi · tên cung),
  * marker năm đang xem + hôm nay, bấm một Đại hạn để chuyển sang Đại hạn đó.
  */
@@ -55,12 +55,12 @@ export function TimePath({ astrolabe, input, kind, year, period, onKindChange, o
   const within = (age: number, r: [number, number]) => age >= r[0] && age <= r[1];
 
   return (
-    <section aria-label="Con đường thời gian" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+    <section aria-label="Vận hạn" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 14px" }}>
         <span style={{ fontSize: 11, letterSpacing: 1.4, textTransform: "uppercase", color: "var(--ink-soft)", fontWeight: 600, whiteSpace: "nowrap" }}>
-          Con đường thời gian
+          Vận hạn
         </span>
-        <div role="group" aria-label="Lớp thời gian" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+        <div role="group" aria-label="Loại vận hạn" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
           {KINDS.map((o) => {
             const on = kind === o.kind;
             return (
@@ -99,10 +99,10 @@ export function TimePath({ astrolabe, input, kind, year, period, onKindChange, o
         )}
       </div>
 
-      <div style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.5, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+      <div style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.5 }}>
         Đang xem <strong style={{ color: "var(--ink)" }}>{period.label}</strong>
         {kind === "natal" ? ` · hôm nay ${thisYear}, ${todayAge} tuổi` : ` · năm ${focusYear}, ${focusAge} tuổi`}
-        {period.startBranch ? ` · Mệnh giai đoạn tại ${period.startBranch}` : ""}
+        {period.startBranch ? ` · Mệnh vận hạn tại ${period.startBranch}` : ""}
       </div>
 
       <div style={{ overflowX: touch ? "auto" : "visible", paddingBottom: touch ? 6 : 0, scrollSnapType: touch ? "x proximity" : undefined }}>
@@ -147,7 +147,7 @@ export function TimePath({ astrolabe, input, kind, year, period, onKindChange, o
                   <span aria-hidden title={`Năm ${focusYear}`} style={{ position: "absolute", top: 3, left: `calc(6px + (100% - 12px) * ${frac})`, width: 14, height: 14, borderRadius: 999, background: "var(--accent)", border: "3px solid var(--paper)", boxShadow: "0 0 0 1px var(--accent)", transform: "translateX(-7px)", boxSizing: "border-box" }} />
                 )}
                 <span style={{ fontSize: 12, fontWeight: active ? 600 : 500, whiteSpace: "nowrap" }}>{d.range[0]}–{d.range[1]}</span>
-                <span style={{ fontSize: 11, color: "var(--ink-soft)", maxWidth: "100%", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{d.name}</span>
+                <span style={{ fontSize: 11, color: "var(--ink-soft)", maxWidth: "100%", overflowWrap: "anywhere", textAlign: "center" }}>{d.name}</span>
               </button>
             );
           })}

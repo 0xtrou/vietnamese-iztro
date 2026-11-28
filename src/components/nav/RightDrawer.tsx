@@ -49,7 +49,7 @@ export function RightDrawer({
   if (!open) return null;
 
   const active: DrawerTab = tab !== "lens" && !canOwner ? "lens" : tab;
-  const tabs: { key: DrawerTab; label: string }[] = [{ key: "lens", label: "Lăng kính" }];
+  const tabs: { key: DrawerTab; label: string }[] = [{ key: "lens", label: "Cách luận" }];
   if (canOwner) tabs.push({ key: "chart", label: "Lá số" }, { key: "connect", label: "Kết nối" });
 
   return (
@@ -59,7 +59,7 @@ export function RightDrawer({
         <span className="rd-grip" aria-hidden="true" />
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "14px 20px 8px" }}>
           <span style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 }}>
-            {chart?.name ?? "Cách luận giải"}
+            {chart?.name ?? "Cách luận"}
           </span>
           <button
             type="button"
