@@ -27,8 +27,8 @@ function lastChartCount(): number {
 }
 
 // Kích thước dòng tiêu đề / dòng meta của hàng lá số thật (serif 17px, sans 13px) — để skeleton khớp.
-const ROW_TITLE_H = 22;
-const ROW_META_H = 20;
+const ROW_TITLE_H = 25.5;
+const ROW_META_H = 19.5;
 
 interface OnboardProps {
   /** Receive validated input. Parent decides where to persist (DB / localStorage) + nav. */

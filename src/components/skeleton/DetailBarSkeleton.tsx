@@ -17,12 +17,17 @@ export function DetailBarSkeleton({ crumbW = 120, chip = true, steps = false }: 
           flexWrap: "wrap",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", columnGap: 8, minWidth: 0, flex: "1 1 220px", minHeight: 44 }}>
-          <Skel w={56} h={14} />
-          <Skel w={6} h={14} r={2} />
-          <Skel w={crumbW} h={14} />
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", columnGap: 8, minWidth: 0, flex: "1 1 220px" }}>
+          <div style={{ height: 44, display: "flex", alignItems: "center", flexShrink: 0 }}>
+            <Skel w={56} h={14} />
+          </div>
+          {/* Mục đường dẫn dài sẽ xuống dòng ở màn hẹp, như <Crumb> thật (cao 20px). */}
+          <div style={{ display: "flex", alignItems: "center", columnGap: 8, height: 20, minWidth: 0 }}>
+            <Skel w={6} h={14} r={2} />
+            <Skel w={crumbW} h={14} style={{ flexShrink: 1, minWidth: 0 }} />
+          </div>
         </div>
-        {chip && <Skel w={96} h={26} r={999} style={{ flexShrink: 0 }} />}
+        {chip && <Skel w={91} h={28} r={999} style={{ flexShrink: 0 }} />}
         {steps && (
           <span style={{ display: "inline-flex", gap: 6, flexShrink: 0 }}>
             <Skel w={44} h={44} r={10} />

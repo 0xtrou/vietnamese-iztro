@@ -48,7 +48,7 @@ export function PalaceSkeleton() {
         @media (max-width: 768px) { .sk-pal-desktop { display: none; } .sk-pal-mobile { display: flex; flex-direction: column; } }
       `}</style>
       <NavSkeleton withReadings />
-      <DetailBarSkeleton crumbW={150} steps />
+      <DetailBarSkeleton crumbW={260} steps />
       <main className="screen-main" style={{ maxWidth: 1120 }}>
         <SkelRegion label="Đang tải trang cung">
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
