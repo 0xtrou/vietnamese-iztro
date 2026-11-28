@@ -35,7 +35,7 @@ export function HomeSkeleton({ signedIn = false }: { signedIn?: boolean }) {
               <div style={{ height: 17, marginBottom: 12, display: "flex", alignItems: "center" }}><Skel w={170} h={11} /></div>
               <div style={{ display: "grid", gap: 8 }}>
                 {[0, 1].map((i) => (
-                  <div key={i} className="surface" style={{ padding: "12px 16px", borderRadius: 12, background: "var(--paper-raised)", height: 68, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", gap: 6 }}>
+                  <div key={i} className="surface" style={{ padding: "12px 16px", borderRadius: 12, background: "var(--paper-raised)", height: 73, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", gap: 6 }}>
                     <Skel w={160} h={18} />
                     <Skel w={230} h={13} />
                   </div>
