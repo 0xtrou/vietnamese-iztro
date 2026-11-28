@@ -1,6 +1,18 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { getChart } from "@/lib/actions/chart";
+import { ChartGeoBlock, withChartGeoMetadata } from "@/lib/server/chart-geo";
+import { PERIOD_KINDS } from "@/lib/server/chart-export";
+import type { PeriodKind } from "@/lib/iztro-service";
 import { loadChartOrSignIn } from "@/lib/auth/require-chart";
 import { pathWithQuery } from "@/lib/auth/next-path";
 import { PalaceShell } from "./PalaceShellLazy";
+
+export async function generateMetadata({ params }: { params: { id: string, branch: string } }): Promise<Metadata> {
+  const chart = await getChart(params.id);
+  if (!chart) return { title: "Lá số không tồn tại" };
+  return withChartGeoMetadata(chart, `/chart/${chart.id}/palace/${params.branch}`, { title: `Cung ${decodeURIComponent(params.branch)} — ${chart.name}` });
+}
 
 export default async function PalacePage({
   params,
@@ -14,7 +26,9 @@ export default async function PalacePage({
     pathWithQuery(`/chart/${params.id}/palace/${params.branch}`, searchParams),
   );
   const isOwner = user?.id === chart.user_id;
+  const pk = PERIOD_KINDS.includes(searchParams.periodKind as PeriodKind) ? (searchParams.periodKind as PeriodKind) : "natal";
   return (
+    <>
     <PalaceShell
       chart={chart}
       branch={decodeURIComponent(params.branch)}
@@ -22,5 +36,9 @@ export default async function PalacePage({
       refYear={searchParams.refYear ? parseInt(searchParams.refYear) : undefined}
       isOwner={isOwner}
     />
+    <Suspense fallback={null}>
+      <ChartGeoBlock chart={chart} path={`/chart/${chart.id}/palace/${params.branch}`} periodKind={pk} refYear={searchParams.refYear ? parseInt(searchParams.refYear) : undefined} branch={decodeURIComponent(params.branch)} />
+    </Suspense>
+    </>
   );
 }

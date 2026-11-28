@@ -44,7 +44,7 @@ export class FakeD1 {
   constructor() {
     this.db = new DatabaseSync(":memory:");
     this.db.exec("PRAGMA foreign_keys = ON;");
-    this.db.exec(readFileSync(resolve(__dirname, "../migrations/0001_init.sql"), "utf8"));
+    this.db.exec(["0001_init.sql", "0003_mcp.sql"].map((f) => readFileSync(resolve(__dirname, "../migrations/" + f), "utf8")).join("\n"));
   }
   prepare(sql: string) {
     return new FakeStatement(this.db, sql);

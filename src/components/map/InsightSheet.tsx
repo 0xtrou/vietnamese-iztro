@@ -2,9 +2,10 @@
 
 /**
  * Bottom sheet "Soi chiếu" cho mobile: thu gọn (tên cung + sao chính) / kéo lên để đọc hết.
- * Đặt trên tab bar dưới (nếu có) qua biến CSS --mobile-tabbar-h (mặc định 0).
+ * Đặt ngay trên tab bar dưới của AppNav khi tab bar hiện (<=767px).
  */
 import { useRef, useState, type ReactNode } from "react";
+import { useMedia } from "./use-layout-mode";
 
 export const SHEET_PEEK_PX = 132;
 
@@ -12,12 +13,14 @@ export function InsightSheet({ peek, children }: { peek: ReactNode; children: Re
   const [open, setOpen] = useState(false);
   const startY = useRef<number | null>(null);
   const dragged = useRef(false);
+  // Tab bar dưới của AppNav (56px) hiện ở <=767px.
+  const hasTabbar = useMedia("(max-width: 767px)");
 
   return (
     <section
       aria-label="Soi chiếu cung đang chọn"
       style={{
-        position: "fixed", left: 0, right: 0, bottom: "var(--mobile-tabbar-h, 0px)", zIndex: 30,
+        position: "fixed", left: 0, right: 0, bottom: hasTabbar ? "calc(56px + env(safe-area-inset-bottom))" : 0, zIndex: 30,
         height: open ? "min(78vh, 680px)" : SHEET_PEEK_PX, transition: "height .22s ease",
         background: "var(--paper-raised)", borderTop: "1px solid var(--rule)", borderRadius: "18px 18px 0 0",
         boxShadow: "0 -6px 20px rgba(0,0,0,0.14)", display: "flex", flexDirection: "column", overflow: "hidden",

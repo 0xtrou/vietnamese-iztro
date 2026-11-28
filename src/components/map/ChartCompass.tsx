@@ -139,7 +139,7 @@ export function CompassFull({ astrolabe, input, period, phiHoa, onOverview }: Co
 export function CompassCell({ astrolabe, input, period, phiHoa, onOverview, mini }: CompassProps & { mini: boolean }) {
   const base: CSSProperties = {
     gridRow: "2 / span 2", gridColumn: "2 / span 2", border: "1px solid var(--rule)", borderRadius: 12,
-    background: "var(--paper-raised)", boxSizing: "border-box", minWidth: 0, minHeight: 0, position: "relative",
+    background: "var(--paper-raised)", boxSizing: "border-box", minWidth: 0, minHeight: 0, position: "relative", zIndex: 2,
   };
   if (mini) {
     return (

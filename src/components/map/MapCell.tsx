@@ -78,7 +78,7 @@ export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, setRef }
         gridRow: cell.row + 1,
         gridColumn: cell.col + 1,
         background: tint,
-        opacity: dimmed ? 0.62 : 1,
+        opacity: dimmed ? 0.68 : 1,
         border: selected ? "2px solid var(--accent)" : "1px solid var(--rule)",
         borderRadius: compact ? 8 : 10,
         boxSizing: "border-box",

@@ -178,14 +178,18 @@ export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, s
           />
         </div>
 
-        <svg
-          width={size.w}
-          height={size.h}
-          viewBox={`0 0 ${size.w || 1} ${size.h || 1}`}
-          aria-hidden="true"
-          focusable="false"
-          style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none", overflow: "visible", zIndex: 3 }}
-        >
+        {/* Lớp 1: đường ngắm — nằm DƯỚI ô la bàn để không cắt chữ ở giữa */}
+        <svg width={size.w} height={size.h} viewBox={`0 0 ${size.w || 1} ${size.h || 1}`} aria-hidden="true" focusable="false"
+          style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none", overflow: "visible", zIndex: 1 }}>
+          <g style={{ stroke: "var(--accent)" }} strokeWidth={compact ? 1.2 : 1.5} strokeDasharray="5 5" opacity={0.8}>
+            {lines.map((l) => (
+              <line key={l.b} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
+            ))}
+          </g>
+        </svg>
+        {/* Lớp 2: dòng chảy phi hóa — nằm TRÊN cùng */}
+        <svg width={size.w} height={size.h} viewBox={`0 0 ${size.w || 1} ${size.h || 1}`} aria-hidden="true" focusable="false"
+          style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none", overflow: "visible", zIndex: 3 }}>
           <defs>
             {HOA_ORDER.map(({ k }) => (
               <marker key={k} id={`lm-arrow-${k}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
@@ -193,11 +197,6 @@ export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, s
               </marker>
             ))}
           </defs>
-          <g style={{ stroke: "var(--accent)" }} strokeWidth={compact ? 1.2 : 1.5} strokeDasharray="5 5" opacity={0.8}>
-            {lines.map((l) => (
-              <line key={l.b} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} />
-            ))}
-          </g>
           <g fill="none" strokeWidth={compact ? 1.8 : 2.4} strokeLinecap="round" opacity={0.9}>
             {flows.map((f) => (
               <path key={f.id} d={f.d} style={{ stroke: HOA_VAR[f.key] }} markerEnd={`url(#lm-arrow-${f.key})`} />
