@@ -51,7 +51,7 @@ export function HomeSkeleton({ signedIn = false }: { signedIn?: boolean }) {
             </div>
           )}
 
-          <div className="surface" style={{ padding: 24, borderRadius: 14, background: "var(--paper-raised)" }}>
+          <div className="surface onboard-form" style={{ padding: 24, borderRadius: 14, background: "var(--paper-raised)" }}>
             <div style={{ height: 17, marginBottom: 18, display: "flex", alignItems: "center" }}><Skel w={130} h={11} /></div>
             <Field />
             <div className="form-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
