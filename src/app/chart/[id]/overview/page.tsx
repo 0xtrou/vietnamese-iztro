@@ -1,6 +1,18 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { getChart } from "@/lib/actions/chart";
+import { ChartGeoBlock, withChartGeoMetadata } from "@/lib/server/chart-geo";
+import { PERIOD_KINDS } from "@/lib/server/chart-export";
+import type { PeriodKind } from "@/lib/iztro-service";
 import { loadChartOrSignIn } from "@/lib/auth/require-chart";
 import { pathWithQuery } from "@/lib/auth/next-path";
 import { OverviewShell } from "./OverviewShellLazy";
+
+export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+  const chart = await getChart(params.id);
+  if (!chart) return { title: "Lá số không tồn tại" };
+  return withChartGeoMetadata(chart, `/chart/${chart.id}/overview`, { title: `Luận giải chung — ${chart.name}` });
+}
 
 export default async function OverviewPage({
   params,
@@ -14,12 +26,18 @@ export default async function OverviewPage({
     pathWithQuery(`/chart/${params.id}/overview`, searchParams),
   );
   const isOwner = user?.id === chart.user_id;
+  const pk = PERIOD_KINDS.includes(searchParams.periodKind as PeriodKind) ? (searchParams.periodKind as PeriodKind) : "natal";
   return (
+    <>
     <OverviewShell
       chart={chart}
       periodKind={searchParams.periodKind}
       refYear={searchParams.refYear ? parseInt(searchParams.refYear) : undefined}
       isOwner={isOwner}
     />
+    <Suspense fallback={null}>
+      <ChartGeoBlock chart={chart} path={`/chart/${chart.id}/overview`} periodKind={pk} refYear={searchParams.refYear ? parseInt(searchParams.refYear) : undefined} />
+    </Suspense>
+    </>
   );
 }

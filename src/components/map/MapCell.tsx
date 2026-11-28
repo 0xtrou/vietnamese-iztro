@@ -1,0 +1,296 @@
+"use client";
+
+/**
+ * Một ô cung trên bản đồ. Hai chế độ:
+ *  - "full": đủ dữ liệu như ChartView cũ (sao + độ sáng + Hóa natal + sao lẻ + vòng + Tuần/Triệt
+ *    + phi hóa đi ra + phi hóa nhập về + Đại hạn + sao Lưu).
+ *  - "compact" (điện thoại): tên cung + chính tinh + độ sáng + chấm Hóa; phần còn lại nằm ở panel Soi chiếu.
+ */
+import type { CSSProperties } from "react";
+import { MUTAGEN_LABELS, PHI_HOA_LABELS, type MutagenKey } from "@/lib/iztro-service";
+import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
+import { HOA_VAR, MIEN_VAR } from "@/lib/mien";
+import type { CellModel, StarLine } from "./map-data";
+
+export function starColor(name: string): string {
+  const el = elementOf(name);
+  return el ? ELEMENT_VARS[el] : "var(--ink)";
+}
+export function fadedStarColor(name: string): string {
+  const el = elementOf(name);
+  return el ? ELEMENT_VARS[el] : "var(--ink-soft)";
+}
+
+const ellipsis: CSSProperties = { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 };
+
+export function HoaPill({ k, prefix }: { k: MutagenKey; prefix?: string }) {
+  return (
+    <span
+      style={{
+        flexShrink: 0, fontSize: 10, fontWeight: 600, lineHeight: 1.3, padding: "0 6px",
+        borderRadius: 999, color: HOA_VAR[k], border: `1px solid ${HOA_VAR[k]}`, whiteSpace: "nowrap",
+      }}
+      title={`Hóa ${MUTAGEN_LABELS[k]} (bản mệnh)`}
+    >
+      {prefix}{MUTAGEN_LABELS[k]}
+    </span>
+  );
+}
+
+export interface CellTag { text: string; tone: "accent" | "ink" | "indigo" }
+
+const TAG_BG: Record<CellTag["tone"], string> = {
+  accent: "var(--accent)",
+  ink: "var(--ink)",
+  indigo: "var(--indigo)",
+};
+
+export interface MapCellProps {
+  cell: CellModel;
+  mode: "full" | "compact";
+  selected: boolean;
+  dimmed: boolean;
+  tags: CellTag[];
+  onSelect: (branch: string) => void;
+  setRef: (branch: string, el: HTMLDivElement | null) => void;
+}
+
+export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, setRef }: MapCellProps) {
+  const compact = mode === "compact";
+  const tint = cell.mien ? MIEN_VAR[cell.mien] : "var(--paper-deep)";
+  const differs = cell.natalName !== cell.periodName;
+
+  return (
+    <div
+      ref={(el) => setRef(cell.branch, el)}
+      role="button"
+      tabIndex={0}
+      aria-pressed={selected}
+      aria-label={`Cung ${cell.periodName}, ${cell.stem} ${cell.branch}. Bấm để soi chiếu.`}
+      onClick={() => onSelect(cell.branch)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect(cell.branch);
+        }
+      }}
+      style={{
+        gridRow: cell.row + 1,
+        gridColumn: cell.col + 1,
+        background: tint,
+        opacity: dimmed ? 0.68 : 1,
+        border: selected ? "2px solid var(--accent)" : "1px solid var(--rule)",
+        borderRadius: compact ? 8 : 10,
+        boxSizing: "border-box",
+        padding: compact ? "7px 6px 6px" : "12px 12px 10px",
+        display: "flex",
+        flexDirection: "column",
+        gap: compact ? 2 : 5,
+        position: "relative",
+        cursor: "pointer",
+        minWidth: 0,
+        color: "var(--ink)",
+        transition: "opacity .15s",
+      }}
+    >
+      {tags.length > 0 && (
+        <span style={{ position: "absolute", top: -9, left: 8, right: 8, display: "flex", gap: 4, pointerEvents: "none", zIndex: 2 }}>
+          {tags.map((t) => (
+            <span
+              key={t.text}
+              style={{
+                fontSize: compact ? 8.5 : 10, fontWeight: 600, letterSpacing: 0.4, padding: compact ? "1px 5px" : "2px 8px",
+                borderRadius: 999, background: TAG_BG[t.tone], color: "var(--paper)", whiteSpace: "nowrap", textTransform: "uppercase",
+              }}
+            >
+              {t.text}
+            </span>
+          ))}
+        </span>
+      )}
+
+      {/* Tên cung + can chi */}
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 6, minWidth: 0 }}>
+        <span style={{ fontFamily: "var(--serif)", fontWeight: 500, fontSize: compact ? 13 : 17, lineHeight: 1.2, ...ellipsis }}>
+          {cell.periodName}
+        </span>
+        {!compact && (
+          <span style={{ fontSize: 11, color: "var(--ink-soft)", flexShrink: 0, whiteSpace: "nowrap" }}>
+            {cell.stem} {cell.branch}
+          </span>
+        )}
+      </div>
+      {!compact && differs && (
+        <span style={{ fontSize: 10, color: "var(--ink-soft)", fontStyle: "italic", marginTop: -3, ...ellipsis }}>
+          bản mệnh: {cell.natalName}
+        </span>
+      )}
+
+      {compact ? <CompactBody cell={cell} /> : <FullBody cell={cell} />}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+
+function StarRow({ s, size, bold }: { s: StarLine; size: number; bold?: boolean }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 5, minWidth: 0, lineHeight: 1.3 }}>
+      <span aria-hidden style={{ width: 7, height: 7, borderRadius: 999, background: starColor(s.name), flexShrink: 0 }} />
+      <span style={{ fontSize: size, fontWeight: bold ? 600 : 500, color: starColor(s.name), ...ellipsis }}>{s.name}</span>
+      {s.brightness && (
+        <span style={{ fontSize: 10, color: "var(--ink-soft)", flexShrink: 0, whiteSpace: "nowrap" }}>{s.brightness}</span>
+      )}
+      {s.hoa && <HoaPill k={s.hoa} />}
+    </div>
+  );
+}
+
+function FullBody({ cell }: { cell: CellModel }) {
+  const y = cell.yearly;
+  const hasYearly = y && (y.suiqianStar || y.jiangqianStar || y.yearlyMutagens.length > 0 || y.extraStars.length > 0);
+  return (
+    <>
+      <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+        {cell.major.map((s) => <StarRow key={s.name} s={s} size={14} bold />)}
+        {cell.minor.map((s) => <StarRow key={s.name} s={s} size={12} />)}
+      </div>
+
+      {cell.adjective.length > 0 && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "0 8px", fontSize: 10.5, fontStyle: "italic", lineHeight: 1.45 }}>
+          {cell.adjective.map((n) => (
+            <span key={n} style={{ color: fadedStarColor(n), whiteSpace: "nowrap" }}>{n}</span>
+          ))}
+        </div>
+      )}
+
+      {cell.topRings.length > 0 && (
+        <div style={{ fontSize: 10, color: "var(--ink-soft)", lineHeight: 1.45 }}>
+          {cell.topRings.map((n, i) => (
+            <span key={n + i}>
+              {i > 0 && " · "}
+              <span style={{ color: fadedStarColor(n), whiteSpace: "nowrap" }}>{n}</span>
+            </span>
+          ))}
+        </div>
+      )}
+
+      {hasYearly && y && (
+        <div style={{ borderTop: "1px dashed var(--rule)", paddingTop: 4, fontSize: 10, color: "var(--ink-soft)", lineHeight: 1.5 }}>
+          {y.yearlyMutagens.length > 0 && (
+            <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginBottom: 2 }}>
+              {y.yearlyMutagens.map((m, i) => (
+                <span
+                  key={i}
+                  title={`Lưu Hóa ${MUTAGEN_LABELS[m.key]} năm này gắn vào ${m.starName}`}
+                  style={{ fontSize: 10, fontWeight: 600, padding: "0 6px", borderRadius: 999, color: HOA_VAR[m.key], border: `1px solid ${HOA_VAR[m.key]}`, whiteSpace: "nowrap" }}
+                >
+                  Lưu Hóa {MUTAGEN_LABELS[m.key]}
+                </span>
+              ))}
+            </div>
+          )}
+          {y.extraStars.length > 0 && (
+            <div>
+              {y.extraStars.map((s, i) => (
+                <span key={i}>
+                  {i > 0 && " · "}
+                  <span style={{ color: fadedStarColor(s.name), fontWeight: 500, whiteSpace: "nowrap" }}>{s.name}</span>
+                </span>
+              ))}
+            </div>
+          )}
+          {(y.suiqianStar || y.jiangqianStar) && (
+            <div>
+              {y.suiqianStar && <span style={{ marginRight: 8, whiteSpace: "nowrap" }}>Lưu <span style={{ color: fadedStarColor(y.suiqianStar) }}>{y.suiqianStar}</span></span>}
+              {y.jiangqianStar && <span style={{ whiteSpace: "nowrap" }}>Lưu <span style={{ color: fadedStarColor(y.jiangqianStar) }}>{y.jiangqianStar}</span></span>}
+            </div>
+          )}
+        </div>
+      )}
+
+      <div style={{ marginTop: "auto", paddingTop: 4, display: "flex", flexDirection: "column", gap: 4 }}>
+        {(cell.triet || cell.tuan) && (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
+            {cell.triet && (
+              <span title={`Triệt — cặp với cung ${cell.triet.partner}`} style={{ fontSize: 10, padding: "0 6px", borderRadius: 999, background: "var(--crimson)", color: "var(--paper)", whiteSpace: "nowrap" }}>
+                Triệt ↔ {cell.triet.partner}
+              </span>
+            )}
+            {cell.tuan && (
+              <span title={`Tuần — cặp với cung ${cell.tuan.partner}`} style={{ fontSize: 10, padding: "0 6px", borderRadius: 999, background: "var(--indigo)", color: "var(--paper)", whiteSpace: "nowrap" }}>
+                Tuần ↔ {cell.tuan.partner}
+              </span>
+            )}
+          </div>
+        )}
+
+        {cell.outgoing.length > 0 && (
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "0 8px", fontSize: 10, lineHeight: 1.45 }}>
+            {cell.outgoing.map((m) => {
+              const label = m.isSelf ? "tự hóa" : m.targetPalace ? `→ ${m.targetPalace}` : "(không hiện)";
+              const tip = m.isSelf
+                ? `Tự hóa ${MUTAGEN_LABELS[m.key]} — ${m.starName} (theo can ${cell.stem})`
+                : m.targetPalace
+                  ? `Hóa ${MUTAGEN_LABELS[m.key]} → ${m.starName} tại cung ${m.targetPalace} (${m.targetBranch})`
+                  : `Sao ${m.starName} không hiện trên lá số`;
+              return (
+                <div key={m.key} title={tip} style={{ color: HOA_VAR[m.key], ...ellipsis }}>
+                  <strong>{MUTAGEN_LABELS[m.key]}</strong>
+                  <span style={{ color: m.isSelf ? HOA_VAR[m.key] : "var(--ink-soft)", fontStyle: m.isSelf ? "italic" : "normal", fontWeight: m.isSelf ? 600 : 400, opacity: !m.targetPalace && !m.isSelf ? 0.6 : 1 }}>
+                    {" "}{label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {cell.landings.length > 0 && (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 3 }}>
+            {cell.landings.map((ph, i) => (
+              <span
+                key={i}
+                title={`Phi hóa giai đoạn: ${PHI_HOA_LABELS[ph.key]} → ${ph.starName} (nhập về cung này)`}
+                style={{ fontSize: 10, padding: "0 6px", borderRadius: 4, background: HOA_VAR[ph.key], color: "var(--paper)", whiteSpace: "nowrap", maxWidth: "100%", ...ellipsis }}
+              >
+                ↓ Hóa {MUTAGEN_LABELS[ph.key]} {ph.starName}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 6, fontSize: 10.5, color: "var(--ink-soft)" }}>
+          <span style={{ whiteSpace: "nowrap" }}>{cell.decadalRange ? `${cell.decadalRange[0]}-${cell.decadalRange[1]}t` : ""}</span>
+          {cell.changsheng && <span style={{ fontStyle: "italic", letterSpacing: 0.4, ...ellipsis }}>{cell.changsheng}</span>}
+        </div>
+      </div>
+    </>
+  );
+}
+
+function CompactBody({ cell }: { cell: CellModel }) {
+  const stars = cell.major.length > 0 ? cell.major : cell.minor.slice(0, 2);
+  const abbr = (b: string | null) => (b ? b.slice(0, 1) : "");
+  return (
+    <>
+      <div style={{ display: "flex", flexDirection: "column", gap: 1 }}>
+        {stars.map((s) => (
+          <div key={s.name} style={{ display: "flex", alignItems: "center", gap: 3, minWidth: 0, lineHeight: 1.25 }}>
+            <span style={{ fontSize: 10.5, fontWeight: 600, color: starColor(s.name), ...ellipsis }}>{s.name}</span>
+            {s.brightness && <span style={{ fontSize: 9, color: "var(--ink-soft)", flexShrink: 0 }}>{abbr(s.brightness)}</span>}
+            {s.hoa && <span aria-label={`Hóa ${MUTAGEN_LABELS[s.hoa]}`} style={{ width: 7, height: 7, borderRadius: 999, background: HOA_VAR[s.hoa], flexShrink: 0 }} />}
+          </div>
+        ))}
+      </div>
+      <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 3, fontSize: 9.5, color: "var(--ink-soft)" }}>
+        <span style={{ whiteSpace: "nowrap" }}>{cell.branch}</span>
+        <span style={{ display: "flex", gap: 2 }} aria-hidden>
+          {cell.landings.map((ph, i) => (
+            <span key={i} style={{ width: 6, height: 6, borderRadius: 2, background: HOA_VAR[ph.key] }} />
+          ))}
+        </span>
+      </div>
+    </>
+  );
+}

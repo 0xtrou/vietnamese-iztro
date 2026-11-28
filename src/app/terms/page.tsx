@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AppHeader } from "@/components/AppHeader";
+import { AppNav } from "@/components/nav/AppNav";
 
 export const metadata: Metadata = {
   title: "Điều khoản sử dụng",
@@ -9,10 +9,10 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader title="Tử Vi Đẩu Số Việt" />
+      <AppNav />
       <main className="screen-main" style={{ maxWidth: 720 }}>
         <div className="label-eyebrow" style={{ marginBottom: 8 }}>Tài liệu</div>
-        <h1 className="h1-screen" style={{ fontFamily: "var(--serif)", marginBottom: 24 }}>
+        <h1 className="h1-screen" style={{ fontFamily: "var(--serif)", fontWeight: 500, marginBottom: 24 }}>
           Điều khoản sử dụng
         </h1>
         <p style={{ fontSize: 13, color: "var(--ink-3)", marginBottom: 32, fontStyle: "italic" }}>

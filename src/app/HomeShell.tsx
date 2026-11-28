@@ -58,8 +58,8 @@ export function HomeShell({ userEmail, userId, dbCharts }: Props) {
   return (
     <>
       {migrationStatus.kind === "done" && migrationStatus.imported > 0 && (
-        <div style={{ background: "var(--accent)", color: "var(--paper)", padding: "10px 16px", textAlign: "center", fontSize: 13 }}>
-          ✓ Đã đưa {migrationStatus.imported} lá số từ trình duyệt này vào tài khoản.
+        <div role="status" style={{ background: "var(--paper-raised)", borderBottom: "1px solid var(--rule-soft)", borderLeft: "3px solid var(--accent)", color: "var(--ink-soft)", padding: "10px 16px", textAlign: "center", fontSize: 13 }}>
+          Đã đưa {migrationStatus.imported} lá số từ trình duyệt này vào tài khoản.
         </div>
       )}
       <OnboardScreen

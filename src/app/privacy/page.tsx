@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AppHeader } from "@/components/AppHeader";
+import { AppNav } from "@/components/nav/AppNav";
 
 export const metadata: Metadata = {
   title: "Chính sách bảo mật",
@@ -9,10 +9,10 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppHeader title="Tử Vi Đẩu Số Việt" />
+      <AppNav />
       <main className="screen-main" style={{ maxWidth: 720 }}>
         <div className="label-eyebrow" style={{ marginBottom: 8 }}>Tài liệu</div>
-        <h1 className="h1-screen" style={{ fontFamily: "var(--serif)", marginBottom: 24 }}>
+        <h1 className="h1-screen" style={{ fontFamily: "var(--serif)", fontWeight: 500, marginBottom: 24 }}>
           Chính sách bảo mật
         </h1>
         <p style={{ fontSize: 13, color: "var(--ink-3)", marginBottom: 32, fontStyle: "italic" }}>
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
               <li><strong>Lá số</strong>: tên, giới tính, ngày sinh, giờ sinh, loại lịch và nơi sinh tuỳ chọn; được lưu trong cơ sở dữ liệu.</li>
               <li><strong>Luận giải sâu</strong>: nội dung đã tạo, thời điểm tạo và định danh lá số được lưu để bạn mở lại nhanh.</li>
               <li><strong>Nhật ký kiểm tra</strong>: thời điểm + phạm vi của mỗi yêu cầu luận giải sâu (giúp phát hiện lạm dụng).</li>
-              <li><strong>Cookie</strong>: cookie phiên đăng nhập do Supabase đặt, được cấu hình để mã trên trang không đọc được trực tiếp.</li>
+              <li><strong>Cookie</strong>: cookie phiên đăng nhập (Better Auth), được cấu hình để mã trên trang không đọc được trực tiếp.</li>
             </ul>
             <p style={{ marginTop: 12 }}>
               <strong>Không lưu trong hồ sơ tài khoản</strong>: địa chỉ mạng cá nhân (IP), ngoài nhật ký kỹ thuật tạm thời của máy chủ;
@@ -45,8 +45,7 @@ export default function PrivacyPage() {
           <Section title="3. Bên thứ ba có quyền tiếp cận dữ liệu">
             <ul>
               <li>
-                <strong>Supabase</strong>: lưu trữ tài khoản, lá số, dữ liệu luận giải đã lưu và nhật ký kiểm tra.
-                Hệ thống của Supabase đặt tại Mỹ hoặc châu Âu (tuỳ vùng máy chủ).
+                <strong>Cloudflare</strong> (Workers + D1): chạy ứng dụng và lưu tài khoản, lá số, dữ liệu luận giải đã lưu và nhật ký kiểm tra.
               </li>
               <li>
                 <strong>Máy chủ luận giải sâu</strong> (llm.solo.engineer): khi bạn yêu cầu luận giải chi tiết,
@@ -54,7 +53,11 @@ export default function PrivacyPage() {
                 Tên đầy đủ và ngày sinh không được gửi đi, trừ khi thật sự cần cho ngữ cảnh bạn yêu cầu.
               </li>
               <li>
-                <strong>Caddy + Cloudflare</strong>: hạ tầng kết nối và tên miền; Cloudflare chỉ phân giải tên miền, không trung chuyển dữ liệu người dùng.
+                <strong>Resend</strong>: gửi thư đăng nhập (chỉ địa chỉ thư điện tử). <strong>Google</strong>: nếu bạn đăng nhập bằng Google.
+              </li>
+              <li>
+                <strong>Agent bên ngoài (MCP)</strong>: lá số công khai có thể được agent đọc qua địa chỉ MCP mà không cần token;
+                lá số riêng tư chỉ đọc được bằng token hoặc quyền OAuth chủ lá số cấp. Chỉ đọc, không sửa. Nhật ký quan sát không bao giờ được chia sẻ.
               </li>
             </ul>
             <p style={{ marginTop: 12 }}>
@@ -73,8 +76,8 @@ export default function PrivacyPage() {
 
           <Section title="5. Bảo mật dữ liệu">
             <ul>
-              <li>Mã hóa kết nối toàn trang bằng chứng chỉ tự động qua Caddy.</li>
-              <li>Phân quyền theo từng dòng dữ liệu trên Supabase — mỗi người dùng chỉ truy cập được lá số của mình.</li>
+              <li>Mã hóa kết nối toàn trang (HTTPS qua Cloudflare).</li>
+              <li>Kiểm tra quyền ở máy chủ cho mọi thao tác — chỉ chủ lá số sửa, xoá hay đọc luận giải đã lưu của lá số đó.</li>
               <li>Các khoá vận hành nhạy cảm được lưu phía máy chủ, không lộ ra trình duyệt.</li>
               <li>Cookie phiên được thiết lập để hạn chế truy cập từ mã trên trang và chỉ gửi qua kết nối an toàn.</li>
             </ul>
@@ -82,7 +85,7 @@ export default function PrivacyPage() {
 
           <Section title="6. Cookie và theo dõi">
             <ul>
-              <li>Một cookie phiên do Supabase đặt, cần thiết để đăng nhập.</li>
+              <li>Một cookie phiên (Better Auth), cần thiết để đăng nhập.</li>
               <li>Bộ nhớ cục bộ trên trình duyệt để lưu lại nội dung luận giải sâu và tuỳ chỉnh hiển thị (giao diện, tầng đọc, khung diễn giải).</li>
               <li>Không dùng công cụ đo lường hoặc theo dõi quảng cáo của bên thứ ba.</li>
             </ul>
