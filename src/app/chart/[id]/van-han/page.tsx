@@ -1,0 +1,29 @@
+import type { Metadata } from "next";
+import { getChart } from "@/lib/actions/chart";
+import { loadChartOrSignIn } from "@/lib/auth/require-chart";
+import { pathWithQuery } from "@/lib/auth/next-path";
+import { withChartGeoMetadata } from "@/lib/server/chart-geo";
+import { VanHanShell } from "./VanHanShellLazy";
+
+export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+  const chart = await getChart(params.id);
+  if (!chart) return { title: "Lá số không tồn tại" };
+  return withChartGeoMetadata(chart, `/chart/${chart.id}/van-han`, {
+    title: `Vận hạn · ${chart.name}`,
+    description: `Đại hạn, Lưu niên, Tiểu hạn trong lá số Tử Vi của ${chart.name}`,
+  });
+}
+
+export default async function VanHanPage({
+  params,
+  searchParams,
+}: {
+  params: { id: string };
+  searchParams: { periodKind?: string; refYear?: string };
+}) {
+  const { chart, user } = await loadChartOrSignIn(
+    params.id,
+    pathWithQuery(`/chart/${params.id}/van-han`, searchParams),
+  );
+  return <VanHanShell chart={chart} isOwner={user?.id === chart.user_id} />;
+}

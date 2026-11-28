@@ -22,7 +22,7 @@ import { MobileTabBar } from "./MobileTabBar";
 import { RightDrawer } from "./RightDrawer";
 import { ThemeButton, iconBtn } from "./ThemeButton";
 
-export type AppNavTab = "map" | "overview" | "palace" | "canxuong";
+export type AppNavTab = "map" | "overview" | "palace" | "canxuong" | "vanhan";
 
 export interface AppNavProps {
   chart?: { id: string; name: string; subtitle?: string };
@@ -45,17 +45,6 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
 
   const canOwner = !!(isOwner && chart && input);
   const lensLabel = `${LAYER_NAME[layer]} · ${FRAME_NAME[frame]}`;
-  const tabHref = chart
-    ? { map: `/chart/${chart.id}`, overview: `/chart/${chart.id}/overview?periodKind=natal`, canxuong: `/chart/${chart.id}/can-xuong` }
-    : null;
-  const tabs = tabHref
-    ? ([
-        { key: "map", label: "Lá số", href: tabHref.map },
-        { key: "overview", label: "Luận giải chung", href: tabHref.overview },
-        { key: "canxuong", label: "Cân xương", href: tabHref.canxuong },
-      ] as const)
-    : [];
-  const isActive = (k: string) => active === k || (k === "map" && active === "palace");
 
   const lensBtn = (compact: boolean) => (
     <button
@@ -108,32 +97,7 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
             <>
               <span aria-hidden="true" style={{ width: 1, height: 28, background: "var(--line)", flexShrink: 0 }} />
               <div style={{ flex: "0 1 240px", minWidth: 120, display: "flex" }}><ChartSwitcher chart={chart} /></div>
-              <nav aria-label="Trang của lá số" style={{ display: "flex", gap: 4, marginLeft: 8, flexShrink: 0 }}>
-                {tabs.map((t) => (
-                  <a
-                    key={t.key}
-                    href={t.href}
-                    className="nav-tab"
-                    aria-current={isActive(t.key) ? "page" : undefined}
-                    style={{
-                      height: 40,
-                      padding: "0 14px",
-                      display: "flex",
-                      alignItems: "center",
-                      borderRadius: 8,
-                      background: isActive(t.key) ? "var(--ink)" : "transparent",
-                      color: isActive(t.key) ? "var(--paper)" : "var(--ink-soft)",
-                      textDecoration: "none",
-                      fontSize: 14,
-                      fontWeight: 500,
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {t.label}
-                    
-                  </a>
-                ))}
-              </nav>
+
             </>
           )}
           <div style={{ flexGrow: 1 }} />

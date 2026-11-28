@@ -12,7 +12,7 @@ import {
   type ChartOptions,
   type Gender,
 } from "@/lib/iztro-service";
-import { deleteChart, updateChart } from "@/lib/actions/chart";
+import { deleteChart, setChartPublic, updateChart } from "@/lib/actions/chart";
 import { useDrawer } from "./drawer-context";
 
 interface OptionDef {
@@ -180,6 +180,22 @@ export function ChartTab({
   const [form, setForm] = useState(() => toForm(input));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState<string | null>(null);
+  const [pub, setPub] = useState<boolean | null>(isPublic);
+  const [pubPending, setPubPending] = useState(false);
+  const [pubError, setPubError] = useState<string | null>(null);
+  useEffect(() => setPub(isPublic), [isPublic]);
+
+  async function togglePublic() {
+    if (pub === null) return;
+    const next = !pub;
+    setPubPending(true);
+    setPubError(null);
+    const res = await setChartPublic(chartId, next);
+    setPubPending(false);
+    if ("error" in res) { setPubError(res.error); return; }
+    setPub(next);
+    router.refresh();
+  }
 
   useEffect(() => {
     setForm(toForm(input));
@@ -314,12 +330,30 @@ export function ChartTab({
 
       {serverError && <div style={{ fontSize: 13, color: "var(--crimson)" }}>{serverError}</div>}
 
-      {isPublic !== null && (
+      {pub !== null && (
         <Section title="Chia sẻ">
-          <div style={{ display: "flex", flexDirection: "column", gap: 2, padding: "10px 12px", borderRadius: 10, border: "1px solid var(--rule)" }}>
-            <span style={{ fontSize: 14, fontWeight: 500, whiteSpace: "nowrap" }}>{isPublic ? "Công khai: ai có link đều xem được" : "Riêng tư: chỉ bạn xem được"}</span>
-            <span style={{ fontSize: 12, color: "var(--ink-faint)", lineHeight: 1.45 }}>Luận giải chi tiết vẫn chỉ chủ lá số đọc.</span>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "10px 12px", borderRadius: 10, border: "1px solid var(--rule)" }}>
+            <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
+              <span style={{ fontSize: 14, fontWeight: 500, whiteSpace: "nowrap" }}>{pub ? "Công khai" : "Riêng tư"}</span>
+              <span style={{ fontSize: 12, color: "var(--ink-faint)", lineHeight: 1.45 }}>
+                {pub
+                  ? "Ai có link đều xem được lá số, kể cả agent qua MCP. Luận giải chi tiết vẫn chỉ bạn đọc."
+                  : "Chỉ bạn xem được lá số. Agent cần token hoặc quyền OAuth bạn cấp."}
+              </span>
+            </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={pub}
+              aria-label="Công khai lá số"
+              disabled={pubPending}
+              onClick={togglePublic}
+              style={{ width: 46, height: 28, borderRadius: 999, border: "none", background: pub ? "var(--accent)" : "var(--rule)", position: "relative", flexShrink: 0, cursor: "pointer" }}
+            >
+              <span style={{ position: "absolute", top: 3, left: pub ? 21 : 3, width: 22, height: 22, borderRadius: 999, background: "#FFFFFF", transition: "left 120ms" }} />
+            </button>
           </div>
+          {pubError && <div style={{ fontSize: 13, color: "var(--crimson)" }}>{pubError}</div>}
         </Section>
       )}
 
