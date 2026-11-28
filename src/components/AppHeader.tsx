@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { loadPrefs, savePrefs } from "@/lib/iztro-service";
+import { loadPrefs, savePrefs } from "@/lib/local-store";
 import { AuthButton } from "./AuthButton";
 import { SettingsDrawer, SettingsButton } from "./SettingsDrawer";
 

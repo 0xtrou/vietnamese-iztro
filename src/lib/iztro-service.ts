@@ -102,29 +102,8 @@ export interface ValidationResult {
   errors: Record<string, string>;
 }
 
-export function validateBirthInput(input: BirthInput): ValidationResult {
-  const errors: Record<string, string> = {};
-  if (!input.name.trim()) errors.name = "Cần nhập họ tên";
-
-  const m = input.date.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-  if (!m) {
-    errors.date = "Ngày không hợp lệ — định dạng YYYY-M-D";
-  } else {
-    const year = Number(m[1]), month = Number(m[2]), day = Number(m[3]);
-    if (year < 1900 || year > 2100) errors.date = "Năm phải từ 1900 đến 2100";
-    else if (month < 1 || month > 12) errors.date = "Tháng phải từ 1 đến 12";
-    else if (day < 1 || day > 31) errors.date = "Ngày phải từ 1 đến 31";
-    if (!errors.date && input.calendar === "solar") {
-      const dt = new Date(year, month - 1, day);
-      if (dt.getFullYear() !== year || dt.getMonth() !== month - 1 || dt.getDate() !== day) {
-        errors.date = "Ngày tháng không tồn tại";
-      }
-    }
-  }
-
-  if (input.timeIndex < 0 || input.timeIndex > 12) errors.time = "Giờ sinh không hợp lệ";
-  return { ok: Object.keys(errors).length === 0, errors };
-}
+// validateBirthInput nằm ở file riêng (không import iztro) để server action không kéo iztro vào bundle.
+export { validateBirthInput } from "./birth-validate";
 
 export function computeAstrolabe(input: BirthInput): Astrolabe {
   const locale = "vi-VN";
@@ -655,92 +634,6 @@ export function resolvePhiHoa(astrolabe: Astrolabe, period: PeriodInfo): PhiHoaL
 }
 
 // ---------------------------------------------------------------------------
-// Persistence
-
-const STORAGE_KEY = "tuvi.charts.v1";
-const JOURNAL_KEY = "tuvi.journal.v1";
-const PREFS_KEY = "tuvi.prefs.v1";
-
-export interface SavedChart {
-  id: string;
-  input: BirthInput;
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface JournalEntry {
-  chartId: string;
-  palaceBranch: string;
-  prompt: string;
-  answer: string;
-  createdAt: string;
-}
-
-export interface Prefs {
-  theme?: "light" | "dark" | "system";
-  activeChartId?: string;
-}
-
-function safeStorage(): Storage | null {
-  if (typeof window === "undefined") return null;
-  try { return window.localStorage; } catch { return null; }
-}
-
-export function loadCharts(): SavedChart[] {
-  const s = safeStorage(); if (!s) return [];
-  try { return JSON.parse(s.getItem(STORAGE_KEY) || "[]"); } catch { return []; }
-}
-
-export function saveChart(input: BirthInput, existingId?: string): SavedChart {
-  const s = safeStorage();
-  const charts = loadCharts();
-  const now = new Date().toISOString();
-  if (existingId) {
-    const idx = charts.findIndex((c) => c.id === existingId);
-    if (idx >= 0) {
-      charts[idx] = { ...charts[idx], input, updatedAt: now };
-      if (s) s.setItem(STORAGE_KEY, JSON.stringify(charts));
-      return charts[idx];
-    }
-  }
-  const id = `chart_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-  const chart: SavedChart = { id, input, createdAt: now, updatedAt: now };
-  charts.unshift(chart);
-  if (s) s.setItem(STORAGE_KEY, JSON.stringify(charts));
-  return chart;
-}
-
-export function deleteChart(id: string): void {
-  const s = safeStorage(); if (!s) return;
-  const charts = loadCharts().filter((c) => c.id !== id);
-  s.setItem(STORAGE_KEY, JSON.stringify(charts));
-  const j = loadJournal().filter((e) => e.chartId !== id);
-  s.setItem(JOURNAL_KEY, JSON.stringify(j));
-}
-
-export function loadJournal(chartId?: string): JournalEntry[] {
-  const s = safeStorage(); if (!s) return [];
-  try {
-    const all: JournalEntry[] = JSON.parse(s.getItem(JOURNAL_KEY) || "[]");
-    return chartId ? all.filter((e) => e.chartId === chartId) : all;
-  } catch { return []; }
-}
-
-export function saveJournalEntry(entry: Omit<JournalEntry, "createdAt">): JournalEntry {
-  const s = safeStorage();
-  const all = loadJournal();
-  const full: JournalEntry = { ...entry, createdAt: new Date().toISOString() };
-  all.unshift(full);
-  if (s) s.setItem(JOURNAL_KEY, JSON.stringify(all));
-  return full;
-}
-
-export function loadPrefs(): Prefs {
-  const s = safeStorage(); if (!s) return {};
-  try { return JSON.parse(s.getItem(PREFS_KEY) || "{}"); } catch { return {}; }
-}
-
-export function savePrefs(p: Prefs): void {
-  const s = safeStorage(); if (!s) return;
-  s.setItem(PREFS_KEY, JSON.stringify({ ...loadPrefs(), ...p }));
-}
+// Persistence (localStorage) — tách sang local-store.ts (không import iztro) để component nhẹ như AppHeader
+// không kéo iztro vào bundle server.
+export * from "./local-store";

@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getDB } from "@/lib/db/d1";
 import { getSessionUser } from "@/lib/auth/server";
-import { validateBirthInput, type BirthInput } from "@/lib/iztro-service";
+import type { BirthInput } from "@/lib/iztro-service";
+import { validateBirthInput } from "@/lib/birth-validate";
 
 export interface ChartRow {
   id: string;
