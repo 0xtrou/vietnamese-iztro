@@ -42,3 +42,4 @@ tmp-test-*
 
 # Content rewrite workspace
 content/_work/
+scripts/content/_*.ts
