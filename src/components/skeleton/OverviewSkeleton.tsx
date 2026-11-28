@@ -61,7 +61,7 @@ export function OverviewSkeleton() {
         @media (max-width: 900px) { .sk-ov-2col { grid-template-columns: 1fr; } .sk-ov-p1 { height: var(--hm); } .sk-ov-fdesc { height: 54px; } .sk-ov-fdesc > :nth-child(2) { display: block; } }
         @media (max-width: 600px) { .sk-ov-title { height: calc(clamp(20px, 4.5vw, 30px) * 2.3); } .sk-ov-title > :nth-child(2) { display: block; } }
       `}</style>
-      <NavSkeleton />
+      <NavSkeleton withReadings />
       <DetailBarSkeleton crumbW={120} />
       <main className="screen-main" style={{ maxWidth: 1120 }}>
         <SkelRegion label="Đang tải luận giải chung">

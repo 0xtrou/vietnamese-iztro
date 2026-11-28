@@ -28,7 +28,7 @@ export function CanXuongSkeleton() {
         .sk-cx-h2 { height: calc(clamp(20px, 5vw, 26px) * 1.15); }
         @media (max-width: 600px) { .sk-cx-m { display: flex !important; } .sk-cx-sub { height: 39px; } }
       `}</style>
-      <NavSkeleton />
+      <NavSkeleton withReadings />
       <DetailBarSkeleton crumbW={80} chip={false} />
       <main className="screen-main" style={{ maxWidth: 820 }}>
         <SkelRegion label="Đang tải cân xương">
