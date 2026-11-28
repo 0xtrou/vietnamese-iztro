@@ -101,7 +101,7 @@ export function CanXuongLinkCard({ preview, onOpen }: { preview?: { totalWeight:
       eyebrow="Cân xương"
       title={
         <>
-          Lăng kính dân gian
+          Cách luận dân gian
           {preview && (
             <span style={{ color: "var(--accent)", marginLeft: 8, whiteSpace: "nowrap" }}>
               · {preview.totalWeight}
@@ -352,8 +352,6 @@ export function PeriodSynthesisCard({
         <article
           className="prose-llm"
           style={{
-            maxHeight: 500,
-            overflowY: "auto",
             paddingTop: 4,
             borderTop: "1px solid var(--rule-soft)",
           }}

@@ -16,6 +16,7 @@ import { AppNav } from "./nav/AppNav";
 import { BRANCH_RING, Crumb, DetailBar, StepButton, chartNavInfo, periodQuery } from "./detail/DetailBar";
 import { MIEN_LABEL, MIEN_VAR, mienOf } from "@/lib/mien";
 import { Markdown } from "./Markdown";
+import { useScrollToHash } from "./detail/anchors";
 import type { Frame, Layer } from "@/lib/interpretation/types";
 import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import { buildCacheKey } from "@/lib/llm-cache";
@@ -51,6 +52,8 @@ export function PalaceScreen({
     return buildPalaceKnowledgePack({ astrolabe, palace, period, index });
   }, [astrolabe, palace, period, index]);
 
+  useScrollToHash(knowledgeStatus === "ready" && !!pack);
+
   const navChart = chartNavInfo(chartId, input);
   const q = periodQuery(period);
 
@@ -84,7 +87,7 @@ export function PalaceScreen({
             backHref={`/chart/${chartId}${q}`}
             period={period}
             trail={[
-              mien ? <Crumb key="m">Miền {MIEN_LABEL[mien]}</Crumb> : null,
+              mien ? <Crumb key="m">Nhóm {MIEN_LABEL[mien]}</Crumb> : null,
               <Crumb key="p" strong>
                 {palace.name}
                 {" · "}
@@ -113,8 +116,8 @@ export function PalaceScreen({
               minWidth: 0,
             }}
           >
-            <div className="label-eyebrow" style={{ marginBottom: 6, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-              {mien ? `Miền ${MIEN_LABEL[mien]}` : "Cung"} · {period.label}
+            <div className="label-eyebrow" style={{ marginBottom: 6 }}>
+              {mien ? `Nhóm ${MIEN_LABEL[mien]}` : "Cung"} · {period.label}
             </div>
             <h1
               className="h1-screen"
@@ -147,6 +150,7 @@ export function PalaceScreen({
 
           {!isOwner && knowledgeStatus === "ready" && (
             <div
+              id="luan-giai-cung"
               style={{
                 padding: "12px 16px",
                 border: "1px solid var(--rule-soft)",
@@ -330,6 +334,7 @@ function SynthesisPanel({
 
   return (
     <div
+      id="luan-giai-cung"
       style={{
         background: "var(--paper-raised)",
         border: "1px solid var(--rule-soft)",
@@ -428,8 +433,6 @@ function SynthesisPanel({
         <article
           className="prose-llm"
           style={{
-            maxHeight: 600,
-            overflowY: "auto",
             paddingTop: 4,
             borderTop: "1px solid var(--rule-soft)",
           }}

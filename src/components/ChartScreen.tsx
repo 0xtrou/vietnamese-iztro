@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * Trang lá số chính — "bản đồ cuộc đời".
- * Bản đồ 4×4 tô màu theo miền + đường ngắm + dòng chảy phi hóa, panel "Soi chiếu" (cột phải / bottom sheet),
- * "Con đường thời gian" (kỳ + Đại hạn) và các card luận giải. Logic iztro/LLM giữ nguyên.
+ * Trang lá số chính — "Lá số".
+ * Lá số 4×4 tô màu theo nhóm + tam phương tứ chính + Phi Hóa, panel "Luận cung" (cột phải / bottom sheet),
+ * "Vận hạn" (kỳ + Đại hạn) và các card luận giải. Logic iztro/LLM giữ nguyên.
  */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Astrolabe,
   PeriodKind,
@@ -31,6 +31,8 @@ import { buildCells } from "./map/map-data";
 import { useLayoutMode } from "./map/use-layout-mode";
 import { MIEN_LABEL } from "@/lib/mien";
 import { starColor } from "./map/MapCell";
+import { listSavedReadings } from "@/lib/actions/readings";
+import { useSettings } from "@/lib/settings-context";
 
 interface ChartProps {
   astrolabe: Astrolabe;
@@ -99,6 +101,35 @@ export function ChartScreen({
   );
   const cell = cells[selected] ?? cells[astrolabe.earthlyBranchOfSoulPalace];
 
+  // Ghim "Đã luận": các cung đã có bản luận giải lưu khớp vận hạn + tầng luận + khung luận đang chọn (chỉ chủ lá số).
+  const { layer, frame } = useSettings();
+  const [saved, setSaved] = useState<Awaited<ReturnType<typeof listSavedReadings>>>(null);
+  useEffect(() => {
+    if (!isOwner) return;
+    let alive = true;
+    listSavedReadings(chartId).then((r) => { if (alive) setSaved(r); }).catch(() => {});
+    return () => { alive = false; };
+  }, [chartId, isOwner]);
+  const pinned = useMemo(() => {
+    const set = new Set<string>();
+    if (!saved) return set;
+    const key = `${periodKind}:${period.label}`;
+    for (const r of saved) {
+      if ((r.scope === "palace-synthesis" || r.scope === "palace") && r.branch && r.periodKey === key && r.layer === layer && r.frame === frame) {
+        set.add(r.branch);
+      }
+    }
+    return set;
+  }, [saved, periodKind, period.label, layer, frame]);
+
+  // URL có hash (vd #van-han) → cuộn tới sau khi render.
+  useEffect(() => {
+    const id = typeof window !== "undefined" ? window.location.hash.slice(1) : "";
+    if (!id) return;
+    const t = setTimeout(() => document.getElementById(decodeURIComponent(id))?.scrollIntoView({ block: "start" }), 150);
+    return () => clearTimeout(t);
+  }, []);
+
   const goOverview = () => onOverview(period, refYear);
   const goPalace = (branch: string) => onPalaceClick(branch, period, refYear);
 
@@ -126,13 +157,13 @@ export function ChartScreen({
       <main
         style={{
           maxWidth: 1440, margin: "0 auto", boxSizing: "border-box",
-          padding: `20px clamp(16px, 3vw, 32px) ${desktop ? 56 : SHEET_PEEK_PX + 56}px`,
+          padding: `20px clamp(16px, 3vw, 32px) ${desktop ? 56 : SHEET_PEEK_PX + 96}px`,
         }}
       >
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "10px 16px", marginBottom: 14 }}>
           <div style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: "2px 12px", minWidth: 0 }}>
             <h1 style={{ margin: 0, fontFamily: "var(--serif)", fontSize: phone ? 24 : 28, fontWeight: 500, whiteSpace: "nowrap" }}>
-              Bản đồ cuộc đời
+              Lá số
             </h1>
             {customOptions && (
               isOwner ? (
@@ -174,6 +205,7 @@ export function ChartScreen({
               onSelect={setSelected}
               onOverview={goOverview}
               compact={phone}
+              pinned={pinned}
             />
             {phone && (
               <div style={{ marginTop: 16, border: "1px solid var(--rule)", borderRadius: 12, background: "var(--paper-raised)", padding: "14px 16px" }}>
@@ -187,9 +219,9 @@ export function ChartScreen({
 
           {desktop && (
             <aside
-              aria-label="Soi chiếu cung đang chọn"
+              aria-label="Luận cung đang chọn"
               style={{
-                position: "sticky", top: 16, maxHeight: "calc(100vh - 32px)", overflowY: "auto", boxSizing: "border-box",
+                boxSizing: "border-box",
                 border: "1px solid var(--rule)", borderRadius: 14, background: "var(--paper-raised)", padding: "22px 26px",
               }}
             >
@@ -221,7 +253,7 @@ export function ChartScreen({
         </div>
 
         {/* Luận giải cards — consistent layout */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 24 }}>
+        <div id="van-han" style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 24, scrollMarginTop: 72 }}>
           <OverviewLinkCard
             label={periodKind === "natal" ? "Bản Mệnh" : period.label}
             onOpen={goOverview}
@@ -242,15 +274,15 @@ export function ChartScreen({
         <InsightSheet
           peek={
             <>
-              <span style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, minWidth: 0 }}>
-                <span style={{ fontFamily: "var(--serif)", fontSize: 21, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 }}>
+              <span style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 8, minWidth: 0 }}>
+                <span style={{ fontFamily: "var(--serif)", fontSize: 21, fontWeight: 500, overflowWrap: "anywhere", minWidth: 0 }}>
                   {cell.periodName}
                 </span>
                 <span style={{ fontSize: 12, color: "var(--ink-soft)", whiteSpace: "nowrap", flexShrink: 0 }}>
                   {cell.mien ? `${MIEN_LABEL[cell.mien]} · ` : ""}{cell.stem} {cell.branch}
                 </span>
               </span>
-              <span style={{ display: "block", fontSize: 13, color: "var(--ink-soft)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+              <span style={{ display: "block", fontSize: 13, color: "var(--ink-soft)", overflowWrap: "anywhere" }}>
                 {peekStars.map((s, i) => (
                   <span key={s.name}>
                     {i > 0 && " · "}
@@ -261,7 +293,7 @@ export function ChartScreen({
                 {peekStars.length === 0 && "Cung không có chính tinh"}
               </span>
               <span style={{ display: "block", fontSize: 12, color: "var(--accent)", fontWeight: 500, marginTop: 2 }}>
-                Kéo lên để soi chiếu
+                Kéo lên để xem chi tiết cung
               </span>
             </>
           }

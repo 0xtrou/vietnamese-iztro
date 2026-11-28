@@ -3,10 +3,10 @@
 /**
  * PalaceCircuitMobile — full-screen mobile layout cho 1 cung.
  * Tabs để tránh scroll dài: Tổng quan / Sao / Phi hóa / Liên quan.
- * Sticky header + sticky bottom CTA.
+ * Không sticky: cả trang cuộn; tiêu đề cung nằm ở PalaceScreen.
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type {
   PalaceKnowledgePack,
   StarPack,
@@ -18,6 +18,7 @@ import { MUTAGEN_LABELS, MUTAGEN_COLORS } from "@/lib/iztro-service";
 import type { MutagenKey } from "@/lib/iztro-service";
 import { elementOf, ELEMENT_VARS, ELEMENT_LABELS } from "@/lib/star-elements";
 import { Markdown } from "./Markdown";
+import { starAnchorId } from "./detail/anchors";
 
 type Tab = "overview" | "stars" | "phihoa" | "related";
 
@@ -129,7 +130,9 @@ function RingRow({ ring }: { ring: PalaceKnowledgePack["rings"][number] }) {
 function StarBlock({ star, compact }: { star: StarPack; compact: boolean }) {
   return (
     <div
+      id={starAnchorId(star.name)}
       style={{
+        scrollMarginTop: 16,
         padding: compact ? "8px 0" : "12px 0",
         borderBottom: "1px dashed var(--rule-soft)",
       }}
@@ -375,62 +378,36 @@ export default function PalaceCircuitMobile({
 }: PalaceCircuitMobileProps) {
   const [tab, setTab] = useState<Tab>("overview");
 
+  // Hash #sao-<slug> trỏ vào thẻ sao đang ẩn trong tab → mở tab Sao.
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.hash.startsWith("#sao-")) {
+      setTab("stars");
+    }
+  }, []);
+
   return (
     <div
       style={{
         display: "flex",
         flexDirection: "column",
-        minHeight: "100dvh",
         background: "var(--paper)",
         marginLeft: "calc(-1 * clamp(14px, 4vw, 24px))",
         marginRight: "calc(-1 * clamp(14px, 4vw, 24px))",
       }}
     >
-      {/* Sticky header */}
+      {/* Thanh tab (không sticky) */}
       <div
         style={{
-          position: "sticky",
-          top: 0,
-          zIndex: 10,
           background: "var(--paper-deep)",
           borderBottom: "1px solid var(--rule)",
-          padding: "12px 16px 0",
+          padding: "4px 16px 0",
         }}
       >
-        <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
-          <h2
-            style={{
-              fontSize: 22,
-              fontWeight: 500,
-              fontFamily: "var(--serif)",
-              margin: 0,
-              color: "var(--ink)",
-            }}
-          >
-            {pack.palaceName}
-          </h2>
-          <span style={{ fontSize: 12, color: "var(--ink-faint)" }}>
-            {pack.stem} · {pack.branch}
-          </span>
-          <span
-            style={{
-              fontSize: 11,
-              color: "var(--ink-faint)",
-              textTransform: "uppercase",
-              letterSpacing: 0.5,
-              marginLeft: "auto",
-            }}
-          >
-            {pack.period.label}
-          </span>
-        </div>
-
         {/* Tabs */}
         <div
           style={{
             display: "flex",
             gap: 4,
-            marginTop: 12,
             overflowX: "auto",
             paddingBottom: 0,
           }}
@@ -465,7 +442,7 @@ export default function PalaceCircuitMobile({
       <div
         style={{
           flex: 1,
-          padding: "16px 16px 100px",
+          padding: "16px 16px 24px",
           display: "flex",
           flexDirection: "column",
           gap: 14,
@@ -473,6 +450,11 @@ export default function PalaceCircuitMobile({
       >
         {tab === "overview" && (
           <>
+            {pack.natalPalaceName !== pack.palaceName && (
+              <div style={{ fontSize: 12, color: "var(--ink-faint)", fontStyle: "italic", padding: "0 4px" }}>
+                (bản mệnh: {pack.natalPalaceName})
+              </div>
+            )}
             {pack.palaceInfo && (
               <div
                 className="md-inline"

@@ -20,6 +20,7 @@ import { MUTAGEN_LABELS, MUTAGEN_COLORS } from "@/lib/iztro-service";
 import type { MutagenKey } from "@/lib/iztro-service";
 import { elementOf, ELEMENT_VARS, ELEMENT_LABELS } from "@/lib/star-elements";
 import { Markdown } from "./Markdown";
+import { starAnchorId } from "./detail/anchors";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -100,7 +101,9 @@ function BrightnessBar({ level }: { level: number }) {
 function StarRow({ star }: { star: StarPack }) {
   return (
     <div
+      id={starAnchorId(star.name)}
       style={{
+        scrollMarginTop: 16,
         padding: "8px 0",
         borderBottom: "1px dashed var(--rule-soft)",
       }}
@@ -204,7 +207,9 @@ function RingRow({ ring }: { ring: PalaceKnowledgePack["rings"][number] }) {
 function CompactStarRow({ star }: { star: StarPack }) {
   return (
     <div
+      id={starAnchorId(star.name)}
       style={{
+        scrollMarginTop: 16,
         padding: "5px 0",
         display: "flex",
         alignItems: "baseline",
@@ -411,75 +416,36 @@ export interface PalaceCircuitProps {
 export default function PalaceCircuit({ pack }: PalaceCircuitProps) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      {/* ── Header ─────────────────────────────────────────────────────── */}
-      <div
-        style={{
-          padding: "16px 20px",
-          background: "var(--paper-deep)",
-          border: "1px solid var(--rule)",
-          borderRadius: 12,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "baseline", gap: 12, flexWrap: "wrap" }}>
-          <h2
-            style={{
-              fontSize: 24,
-              fontWeight: 500,
-              fontFamily: "var(--serif)",
-              margin: 0,
-              color: "var(--ink)",
-            }}
-          >
-            {pack.palaceName}
-          </h2>
-          <span
-            style={{
-              fontSize: 13,
-              color: "var(--ink-faint)",
-              padding: "2px 8px",
-              border: "1px solid var(--rule)",
-              borderRadius: 4,
-            }}
-          >
-            {pack.stem} · {pack.branch}
-          </span>
-          <span
-            style={{
-              fontSize: 12,
-              color: "var(--ink-faint)",
-              textTransform: "uppercase",
-              letterSpacing: 0.5,
-            }}
-          >
-            {pack.period.label}
-          </span>
+      {/* ── Tóm lược cung (tiêu đề cung nằm ở PalaceScreen) ───────────── */}
+      {(pack.palaceInfo || pack.natalPalaceName !== pack.palaceName) && (
+        <div
+          style={{
+            padding: "12px 16px",
+            background: "var(--paper-deep)",
+            border: "1px solid var(--rule)",
+            borderRadius: 12,
+          }}
+        >
           {pack.natalPalaceName !== pack.palaceName && (
-            <span
+            <div style={{ fontSize: 12, color: "var(--ink-faint)", fontStyle: "italic" }}>
+              (bản mệnh: {pack.natalPalaceName})
+            </div>
+          )}
+          {pack.palaceInfo && (
+            <div
+              className="md-inline"
               style={{
-                fontSize: 11,
-                color: "var(--ink-faint)",
+                fontSize: 14,
+                color: "var(--ink-soft)",
                 fontStyle: "italic",
+                lineHeight: 1.55,
               }}
             >
-              (bản mệnh: {pack.natalPalaceName})
-            </span>
+              <Markdown text={pack.palaceInfo.essence} inline />
+            </div>
           )}
         </div>
-        {pack.palaceInfo && (
-          <div
-            className="md-inline"
-            style={{
-              fontSize: 14,
-              color: "var(--ink-soft)",
-              fontStyle: "italic",
-              marginTop: 8,
-              lineHeight: 1.55,
-            }}
-          >
-            <Markdown text={pack.palaceInfo.essence} inline />
-          </div>
-        )}
-      </div>
+      )}
 
       {/* ── 2-col main: Lesson info × Stars ────────────────────────────── */}
       <div

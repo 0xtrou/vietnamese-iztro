@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Panel "Soi chiếu" — nội dung cho cung đang chọn. Dùng chung cho cột phải (desktop) và bottom sheet (mobile).
+ * Panel "Luận cung" — nội dung cho cung đang chọn. Dùng chung cho cột phải (desktop) và bottom sheet (mobile).
  * Đoạn đọc tĩnh lấy từ cùng nguồn trang cung (buildPalaceKnowledgePack → palaceInfo), KHÔNG gọi LLM.
  */
 import { useMemo, type CSSProperties, type ReactNode } from "react";
@@ -54,12 +54,11 @@ function BranchLink({ cell, onSelect }: { cell: CellModel; onSelect: (b: string)
     <button
       type="button"
       onClick={() => onSelect(cell.branch)}
-      aria-label={`Chuyển soi cung ${cell.periodName}`}
+      aria-label={`Chuyển sang xem cung ${cell.periodName}`}
       style={{
         minHeight: 44, maxWidth: "100%", padding: "0 12px", borderRadius: 8, cursor: "pointer",
         border: "1px solid var(--rule)", background: cell.mien ? MIEN_VAR[cell.mien] : "var(--paper-deep)",
-        color: "var(--ink)", fontFamily: "var(--sans)", fontSize: 13, fontWeight: 500, whiteSpace: "nowrap",
-        overflow: "hidden", textOverflow: "ellipsis",
+        color: "var(--ink)", fontFamily: "var(--sans)", fontSize: 13, fontWeight: 500, whiteSpace: "normal", textAlign: "left",
       }}
     >
       {cell.periodName}
@@ -119,8 +118,8 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
       <header>
         <div style={{ ...eyebrow, display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
           <span aria-hidden style={{ width: 10, height: 10, borderRadius: 3, background: cell.mien ? MIEN_VAR[cell.mien] : "var(--paper-deep)", border: "1px solid var(--rule)", flexShrink: 0 }} />
-          <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 }}>
-            Soi chiếu{cell.mien ? ` · Miền ${MIEN_LABEL[cell.mien]}` : ""}
+          <span style={{ minWidth: 0 }}>
+            Luận cung{cell.mien ? ` · Nhóm ${MIEN_LABEL[cell.mien]}` : ""}
           </span>
         </div>
         <h2 style={{ margin: "6px 0 0", fontFamily: "var(--serif)", fontSize: sheet ? 24 : 30, fontWeight: 500, lineHeight: 1.15, display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "0 10px" }}>
@@ -130,13 +129,13 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
         {cell.natalName !== cell.periodName && (
           <div style={{ fontSize: 12, color: "var(--ink-soft)", fontStyle: "italic", marginTop: 2 }}>bản mệnh: {cell.natalName}</div>
         )}
-        <div style={{ fontSize: 12, color: "var(--ink-soft)", marginTop: 4, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+        <div style={{ fontSize: 12, color: "var(--ink-soft)", marginTop: 4 }}>
           {period.label}
-          {cell.decadalRange ? ` · Đại hạn gốc ${cell.decadalRange[0]}-${cell.decadalRange[1]} tuổi` : ""}
+          {cell.decadalRange ? ` · Đại hạn ${cell.decadalRange[0]}-${cell.decadalRange[1]} tuổi` : ""}
         </div>
       </header>
 
-      <Card title="Đường ngắm">
+      <Card title="Tam phương tứ chính">
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <div>
             <div style={{ fontSize: 12, color: "var(--ink-soft)", marginBottom: 4 }}>Tam hợp</div>
@@ -153,13 +152,13 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
         </div>
       </Card>
 
-      <Card title="Địa hình">
+      <Card title="Tinh đẩu">
         <Terrain cell={cell} />
       </Card>
 
-      <section aria-label="Đoạn đọc theo lăng kính">
-        <div style={{ ...eyebrow, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-          Qua lăng kính {layerLabel}
+      <section aria-label="Đoạn luận theo tầng">
+        <div style={eyebrow}>
+          Theo tầng {layerLabel}
         </div>
         {status === "loading" || status === "idle" ? (
           <p style={{ margin: "10px 0 0", fontSize: 13, color: "var(--ink-soft)" }}>Đang tải đoạn đọc…</p>
@@ -174,13 +173,13 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
           </div>
         ) : (
           <p style={{ margin: "10px 0 0", fontSize: 13, color: "var(--ink-soft)", fontStyle: "italic" }}>
-            {status === "error" ? "Chưa tải được đoạn đọc. Thử tải lại trang." : "Chưa có đoạn đọc tĩnh cho cung này. Mở \"Đọc sâu vùng này\" để xem đầy đủ."}
+            {status === "error" ? "Chưa tải được đoạn đọc. Thử tải lại trang." : "Chưa có đoạn đọc tĩnh cho cung này. Mở \"Luận chi tiết cung này\" để xem đầy đủ."}
           </p>
         )}
       </section>
 
-      <section aria-label="Câu hỏi soi chiếu" style={{ borderTop: "1px solid var(--rule)", paddingTop: 14 }}>
-        <div style={eyebrow}>Câu hỏi soi chiếu</div>
+      <section aria-label="Câu hỏi luận cung" style={{ borderTop: "1px solid var(--rule)", paddingTop: 14 }}>
+        <div style={eyebrow}>Câu hỏi luận cung</div>
         <ul style={{ margin: "8px 0 0", paddingLeft: 18, fontSize: 14, lineHeight: 1.65, color: "var(--ink)" }}>
           {questions.map((q) => <li key={q}>{q}</li>)}
         </ul>
@@ -195,7 +194,7 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
             color: "#FFF8EE", fontFamily: "var(--sans)", fontSize: 14, fontWeight: 500, cursor: "pointer", whiteSpace: "nowrap",
           }}
         >
-          Đọc sâu vùng này
+          Luận chi tiết cung này
         </button>
         <button
           type="button"
@@ -227,6 +226,7 @@ function Terrain({ cell }: { cell: CellModel }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 13 }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+        <div style={{ ...eyebrow, fontSize: 10, marginBottom: 2 }}>Chính tinh</div>
         {cell.major.length === 0 && <span style={{ color: "var(--ink-soft)", fontStyle: "italic" }}>Cung không có chính tinh.</span>}
         {cell.major.map((s) => (
           <Line key={s.name}>
@@ -239,6 +239,8 @@ function Terrain({ cell }: { cell: CellModel }) {
       </div>
 
       {cell.minor.length > 0 && (
+        <div>
+        <div style={{ ...eyebrow, fontSize: 10, marginBottom: 2 }}>Phụ tinh</div>
         <Line>
           {cell.minor.map((s) => (
             <span key={s.name} style={{ whiteSpace: "nowrap" }}>
@@ -248,12 +250,16 @@ function Terrain({ cell }: { cell: CellModel }) {
             </span>
           ))}
         </Line>
+        </div>
       )}
 
       {cell.adjectiveAll.length > 0 && (
-        <Line style={{ fontStyle: "italic", fontSize: 12 }}>
-          {cell.adjectiveAll.map((n) => <span key={n} style={{ color: fadedStarColor(n), whiteSpace: "nowrap" }}>{n}</span>)}
-        </Line>
+        <div>
+          <div style={{ ...eyebrow, fontSize: 10, marginBottom: 2 }}>Sao khác</div>
+          <Line style={{ fontStyle: "italic", fontSize: 12 }}>
+            {cell.adjectiveAll.map((n) => <span key={n} style={{ color: fadedStarColor(n), whiteSpace: "nowrap" }}>{n}</span>)}
+          </Line>
+        </div>
       )}
 
       {cell.rings.length > 0 && (
@@ -286,7 +292,7 @@ function Terrain({ cell }: { cell: CellModel }) {
 
       {cell.outgoing.length > 0 && (
         <div style={{ borderTop: "1px dashed var(--rule)", paddingTop: 8, display: "flex", flexDirection: "column", gap: 3 }}>
-          <div style={{ ...eyebrow, fontSize: 10 }}>Phi hóa đi ra (can {cell.stem})</div>
+          <div style={{ ...eyebrow, fontSize: 10 }}>Phi Hóa từ can {cell.stem}</div>
           {cell.outgoing.map((m) => (
             <div key={m.key} style={{ color: HOA_VAR[m.key], fontSize: 12.5 }} title={MUTAGEN_MEANINGS[m.key]}>
               <strong>{MUTAGEN_LABELS[m.key]}</strong> {m.starName}

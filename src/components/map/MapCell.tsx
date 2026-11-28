@@ -4,7 +4,7 @@
  * Một ô cung trên bản đồ. Hai chế độ:
  *  - "full": đủ dữ liệu như ChartView cũ (sao + độ sáng + Hóa natal + sao lẻ + vòng + Tuần/Triệt
  *    + phi hóa đi ra + phi hóa nhập về + Đại hạn + sao Lưu).
- *  - "compact" (điện thoại): tên cung + chính tinh + độ sáng + chấm Hóa; phần còn lại nằm ở panel Soi chiếu.
+ *  - "compact" (điện thoại): tên cung + chính tinh + độ sáng + chấm Hóa; phần còn lại nằm ở panel Luận cung.
  */
 import type { CSSProperties } from "react";
 import { MUTAGEN_LABELS, PHI_HOA_LABELS, type MutagenKey } from "@/lib/iztro-service";
@@ -21,7 +21,8 @@ export function fadedStarColor(name: string): string {
   return el ? ELEMENT_VARS[el] : "var(--ink-soft)";
 }
 
-const ellipsis: CSSProperties = { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 };
+/** Dữ liệu lá số không bao giờ bị cắt: cho xuống dòng, ô cao theo nội dung. */
+const ellipsis: CSSProperties = { whiteSpace: "normal", overflowWrap: "anywhere", minWidth: 0 };
 
 export function HoaPill({ k, prefix }: { k: MutagenKey; prefix?: string }) {
   return (
@@ -52,13 +53,16 @@ export interface MapCellProps {
   dimmed: boolean;
   tags: CellTag[];
   onSelect: (branch: string) => void;
+  /** Ghim "Đã luận" khi cung này có bản luận giải đã lưu. */
+  pin?: boolean;
   setRef: (branch: string, el: HTMLDivElement | null) => void;
 }
 
-export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, setRef }: MapCellProps) {
+export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, pin, setRef }: MapCellProps) {
   const compact = mode === "compact";
   const tint = cell.mien ? MIEN_VAR[cell.mien] : "var(--paper-deep)";
   const differs = cell.natalName !== cell.periodName;
+  const pinned = !!pin;
 
   return (
     <div
@@ -66,7 +70,7 @@ export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, setRef }
       role="button"
       tabIndex={0}
       aria-pressed={selected}
-      aria-label={`Cung ${cell.periodName}, ${cell.stem} ${cell.branch}. Bấm để soi chiếu.`}
+      aria-label={`Cung ${cell.periodName}, ${cell.stem} ${cell.branch}. Bấm để xem chi tiết cung.`}
       onClick={() => onSelect(cell.branch)}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -109,8 +113,20 @@ export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, setRef }
         </span>
       )}
 
+      {pinned && (
+        <span
+          title="Cung này đã có bản luận giải được lưu"
+          style={{
+            alignSelf: "flex-start", fontSize: compact ? 8.5 : 10, fontWeight: 600, lineHeight: 1.3, padding: compact ? "0 5px" : "0 7px",
+            borderRadius: 999, border: "1px solid var(--accent)", color: "var(--accent)", background: "var(--paper-raised)", whiteSpace: "nowrap",
+          }}
+        >
+          Đã luận
+        </span>
+      )}
+
       {/* Tên cung + can chi */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 6, minWidth: 0 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0 6px", minWidth: 0 }}>
         <span style={{ fontFamily: "var(--serif)", fontWeight: 500, fontSize: compact ? 13 : 17, lineHeight: 1.2, ...ellipsis }}>
           {cell.periodName}
         </span>
@@ -121,7 +137,7 @@ export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, setRef }
         )}
       </div>
       {!compact && differs && (
-        <span style={{ fontSize: 10, color: "var(--ink-soft)", fontStyle: "italic", marginTop: -3, ...ellipsis }}>
+        <span style={{ fontSize: 10, color: "var(--ink-soft)", fontStyle: "italic", ...ellipsis }}>
           bản mệnh: {cell.natalName}
         </span>
       )}
@@ -135,8 +151,8 @@ export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, setRef }
 
 function StarRow({ s, size, bold }: { s: StarLine; size: number; bold?: boolean }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 5, minWidth: 0, lineHeight: 1.3 }}>
-      <span aria-hidden style={{ width: 7, height: 7, borderRadius: 999, background: starColor(s.name), flexShrink: 0 }} />
+    <div style={{ display: "flex", alignItems: "flex-start", flexWrap: "wrap", gap: "0 5px", minWidth: 0, lineHeight: 1.3 }}>
+      <span aria-hidden style={{ width: 7, marginTop: 5, height: 7, borderRadius: 999, background: starColor(s.name), flexShrink: 0 }} />
       <span style={{ fontSize: size, fontWeight: bold ? 600 : 500, color: starColor(s.name), ...ellipsis }}>{s.name}</span>
       {s.brightness && (
         <span style={{ fontSize: 10, color: "var(--ink-soft)", flexShrink: 0, whiteSpace: "nowrap" }}>{s.brightness}</span>
@@ -252,7 +268,7 @@ function FullBody({ cell }: { cell: CellModel }) {
               <span
                 key={i}
                 title={`Phi hóa giai đoạn: ${PHI_HOA_LABELS[ph.key]} → ${ph.starName} (nhập về cung này)`}
-                style={{ fontSize: 10, padding: "0 6px", borderRadius: 4, background: HOA_VAR[ph.key], color: "var(--paper)", whiteSpace: "nowrap", maxWidth: "100%", ...ellipsis }}
+                style={{ fontSize: 10, padding: "0 6px", borderRadius: 4, background: HOA_VAR[ph.key], color: "var(--paper)", maxWidth: "100%", ...ellipsis }}
               >
                 ↓ Hóa {MUTAGEN_LABELS[ph.key]} {ph.starName}
               </span>
@@ -261,7 +277,7 @@ function FullBody({ cell }: { cell: CellModel }) {
         )}
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 6, fontSize: 10.5, color: "var(--ink-soft)" }}>
-          <span style={{ whiteSpace: "nowrap" }}>{cell.decadalRange ? `${cell.decadalRange[0]}-${cell.decadalRange[1]}t` : ""}</span>
+          <span style={{ whiteSpace: "nowrap", flexShrink: 0 }}>{cell.decadalRange ? `${cell.decadalRange[0]}-${cell.decadalRange[1]}t` : ""}</span>
           {cell.changsheng && <span style={{ fontStyle: "italic", letterSpacing: 0.4, ...ellipsis }}>{cell.changsheng}</span>}
         </div>
       </div>
@@ -276,7 +292,7 @@ function CompactBody({ cell }: { cell: CellModel }) {
     <>
       <div style={{ display: "flex", flexDirection: "column", gap: 1 }}>
         {stars.map((s) => (
-          <div key={s.name} style={{ display: "flex", alignItems: "center", gap: 3, minWidth: 0, lineHeight: 1.25 }}>
+          <div key={s.name} style={{ display: "flex", alignItems: "flex-start", flexWrap: "wrap", gap: "0 3px", minWidth: 0, lineHeight: 1.25 }}>
             <span style={{ fontSize: 10.5, fontWeight: 600, color: starColor(s.name), ...ellipsis }}>{s.name}</span>
             {s.brightness && <span style={{ fontSize: 9, color: "var(--ink-soft)", flexShrink: 0 }}>{abbr(s.brightness)}</span>}
             {s.hoa && <span aria-label={`Hóa ${MUTAGEN_LABELS[s.hoa]}`} style={{ width: 7, height: 7, borderRadius: 999, background: HOA_VAR[s.hoa], flexShrink: 0 }} />}
