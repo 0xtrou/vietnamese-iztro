@@ -107,7 +107,7 @@ export function buildDomainSection(
     out.push(...buildMarkdownContent(llmText));
   } else {
     out.push({
-      text: `Chưa có luận giải sâu cho khía cạnh ${DOMAIN_LABELS[domain]}. Mở phần tổng quan và chọn “Đọc luận giải khía cạnh” để lập bản đọc mới.`,
+      text: `Chưa có luận giải sâu cho khía cạnh ${DOMAIN_LABELS[domain]}. Mở phần tổng quan và chọn “Luận giải khía cạnh” để lập bản luận mới.`,
       style: "mutedItalic",
       margin: [0, 8, 0, 4],
     });

@@ -67,7 +67,7 @@ export function ScienceScreen({ onBack }: ScienceProps) {
 
         <div style={{ marginTop: 24, display: "grid", gap: 12 }}>
           <p style={{ margin: 0, fontSize: 15, color: "var(--ink-2)", lineHeight: 1.65 }}>
-            Cách đọc được dùng ở đây đi theo tinh thần <strong>tri mệnh, lập mệnh</strong>: hiểu khuynh hướng để chọn cách ứng xử tỉnh táo hơn.
+            Cách luận được dùng ở đây đi theo tinh thần <strong>tri mệnh, lập mệnh</strong>: hiểu khuynh hướng để chọn cách ứng xử tỉnh táo hơn.
           </p>
           <p style={{ margin: 0, fontSize: 15, color: "var(--ink-2)", lineHeight: 1.65 }}>
             Vì vậy, các mô tả ưu tiên tính chất tinh diệu, quan hệ cung — sao — Tứ Hóa và bối cảnh giai đoạn; không dùng cách cục như một lời kết án hay bảo chứng.

@@ -21,7 +21,7 @@ export function Footer() {
       <span style={{ opacity: 0.4 }}>·</span>
       <a href="/terms" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Điều khoản sử dụng</a>
       <span style={{ opacity: 0.4 }}>·</span>
-      <a href="/science" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Khung đọc tỉnh táo</a>
+      <a href="/science" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Khung luận tỉnh táo</a>
     </footer>
   );
 }
