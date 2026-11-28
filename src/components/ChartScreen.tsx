@@ -179,6 +179,12 @@ export function ChartScreen({
                 </span>
               )
             )}
+            {periodKind !== "natal" && (
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 10, fontSize: 13, color: "var(--ink-soft)" }}>
+                Đang xem <strong style={{ color: "var(--ink)" }}>{period.label}</strong>
+                <a href={`/chart/${chartId}`} style={{ color: "var(--accent)", whiteSpace: "nowrap" }}>Về Bản Mệnh</a>
+              </span>
+            )}
           </div>
           <ExportMenu chart={chartForExport} />
         </div>
@@ -228,22 +234,6 @@ export function ChartScreen({
           )}
         </div>
 
-        {/* Vận hạn đã tách sang trang riêng /chart/[id]/van-han; ở đây chỉ báo kỳ đang xem + lối sang. */}
-        <div style={{ marginTop: 24, borderTop: "1px solid var(--rule)", paddingTop: 16, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 16px" }}>
-          <span style={{ fontSize: 11, letterSpacing: 1.3, textTransform: "uppercase", color: "var(--ink-soft)", fontWeight: 600, whiteSpace: "nowrap" }}>Vận hạn</span>
-          <span style={{ fontSize: 14 }}>
-            Đang xem <strong>{periodKind === "natal" ? "Bản Mệnh" : period.label}</strong>
-          </span>
-          {periodKind !== "natal" && (
-            <a href={`/chart/${chartId}`} style={{ fontSize: 13, color: "var(--ink-soft)", whiteSpace: "nowrap" }}>Về Bản Mệnh</a>
-          )}
-          <a
-            href={`/chart/${chartId}/van-han?periodKind=${periodKind === "natal" ? "decadal" : periodKind}&refYear=${refYear}`}
-            style={{ marginLeft: "auto", minHeight: 44, display: "inline-flex", alignItems: "center", padding: "0 16px", borderRadius: 8, background: "var(--accent)", color: "#FFFFFF", textDecoration: "none", fontSize: 14, fontWeight: 500, whiteSpace: "nowrap" }}
-          >
-            Xem vận hạn →
-          </a>
-        </div>
       </main>
 
       {!desktop && cell && (

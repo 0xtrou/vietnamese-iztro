@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { authClient } from "@/lib/auth/client";
-import { MenuDivider, MenuPanel, ellipsis, menuItemStyle, useDismiss } from "./popover";
+import { MenuDivider, MenuPanel, menuItemStyle, useDismiss } from "./popover";
 import { ThemeIcon, themeLabel, useTheme } from "./ThemeButton";
 import { useDrawer } from "./drawer-context";
 
@@ -73,8 +73,8 @@ export function AccountMenu({ canConnect, compact }: { canConnect: boolean; comp
       {open && (
         <MenuPanel align="right" width={260}>
           <div style={{ padding: 10, display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
-            <span style={{ ...ellipsis, fontSize: 14, fontWeight: 500 }}>{user.name || "Tài khoản"}</span>
-            <span style={{ ...ellipsis, fontSize: 12, color: "var(--ink-faint)" }}>{user.email}</span>
+            <span style={{ overflowWrap: "anywhere", minWidth: 0, fontSize: 14, fontWeight: 500 }}>{user.name || "Tài khoản"}</span>
+            <span style={{ overflowWrap: "anywhere", minWidth: 0, fontSize: 12, color: "var(--ink-faint)" }}>{user.email}</span>
           </div>
           <a href="/" role="menuitem" className="nav-item" style={menuItemStyle}>Lá số của tôi</a>
           {canConnect && (

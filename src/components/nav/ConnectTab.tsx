@@ -17,7 +17,8 @@ const ghostBtn: React.CSSProperties = {
   color: "var(--ink)", fontFamily: "var(--sans)", fontSize: 13, cursor: "pointer", whiteSpace: "nowrap", flexShrink: 0,
 };
 const mono: React.CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 12.5 };
-const clamp: React.CSSProperties = { whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 };
+// Không cắt "…" (tên token, địa chỉ MCP, token là dữ liệu cần đọc/chép đủ): cho xuống dòng.
+const clamp: React.CSSProperties = { whiteSpace: "normal", overflowWrap: "anywhere", minWidth: 0 };
 
 function fmtDate(s: string | null): string | null {
   if (!s) return null;
