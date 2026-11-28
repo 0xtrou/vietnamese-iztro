@@ -50,7 +50,7 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
   const tabs = tabHref
     ? ([
         { key: "map", label: "Bản đồ", href: tabHref.map },
-        { key: "overview", label: "Luận giải chung", href: tabHref.overview },
+        { key: "overview", label: "Luận giải", href: tabHref.overview },
         { key: "canxuong", label: "Cân xương", href: tabHref.canxuong },
       ] as const)
     : [];
@@ -79,7 +79,10 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
       }}
     >
       <span style={{ color: "var(--accent)", display: "inline-flex" }}><IconLens /></span>
-      <span style={{ fontSize: 13, fontWeight: 500 }}>{compact ? LAYER_NAME[layer] : lensLabel}</span>
+      <span style={{ fontSize: 13, fontWeight: 500 }}>
+        {LAYER_NAME[layer]}
+        {!compact && <span className="nav-hide-md">{" · " + FRAME_NAME[frame]}</span>}
+      </span>
     </button>
   );
 
@@ -95,20 +98,21 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
         }}
       >
         {/* Desktop */}
-        <div className="nav-d-only" style={{ height: 60, boxSizing: "border-box", padding: "0 24px", display: "flex", alignItems: "center", gap: 14 }}>
+        <div className="nav-d-only nav-d-row" style={{ height: 60, boxSizing: "border-box", padding: "0 24px", display: "flex", alignItems: "center", gap: 12 }}>
           <a href="/" aria-label="Trang chủ" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", color: "var(--ink)", whiteSpace: "nowrap", flexShrink: 0 }}>
             <IconLogo />
-            <span style={{ fontFamily: "var(--serif)", fontSize: 19, fontWeight: 500 }}>Tử Vi</span>
+            <span className="nav-hide-md" style={{ fontFamily: "var(--serif)", fontSize: 19, fontWeight: 500 }}>Tử Vi</span>
           </a>
           {chart && (
             <>
               <span aria-hidden="true" style={{ width: 1, height: 28, background: "var(--line)", flexShrink: 0 }} />
-              <ChartSwitcher chart={chart} />
-              <nav aria-label="Trang của lá số" style={{ display: "flex", gap: 4, marginLeft: 8, minWidth: 0 }}>
+              <div style={{ flex: "0 1 240px", minWidth: 120, display: "flex" }}><ChartSwitcher chart={chart} /></div>
+              <nav aria-label="Trang của lá số" style={{ display: "flex", gap: 4, marginLeft: 8, flexShrink: 0 }}>
                 {tabs.map((t) => (
                   <a
                     key={t.key}
                     href={t.href}
+                    className="nav-tab"
                     aria-current={isActive(t.key) ? "page" : undefined}
                     style={{
                       height: 40,
@@ -125,6 +129,7 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
                     }}
                   >
                     {t.label}
+                    {t.key === "overview" && <span className="nav-hide-md">{"\u00a0chung"}</span>}
                   </a>
                 ))}
               </nav>

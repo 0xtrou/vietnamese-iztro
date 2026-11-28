@@ -41,6 +41,7 @@ export function ChartSwitcher({
         style={{
           height: compact ? 44 : 40,
           maxWidth: compact ? "100%" : 240,
+          width: compact ? undefined : "100%",
           minWidth: 0,
           padding: "0 12px",
           borderRadius: 8,

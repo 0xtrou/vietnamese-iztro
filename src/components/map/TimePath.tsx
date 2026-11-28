@@ -36,10 +36,10 @@ export function TimePath({ astrolabe, input, kind, year, period, onKindChange, o
 
   const decades = useMemo(
     () =>
-      astrolabe.palaces
-        .map((p) => ({ branch: p.earthlyBranch, name: p.name, range: p.decadal?.range as [number, number] | undefined }))
-        .filter((r): r is { branch: string; name: string; range: [number, number] } => !!r.range)
-        .sort((a, b) => a.range[0] - b.range[0]),
+      astrolabe.palaces.flatMap((p) => {
+        const range = p.decadal?.range as [number, number] | undefined;
+        return range ? [{ branch: String(p.earthlyBranch), name: String(p.name), range }] : [];
+      }).sort((a, b) => a.range[0] - b.range[0]),
     [astrolabe],
   );
 

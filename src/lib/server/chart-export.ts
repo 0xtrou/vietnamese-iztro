@@ -489,6 +489,10 @@ function renderPeriod(p: ExportPeriod): string {
   return lines.join("\n");
 }
 
+export function palaceToMarkdown(p: ExportPalace, level: ExportLevel, depth: number): string {
+  return renderPalace(p, level, depth);
+}
+
 function renderPalace(p: ExportPalace, level: ExportLevel, depth: number): string {
   const h = "#".repeat(depth);
   const h2 = "#".repeat(depth + 1);

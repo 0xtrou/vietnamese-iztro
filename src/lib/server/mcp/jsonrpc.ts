@@ -1,0 +1,62 @@
+/** JSON-RPC 2.0 + MCP Streamable HTTP (spec 2025-06-18), stateless, không SDK. */
+
+import { TOOLS, callTool, isToolName, type ToolContext } from "./tools";
+
+export const SUPPORTED_PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"] as const;
+export const SERVER_INFO = { name: "tuvi-chart", title: "Tử Vi Đẩu Số — lá số (chỉ đọc)", version: "1.0.0" };
+
+export const INSTRUCTIONS =
+  "Máy chủ chỉ đọc cho MỘT lá số Tử Vi Đẩu Số. Khung đọc: phản chiếu, không phải bói — mô tả khuôn mẫu hành vi để tự quan sát, không dự đoán sự kiện, không khẳng định bản chất con người, kết bằng câu hỏi mở. Bắt đầu bằng get_chart; dùng get_palace / get_period để đào sâu và lookup_knowledge để tra khái niệm.";
+
+export interface JsonRpcResponse {
+  jsonrpc: "2.0";
+  id: string | number | null;
+  result?: unknown;
+  error?: { code: number; message: string; data?: unknown };
+}
+
+const err = (id: JsonRpcResponse["id"], code: number, message: string): JsonRpcResponse => ({ jsonrpc: "2.0", id, error: { code, message } });
+const ok = (id: JsonRpcResponse["id"], result: unknown): JsonRpcResponse => ({ jsonrpc: "2.0", id, result });
+
+/** null = không có phản hồi (notification / response từ client → HTTP 202). */
+export async function handleMessage(msg: unknown, ctx: ToolContext): Promise<JsonRpcResponse | null> {
+  if (typeof msg !== "object" || msg === null || Array.isArray(msg)) return err(null, -32600, "Invalid Request");
+  const m = msg as { jsonrpc?: unknown; id?: unknown; method?: unknown; params?: unknown; result?: unknown; error?: unknown };
+  if (m.jsonrpc !== "2.0") return err(null, -32600, "Invalid Request");
+  const hasId = typeof m.id === "string" || typeof m.id === "number";
+
+  if (typeof m.method !== "string") {
+    // Response của client gửi cho server — chấp nhận và bỏ qua.
+    if (hasId && ("result" in m || "error" in m)) return null;
+    return err(hasId ? (m.id as string | number) : null, -32600, "Invalid Request");
+  }
+  if (!hasId) return null; // notification (notifications/initialized, notifications/cancelled…)
+  const id = m.id as string | number;
+  const params = (typeof m.params === "object" && m.params !== null ? m.params : {}) as Record<string, unknown>;
+
+  switch (m.method) {
+    case "initialize": {
+      const asked = typeof params.protocolVersion === "string" ? params.protocolVersion : "";
+      const version = (SUPPORTED_PROTOCOLS as readonly string[]).includes(asked) ? asked : SUPPORTED_PROTOCOLS[0];
+      return ok(id, {
+        protocolVersion: version,
+        capabilities: { tools: { listChanged: false } },
+        serverInfo: SERVER_INFO,
+        instructions: INSTRUCTIONS,
+      });
+    }
+    case "ping":
+      return ok(id, {});
+    case "tools/list":
+      return ok(id, { tools: TOOLS });
+    case "tools/call": {
+      const name = params.name;
+      if (typeof name !== "string" || !isToolName(name)) return err(id, -32602, `Unknown tool: ${String(name)}`);
+      const args = params.arguments;
+      if (args !== undefined && (typeof args !== "object" || args === null || Array.isArray(args))) return err(id, -32602, "arguments phải là object");
+      return ok(id, await callTool(name, (args ?? {}) as Record<string, unknown>, ctx));
+    }
+    default:
+      return err(id, -32601, `Method not found: ${m.method}`);
+  }
+}
