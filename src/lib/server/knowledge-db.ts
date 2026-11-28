@@ -21,7 +21,9 @@ import type {
 } from "@/lib/interpretation/knowledge-types";
 
 /** Bump khi shape table thay đổi (kèm migration). */
-export const KNOWLEDGE_VERSION = "k4"; // k4: rename Tử Tức → Tử Nữ (khớp iztro vi-VN)
+// TĂNG mỗi khi seed lại knowledge (0002_knowledge.sql): /api/knowledge cache body theo version
+// (isolate + Cloudflare Cache API), không bump thì client nhận bản cũ.
+export const KNOWLEDGE_VERSION = "k5"; // k5: viết lại content 2026-11 (phi hoá, sao, cân xương, ngũ hành)
 
 interface CacheEntry {
   dump: KnowledgeDump;
