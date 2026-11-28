@@ -373,14 +373,14 @@ const CLUSTERS: ClusterDef[] = [
   },
   {
     id: "trietluu",
-    name: "Triệt Lộ",
+    name: "Triệt",
     stars: ["Triệt"],
     match: "all",
     scope: "dong-cung",
     layers: {
       truyenthong: {
         title: "Triệt: phanh gấp",
-        body: "Triệt Lộ Không Vong là sao chặn. Cung có Triệt thì việc của cung ấy như bị cắt đi một đoạn: chậm thành, hoặc rẽ ngoặt bất ngờ. Cách đọc phổ biến cho rằng sức chặn của Triệt nặng hơn ở nửa đầu đời. Không nên đọc Triệt là hỏng. Đó là một nhịp dừng để đổi hướng hoặc nhìn lại.",
+        body: "Triệt là sao chặn, án ngữ hai cung kề. Cung có Triệt thì việc của cung ấy như bị cắt đi một đoạn: chậm thành, hoặc rẽ ngoặt bất ngờ. Cách đọc phổ biến cho rằng sức chặn của Triệt nặng hơn ở nửa đầu đời. Không nên đọc Triệt là hỏng. Đó là một nhịp dừng để đổi hướng hoặc nhìn lại.",
       },
       tamly: {
         title: "Cơ chế phanh khẩn cấp",

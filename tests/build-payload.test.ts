@@ -140,8 +140,8 @@ describe("buildCacheKey (deterministic, server-derived)", () => {
     const k = buildCacheKey({
       scope: "star", layer: "tamly", frame: "nature",
       periodKind: "natal", refYear: 2026, branch: "Dần",
-      starName: "Trường Sinh", starType: "ring", ringName: "Vòng Trường Sinh",
+      starName: "Tràng Sinh", starType: "ring", ringName: "Vòng Tràng Sinh",
     }, "c1", "Bản Mệnh");
-    expect(k).toContain("Vòng Trường Sinh:Trường Sinh");
+    expect(k).toContain("Vòng Tràng Sinh:Tràng Sinh");
   });
 });

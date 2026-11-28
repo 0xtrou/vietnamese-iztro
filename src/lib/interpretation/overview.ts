@@ -182,6 +182,7 @@ export function gatherChartHighlights(
   for (const p of astrolabe.palaces) {
     const ring = getPalaceRings(p).suiqian12;
     if (
+      ring === "Thái Tuế" ||
       ring === "Tuế Kiện" ||
       ring === "Thái Tuế" ||
       p.adjectiveStars.some((s: { name: string }) => s.name === "Thái Tuế")

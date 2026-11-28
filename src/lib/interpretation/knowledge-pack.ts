@@ -139,7 +139,7 @@ export interface PalaceKnowledgePack {
     adjective: StarPack[];
   };
 
-  /* 4 vòng (Thái Tuế / Tướng Tiền / Bác Sĩ / Trường Sinh).
+  /* 4 vòng (Thái Tuế / Tướng Tiền / Bác Sĩ / Tràng Sinh).
    * Có thể merge nhiều ring labels nếu cùng starName (vd Quan Phù xuất hiện
    * ở cả Bác Sĩ + Thái Tuế ring tại cùng cung). */
   rings: {
@@ -379,7 +379,7 @@ export function buildPalaceKnowledgePack({
       trietInfo.push({
         kind: "Triệt",
         partnerBranch,
-        row: index.starByName.get("Triệt Lộ") ?? null,
+        row: index.starByName.get("Triệt") ?? index.starByName.get("Triệt Lộ") ?? null,
       });
     }
   }
@@ -390,7 +390,7 @@ export function buildPalaceKnowledgePack({
       trietInfo.push({
         kind: "Tuần",
         partnerBranch,
-        row: index.starByName.get("Tuần Không") ?? null,
+        row: index.starByName.get("Tuần") ?? index.starByName.get("Tuần Không") ?? null,
       });
     }
   }

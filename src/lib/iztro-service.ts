@@ -6,7 +6,7 @@ import { astro } from "iztro";
 import type { IFunctionalAstrolabe } from "iztro/lib/astro/FunctionalAstrolabe";
 import type { IFunctionalPalace } from "iztro/lib/astro/FunctionalPalace";
 import { applyKnownCorrections } from "./iztro-corrections";
-import { addVietStars } from "./viet-stars";
+import { addVietStars, vietnamize } from "./viet-stars";
 
 // Năm Tử Vi theo trường phái Việt (cụ Thiên Lương, Vũ Tài Lục) bắt đầu từ Lập Xuân
 // (tiết khí, ~Feb 4-5), KHÔNG phải mồng 1 âm lịch.
@@ -121,7 +121,7 @@ export function computeAstrolabe(input: BirthInput): Astrolabe {
         fixLeap,
         locale,
       );
-  const astrolabe = addVietStars(applyKnownCorrections(raw));
+  const astrolabe = addVietStars(vietnamize(applyKnownCorrections(raw)));
   const horoscope = astrolabe.horoscope.bind(astrolabe);
   astrolabe.horoscope = ((...args: Parameters<typeof horoscope>) => {
     applyIztroConfig(opts);
@@ -134,40 +134,35 @@ export function computeAstrolabe(input: BirthInput): Astrolabe {
 // Triệt + Tuần helper — phát hiện cặp 2 cung Triệt + cặp 2 cung Tuần (Việt rule)
 
 export interface TrietTuanPairs {
-  triet: { branches: [string, string] } | null; // 2 cung kề: Triệt Lộ + Không Vong (iztro)
-  tuan: { branches: [string, string] } | null;  // iztro chỉ cho 1; cung 2 inferred per Việt rule
+  triet: { branches: [string, string] } | null; // 2 cung kề có Triệt
+  tuan: { branches: [string, string] } | null;  // 2 cung kề có Tuần
 }
 
 const BRANCH_CYCLE = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
 
 export function resolveTrietTuanPairs(astrolabe: Astrolabe): TrietTuanPairs {
-  let trietLo: string | null = null;
-  let khongVong: string | null = null;
-  let tuanKhong: string | null = null;
-
+  // Sau vietnamize(): Triệt và Tuần mỗi sao đã nằm ở 2 cung (tên "Triệt" / "Tuần"). Vẫn nhận tên iztro cũ cho an toàn.
+  const TRIET = new Set(["Triệt", "Triệt Lộ", "Không Vong"]);
+  const TUAN = new Set(["Tuần", "Tuần Không"]);
+  const trietB: string[] = [];
+  const tuanB: string[] = [];
   astrolabe.palaces.forEach((p) => {
-    p.adjectiveStars.forEach((s: { name: string }) => {
-      if (s.name === "Triệt Lộ" || s.name === "Triệt") trietLo = p.earthlyBranch;
-      if (s.name === "Không Vong") khongVong = p.earthlyBranch;
-      if (s.name === "Tuần Không" || s.name === "Tuần") tuanKhong = p.earthlyBranch;
-    });
+    if (p.adjectiveStars.some((s: { name: string }) => TRIET.has(s.name))) trietB.push(p.earthlyBranch);
+    if (p.adjectiveStars.some((s: { name: string }) => TUAN.has(s.name))) tuanB.push(p.earthlyBranch);
   });
-
-  const triet: TrietTuanPairs["triet"] =
-    trietLo && khongVong ? { branches: [trietLo, khongVong] } : null;
-
-  // Việt rule: 2 cung Tuần là cặp dương-âm liền nhau trong cycle 12 chi.
-  // iztro đặt 1 cung; cung 2 = chi kề, opposite yang/yin.
-  let tuan: TrietTuanPairs["tuan"] = null;
-  if (tuanKhong) {
-    const idx = BRANCH_CYCLE.indexOf(tuanKhong);
-    const isYang = idx % 2 === 0;
-    // Yang chi (idx chẵn) → partner = idx + 1 (yin). Yin → partner = idx - 1.
-    const partnerIdx = isYang ? (idx + 1) % 12 : (idx - 1 + 12) % 12;
-    const partner = BRANCH_CYCLE[partnerIdx];
-    tuan = { branches: [tuanKhong, partner] };
-  }
-
+  const pairOf = (bs: string[]): [string, string] | null => {
+    if (bs.length >= 2) return [bs[0], bs[1]];
+    if (bs.length === 1) {
+      // Cặp dương–âm liền nhau: chi dương (idx chẵn) đi với chi kế; chi âm đi với chi trước.
+      const idx = BRANCH_CYCLE.indexOf(bs[0]);
+      return [bs[0], BRANCH_CYCLE[idx % 2 === 0 ? (idx + 1) % 12 : (idx + 11) % 12]];
+    }
+    return null;
+  };
+  const tp = pairOf(trietB);
+  const up = pairOf(tuanB);
+  const triet: TrietTuanPairs["triet"] = tp ? { branches: tp } : null;
+  const tuan: TrietTuanPairs["tuan"] = up ? { branches: up } : null;
   return { triet, tuan };
 }
 
@@ -178,14 +173,14 @@ export interface PalaceRings {
   suiqian12: string;     // Vòng Thái Tuế (12 sao theo can chi năm sinh)
   jiangqian12: string;   // Vòng Tướng Tiền (12 sao theo Tướng Tinh)
   boshi12: string;       // Vòng Bác Sĩ (12 sao theo Lộc Tồn)
-  changsheng12: string;  // Vòng Trường Sinh (12 sao theo Mệnh cục)
+  changsheng12: string;  // Vòng Tràng Sinh (12 sao theo Mệnh cục)
 }
 
 export const RING_LABELS: Record<keyof PalaceRings, string> = {
   suiqian12: "Vòng Thái Tuế",
   jiangqian12: "Vòng Tướng Tiền",
   boshi12: "Vòng Bác Sĩ",
-  changsheng12: "Vòng Trường Sinh",
+  changsheng12: "Vòng Tràng Sinh",
 };
 
 export function getPalaceRings(palace: Palace): PalaceRings {
@@ -419,7 +414,7 @@ export function resolvePeriod(
 
 const HIGH_WEIGHT_ADJECTIVES = new Set<string>([
   // Đào hoa / tình duyên
-  "Đào Hoa", "Hồng Loan", "Thiên Hỉ",
+  "Đào Hoa", "Hồng Loan", "Thiên Hỷ",
   // Cô độc
   "Cô Thần", "Quả Tú",
   // Văn quý phụ

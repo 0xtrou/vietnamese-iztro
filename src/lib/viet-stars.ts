@@ -9,6 +9,8 @@
  */
 import FunctionalStar from "iztro/lib/star/FunctionalStar";
 import type { Astrolabe } from "./iztro-service";
+import { vietStarName, vietSuiqianName } from "./viet-names";
+import { VIET_BRIGHTNESS } from "./viet-brightness";
 
 export const BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
 
@@ -51,6 +53,49 @@ export function addVietStars(astrolabe: Astrolabe): Astrolabe {
     star.setPalace?.(palace);
     star.setAstrolabe?.(astrolabe);
     palace.adjectiveStars.push(star);
+  }
+  return astrolabe;
+}
+
+type Writable = { name: string; brightness?: string };
+type RingPalace = { changsheng12?: string; boshi12?: string; jiangqian12?: string; suiqian12?: string };
+
+/**
+ * Đổi lá số iztro sang phái Việt (gọi ngay sau iztro, trước addVietStars):
+ * 1. Tên sao + tên trong 4 vòng → tên phái Việt (viet-names.ts).
+ * 2. Độ sáng chính tinh + phụ tinh chính → bảng phái Việt (viet-brightness.ts, sinh từ content).
+ * 3. Tuần: iztro chỉ đặt 1 cung; phái Việt Tuần án 2 cung kề (cặp dương–âm) → thêm "Tuần" vào cung còn lại.
+ *    Triệt: iztro đã đặt 2 cung (Triệt Lộ + Không Vong) → sau bước 1 cả hai thành "Triệt".
+ * Idempotent.
+ */
+export function vietnamize(astrolabe: Astrolabe): Astrolabe {
+  for (const p of astrolabe.palaces) {
+    for (const s of [...p.majorStars, ...p.minorStars, ...p.adjectiveStars] as unknown as Writable[]) {
+      s.name = vietStarName(s.name);
+    }
+    for (const s of [...p.majorStars, ...p.minorStars] as unknown as Writable[]) {
+      const b = VIET_BRIGHTNESS[s.name]?.[p.earthlyBranch];
+      if (b) s.brightness = b;
+    }
+    const rp = p as unknown as RingPalace;
+    if (rp.changsheng12) rp.changsheng12 = vietStarName(rp.changsheng12);
+    if (rp.boshi12) rp.boshi12 = vietStarName(rp.boshi12);
+    if (rp.jiangqian12) rp.jiangqian12 = vietStarName(rp.jiangqian12);
+    if (rp.suiqian12) rp.suiqian12 = vietSuiqianName(rp.suiqian12);
+  }
+
+  const tuan = astrolabe.palaces.filter((p) => p.adjectiveStars.some((s) => (s.name as string) === "Tuần"));
+  if (tuan.length === 1) {
+    const i = BRANCHES.indexOf(tuan[0].earthlyBranch);
+    const partner = BRANCHES[i % 2 === 0 ? (i + 1) % 12 : (i + 11) % 12];
+    const palace = astrolabe.palaces.find((p) => p.earthlyBranch === partner);
+    if (palace) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const star = new (FunctionalStar as any)({ name: "Tuần", type: "helper", scope: "origin" });
+      star.setPalace?.(palace);
+      star.setAstrolabe?.(astrolabe);
+      palace.adjectiveStars.push(star);
+    }
   }
   return astrolabe;
 }

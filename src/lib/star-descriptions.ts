@@ -563,8 +563,8 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
     tendencies: "Tăng xác suất liên quan giấy tờ pháp lý, kỷ luật chính thức. Mặt sáng: được công nhận chính danh. Mặt khuất: kiện cáo, vướng pháp lý.",
   },
 
-  // Vòng Trường Sinh (12 stages)
-  "Trường Sinh": { essence: "Khởi đầu — sinh khí non.", tendencies: "Cung mang giai đoạn 'mới chào đời' — nguyên sơ, đầy tiềm năng nhưng chưa định hình." },
+  // Vòng Tràng Sinh (12 stages)
+  "Tràng Sinh": { essence: "Khởi đầu — sinh khí non.", tendencies: "Cung mang giai đoạn 'mới chào đời' — nguyên sơ, đầy tiềm năng nhưng chưa định hình." },
   "Mộc Dục": { essence: "Tắm gội — thanh lọc đầu đời.", tendencies: "Cung có pha 'rửa sạch' — dễ bị cám dỗ + cũng dễ thay đổi tích cực." },
   "Quan Đới": { essence: "Đeo mũ áo — bước vào vai trò.", tendencies: "Cung mang pha 'trưởng thành xã hội' — sẵn sàng nhận trách nhiệm." },
   "Lâm Quan": { essence: "Lên ngôi — đỉnh phát triển.", tendencies: "Cung mang pha 'giữa đỉnh sự nghiệp' — năng động cao." },
@@ -578,11 +578,16 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   "Dưỡng": { essence: "Nuôi dưỡng — chăm sóc trước sinh.", tendencies: "Cung pha 'chăm chút' — chuẩn bị cho ra đời." },
 };
 
+// Tên phái Việt (sau vietnamize) → key mô tả (một số key còn theo tên iztro cũ).
 const ALIASES: Record<string, string> = {
   "Triệt": "Triệt Lộ",
   "Tuần": "Tuần Không",
   "Bác Sỹ": "Bác Sĩ",
   "Lực Sỹ": "Lực Sĩ",
+  "Đào Hoa": "Hàm Trì",
+  "Thiên Riêu": "Thiên Diêu",
+  "Thai Phụ": "Đài Phụ",
+  "Thái Tuế": "Tuế Kiện",
 };
 
 export function descriptionOf(starName: string): StarDescription | null {
