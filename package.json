@@ -21,6 +21,7 @@
     "content:check": "npx tsx scripts/content/cach-cuc-check.ts"
   },
   "dependencies": {
+    "@better-auth/infra": "^0.4.31",
     "@types/pdfmake": "^0.3.2",
     "better-auth": "^1.7.28",
     "html2canvas": "^1.4.1",
