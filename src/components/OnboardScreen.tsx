@@ -228,7 +228,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onPickDb, signedIn, submitti
           <div style={{ marginTop: 20, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
             <div style={{ fontSize: 12, color: "var(--ink-3)", maxWidth: 360 }}>
               {signedIn
-                ? "Lá số sẽ được lưu vào tài khoản và có đường dẫn chia sẻ riêng."
+                ? "Lá số được lưu riêng tư trong tài khoản; bật Công khai trong Cài đặt lá số để chia sẻ."
                 : "Đăng nhập để lưu lá số lâu dài và có đường dẫn chia sẻ riêng."}
             </div>
             <button type="submit" className="btn btn-accent" disabled={submitting} style={{ marginLeft: "auto" }}>

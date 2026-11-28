@@ -25,8 +25,6 @@ import { LifeMap } from "./map/LifeMap";
 import { CompassFull } from "./map/ChartCompass";
 import { InsightContent } from "./map/InsightPanel";
 import { InsightSheet, SHEET_PEEK_PX } from "./map/InsightSheet";
-import { TimePath } from "./map/TimePath";
-import { CanXuongLinkCard, OverviewLinkCard, PeriodSynthesisCard } from "./map/PeriodCards";
 import { buildCells } from "./map/map-data";
 import { useLayoutMode } from "./map/use-layout-mode";
 import { MIEN_LABEL } from "@/lib/mien";
@@ -70,8 +68,8 @@ export function ChartScreen({
   const { openDrawer } = useDrawer();
   const { desktop, phone } = useLayoutMode();
   const customOptions = nonDefaultOptionKeys(input).length > 0;
-  const [periodKind, setPeriodKind] = useState<PeriodKind>(initialKind ?? "natal");
-  const [refYear, setRefYear] = useState<number>(initialYear ?? new Date().getFullYear());
+  const [periodKind] = useState<PeriodKind>(initialKind ?? "natal");
+  const [refYear] = useState<number>(initialYear ?? new Date().getFullYear());
   const [selected, setSelected] = useState<string>(astrolabe.earthlyBranchOfSoulPalace);
 
   const refDate = useMemo(() => {
@@ -230,43 +228,21 @@ export function ChartScreen({
           )}
         </div>
 
-        <div style={{ marginTop: 28, borderTop: "1px solid var(--rule)", paddingTop: 18, background: "transparent" }}>
-          <TimePath
-            astrolabe={astrolabe}
-            input={input}
-            kind={periodKind}
-            year={refYear}
-            period={period}
-            onKindChange={setPeriodKind}
-            onYearChange={setRefYear}
-            touch={phone}
-            onSelectDecadal={(branch) => {
-              const palace = astrolabe.palaces.find((p) => p.earthlyBranch === branch);
-              const range = palace?.decadal?.range as [number, number] | undefined;
-              if (!range) return;
-              const midAge = Math.floor((range[0] + range[1]) / 2);
-              const birthYear = parseInt(input.date.split("-")[0]);
-              setRefYear(birthYear + midAge);
-              setPeriodKind("decadal");
-            }}
-          />
-        </div>
-
-        {/* Luận giải cards — consistent layout */}
-        <div id="van-han" style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 24, scrollMarginTop: 72 }}>
-          <OverviewLinkCard
-            label={periodKind === "natal" ? "Bản Mệnh" : period.label}
-            onOpen={goOverview}
-          />
-          <CanXuongLinkCard preview={canXuongPreview} onOpen={onCanXuong} />
+        {/* Vận hạn đã tách sang trang riêng /chart/[id]/van-han; ở đây chỉ báo kỳ đang xem + lối sang. */}
+        <div style={{ marginTop: 24, borderTop: "1px solid var(--rule)", paddingTop: 16, display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 16px" }}>
+          <span style={{ fontSize: 11, letterSpacing: 1.3, textTransform: "uppercase", color: "var(--ink-soft)", fontWeight: 600, whiteSpace: "nowrap" }}>Vận hạn</span>
+          <span style={{ fontSize: 14 }}>
+            Đang xem <strong>{periodKind === "natal" ? "Bản Mệnh" : period.label}</strong>
+          </span>
           {periodKind !== "natal" && (
-            <PeriodSynthesisCard
-              chartId={chartId}
-              period={period}
-              periodKind={periodKind}
-              refYear={refYear}
-            />
+            <a href={`/chart/${chartId}`} style={{ fontSize: 13, color: "var(--ink-soft)", whiteSpace: "nowrap" }}>Về Bản Mệnh</a>
           )}
+          <a
+            href={`/chart/${chartId}/van-han?periodKind=${periodKind === "natal" ? "decadal" : periodKind}&refYear=${refYear}`}
+            style={{ marginLeft: "auto", minHeight: 44, display: "inline-flex", alignItems: "center", padding: "0 16px", borderRadius: 8, background: "var(--accent)", color: "#FFFFFF", textDecoration: "none", fontSize: 14, fontWeight: 500, whiteSpace: "nowrap" }}
+          >
+            Xem vận hạn →
+          </a>
         </div>
       </main>
 

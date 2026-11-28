@@ -45,7 +45,7 @@ export async function createChart(input: BirthInput): Promise<{ id: string } | {
   const name = input.name?.trim() || "Lá số";
   try {
     await getDB()
-      .prepare("insert into charts (id, user_id, name, input, is_public) values (?1, ?2, ?3, ?4, 1)")
+      .prepare("insert into charts (id, user_id, name, input, is_public) values (?1, ?2, ?3, ?4, 0)")
       .bind(id, user.id, name, JSON.stringify(input))
       .run();
   } catch (error) {
@@ -128,6 +128,28 @@ export async function updateChart(id: string, input: BirthInput): Promise<{ ok: 
 }
 
 /**
+ * Bật/tắt công khai. Owner-only. Công khai = ai có link đều xem lá số, đọc bản llm.md và đọc qua MCP
+ * không cần token (luận giải đã lưu vẫn chỉ chủ đọc). Lá số mới mặc định riêng tư.
+ */
+export async function setChartPublic(id: string, isPublic: boolean): Promise<{ ok: true } | { error: string }> {
+  const user = await getSessionUser();
+  if (!user) return { error: "Bạn cần đăng nhập" };
+  if (!UUID_RE.test(id)) return { error: "Lá số không tồn tại" };
+  try {
+    const res = await getDB()
+      .prepare("update charts set is_public = ?1, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') where id = ?2 and user_id = ?3")
+      .bind(isPublic ? 1 : 0, id, user.id)
+      .run();
+    if (!res.meta?.changes) return { error: "Bạn không có quyền sửa lá số này" };
+  } catch (error) {
+    console.warn("[chart/public] update failed", error);
+    return { error: "Chưa đổi được chế độ chia sẻ. Bạn có thể thử lại sau ít phút." };
+  }
+  revalidatePath(`/chart/${id}`, "layout");
+  return { ok: true };
+}
+
+/**
  * Delete chart. Owner-only (thay RLS policy charts_delete_own).
  */
 export async function deleteChart(id: string) {
@@ -163,7 +185,7 @@ export async function importLocalCharts(
     return db
       .prepare(
         `insert into charts (id, user_id, name, input, is_public, created_at, updated_at)
-         values (?1, ?2, ?3, ?4, 1, ?5, ?5)
+         values (?1, ?2, ?3, ?4, 0, ?5, ?5)
          on conflict (id) do nothing`,
       )
       .bind(id, user.id, c.input.name?.trim() || "Lá số", JSON.stringify(c.input), createdAt);

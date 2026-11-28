@@ -128,6 +128,8 @@ export function ReadingsBar({ chartId, isOwner, input }: { chartId: string; isOw
   return (
     <div ref={wrapRef} className="rb-wrap" data-open={open ? "1" : undefined}>
       <div className="rb-row" role="group" aria-label="Luận giải">
+        {linkBtn(base, "Lá số")}
+        <span aria-hidden="true" style={{ width: 1, height: 24, background: "var(--rule)", flexShrink: 0, margin: "0 4px" }} />
         <span className="rb-title">Luận giải</span>
         {linkBtn(`${base}/overview?periodKind=natal#khung-la-so`, "Khung lá số", done(hasFrameReading(list, f), false))}
         {groupBtn("domain", "Luận giải chung", counter(domainDone, 4))}
@@ -236,7 +238,7 @@ function PeriodPanel({
     .filter((d): d is { name: string; range: [number, number] } => !!d.range)
     .sort((a, b) => a.range[0] - b.range[0]);
   const ageLabel = resolvePeriod(astrolabe, "ageYearly", new Date(year, 6, 1)).label;
-  const link = (kind: string, y: number) => `${base}?periodKind=${kind}&refYear=${y}#van-han`;
+  const link = (kind: string, y: number) => `${base}/van-han?periodKind=${kind}&refYear=${y}#van-han`;
   const clampYear = (v: number) => setYear(Math.min(2200, Math.max(1900, v || nowYear)));
 
   return (
