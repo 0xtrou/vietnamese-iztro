@@ -10,124 +10,124 @@ export interface Archetype {
 
 export const STAR_ARCHETYPES: Record<string, Archetype> = {
   "Tử Vi": {
-    modern: "Lãnh đạo bẩm sinh · người đứng đầu",
+    modern: "Người đứng đầu · người giữ trục",
     patterns: [
-      { color: "#993C1D", title: "Khao khát tự chủ và quyền tự quyết", desc: "Khó chịu khi bị quản lý vi mô, làm việc tốt nhất khi được giao trọn quyền và mục tiêu rõ ràng." },
-      { color: "#534AB7", title: "Tự áp đặt tiêu chuẩn cao", desc: "Thường khắc nghiệt với chính mình hơn với người khác — dễ kiệt sức nếu không có đối tác cân bằng." },
-      { color: "#0F6E56", title: "Nhu cầu được công nhận", desc: "Động lực mạnh khi vai trò được xã hội nhận biết, có thể chùn lại khi thiếu sự nhìn nhận." },
+      { color: "#993C1D", title: "Cần được tự quyết", desc: "Khó chịu khi bị soi từng bước, làm tốt nhất khi được giao trọn việc cùng một mục tiêu rõ ràng." },
+      { color: "#534AB7", title: "Đặt chuẩn cao cho chính mình", desc: "Thường khắt khe với bản thân hơn với người khác, và dễ đuối sức khi không có ai chia bớt gánh nặng." },
+      { color: "#0F6E56", title: "Cần được ghi nhận", desc: "Có động lực mạnh khi vai trò được người xung quanh nhìn thấy, và dễ chùng xuống khi bị lờ đi." },
     ],
   },
   "Thiên Phủ": {
-    modern: "Người tích luỹ · người gìn giữ",
+    modern: "Người tích luỹ · người giữ kho",
     patterns: [
-      { color: "#993C1D", title: "Khuynh hướng bảo toàn và an toàn", desc: "Quyết định dựa trên 'không mất mát' nhiều hơn 'tối đa hoá' — phù hợp với vai trò quản trị tài sản, vận hành." },
-      { color: "#0F6E56", title: "Tổ chức tốt, ngăn nắp", desc: "Hệ thống cá nhân chặt chẽ — sổ sách, lịch trình, ngân sách. Mặt trái: chậm thay đổi khi hoàn cảnh đòi hỏi." },
-      { color: "#BA7517", title: "Cần cảm giác đầy đủ", desc: "Bất an khi tài nguyên (tiền, mối quan hệ, kiến thức) ở mức 'vừa đủ' — có thể tích trữ quá mức." },
+      { color: "#993C1D", title: "Ưu tiên giữ an toàn", desc: "Quyết định thường dựa trên chuyện không để mất hơn là chuyện được nhiều nhất, nên hợp với việc quản lý tài sản, vận hành." },
+      { color: "#0F6E56", title: "Ngăn nắp, có hệ thống", desc: "Sổ sách, lịch làm việc, chi tiêu đều có trật tự riêng. Mặt khuất là chậm xoay khi hoàn cảnh đã đổi." },
+      { color: "#BA7517", title: "Cần cảm giác đầy đủ", desc: "Thấy bất an khi tiền bạc, quan hệ hay hiểu biết chỉ ở mức vừa đủ, nên đôi khi tích trữ nhiều hơn mức cần." },
     ],
   },
   "Thiên Tướng": {
-    modern: "Cố vấn trung thành · cánh tay phải",
+    modern: "Người phò tá · người giữ lẽ phải",
     patterns: [
-      { color: "#993C1D", title: "Xu hướng phục vụ và hỗ trợ", desc: "Thoải mái nhất ở vị trí 'cánh tay phải' của một lãnh đạo có tầm — không nhất thiết phải là người ra quyết định cuối." },
-      { color: "#185FA5", title: "Coi trọng quy trình và đúng đắn", desc: "Quan tâm đến cách làm có 'phải lẽ' không, đôi khi cứng nhắc về thủ tục dù đã rõ kết quả." },
-      { color: "#0F6E56", title: "Phong cách trung dung", desc: "Hiếm khi đẩy đến cực đoan — vừa là sức mạnh hoà giải, vừa là điểm yếu khi cần ra quyết định gay gắt." },
+      { color: "#993C1D", title: "Thích hỗ trợ hơn đứng đầu", desc: "Thoải mái nhất khi làm cánh tay phải cho một người có tầm, không nhất thiết phải là người quyết định sau cùng." },
+      { color: "#185FA5", title: "Coi trọng cách làm cho phải lẽ", desc: "Để ý việc có được làm đúng cách hay không, đôi khi cứng nhắc về thủ tục dù kết quả đã rõ." },
+      { color: "#0F6E56", title: "Giữ thế trung dung", desc: "Ít khi đẩy việc đến cực đoan: đó là sức hoà giải, nhưng cũng là chỗ khó khi cần một quyết định dứt khoát." },
     ],
   },
   "Thiên Cơ": {
-    modern: "Nhà chiến lược · người lập mưu",
+    modern: "Người tính kế · người hoạch định",
     patterns: [
-      { color: "#534AB7", title: "Tư duy linh hoạt, dễ thích nghi", desc: "Giỏi tìm phương án thay thế và mô phỏng kịch bản — đôi khi đổi ý quá nhanh khi có thông tin mới." },
-      { color: "#185FA5", title: "Hấp dẫn bởi học hỏi và mô hình", desc: "Thích đọc, phân tích hệ thống — có thể bị cuốn vào lý thuyết đến mức trì hoãn hành động cụ thể." },
-      { color: "#BA7517", title: "Lo nghĩ nhiều, ngủ không sâu", desc: "Tâm trí hoạt động liên tục; cần kỹ năng buông bỏ chủ động (thiền, viết, vận động) để không kiệt sức." },
+      { color: "#534AB7", title: "Đầu óc linh hoạt, dễ xoay", desc: "Giỏi tìm phương án khác và hình dung nhiều kịch bản, đôi khi đổi ý quá nhanh mỗi khi có thông tin mới." },
+      { color: "#185FA5", title: "Mê học hỏi và mô hình", desc: "Thích đọc, phân tích cách mọi thứ vận hành, có lúc mải mê lý thuyết đến mức chậm bắt tay vào việc." },
+      { color: "#BA7517", title: "Hay lo nghĩ, khó ngủ sâu", desc: "Đầu óc chạy không ngừng; những lúc không có cách xả như viết, vận động hay tĩnh lặng thì dễ kiệt sức." },
     ],
   },
   "Thái Âm": {
-    modern: "Người chăm sóc thầm lặng · người nuôi dưỡng",
+    modern: "Người chăm sóc thầm lặng · người vun vén",
     patterns: [
-      { color: "#0F6E56", title: "Nhạy cảm với cảm xúc người khác", desc: "Đọc tình huống bằng cảm giác trước khi bằng lý trí — phù hợp với công việc chăm sóc, tư vấn, sáng tạo cảm xúc." },
-      { color: "#534AB7", title: "Cần không gian riêng để hồi phục", desc: "Hấp thụ cảm xúc môi trường nhanh, dễ kiệt sức nếu không có thời gian một mình." },
-      { color: "#A32D2D", title: "Khuynh hướng nội tâm hoá", desc: "Buồn phiền thường giấu kín — người ngoài khó nhận ra. Mặt trái: tích tụ căng thẳng đến lúc bùng nổ." },
+      { color: "#0F6E56", title: "Nhạy với cảm xúc người khác", desc: "Cảm nhận tình huống bằng trực giác trước khi phân tích, hợp với việc chăm sóc, lắng nghe, sáng tạo." },
+      { color: "#534AB7", title: "Cần khoảng riêng để hồi lại", desc: "Thấm cảm xúc của môi trường rất nhanh, nên dễ cạn sức khi thiếu thời gian ở một mình." },
+      { color: "#A32D2D", title: "Hay giữ trong lòng", desc: "Buồn phiền thường giấu kín, người ngoài khó nhận ra. Mặt khuất là căng thẳng dồn lại đến lúc vỡ ra." },
     ],
   },
   "Thiên Đồng": {
-    modern: "Người hài lòng · tâm hồn an nhiên",
+    modern: "Người dễ chịu · người biết hưởng",
     patterns: [
-      { color: "#185FA5", title: "Tính tình ôn hoà, không bon chen", desc: "Khó chịu với xung đột công khai, ưu tiên sự hài hoà trong nhóm — đôi khi né tránh các cuộc nói chuyện cần thiết." },
-      { color: "#0F6E56", title: "Đời sống tinh thần phong phú", desc: "Thưởng thức ăn uống, nghệ thuật, thiên nhiên — có khả năng tận hưởng hiện tại tốt hơn nhiều người." },
-      { color: "#BA7517", title: "Thiếu áp lực có thể mất động lực", desc: "Hoạt động tốt khi có thời hạn hoặc trách nhiệm với người khác; dễ trì trệ trong môi trường quá thoải mái." },
+      { color: "#185FA5", title: "Ôn hoà, không thích tranh giành", desc: "Ngại xung đột ra mặt, coi trọng sự êm thấm trong nhóm, đôi khi né cả những cuộc nói chuyện cần có." },
+      { color: "#0F6E56", title: "Biết tận hưởng", desc: "Thích ăn ngon, nghệ thuật, thiên nhiên, và sống với hiện tại dễ hơn nhiều người." },
+      { color: "#BA7517", title: "Thiếu sức ép thì dễ chùng", desc: "Làm tốt khi có hạn chót hoặc có người trông vào mình; trong môi trường quá thoải mái thì dễ trì trệ." },
     ],
   },
   "Thiên Lương": {
-    modern: "Người tư vấn · bậc hiền triết",
+    modern: "Người che chở · người khuyên giải",
     patterns: [
-      { color: "#534AB7", title: "Phân tích trước, hành động sau", desc: "Có xu hướng quan sát kỹ lưỡng, đôi khi chậm ra quyết định nhưng ít sai lầm lớn." },
-      { color: "#1D9E75", title: "Hấp dẫn vai trò 'cứu hộ'", desc: "Người khác tìm đến khi gặp khó khăn. Mặt trái: dễ kiệt sức vì ôm việc của người khác." },
-      { color: "#BA7517", title: "Khuynh hướng độc lập, hơi cô độc", desc: "Thiên hướng chiêm nghiệm sâu, đôi khi xa rời sinh hoạt xã hội thông thường." },
+      { color: "#534AB7", title: "Quan sát trước, làm sau", desc: "Thường nhìn kỹ rồi mới quyết, chậm hơn người khác nhưng ít khi hấp tấp." },
+      { color: "#1D9E75", title: "Hay đứng ra gánh giúp", desc: "Người khác tìm đến khi gặp chuyện khó. Mặt khuất là dễ mệt vì ôm việc của người khác vào mình." },
+      { color: "#BA7517", title: "Độc lập, hơi tách biệt", desc: "Thích suy ngẫm sâu, có lúc đứng ngoài những sinh hoạt xã hội thường ngày." },
     ],
   },
   "Thái Dương": {
-    modern: "Người toả sáng · người rực rỡ",
+    modern: "Người toả sáng · người cho đi",
     patterns: [
-      { color: "#BA7517", title: "Cởi mở, dễ kết nối", desc: "Thoải mái ở giữa đám đông, hấp dẫn người khác đến với mình một cách tự nhiên — phù hợp vai trò công khai." },
-      { color: "#993C1D", title: "Tinh thần công bằng mạnh", desc: "Khó chịu với bất công, có xu hướng bênh vực người yếu thế — đôi khi can thiệp vượt quá cần thiết." },
-      { color: "#A32D2D", title: "Cần có nơi để 'đốt cháy' năng lượng", desc: "Năng lượng dồn nén dễ chuyển thành cáu kỉnh; thể thao, công việc đòi hỏi nhiều giúp giải toả." },
+      { color: "#BA7517", title: "Cởi mở, dễ kết nối", desc: "Thoải mái giữa đông người, tự nhiên kéo người khác lại gần, hợp với vai trò đứng trước công chúng." },
+      { color: "#993C1D", title: "Trọng công bằng", desc: "Khó chịu trước bất công, hay bênh người yếu thế, đôi khi can thiệp sâu hơn mức cần." },
+      { color: "#A32D2D", title: "Cần chỗ để xả sức", desc: "Sức lực dồn nén dễ thành cáu bẳn; thể thao hay công việc nhiều vận động giúp nó có lối ra." },
     ],
   },
   "Cự Môn": {
-    modern: "Nhà phản biện · người mổ xẻ",
+    modern: "Người phản biện · người đào sâu",
     patterns: [
-      { color: "#854F0B", title: "Năng lực phân tích sắc bén", desc: "Phát hiện điểm yếu trong lập luận và hệ thống nhanh — kỹ năng quý cho luật, học thuật, kiểm toán, kỹ thuật." },
-      { color: "#A32D2D", title: "Lời nói có sức nặng, dễ gây hiểu lầm", desc: "Phát biểu thẳng thắn có thể làm tổn thương người không hiểu mình — học cách 'đóng gói' phản hồi quan trọng." },
-      { color: "#534AB7", title: "Nghi ngờ là chế độ mặc định", desc: "Khó tin lời cam kết suông; cần bằng chứng và nhất quán — vừa là điểm mạnh trong điều tra, vừa là rào cản trong quan hệ." },
+      { color: "#854F0B", title: "Phân tích sắc", desc: "Nhanh chóng thấy lỗ hổng trong lập luận hay trong một hệ thống, là sở trường trong luật, nghiên cứu, kiểm toán, kỹ thuật." },
+      { color: "#A32D2D", title: "Lời nói có sức nặng", desc: "Nói thẳng dễ làm tổn thương người chưa hiểu mình; cùng một ý, cách nói quyết định người nghe đón nhận ra sao." },
+      { color: "#534AB7", title: "Hoài nghi trước, tin sau", desc: "Khó tin lời hứa suông, cần bằng chứng và sự nhất quán: là thế mạnh khi điều tra, nhưng là rào cản trong quan hệ gần." },
     ],
   },
   "Liêm Trinh": {
-    modern: "Người nguyên tắc · chiến binh có nguyên tắc",
+    modern: "Người nguyên tắc · người cạnh tranh",
     patterns: [
-      { color: "#993C1D", title: "Sống có nguyên tắc rõ ràng", desc: "Đường ranh đạo đức cá nhân vạch sắc; vi phạm nguyên tắc gây căng thẳng lâu dài." },
-      { color: "#A32D2D", title: "Năng lượng cạnh tranh cao", desc: "Phát huy tốt trong môi trường có đối thủ, bảng xếp hạng, thử thách rõ ràng — kém hơn trong vai trò 'duy trì'." },
-      { color: "#185FA5", title: "Khó hài lòng với hiện trạng", desc: "Luôn nhìn ra điểm có thể cải thiện — động lực tăng trưởng nhưng cũng gây mệt mỏi cho người xung quanh." },
+      { color: "#993C1D", title: "Sống theo nguyên tắc rõ", desc: "Ranh giới đúng sai của riêng mình rất sắc; khi phải làm trái nguyên tắc thì căng thẳng kéo dài." },
+      { color: "#A32D2D", title: "Ưa cạnh tranh", desc: "Bừng lên khi có đối thủ, có thứ hạng, có thử thách rõ ràng; kém hứng thú hơn với việc chỉ cần duy trì." },
+      { color: "#185FA5", title: "Khó hài lòng với hiện tại", desc: "Luôn thấy chỗ có thể làm tốt hơn: đó là động lực tiến lên, nhưng cũng làm người xung quanh mệt." },
     ],
   },
   "Tham Lang": {
-    modern: "Người đa tài · người đa năng",
+    modern: "Người đa tài · người ham trải nghiệm",
     patterns: [
-      { color: "#854F0B", title: "Sở thích rộng, thử nhiều thứ", desc: "Học nhanh, chán nhanh — dễ bắt đầu nhưng khó hoàn thành nếu thiếu cấu trúc bên ngoài." },
-      { color: "#534AB7", title: "Sức hút xã hội tự nhiên", desc: "Dễ kết bạn, mở rộng mạng lưới — kỹ năng quan trọng cho kinh doanh, ngoại giao, sáng tạo." },
-      { color: "#A32D2D", title: "Cần kiểm soát cám dỗ", desc: "Khuynh hướng tìm kích thích (ăn uống, chi tiêu, mạng xã hội); kỷ luật cá nhân là biên giới quyết định thành bại." },
+      { color: "#854F0B", title: "Thích thử nhiều thứ", desc: "Học nhanh, chán cũng nhanh; dễ bắt đầu nhưng khó đi đến cùng khi không có khuôn khổ bên ngoài." },
+      { color: "#534AB7", title: "Có sức hút tự nhiên", desc: "Dễ kết bạn và mở rộng quan hệ, một lợi thế trong kinh doanh, giao tiếp, sáng tạo." },
+      { color: "#A32D2D", title: "Dễ bị cuốn theo ham muốn", desc: "Hay tìm cảm giác mạnh qua ăn uống, chi tiêu, mạng xã hội; sự tự chủ là thứ giữ cho tài năng không bị tản mát." },
     ],
   },
   "Vũ Khúc": {
-    modern: "Người thực thi · người ra tay",
+    modern: "Người thực thi · người làm đến nơi",
     patterns: [
-      { color: "#993556", title: "Hành động dứt khoát, ít do dự", desc: "Một khi đã quyết, triển khai nhanh — đặc biệt mạnh trong tài chính, vận hành, kỹ thuật." },
-      { color: "#0F6E56", title: "Coi trọng kết quả hơn quá trình", desc: "Ít quan tâm đến cảm xúc trong khi làm; người cộng tác cần biết đây không phải lạnh lùng mà là tập trung." },
-      { color: "#BA7517", title: "Khó kết nối cảm xúc sâu", desc: "Trong quan hệ thân thiết cần học cách 'ở lại' với cảm xúc thay vì giải quyết chúng như vấn đề kỹ thuật." },
+      { color: "#993556", title: "Quyết nhanh, làm gọn", desc: "Đã quyết thì triển khai ngay, nhất là trong tiền bạc, vận hành, kỹ thuật." },
+      { color: "#0F6E56", title: "Trọng kết quả hơn quá trình", desc: "Ít để cảm xúc chen vào lúc làm việc; với người cộng tác, đó là sự tập trung chứ không phải lạnh lùng." },
+      { color: "#BA7517", title: "Khó mở lòng sâu", desc: "Trong quan hệ gần, có xu hướng xử lý cảm xúc như một việc cần giải quyết hơn là ở lại cùng nó." },
     ],
   },
   "Thất Sát": {
-    modern: "Người tiên phong · kẻ mở đường",
+    modern: "Người tiên phong · người mở đường",
     patterns: [
-      { color: "#0F6E56", title: "Sẵn sàng đi vào lãnh địa chưa biết", desc: "Khởi nghiệp, chuyển ngành, di cư — các quyết định lớn ít gây sợ hãi hơn so với người trung bình." },
-      { color: "#993C1D", title: "Phong cách lãnh đạo độc lập", desc: "Khó làm việc dưới quyền lâu dài; phát huy nhất khi có quyền tự quyết và mục tiêu rõ ràng." },
-      { color: "#A32D2D", title: "Khả năng cô đơn trong giai đoạn quan trọng", desc: "Quyết định lớn thường tự đưa ra một mình; đôi khi phải học cách chia sẻ trước khi kết luận, không sau." },
+      { color: "#0F6E56", title: "Dám bước vào chỗ chưa biết", desc: "Khởi nghiệp, đổi ngành, chuyển đến nơi xa: những bước lớn này ít làm họ chùn chân hơn người khác." },
+      { color: "#993C1D", title: "Dẫn dắt theo cách riêng", desc: "Khó ở dưới quyền người khác lâu dài; mạnh nhất khi được tự quyết và có mục tiêu rõ." },
+      { color: "#A32D2D", title: "Hay một mình ở thời điểm quyết định", desc: "Những quyết định lớn thường tự đưa ra; chia sẻ trước khi kết luận là điều không tự nhiên với họ." },
     ],
   },
   "Phá Quân": {
-    modern: "Người phá đổ · kẻ phá vỡ",
+    modern: "Người phá cũ · người làm mới",
     patterns: [
-      { color: "#993556", title: "Chu kỳ phá-xây liên tục", desc: "Đời sống có xu hướng đập đi xây lại — sự nghiệp, mối quan hệ, lối sống. Tăng trưởng đến từ chuyển đổi, không từ tích luỹ tuyến tính." },
-      { color: "#A32D2D", title: "Không chịu được sự đứng yên", desc: "Khi mọi thứ ổn định, có cảm giác bồn chồn cần thay đổi — cần kênh xả lành mạnh (sáng tạo, thể thao, dự án mới)." },
-      { color: "#534AB7", title: "Trực giác mạnh về thời điểm", desc: "Khả năng cảm nhận khi nào nên buông bỏ, khi nào nên đẩy mạnh — thường đúng nhưng khó giải thích cho người khác." },
+      { color: "#993556", title: "Phá đi rồi xây lại", desc: "Sự nghiệp, quan hệ, lối sống có xu hướng được dựng lại nhiều lần; họ lớn lên qua những lần chuyển đổi hơn là tích luỹ đều đặn." },
+      { color: "#A32D2D", title: "Khó chịu khi mọi thứ đứng yên", desc: "Khi đời sống ổn định quá lâu, cảm giác bồn chồn muốn đổi khác trỗi lên; sáng tạo, thể thao, dự án mới là những lối ra lành." },
+      { color: "#534AB7", title: "Nhạy với thời điểm", desc: "Cảm được lúc nào nên buông, lúc nào nên dấn, nhưng khó giải thích cho người khác vì sao." },
     ],
   },
 };
 
 export const EMPTY_PALACE_ARCHETYPE: Archetype = {
-  modern: "Cung không có sao chính",
+  modern: "Cung không có chính tinh",
   patterns: [
-    { color: "#888780", title: "Cung 'mượn' — đọc qua đối cung", desc: "Khi không có sao chính, đọc cung này dựa trên các sao của cung đối diện (xung chiếu) và các phụ tinh tại đây." },
-    { color: "#888780", title: "Tính cách đa dạng, ít định hình", desc: "Lĩnh vực tương ứng với cung này có biểu hiện linh hoạt theo hoàn cảnh, không có khuôn mẫu chủ đạo." },
+    { color: "#888780", title: "Mượn sao cung đối", desc: "Cung vô chính diệu được đọc qua các chính tinh ở đối cung xung chiếu sang, cùng với các phụ tinh đang đứng tại đây." },
+    { color: "#888780", title: "Linh hoạt, ít khuôn định sẵn", desc: "Lĩnh vực của cung này thường biến đổi theo hoàn cảnh, không có một kiểu hình nổi trội." },
   ],
 };
 

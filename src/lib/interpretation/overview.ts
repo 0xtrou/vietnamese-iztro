@@ -11,6 +11,7 @@ import {
   getPalaceRings,
   filterHighWeightAdjectives,
   resolveSelfMutagens,
+  resolveTrietTuanPairs,
 } from "../iztro-service";
 import { detectClusters } from "./clusters";
 import { detectSpecialPatterns } from "./special-patterns";
@@ -22,25 +23,26 @@ export type OverviewDomain = "spiritual" | "social" | "career-family" | "legacy"
 export const DOMAIN_LABELS: Record<OverviewDomain, string> = {
   spiritual: "Bài học nội tâm",
   social: "Bài học xã hội",
-  "career-family": "Bài học hành động (sự nghiệp - gia đình)",
-  legacy: "Dòng truyền thừa (Phụ - Tử - Nô)",
+  "career-family": "Bài học hành động: sự nghiệp và gia đình",
+  legacy: "Dòng truyền thừa",
 };
 
 export const DOMAIN_DESCRIPTIONS: Record<OverviewDomain, string> = {
   spiritual:
-    "Mệnh, Phúc Đức và Tật Ách cho thấy cách đương số tự hiểu mình, giữ sự an ổn và xử lý các vùng khó nói bên trong. Các cách cục như Tứ Linh, Triệt, La Võng chỉ là dấu hiệu cần đọc kỹ, không phải nhãn tâm linh.",
+    "Đọc qua Mệnh, Phúc Đức và Tật Ách: cách một người tự hiểu mình, giữ sự an lòng và mang những điều khó nói ở bên trong. Các cách cục như Tứ Linh, Triệt, La Võng ở đây là dấu hiệu để đọc kỹ hơn, không phải nhãn dán tâm linh.",
   social:
-    "Bài học khi vận hành trong cộng đồng — giao tiếp, lan tỏa, làm nhóm. Đọc qua Mệnh + Thiên Di + Quan Lộc + Nô Bộc.",
+    "Đọc qua Mệnh, Thiên Di, Quan Lộc và Nô Bộc: cách một người bước ra cộng đồng, giao tiếp, làm việc nhóm và để lại ảnh hưởng với người xung quanh.",
   "career-family":
-    "Bài học cân bằng vai trò công cộng (sự nghiệp) ↔ vai trò thân mật (gia đình/đối tác). Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan) + trục Phu-Thê + Phụ Mẫu + Huynh Đệ + Tử Nữ + Điền Trạch.",
+    "Đọc qua tam hợp Mệnh – Tài Bạch – Quan Lộc cùng Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Nữ và Điền Trạch: cách một người cân bằng vai trò ngoài xã hội với vai trò trong gia đình và các quan hệ gắn bó.",
   legacy:
-    "Dòng truyền thừa — nhận từ ai (Phụ Mẫu), đi cùng ai (Nô Bộc), nuôi/truyền cho ai (Tử Nữ). Đọc xem khuôn mẫu nào từ gia đình hoặc quan hệ nên được nhận diện, và giá trị nào nên được giữ lại để truyền tiếp.",
+    "Đọc qua Phụ Mẫu, Nô Bộc, Tử Nữ và Điền Trạch: nhận từ ai, đi cùng ai, trao lại cho ai, và giữ gìn nền nhà ra sao. Phần này giúp nhận ra khuôn mẫu nào từ gia đình và các mối quan hệ đang lặp lại, giá trị nào đáng giữ để trao tiếp.",
 };
 
 const DOMAIN_PALACES: Record<OverviewDomain, string[]> = {
   spiritual: ["Mệnh", "Phúc Đức", "Tật Ách"],
   social: ["Mệnh", "Thiên Di", "Quan Lộc", "Nô Bộc"],
-  "career-family": ["Mệnh", "Quan Lộc", "Tài Bạch", "Phu Thê", "Tử Nữ", "Phụ Mẫu", "Huynh Đệ"],
+  // CLAUDE.md decision #9: tam hợp Bản thể + Phu Thê + Phụ + Huynh + Tử + Điền
+  "career-family": ["Mệnh", "Quan Lộc", "Tài Bạch", "Phu Thê", "Tử Nữ", "Phụ Mẫu", "Huynh Đệ", "Điền Trạch"],
   legacy: ["Phụ Mẫu", "Tử Nữ", "Nô Bộc", "Điền Trạch"],
 };
 
@@ -173,10 +175,16 @@ export function gatherChartHighlights(
   astrolabe: Astrolabe,
   period: PeriodInfo,
 ): ChartHighlights {
-  // Find Thái Tuế branch
+  // Find Thái Tuế branch. iztro (vi-VN) đặt Thái Tuế trong vòng suiqian12
+  // dưới tên "Tuế Kiện" (岁建), không nằm trong adjectiveStars.
   let thaiTueBranch: string | null = null;
   for (const p of astrolabe.palaces) {
-    if (p.adjectiveStars.some((s: { name: string }) => s.name === "Thái Tuế")) {
+    const ring = getPalaceRings(p).suiqian12;
+    if (
+      ring === "Tuế Kiện" ||
+      ring === "Thái Tuế" ||
+      p.adjectiveStars.some((s: { name: string }) => s.name === "Thái Tuế")
+    ) {
       thaiTueBranch = p.earthlyBranch;
       break;
     }
@@ -193,24 +201,20 @@ export function gatherChartHighlights(
     }
   });
 
-  // Triệt + Tuần: scan
-  const trietBranches: string[] = [];
-  const tuanBranches: string[] = [];
-  astrolabe.palaces.forEach((p) => {
-    const idx = branchIndex(p.earthlyBranch);
-    const name = period.palaceNamesByBranchIndex[idx] || p.name;
-    const allStars = [
-      ...p.majorStars.map((s) => s.name),
-      ...p.minorStars.map((s) => s.name),
-      ...p.adjectiveStars.map((s: { name: string }) => s.name),
-    ];
-    if (allStars.includes("Triệt Lộ") || allStars.includes("Triệt")) {
-      trietBranches.push(`${name} (${p.earthlyBranch})`);
-    }
-    if (allStars.includes("Tuần Không") || allStars.includes("Tuần")) {
-      tuanBranches.push(`${name} (${p.earthlyBranch})`);
-    }
-  });
+  // Triệt + Tuần: phái Việt — mỗi sao án ngữ một CẶP 2 cung kề nhau.
+  const labelOf = (b: string) => {
+    const p = astrolabe.palaces.find((x) => x.earthlyBranch === b);
+    const name = period.palaceNamesByBranchIndex[branchIndex(b)] || p?.name || b;
+    return `${name} (${b})`;
+  };
+  const pairs = resolveTrietTuanPairs(astrolabe);
+  const trietLoBranch = astrolabe.palaces.find((p) =>
+    p.adjectiveStars.some((s: { name: string }) => s.name === "Triệt Lộ" || s.name === "Triệt"),
+  )?.earthlyBranch;
+  const trietBranches: string[] = pairs.triet
+    ? pairs.triet.branches.map(labelOf)
+    : trietLoBranch ? [labelOf(trietLoBranch)] : [];
+  const tuanBranches: string[] = pairs.tuan ? pairs.tuan.branches.map(labelOf) : [];
 
   // Top patterns: scan all palaces
   const seen = new Set<string>();

@@ -35,7 +35,7 @@ const ERRORS = [
   [/\bvs\.?\b|→|↔|=>|(?<![\p{L}\d])=(?![\p{L}\d])/u, "ký hiệu trong văn xuôi"],
   [/\bsẽ (giàu|nghèo|ốm|cưới|thành công|đổ vỡ|phát|gặp)|chắc chắn sẽ|tất sẽ|không thể tránh/i, "dự đoán"],
   [/(^|[^\p{L}])(phú quý|bần tiện|đại cát|đại hung|xui xẻo|may mắn|tai họa|điều cần tránh)([^\p{L}]|$)/iu, "nhãn tốt–xấu"],
-  [/(^|[^\p{L}])bạn(?! (bè|đời|thân|học|đồng|bè|cùng|đường|hàng|tri kỷ|làm ăn|trăm năm|chí cốt|ngang hàng|cũ|thuở nhỏ))([^\p{L}]|$)/iu, "\"bạn\" (ngôi thứ hai) trong nội dung tĩnh"],
+  [/(^|[^\p{L}])(?<!(nhóm|kết|người|một|những|các|làm|nhiều|vài|mấy) )bạn(?! (bè|đời|thân|học|đồng|bè|cùng|đường|hàng|tri kỷ|làm ăn|trăm năm|chí cốt|ngang hàng|cũ|thuở nhỏ))([^\p{L}]|$)/iu, "\"bạn\" (ngôi thứ hai) trong nội dung tĩnh"],
   [/\?\s*$/, "kết bằng câu hỏi"],
   [/kiếp trước|linh hồn đã chọn|phái Bắc|phái Trung|iztro/i, "khẳng định linh hồn / lộ so sánh phái"],
   [/khí tô danh|vay tiếng|pha vực|tinh diệu|phận Mệnh/i, "cụm dịch máy đã biết"],
