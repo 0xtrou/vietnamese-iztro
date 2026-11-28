@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getDB } from "@/lib/db/d1";
 import { getSessionUser } from "@/lib/auth/server";
-import type { BirthInput } from "@/lib/iztro-service";
+import { validateBirthInput, type BirthInput } from "@/lib/iztro-service";
 
 export interface ChartRow {
   id: string;
@@ -89,6 +89,41 @@ export async function getChart(id: string): Promise<ChartRow | null> {
   } catch {
     return null;
   }
+}
+
+/**
+ * Sửa thông tin sinh / tuỳ chọn an sao. Owner-only.
+ * Lá số đổi thì các luận giải LLM đã cache cho lá số này không còn đúng → xoá hết.
+ */
+export async function updateChart(id: string, input: BirthInput): Promise<{ ok: true } | { error: string }> {
+  const user = await getSessionUser();
+  if (!user) return { error: "Bạn cần đăng nhập để sửa lá số" };
+  if (!UUID_RE.test(id)) return { error: "Lá số không tồn tại" };
+  const v = validateBirthInput(input);
+  if (!v.ok) return { error: Object.values(v.errors)[0] ?? "Thông tin chưa hợp lệ" };
+
+  const name = input.name.trim() || "Lá số";
+  const db = getDB();
+  try {
+    const [res] = await db.batch([
+      db
+        .prepare(
+          "update charts set name = ?1, input = ?2, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') where id = ?3 and user_id = ?4",
+        )
+        .bind(name, JSON.stringify({ ...input, name }), id, user.id),
+      db
+        .prepare("delete from llm_cache where chart_id = ?1 and exists (select 1 from charts where id = ?1 and user_id = ?2)")
+        .bind(id, user.id),
+    ]);
+    if (!res.meta?.changes) return { error: "Bạn không có quyền sửa lá số này" };
+  } catch (error) {
+    console.warn("[chart/update] update failed", error);
+    return { error: "Chưa lưu được thay đổi. Bạn có thể thử lại sau ít phút." };
+  }
+
+  revalidatePath("/");
+  revalidatePath(`/chart/${id}`, "layout");
+  return { ok: true };
 }
 
 /**

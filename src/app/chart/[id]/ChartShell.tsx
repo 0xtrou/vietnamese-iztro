@@ -7,7 +7,7 @@ import { calculateCanXuongFromBirthInput } from "@/lib/can-xuong";
 import { ChartScreen } from "@/components/ChartScreen";
 import type { ChartRow } from "@/lib/actions/chart";
 
-export function ChartShell({ chart }: { chart: ChartRow }) {
+export function ChartShell({ chart, isOwner }: { chart: ChartRow; isOwner: boolean }) {
   const router = useRouter();
   const astrolabe = useMemo(() => computeAstrolabe(chart.input), [chart.input]);
   const canXuong = useMemo(() => calculateCanXuongFromBirthInput(chart.input), [chart.input]);
@@ -18,6 +18,7 @@ export function ChartShell({ chart }: { chart: ChartRow }) {
       input={chart.input}
       chartId={chart.id}
       chart={chart}
+      isOwner={isOwner}
       canXuongPreview={{ totalWeight: canXuong.totalWeight }}
       onPalaceClick={(branch, period, refYear) => {
         router.push(

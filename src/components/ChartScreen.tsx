@@ -36,6 +36,8 @@ import { ChartView } from "./chart/ChartView";
 import { Markdown } from "./Markdown";
 import { useSettings } from "@/lib/settings-context";
 import type { ChartRow } from "@/lib/actions/chart";
+import { ChartSettingsButton, ChartSettingsDrawer } from "./ChartSettingsDrawer";
+import { nonDefaultOptionKeys } from "@/lib/iztro-service";
 
 function starColor(name: string): string {
   const el = elementOf(name);
@@ -58,6 +60,8 @@ interface ChartProps {
   onOverview: (periodInfo: PeriodInfo, refYear: number) => void;
   onCanXuong: () => void;
   onBack: () => void;
+  /** Chủ lá số — được mở "Cài đặt lá số". */
+  isOwner?: boolean;
 }
 
 const BRANCH_GRID: Record<string, [number, number]> = {
@@ -67,7 +71,7 @@ const BRANCH_GRID: Record<string, [number, number]> = {
   "Dần": [3, 0], "Sửu": [3, 1], "Tý": [3, 2], "Hợi": [3, 3],
 };
 
-export function ChartScreen({ astrolabe, input, chartId, chart, canXuongPreview, onPalaceClick, onOverview, onCanXuong, onBack }: ChartProps) {
+export function ChartScreen({ astrolabe, input, chartId, chart, canXuongPreview, onPalaceClick, onOverview, onCanXuong, onBack, isOwner }: ChartProps) {
   // Synthesize a ChartRow shim if caller didn't pass the full row — this keeps
   // ExportMenu working when the screen is mounted in legacy contexts (homepage
   // session-storage flow). The shim has the fields ExportMenu needs.
@@ -80,6 +84,8 @@ export function ChartScreen({ astrolabe, input, chartId, chart, canXuongPreview,
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
   };
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const customOptions = nonDefaultOptionKeys(input).length > 0;
   const [periodKind, setPeriodKind] = useState<PeriodKind>("natal");
   const [refYear, setRefYear] = useState<number>(new Date().getFullYear());
 
@@ -121,6 +127,9 @@ export function ChartScreen({ astrolabe, input, chartId, chart, canXuongPreview,
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
       <AppHeader title="Tử Vi Đẩu Số Việt" />
+      {isOwner && (
+        <ChartSettingsDrawer open={settingsOpen} onClose={() => setSettingsOpen(false)} chartId={chartId} input={input} />
+      )}
       <ActiveSettingsBanner />
 
       <main className="screen-main" style={{ maxWidth: 1100, paddingBottom: 48 }}>
@@ -128,8 +137,14 @@ export function ChartScreen({ astrolabe, input, chartId, chart, canXuongPreview,
           <div className="chart-topbar-left" style={{ display: "flex", alignItems: "center", gap: 16, minWidth: 0, flexWrap: "wrap" }}>
             <button onClick={onBack} className="compact-action" style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, fontFamily: "var(--sans)", padding: "6px 0" }}>← An lá số khác</button>
             <div style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{input.name}</div>
+            {customOptions && (
+              <span title="Lá số này dùng cách an sao khác mặc định" style={{ fontSize: 11, color: "var(--ink-3)", border: "1px solid var(--line)", borderRadius: 999, padding: "2px 8px" }}>
+                An sao tuỳ chỉnh
+              </span>
+            )}
           </div>
           <div className="chart-topbar-actions" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            {isOwner && <ChartSettingsButton onClick={() => setSettingsOpen(true)} />}
             <ExportMenu chart={chartForExport} />
             <PeriodSelector kind={periodKind} year={refYear} onKindChange={setPeriodKind} onYearChange={setRefYear} />
           </div>
