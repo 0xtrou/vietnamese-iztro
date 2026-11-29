@@ -3,7 +3,7 @@ import { LAYER_LABELS_BY_FRAME } from "./types";
 import { ELEMENT_LABELS, type Element } from "@/lib/star-elements";
 import type { ChartHighlights, DomainContext, OverviewDomain, PalaceSnapshot } from "./overview";
 import { DOMAIN_LABELS, DOMAIN_DESCRIPTIONS } from "./overview";
-import type { PalaceDimension } from "@/lib/palace-meanings";
+import { originOf, type PalaceDimension } from "@/lib/palace-meanings";
 import type { MutagenKey } from "@/lib/iztro-service";
 import { MUTAGEN_LABELS, TU_HOA_LABELS, TU_HOA_MEANINGS } from "@/lib/iztro-service";
 
@@ -815,7 +815,9 @@ function describeSnapshot(p: PalaceSnapshot): string[] {
   const lines: string[] = [];
   lines.push(`### ${p.name} (${p.heavenlyStem} ${p.branch})${p.isMing ? " — Mệnh Bản Mệnh" : ""}${p.isBody ? " — Thân cư" : ""}`);
   if (p.dimensions && p.dimensions.length) {
-    lines.push(`Đa nghĩa: ${p.dimensions.map((d) => d.name).join(" · ")}`);
+    const origin = originOf(p.name);
+    if (origin) lines.push(`Nghĩa gốc: ${origin}`);
+    lines.push(`Đa nghĩa (mục [hiện đại] là cách đọc mở rộng, không thuộc nghĩa gốc): ${p.dimensions.map((d) => `${d.name}${d.modern ? " [hiện đại]" : ""}`).join(" · ")}`);
   }
   if (p.majorStars.length) {
     const ms = p.majorStars.map((s) => {

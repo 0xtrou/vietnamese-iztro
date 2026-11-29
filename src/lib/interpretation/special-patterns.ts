@@ -30,14 +30,14 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
     },
   },
-  tuPhuVuTuongLiem: {
-    id: "tu-phu-vu-tuong-liem",
-    name: "Bộ Tử Phủ Vũ Tướng",
+  tuPhuVuTuong: {
+    id: "tu-phu-vu-tuong",
+    name: "Tử Phủ Vũ Tướng",
     scope: "chart",
     layers: {
       truyenthong: {
-        title: "Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng hội Mệnh",
-        body: "Cả bốn sao Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng có mặt trong tam phương tứ chính của Mệnh. Tân Biên nêu Tử Vi gặp Phủ, Vũ, Tướng cùng nhiều sao sáng sủa là cách uy quyền (quân thần khánh hội), nhưng có Kình, Kiếp hội hợp thì khó dựng nghiệp lớn trong thời loạn; Tử Vi và Thiên Phủ đều kỵ Tuần, Triệt án ngữ. Trong bộ này Tử Vi chủ định hướng, Thiên Phủ giữ kho, Vũ Khúc là tài tinh, Thiên Tướng là quyền tinh. Đọc theo hướng phản chiếu, đây là nhóm sao thiên về tổ chức và gánh vác.",
+        title: "Tử Vi tọa Mệnh, gặp Phủ, Vũ, Tướng",
+        body: "Tử Vi tọa thủ cung Mệnh, và Thiên Phủ, Vũ Khúc, Thiên Tướng cùng có mặt trong tam phương tứ chính của Mệnh (Liêm Trinh không thuộc bộ này). Tân Biên nêu Tử Vi gặp Phủ, Vũ, Tướng cùng nhiều sao sáng sủa là cách uy quyền (quân thần khánh hội), nhưng có Kình, Kiếp hội hợp thì khó dựng nghiệp lớn trong thời loạn; Tử Vi và Thiên Phủ đều kỵ Tuần, Triệt án ngữ. Trong bộ này Tử Vi chủ định hướng, Thiên Phủ giữ kho, Vũ Khúc là tài tinh, Thiên Tướng là quyền tinh. Đọc theo hướng phản chiếu, đây là nhóm sao thiên về tổ chức và gánh vác.",
       },
       tamly: {
         title: "Sức tự chủ mạnh",
@@ -50,13 +50,13 @@ const PATTERNS: Record<string, PatternBundle> = {
     },
   },
   satPhaThamTrieuMenh: {
-    id: "sat-pha-tham-trieu-menh",
-    name: "Sát Phá Tham triều Mệnh",
+    id: "sat-pha-tham-hoi-menh",
+    name: "Bộ Sát Phá Tham hội Mệnh",
     scope: "chart",
     layers: {
       truyenthong: {
         title: "Sát Phá Tham hội Mệnh",
-        body: "Thất Sát, Phá Quân, Tham Lang luôn đứng trên cùng một vòng tam hợp. Khi bộ ba này có mặt trong tam phương tứ chính của Mệnh, cổ thư luận là cách biến động: đời sống ít đứng yên lâu, hay đổi hướng, làm lại nhiều lần. Lực mạnh của cách này là dám mở đường; chỗ dễ hụt là sự bền bỉ.",
+        body: "Thất Sát, Phá Quân, Tham Lang luôn đứng trên cùng một vòng tam hợp nên thường được gọi chung là một bộ sao (Tân Biên nhắc nhóm Sát, Phá, Liêm, Tham, và không đặt tên đây là một cách cục). Khi bộ ba này có mặt trong tam phương tứ chính của Mệnh, cách đọc hiện đại thường thấy là đời sống ít đứng yên lâu, hay đổi hướng, làm lại nhiều lần. Lực mạnh của cách này là dám mở đường; chỗ dễ hụt là sự bền bỉ.",
       },
       tamly: {
         title: "Đổi mới liên tục",
@@ -132,7 +132,7 @@ export function matchTuPhuVuTuong(starsInTamPhuong: Set<string>): boolean {
   return ["Tử Vi", "Thiên Phủ", "Vũ Khúc", "Thiên Tướng"].every((n) => starsInTamPhuong.has(n));
 }
 
-/** Thất Sát, Phá Quân, Tham Lang luôn đứng cùng một vòng tam hợp; "triều Mệnh" = đủ cả ba trong tam phương tứ chính. */
+/** Thất Sát, Phá Quân, Tham Lang luôn đứng cùng một vòng tam hợp; "hội Mệnh" = đủ cả ba trong tam phương tứ chính. */
 export function matchSatPhaTham(starsInTamPhuong: Set<string>): boolean {
   return ["Thất Sát", "Phá Quân", "Tham Lang"].every((n) => starsInTamPhuong.has(n));
 }
@@ -177,7 +177,7 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
     }
   }
 
-  // ---- Pattern: Tử Phủ Vũ Tướng (không Liêm) + Sát Phá Tham trong tam phương tứ chính Mệnh ----
+  // ---- Pattern: Tử Phủ Vũ Tướng (Tử Vi tọa Mệnh, gặp Phủ Vũ Tướng) + Sát Phá Tham trong tam phương tứ chính Mệnh ----
   // Tam hợp = current palace + (current + 4) + (current + 8) by branch index
   const branchOrder = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
   const idx = branchOrder.indexOf(palaceBranch);
@@ -191,11 +191,11 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
   if (oppBranch) allStarsAt(oppBranch).forEach((s) => starsInTri.add(s));
 
   if (palace.name === "Mệnh") {
-    const tpvt = matchTuPhuVuTuong(starsInTri);
-    if (tpvt) {
+    // Tân Biên: "Cung Mệnh có Tử tọa thủ, gặp Phủ, Vũ, Tướng…" — Tử Vi phải tọa thủ Mệnh; Liêm Trinh không thuộc bộ.
+    if (starsHere.includes("Tử Vi") && matchTuPhuVuTuong(starsInTri)) {
       result.push({
-        ...PATTERNS.tuPhuVuTuongLiem,
-        evidence: `Tam phương tứ chính của Mệnh có đủ Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng${starsHere.includes("Tử Vi") ? " (Tử Vi tọa thủ Mệnh)" : ""}.`,
+        ...PATTERNS.tuPhuVuTuong,
+        evidence: "Tử Vi tọa thủ Mệnh; Thiên Phủ, Vũ Khúc, Thiên Tướng đều có mặt trong tam phương tứ chính của Mệnh.",
       });
     }
 
