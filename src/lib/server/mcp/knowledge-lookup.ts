@@ -1,10 +1,11 @@
-/** lookup_knowledge — tra cứu kiến thức tĩnh (sao / cung / Tứ Hóa / độ sáng / chi / cách cục) từ D1. Chỉ đọc. */
+/** lookup_knowledge — tra cứu kiến thức tĩnh (sao / cung / Tứ Hóa / độ sáng / chi / cách cục / vòng Tràng Sinh / Thân cư) từ D1. Chỉ đọc. */
 
 import { getDB, parseJsonColumns } from "@/lib/db/d1";
 import { KNOWLEDGE_JSON_COLUMNS } from "@/lib/db/knowledge-json-columns";
 import { loadKnowledgeDump } from "@/lib/server/knowledge-db";
+import { PALACE_GROUPS, TRANG_SINH_TRIADS, type PalaceGroupKey, type TrangSinhTriadKey } from "@/lib/trang-sinh";
 
-export const KNOWLEDGE_KINDS = ["star", "palace", "mutagen", "brightness", "branch", "cach_cuc"] as const;
+export const KNOWLEDGE_KINDS = ["star", "palace", "mutagen", "brightness", "branch", "cach_cuc", "trang_sinh", "than_cu"] as const;
 export type KnowledgeKind = (typeof KNOWLEDGE_KINDS)[number];
 
 export function fold(s: string): string {
@@ -90,6 +91,30 @@ export async function lookupKnowledge(kind: KnowledgeKind, name: string): Promis
       names = rows.map((r) => r.branch);
       out = (q ? pick(rows, q, (r) => [r.branch]) : []).map((r) =>
         md(`Chi ${r.branch}`, { "Hình mẫu": r.archetype, "Khuynh hướng": r.tendencies, "Ngũ hành": r.ngu_hanh, "Âm dương": r.yang_yin, "Mùa": r.season, [`Nhị hợp ${r.nhi_hop_partner ?? ""}`]: r.nhi_hop_meaning, [`Lục xung ${r.luc_xung_partner ?? ""}`]: r.luc_xung_meaning, [`Lục hại ${r.luc_hai_partner ?? ""}`]: r.luc_hai_meaning }));
+      break;
+    }
+    case "trang_sinh": {
+      // Tra sao (vd "Lâm Quan") hoặc bộ tam hợp (vd "quan_tu_duong", "Lâm Quan – Tử – Dưỡng", "quan_tu_duong|menh_tai_quan").
+      const rows = dump!.trangSinh ?? [];
+      const triadOf = (r: { key: string }) => r.key.split("|")[0] as TrangSinhTriadKey;
+      const groupLabel = (r: { key: string }) => {
+        const g = r.key.split("|")[1] as PalaceGroupKey;
+        return g === "chung" ? "chung" : PALACE_GROUPS[g]?.label ?? g;
+      };
+      names = rows.map((r) => (r.kind === "star" ? r.key : `${r.key} — ${r.title}`));
+      out = (q ? pick(rows, q, (r) => (r.kind === "star" ? [r.key, r.title] : [r.key, r.title, triadOf(r), TRANG_SINH_TRIADS[triadOf(r)]?.label ?? ""])) : []).map((r) =>
+        r.kind === "star"
+          ? md(`Sao Tràng Sinh: ${r.key} — ${r.title}`, { "Bản chất": r.essence, "Mô tả": r.description, "Mặt sáng": r.light_side, "Mặt bóng": r.shadow_side, "Khi ở cung": r.palace_notes })
+          : md(`Bộ tam hợp ${TRANG_SINH_TRIADS[triadOf(r)]?.label ?? r.key} · ${groupLabel(r) === "chung" ? "bản chung" : `nhóm cung ${groupLabel(r)}`} — ${r.title}`, { "Ba sao": r.stars, "Bản chất": r.essence, "Mô tả": r.description, "Mặt sáng": r.light_side, "Mặt bóng": r.shadow_side }));
+      break;
+    }
+    case "than_cu": {
+      // Thân cư 6 cung (Mệnh, Phúc Đức, Quan Lộc, Thiên Di, Tài Bạch, Phu Thê). Tra "Quan Lộc" hoặc "Thân cư Quan Lộc".
+      const rows = dump!.thanCu ?? [];
+      names = rows.map((r) => `${r.key} — ${r.title}`);
+      const qq = q.replace(/^\s*thân\s*cư\s*/i, "");
+      out = (q ? pick(rows, qq, (r) => [r.key, r.title]) : []).map((r) =>
+        md(`Thân cư ${r.key} — ${r.title}`, { "Bản chất": r.essence, "Mô tả": r.description, "Mặt sáng": r.light_side, "Mặt bóng": r.shadow_side }));
       break;
     }
     case "cach_cuc": {

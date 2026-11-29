@@ -165,6 +165,7 @@ export const COMPACT_LEGEND = [
   "Triệt/Tuần:   ⊘Triệt↔<chi đối>  ·  ⊙Tuần↔<chi đối>",
   "Phi hóa:      <Hóa>→<đích cung> via <sao mang Hóa>  (⟲ = tự hóa)",
   "Cung tag:     [<TênCung>|<chi>|<can>]",
+  "Tràng Sinh:   <TênCung>(<chi>)=<sao vòng Tràng Sinh>  (khối VÒNG TRÀNG SINH, nếu có)",
 ].join("\n");
 
 /** Bản đồ 12 cung — mỗi cung 1 dòng. */
@@ -255,7 +256,7 @@ export const CITATION_RULES = [
 
 export const ANTI_FABRICATION = [
   "═══ ANTI-FABRICATION ═══",
-  "1. KHÔNG nhắc sao KHÔNG có trong BẢN ĐỒ SAO trên.",
+  "1. KHÔNG nhắc sao KHÔNG có trong BẢN ĐỒ SAO trên (ngoại lệ: 12 sao vòng Tràng Sinh chỉ nằm trong khối VÒNG TRÀNG SINH nếu có).",
   "2. KHÔNG đặt tên cách cục cổ điển (Sát Phá Liêm Tham, Tử Phủ Vũ Tướng, ...) trừ khi",
   "   ĐỦ 4 sao đó hiện trong tam phương tứ chính của cung được luận.",
   "3. KHÔNG tiên đoán năm/sự kiện cụ thể.",

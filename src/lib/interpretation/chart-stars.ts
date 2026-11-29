@@ -8,6 +8,9 @@ import { getPalaceRings, mutagenToKey, MUTAGEN_LABELS, resolveTrietTuanPairs } f
  * - "Phụng Các" → thêm "Phượng Các"; "Thiên Diêu" → thêm "Thiên Riêu".
  * - Thái Tuế nằm trong vòng suiqian12 dưới tên "Tuế Kiện" → thêm "Thái Tuế".
  * - Bạch Hổ, Tang Môn… chỉ có trong vòng suiqian12 → thêm tên vòng vào cung.
+ * - Phục Binh, Tướng Quân, Bác Sĩ… (boshi12), Tràng Sinh… Dưỡng (changsheng12), Kiếp Sát, Hoa Cái… (jiangqian12)
+ *   cũng chỉ nằm ở field vòng của cung, không có trong adjectiveStars → thêm tên vòng vào cung (cách cục cũng làm vậy,
+ *   xem palaceStarPool ở cach-cuc-engine.ts).
  * - Hóa natal gắn trên sao (star.mutagen) → thêm "Hóa Lộc/Quyền/Khoa/Kỵ" vào cung.
  * - Triệt, Tuần án ngữ CẶP 2 cung → thêm "Triệt" / "Tuần" vào cả hai cung.
  */
@@ -41,6 +44,8 @@ export function buildChartStars(astrolabe: Astrolabe): ChartStars {
     const ring = getPalaceRings(p).suiqian12;
     if (ring) add(p.earthlyBranch, ring);
     if (ring === "Thái Tuế" || ring === "Tuế Kiện" || ring === "Tuế Kiến") add(p.earthlyBranch, "Thái Tuế");
+    const rings = getPalaceRings(p);
+    for (const name of [rings.boshi12, rings.changsheng12, rings.jiangqian12]) if (name) add(p.earthlyBranch, name);
   }
 
   const { triet, tuan } = resolveTrietTuanPairs(astrolabe);

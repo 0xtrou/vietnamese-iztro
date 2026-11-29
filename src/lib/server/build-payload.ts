@@ -39,6 +39,9 @@ import type {
 import type { Frame, Layer } from "@/lib/interpretation/types";
 import type { ChartRow } from "@/lib/actions/chart";
 import { mutagenToKey } from "@/lib/iztro-service";
+import { PALACE_GROUPS, TRANG_SINH_TRIADS, trangSinhAt, trangSinhTriadsOfChart } from "@/lib/trang-sinh";
+
+const tsMembers = (m: { palaceName: string; branch: string; stage: string }[]) => m.map((x) => `${x.palaceName}(${x.branch})=${x.stage}`);
 
 const VALID_FRAMES: Frame[] = ["lesson", "nature"];
 const VALID_LAYERS: Layer[] = ["truyenthong", "tamly", "tamlinh"];
@@ -87,7 +90,7 @@ export interface ValidatedParams {
 }
 
 const VALID_BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
-const VALID_DOMAINS: OverviewDomain[] = ["spiritual", "social", "career-family", "legacy"];
+const VALID_DOMAINS: OverviewDomain[] = ["spiritual", "social", "career-family", "legacy", "body", "menh-tai-quan", "menh-tat-than"];
 
 export function validateParams(p: ThinClientParams): { ok: true; params: ValidatedParams } | { ok: false; error: string } {
   if (!VALID_SCOPES.includes(p.scope as ScopeKind)) return { ok: false, error: "Invalid scope" };
@@ -272,6 +275,10 @@ export function buildPalacePayload(
       element: elementOf(s.name) ?? undefined,
     })),
     rings: getPalaceRings(palace),
+    trangSinh: (() => {
+      const t = trangSinhAt(astrolabe, palace.earthlyBranch);
+      return t ? { stage: t.stage, triadLabel: TRANG_SINH_TRIADS[t.triad].label, groupLabel: PALACE_GROUPS[t.group].label, members: tsMembers(t.members) } : null;
+    })(),
     branchContext,
     tamPhuongTuChinh: tptc ? {
       trine1: tptcInfo(tptc.trine1),
@@ -317,6 +324,11 @@ export function buildOverviewPayload(
     domain: params.domain,
     context,
     highlights,
+    trangSinhTriads: trangSinhTriadsOfChart(astrolabe).map((t) => ({
+      triadLabel: TRANG_SINH_TRIADS[t.triad].label,
+      groupLabel: PALACE_GROUPS[t.group].label,
+      members: tsMembers(t.members),
+    })),
     periodLabel: period.label,
     phiHoaSummary: phiHoa.map((ph) => `${ph.key.toUpperCase()} → ${ph.starName} tại cung ${ph.palaceName ?? "?"}`),
     birth: birthDescriptor(chart),

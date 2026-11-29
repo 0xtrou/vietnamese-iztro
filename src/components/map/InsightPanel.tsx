@@ -4,6 +4,7 @@
  * Panel "Luận cung" — nội dung cho cung đang chọn. Dùng chung cho cột phải (desktop) và bottom sheet (mobile).
  * Đoạn đọc tĩnh lấy từ cùng nguồn trang cung (buildPalaceKnowledgePack → palaceInfo), KHÔNG gọi LLM.
  */
+import { usePathname } from "next/navigation";
 import { useMemo, type CSSProperties, type ReactNode } from "react";
 import {
   MUTAGEN_LABELS,
@@ -24,6 +25,7 @@ import type { Layer } from "@/lib/interpretation/types";
 import { promptsFor } from "@/lib/palace-questions";
 import { Markdown } from "@/components/Markdown";
 import { Skel, SkelRegion } from "@/components/skeleton/Skel";
+import { TrangSinhCompact } from "@/components/trang-sinh";
 import { HoaPill, fadedStarColor, starColor } from "./MapCell";
 import { relationsOf, type CellModel } from "./map-data";
 
@@ -83,6 +85,7 @@ export interface InsightProps {
 export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDeepRead, onOverview, sheet }: InsightProps) {
   const { status, index } = useKnowledge();
   const { frame, layer } = useSettings();
+  const chartId = /^\/chart\/([^/]+)/.exec(usePathname() ?? "")?.[1] ?? null;
 
   const pack = useMemo(() => {
     if (!index) return null;
@@ -155,6 +158,10 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
 
       <Card title="Tinh đẩu">
         <Terrain cell={cell} />
+      </Card>
+
+      <Card title="Vòng Tràng Sinh">
+        <TrangSinhCompact astrolabe={astrolabe} branch={cell.branch} period={period} chartId={chartId} />
       </Card>
 
       <section aria-label="Đoạn luận theo tầng">

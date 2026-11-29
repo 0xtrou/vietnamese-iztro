@@ -25,7 +25,7 @@ import {
 const COUNTER_W = 28;
 
 type GroupKey = "domain" | "palace" | "star" | "period";
-const DOMAINS: OverviewDomain[] = ["spiritual", "social", "career-family", "legacy"];
+const DOMAINS: OverviewDomain[] = ["spiritual", "social", "career-family", "legacy", "menh-tai-quan", "menh-tat-than", "body"];
 
 /** Vị trí 12 cung theo lưới 4×4 truyền thống (hàng trên xuống, "" = ô giữa). */
 const GRID: string[] = ["Tỵ", "Ngọ", "Mùi", "Thân", "Thìn", "", "", "Dậu", "Mão", "", "", "Tuất", "Dần", "Sửu", "Tý", "Hợi"];
@@ -145,7 +145,7 @@ export function ReadingsBar({ chartId, isOwner, input }: { chartId: string; isOw
         <span aria-hidden="true" style={{ width: 1, height: 24, background: "var(--rule)", flexShrink: 0, margin: "0 4px" }} />
         <span className="rb-title">Luận giải</span>
         {linkBtn(`${base}/overview?periodKind=natal#khung-la-so`, "Khung lá số", done(hasFrameReading(list, f), false))}
-        {groupBtn("domain", "Luận giải chung", counter(domainDone, 4))}
+        {groupBtn("domain", "Luận giải chung", counter(domainDone, DOMAINS.length))}
         {groupBtn("palace", "Cung", counter(palaceDone, 12))}
         {input && groupBtn("star", "Sao", counter(countStarReadings(list, f), starTotal))}
         {groupBtn("period", "Vận hạn", counter(countPeriodReadings(list, f)))}

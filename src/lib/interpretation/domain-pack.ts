@@ -9,14 +9,22 @@ import type { Astrolabe, PeriodInfo } from "@/lib/iztro-service";
 import { branchIndex } from "@/lib/iztro-service";
 import type { KnowledgeIndex } from "./knowledge-types";
 import { buildPalaceKnowledgePack, type PalaceKnowledgePack } from "./knowledge-pack";
+import { buildBodyPack, type BodyPack } from "./than-pack";
+import { buildChartTrangSinhTriads, type ChartTrangSinhTriad } from "./trang-sinh-pack";
 
-export type OverviewDomain = "spiritual" | "social" | "career-family" | "legacy";
+import type { OverviewDomain } from "./overview";
+import { DOMAIN_PALACES, resolveDomainPalaceNames } from "./overview";
+export type { OverviewDomain };
+export { DOMAIN_PALACES };
 
 export const DOMAIN_LABELS: Record<OverviewDomain, string> = {
   spiritual: "Nội tâm",
   social: "Xã hội",
   "career-family": "Sự nghiệp - Gia đình",
   legacy: "Di sản",
+  body: "Cung Thân",
+  "menh-tai-quan": "Mệnh – Tài – Quan",
+  "menh-tat-than": "Mệnh – Tật Ách – Thân",
 };
 
 export const DOMAIN_DESCRIPTIONS: Record<OverviewDomain, string> = {
@@ -28,22 +36,12 @@ export const DOMAIN_DESCRIPTIONS: Record<OverviewDomain, string> = {
     "Vùng cân bằng giữa sự nghiệp và đời sống thân mật: tam hợp Bản thể (Mệnh, Tài Bạch, Quan Lộc) cùng Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Nữ và Điền Trạch.",
   legacy:
     "Vùng truyền thừa: Phụ Mẫu (nhận từ ai), Tử Nữ (truyền lại cho ai), Nô Bộc (đi cùng ai) và Điền Trạch (giữ lại những gì).",
-};
-
-export const DOMAIN_PALACES: Record<OverviewDomain, string[]> = {
-  spiritual: ["Mệnh", "Phúc Đức", "Tật Ách"],
-  social: ["Mệnh", "Thiên Di", "Quan Lộc", "Nô Bộc"],
-  "career-family": [
-    "Mệnh",
-    "Quan Lộc",
-    "Tài Bạch",
-    "Phu Thê",
-    "Tử Nữ",
-    "Phụ Mẫu",
-    "Huynh Đệ",
-    "Điền Trạch", // CLAUDE.md decision #9 — giữ đồng bộ với overview.ts
-  ],
-  legacy: ["Phụ Mẫu", "Tử Nữ", "Nô Bộc", "Điền Trạch"],
+  body:
+    "Cung chứa Thân cùng cung xung chiếu và hai cung tam hợp: nơi đời người dồn sức khi trưởng thành, đặt cạnh Mệnh là gốc khí chất bẩm sinh. Thân cư Mệnh thì bản thể và hành trình đồng quy.",
+  "menh-tai-quan":
+    "Mệnh, Tài Bạch, Quan Lộc (cùng Thiên Di xung chiếu Mệnh làm bối cảnh): khí chất gốc đi vào chuyện kiếm sống, giữ của và vai trò làm việc.",
+  "menh-tat-than":
+    "Mệnh, Tật Ách và cung chứa Thân (Thân cư Mệnh thì chỉ Mệnh và Tật Ách): thể chất, tinh thần và sức bền như một nhịp sống. Không chẩn đoán bệnh, không nói về tuổi thọ.",
 };
 
 export interface DomainKnowledgePack {
@@ -56,6 +54,10 @@ export interface DomainKnowledgePack {
     key: string;
     starName: string;
   }[];
+  /** 4 bộ tam hợp vòng Tràng Sinh của cả lá số (bộ nào ở nhóm cung nào). */
+  trangSinhTriads: ChartTrangSinhTriad[];
+  /** Cung Thân của lá số (thân cư, sao, tam phương, văn xuôi than_cu). null nếu không xác định được. */
+  bodyPack: BodyPack | null;
 }
 
 /**
@@ -89,7 +91,7 @@ export function buildDomainKnowledgePack({
   index: KnowledgeIndex;
   domain: OverviewDomain;
 }): DomainKnowledgePack {
-  const palaceNames = DOMAIN_PALACES[domain];
+  const palaceNames = resolveDomainPalaceNames(domain, astrolabe, period);
   const palaces = palaceNames
     .map((name) => {
       const palace = findPalaceByName(astrolabe, period, name);
@@ -115,7 +117,9 @@ export function buildDomainKnowledgePack({
     });
   });
 
-  return { domain, palaces, internalFlows };
+  return { domain, palaces, internalFlows, trangSinhTriads: buildChartTrangSinhTriads(astrolabe, index),
+    bodyPack: buildBodyPack(astrolabe, index, period),
+  };
 }
 
 // Re-export branchIndex để callers tiện

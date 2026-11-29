@@ -25,6 +25,18 @@ export interface TptcPalaceInfo {
   selfMutagens?: MutagenKey[];
 }
 
+/** Vòng Tràng Sinh (chỉ cấu trúc — luồng cung/tổng quan cũ không nạp văn xuôi từ DB). */
+export interface TrangSinhPayload {
+  stage: string;
+  triadLabel: string;
+  groupLabel: string;
+  /** "Cung(chi)=Sao" — 3 cung–sao của bộ tam hợp. */
+  members: string[];
+}
+
+const TRANG_SINH_NOTE =
+  "Vòng Tràng Sinh = 12 sao an theo Cục, chia 4 bộ tam hợp; mỗi bộ rơi vào một nhóm cung. Đọc như nhịp vận hành (khởi, thịnh, thu, ẩn) của vùng đời sống, theo khung phản chiếu — không phải tuổi thọ, cát/hung hay tiên đoán.";
+
 export interface LLMRequestPayload {
   chartId: string;
   layer: Layer;
@@ -36,6 +48,7 @@ export interface LLMRequestPayload {
   majorStars: { name: string; brightness?: string; mutagen?: string; element?: Element }[];
   minorStars: { name: string; brightness?: string; element?: Element }[];
   adjectiveStars: { name: string; element?: Element }[];
+  trangSinh?: TrangSinhPayload | null;
   rings?: {
     suiqian12: string;     // Vòng Thái Tuế
     jiangqian12: string;   // Vòng Tướng Tiền
@@ -344,8 +357,8 @@ const BRIGHTNESS_TRADITION_NOTE = [
   "- Khi dữ liệu lệch với phái Việt, luận theo PHÁI VIỆT làm chính. KHÔNG ghi chú phái khác. KHÔNG đưa so sánh phái Bắc/Trung vào prose.",
   "",
   "LƯU Ý VỀ TRIỆT VÀ TUẦN:",
-  "- Triệt (phái Việt) án ngữ 2 cung kề, dữ liệu ghi \"Triệt\" ở cả 2 cung — bài học về 'cánh cửa đột ngột đóng lại để mở hướng khác'.",
-  "- Tuần (phái Việt) ngăn 2 cung kề, dữ liệu ghi \"Tuần\" ở cả 2 cung — bài học về 'giai đoạn lửng để chiêm nghiệm trước khi định hình'.",
+  "- Triệt và Tuần (phái Việt) mỗi sao án ngữ 2 cung kề; dữ liệu ghi \"Triệt\" / \"Tuần\" ở cả 2 cung.",
+  "- Theo Tân Biên: sao sáng gặp Tuần/Triệt bị che bớt sức, sao hãm gặp Tuần/Triệt lại trở nên sáng hơn; Mệnh vô chính diệu rất cần Tuần, Triệt. Triệt mạnh từ lúc sinh đến khoảng 30 tuổi rồi kém dần; Tuần ảnh hưởng suốt đời.",
   "- Năm sinh can-chi: ứng dụng đã đặt 'chính xác' = bắt đầu từ Lập Xuân (đúng phái Việt).",
 ].join("\n");
 
@@ -433,7 +446,7 @@ export function buildSystemPrompt(layer: Layer, frame: Frame): string {
     "Cho MỖI thần sát có ý nghĩa đáng kể (Triệt, Tuần, Hoa Cái, Đào Hoa, Hồng Loan, Thiên Mã, Long Trì, Phượng Các, Khôi Việt, Quan Phù, Thiên Hình...), viết 1-2 câu giải thích cụ thể tại cung này.",
     "",
     "## Bốn vòng 12 sao tại cung",
-    "Cho MỖI vòng (Thái Tuế, Tướng Tiền, Bác Sĩ, Tràng Sinh) có sao tại cung này — 1-2 câu giải thích.",
+    "Cho MỖI vòng (Thái Tuế, Bác Sĩ, Tràng Sinh) có sao tại cung này — 1-2 câu giải thích.",
     "",
     "## Cụm sao đồng cung — tương tác nội bộ",
     "Khi các sao đồng cung tương tác, chúng tạo ra động lực gì? Có cách cục đặc biệt nào không? Phân tích cụm sao chứ không phán xét sao đơn lẻ.",
@@ -541,6 +554,15 @@ export function buildUserPrompt(payload: LLMRequestPayload): string {
     if (payload.rings.jiangqian12) lines.push(`- Vòng Tướng Tiền: ${payload.rings.jiangqian12}`);
     if (payload.rings.boshi12) lines.push(`- Vòng Bác Sĩ: ${payload.rings.boshi12}`);
     if (payload.rings.changsheng12) lines.push(`- Vòng Tràng Sinh: ${payload.rings.changsheng12}`);
+  }
+
+  if (payload.trangSinh) {
+    const t = payload.trangSinh;
+    lines.push("");
+    lines.push("## Vòng Tràng Sinh — bộ tam hợp của cung này");
+    lines.push(`(${TRANG_SINH_NOTE})`);
+    lines.push(`- Sao tại cung: **${t.stage}** · bộ ${t.triadLabel} · nhóm cung ${t.groupLabel}`);
+    lines.push(`- Ba cung–sao của bộ: ${t.members.join(" · ")}`);
   }
 
   if (payload.selfMutagens && payload.selfMutagens.length) {
@@ -665,6 +687,8 @@ export interface OverviewLLMPayload {
   domain: OverviewDomain;
   context: DomainContext;
   highlights: ChartHighlights;
+  /** 4 bộ tam hợp Tràng Sinh của lá số (bộ nào ở nhóm cung nào). */
+  trangSinhTriads?: { triadLabel: string; groupLabel: string; members: string[] }[];
   periodLabel: string;
   phiHoaSummary: string[];
   birth: {
@@ -684,6 +708,12 @@ const DOMAIN_FOCUS_LESSON: Record<OverviewDomain, string> = {
     "Khía cạnh BÀI HỌC HÀNH ĐỘNG — sự nghiệp + gia đình + thân mật. Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan), trục Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Nữ, Điền Trạch. Trả lời: 'Bài học gì trong vai trò công cộng đối với vai trò thân mật? Vùng giằng xé + vùng cộng hưởng?'",
   legacy:
     "Khía cạnh DÒNG TRUYỀN THỪA — vòng Phụ - Tử - Nô + Điền Trạch. Đọc khuôn mẫu nào nên dừng lại, giá trị nào nên được giữ và truyền tiếp.",
+  body:
+    "Bài luận CUNG THÂN — đọc cung chứa Thân (cùng xung chiếu và tam hợp) như lớp thứ hai cạnh Mệnh: nơi đời người dồn sức khi trưởng thành.",
+  "menh-tai-quan":
+    "Bài luận MỆNH – TÀI – QUAN — khí chất gốc đi vào chuyện kiếm sống, giữ của và vai trò làm việc.",
+  "menh-tat-than":
+    "Bài luận MỆNH – TẬT ÁCH – THÂN — thể chất, tinh thần, sức bền như nhịp sống. Không chẩn đoán bệnh, không nói về tuổi thọ.",
 };
 
 const DOMAIN_FOCUS_NATURE: Record<OverviewDomain, string> = {
@@ -695,6 +725,12 @@ const DOMAIN_FOCUS_NATURE: Record<OverviewDomain, string> = {
     "Khía cạnh BẢN CHẤT HÀNH ĐỘNG — cách cục hành động trong sự nghiệp + thân mật. Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan) + trục Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Nữ, Điền Trạch. Trả lời: 'Đất sự nghiệp + đất thân mật nào phù hợp với cách cục này? Đặt đúng vai và đặt lệch vai biểu hiện thế nào?'",
   legacy:
     "Khía cạnh BẢN CHẤT TRUYỀN THỪA — vòng Phụ - Tử - Nô + Điền Trạch. Đọc cách cục dòng nghiệp truyền: nhận từ ai (gốc), đi cùng ai (đồng đẳng), nuôi ai (di sản). Trả lời: 'Cách cục truyền thừa này có thiên hướng nuôi dưỡng + truyền lại chiều nào? Đất di sản phù hợp?'",
+  body:
+    "Bài luận CUNG THÂN — cách cục của cung chứa Thân (cùng xung chiếu và tam hợp) như lớp thứ hai cạnh Mệnh: nơi đời người dồn sức khi trưởng thành.",
+  "menh-tai-quan":
+    "Bài luận MỆNH – TÀI – QUAN — cách cục khí chất gốc đi vào chuyện kiếm sống, giữ của và vai trò làm việc.",
+  "menh-tat-than":
+    "Bài luận MỆNH – TẬT ÁCH – THÂN — nhịp thể chất, tinh thần, sức bền. Không chẩn đoán bệnh, không nói về tuổi thọ.",
 };
 
 function getDomainFocus(domain: OverviewDomain, frame: Frame): string {
@@ -861,6 +897,11 @@ export function buildOverviewUserPrompt(payload: OverviewLLMPayload): string {
   if (payload.highlights.topPatterns.length) {
     lines.push("- Cách cục toàn lá số:");
     payload.highlights.topPatterns.forEach((p) => lines.push(`  - **${p.name}** — ${p.evidence}`));
+  }
+  if (payload.trangSinhTriads?.length) {
+    lines.push("- Vòng Tràng Sinh — 4 bộ tam hợp của lá số:");
+    lines.push(`  (${TRANG_SINH_NOTE})`);
+    payload.trangSinhTriads.forEach((t) => lines.push(`  - Nhóm cung ${t.groupLabel} ← bộ ${t.triadLabel}: ${t.members.join(" · ")}`));
   }
 
   lines.push("");

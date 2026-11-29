@@ -9,7 +9,7 @@
 import { getDB, parseJsonColumns } from "@/lib/db/d1";
 import { KNOWLEDGE_JSON_COLUMNS } from "@/lib/db/knowledge-json-columns";
 import type { Astrolabe } from "@/lib/iztro-service";
-import { ruleMatchesPalace, sortByPriority, type AstrolabeLike } from "@/lib/cach-cuc-engine";
+import { ruleMatchesPalace, sortByPriority, type AstrolabeLike, type BranchConstraints } from "@/lib/cach-cuc-engine";
 
 export interface CachCucMatch {
   name: string;
@@ -20,7 +20,7 @@ export interface CachCucMatch {
   brightness_conditions: Record<string, string | string[]> | null;
   excluded_stars: string[] | null;
   position_type: string;
-  branch_constraints: { branches?: string[]; palace?: string } | null;
+  branch_constraints: BranchConstraints | null;
   modifiers: unknown[] | null;
   description: string;
   light_side: string | null;
