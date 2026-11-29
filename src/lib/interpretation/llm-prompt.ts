@@ -446,7 +446,7 @@ export function buildSystemPrompt(layer: Layer, frame: Frame): string {
     "Cho MỖI thần sát có ý nghĩa đáng kể (Triệt, Tuần, Hoa Cái, Đào Hoa, Hồng Loan, Thiên Mã, Long Trì, Phượng Các, Khôi Việt, Quan Phù, Thiên Hình...), viết 1-2 câu giải thích cụ thể tại cung này.",
     "",
     "## Bốn vòng 12 sao tại cung",
-    "Cho MỖI vòng (Thái Tuế, Tướng Tiền, Bác Sĩ, Tràng Sinh) có sao tại cung này — 1-2 câu giải thích.",
+    "Cho MỖI vòng (Thái Tuế, Bác Sĩ, Tràng Sinh) có sao tại cung này — 1-2 câu giải thích.",
     "",
     "## Cụm sao đồng cung — tương tác nội bộ",
     "Khi các sao đồng cung tương tác, chúng tạo ra động lực gì? Có cách cục đặc biệt nào không? Phân tích cụm sao chứ không phán xét sao đơn lẻ.",

@@ -289,7 +289,6 @@ export function resolveYearlyExtras(
   if (!yearly?.yearlyDecStar) return result;
 
   const suiqian12: string[] = yearly.yearlyDecStar.suiqian12 ?? [];
-  const jiangqian12: string[] = yearly.yearlyDecStar.jiangqian12 ?? [];
   const mutagenStars: string[] = yearly.mutagen ?? [];
 
   // Per-palace mutagens: find which palace contains each mutagen star
@@ -319,7 +318,7 @@ export function resolveYearlyExtras(
       }));
     result.set(p.earthlyBranch, {
       suiqianStar: suiqian12[i] ?? null,
-      jiangqianStar: jiangqian12[i] ?? null,
+      jiangqianStar: null, // TTL không có vòng Tướng Tiền (đã bỏ khỏi lá số gốc) → không hiện Lưu Tướng Tiền
       yearlyMutagens: palaceMutagens.get(p.earthlyBranch) ?? [],
       extraStars,
     });
@@ -480,7 +479,8 @@ export function resolveSelfMutagens(palace: Palace): MutagenKey[] {
  * Giáp Liêm Phá Vũ Dương · Ất Cơ Lương Tử Âm · Bính Đồng Cơ Xương Liêm · Đinh Âm Đồng Cơ Cự · Mậu Tham Âm Bật Cơ ·
  * Kỷ Vũ Tham Lương Khúc · Canh Nhật Vũ Âm Đồng · Tân Cự Nhật Khúc Xương · Nhâm Lương Tử Tả Vũ · Quý Phá Cự Âm Tham.
  * Lưu ý riêng Tân-Quyền: bảng in trong bản scan ghi "Thiên Lương" nhưng cả hai lá số mẫu năm Tân (tr. 273, 275) đặt
- * Hóa Quyền cùng cung Thái Dương → giữ Thái Dương; chờ chủ dự án xác nhận. Test: tests/ttl-an-sao.test.ts.
+ * Hóa Quyền cùng cung Thái Dương → giữ Thái Dương (chủ dự án đã chốt). Đối chiếu: tuvisonkhiem.vn, lyso.vn t102897.
+ * Test khoá: tests/ttl-an-sao.test.ts.
  */
 const STEM_TO_MUTAGEN_STARS: Record<string, Record<MutagenKey, string>> = {
   "Giáp": { loc: "Liêm Trinh", quyen: "Phá Quân", khoa: "Vũ Khúc", ki: "Thái Dương" },

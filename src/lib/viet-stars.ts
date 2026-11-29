@@ -127,8 +127,12 @@ export function vietnamize(astrolabe: Astrolabe): Astrolabe {
 //    không có trong Tân Biên → bỏ. Thêm Thiên Giải (Thân khởi tháng Giêng, thuận) và Địa Giải (Mùi khởi tháng Giêng, thuận).
 //  - Thêm Thiên Y (cùng cung Thiên Riêu, 8.15), Lưu Niên Văn Tinh (8.33), Đẩu Quân (8.35),
 //    Thiên La (luôn Thìn) và Địa Võng (luôn Tuất) (8.22).
-//  - CHƯA thêm Lưu Hà (8.31): bảng 8.31 (Tân → Mão) mâu thuẫn với lá số mẫu 2 và 4 trong chính cuốn sách (Tân → Thìn,
-//    cùng cung Thiên La) và với bảng Trung Hoa ở Đinh/Canh → chờ chủ dự án xác nhận.
+//  - Thêm Lưu Hà theo bảng 8.31 (đủ 10 can; Tân → Mão). Lá số mẫu 2 và 4 trong sách vẽ Lưu Hà cùng Thiên La ở Thìn
+//    — chủ dự án chốt là lỗi dàn trang bản gõ lại; theo bảng (tuvisonkhiem.vn, lyso.vn t102897 cũng ghi TTL Tân → Mão).
+//  - Khôi Việt (8.10): Giáp Mậu Sửu/Mùi, Ất Kỷ Tý/Thân, Canh Tân Ngọ/Dần, Bính Đinh Hợi/Dậu, Nhâm Quý Mão/Tỵ
+//    (iztro xếp Canh vào Sửu/Mùi).
+//  - Bỏ vòng Tướng Tiền (jiangqian12) và các sao Trung Hoa không có trong Tân Biên: Thiên Vu, Thiên Nguyệt, Âm Sát.
+//    Kiếp Sát (8.28), Hoa Cái, Đào Hoa là sao riêng (adjectiveStars) theo chi năm.
 //  - Phi Liêm dạng phụ tinh theo năm của iztro (蜚廉) không có trong Tân Biên (Phi Liêm của sách là sao của vòng
 //    Bác Sĩ, đã có ở boshi12) → bỏ.
 // ---------------------------------------------------------------------------------------------------------------
@@ -137,6 +141,16 @@ export function vietnamize(astrolabe: Astrolabe): Astrolabe {
 const STEM_HAN = "甲乙丙丁戊己庚辛壬癸";
 const BRANCH_HAN = "子丑寅卯辰巳午未申酉戌亥";
 
+/** Lưu Hà theo can năm — Tân Biên 8.31 (Giáp Dậu, Ất Tuất, Bính Mùi, Đinh Thìn, Mậu Tỵ, Kỷ Ngọ, Canh Thân, Tân Mão, Nhâm Hợi, Quý Dần). */
+export const TTL_LUU_HA = [9, 10, 7, 4, 5, 6, 8, 3, 11, 2];
+/** Thiên Khôi, Thiên Việt theo can năm — Tân Biên 8.10 (Canh–Tân → Ngọ/Dần). */
+export const TTL_KHOI_VIET: [number, number][] = [[1, 7], [0, 8], [11, 9], [11, 9], [1, 7], [0, 8], [6, 2], [6, 2], [3, 5], [3, 5]];
+/** Kiếp Sát theo chi năm — Tân Biên 8.28: Tỵ Dậu Sửu Dần; Hợi Mão Mùi Thân; Dần Ngọ Tuất Hợi; Thân Tý Thìn Tỵ. */
+export const TTL_KIEP_SAT: Record<number, number> = (() => {
+  const r: Record<number, number> = {};
+  for (const [bs, v] of [[[5, 9, 1], 2], [[11, 3, 7], 8], [[2, 6, 10], 11], [[8, 0, 4], 5]] as [number[], number][]) for (const b of bs) r[b] = v;
+  return r;
+})();
 /** Thiên Trù theo can năm — Tân Biên 8.32 (Quý → Tuất). */
 export const TTL_THIEN_TRU = [5, 6, 0, 5, 6, 8, 2, 6, 9, 10];
 /** Cung khởi giờ Tý của Hỏa Tinh / Linh Tinh theo chi năm (Tý=0…) — Tân Biên 8.6.3. */
@@ -246,8 +260,13 @@ export function applyTtlAnSao(astrolabe: Astrolabe): Astrolabe {
   // Thiên Quý: đối xứng Ân Quang qua trục Sửu–Mùi
   if (anQuang >= 0) placeStar(astrolabe, "Thiên Quý", 2 - anQuang);
 
-  // Thiên Trù, Lưu Niên Văn Tinh (= Lộc Tồn + 3: sau Kình Dương hai cung)
+  // Thiên Khôi / Thiên Việt (iztro xếp can Canh vào Sửu/Mùi)
+  placeStar(astrolabe, "Thiên Khôi", TTL_KHOI_VIET[f.stem][0], "minorStars");
+  placeStar(astrolabe, "Thiên Việt", TTL_KHOI_VIET[f.stem][1], "minorStars");
+
+  // Thiên Trù, Lưu Hà, Lưu Niên Văn Tinh (= Lộc Tồn + 3: sau Kình Dương hai cung)
   placeStar(astrolabe, "Thiên Trù", TTL_THIEN_TRU[f.stem]);
+  placeStar(astrolabe, "Lưu Hà", TTL_LUU_HA[f.stem]);
   if (locTon >= 0) placeStar(astrolabe, "Lưu Niên Văn Tinh", locTon + 3);
 
   // Giải Thần (cùng cung Phượng Các) thay cho Giải Thần (tháng) + Niên Giải của iztro; Thiên Giải, Địa Giải
@@ -266,6 +285,11 @@ export function applyTtlAnSao(astrolabe: Astrolabe): Astrolabe {
   // Thiên La / Địa Võng
   placeStar(astrolabe, "Thiên La", 4);
   placeStar(astrolabe, "Địa Võng", 10);
+
+  // Kiếp Sát thành sao riêng (iztro chỉ có trong vòng Tướng Tiền); bỏ vòng Tướng Tiền + sao Trung Hoa ngoài Tân Biên
+  placeStar(astrolabe, "Kiếp Sát", TTL_KIEP_SAT[f.branch]);
+  for (const n of ["Thiên Vu", "Thiên Nguyệt", "Âm Sát"]) removeStarByName(astrolabe, n, ["adjectiveStars"]);
+  for (const p of astrolabe.palaces) (p as unknown as { jiangqian12?: string }).jiangqian12 = "";
 
   // Phi Liêm phụ tinh (蜚廉) của iztro — Tân Biên chỉ có Phi Liêm của vòng Bác Sĩ
   removeStarByName(astrolabe, "Phi Liêm", ["adjectiveStars"]);

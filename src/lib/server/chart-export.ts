@@ -472,7 +472,7 @@ export function exportPeriod(chart: ChartRow, opts: ExportOptions): Promise<Peri
       const ins = p.phiHoaIn.map((h) => `${h.key} (${h.star})`).join(", ");
       const y = p.yearly;
       const yy = y
-        ? ` · Thái Tuế: ${y.suiqianStar ?? "—"} · Tướng Tiền: ${y.jiangqianStar ?? "—"}${y.extraStars.length ? ` · Lưu: ${y.extraStars.map((s) => s.name).join(", ")}` : ""}`
+        ? ` · Thái Tuế: ${y.suiqianStar ?? "—"}${y.extraStars.length ? ` · Lưu: ${y.extraStars.map((s) => s.name).join(", ")}` : ""}`
         : "";
       lines.push(`- ${p.branch} · ${p.name}${p.name !== p.natalName ? ` (gốc: ${p.natalName})` : ""}${ins ? ` · Hóa rơi vào: ${ins}` : ""}${yy}`);
     }
@@ -557,7 +557,7 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
   );
   if (p.phiHoaIn.length) L.push(`- Hóa giai đoạn đáp vào cung này: ${p.phiHoaIn.map((i) => `Hóa ${i.key} (${i.star})`).join(", ")}`);
   if (p.yearly) {
-    L.push(`- Lưu niên: Thái Tuế ${p.yearly.suiqianStar ?? "—"} · Tướng Tiền ${p.yearly.jiangqianStar ?? "—"}${p.yearly.yearlyMutagens.length ? ` · Hóa lưu: ${p.yearly.yearlyMutagens.map((m) => `Hóa ${m.key} (${m.star})`).join(", ")}` : ""}${p.yearly.extraStars.length ? ` · Lưu sao: ${p.yearly.extraStars.map((s) => s.name).join(", ")}` : ""}`);
+    L.push(`- Lưu niên: Thái Tuế ${p.yearly.suiqianStar ?? "—"}${p.yearly.yearlyMutagens.length ? ` · Hóa lưu: ${p.yearly.yearlyMutagens.map((m) => `Hóa ${m.key} (${m.star})`).join(", ")}` : ""}${p.yearly.extraStars.length ? ` · Lưu sao: ${p.yearly.extraStars.map((s) => s.name).join(", ")}` : ""}`);
   }
   L.push(`- Tam phương tứ chính: ${p.tamPhuongTuChinh.map((t) => `${t.role} ${t.palace} (${t.branch})`).join("; ")}`);
   if (p.dimensions.length) L.push(`- Chiều đời sống: ${p.dimensions.map((d) => `${d.name}${d.note ? ` (${d.note})` : ""}`).join("; ")}`);
