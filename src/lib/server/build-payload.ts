@@ -90,7 +90,7 @@ export interface ValidatedParams {
 }
 
 const VALID_BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
-const VALID_DOMAINS: OverviewDomain[] = ["spiritual", "social", "career-family", "legacy"];
+const VALID_DOMAINS: OverviewDomain[] = ["spiritual", "social", "career-family", "legacy", "body", "menh-tai-quan", "menh-tat-than"];
 
 export function validateParams(p: ThinClientParams): { ok: true; params: ValidatedParams } | { ok: false; error: string } {
   if (!VALID_SCOPES.includes(p.scope as ScopeKind)) return { ok: false, error: "Invalid scope" };

@@ -18,14 +18,38 @@ import { buildChartStars } from "./chart-stars";
 import { detectSpecialPatterns } from "./special-patterns";
 import { elementOf } from "../star-elements";
 import { dimensionsOf, type PalaceDimension } from "../palace-meanings";
+import { bodyPalaceOf } from "../than-cung";
 
-export type OverviewDomain = "spiritual" | "social" | "career-family" | "legacy";
+const BRANCH_ORDER_VI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+
+export type OverviewDomain =
+  | "spiritual"
+  | "social"
+  | "career-family"
+  | "legacy"
+  | "body"
+  | "menh-tai-quan"
+  | "menh-tat-than";
+
+/** Thứ tự hiển thị: 4 khía cạnh + 3 bài luận cung/nhóm cung. */
+export const OVERVIEW_DOMAINS: OverviewDomain[] = [
+  "spiritual",
+  "social",
+  "career-family",
+  "legacy",
+  "body",
+  "menh-tai-quan",
+  "menh-tat-than",
+];
 
 export const DOMAIN_LABELS: Record<OverviewDomain, string> = {
   spiritual: "Bài học nội tâm",
   social: "Bài học xã hội",
   "career-family": "Bài học hành động: sự nghiệp và gia đình",
   legacy: "Dòng truyền thừa",
+  body: "Cung Thân",
+  "menh-tai-quan": "Mệnh – Tài – Quan",
+  "menh-tat-than": "Mệnh – Tật Ách – Thân",
 };
 
 export const DOMAIN_DESCRIPTIONS: Record<OverviewDomain, string> = {
@@ -37,15 +61,59 @@ export const DOMAIN_DESCRIPTIONS: Record<OverviewDomain, string> = {
     "Đọc qua tam hợp Mệnh – Tài Bạch – Quan Lộc cùng Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Nữ và Điền Trạch: cách một người cân bằng vai trò ngoài xã hội với vai trò trong gia đình và các quan hệ gắn bó.",
   legacy:
     "Đọc qua Phụ Mẫu, Nô Bộc, Tử Nữ và Điền Trạch: nhận từ ai, đi cùng ai, trao lại cho ai, và giữ gìn nền nhà ra sao. Phần này giúp nhận ra khuôn mẫu nào từ gia đình và các mối quan hệ đang lặp lại, giá trị nào đáng giữ để trao tiếp.",
+  body:
+    "Đọc qua cung chứa Thân (cùng cung xung chiếu và hai cung tam hợp làm bối cảnh): nơi đời người dồn sức khi trưởng thành, đặt cạnh Mệnh là gốc khí chất bẩm sinh. Nếu Thân cư Mệnh thì bản thể và hành trình đồng quy.",
+  "menh-tai-quan":
+    "Đọc qua Mệnh, Tài Bạch và Quan Lộc (cùng Thiên Di xung chiếu Mệnh làm bối cảnh): cách khí chất gốc đi vào chuyện kiếm sống, giữ của và vai trò làm việc; ba cung này nâng đỡ hay giằng co nhau ra sao.",
+  "menh-tat-than":
+    "Đọc qua Mệnh, Tật Ách và cung chứa Thân (nếu Thân cư Mệnh thì chỉ Mệnh và Tật Ách): thể chất, tinh thần và sức bền như một nhịp sống. Không phải chẩn đoán bệnh, không nói về tuổi thọ.",
 };
 
-const DOMAIN_PALACES: Record<OverviewDomain, string[]> = {
+/**
+ * Danh sách cung tĩnh (tên cung natal/giai đoạn "Mệnh"...). Riêng "body" phụ thuộc cung chứa Thân nên để rỗng ở đây;
+ * "menh-tat-than" thêm cung Thân khi Thân không cư Mệnh. Dùng resolveDomainPalaceNames() để lấy danh sách thật.
+ */
+export const DOMAIN_PALACES: Record<OverviewDomain, string[]> = {
   spiritual: ["Mệnh", "Phúc Đức", "Tật Ách"],
   social: ["Mệnh", "Thiên Di", "Quan Lộc", "Nô Bộc"],
   // CLAUDE.md decision #9: tam hợp Bản thể + Phu Thê + Phụ + Huynh + Tử + Điền
   "career-family": ["Mệnh", "Quan Lộc", "Tài Bạch", "Phu Thê", "Tử Nữ", "Phụ Mẫu", "Huynh Đệ", "Điền Trạch"],
   legacy: ["Phụ Mẫu", "Tử Nữ", "Nô Bộc", "Điền Trạch"],
+  body: [],
+  "menh-tai-quan": ["Mệnh", "Tài Bạch", "Quan Lộc", "Thiên Di"],
+  "menh-tat-than": ["Mệnh", "Tật Ách"],
 };
+
+/**
+ * Tên cung (theo tên GIAI ĐOẠN đang xem, khớp period.palaceNamesByBranchIndex) của domain.
+ * - body: cung chứa Thân + xung chiếu + 2 tam hợp.
+ * - menh-tat-than: Mệnh + Tật Ách + cung chứa Thân (bỏ nếu Thân cư Mệnh).
+ */
+export function resolveDomainPalaceNames(
+  domain: OverviewDomain,
+  astrolabe: Astrolabe,
+  period: PeriodInfo,
+): string[] {
+  const nameAt = (branch: string) => period.palaceNamesByBranchIndex[branchIndex(branch)] || null;
+  if (domain === "body") {
+    const body = bodyPalaceOf(astrolabe);
+    if (!body) return [];
+    const bi = branchIndex(body.branch);
+    return [0, 6, 4, 8]
+      .map((d) => nameAt(BRANCH_ORDER_VI[(bi + d) % 12]))
+      .filter((n): n is string => !!n);
+  }
+  if (domain === "menh-tat-than") {
+    const base = [...DOMAIN_PALACES[domain]];
+    const body = bodyPalaceOf(astrolabe);
+    if (body && !body.thanCuMenh) {
+      const n = nameAt(body.branch);
+      if (n && !base.includes(n)) base.push(n);
+    }
+    return base;
+  }
+  return DOMAIN_PALACES[domain];
+}
 
 export interface PalaceSnapshot {
   name: string;
@@ -142,7 +210,7 @@ export function gatherDomainContext(
   phiHoa: PhiHoaLanding[],
   domain: OverviewDomain,
 ): DomainContext {
-  const palaceNames = DOMAIN_PALACES[domain];
+  const palaceNames = resolveDomainPalaceNames(domain, astrolabe, period);
   const palaces = palaceNames
     .map((name) => snapshotPalace(astrolabe, period, name))
     .filter((p): p is PalaceSnapshot => p !== null);

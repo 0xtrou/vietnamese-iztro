@@ -39,6 +39,24 @@ export function HoaPill({ k, prefix }: { k: MutagenKey; prefix?: string }) {
   );
 }
 
+/** Dấu cung Thân: cùng ngôn ngữ chữ-viên với tên cung Mệnh, nowrap để không vỡ dòng. */
+export function ThanBadge({ compact, withMenh }: { compact?: boolean; withMenh?: boolean }) {
+  return (
+    <span
+      role="img"
+      aria-label="Cung Thân"
+      title={withMenh ? "Thân cư Mệnh — cung Mệnh cũng là cung Thân" : "Cung Thân"}
+      style={{
+        flexShrink: 0, fontSize: compact ? 9 : 10.5, fontWeight: 700, lineHeight: 1.3, letterSpacing: 0.3,
+        padding: compact ? "0 5px" : "1px 8px", borderRadius: 999, whiteSpace: "nowrap",
+        background: "var(--accent)", color: "var(--paper)", alignSelf: "center",
+      }}
+    >
+      Thân
+    </span>
+  );
+}
+
 export interface CellTag { text: string; tone: "accent" | "ink" | "indigo" }
 
 const TAG_BG: Record<CellTag["tone"], string> = {
@@ -71,7 +89,7 @@ export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, pin, set
       role="button"
       tabIndex={0}
       aria-pressed={selected}
-      aria-label={`Cung ${cell.periodName}, ${cell.stem} ${cell.branch}. Bấm để xem chi tiết cung.`}
+      aria-label={`Cung ${cell.periodName}, ${cell.stem} ${cell.branch}${cell.isBody ? (cell.natalName === "Mệnh" ? ". Cung Thân, Thân cư Mệnh" : ". Cung Thân") : ""}. Bấm để xem chi tiết cung.`}
       onClick={() => onSelect(cell.branch)}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -128,8 +146,11 @@ export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, pin, set
 
       {/* Tên cung + can chi */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0 6px", minWidth: 0 }}>
-        <span style={{ fontFamily: "var(--serif)", fontWeight: 500, fontSize: compact ? 13 : 17, lineHeight: 1.2, ...ellipsis }}>
-          {cell.periodName}
+        <span style={{ display: "inline-flex", alignItems: "center", flexWrap: "wrap", gap: "2px 6px", minWidth: 0 }}>
+          <span style={{ fontFamily: "var(--serif)", fontWeight: 500, fontSize: compact ? 13 : 17, lineHeight: 1.2, ...ellipsis }}>
+            {cell.periodName}
+          </span>
+          {cell.isBody && <ThanBadge compact={compact} withMenh={cell.natalName === "Mệnh"} />}
         </span>
         {!compact && (
           <span style={{ fontSize: 11, color: "var(--ink-soft)", flexShrink: 0, whiteSpace: "nowrap" }}>

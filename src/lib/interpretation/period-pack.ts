@@ -12,6 +12,7 @@ import {
   type MutagenKey,
 } from "@/lib/iztro-service";
 import type { ChartCenterInfo } from "@/lib/chart-center-info";
+import { buildPeriodBodyLink, type PeriodBodyLink } from "./than-pack";
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
 
 const BRANCH_ORDER = [
@@ -57,6 +58,9 @@ export interface PeriodKnowledgePack {
 
   /** Chart-level context (Mệnh-Cục-Thân-Mệnh chủ-Thân chủ). null nếu derive fail. */
   chartCenter: ChartCenterInfo | null;
+
+  /** Cung Thân gốc rơi vào cung nào của giai đoạn + Hóa giai đoạn có chạm cung Thân / tam phương. */
+  bodyLink: PeriodBodyLink | null;
 }
 
 interface BuildArgs {
@@ -137,5 +141,6 @@ export function buildPeriodKnowledgePack({
     flyingMutagens,
     shiftedPalaces,
     chartCenter: buildChartCenterInfo(astrolabe),
+    bodyLink: buildPeriodBodyLink(astrolabe, period),
   };
 }

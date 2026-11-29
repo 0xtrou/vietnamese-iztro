@@ -137,6 +137,9 @@ export function ChartView({
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
                 <span style={{ fontFamily: "var(--serif)", fontWeight: 500, fontSize: f.palaceName }}>
                   {periodPalaceName}
+                  {(palace.isBodyPalace || branch === astrolabe.earthlyBranchOfBodyPalace) && (
+                    <span role="img" aria-label="Cung Thân" style={{ marginLeft: 6, fontSize: f.canChi, fontWeight: 700, padding: "0 6px", borderRadius: 999, background: "var(--accent)", color: "var(--paper)", whiteSpace: "nowrap" }}>Thân</span>
+                  )}
                 </span>
                 <span style={{ fontSize: f.canChi, color: "var(--ink-3)", letterSpacing: 0.4 }}>
                   {palace.heavenlyStem} {branch}

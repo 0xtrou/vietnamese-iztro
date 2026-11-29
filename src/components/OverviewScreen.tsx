@@ -33,6 +33,7 @@ import { AppNav } from "./nav/AppNav";
 import { Crumb, DetailBar, chartNavInfo, periodQuery } from "./detail/DetailBar";
 import { useScrollToHash } from "./detail/anchors";
 import { TrangSinhChart } from "./trang-sinh";
+import { ThanCuSummary } from "./than";
 import { MIEN_VAR, type Mien } from "@/lib/mien";
 import { KNOWLEDGE_USER_ERROR, SYNTHESIS_USER_ERROR } from "@/lib/user-facing-errors";
 
@@ -41,6 +42,9 @@ const DOMAIN_ORDER: OverviewDomain[] = [
   "social",
   "career-family",
   "legacy",
+  "menh-tai-quan",
+  "menh-tat-than",
+  "body",
 ];
 
 /** 4 khía cạnh hiển thị như 4 miền của bản đồ. */
@@ -49,6 +53,9 @@ const DOMAIN_MIEN: Record<OverviewDomain, Mien> = {
   social: "xahoi",
   "career-family": "giadinh",
   legacy: "disan",
+  "menh-tai-quan": "xahoi",
+  "menh-tat-than": "noitam",
+  body: "noitam",
 };
 
 const PILL_CLASS: Record<MutagenKey, string> = {
@@ -136,7 +143,7 @@ export function OverviewScreen({
               className="h2-screen"
               style={{ fontFamily: "var(--serif)", fontWeight: 500, margin: 0 }}
             >
-              Bốn khía cạnh —{" "}
+              Bảy bài luận —{" "}
               <span style={{ color: "var(--accent)" }}>
                 {index?.layerFrameByCombo.get(`${frame}|${layer}`)?.vi_label ?? layer}
               </span>
@@ -193,6 +200,7 @@ export function OverviewScreen({
                   period={period}
                   isOwner={isOwner}
                   index={index}
+                  astrolabe={astrolabe}
                 />
               ))}
             </div>
@@ -216,6 +224,7 @@ interface DomainCardProps {
   period: PeriodInfo;
   isOwner: boolean;
   index: KnowledgeIndex;
+  astrolabe: Astrolabe;
 }
 
 function DomainCard({
@@ -227,6 +236,7 @@ function DomainCard({
   period,
   isOwner,
   index,
+  astrolabe,
 }: DomainCardProps) {
   const frameLabel = index.frameByKey.get(frame)?.vi_label ?? frame;
   const layerLabel = index.layerFrameByCombo.get(`${frame}|${layer}`)?.vi_label ?? layer;
@@ -278,6 +288,7 @@ function DomainCard({
       {/* 2-col: Phase 1 content | Phase 2 synthesis */}
       <div className="domain-card-grid" style={{ padding: "14px 18px 18px" }}>
         <div style={{ minWidth: 0 }}>
+          {domain === "body" && <ThanCuSummary astrolabe={astrolabe} />}
           <DomainPhase1 pack={pack} />
         </div>
         <div style={{ minWidth: 0 }}>

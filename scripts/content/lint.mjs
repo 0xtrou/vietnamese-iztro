@@ -27,6 +27,7 @@ const TEXT_FIELDS = {
   phi_hoa_receive: ["meaning"],
   cach_cuc: ["vi_label", "description", "light_side", "shadow_side", "outcome_summary", "archetype"],
   trang_sinh: ["title", "essence", "description", "light_side", "shadow_side"],
+  than_cu: ["title", "essence", "description", "light_side", "shadow_side"],
   can_xuong_interpretations: ["observation_text", "light_side", "shadow_side", "observation_hint", "safety_note", "band_label_vi"],
 }[table];
 if (!TEXT_FIELDS) throw new Error(`Không biết bảng: ${table}`);
@@ -89,6 +90,11 @@ rows.forEach((r, i) => {
       else if (TRIADS[t] && r.stars.some((x, j) => x !== STAGES[TRIADS[t][j]])) err(`stars ${JSON.stringify(r.stars)} không khớp bộ ${t}`);
       if (r.palace_notes != null) err("triad không có palace_notes (phải null)");
     } else err(`kind "${r.kind}" không hợp lệ (star | triad)`);
+  }
+  if (table === "than_cu") {
+    const THAN_KEYS = ["Mệnh", "Phúc Đức", "Quan Lộc", "Thiên Di", "Tài Bạch", "Phu Thê"];
+    if (!THAN_KEYS.includes(r.key)) { errors++; out.push(`ERROR ${id}: key "${r.key}" không thuộc 6 cung Thân cư`); }
+    for (const f of TEXT_FIELDS) if (typeof r[f] !== "string" || !r[f]) { errors++; out.push(`ERROR ${id}: thiếu ${f}`); }
   }
   if (table.startsWith("phi_hoa")) {
     const m = r.meaning ?? "";

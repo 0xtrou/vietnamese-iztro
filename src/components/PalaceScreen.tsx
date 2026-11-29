@@ -23,6 +23,8 @@ import type { Frame, Layer } from "@/lib/interpretation/types";
 import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import { buildCacheKey } from "@/lib/llm-cache";
 import { TrangSinhBlock } from "./trang-sinh";
+import { ThanCuBlock, thanCuLabel } from "./than";
+import { bodyPalaceOf } from "@/lib/than-cung";
 
 interface PalaceProps {
   astrolabe: Astrolabe;
@@ -72,6 +74,8 @@ export function PalaceScreen({
   }
 
   const mien = mienOf(palace.name);
+  const bodyInfo = bodyPalaceOf(astrolabe);
+  const isBodyPalace = !!bodyInfo && bodyInfo.branch === branch;
   const bi = BRANCH_RING.indexOf(branch);
   const prevBranch = bi >= 0 ? BRANCH_RING[(bi + 11) % 12] : null;
   const nextBranch = bi >= 0 ? BRANCH_RING[(bi + 1) % 12] : null;
@@ -127,6 +131,15 @@ export function PalaceScreen({
               style={{ fontFamily: "var(--serif)", fontWeight: 500, overflowWrap: "anywhere" }}
             >
               Cung {palace.name}
+              {isBodyPalace && (
+                <span
+                  role="img"
+                  aria-label="Cung Thân"
+                  style={{ marginLeft: 12, verticalAlign: "middle", fontFamily: "var(--sans)", fontSize: 13, fontWeight: 700, padding: "2px 10px", borderRadius: 999, background: "var(--accent)", color: "var(--paper)", whiteSpace: "nowrap" }}
+                >
+                  {thanCuLabel(palace.name)}
+                </span>
+              )}
             </h1>
             <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--ink-soft)" }}>
               {palace.heavenlyStem} {palace.earthlyBranch}
@@ -149,6 +162,10 @@ export function PalaceScreen({
           )}
           {knowledgeStatus === "ready" && pack && (
             <PalaceCircuitResponsive pack={pack} />
+          )}
+
+          {knowledgeStatus !== "error" && isBodyPalace && (
+            <ThanCuBlock astrolabe={astrolabe} branch={branch} />
           )}
 
           {knowledgeStatus !== "error" && (

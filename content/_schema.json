@@ -652,5 +652,44 @@
         "type": "text"
       }
     ]
+  },
+  "tuvi_than_cu": {
+    "primaryKey": [
+      "key"
+    ],
+    "columns": [
+      {
+        "name": "key",
+        "type": "text"
+      },
+      {
+        "name": "title",
+        "type": "text"
+      },
+      {
+        "name": "essence",
+        "type": "text"
+      },
+      {
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "name": "light_side",
+        "type": "text"
+      },
+      {
+        "name": "shadow_side",
+        "type": "text"
+      },
+      {
+        "name": "authored_by",
+        "type": "text"
+      },
+      {
+        "name": "last_authored_at",
+        "type": "text"
+      }
+    ]
   }
 }

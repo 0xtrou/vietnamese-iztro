@@ -708,6 +708,12 @@ const DOMAIN_FOCUS_LESSON: Record<OverviewDomain, string> = {
     "Khía cạnh BÀI HỌC HÀNH ĐỘNG — sự nghiệp + gia đình + thân mật. Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan), trục Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Nữ, Điền Trạch. Trả lời: 'Bài học gì trong vai trò công cộng đối với vai trò thân mật? Vùng giằng xé + vùng cộng hưởng?'",
   legacy:
     "Khía cạnh DÒNG TRUYỀN THỪA — vòng Phụ - Tử - Nô + Điền Trạch. Đọc khuôn mẫu nào nên dừng lại, giá trị nào nên được giữ và truyền tiếp.",
+  body:
+    "Bài luận CUNG THÂN — đọc cung chứa Thân (cùng xung chiếu và tam hợp) như lớp thứ hai cạnh Mệnh: nơi đời người dồn sức khi trưởng thành.",
+  "menh-tai-quan":
+    "Bài luận MỆNH – TÀI – QUAN — khí chất gốc đi vào chuyện kiếm sống, giữ của và vai trò làm việc.",
+  "menh-tat-than":
+    "Bài luận MỆNH – TẬT ÁCH – THÂN — thể chất, tinh thần, sức bền như nhịp sống. Không chẩn đoán bệnh, không nói về tuổi thọ.",
 };
 
 const DOMAIN_FOCUS_NATURE: Record<OverviewDomain, string> = {
@@ -719,6 +725,12 @@ const DOMAIN_FOCUS_NATURE: Record<OverviewDomain, string> = {
     "Khía cạnh BẢN CHẤT HÀNH ĐỘNG — cách cục hành động trong sự nghiệp + thân mật. Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan) + trục Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Nữ, Điền Trạch. Trả lời: 'Đất sự nghiệp + đất thân mật nào phù hợp với cách cục này? Đặt đúng vai và đặt lệch vai biểu hiện thế nào?'",
   legacy:
     "Khía cạnh BẢN CHẤT TRUYỀN THỪA — vòng Phụ - Tử - Nô + Điền Trạch. Đọc cách cục dòng nghiệp truyền: nhận từ ai (gốc), đi cùng ai (đồng đẳng), nuôi ai (di sản). Trả lời: 'Cách cục truyền thừa này có thiên hướng nuôi dưỡng + truyền lại chiều nào? Đất di sản phù hợp?'",
+  body:
+    "Bài luận CUNG THÂN — cách cục của cung chứa Thân (cùng xung chiếu và tam hợp) như lớp thứ hai cạnh Mệnh: nơi đời người dồn sức khi trưởng thành.",
+  "menh-tai-quan":
+    "Bài luận MỆNH – TÀI – QUAN — cách cục khí chất gốc đi vào chuyện kiếm sống, giữ của và vai trò làm việc.",
+  "menh-tat-than":
+    "Bài luận MỆNH – TẬT ÁCH – THÂN — nhịp thể chất, tinh thần, sức bền. Không chẩn đoán bệnh, không nói về tuổi thọ.",
 };
 
 function getDomainFocus(domain: OverviewDomain, frame: Frame): string {

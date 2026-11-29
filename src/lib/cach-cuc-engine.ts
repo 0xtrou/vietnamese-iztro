@@ -17,6 +17,21 @@
  *   tam_phuong | tu_chinh | tam_phuong_tu_chinh  → cung + xung chiếu + 2 cung tam hợp
  *   giap | adjacent_palaces | giap_menh          → sao "chủ" (nếu có) trong cung, sao còn lại ở 2 cung kề;
  *                                                  ≥2 sao kẹp thì phải có mặt ở CẢ hai bên. giap_menh: cung phải là Mệnh.
+ *   tam_hop                                      → cung + 2 cung tam hợp (KHÔNG gồm xung chiếu; khác tam_phuong)
+ *
+ * branch_constraints (đều tuỳ chọn, AND với nhau):
+ *   branches: string[]        chi của cung đang xét phải thuộc danh sách
+ *   palace: string            tên cung đang xét (vd "Mệnh")
+ *   palaces: string[]         tên cung đang xét thuộc danh sách (vd ["Mệnh", "Quan Lộc"])
+ *   no_major: true            cung đang xét không có chính tinh (vô chính diệu)
+ *   any_of: string[]          ít nhất một sao trong danh sách có mặt trong phạm vi position_type
+ *   excluded_scope: string[]  không sao nào trong danh sách có mặt trong phạm vi position_type
+ *   where: {sao: vị trí}      sao phải đứng đúng vị trí tương đối so với cung đang xét:
+ *                             "self" | "opposite" (xung chiếu) | "tam_hop" (2 cung tam hợp) | "giap" (2 cung kề)
+ *                             — cho phép mô tả "X tọa, Y Z hội" (X ở self, Y Z trong phạm vi tam phương tứ chính)
+ *   star_branches: {sao: chi[]}  sao phải đứng trong phạm vi, tại cung có chi thuộc danh sách
+ *                                (vd Minh Châu xuất hải: Thái Dương ở Mão, Thái Âm ở Hợi)
+ * required_stars rỗng chỉ hợp lệ khi branch_constraints có branches / palace / palaces (vd La Võng = Mệnh ở Thìn/Tuất).
  */
 
 import { normalizeBrightness } from "@/lib/interpretation/annotations";
@@ -29,7 +44,20 @@ export interface CachCucRule {
   brightness_conditions: Record<string, string | string[]> | null;
   excluded_stars: string[] | null;
   position_type: string;
-  branch_constraints: { branches?: string[]; palace?: string } | null;
+  branch_constraints: BranchConstraints | null;
+}
+
+export type RelativePlace = "self" | "opposite" | "tam_hop" | "giap";
+
+export interface BranchConstraints {
+  branches?: string[];
+  palace?: string;
+  palaces?: string[];
+  no_major?: boolean;
+  any_of?: string[];
+  excluded_scope?: string[];
+  where?: Record<string, RelativePlace>;
+  star_branches?: Record<string, string[]>;
 }
 
 interface StarLike {
@@ -119,6 +147,7 @@ function palaceAtOffset(a: AstrolabeLike, branch: string, offset: number): Palac
 
 const SELF = new Set(["toa_thu", "dong_cung", "same_palace", "cung_menh", "cung_phu_mau", "dac_palace"]);
 const TAM_PHUONG = new Set(["tam_phuong", "tu_chinh", "tam_phuong_tu_chinh"]);
+const TAM_HOP = "tam_hop";
 const GIAP = new Set(["giap", "adjacent_palaces", "giap_menh"]);
 const REQUIRED_PALACE: Record<string, string> = {
   cung_menh: "Mệnh",
@@ -126,7 +155,9 @@ const REQUIRED_PALACE: Record<string, string> = {
   cung_phu_mau: "Phụ Mẫu",
 };
 
-export const KNOWN_POSITION_TYPES = new Set([...SELF, ...TAM_PHUONG, ...GIAP, "doi_xung"]);
+export const KNOWN_POSITION_TYPES = new Set([...SELF, ...TAM_PHUONG, ...GIAP, "doi_xung", TAM_HOP]);
+
+const PLACE_OFFSETS: Record<RelativePlace, number[]> = { self: [0], opposite: [6], tam_hop: [4, 8], giap: [-1, 1] };
 
 function brightnessOk(pool: StarSnapshot[], conds: CachCucRule["brightness_conditions"]): boolean {
   if (!conds) return true;
@@ -142,23 +173,44 @@ function brightnessOk(pool: StarSnapshot[], conds: CachCucRule["brightness_condi
 /** Cách cục `rule` có thành lập tại cung `palaceBranch` không. */
 export function ruleMatchesPalace(rule: CachCucRule, a: AstrolabeLike, palaceBranch: string): boolean {
   const required = (rule.required_stars ?? []).map(canonicalStarName);
-  if (required.length === 0) return false;
+  const bc = rule.branch_constraints ?? {};
+  if (required.length === 0 && !(bc.branches?.length || bc.palace || bc.palaces?.length)) return false;
   const palace = a.palaces.find((p) => p.earthlyBranch === palaceBranch);
   if (!palace) return false;
 
-  const mustBe = REQUIRED_PALACE[rule.position_type] ?? (rule.position_type === "dac_palace" ? rule.branch_constraints?.palace : undefined);
+  const mustBe = REQUIRED_PALACE[rule.position_type] ?? (rule.position_type === "dac_palace" ? bc.palace : undefined);
   if (mustBe && palace.name !== mustBe) return false;
-  if (rule.branch_constraints?.palace && palace.name !== rule.branch_constraints.palace) return false;
-  if (rule.branch_constraints?.branches?.length && !rule.branch_constraints.branches.includes(palaceBranch)) return false;
+  if (bc.palace && palace.name !== bc.palace) return false;
+  if (bc.palaces?.length && !bc.palaces.includes(palace.name)) return false;
+  if (bc.branches?.length && !bc.branches.includes(palaceBranch)) return false;
+  if (bc.no_major && palace.majorStars.length > 0) return false;
 
   const self = palaceStarPool(palace);
   const selfNames = new Set(self.map((s) => s.name));
   if ((rule.excluded_stars ?? []).map(canonicalStarName).some((n) => selfNames.has(n))) return false;
 
-  let pool: StarSnapshot[];
-  if (GIAP.has(rule.position_type)) {
-    const left = palaceStarPool(palaceAtOffset(a, palaceBranch, -1)!);
-    const right = palaceStarPool(palaceAtOffset(a, palaceBranch, 1)!);
+  const at = (offset: number) => palaceAtOffset(a, palaceBranch, offset);
+  const where = Object.entries(bc.where ?? {}).map(([n, place]) => [canonicalStarName(n), place] as const);
+
+  // Phạm vi (các cung) mà position_type nhìn vào
+  let scope: PalaceLike[];
+  const isGiap = GIAP.has(rule.position_type);
+  if (isGiap) scope = [palace, at(-1)!, at(1)!];
+  else if (SELF.has(rule.position_type)) scope = [palace];
+  else if (rule.position_type === "doi_xung") scope = [palace, at(6)!];
+  else if (rule.position_type === TAM_HOP) scope = [palace, at(4)!, at(8)!];
+  else scope = [palace, at(6)!, at(4)!, at(8)!]; // tam phương tứ chính (mặc định cho type lạ)
+  // `where` có thể trỏ ra ngoài phạm vi (vd position tam_phuong_tu_chinh nhưng sao ở "giap") — gộp thêm
+  for (const [, place] of where) for (const off of PLACE_OFFSETS[place]) {
+    const p = at(off);
+    if (p && !scope.includes(p)) scope.push(p);
+  }
+  const pool: StarSnapshot[] = scope.flatMap((p) => (p === palace ? self : palaceStarPool(p)));
+  const poolNames = new Set(pool.map((s) => s.name));
+
+  if (isGiap) {
+    const left = palaceStarPool(at(-1)!);
+    const right = palaceStarPool(at(1)!);
     const leftNames = new Set(left.map((s) => s.name));
     const rightNames = new Set(right.map((s) => s.name));
     const flank = required.filter((n) => !selfNames.has(n));
@@ -169,18 +221,22 @@ export function ruleMatchesPalace(rule: CachCucRule, a: AstrolabeLike, palaceBra
       const onRight = flank.some((n) => rightNames.has(n));
       if (!onLeft || !onRight) return false;
     }
-    pool = [...self, ...left, ...right];
-  } else {
-    if (SELF.has(rule.position_type)) {
-      pool = self;
-    } else if (rule.position_type === "doi_xung") {
-      pool = [...self, ...palaceStarPool(palaceAtOffset(a, palaceBranch, 6)!)];
-    } else {
-      // tam phương tứ chính (mặc định cho type lạ)
-      pool = [6, 4, 8].reduce((acc, off) => acc.concat(palaceStarPool(palaceAtOffset(a, palaceBranch, off)!)), [...self]);
-    }
-    const names = new Set(pool.map((s) => s.name));
-    if (!required.every((n) => names.has(n))) return false;
+  } else if (!required.every((n) => poolNames.has(n))) return false;
+
+  // where: sao phải đứng đúng chỗ
+  for (const [name, place] of where) {
+    const ok = PLACE_OFFSETS[place].some((off) => {
+      const p = at(off);
+      return !!p && (p === palace ? selfNames : new Set(palaceStarPool(p).map((s) => s.name))).has(name);
+    });
+    if (!ok) return false;
+  }
+  if (bc.any_of?.length && !bc.any_of.map(canonicalStarName).some((n) => poolNames.has(n))) return false;
+  if (bc.excluded_scope?.length && bc.excluded_scope.map(canonicalStarName).some((n) => poolNames.has(n))) return false;
+  for (const [rawName, branches] of Object.entries(bc.star_branches ?? {})) {
+    const name = canonicalStarName(rawName);
+    const ok = scope.some((p) => branches.includes(p.earthlyBranch) && (p === palace ? selfNames : new Set(palaceStarPool(p).map((s) => s.name))).has(name));
+    if (!ok) return false;
   }
 
   return brightnessOk(pool, rule.brightness_conditions);

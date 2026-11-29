@@ -14,7 +14,10 @@ const FACETS: Array<[number, number]> = [
   [384, 588],
   [952, 1341],
   [434, 619],
-];
+  [409, 560],
+  [409, 560],
+  [409, 560],
+];  // 3 bài luận mới: ước lượng, hiệu chỉnh sau khi đo trang thật
 
 function Facet({ hd, hm }: { hd: number; hm: number }) {
   return (
@@ -47,7 +50,7 @@ function Facet({ hd, hm }: { hd: number; hm: number }) {
   );
 }
 
-/** Khớp OverviewScreen: tiêu đề, Khung lá số (2 cột), 4 khía cạnh (2 cột, 1 cột ≤900px). */
+/** Khớp OverviewScreen: tiêu đề, Khung lá số (2 cột), 7 bài luận (2 cột, 1 cột ≤900px). */
 export function OverviewSkeleton() {
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>

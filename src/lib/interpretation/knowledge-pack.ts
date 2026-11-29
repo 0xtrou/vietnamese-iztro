@@ -6,6 +6,8 @@
  * cấu trúc lá số: tên cung, sao, độ sáng, mutagen tự nhiên, branch/stem.
  */
 
+import { buildBodyPack, type BodyPack } from "./than-pack";
+import { isBodyBranch } from "@/lib/than-cung";
 import type {
   Astrolabe,
   Palace,
@@ -165,6 +167,9 @@ export interface PalaceKnowledgePack {
 
   /* Vòng Tràng Sinh: sao tại cung + bộ tam hợp (null nếu không xác định được) */
   trangSinh: PalaceTrangSinhPack | null;
+
+  /* Cung Thân: chỉ có khi cung này là cung chứa Thân (null nếu không). */
+  than: BodyPack | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -492,6 +497,7 @@ export function buildPalaceKnowledgePack({
     trietTuan,
     related,
     trangSinh: buildPalaceTrangSinhPack(astrolabe, palace, index),
+    than: isBodyBranch(astrolabe, branch) ? buildBodyPack(astrolabe, index, period) : null,
   };
 }
 
