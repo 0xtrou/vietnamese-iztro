@@ -5,7 +5,7 @@ const nextConfig = {
     // Trang cần đăng nhập / cá nhân / giao thức máy: chặn index ở tầng HTTP (cả với crawler bỏ qua robots.txt).
     const noindex = { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" };
     const PRIVATE = [
-      "/tai-khoan", "/tai-khoan/:path*", "/cach-luan", "/auth/:path*", "/api/:path*", "/mcp", "/oauth/:path*",
+      "/tai-khoan", "/tai-khoan/:path*", "/auth/:path*", "/api/:path*", "/mcp", "/oauth/:path*",
       "/chart/:id/thong-tin", "/chart/:id/ket-noi", "/chart/:id/cach-luan",
     ];
     return [

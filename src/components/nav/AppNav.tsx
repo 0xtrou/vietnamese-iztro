@@ -12,7 +12,7 @@
  */
 import type { CSSProperties, ReactNode } from "react";
 import type { BirthInput } from "@/lib/iztro-service";
-import { useSettings } from "@/lib/settings-context";
+import { useBindChartLens, useSettings } from "@/lib/settings-context";
 import { AccountMenu } from "./AccountMenu";
 import { ChartSwitcher } from "./ChartSwitcher";
 import { ReadingsBar } from "./ReadingsBar";
@@ -33,11 +33,12 @@ export interface AppNavProps {
 
 export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
   const { frame, layer } = useSettings();
+  useBindChartLens(chart?.id, !!isOwner);
 
   const canOwner = !!(isOwner && chart && input);
   const lensLabel = `${LAYER_NAME[layer]} · ${FRAME_NAME[frame]}`;
   const base = chart ? `/chart/${chart.id}` : "";
-  const lensHref = chart ? `${base}/cach-luan` : "/cach-luan";
+  const lensHref = `${base}/cach-luan`;
   const lensOn = active === "lens";
 
   const navLink = (href: string, label: string, on: boolean) => (
@@ -113,7 +114,7 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
             </>
           )}
           <div style={{ flexGrow: 1 }} />
-          {lensBtn(false)}
+          {chart && lensBtn(false)}
           {canOwner && (
             <nav aria-label="Thiết lập lá số" style={{ display: "flex", gap: 2, flexShrink: 0 }}>
               {navLink(`${base}/thong-tin`, "Thông tin", active === "info")}
@@ -136,7 +137,7 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
               <span style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500, whiteSpace: "nowrap" }}>Tử Vi</span>
             </a>
           )}
-          {lensBtn(true)}
+          {chart && lensBtn(true)}
           <AccountMenu connectHref={canOwner ? `${base}/ket-noi` : undefined} infoHref={canOwner ? `${base}/thong-tin` : undefined} compact />
         </div>
       </header>

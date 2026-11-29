@@ -10,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: ["/", "/llms.txt", "/chart/*/llm.md"],
         // MCP + OAuth là giao thức máy; /api là endpoint nội bộ; còn lại là trang cần đăng nhập / cá nhân.
         disallow: [
-          "/api/", "/mcp", "/oauth/", "/auth/", "/tai-khoan", "/cach-luan",
+          "/api/", "/mcp", "/oauth/", "/auth/", "/tai-khoan",
           "/chart/*/thong-tin", "/chart/*/ket-noi", "/chart/*/cach-luan",
         ],
       },
