@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 /**
  * Trang Tài khoản (/tai-khoan): hồ sơ · đăng nhập (passkey, email OTP, Google) · mã chống lừa đảo · phiên đăng nhập.
  * Không có mật khẩu.
  */
 import { useCallback, useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from "react";
 import { authClient } from "@/lib/auth/client";
+import { useSignOut } from "@/lib/auth/use-sign-out";
 import {
   getAccountOverview,
   removeAvatar,
@@ -502,7 +504,7 @@ function Tabs({ active }: { active: AccountTab }) {
       {ACCOUNT_TABS.map((t) => {
         const on = t.key === active;
         return (
-          <a
+          <Link
             key={t.key}
             href={t.href}
             aria-current={on ? "page" : undefined}
@@ -513,7 +515,7 @@ function Tabs({ active }: { active: AccountTab }) {
             }}
           >
             {t.label}
-          </a>
+          </Link>
         );
       })}
     </nav>
@@ -523,6 +525,7 @@ function Tabs({ active }: { active: AccountTab }) {
 export function AccountScreen({ initial, tab }: { initial: AccountOverview; tab: AccountTab }) {
   const [data, setData] = useState(initial);
   const { data: session } = authClient.useSession();
+  const { signOut, pending: signingOut } = useSignOut();
   const refresh = useCallback(async () => {
     const r = await getAccountOverview();
     if (!("error" in r)) setData(r);
@@ -584,9 +587,9 @@ export function AccountScreen({ initial, tab }: { initial: AccountOverview; tab:
               <Sessions currentId={session?.session?.id ?? null} />
             </Section>
             <Section title="Đăng xuất">
-              <form action="/auth/signout" method="post">
-                <button type="submit" data-cta style={{ ...danger, display: "inline-flex", alignItems: "center" }}>Đăng xuất khỏi thiết bị này</button>
-              </form>
+              <Btn style={{ ...danger, alignSelf: "flex-start" }} loading={signingOut} onClick={signOut}>
+                {signingOut ? "Đang đăng xuất…" : "Đăng xuất khỏi thiết bị này"}
+              </Btn>
             </Section>
           </>
         )}

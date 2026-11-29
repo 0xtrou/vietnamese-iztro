@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 /**
  * Nav chung của lá số (một hàng): Lá số · các bản luận giải (Khung lá số, Luận giải chung, Cung, Sao,
  * Vận hạn, Cân xương) · thiết lập (Cách luận, Thông tin, Kết nối — truyền qua `trailing`).
@@ -145,10 +146,10 @@ export function ReadingsBar({
     </button>
   );
   const linkBtn = (href: string, label: string, extra?: ReactNode, on = false) => (
-    <a key={label} href={href} className="rb-btn" aria-current={on ? "page" : undefined} data-active={on ? "1" : undefined} style={{ textDecoration: "none" }}>
+    <Link key={label} href={href} className="rb-btn" aria-current={on ? "page" : undefined} data-active={on ? "1" : undefined} style={{ textDecoration: "none" }}>
       <span>{label}</span>
       {extra}
-    </a>
+    </Link>
   );
 
   return (
@@ -185,10 +186,10 @@ export function ReadingsBar({
             {open === "domain" && (
               <div className="rb-list">
                 {DOMAINS.map((d) => (
-                  <a key={d} href={`${base}/overview?periodKind=natal#khia-canh-${d}`} className="rb-item" onClick={onItemClick}>
+                  <Link key={d} href={`${base}/overview?periodKind=natal#khia-canh-${d}`} className="rb-item" onClick={onItemClick}>
                     <span>{DOMAIN_LABELS[d]}</span>
                     {done(hasDomainReading(list, f, d))}
-                  </a>
+                  </Link>
                 ))}
               </div>
             )}
@@ -199,11 +200,11 @@ export function ReadingsBar({
                   const p = astrolabe.palaces.find((x) => x.earthlyBranch === b);
                   if (!p) return <span key={i} className="rb-grid-gap" aria-hidden="true" />;
                   return (
-                    <a key={b} href={`${base}/palace/${encodeURIComponent(b)}?periodKind=natal&refYear=${year}#luan-giai-cung`} className="rb-item rb-cell" onClick={onItemClick}>
+                    <Link key={b} href={`${base}/palace/${encodeURIComponent(b)}?periodKind=natal&refYear=${year}#luan-giai-cung`} className="rb-item rb-cell" onClick={onItemClick}>
                       <span style={{ fontWeight: 600 }}>{p.name}</span>
                       <span style={{ fontSize: 12, color: "var(--ink-faint)" }}>{b}</span>
                       {done(hasPalaceReading(list, f, b))}
-                    </a>
+                    </Link>
                   );
                 })}
               </div>
@@ -220,10 +221,10 @@ export function ReadingsBar({
                       <h3>{p.name} <span>{p.earthlyBranch}</span></h3>
                       <div className="rb-chips">
                         {stars.map((s) => (
-                          <a key={s.name} href={`${base}/palace/${encodeURIComponent(p.earthlyBranch)}#${starAnchorId(s.name)}`} className="rb-item rb-chip" onClick={onItemClick}>
+                          <Link key={s.name} href={`${base}/palace/${encodeURIComponent(p.earthlyBranch)}#${starAnchorId(s.name)}`} className="rb-item rb-chip" onClick={onItemClick}>
                             <span>{s.name}</span>
                             {done(hasStarReading(list, f, p.earthlyBranch, s.name), false)}
-                          </a>
+                          </Link>
                         ))}
                       </div>
                     </section>
@@ -279,10 +280,10 @@ function PeriodPanel({
         <h3>Đại hạn</h3>
         <div className="rb-chips">
           {decadals.map((d) => (
-            <a key={d.range[0]} href={link("decadal", birthYear + d.range[0] - 1)} className="rb-item rb-chip" onClick={onNavigate}>
+            <Link key={d.range[0]} href={link("decadal", birthYear + d.range[0] - 1)} className="rb-item rb-chip" onClick={onNavigate}>
               <span>{d.range[0]}-{d.range[1]} tuổi · {d.name}</span>
               {done(hasPeriodReading(refs, f, `decadal:Đại Hạn ${d.range[0]}-${d.range[1]}`), false)}
-            </a>
+            </Link>
           ))}
         </div>
       </section>
@@ -302,14 +303,14 @@ function PeriodPanel({
           <button type="button" className="rb-step" aria-label="Năm sau" onClick={() => clampYear(year + 1)}>+</button>
         </div>
         <div className="rb-chips" style={{ marginTop: 8 }}>
-          <a href={link("yearly", year)} className="rb-item rb-chip" onClick={onNavigate}>
+          <Link href={link("yearly", year)} className="rb-item rb-chip" onClick={onNavigate}>
             <span>Lưu niên {year}</span>
             {done(hasPeriodReading(refs, f, `yearly:Lưu Niên ${year}`), false)}
-          </a>
-          <a href={link("ageYearly", year)} className="rb-item rb-chip" onClick={onNavigate}>
+          </Link>
+          <Link href={link("ageYearly", year)} className="rb-item rb-chip" onClick={onNavigate}>
             <span>{ageLabel}</span>
             {done(hasPeriodReading(refs, f, `ageYearly:${ageLabel}`), false)}
-          </a>
+          </Link>
         </div>
       </section>
     </div>

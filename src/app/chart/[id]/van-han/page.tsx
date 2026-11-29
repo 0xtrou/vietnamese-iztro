@@ -1,3 +1,4 @@
+import { routeKey } from "@/lib/route-key";
 import type { Metadata } from "next";
 import { getChart } from "@/lib/actions/chart";
 import { loadChartOrSignIn } from "@/lib/auth/require-chart";
@@ -25,5 +26,5 @@ export default async function VanHanPage({
     params.id,
     pathWithQuery(`/chart/${params.id}/van-han`, searchParams),
   );
-  return <VanHanShell chart={chart} isOwner={user?.id === chart.user_id} />;
+  return <VanHanShell key={routeKey([chart.id], searchParams)} chart={chart} isOwner={user?.id === chart.user_id} />;
 }

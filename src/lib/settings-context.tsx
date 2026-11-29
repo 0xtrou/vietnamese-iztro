@@ -3,7 +3,7 @@
 /**
  * Cách luận (frame + layer) — RIÊNG CHO TỪNG LÁ SỐ.
  *
- * Lá số đang mở được gắn bằng useBindChartLens(chartId, isOwner) (AppNav gọi). Khi đổi:
+ * Lá số đang mở lấy từ URL (/chart/<id>…); AppNav gọi useBindChartLens(chartId, isOwner) để biết có phải chủ. Khi đổi:
  *  - luôn lưu localStorage theo lá số (key: tuvi-app:lens:<chartId>) để hiện ngay;
  *  - chủ lá số: lưu thêm D1 (chart_lens) để đồng bộ mọi thiết bị, và lần mở sau lấy từ D1.
  * Ngoài lá số (trang chủ…) dùng mặc định. Áp dụng cho mọi LLM request trong lá số.
@@ -19,6 +19,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import type { Frame, Layer } from "@/lib/interpretation/types";
 import { getChartLens, saveChartLens } from "@/lib/actions/chart-lens";
 
@@ -77,52 +78,44 @@ function save(chartId: string, s: Settings) {
   }
 }
 
-/** Lá số trong URL hiện tại (/chart/<uuid>…) — để lần render đầu đã đúng cách luận, trước khi AppNav gắn. */
-function chartIdFromLocation(): string | null {
-  if (typeof window === "undefined") return null;
-  return /^\/chart\/([0-9a-f-]{36})(\/|$)/i.exec(window.location.pathname)?.[1] ?? null;
-}
-
 export function SettingsProvider({ children }: { children: ReactNode }) {
-  const [chartId, setChartId] = useState<string | null>(chartIdFromLocation);
-  const [state, setState] = useState<Settings>(() => {
-    const id = chartIdFromLocation();
-    return id ? load(id) : DEFAULTS;
-  });
-  const ownerRef = useRef(false);
+  // Lá số lấy thẳng từ URL (client-side routing: đổi lá số không remount provider) → ngay lần render đầu
+  // của trang mới đã đúng cách luận của lá số đó, không chạy LLM với cách luận của lá số trước.
+  const pathname = usePathname();
+  const chartId = /^\/chart\/([0-9a-f-]{36})(\/|$)/i.exec(pathname ?? "")?.[1] ?? null;
+  const [overrides, setOverrides] = useState<Record<string, Settings>>({});
+  const owners = useRef<Record<string, boolean>>({});
+  const fetched = useRef<Set<string>>(new Set());
+
+  const state = useMemo<Settings>(
+    () => (chartId ? overrides[chartId] ?? (typeof window === "undefined" ? DEFAULTS : load(chartId)) : DEFAULTS),
+    [chartId, overrides],
+  );
 
   const bindChart = useCallback((id: string | null, isOwner: boolean) => {
-    ownerRef.current = isOwner;
-    setChartId(id);
-    if (!id) {
-      setState(DEFAULTS);
-      return;
-    }
-    setState(load(id));
-    if (isOwner) {
-      getChartLens(id)
-        .then((remote) => {
-          if (remote) {
-            setState(remote);
-            save(id, remote);
-          }
-        })
-        .catch(() => {});
-    }
+    if (!id) return;
+    owners.current[id] = isOwner;
+    // Chủ lá số: lấy cách luận đã lưu trên tài khoản (một lần mỗi lá số trong phiên trang).
+    if (!isOwner || fetched.current.has(id)) return;
+    fetched.current.add(id);
+    getChartLens(id)
+      .then((remote) => {
+        if (!remote) return;
+        save(id, remote);
+        setOverrides((o) => ({ ...o, [id]: remote }));
+      })
+      .catch(() => {});
   }, []);
 
   const update = useCallback(
     (patch: Partial<Settings>) => {
-      setState((prev) => {
-        const next = { ...prev, ...patch };
-        if (chartId) {
-          save(chartId, next);
-          if (ownerRef.current) saveChartLens(chartId, next.frame, next.layer).catch(() => {});
-        }
-        return next;
-      });
+      if (!chartId) return;
+      const next = { ...state, ...patch };
+      save(chartId, next);
+      setOverrides((o) => ({ ...o, [chartId]: next }));
+      if (owners.current[chartId]) saveChartLens(chartId, next.frame, next.layer).catch(() => {});
     },
-    [chartId],
+    [chartId, state],
   );
 
   const setFrame = useCallback((f: Frame) => update({ frame: f }), [update]);

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 /** Rút gọn cho panel Luận cung: essence của sao + nhãn bộ tam hợp + link "Xem đủ" tới #trang-sinh của trang cung. */
 import { useMemo } from "react";
 import type { Astrolabe, PeriodInfo } from "@/lib/iztro-service";
@@ -30,9 +31,9 @@ export function TrangSinhCompact({
         <div style={{ color: "var(--ink)", lineHeight: 1.55 }}>{row.essence}</div>
       ) : null}
       {chartId && (
-        <a href={palaceHrefOf(chartId, branch, periodQuery(period), TS_ANCHOR)} style={{ color: "var(--accent)", fontSize: 13, minHeight: 32, display: "inline-flex", alignItems: "center", alignSelf: "flex-start" }}>
+        <Link href={palaceHrefOf(chartId, branch, periodQuery(period), TS_ANCHOR)} style={{ color: "var(--accent)", fontSize: 13, minHeight: 32, display: "inline-flex", alignItems: "center", alignSelf: "flex-start" }}>
           Xem đủ
-        </a>
+        </Link>
       )}
     </div>
   );

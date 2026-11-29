@@ -22,17 +22,18 @@ export function starAnchorId(starName: string): string {
 /**
  * Khi URL có hash, cuộn tới phần tử tương ứng sau khi render (nội dung client
  * render nên thăm dò tới ~4 giây cho tới khi phần tử xuất hiện).
+ * Đọc lại hash ở mỗi lần thăm dò: với client-side routing, URL (kèm hash) có thể được cập nhật sau khi effect chạy.
  */
 export function useScrollToHash(ready: boolean = true) {
   useEffect(() => {
     if (!ready || typeof window === "undefined") return;
-    const hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
-    if (!hash) return;
     let tries = 0;
     let done = false;
+    let timer = 0;
     const tick = () => {
       if (done) return;
-      const el = document.getElementById(hash);
+      const hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+      const el = hash ? document.getElementById(hash) : null;
       if (el) {
         done = true;
         el.scrollIntoView({ block: "start" });
@@ -40,7 +41,7 @@ export function useScrollToHash(ready: boolean = true) {
       }
       if (++tries < 40) timer = window.setTimeout(tick, 100);
     };
-    let timer = window.setTimeout(tick, 50);
+    timer = window.setTimeout(tick, 50);
     return () => {
       done = true;
       window.clearTimeout(timer);

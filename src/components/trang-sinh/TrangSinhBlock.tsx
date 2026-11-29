@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 /**
  * Khối "Vòng Tràng Sinh" trên trang cung (anchor #trang-sinh): sao vòng tại cung + ghi chú riêng theo cung,
  * bộ tam hợp (3 cung–sao, bấm để sang cung đó), bản đọc theo nhóm cung + bản chung, mặt sáng / mặt khuất.
@@ -71,7 +72,7 @@ export function TrangSinhBlock({
           {t.members.map((m) => {
             const here = m.branch === branch;
             return (
-              <a
+              <Link
                 key={m.branch}
                 href={palaceHrefOf(chartId, m.branch, q, TS_ANCHOR)}
                 aria-current={here ? "true" : undefined}
@@ -84,7 +85,7 @@ export function TrangSinhBlock({
               >
                 <span style={{ fontSize: 14, fontWeight: 500, overflowWrap: "anywhere" }}>{m.palaceName} <span style={{ color: "var(--ink-soft)", fontWeight: 400 }}>· {m.branch}</span></span>
                 <span style={{ fontFamily: "var(--serif)", fontSize: 15, fontStyle: "italic", color: "var(--accent)" }}>{m.stage}</span>
-              </a>
+              </Link>
             );
           })}
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 /**
  * HỢP ĐỒNG: thanh điều hướng. Các màn hình gọi:
  *   <AppNav chart={{ id, name, subtitle }} active="map" isOwner={isOwner} input={birthInput} subBar={<.../>} />
@@ -44,14 +45,14 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
   // Mục thiết lập ở cuối nav chung của lá số (ReadingsBar).
   const settingsItems = chart && (
     <>
-      <a href={lensHref} className="rb-lens" aria-label={`Cách luận: ${lensLabel}`} aria-current={lensOn ? "page" : undefined} data-active={lensOn ? "1" : undefined}>
+      <Link href={lensHref} className="rb-lens" aria-label={`Cách luận: ${lensLabel}`} aria-current={lensOn ? "page" : undefined} data-active={lensOn ? "1" : undefined}>
         <span style={{ color: "var(--accent)", display: "inline-flex" }}><IconLens /></span>
         <span>{LAYER_NAME[layer]}<span className="nav-hide-md">{" · " + FRAME_NAME[frame]}</span></span>
-      </a>
+      </Link>
       {canOwner && (
         <>
-          <a href={`${base}/thong-tin`} className="rb-btn rb-desk" aria-current={active === "info" ? "page" : undefined} data-active={active === "info" ? "1" : undefined} style={{ textDecoration: "none" }}>Thông tin</a>
-          <a href={`${base}/ket-noi`} className="rb-btn rb-desk" aria-current={active === "connect" ? "page" : undefined} data-active={active === "connect" ? "1" : undefined} style={{ textDecoration: "none" }}>Kết nối</a>
+          <Link href={`${base}/thong-tin`} className="rb-btn rb-desk" aria-current={active === "info" ? "page" : undefined} data-active={active === "info" ? "1" : undefined} style={{ textDecoration: "none" }}>Thông tin</Link>
+          <Link href={`${base}/ket-noi`} className="rb-btn rb-desk" aria-current={active === "connect" ? "page" : undefined} data-active={active === "connect" ? "1" : undefined} style={{ textDecoration: "none" }}>Kết nối</Link>
         </>
       )}
     </>
@@ -70,10 +71,10 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
       >
         {/* Desktop */}
         <div className="nav-d-only nav-d-row" style={{ height: 60, boxSizing: "border-box", padding: "0 24px", display: "flex", alignItems: "center", gap: 12 }}>
-          <a href="/" aria-label="Trang chủ" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", color: "var(--ink)", whiteSpace: "nowrap", flexShrink: 0 }}>
+          <Link href="/" aria-label="Trang chủ" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", color: "var(--ink)", whiteSpace: "nowrap", flexShrink: 0 }}>
             <IconLogo />
             <span className="nav-hide-md" style={{ fontFamily: "var(--serif)", fontSize: 19, fontWeight: 500 }}>Tử Vi</span>
-          </a>
+          </Link>
           {chart && (
             <>
               <span aria-hidden="true" style={{ width: 1, height: 28, background: "var(--line)", flexShrink: 0 }} />
@@ -93,10 +94,10 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
               <ChartSwitcher chart={chart} compact />
             </div>
           ) : (
-            <a href="/" aria-label="Trang chủ" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", color: "var(--ink)", flex: 1, minWidth: 0 }}>
+            <Link href="/" aria-label="Trang chủ" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", color: "var(--ink)", flex: 1, minWidth: 0 }}>
               <IconLogo size={24} />
               <span style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500, whiteSpace: "nowrap" }}>Tử Vi</span>
-            </a>
+            </Link>
           )}
           <AccountMenu connectHref={canOwner ? `${base}/ket-noi` : undefined} infoHref={canOwner ? `${base}/thong-tin` : undefined} compact />
         </div>

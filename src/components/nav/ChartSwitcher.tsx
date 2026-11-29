@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useState } from "react";
 import { listMyCharts, type ChartRow } from "@/lib/actions/chart";
 import { IconChevronDown, IconPlus } from "./icons";
@@ -80,7 +81,7 @@ export function ChartSwitcher({
             <div style={{ ...menuItemStyle, color: "var(--ink-faint)", cursor: "default" }}>Chưa có lá số nào của bạn</div>
           )}
           {charts?.map((c) => (
-            <a
+            <Link
               key={c.id}
               href={`/chart/${c.id}`}
               role="menuitem"
@@ -95,13 +96,13 @@ export function ChartSwitcher({
             >
               <span style={{ flexGrow: 1, minWidth: 0, overflowWrap: "anywhere", lineHeight: 1.3 }}>{c.name}</span>
               <span style={{ fontSize: 12, color: "var(--ink-faint)", whiteSpace: "nowrap", flexShrink: 0 }}>{meta(c.input)}</span>
-            </a>
+            </Link>
           ))}
           <MenuDivider />
-          <a href="/" role="menuitem" className="nav-item" style={{ ...menuItemStyle, color: "var(--accent)", fontWeight: 500 }}>
+          <Link href="/" role="menuitem" className="nav-item" style={{ ...menuItemStyle, color: "var(--accent)", fontWeight: 500 }}>
             <IconPlus />
             An lá số mới
-          </a>
+          </Link>
         </MenuPanel>
       )}
     </div>

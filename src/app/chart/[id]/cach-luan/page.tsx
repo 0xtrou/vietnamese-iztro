@@ -7,5 +7,5 @@ export const metadata: Metadata = { title: "Cách luận", robots: { index: fals
 
 export default async function Page({ params }: { params: { id: string } }) {
   const { chart, user } = await loadChartOrSignIn(params.id, `/chart/${params.id}/cach-luan`);
-  return <ChartSettingsShell chart={chart} isOwner={user?.id === chart.user_id} page="lens" />;
+  return <ChartSettingsShell key={chart.id} chart={chart} isOwner={user?.id === chart.user_id} page="lens" />;
 }

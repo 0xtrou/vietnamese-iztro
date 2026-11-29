@@ -1,3 +1,4 @@
+import Link from "next/link";
 /**
  * Trang thông báo lỗi / trạng thái dùng chung: 401 (cần đăng nhập), 403 (không có quyền), 404, 500.
  * Render được ở server component lẫn client (error boundary). Luôn noindex (đặt ở metadata trang gọi).
@@ -56,7 +57,7 @@ export function StatusPage({
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8 }}>
           {acts.map((a) =>
             a.href ? (
-              <a key={a.label} href={a.href} style={btn(a.primary)}>{a.label}</a>
+              <Link key={a.label} href={a.href} style={btn(a.primary)}>{a.label}</Link>
             ) : (
               <button key={a.label} type="button" onClick={a.onClick} style={btn(a.primary)}>{a.label}</button>
             ),

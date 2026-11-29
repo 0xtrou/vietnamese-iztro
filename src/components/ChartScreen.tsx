@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 /**
  * Trang lá số chính — "Lá số".
  * Lá số 4×4 tô màu theo nhóm + tam phương tứ chính + Phi Hóa, panel "Luận cung" (cột phải / bottom sheet),
@@ -163,13 +164,13 @@ export function ChartScreen({
             </h1>
             {customOptions && (
               isOwner ? (
-                <a
+                <Link
                   href={`/chart/${chartId}/thong-tin`}
                   title="Lá số này dùng cách an sao khác mặc định. Bấm để mở thông tin lá số."
                   style={{ minHeight: phone ? 44 : 28, fontSize: 11, color: "var(--ink-soft)", border: "1px solid var(--rule)", borderRadius: 999, padding: "0 10px", background: "transparent", whiteSpace: "nowrap", fontFamily: "var(--sans)", textDecoration: "none", display: "inline-flex", alignItems: "center", boxSizing: "border-box" }}
                 >
                   An sao tuỳ chỉnh
-                </a>
+                </Link>
               ) : (
                 <span title="Lá số này dùng cách an sao khác mặc định" style={{ fontSize: 11, color: "var(--ink-soft)", border: "1px solid var(--rule)", borderRadius: 999, padding: "2px 10px", whiteSpace: "nowrap" }}>
                   An sao tuỳ chỉnh
@@ -179,7 +180,7 @@ export function ChartScreen({
             {periodKind !== "natal" && (
               <span style={{ display: "inline-flex", alignItems: "center", gap: 10, fontSize: 13, color: "var(--ink-soft)" }}>
                 Đang xem <strong style={{ color: "var(--ink)" }}>{period.label}</strong>
-                <a href={`/chart/${chartId}`} style={{ color: "var(--accent)", whiteSpace: "nowrap" }}>Về Bản Mệnh</a>
+                <Link href={`/chart/${chartId}`} style={{ color: "var(--accent)", whiteSpace: "nowrap" }}>Về Bản Mệnh</Link>
               </span>
             )}
           </div>
