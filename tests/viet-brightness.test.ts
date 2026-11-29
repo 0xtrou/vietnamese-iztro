@@ -320,8 +320,10 @@ const EXPECTED: Record<string, Record<string, string[]>> = {
 /**
  * Phụ tinh + sao lẻ: Tân Biên (Vân Đằng Thái Thứ Lang, ấn bản Sài Gòn 1956, mục 3.14–3.32, bản scan
  * https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf) chỉ ghi chi "Đắc địa";
- * chi không ghi → để trống (KHÔNG bịa Bình/Hãm).
+ * chi không ghi → để trống. Ngoại lệ (chủ dự án chốt 2026-11-29, phương án 1): các sao sách gọi rõ "hãm địa"
+ * nhưng không liệt kê chi → mọi chi ngoài tập Đắc là Hãm (HAM_OUTSIDE_DAC).
  */
+const HAM_OUTSIDE_DAC = new Set(["Kình Dương", "Đà La", "Văn Xương", "Văn Khúc", "Địa Không", "Địa Kiếp", "Thiên Riêu", "Tang Môn", "Bạch Hổ"]);
 const MO = ["Thìn", "Tuất", "Sửu", "Mùi"];
 const DAC_ONLY: Record<string, string[]> = {
   "Kình Dương": MO,
@@ -348,7 +350,7 @@ describe("Độ sáng phụ tinh — chỉ 'Đắc địa' theo Tân Biên", () 
   for (const [star, dac] of Object.entries(DAC_ONLY)) {
     it(star, () => {
       for (const b of BRANCHES) {
-        expect(VIET_BRIGHTNESS[star]?.[b], `${star} tại ${b}`).toBe(dac.includes(b) ? "Đắc" : undefined);
+        expect(VIET_BRIGHTNESS[star]?.[b], `${star} tại ${b}`).toBe(dac.includes(b) ? "Đắc" : HAM_OUTSIDE_DAC.has(star) ? "Hãm" : undefined);
       }
     });
   }

@@ -6,10 +6,18 @@ export type VietBrightness = "Miếu" | "Vượng" | "Đắc" | "Bình" | "Hãm"
 
 export const VIET_BRIGHTNESS: Record<string, Partial<Record<string, VietBrightness>>> = {
   "Bạch Hổ": {
+    "Tý": "Hãm",
+    "Sửu": "Hãm",
     "Dần": "Đắc",
     "Mão": "Đắc",
+    "Thìn": "Hãm",
+    "Tỵ": "Hãm",
+    "Ngọ": "Hãm",
+    "Mùi": "Hãm",
     "Thân": "Đắc",
-    "Dậu": "Đắc"
+    "Dậu": "Đắc",
+    "Tuất": "Hãm",
+    "Hợi": "Hãm"
   },
   "Cự Môn": {
     "Tý": "Vượng",
@@ -26,10 +34,18 @@ export const VIET_BRIGHTNESS: Record<string, Partial<Record<string, VietBrightne
     "Hợi": "Đắc"
   },
   "Đà La": {
+    "Tý": "Hãm",
     "Sửu": "Đắc",
+    "Dần": "Hãm",
+    "Mão": "Hãm",
     "Thìn": "Đắc",
+    "Tỵ": "Hãm",
+    "Ngọ": "Hãm",
     "Mùi": "Đắc",
-    "Tuất": "Đắc"
+    "Thân": "Hãm",
+    "Dậu": "Hãm",
+    "Tuất": "Đắc",
+    "Hợi": "Hãm"
   },
   "Đại Hao": {
     "Dần": "Đắc",
@@ -38,15 +54,31 @@ export const VIET_BRIGHTNESS: Record<string, Partial<Record<string, VietBrightne
     "Dậu": "Đắc"
   },
   "Địa Không": {
+    "Tý": "Hãm",
+    "Sửu": "Hãm",
     "Dần": "Đắc",
+    "Mão": "Hãm",
+    "Thìn": "Hãm",
     "Tỵ": "Đắc",
+    "Ngọ": "Hãm",
+    "Mùi": "Hãm",
     "Thân": "Đắc",
+    "Dậu": "Hãm",
+    "Tuất": "Hãm",
     "Hợi": "Đắc"
   },
   "Địa Kiếp": {
+    "Tý": "Hãm",
+    "Sửu": "Hãm",
     "Dần": "Đắc",
+    "Mão": "Hãm",
+    "Thìn": "Hãm",
     "Tỵ": "Đắc",
+    "Ngọ": "Hãm",
+    "Mùi": "Hãm",
     "Thân": "Đắc",
+    "Dậu": "Hãm",
+    "Tuất": "Hãm",
     "Hợi": "Đắc"
   },
   "Hỏa Tinh": {
@@ -57,10 +89,18 @@ export const VIET_BRIGHTNESS: Record<string, Partial<Record<string, VietBrightne
     "Ngọ": "Đắc"
   },
   "Kình Dương": {
+    "Tý": "Hãm",
     "Sửu": "Đắc",
+    "Dần": "Hãm",
+    "Mão": "Hãm",
     "Thìn": "Đắc",
+    "Tỵ": "Hãm",
+    "Ngọ": "Hãm",
     "Mùi": "Đắc",
-    "Tuất": "Đắc"
+    "Thân": "Hãm",
+    "Dậu": "Hãm",
+    "Tuất": "Đắc",
+    "Hợi": "Hãm"
   },
   "Liêm Trinh": {
     "Tý": "Vượng",
@@ -98,10 +138,18 @@ export const VIET_BRIGHTNESS: Record<string, Partial<Record<string, VietBrightne
     "Hợi": "Hãm"
   },
   "Tang Môn": {
+    "Tý": "Hãm",
+    "Sửu": "Hãm",
     "Dần": "Đắc",
     "Mão": "Đắc",
+    "Thìn": "Hãm",
+    "Tỵ": "Hãm",
+    "Ngọ": "Hãm",
+    "Mùi": "Hãm",
     "Thân": "Đắc",
-    "Dậu": "Đắc"
+    "Dậu": "Đắc",
+    "Tuất": "Hãm",
+    "Hợi": "Hãm"
   },
   "Thái Âm": {
     "Tý": "Vượng",
@@ -242,10 +290,18 @@ export const VIET_BRIGHTNESS: Record<string, Partial<Record<string, VietBrightne
     "Hợi": "Đắc"
   },
   "Thiên Riêu": {
+    "Tý": "Hãm",
+    "Sửu": "Hãm",
     "Dần": "Đắc",
     "Mão": "Đắc",
+    "Thìn": "Hãm",
+    "Tỵ": "Hãm",
+    "Ngọ": "Hãm",
+    "Mùi": "Hãm",
+    "Thân": "Hãm",
     "Dậu": "Đắc",
-    "Tuất": "Đắc"
+    "Tuất": "Đắc",
+    "Hợi": "Hãm"
   },
   "Thiên Tướng": {
     "Tý": "Vượng",
@@ -282,18 +338,30 @@ export const VIET_BRIGHTNESS: Record<string, Partial<Record<string, VietBrightne
     "Hợi": "Bình"
   },
   "Văn Khúc": {
+    "Tý": "Hãm",
     "Sửu": "Đắc",
+    "Dần": "Hãm",
+    "Mão": "Hãm",
     "Thìn": "Đắc",
     "Tỵ": "Đắc",
+    "Ngọ": "Hãm",
     "Mùi": "Đắc",
+    "Thân": "Hãm",
+    "Dậu": "Hãm",
     "Tuất": "Đắc",
     "Hợi": "Đắc"
   },
   "Văn Xương": {
+    "Tý": "Hãm",
     "Sửu": "Đắc",
+    "Dần": "Hãm",
+    "Mão": "Hãm",
     "Thìn": "Đắc",
     "Tỵ": "Đắc",
+    "Ngọ": "Hãm",
     "Mùi": "Đắc",
+    "Thân": "Hãm",
+    "Dậu": "Hãm",
     "Tuất": "Đắc",
     "Hợi": "Đắc"
   },
