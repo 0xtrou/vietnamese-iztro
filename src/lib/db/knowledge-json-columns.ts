@@ -27,5 +27,9 @@ export const KNOWLEDGE_JSON_COLUMNS: Record<string, readonly string[]> = {
     "themes",
     "traditional_keywords",
     "citations"
+  ],
+  "tuvi_trang_sinh": [
+    "palace_notes",
+    "stars"
   ]
 };

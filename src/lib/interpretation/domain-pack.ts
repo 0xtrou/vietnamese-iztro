@@ -9,6 +9,7 @@ import type { Astrolabe, PeriodInfo } from "@/lib/iztro-service";
 import { branchIndex } from "@/lib/iztro-service";
 import type { KnowledgeIndex } from "./knowledge-types";
 import { buildPalaceKnowledgePack, type PalaceKnowledgePack } from "./knowledge-pack";
+import { buildChartTrangSinhTriads, type ChartTrangSinhTriad } from "./trang-sinh-pack";
 
 export type OverviewDomain = "spiritual" | "social" | "career-family" | "legacy";
 
@@ -56,6 +57,8 @@ export interface DomainKnowledgePack {
     key: string;
     starName: string;
   }[];
+  /** 4 bộ tam hợp vòng Tràng Sinh của cả lá số (bộ nào ở nhóm cung nào). */
+  trangSinhTriads: ChartTrangSinhTriad[];
 }
 
 /**
@@ -115,7 +118,7 @@ export function buildDomainKnowledgePack({
     });
   });
 
-  return { domain, palaces, internalFlows };
+  return { domain, palaces, internalFlows, trangSinhTriads: buildChartTrangSinhTriads(astrolabe, index) };
 }
 
 // Re-export branchIndex để callers tiện

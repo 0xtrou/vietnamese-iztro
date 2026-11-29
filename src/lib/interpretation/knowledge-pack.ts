@@ -33,6 +33,7 @@ import type {
   PalaceMutagenRow,
 } from "./knowledge-types";
 import { normalizeBrightness } from "./annotations";
+import { buildPalaceTrangSinhPack, type PalaceTrangSinhPack } from "./trang-sinh-pack";
 
 const BRANCH_ORDER = [
   "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ",
@@ -161,6 +162,9 @@ export interface PalaceKnowledgePack {
 
   /* Cluster context: tam phương tứ chính */
   related: RelatedPalaceSlot[];
+
+  /* Vòng Tràng Sinh: sao tại cung + bộ tam hợp (null nếu không xác định được) */
+  trangSinh: PalaceTrangSinhPack | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -487,6 +491,7 @@ export function buildPalaceKnowledgePack({
     phiHoaIn,
     trietTuan,
     related,
+    trangSinh: buildPalaceTrangSinhPack(astrolabe, palace, index),
   };
 }
 

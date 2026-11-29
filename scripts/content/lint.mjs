@@ -26,6 +26,7 @@ const TEXT_FIELDS = {
   phi_hoa_emit: ["meaning"],
   phi_hoa_receive: ["meaning"],
   cach_cuc: ["vi_label", "description", "light_side", "shadow_side", "outcome_summary", "archetype"],
+  trang_sinh: ["title", "essence", "description", "light_side", "shadow_side"],
   can_xuong_interpretations: ["observation_text", "light_side", "shadow_side", "observation_hint", "safety_note", "band_label_vi"],
 }[table];
 if (!TEXT_FIELDS) throw new Error(`Không biết bảng: ${table}`);
@@ -59,6 +60,35 @@ rows.forEach((r, i) => {
     if (typeof v !== "string" || !v) continue;
     for (const [re, msg] of ERRORS) if (re.test(v)) { errors++; out.push(`ERROR ${id}.${f}: ${msg} — "${v.match(re)?.[0]}"`); }
     for (const [re, limit, msg] of WARNS) { const n = (v.match(re) || []).length; if (n > limit) { warns++; out.push(`WARN  ${id}.${f}: ${msg} (${n})`); } }
+  }
+  if (table === "trang_sinh") {
+    const STAGES = ["Tràng Sinh", "Mộc Dục", "Quan Đới", "Lâm Quan", "Đế Vượng", "Suy", "Bệnh", "Tử", "Mộ", "Tuyệt", "Thai", "Dưỡng"];
+    const TRIADS = { sinh_vuong_mo: [0, 4, 8], duc_suy_tuyet: [1, 5, 9], doi_benh_thai: [2, 6, 10], quan_tu_duong: [3, 7, 11] };
+    const GROUPS = ["chung", "menh_tai_quan", "phu_di_phuc", "huynh_tat_dien", "tu_no_phu"];
+    const NOTE_KEYS = ["Mệnh", "Thân", "Tài Bạch", "Quan Lộc"];
+    const err = (m) => { errors++; out.push(`ERROR ${id}: ${m}`); };
+    if (r.kind === "star") {
+      if (!STAGES.includes(r.key)) err(`key "${r.key}" không phải sao vòng Tràng Sinh`);
+      const n = r.palace_notes;
+      if (!n || typeof n !== "object" || Array.isArray(n)) err("star thiếu palace_notes (object)");
+      else {
+        for (const k of NOTE_KEYS) if (typeof n[k] !== "string" || !n[k]) err(`palace_notes thiếu "${k}"`);
+        for (const k of Object.keys(n)) {
+          if (!NOTE_KEYS.includes(k)) err(`palace_notes có khoá lạ "${k}"`);
+          const v = n[k];
+          if (typeof v !== "string") continue;
+          for (const [re, msg] of ERRORS) if (re.test(v)) { errors++; out.push(`ERROR ${id}.palace_notes.${k}: ${msg} — "${v.match(re)?.[0]}"`); }
+          for (const [re, limit, msg] of WARNS) { const c = (v.match(re) || []).length; if (c > limit) { warns++; out.push(`WARN  ${id}.palace_notes.${k}: ${msg} (${c})`); } }
+        }
+      }
+      if (r.stars != null) err("star không có stars (phải null)");
+    } else if (r.kind === "triad") {
+      const [t, g] = String(r.key).split("|");
+      if (!TRIADS[t] || !GROUPS.includes(g)) err(`key "${r.key}" phải dạng <triad>|<chung|nhóm cung>`);
+      if (!Array.isArray(r.stars) || r.stars.length !== 3) err("triad cần stars = mảng 3 tên sao");
+      else if (TRIADS[t] && r.stars.some((x, j) => x !== STAGES[TRIADS[t][j]])) err(`stars ${JSON.stringify(r.stars)} không khớp bộ ${t}`);
+      if (r.palace_notes != null) err("triad không có palace_notes (phải null)");
+    } else err(`kind "${r.kind}" không hợp lệ (star | triad)`);
   }
   if (table.startsWith("phi_hoa")) {
     const m = r.meaning ?? "";

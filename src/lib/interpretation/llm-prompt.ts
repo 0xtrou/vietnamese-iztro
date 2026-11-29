@@ -25,6 +25,18 @@ export interface TptcPalaceInfo {
   selfMutagens?: MutagenKey[];
 }
 
+/** Vòng Tràng Sinh (chỉ cấu trúc — luồng cung/tổng quan cũ không nạp văn xuôi từ DB). */
+export interface TrangSinhPayload {
+  stage: string;
+  triadLabel: string;
+  groupLabel: string;
+  /** "Cung(chi)=Sao" — 3 cung–sao của bộ tam hợp. */
+  members: string[];
+}
+
+const TRANG_SINH_NOTE =
+  "Vòng Tràng Sinh = 12 sao an theo Cục, chia 4 bộ tam hợp; mỗi bộ rơi vào một nhóm cung. Đọc như nhịp vận hành (khởi, thịnh, thu, ẩn) của vùng đời sống, theo khung phản chiếu — không phải tuổi thọ, cát/hung hay tiên đoán.";
+
 export interface LLMRequestPayload {
   chartId: string;
   layer: Layer;
@@ -36,6 +48,7 @@ export interface LLMRequestPayload {
   majorStars: { name: string; brightness?: string; mutagen?: string; element?: Element }[];
   minorStars: { name: string; brightness?: string; element?: Element }[];
   adjectiveStars: { name: string; element?: Element }[];
+  trangSinh?: TrangSinhPayload | null;
   rings?: {
     suiqian12: string;     // Vòng Thái Tuế
     jiangqian12: string;   // Vòng Tướng Tiền
@@ -543,6 +556,15 @@ export function buildUserPrompt(payload: LLMRequestPayload): string {
     if (payload.rings.changsheng12) lines.push(`- Vòng Tràng Sinh: ${payload.rings.changsheng12}`);
   }
 
+  if (payload.trangSinh) {
+    const t = payload.trangSinh;
+    lines.push("");
+    lines.push("## Vòng Tràng Sinh — bộ tam hợp của cung này");
+    lines.push(`(${TRANG_SINH_NOTE})`);
+    lines.push(`- Sao tại cung: **${t.stage}** · bộ ${t.triadLabel} · nhóm cung ${t.groupLabel}`);
+    lines.push(`- Ba cung–sao của bộ: ${t.members.join(" · ")}`);
+  }
+
   if (payload.selfMutagens && payload.selfMutagens.length) {
     lines.push("");
     lines.push("## TỰ HÓA cung này (đặc trưng Trung Châu phái)");
@@ -665,6 +687,8 @@ export interface OverviewLLMPayload {
   domain: OverviewDomain;
   context: DomainContext;
   highlights: ChartHighlights;
+  /** 4 bộ tam hợp Tràng Sinh của lá số (bộ nào ở nhóm cung nào). */
+  trangSinhTriads?: { triadLabel: string; groupLabel: string; members: string[] }[];
   periodLabel: string;
   phiHoaSummary: string[];
   birth: {
@@ -861,6 +885,11 @@ export function buildOverviewUserPrompt(payload: OverviewLLMPayload): string {
   if (payload.highlights.topPatterns.length) {
     lines.push("- Cách cục toàn lá số:");
     payload.highlights.topPatterns.forEach((p) => lines.push(`  - **${p.name}** — ${p.evidence}`));
+  }
+  if (payload.trangSinhTriads?.length) {
+    lines.push("- Vòng Tràng Sinh — 4 bộ tam hợp của lá số:");
+    lines.push(`  (${TRANG_SINH_NOTE})`);
+    payload.trangSinhTriads.forEach((t) => lines.push(`  - Nhóm cung ${t.groupLabel} ← bộ ${t.triadLabel}: ${t.members.join(" · ")}`));
   }
 
   lines.push("");

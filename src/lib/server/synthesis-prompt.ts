@@ -28,6 +28,12 @@ import {
   buildCitationChecklist,
 } from "./compact-format";
 import type { CachCucMatch } from "./cach-cuc-matcher";
+import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
+import {
+  buildChartTrangSinhTriads,
+  formatChartTrangSinh,
+  formatPalaceTrangSinh,
+} from "@/lib/interpretation/trang-sinh-pack";
 
 const CATEGORY_LABELS: Record<string, string> = {
   chinh_tinh_bo: "Bộ chính tinh",
@@ -492,6 +498,9 @@ export function buildPalaceSynthesisUserPrompt(
     });
   }
 
+  // Vòng Tràng Sinh: sao tại cung + bộ tam hợp của cung
+  if (pack.trangSinh) lines.push(...formatPalaceTrangSinh(pack.trangSinh));
+
   // Cách cục matched từ kho dữ liệu — chèn TRƯỚC citation rules để
   // LLM thấy sớm và refer theo tên trong luận giải.
   lines.push(buildCachCucBlock(cachCucMatches, `tại cung ${pack.palaceName}`));
@@ -505,6 +514,7 @@ export function buildPalaceSynthesisUserPrompt(
     `${pack.phiHoaOut.length}/4 mũi tên Phi hóa XUẤT từ ${pack.palaceName}`,
     `TẤT CẢ ${pack.phiHoaIn.length} Phi hóa NHẬP vào ${pack.palaceName}`,
     "Triệt/Tuần nếu có ở cung này hoặc cung tam phương",
+    ...(pack.trangSinh ? [`Sao Tràng Sinh tại cung (${pack.trangSinh.stage}) và bộ tam hợp ${pack.trangSinh.triadLabel}`] : []),
     cachCucMatches.length > 0
       ? `${cachCucMatches.length} cách cục từ kho dữ liệu (đã liệt kê — refer theo tên, không bịa thêm)`
       : "Cách cục từ kho dữ liệu (không có — KHÔNG bịa cách cục có tên)",
@@ -647,6 +657,9 @@ export function buildOverviewSynthesisUserPrompt(
   lines.push("");
   lines.push(buildCompactPhiHoaOutMap(astrolabe, period));
   lines.push("");
+
+  // Vòng Tràng Sinh: 4 bộ tam hợp của lá số
+  lines.push(...formatChartTrangSinh(pack.trangSinhTriads ?? []));
 
   // Bài học từng cung trong domain (chỉ essence — meta context)
   lines.push("═══ BÀI HỌC TỪNG CUNG TRONG KHÍA CẠNH ═══");
@@ -812,6 +825,7 @@ export function buildChartFrameSynthesisUserPrompt(
   centerInfo: ChartCenterInfo,
   astrolabe: Astrolabe,
   period: PeriodInfo,
+  index: KnowledgeIndex | null = null,
 ): string {
   const lines: string[] = [];
   lines.push("# Luận giải khung lá số");
@@ -841,6 +855,9 @@ export function buildChartFrameSynthesisUserPrompt(
   lines.push("");
   lines.push(buildCompactPhiHoaOutMap(astrolabe, period));
   lines.push("");
+
+  // Vòng Tràng Sinh: 4 bộ tam hợp ↔ 4 nhóm cung của lá số
+  lines.push(...formatChartTrangSinh(buildChartTrangSinhTriads(astrolabe, index)));
 
   // Citation rules — chart-frame ít data hơn nhưng vẫn cần discipline
   lines.push(CITATION_RULES);

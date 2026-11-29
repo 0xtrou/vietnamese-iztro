@@ -18,12 +18,13 @@ import type {
   PhiHoaReceiveRow,
   FrameRow,
   LayerFrameRow,
+  TrangSinhRow,
 } from "@/lib/interpretation/knowledge-types";
 
 /** Bump khi shape table thay đổi (kèm migration). */
 // TĂNG mỗi khi seed lại knowledge (0002_knowledge.sql): /api/knowledge cache body theo version
 // (isolate + Cloudflare Cache API), không bump thì client nhận bản cũ.
-export const KNOWLEDGE_VERSION = "k8"; // k8: bảng độ sáng 14 chính tinh theo phái Việt (Thái Thứ Lang)
+export const KNOWLEDGE_VERSION = "k9"; // k9: + bảng tuvi_trang_sinh (vòng Tràng Sinh: 12 sao + 4 bộ tam hợp × nhóm cung); k8: bảng độ sáng 14 chính tinh theo phái Việt
 
 interface CacheEntry {
   dump: KnowledgeDump;
@@ -51,10 +52,11 @@ export async function loadKnowledgeDump(): Promise<KnowledgeDump> {
     ["tuvi_phi_hoa_receive", "target_palace, source_palace, mutagen_key, meaning"],
     ["tuvi_frames", "key, vi_label, description"],
     ["tuvi_layer_frames", "frame_key, layer_key, vi_label, description"],
+    ["tuvi_trang_sinh", "kind, key, title, essence, description, light_side, shadow_side, palace_notes, stars"],
   ];
-  // batch() = 1 round-trip cho 9 query; lỗi bảng nào thì throw (giữ hành vi cũ).
+  // batch() = 1 round-trip cho 10 query; lỗi bảng nào thì throw (giữ hành vi cũ).
   const results = await db.batch<Record<string, unknown>>(specs.map(([t, c]) => q(t, c)));
-  const [stars, palaces, mutagens, brightness, branchRel, emit, receive, frames, layerFrames] = results.map(
+  const [stars, palaces, mutagens, brightness, branchRel, emit, receive, frames, layerFrames, trangSinh] = results.map(
     (r, i) => (r.results ?? []).map((row) => parseJsonColumns<unknown>(row, KNOWLEDGE_JSON_COLUMNS[specs[i][0]] ?? [])),
   );
 
@@ -69,6 +71,7 @@ export async function loadKnowledgeDump(): Promise<KnowledgeDump> {
     phiHoaReceive: receive as PhiHoaReceiveRow[],
     frames: frames as FrameRow[],
     layerFrames: layerFrames as LayerFrameRow[],
+    trangSinh: trangSinh as TrangSinhRow[],
   };
 
   cached = { dump, loadedAt: now };

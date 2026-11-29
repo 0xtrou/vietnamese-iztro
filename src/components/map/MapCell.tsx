@@ -10,6 +10,7 @@ import type { CSSProperties } from "react";
 import { MUTAGEN_LABELS, PHI_HOA_LABELS, type MutagenKey } from "@/lib/iztro-service";
 import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
 import { HOA_VAR, MIEN_VAR } from "@/lib/mien";
+import { useKnowledge } from "@/lib/knowledge-context";
 import type { CellModel, StarLine } from "./map-data";
 
 export function starColor(name: string): string {
@@ -163,6 +164,9 @@ function StarRow({ s, size, bold }: { s: StarLine; size: number; bold?: boolean 
 }
 
 function FullBody({ cell }: { cell: CellModel }) {
+  const { index } = useKnowledge();
+  const tsEssence = cell.changsheng ? index?.trangSinhStar.get(cell.changsheng)?.essence : undefined;
+  const tsTip = cell.changsheng ? `Vòng Tràng Sinh: ${cell.changsheng}${tsEssence ? ` — ${tsEssence}` : ""}` : undefined;
   const y = cell.yearly;
   const hasYearly = y && (y.suiqianStar || y.jiangqianStar || y.yearlyMutagens.length > 0 || y.extraStars.length > 0);
   return (
@@ -278,7 +282,7 @@ function FullBody({ cell }: { cell: CellModel }) {
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 6, fontSize: 10.5, color: "var(--ink-soft)" }}>
           <span style={{ whiteSpace: "nowrap", flexShrink: 0 }}>{cell.decadalRange ? `${cell.decadalRange[0]}-${cell.decadalRange[1]}t` : ""}</span>
-          {cell.changsheng && <span style={{ fontStyle: "italic", letterSpacing: 0.4, ...ellipsis }}>{cell.changsheng}</span>}
+          {cell.changsheng && <span title={tsTip} aria-label={tsTip} style={{ fontStyle: "italic", letterSpacing: 0.4, ...ellipsis }}>{cell.changsheng}</span>}
         </div>
       </div>
     </>

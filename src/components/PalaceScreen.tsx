@@ -22,6 +22,7 @@ import { useScrollToHash } from "./detail/anchors";
 import type { Frame, Layer } from "@/lib/interpretation/types";
 import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import { buildCacheKey } from "@/lib/llm-cache";
+import { TrangSinhBlock } from "./trang-sinh";
 
 interface PalaceProps {
   astrolabe: Astrolabe;
@@ -148,6 +149,10 @@ export function PalaceScreen({
           )}
           {knowledgeStatus === "ready" && pack && (
             <PalaceCircuitResponsive pack={pack} />
+          )}
+
+          {knowledgeStatus !== "error" && (
+            <TrangSinhBlock astrolabe={astrolabe} branch={branch} period={period} chartId={chartId} />
           )}
 
           {!isOwner && knowledgeStatus === "ready" && (

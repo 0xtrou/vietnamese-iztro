@@ -32,6 +32,7 @@ import { ChartCenterInfoCard } from "./ChartCenterInfoCard";
 import { AppNav } from "./nav/AppNav";
 import { Crumb, DetailBar, chartNavInfo, periodQuery } from "./detail/DetailBar";
 import { useScrollToHash } from "./detail/anchors";
+import { TrangSinhChart } from "./trang-sinh";
 import { MIEN_VAR, type Mien } from "@/lib/mien";
 import { KNOWLEDGE_USER_ERROR, SYNTHESIS_USER_ERROR } from "@/lib/user-facing-errors";
 
@@ -175,6 +176,7 @@ export function OverviewScreen({
 
           {knowledgeStatus === "ready" && index && (
             <div style={{ display: "grid", gap: 18 }}>
+              <TrangSinhChart astrolabe={astrolabe} />
               {DOMAIN_ORDER.map((domain) => (
                 <DomainCard
                   key={`${domain}-${frame}-${layer}`}

@@ -37,7 +37,9 @@ import { compose } from "@/lib/interpretation/composer";
 import { DOMAIN_LABELS, gatherChartHighlights, gatherDomainContext, type OverviewDomain } from "@/lib/interpretation/overview";
 import { buildPalaceKnowledgePack, type PalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
 import { buildPeriodKnowledgePack, type PeriodKnowledgePack } from "@/lib/interpretation/period-pack";
-import { buildKnowledgeIndex } from "@/lib/interpretation/knowledge-types";
+import { buildKnowledgeIndex, type KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
+import { buildChartTrangSinhTriads, type ChartTrangSinhTriad } from "@/lib/interpretation/trang-sinh-pack";
+import { PALACE_GROUPS, TRANG_SINH_TRIADS, trangSinhAt } from "@/lib/trang-sinh";
 import { loadKnowledgeDump, KNOWLEDGE_VERSION } from "@/lib/server/knowledge-db";
 import { findMatchingCachCucForPalace, type CachCucMatch } from "@/lib/server/cach-cuc-matcher";
 import { dimensionsOf } from "@/lib/palace-meanings";
@@ -91,6 +93,8 @@ export interface ExportPalace {
   dimensions: { name: string; note: string }[];
   stars: { major: ExportStar[]; minor: ExportStar[]; adjective: ExportStar[] };
   rings: { label: string; star: string }[];
+  /** Vòng Tràng Sinh tại cung (theo cung Bản Mệnh): sao + bộ tam hợp + nhóm cung + 3 cung–sao của bộ. */
+  trangSinh: { stage: string; triad: string; triadLabel: string; group: string; groupLabel: string; members: { palace: string; branch: string; stage: string }[] } | null;
   selfMutagens: string[];
   /** 4 mũi tên phi hoá từ can cung (Lộc/Quyền/Khoa/Kỵ) — tự hoá nếu sao nằm trong chính cung. */
   phiHoaOut: { key: string; star: string; isSelf: boolean; targetBranch?: string; targetPalace?: string }[];
@@ -149,6 +153,8 @@ export interface ChartExportJson {
   period: ExportPeriod;
   trietTuan: { triet: string[]; tuan: string[] };
   highlights: ReturnType<typeof gatherChartHighlights>;
+  /** 4 bộ tam hợp Tràng Sinh ↔ 4 nhóm cung (reading = văn xuôi theo nhóm cung, chỉ mức full). */
+  trangSinhTriads: ChartTrangSinhTriad[];
   domains: { key: OverviewDomain; label: string; palaces: string[]; specialPatterns: { name: string; evidence: string }[]; phiHoaInScope: { key: string; star: string; palace: string | null }[] }[];
   palaces: ExportPalace[];
 }
@@ -255,14 +261,13 @@ async function buildPalaces(
   astrolabe: Astrolabe,
   period: PeriodInfo,
   refDate: Date,
-  withKnowledge: boolean,
+  index: KnowledgeIndex | null,
 ): Promise<ExportPalace[]> {
   const phiHoa = resolvePhiHoa(astrolabe, period);
   const tt = resolveTrietTuanPairs(astrolabe);
   const trietSet = new Set(tt.triet?.branches ?? []);
   const tuanSet = new Set(tt.tuan?.branches ?? []);
   const yearly = period.kind === "yearly" ? resolveYearlyExtras(astrolabe, refDate) : null;
-  const index = withKnowledge ? buildKnowledgeIndex(await loadKnowledgeDump()) : null;
   const soulBranch = astrolabe.earthlyBranchOfSoulPalace;
 
   const palaceNameAt = (branch: string) =>
@@ -307,6 +312,19 @@ async function buildPalaces(
         adjective: palace.adjectiveStars.map((s: { name: string }) => star(s, false)),
       },
       rings: ringEntries,
+      trangSinh: (() => {
+        const t = trangSinhAt(astrolabe, branch);
+        return t
+          ? {
+              stage: t.stage,
+              triad: t.triad,
+              triadLabel: TRANG_SINH_TRIADS[t.triad].label,
+              group: t.group,
+              groupLabel: PALACE_GROUPS[t.group].label,
+              members: t.members.map((m) => ({ palace: m.palaceName, branch: m.branch, stage: m.stage })),
+            }
+          : null;
+      })(),
       selfMutagens: resolveSelfMutagens(palace).map(mutagenLabel),
       phiHoaOut: resolveOutgoingPhiHoa(astrolabe, palace, period.palaceNamesByBranchIndex).map((o) => ({
         key: mutagenLabel(o.key),
@@ -388,7 +406,8 @@ export function exportChart(chart: ChartRow, opts: ExportOptions): Promise<Chart
   return memo(cacheKey(chart, { ...opts, level }, "chart"), async () => {
     const { astrolabe, period } = derive(chart, opts);
     const refDate = refDateOf(opts);
-    const palaces = await buildPalaces(astrolabe, period, refDate, level === "full");
+    const index = level === "full" ? buildKnowledgeIndex(await loadKnowledgeDump()) : null;
+    const palaces = await buildPalaces(astrolabe, period, refDate, index);
     const phiHoa = resolvePhiHoa(astrolabe, period);
     const tt = resolveTrietTuanPairs(astrolabe);
     const domains = (Object.keys(DOMAIN_LABELS) as OverviewDomain[]).map((key) => {
@@ -411,6 +430,7 @@ export function exportChart(chart: ChartRow, opts: ExportOptions): Promise<Chart
       period: buildPeriodExport(astrolabe, period),
       trietTuan: { triet: tt.triet?.branches ?? [], tuan: tt.tuan?.branches ?? [] },
       highlights: gatherChartHighlights(astrolabe, period),
+      trangSinhTriads: buildChartTrangSinhTriads(astrolabe, index),
       domains,
       palaces,
     };
@@ -524,6 +544,7 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
   L.push(`- Phụ tinh: ${p.stars.minor.length ? p.stars.minor.map(fmtStar).join("; ") : "không có"}`);
   if (p.stars.adjective.length) L.push(`- Sao lẻ / tạp diệu: ${p.stars.adjective.map(fmtStar).join("; ")}`);
   if (p.rings.length) L.push(`- Bốn vòng: ${p.rings.map((r) => `${r.label}: ${r.star}`).join("; ")}`);
+  if (p.trangSinh) L.push(`- Vòng Tràng Sinh: ${p.trangSinh.stage} · bộ ${p.trangSinh.triadLabel} · nhóm cung ${p.trangSinh.groupLabel} (${p.trangSinh.members.map((m) => `${m.palace}=${m.stage}`).join(", ")})`);
   if (p.trietTuan.triet || p.trietTuan.tuan) L.push(`- Án ngữ: ${[p.trietTuan.triet ? "Triệt" : "", p.trietTuan.tuan ? "Tuần" : ""].filter(Boolean).join(" + ")}`);
   if (p.selfMutagens.length) L.push(`- Tự hóa: ${p.selfMutagens.map((m) => `Tự Hóa ${m}`).join(", ")}`);
   L.push(
@@ -549,6 +570,22 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
     }
     if (k?.branchInfo) {
       L.push(`${h2} Chi ${p.branch}`, "", `${k.branchInfo.archetype} — ${k.branchInfo.tendencies}`, "");
+    }
+    const ts = k?.trangSinh;
+    if (ts && (ts.star || ts.triadReading.general || ts.triadReading.byGroup)) {
+      L.push(`${h2} Vòng Tràng Sinh: ${ts.stage}${ts.isBody ? " (cung Thân)" : ""}`, "");
+      if (ts.star) {
+        L.push(`- **${ts.star.title}** — ${ts.star.essence}`, `- Mô tả: ${ts.star.description}`);
+        for (const n of ts.star.palaceNotes) L.push(`- Khi ở cung ${n.palace}: ${n.note}`);
+      }
+      L.push(`- Bộ tam hợp ${ts.triadLabel} trong lá số này: ${ts.members.map((m) => `${m.palaceName} (${m.branch}) = ${m.stage}`).join("; ")}`);
+      const g = ts.triadReading.general;
+      if (g && first(`ts:${ts.triad}|chung`)) L.push(`- Bộ ${g.title} (bản chung): ${g.essence} ${g.description}`);
+      const b = ts.triadReading.byGroup;
+      if (b && first(`ts:${ts.triad}|${ts.group}`)) {
+        L.push(`- ${b.title} (nhóm cung ${ts.groupLabel}): ${b.essence} ${b.description}${b.lightSide ? ` Mặt sáng: ${b.lightSide}` : ""}${b.shadowSide ? ` Mặt khuất: ${b.shadowSide}` : ""}`);
+      }
+      L.push("");
     }
     const starInfo = [...(k?.stars.major ?? []), ...(k?.stars.minor ?? []), ...(k?.stars.adjective ?? [])].filter((s) => s.info);
     if (starInfo.length) {
@@ -629,6 +666,14 @@ function renderChartMarkdown(j: ChartExportJson, level: ExportLevel): string {
   L.push(`- Thái Tuế tại: ${hl.thaiTueBranch ?? "—"} · La Võng: ${hl.laVongBranches.join(", ") || "—"} · Triệt: ${hl.trietBranches.join(", ") || "—"} · Tuần: ${hl.tuanBranches.join(", ") || "—"}`);
   if (hl.topPatterns.length) L.push(`- Cách cục nổi bật: ${hl.topPatterns.map((p) => `${p.name} — ${p.evidence}`).join("; ")}`);
   L.push("");
+
+  if (j.trangSinhTriads.length) {
+    L.push("## Vòng Tràng Sinh — bốn bộ tam hợp", "", "12 sao Tràng Sinh an theo Cục, chia 4 bộ tam hợp; mỗi bộ rơi vào một nhóm cung. Đọc như nhịp vận hành của vùng đời sống, không phải tuổi thọ hay tiên đoán.", "");
+    for (const t of j.trangSinhTriads) {
+      L.push(`- Nhóm cung ${t.groupLabel} ← bộ ${t.triadLabel}: ${t.members.map((m) => `${m.palaceName} (${m.branch}) = ${m.stage}`).join("; ")}${t.reading ? ` — ${t.reading.title}: ${t.reading.essence}` : ""}`);
+    }
+    L.push("");
+  }
 
   L.push("## Bốn khía cạnh (luận giải chung)", "");
   for (const d of j.domains) {
