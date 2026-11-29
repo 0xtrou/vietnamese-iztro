@@ -70,7 +70,7 @@ export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, pin, set
       role="button"
       tabIndex={0}
       aria-pressed={selected}
-      aria-label={`Cung ${cell.periodName}, ${cell.stem} ${cell.branch}. Bấm để xem chi tiết cung.`}
+      aria-label={`Cung ${cell.periodName}${cell.isBody ? " (cung an Thân)" : ""}, ${cell.stem} ${cell.branch}. Bấm để xem chi tiết cung.`}
       onClick={() => onSelect(cell.branch)}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -127,8 +127,22 @@ export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, pin, set
 
       {/* Tên cung + can chi */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0 6px", minWidth: 0 }}>
-        <span style={{ fontFamily: "var(--serif)", fontWeight: 500, fontSize: compact ? 13 : 17, lineHeight: 1.2, ...ellipsis }}>
-          {cell.periodName}
+        <span style={{ display: "inline-flex", alignItems: "baseline", flexWrap: "wrap", gap: "0 5px", minWidth: 0 }}>
+          <span style={{ fontFamily: "var(--serif)", fontWeight: 500, fontSize: compact ? 13 : 17, lineHeight: 1.2, ...ellipsis }}>
+            {cell.periodName}
+          </span>
+          {cell.isBody && (
+            <span
+              title="Cung an Thân"
+              aria-label="Cung an Thân"
+              style={{
+                alignSelf: "center", fontSize: compact ? 8.5 : 10, fontWeight: 600, lineHeight: 1.35, padding: compact ? "0 4px" : "0 6px",
+                borderRadius: 4, border: "1px solid var(--accent)", color: "var(--accent)", whiteSpace: "nowrap", flexShrink: 0,
+              }}
+            >
+              Thân
+            </span>
+          )}
         </span>
         {!compact && (
           <span style={{ fontSize: 11, color: "var(--ink-soft)", flexShrink: 0, whiteSpace: "nowrap" }}>

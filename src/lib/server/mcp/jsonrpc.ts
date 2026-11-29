@@ -1,12 +1,14 @@
 /** JSON-RPC 2.0 + MCP Streamable HTTP (spec 2025-06-18), stateless, không SDK. */
 
-import { TOOLS, callTool, isToolName, type ToolContext } from "./tools";
+import { callTool, isToolName, toolsFor, type ToolContext } from "./tools";
 
-export const SUPPORTED_PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"] as const;
-export const SERVER_INFO = { name: "tuvi-chart", title: "Tử Vi Đẩu Số — lá số (chỉ đọc)", version: "1.0.0" };
+export const SUPPORTED_PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"] as const;
+export const SERVER_INFO = { name: "tuvi", title: "Tử Vi Đẩu Số", version: "2.0.0" };
 
 export const INSTRUCTIONS =
-  "Máy chủ chỉ đọc cho MỘT lá số Tử Vi Đẩu Số. Khung đọc: phản chiếu, không phải bói — mô tả khuôn mẫu hành vi để tự quan sát, không dự đoán sự kiện, không khẳng định bản chất con người, kết bằng câu hỏi mở. Bắt đầu bằng get_chart; dùng get_palace / get_period để đào sâu và lookup_knowledge để tra khái niệm.";
+  "Máy chủ lá số Tử Vi Đẩu Số của MỘT tài khoản. Bắt đầu bằng list_charts để lấy chart_id; get_chart / get_palace / get_period để đào sâu, lookup_knowledge để tra khái niệm. " +
+  "Khung đọc: phản chiếu, không phải bói — mô tả khuôn mẫu hành vi để tự quan sát, không dự đoán sự kiện, không khẳng định bản chất con người, kết bằng câu hỏi mở. " +
+  "Nếu kết nối có quyền ghi: create_chart / update_chart tạo hoặc sửa lá số (mỗi lần sửa là một phiên bản, chủ khôi phục được). Không có thao tác xoá. Xác nhận với người dùng trước khi sửa lá số sẵn có.";
 
 export interface JsonRpcResponse {
   jsonrpc: "2.0";
@@ -48,7 +50,7 @@ export async function handleMessage(msg: unknown, ctx: ToolContext): Promise<Jso
     case "ping":
       return ok(id, {});
     case "tools/list":
-      return ok(id, { tools: TOOLS });
+      return ok(id, { tools: toolsFor(ctx.principal) });
     case "tools/call": {
       const name = params.name;
       if (typeof name !== "string" || !isToolName(name)) return err(id, -32602, `Unknown tool: ${String(name)}`);

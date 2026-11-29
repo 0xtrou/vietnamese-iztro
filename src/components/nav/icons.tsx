@@ -32,6 +32,8 @@ export const IconMap = ({ size = 22 }: P) => <svg {...base(size)}><path d="M3 6l
 export const IconList = ({ size = 22 }: P) => <svg {...base(size)}><path d="M4 5h16M4 10h16M4 15h10M4 20h7" /></svg>;
 export const IconScale = ({ size = 22 }: P) => <svg {...base(size)}><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z" /></svg>;
 export const IconLock = ({ size = 16 }: P) => <svg {...base(size)}><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>;
+export const IconPlug = ({ size = 22 }: P) => <svg {...base(size)}><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" /><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></svg>;
+export const IconInfo = ({ size = 22 }: P) => <svg {...base(size)}><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5h.01" /></svg>;
 export const IconUser = ({ size = 18 }: P) => <svg {...base(size)}><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>;
 /** Logo chính thức của app (public/logo.svg — cùng bộ với favicon, icon PWA). */
 export const IconLogo = ({ size = 32 }: P) => (

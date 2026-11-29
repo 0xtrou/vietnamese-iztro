@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
 import { getAuth } from "@/lib/auth/server";
+import { safeNextPath } from "@/lib/auth/next-path";
 
 export async function POST(request: Request) {
   const url = new URL(request.url);
-  const response = NextResponse.redirect(`${url.origin}/`, { status: 302 });
+  // ?next=/path nội bộ (vd "Đổi tài khoản" trên màn đồng ý OAuth → đăng nhập lại rồi quay về).
+  const next = safeNextPath(url.searchParams.get("next"));
+  const response = NextResponse.redirect(`${url.origin}${next}`, { status: 303 });
   try {
     const res = await getAuth().api.signOut({ headers: request.headers, asResponse: true });
     for (const cookie of res.headers.getSetCookie()) response.headers.append("set-cookie", cookie);

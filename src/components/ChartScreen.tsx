@@ -18,7 +18,6 @@ import {
   nonDefaultOptionKeys,
 } from "@/lib/iztro-service";
 import { AppNav } from "./nav/AppNav";
-import { useDrawer } from "./nav/drawer-context";
 import { ExportMenu } from "./ExportMenu";
 import type { ChartRow } from "@/lib/actions/chart";
 import { LifeMap } from "./map/LifeMap";
@@ -65,7 +64,6 @@ export function ChartScreen({
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
   };
-  const { openDrawer } = useDrawer();
   const { desktop, phone } = useLayoutMode();
   const customOptions = nonDefaultOptionKeys(input).length > 0;
   const [periodKind] = useState<PeriodKind>(initialKind ?? "natal");
@@ -165,14 +163,13 @@ export function ChartScreen({
             </h1>
             {customOptions && (
               isOwner ? (
-                <button
-                  type="button"
-                  onClick={() => openDrawer("chart")}
-                  title="Lá số này dùng cách an sao khác mặc định. Bấm để mở cài đặt lá số."
-                  style={{ minHeight: phone ? 44 : 28, fontSize: 11, color: "var(--ink-soft)", border: "1px solid var(--rule)", borderRadius: 999, padding: "0 10px", background: "transparent", cursor: "pointer", whiteSpace: "nowrap", fontFamily: "var(--sans)" }}
+                <a
+                  href={`/chart/${chartId}/thong-tin`}
+                  title="Lá số này dùng cách an sao khác mặc định. Bấm để mở thông tin lá số."
+                  style={{ minHeight: phone ? 44 : 28, fontSize: 11, color: "var(--ink-soft)", border: "1px solid var(--rule)", borderRadius: 999, padding: "0 10px", background: "transparent", whiteSpace: "nowrap", fontFamily: "var(--sans)", textDecoration: "none", display: "inline-flex", alignItems: "center", boxSizing: "border-box" }}
                 >
                   An sao tuỳ chỉnh
-                </button>
+                </a>
               ) : (
                 <span title="Lá số này dùng cách an sao khác mặc định" style={{ fontSize: 11, color: "var(--ink-soft)", border: "1px solid var(--rule)", borderRadius: 999, padding: "2px 10px", whiteSpace: "nowrap" }}>
                   An sao tuỳ chỉnh

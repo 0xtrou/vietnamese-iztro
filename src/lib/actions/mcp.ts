@@ -5,49 +5,44 @@ import { getDB, nowIso } from "@/lib/db/d1";
 import { getSessionUser } from "@/lib/auth/server";
 import { randomToken, sha256Hex, TOKEN_PREFIX } from "@/lib/server/mcp/crypto";
 import { UUID_RE } from "@/lib/server/mcp/access";
+import { SCOPE_READ, SCOPE_WRITE } from "@/lib/server/mcp/oauth";
 
 /**
- * HỢP ĐỒNG server actions cho tab "Kết nối" (MCP). Agent Backend thay phần thân,
- * KHÔNG đổi chữ ký. Tất cả owner-only.
+ * Server actions cho tab "Kết nối" (MCP cấp tài khoản). Endpoint, token và ứng dụng OAuth thuộc TÀI KHOẢN;
+ * riêng công tắc "agent thấy lá số này" là theo từng lá số. Tất cả cần đăng nhập.
  */
 
-export interface McpTokenInfo {
+export interface McpGrantInfo {
   id: string;
   name: string;
-  createdAt: string;
-  lastUsedAt: string | null;
-}
-
-export interface McpClientInfo {
-  id: string;
-  name: string;
+  /** true = đọc + tạo/sửa; false = chỉ đọc. */
+  canWrite: boolean;
   createdAt: string;
   lastUsedAt: string | null;
 }
 
 export interface McpSettings {
+  /** Agent thấy lá số đang mở. */
   enabled: boolean;
-  /** URL đầy đủ, vd https://iztro.solo.engineer/mcp/chart/<id> */
+  /** URL đầy đủ, vd https://iztro.solo.engineer/mcp — chung cho cả tài khoản. */
   endpoint: string;
-  /** Lá số public: agent đọc không cần token. */
-  isPublic: boolean;
-  tokens: McpTokenInfo[];
-  clients: McpClientInfo[];
+  tokens: McpGrantInfo[];
+  clients: McpGrantInfo[];
 }
 
 const MAX_ACTIVE_TOKENS = 20;
 
-/** Chủ lá số hiện tại, hoặc thông báo lỗi. Mọi action trong file này đều owner-only. */
-async function requireOwner(chartId: string): Promise<{ userId: string; isPublic: boolean } | { error: string }> {
+async function requireUser(): Promise<{ userId: string } | { error: string }> {
   const user = await getSessionUser();
-  if (!user) return { error: "Bạn cần đăng nhập" };
+  return user ? { userId: user.id } : { error: "Bạn cần đăng nhập" };
+}
+
+async function requireOwner(chartId: string): Promise<{ userId: string } | { error: string }> {
+  const u = await requireUser();
+  if ("error" in u) return u;
   if (!UUID_RE.test(chartId)) return { error: "Lá số không tồn tại" };
-  const row = await getDB()
-    .prepare("select is_public from charts where id = ?1 and user_id = ?2")
-    .bind(chartId, user.id)
-    .first<{ is_public: number }>();
-  if (!row) return { error: "Bạn không có quyền với lá số này" };
-  return { userId: user.id, isPublic: !!row.is_public };
+  const row = await getDB().prepare("select 1 as x from charts where id = ?1 and user_id = ?2").bind(chartId, u.userId).first();
+  return row ? u : { error: "Bạn không có quyền với lá số này" };
 }
 
 function siteOrigin(): string {
@@ -62,6 +57,8 @@ function siteOrigin(): string {
   return process.env.BETTER_AUTH_URL ?? "https://iztro.solo.engineer";
 }
 
+const canWrite = (scope: unknown) => String(scope ?? "").split(" ").includes(SCOPE_WRITE);
+
 export async function getMcpSettings(chartId: string): Promise<McpSettings | { error: string }> {
   const owner = await requireOwner(chartId);
   if ("error" in owner) return owner;
@@ -69,27 +66,30 @@ export async function getMcpSettings(chartId: string): Promise<McpSettings | { e
     const db = getDB();
     const [s, t, c] = await db.batch<Record<string, unknown>>([
       db.prepare("select enabled from mcp_settings where chart_id = ?1").bind(chartId),
-      db.prepare("select id, name, created_at, last_used_at from mcp_tokens where chart_id = ?1 and revoked_at is null order by created_at desc").bind(chartId),
+      db
+        .prepare("select id, name, scope, created_at, last_used_at from mcp_tokens where user_id = ?1 and revoked_at is null order by created_at desc")
+        .bind(owner.userId),
+      // Một dòng / ứng dụng: scope rộng nhất còn hiệu lực, lần dùng gần nhất.
       db
         .prepare(
-          `select t.client_id as id, c.client_name as name, min(t.created_at) as created_at, max(t.last_used_at) as last_used_at
+          `select t.client_id as id, c.client_name as name, max(case when instr(t.scope, '${SCOPE_WRITE}') > 0 then 1 else 0 end) as w,
+                  min(t.created_at) as created_at, max(t.last_used_at) as last_used_at
              from oauth_tokens t join oauth_clients c on c.client_id = t.client_id
-            where t.chart_id = ?1 and t.user_id = ?2 and t.revoked_at is null and t.refresh_expires_at > ?3
-            group by t.client_id order by min(t.created_at) desc`,
+            where t.user_id = ?1 and t.revoked_at is null and t.refresh_expires_at > ?2
+            group by t.client_id order by max(coalesce(t.last_used_at, t.created_at)) desc`,
         )
-        .bind(chartId, owner.userId, nowIso()),
+        .bind(owner.userId, nowIso()),
     ]);
     const enabled = s.results[0] ? !!(s.results[0] as { enabled: number }).enabled : true;
-    const map = (r: Record<string, unknown>) => ({
+    const base = (r: Record<string, unknown>) => ({
       id: String(r.id), name: String(r.name), createdAt: String(r.created_at),
       lastUsedAt: r.last_used_at ? String(r.last_used_at) : null,
     });
     return {
       enabled,
-      endpoint: `${siteOrigin()}/mcp/chart/${chartId}`,
-      isPublic: owner.isPublic,
-      tokens: t.results.map(map),
-      clients: c.results.map(map),
+      endpoint: `${siteOrigin()}/mcp`,
+      tokens: t.results.map((r) => ({ ...base(r), canWrite: canWrite(r.scope) })),
+      clients: c.results.map((r) => ({ ...base(r), canWrite: Number(r.w) === 1 })),
     };
   } catch (e) {
     console.warn("[mcp/settings] failed", e);
@@ -97,6 +97,7 @@ export async function getMcpSettings(chartId: string): Promise<McpSettings | { e
   }
 }
 
+/** Ẩn / hiện một lá số với agent (mọi token và ứng dụng của tài khoản). */
 export async function setMcpEnabled(chartId: string, enabled: boolean): Promise<{ ok: true } | { error: string }> {
   const owner = await requireOwner(chartId);
   if ("error" in owner) return owner;
@@ -115,23 +116,31 @@ export async function setMcpEnabled(chartId: string, enabled: boolean): Promise<
   }
 }
 
-/** Trả token thô MỘT lần; server chỉ lưu hash. */
-export async function createMcpToken(chartId: string, name: string): Promise<{ id: string; token: string } | { error: string }> {
-  const owner = await requireOwner(chartId);
-  if ("error" in owner) return owner;
+/**
+ * Tạo token thủ công cho cả tài khoản. `consent` phải là true (người dùng đã xác nhận ở bước đồng ý).
+ * Trả token thô MỘT lần; server chỉ lưu hash.
+ */
+export async function createMcpToken(
+  name: string,
+  write: boolean,
+  consent: boolean,
+): Promise<{ id: string; token: string } | { error: string }> {
+  const u = await requireUser();
+  if ("error" in u) return u;
+  if (consent !== true) return { error: "Cần xác nhận quyền trước khi tạo token" };
   const label = (name ?? "").trim().slice(0, 60) || "Token";
   try {
     const db = getDB();
     const n = await db
-      .prepare("select count(*) as n from mcp_tokens where chart_id = ?1 and revoked_at is null")
-      .bind(chartId)
+      .prepare("select count(*) as n from mcp_tokens where user_id = ?1 and revoked_at is null")
+      .bind(u.userId)
       .first<{ n: number }>();
     if ((n?.n ?? 0) >= MAX_ACTIVE_TOKENS) return { error: "Đã có quá nhiều token. Hãy thu hồi bớt." };
-    const token = randomToken(TOKEN_PREFIX.manual);
+    const token = randomToken(write ? TOKEN_PREFIX.manualWrite : TOKEN_PREFIX.manual);
     const id = crypto.randomUUID();
     await db
-      .prepare("insert into mcp_tokens (id, chart_id, user_id, name, token_hash, created_at) values (?1, ?2, ?3, ?4, ?5, ?6)")
-      .bind(id, chartId, owner.userId, label, await sha256Hex(token), nowIso())
+      .prepare("insert into mcp_tokens (id, user_id, name, scope, token_hash, created_at) values (?1, ?2, ?3, ?4, ?5, ?6)")
+      .bind(id, u.userId, label, write ? `${SCOPE_READ} ${SCOPE_WRITE}` : SCOPE_READ, await sha256Hex(token), nowIso())
       .run();
     return { id, token };
   } catch (e) {
@@ -140,13 +149,13 @@ export async function createMcpToken(chartId: string, name: string): Promise<{ i
   }
 }
 
-export async function revokeMcpToken(chartId: string, tokenId: string): Promise<{ ok: true } | { error: string }> {
-  const owner = await requireOwner(chartId);
-  if ("error" in owner) return owner;
+export async function revokeMcpToken(tokenId: string): Promise<{ ok: true } | { error: string }> {
+  const u = await requireUser();
+  if ("error" in u) return u;
   try {
     await getDB()
-      .prepare("update mcp_tokens set revoked_at = ?1 where id = ?2 and chart_id = ?3 and user_id = ?4 and revoked_at is null")
-      .bind(nowIso(), tokenId, chartId, owner.userId)
+      .prepare("update mcp_tokens set revoked_at = ?1 where id = ?2 and user_id = ?3 and revoked_at is null")
+      .bind(nowIso(), tokenId, u.userId)
       .run();
     return { ok: true };
   } catch (e) {
@@ -155,14 +164,14 @@ export async function revokeMcpToken(chartId: string, tokenId: string): Promise<
   }
 }
 
-/** Thu hồi mọi token OAuth của client đó cho lá số này. */
-export async function revokeMcpClient(chartId: string, clientId: string): Promise<{ ok: true } | { error: string }> {
-  const owner = await requireOwner(chartId);
-  if ("error" in owner) return owner;
+/** Ngắt một ứng dụng OAuth: thu hồi mọi token của nó cho tài khoản. */
+export async function revokeMcpClient(clientId: string): Promise<{ ok: true } | { error: string }> {
+  const u = await requireUser();
+  if ("error" in u) return u;
   try {
     await getDB()
-      .prepare("update oauth_tokens set revoked_at = ?1 where client_id = ?2 and chart_id = ?3 and user_id = ?4 and revoked_at is null")
-      .bind(nowIso(), clientId, chartId, owner.userId)
+      .prepare("update oauth_tokens set revoked_at = ?1 where client_id = ?2 and user_id = ?3 and revoked_at is null")
+      .bind(nowIso(), clientId, u.userId)
       .run();
     return { ok: true };
   } catch (e) {

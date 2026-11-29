@@ -7,14 +7,13 @@ export const dynamic = "force-dynamic";
 const MAX_BODY = 64 * 1024;
 
 /**
- * MCP Streamable HTTP, chỉ đọc, từng lá số: POST /mcp/chart/<id>.
+ * MCP Streamable HTTP cấp tài khoản: POST /mcp với Bearer token (thủ công hoặc OAuth).
  * Stateless — không cấp Mcp-Session-Id; GET (SSE) / DELETE trả 405 theo spec.
  */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
-  const access = await resolveAccess(req.headers.get("authorization"), params.id, originOf(req));
+export async function POST(req: Request) {
+  const access = await resolveAccess(req.headers.get("authorization"), originOf(req));
   if (!access.ok) {
-    if (access.status === 404) return json({ error: "Không tìm thấy" }, 404);
-    return json({ error: "Cần đăng nhập (Bearer token)" }, 401, { "WWW-Authenticate": access.wwwAuthenticate ?? "Bearer" });
+    return json({ error: "invalid_token", error_description: "Cần Bearer token hợp lệ" }, 401, { "WWW-Authenticate": access.wwwAuthenticate });
   }
 
   const raw = await req.text();
@@ -26,7 +25,7 @@ export async function POST(req: Request, { params }: { params: { id: string } })
     return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
   }
 
-  const ctx = { chart: access.chart, principal: access.principal };
+  const ctx = { principal: access.principal };
   const messages = Array.isArray(body) ? body : [body];
   if (messages.length === 0 || messages.length > 20) return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } }, 400);
 

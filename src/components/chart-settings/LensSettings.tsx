@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { useSettings } from "@/lib/settings-context";
 import { useKnowledge } from "@/lib/knowledge-context";
 import { Markdown } from "../Markdown";
-import { FRAMES, FRAME_NAME, LAYERS, LAYER_NAME } from "./lens-labels";
+import { FRAMES, FRAME_NAME, LAYERS, LAYER_NAME } from "../nav/lens-labels";
 
 export const clamp2: CSSProperties = {
   display: "-webkit-box",
@@ -35,7 +35,8 @@ function Radio({ checked }: { checked: boolean }) {
   );
 }
 
-export function LensTab() {
+/** isOwner: chủ lá số → cách luận lưu vào tài khoản (mọi thiết bị); người xem → chỉ trên máy này. */
+export function LensSettings({ isOwner }: { isOwner: boolean }) {
   const { frame, layer, setFrame, setLayer } = useSettings();
   const { index } = useKnowledge();
   const comboRow = index?.layerFrameByCombo.get(`${frame}|${layer}`);
@@ -113,7 +114,10 @@ export function LensTab() {
           {comboRow?.vi_label ?? `${LAYER_NAME[layer]} · ${FRAME_NAME[frame]}`}
         </span>
         <span style={{ ...clamp2, fontSize: 12, lineHeight: 1.45, color: "var(--ink-soft)" }}>
-          Mọi luận giải mới sẽ luận theo {LAYER_NAME[layer].toLowerCase()} · {FRAME_NAME[frame].toLowerCase()}.
+          Mọi luận giải mới của lá số này sẽ luận theo {LAYER_NAME[layer].toLowerCase()} · {FRAME_NAME[frame].toLowerCase()}.
+        </span>
+        <span style={{ fontSize: 12, color: "var(--ink-faint)" }}>
+          {isOwner ? "Đã lưu cho lá số này, đồng bộ trên mọi thiết bị bạn đăng nhập." : "Chỉ lưu trên máy này, không ảnh hưởng chủ lá số."}
         </span>
       </section>
     </div>

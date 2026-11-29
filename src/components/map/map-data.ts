@@ -45,6 +45,8 @@ export interface CellModel {
   stem: string;
   natalName: string;
   periodName: string;
+  /** Cung an Thân (bản mệnh). */
+  isBody: boolean;
   mien: Mien | null;
   major: StarLine[];
   minor: StarLine[];
@@ -100,6 +102,7 @@ export function buildCells(
       stem: String(palace.heavenlyStem),
       natalName: palace.name,
       periodName: period.palaceNamesByBranchIndex[idx] || palace.name,
+      isBody: !!palace.isBodyPalace || branch === astrolabe.earthlyBranchOfBodyPalace,
       mien: mienOf(palace.name),
       major: palace.majorStars.map(toLine),
       minor: palace.minorStars.map(toLine),
