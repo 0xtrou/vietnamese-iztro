@@ -56,8 +56,9 @@ export default function PrivacyPage() {
                 <strong>Resend</strong>: gửi thư đăng nhập (chỉ địa chỉ thư điện tử). <strong>Google</strong>: nếu bạn đăng nhập bằng Google.
               </li>
               <li>
-                <strong>Agent bên ngoài (MCP)</strong>: lá số công khai có thể được agent đọc qua địa chỉ MCP mà không cần token;
-                lá số riêng tư chỉ đọc được bằng token hoặc quyền OAuth chủ lá số cấp. Chỉ đọc, không sửa. Nhật ký quan sát không bao giờ được chia sẻ.
+                <strong>Agent bên ngoài (MCP)</strong>: chỉ ứng dụng bạn đồng ý (OAuth) hoặc token bạn tạo mới truy cập được lá số trong tài khoản,
+                trừ những lá số bạn ẩn khỏi agent. Quyền mặc định là đọc; quyền tạo, sửa chỉ có khi bạn cho phép, mọi thay đổi được ghi lịch sử và khôi phục được.
+                Agent không xoá được lá số, không đổi chế độ công khai. Nhật ký quan sát không bao giờ được chia sẻ.
               </li>
             </ul>
             <p style={{ marginTop: 12 }}>

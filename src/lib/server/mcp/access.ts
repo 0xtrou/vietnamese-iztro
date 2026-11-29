@@ -1,51 +1,112 @@
 /**
- * Quyền truy cập MCP theo từng lá số.
+ * Quyền truy cập MCP cấp TÀI KHOẢN: một endpoint /mcp, Bearer token (thủ công hoặc OAuth) xác định user + scope.
  *
- *  - Lá số không tồn tại / MCP bị tắt (mcp_settings.enabled = 0) → 404 (không lộ lá số có tồn tại hay không).
- *  - Có header Authorization: Bearer → phải hợp lệ (token thủ công `tv_ro_…` hoặc access token OAuth), đúng lá số
- *    và đúng chủ lá số; sai → 401 (không âm thầm hạ xuống quyền public).
- *  - Không có Bearer: lá số public đọc tự do (không có saved readings); riêng tư → 401 kèm WWW-Authenticate.
+ *  - Thiếu / sai / hết hạn / đã thu hồi Bearer → 401 kèm WWW-Authenticate trỏ resource metadata (để client chạy OAuth).
+ *  - Agent chỉ thấy lá số của chính user VÀ chưa bị chủ ẩn (mcp_settings.enabled = 0). Lá số ẩn / của người khác
+ *    đều trả "không tìm thấy" (không lộ lá số có tồn tại hay không).
  */
 
 import { getDB, nowIso } from "@/lib/db/d1";
 import type { ChartRow } from "@/lib/actions/chart";
 import type { BirthInput } from "@/lib/iztro-service";
 import { sha256Hex, TOKEN_PREFIX } from "./crypto";
+import { ALL_SCOPES, mcpResource } from "./oauth";
 
-export type Principal =
-  | { kind: "public"; isOwner: false }
-  | { kind: "token" | "oauth"; isOwner: true; userId: string };
+export interface Principal {
+  kind: "token" | "oauth";
+  userId: string;
+  scopes: string[];
+  /** Tên hiển thị trong lịch sử thay đổi: tên token hoặc tên ứng dụng OAuth. */
+  actorName: string;
+}
 
 export type AccessResult =
-  | { ok: true; chart: ChartRow; principal: Principal }
-  | { ok: false; status: 401 | 404; wwwAuthenticate?: string };
+  | { ok: true; principal: Principal }
+  | { ok: false; status: 401; wwwAuthenticate: string };
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-interface ChartRawRow {
-  id: string;
-  user_id: string;
-  name: string;
-  input: string;
-  is_public: number;
-  created_at: string;
-  updated_at: string;
-  mcp_enabled: number;
+export function resourceMetadataUrl(origin: string): string {
+  return `${origin}/.well-known/oauth-protected-resource/mcp`;
 }
 
-/** Đọc lá số thẳng từ D1 (không dùng session) + cờ MCP. */
-export async function loadChartRaw(id: string): Promise<{ chart: ChartRow; mcpEnabled: boolean } | null> {
-  if (!UUID_RE.test(id)) return null;
-  const row = await getDB()
-    .prepare(
-      `select c.id, c.user_id, c.name, c.input, c.is_public, c.created_at, c.updated_at,
-              coalesce(s.enabled, 1) as mcp_enabled
-         from charts c left join mcp_settings s on s.chart_id = c.id
-        where c.id = ?1`,
-    )
-    .bind(id)
-    .first<ChartRawRow>();
-  if (!row) return null;
+export function wwwAuthenticate(origin: string, error?: "invalid_token"): string {
+  return `Bearer${error ? ` error="${error}",` : ""} resource_metadata="${resourceMetadataUrl(origin)}", scope="${ALL_SCOPES.join(" ")}"`;
+}
+
+/** Chỉ cập nhật last_used_at nếu đã quá 1 phút — tránh ghi D1 ở mỗi request. */
+const TOUCH_AFTER_MS = 60_000;
+function stale(lastUsedAt: string | null): boolean {
+  return !lastUsedAt || Date.now() - Date.parse(lastUsedAt) > TOUCH_AFTER_MS;
+}
+
+export async function verifyBearer(token: string, origin?: string): Promise<Principal | null> {
+  if (token.length > 200) return null;
+  const hash = await sha256Hex(token);
+  const db = getDB();
+  const now = nowIso();
+
+  if (token.startsWith(TOKEN_PREFIX.manual) || token.startsWith(TOKEN_PREFIX.manualWrite)) {
+    const row = await db
+      .prepare("select id, user_id, name, scope, last_used_at from mcp_tokens where token_hash = ?1 and revoked_at is null")
+      .bind(hash)
+      .first<{ id: string; user_id: string; name: string; scope: string; last_used_at: string | null }>();
+    if (!row) return null;
+    if (stale(row.last_used_at)) {
+      await db.prepare("update mcp_tokens set last_used_at = ?1 where id = ?2").bind(now, row.id).run();
+    }
+    return { kind: "token", userId: row.user_id, scopes: row.scope.split(" "), actorName: row.name };
+  }
+
+  if (token.startsWith(TOKEN_PREFIX.access)) {
+    const row = await db
+      .prepare(
+        `select t.id, t.user_id, t.scope, t.resource, t.last_used_at, c.client_name
+           from oauth_tokens t join oauth_clients c on c.client_id = t.client_id
+          where t.access_hash = ?1 and t.revoked_at is null and t.access_expires_at > ?2`,
+      )
+      .bind(hash, now)
+      .first<{ id: string; user_id: string; scope: string; resource: string | null; last_used_at: string | null; client_name: string }>();
+    if (!row) return null;
+    // Token cấp cho resource khác (audience) → không nhận.
+    if (origin && row.resource && !row.resource.startsWith(origin)) return null;
+    if (stale(row.last_used_at)) {
+      await db.prepare("update oauth_tokens set last_used_at = ?1 where id = ?2").bind(now, row.id).run();
+    }
+    return { kind: "oauth", userId: row.user_id, scopes: row.scope.split(" "), actorName: row.client_name };
+  }
+  return null;
+}
+
+export function parseBearer(authorization: string | null): string | null {
+  if (!authorization) return null;
+  const m = /^Bearer\s+(\S+)$/i.exec(authorization.trim());
+  return m ? m[1] : null;
+}
+
+export async function resolveAccess(authorization: string | null, origin: string): Promise<AccessResult> {
+  const token = parseBearer(authorization);
+  if (!token) return { ok: false, status: 401, wwwAuthenticate: wwwAuthenticate(origin) };
+  const who = await verifyBearer(token, origin);
+  if (!who) return { ok: false, status: 401, wwwAuthenticate: wwwAuthenticate(origin, "invalid_token") };
+  return { ok: true, principal: who };
+}
+
+export { mcpResource };
+
+// ---------------------------------------------------------------- lá số mà agent thấy
+
+interface ChartRawRow {
+  id: string; user_id: string; name: string; input: string; is_public: number; created_at: string; updated_at: string;
+  version: number | null;
+}
+
+export interface AgentChart {
+  chart: ChartRow;
+  version: number | null;
+}
+
+function toAgentChart(row: ChartRawRow): AgentChart | null {
   let input: BirthInput;
   try {
     input = JSON.parse(row.input) as BirthInput;
@@ -57,83 +118,33 @@ export async function loadChartRaw(id: string): Promise<{ chart: ChartRow; mcpEn
       id: row.id, user_id: row.user_id, name: row.name, input,
       is_public: !!row.is_public, created_at: row.created_at, updated_at: row.updated_at,
     },
-    mcpEnabled: !!row.mcp_enabled,
+    version: row.version,
   };
 }
 
-export function resourceMetadataUrl(origin: string, chartId: string): string {
-  return `${origin}/.well-known/oauth-protected-resource/mcp/chart/${chartId}`;
+const VISIBLE_SQL = `select c.id, c.user_id, c.name, c.input, c.is_public, c.created_at, c.updated_at,
+        (select max(v.version) from chart_versions v where v.chart_id = c.id) as version
+   from charts c left join mcp_settings s on s.chart_id = c.id
+  where c.user_id = ?1 and coalesce(s.enabled, 1) = 1`;
+
+/** Một lá số của user mà agent được thấy, hoặc null. */
+export async function loadAgentChart(userId: string, chartId: string): Promise<AgentChart | null> {
+  if (typeof chartId !== "string" || !UUID_RE.test(chartId)) return null;
+  const row = await getDB().prepare(`${VISIBLE_SQL} and c.id = ?2`).bind(userId, chartId.toLowerCase()).first<ChartRawRow>();
+  return row ? toAgentChart(row) : null;
 }
 
-export function wwwAuthenticate(origin: string, chartId: string, error?: "invalid_token"): string {
-  return `Bearer${error ? ` error="${error}",` : ""} resource_metadata="${resourceMetadataUrl(origin, chartId)}"`;
+export async function listAgentCharts(userId: string): Promise<AgentChart[]> {
+  const { results } = await getDB().prepare(`${VISIBLE_SQL} order by c.updated_at desc limit 200`).bind(userId).all<ChartRawRow>();
+  return results.map(toAgentChart).filter((c): c is AgentChart => c !== null);
 }
 
-/** Chỉ cập nhật last_used_at nếu đã quá 1 phút — tránh ghi D1 ở mỗi request. */
-const TOUCH_AFTER_MS = 60_000;
-function stale(lastUsedAt: string | null): boolean {
-  return !lastUsedAt || Date.now() - Date.parse(lastUsedAt) > TOUCH_AFTER_MS;
-}
-
-/** Trả userId chủ token nếu token hợp lệ cho đúng lá số này, ngược lại null. */
-export async function verifyBearer(
-  token: string,
-  chartId: string,
-): Promise<{ kind: "token" | "oauth"; userId: string } | null> {
-  if (token.length > 200) return null;
-  const hash = await sha256Hex(token);
-  const db = getDB();
-  const now = nowIso();
-
-  if (token.startsWith(TOKEN_PREFIX.manual)) {
-    const row = await db
-      .prepare("select id, user_id, last_used_at from mcp_tokens where token_hash = ?1 and chart_id = ?2 and revoked_at is null")
-      .bind(hash, chartId)
-      .first<{ id: string; user_id: string; last_used_at: string | null }>();
-    if (!row) return null;
-    if (stale(row.last_used_at)) {
-      await db.prepare("update mcp_tokens set last_used_at = ?1 where id = ?2").bind(now, row.id).run();
-    }
-    return { kind: "token", userId: row.user_id };
-  }
-
-  if (token.startsWith(TOKEN_PREFIX.access)) {
-    const row = await db
-      .prepare(
-        `select id, user_id, last_used_at from oauth_tokens
-          where access_hash = ?1 and chart_id = ?2 and revoked_at is null and access_expires_at > ?3`,
-      )
-      .bind(hash, chartId, now)
-      .first<{ id: string; user_id: string; last_used_at: string | null }>();
-    if (!row) return null;
-    if (stale(row.last_used_at)) {
-      await db.prepare("update oauth_tokens set last_used_at = ?1 where id = ?2").bind(now, row.id).run();
-    }
-    return { kind: "oauth", userId: row.user_id };
-  }
-  return null;
-}
-
-export function parseBearer(authorization: string | null): string | null {
-  if (!authorization) return null;
-  const m = /^Bearer\s+(\S+)$/i.exec(authorization.trim());
-  return m ? m[1] : null;
-}
-
-export async function resolveAccess(authorization: string | null, chartId: string, origin: string): Promise<AccessResult> {
-  const loaded = await loadChartRaw(chartId);
-  if (!loaded || !loaded.mcpEnabled) return { ok: false, status: 404 };
-  const { chart } = loaded;
-
-  if (authorization !== null) {
-    const token = parseBearer(authorization);
-    const who = token ? await verifyBearer(token, chartId) : null;
-    if (!who || who.userId !== chart.user_id) {
-      return { ok: false, status: 401, wwwAuthenticate: wwwAuthenticate(origin, chartId, "invalid_token") };
-    }
-    return { ok: true, chart, principal: { kind: who.kind, isOwner: true, userId: who.userId } };
-  }
-
-  if (chart.is_public) return { ok: true, chart, principal: { kind: "public", isOwner: false } };
-  return { ok: false, status: 401, wwwAuthenticate: wwwAuthenticate(origin, chartId) };
+/** Lá số công khai theo id (cho /chart/<id>/llm.md) — không cần đăng nhập, riêng tư trả null. */
+export async function loadPublicChart(chartId: string): Promise<ChartRow | null> {
+  if (typeof chartId !== "string" || !UUID_RE.test(chartId)) return null;
+  const row = await getDB()
+    .prepare("select c.id, c.user_id, c.name, c.input, c.is_public, c.created_at, c.updated_at, null as version from charts c where c.id = ?1 and c.is_public = 1")
+    .bind(chartId.toLowerCase())
+    .first<ChartRawRow>();
+  return row ? toAgentChart(row)?.chart ?? null : null;
 }

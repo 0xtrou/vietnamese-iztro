@@ -1,13 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { IconList, IconMap, IconScale, IconSliders } from "./icons";
+import { IconInfo, IconList, IconMap, IconPlug, IconScale } from "./icons";
 import type { AppNavTab } from "./AppNav";
-import { useDrawer } from "./drawer-context";
 
 export function MobileTabBar({ chartId, active, isOwner }: { chartId: string; active?: AppNavTab; isOwner?: boolean }) {
-  const { openDrawer } = useDrawer();
-
   // Chừa chỗ cho tab bar cố định ở đáy trang.
   useEffect(() => {
     document.body.classList.add("has-tabbar");
@@ -19,6 +16,12 @@ export function MobileTabBar({ chartId, active, isOwner }: { chartId: string; ac
     { key: "vanhan", href: `/chart/${chartId}/van-han`, label: "Vận hạn", icon: <IconList /> },
     { key: "canxuong", href: `/chart/${chartId}/can-xuong`, label: "Cân xương", icon: <IconScale /> },
   ];
+  if (isOwner) {
+    items.push(
+      { key: "info", href: `/chart/${chartId}/thong-tin`, label: "Thông tin", icon: <IconInfo /> },
+      { key: "connect", href: `/chart/${chartId}/ket-noi`, label: "Kết nối", icon: <IconPlug /> },
+    );
+  }
   const isActive = (k: AppNavTab) => active === k || (k === "map" && active === "palace");
 
   const cell = (on: boolean): React.CSSProperties => ({
@@ -63,10 +66,6 @@ export function MobileTabBar({ chartId, active, isOwner }: { chartId: string; ac
           {it.label}
         </a>
       ))}
-      <button type="button" onClick={() => openDrawer(isOwner ? "chart" : "lens")} style={cell(false)}>
-        <IconSliders size={22} />
-        Cài đặt
-      </button>
     </nav>
   );
 }

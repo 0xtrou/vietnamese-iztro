@@ -203,7 +203,7 @@ describe("chart-export + MCP", () => {
   });
 
   it("tool lookup_knowledge nhận kind trang_sinh qua callTool", async () => {
-    const r = await callTool("lookup_knowledge", { kind: "trang_sinh", name: "Mộ" }, { chart: CHART, principal: { kind: "public" } as never });
+    const r = await callTool("lookup_knowledge", { kind: "trang_sinh", name: "Mộ" }, { principal: { kind: "token", userId: "t", scopes: ["charts:read"], actorName: "test" } as never });
     expect(r.isError).toBeFalsy();
     expect(r.content[0].text).toContain("Sao Tràng Sinh: Mộ");
   });

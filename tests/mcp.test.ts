@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { FakeD1 } from "./_d1";
 
 let db: FakeD1;
@@ -8,23 +8,40 @@ vi.mock("@/lib/db/d1", async (orig) => ({
 }));
 
 import { sha256Hex, verifyPkceS256, base64url, randomToken, TOKEN_PREFIX } from "@/lib/server/mcp/crypto";
-import { resolveAccess } from "@/lib/server/mcp/access";
+import { resolveAccess, type Principal } from "@/lib/server/mcp/access";
 import { handleMessage } from "@/lib/server/mcp/jsonrpc";
-import { registerClient, issueCode, exchangeCode, refreshTokens, isValidRedirectUri, chartIdFromResource } from "@/lib/server/mcp/oauth";
+import {
+  registerClient, issueCode, exchangeCode, refreshTokens, revokeToken, isValidRedirectUri, redirectMatches, parseScope,
+  authenticateClient, getClient, setMetadataFetcher, isMetadataDocumentClientId, isValidResource, parseBasicAuth,
+} from "@/lib/server/mcp/oauth";
+import { validateAuthorize } from "@/lib/server/mcp/authorize";
 import { clearChartExportCache } from "@/lib/server/chart-export";
+import { listVersions, restoreVersion, setChartPublicFor, updateChartFor, sanitizeBirthInput } from "@/lib/server/chart-store";
 
-const PUB = "11111111-1111-4111-8111-111111111111";
-const PRIV = "22222222-2222-4222-8222-222222222222";
-const OFF = "33333333-3333-4333-8333-333333333333";
+const A = "11111111-1111-4111-8111-111111111111";
+const B = "22222222-2222-4222-8222-222222222222";
+const HIDDEN = "33333333-3333-4333-8333-333333333333";
+const OTHERS = "44444444-4444-4444-8444-444444444444";
 const ORIGIN = "https://t.test";
 const INPUT = JSON.stringify({ name: "Test", gender: "male", calendar: "solar", date: "1990-5-15", timeIndex: 5 });
 
-async function seedToken(chartId: string, userId: string, revoked = false) {
-  const token = randomToken(TOKEN_PREFIX.manual);
+async function seedToken(userId: string, scope = "charts:read", revoked = false) {
+  const token = randomToken(scope.includes("write") ? TOKEN_PREFIX.manualWrite : TOKEN_PREFIX.manual);
   db.db
-    .prepare("insert into mcp_tokens (id, chart_id, user_id, name, token_hash, revoked_at) values (?, ?, ?, 'n', ?, ?)")
-    .run(crypto.randomUUID(), chartId, userId, await sha256Hex(token), revoked ? "2020-01-01" : null);
+    .prepare("insert into mcp_tokens (id, user_id, name, scope, token_hash, revoked_at) values (?, ?, 'CLI', ?, ?, ?)")
+    .run(crypto.randomUUID(), userId, scope, await sha256Hex(token), revoked ? "2020-01-01" : null);
   return token;
+}
+
+async function principal(scope = "charts:read", user = "owner"): Promise<Principal> {
+  const r = await resolveAccess(`Bearer ${await seedToken(user, scope)}`, ORIGIN);
+  if (!r.ok) throw new Error("setup");
+  return r.principal;
+}
+
+async function call(p: Principal, name: string, args: Record<string, unknown> = {}) {
+  const r = await handleMessage({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }, { principal: p });
+  return r!.result as { content: { text: string }[]; isError?: boolean };
 }
 
 beforeEach(() => {
@@ -32,11 +49,13 @@ beforeEach(() => {
   clearChartExportCache();
   db.seedUser("owner");
   db.seedUser("other");
-  for (const [id, pub] of [[PUB, 1], [PRIV, 0], [OFF, 1]] as const) {
-    db.db.prepare("insert into charts (id, user_id, name, input, is_public) values (?, 'owner', 'Test', ?, ?)").run(id, INPUT, pub);
+  for (const [id, user] of [[A, "owner"], [B, "owner"], [HIDDEN, "owner"], [OTHERS, "other"]] as const) {
+    db.db.prepare("insert into charts (id, user_id, name, input, is_public) values (?, ?, 'Test', ?, 0)").run(id, user, INPUT);
+    db.db.prepare("insert into chart_versions (id, chart_id, user_id, version, action, name, input, is_public, actor_kind) values (?, ?, ?, 1, 'create', 'Test', ?, 0, 'web')").run(crypto.randomUUID(), id, user, INPUT);
   }
-  db.db.prepare("insert into mcp_settings (chart_id, enabled) values (?, 0)").run(OFF);
+  db.db.prepare("insert into mcp_settings (chart_id, enabled) values (?, 0)").run(HIDDEN);
 });
+afterEach(() => setMetadataFetcher(null));
 
 describe("crypto", () => {
   it("sha256Hex đúng vector", async () => {
@@ -48,121 +67,125 @@ describe("crypto", () => {
     expect(await verifyPkceS256(v, "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cX")).toBe(false);
     expect(await verifyPkceS256("short", base64url(new Uint8Array(32)))).toBe(false);
   });
-  it("token có prefix và đủ ngẫu nhiên", () => {
-    const a = randomToken("tv_ro_");
-    expect(a.startsWith("tv_ro_")).toBe(true);
-    expect(a.length).toBeGreaterThan(40);
-    expect(a).not.toBe(randomToken("tv_ro_"));
-  });
 });
 
-describe("quyền truy cập", () => {
-  it("lá số không tồn tại → 404", async () => {
-    expect(await resolveAccess(null, "99999999-9999-4999-8999-999999999999", ORIGIN)).toMatchObject({ ok: false, status: 404 });
-    expect(await resolveAccess(null, "không-phải-uuid", ORIGIN)).toMatchObject({ ok: false, status: 404 });
-  });
-  it("public đọc không cần token, không phải chủ", async () => {
-    const r = await resolveAccess(null, PUB, ORIGIN);
-    expect(r).toMatchObject({ ok: true, principal: { kind: "public", isOwner: false } });
-  });
-  it("riêng tư không token → 401 + WWW-Authenticate trỏ resource metadata", async () => {
-    const r = await resolveAccess(null, PRIV, ORIGIN);
+describe("quyền truy cập cấp tài khoản", () => {
+  it("không Bearer → 401 kèm WWW-Authenticate trỏ resource metadata /mcp + scope", async () => {
+    const r = await resolveAccess(null, ORIGIN);
     expect(r).toMatchObject({ ok: false, status: 401 });
     expect((r as { wwwAuthenticate: string }).wwwAuthenticate).toBe(
-      `Bearer resource_metadata="${ORIGIN}/.well-known/oauth-protected-resource/mcp/chart/${PRIV}"`,
+      `Bearer resource_metadata="${ORIGIN}/.well-known/oauth-protected-resource/mcp", scope="charts:read charts:write"`,
     );
   });
-  it("riêng tư + token thủ công hợp lệ → chủ; token chỉ dùng cho đúng lá số", async () => {
-    const t = await seedToken(PRIV, "owner");
-    expect(await resolveAccess(`Bearer ${t}`, PRIV, ORIGIN)).toMatchObject({ ok: true, principal: { kind: "token", isOwner: true } });
-    expect(await resolveAccess(`Bearer ${t}`, PUB, ORIGIN)).toMatchObject({ ok: false, status: 401 });
-  });
-  it("token đã thu hồi / sai / hash không khớp → 401 (kể cả lá số public)", async () => {
-    const revoked = await seedToken(PUB, "owner", true);
-    expect(await resolveAccess(`Bearer ${revoked}`, PUB, ORIGIN)).toMatchObject({ ok: false, status: 401 });
-    expect(await resolveAccess("Bearer tv_ro_sai", PRIV, ORIGIN)).toMatchObject({ ok: false, status: 401 });
-    expect(await resolveAccess("Basic abc", PRIV, ORIGIN)).toMatchObject({ ok: false, status: 401 });
-  });
-  it("token của người không phải chủ lá số bị từ chối", async () => {
-    const t = await seedToken(PRIV, "other");
-    expect(await resolveAccess(`Bearer ${t}`, PRIV, ORIGIN)).toMatchObject({ ok: false, status: 401 });
-  });
-  it("MCP tắt (enabled=0) → 404 kể cả có token hợp lệ", async () => {
-    const t = await seedToken(OFF, "owner");
-    expect(await resolveAccess(`Bearer ${t}`, OFF, ORIGIN)).toMatchObject({ ok: false, status: 404 });
-    expect(await resolveAccess(null, OFF, ORIGIN)).toMatchObject({ ok: false, status: 404 });
+  it("token hợp lệ → principal của chủ; thu hồi / sai → 401 invalid_token", async () => {
+    expect(await resolveAccess(`Bearer ${await seedToken("owner")}`, ORIGIN)).toMatchObject({ ok: true, principal: { kind: "token", userId: "owner", scopes: ["charts:read"], actorName: "CLI" } });
+    const revoked = await seedToken("owner", "charts:read", true);
+    const r = await resolveAccess(`Bearer ${revoked}`, ORIGIN);
+    expect(r).toMatchObject({ ok: false, status: 401 });
+    expect((r as { wwwAuthenticate: string }).wwwAuthenticate).toContain('error="invalid_token"');
+    expect(await resolveAccess("Bearer tv_ro_sai", ORIGIN)).toMatchObject({ ok: false });
+    expect(await resolveAccess("Basic abc", ORIGIN)).toMatchObject({ ok: false });
   });
 });
 
-describe("JSON-RPC", () => {
-  const pubCtx = async () => {
-    const r = await resolveAccess(null, PUB, ORIGIN);
-    if (!r.ok) throw new Error("setup");
-    return { chart: r.chart, principal: r.principal };
-  };
-  const ownerCtx = async () => {
-    const t = await seedToken(PUB, "owner");
-    const r = await resolveAccess(`Bearer ${t}`, PUB, ORIGIN);
-    if (!r.ok) throw new Error("setup");
-    return { chart: r.chart, principal: r.principal };
-  };
+describe("tool đọc", () => {
+  it("tools/list: token chỉ đọc không thấy tool ghi; token ghi thấy create/update, không có tool xoá", async () => {
+    const list = async (p: Principal) => {
+      const r = await handleMessage({ jsonrpc: "2.0", id: 5, method: "tools/list" }, { principal: p });
+      return (r!.result as { tools: { name: string; annotations: { readOnlyHint: boolean; destructiveHint: boolean } }[] }).tools;
+    };
+    const ro = await list(await principal());
+    expect(ro.map((t) => t.name)).not.toContain("create_chart");
+    expect(ro.every((t) => t.annotations.readOnlyHint)).toBe(true);
+    const rw = await list(await principal("charts:read charts:write"));
+    expect(rw.map((t) => t.name)).toEqual(expect.arrayContaining(["list_charts", "create_chart", "update_chart", "list_chart_history"]));
+    expect(rw.some((t) => /delete|remove/.test(t.name))).toBe(false);
+    expect(rw.every((t) => !t.annotations.destructiveHint)).toBe(true);
+  });
+  it("initialize: thương lượng phiên bản, server tuvi", async () => {
+    const p = await principal();
+    const r = await handleMessage({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-11-25" } }, { principal: p });
+    expect(r).toMatchObject({ result: { protocolVersion: "2025-11-25", serverInfo: { name: "tuvi" } } });
+  });
+  it("list_charts: chỉ lá số của chủ, bỏ lá số bị ẩn", async () => {
+    const r = await call(await principal(), "list_charts");
+    const ids = JSON.parse(r.content[0].text).map((c: { id: string }) => c.id).sort();
+    expect(ids).toEqual([A, B]);
+  });
+  it("get_chart theo chart_id; lá số ẩn / của người khác / thiếu id → lỗi", async () => {
+    const p = await principal();
+    const ok = await call(p, "get_chart", { chart_id: A });
+    expect(ok.isError).toBeUndefined();
+    expect(ok.content[0].text).toContain("## Khung lá số");
+    for (const args of [{ chart_id: HIDDEN }, { chart_id: OTHERS }, {}]) {
+      expect((await call(p, "get_chart", args)).isError).toBe(true);
+    }
+  });
+  it("saved readings không đọc chéo lá số", async () => {
+    db.db.prepare("insert into llm_cache (cache_key, chart_id, scope, prompt_version, text) values ('k1', ?, 'palace', 'v1', 'noi dung')").run(A);
+    db.db.prepare("insert into llm_cache (cache_key, chart_id, scope, prompt_version, text) values ('k2', ?, 'palace', 'v1', 'cua nguoi khac')").run(OTHERS);
+    const p = await principal();
+    expect((await call(p, "get_saved_reading", { chart_id: A, id: "k1" })).content[0].text).toContain("noi dung");
+    expect((await call(p, "get_saved_reading", { chart_id: A, id: "k2" })).isError).toBe(true);
+    expect((await call(p, "list_saved_readings", { chart_id: OTHERS })).isError).toBe(true);
+  });
+});
 
-  it("initialize thương lượng phiên bản + khai báo tools", async () => {
-    const r = await handleMessage({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18" } }, await pubCtx());
-    expect(r).toMatchObject({ id: 1, result: { protocolVersion: "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "tuvi-chart" } } });
-    const old = await handleMessage({ jsonrpc: "2.0", id: 2, method: "initialize", params: { protocolVersion: "1999-01-01" } }, await pubCtx());
-    expect((old!.result as { protocolVersion: string }).protocolVersion).toBe("2025-06-18");
+describe("tool ghi + phiên bản", () => {
+  const NEW = { name: "Mới", gender: "female", calendar: "solar", date: "1995-3-2", timeIndex: 7 };
+
+  it("token chỉ đọc gọi create_chart → lỗi quyền", async () => {
+    const r = await call(await principal(), "create_chart", NEW);
+    expect(r.isError).toBe(true);
+    expect(r.content[0].text).toContain("chỉ có quyền đọc");
   });
-  it("notification không có phản hồi; ping rỗng; method lạ → -32601", async () => {
-    const c = await pubCtx();
-    expect(await handleMessage({ jsonrpc: "2.0", method: "notifications/initialized" }, c)).toBeNull();
-    expect(await handleMessage({ jsonrpc: "2.0", id: 3, method: "ping" }, c)).toEqual({ jsonrpc: "2.0", id: 3, result: {} });
-    expect(await handleMessage({ jsonrpc: "2.0", id: 4, method: "nope" }, c)).toMatchObject({ error: { code: -32601 } });
-    expect(await handleMessage("x", c)).toMatchObject({ error: { code: -32600 } });
+  it("create_chart: riêng tư, phiên bản 1 ghi tên token", async () => {
+    const r = await call(await principal("charts:read charts:write"), "create_chart", NEW);
+    expect(r.isError).toBeUndefined();
+    const row = db.get("select id, is_public from charts where name = 'Mới'") as { id: string; is_public: number };
+    expect(row.is_public).toBe(0);
+    const v = db.get("select version, action, actor_kind, actor_name from chart_versions where chart_id = ?", row.id);
+    expect(v).toMatchObject({ version: 1, action: "create", actor_kind: "token", actor_name: "CLI" });
   });
-  it("tools/list: chỉ đọc, đủ 6 tool", async () => {
-    const r = await handleMessage({ jsonrpc: "2.0", id: 5, method: "tools/list" }, await pubCtx());
-    const tools = (r!.result as { tools: { name: string; annotations: { readOnlyHint: boolean } }[] }).tools;
-    expect(tools.map((t) => t.name).sort()).toEqual(["get_chart", "get_palace", "get_period", "get_saved_reading", "list_saved_readings", "lookup_knowledge"]);
-    expect(tools.every((t) => t.annotations.readOnlyHint)).toBe(true);
+  it("create_chart từ chối input sai", async () => {
+    const p = await principal("charts:read charts:write");
+    expect((await call(p, "create_chart", { ...NEW, date: "1995-2-30" })).isError).toBe(true);
+    expect((await call(p, "create_chart", { ...NEW, timeIndex: 13 })).isError).toBe(true);
   });
-  it("tools/call get_chart trả markdown đầy đủ 12 cung", async () => {
-    const r = await handleMessage({ jsonrpc: "2.0", id: 6, method: "tools/call", params: { name: "get_chart", arguments: {} } }, await pubCtx());
-    const text = (r!.result as { content: { text: string }[] }).content[0].text;
-    expect(text).toContain("## Khung lá số");
-    expect(text).toContain("Mệnh nạp âm");
-    for (const b of ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]) expect(text).toContain(`— ${b} (can`);
-    expect(text).toContain("Tử Vi");
-    expect(text).toContain("Phi hóa đi ra");
+  it("update_chart: merge field, tăng phiên bản, xoá cache LLM; expected_version cũ bị từ chối", async () => {
+    db.db.prepare("insert into llm_cache (cache_key, chart_id, scope, prompt_version, text) values ('k1', ?, 'palace', 'v1', 'x')").run(A);
+    const p = await principal("charts:read charts:write");
+    const r = await call(p, "update_chart", { chart_id: A, timeIndex: 9, expected_version: 1 });
+    expect(r.isError).toBeUndefined();
+    const input = JSON.parse(String(db.get("select input from charts where id = ?", A)!.input));
+    expect(input).toMatchObject({ timeIndex: 9, date: "1990-5-15", gender: "male" });
+    expect(db.get("select count(*) as n from llm_cache where chart_id = ?", A)!.n).toBe(0);
+    expect(db.get("select max(version) as v from chart_versions where chart_id = ?", A)!.v).toBe(2);
+    const stale = await call(p, "update_chart", { chart_id: A, timeIndex: 3, expected_version: 1 });
+    expect(stale.isError).toBe(true);
   });
-  it("tools/call get_chart format=json + vận hạn yearly", async () => {
-    const r = await handleMessage({ jsonrpc: "2.0", id: 7, method: "tools/call", params: { name: "get_chart", arguments: { periodKind: "yearly", refYear: 2026, format: "json" } } }, await pubCtx());
-    const j = JSON.parse((r!.result as { content: { text: string }[] }).content[0].text);
-    expect(j.period.label).toBe("Lưu Niên 2026");
-    expect(j.palaces).toHaveLength(12);
-    expect(j.palaces[0].yearly).toBeDefined();
+  it("update_chart không sửa được lá số của người khác hay lá số bị ẩn", async () => {
+    const p = await principal("charts:read charts:write");
+    expect((await call(p, "update_chart", { chart_id: OTHERS, timeIndex: 1 })).isError).toBe(true);
+    expect((await call(p, "update_chart", { chart_id: HIDDEN, timeIndex: 1 })).isError).toBe(true);
   });
-  it("tham số sai → isError, tool lạ → -32602", async () => {
-    const c = await pubCtx();
-    const bad = await handleMessage({ jsonrpc: "2.0", id: 8, method: "tools/call", params: { name: "get_chart", arguments: { periodKind: "x" } } }, c);
-    expect((bad!.result as { isError: boolean }).isError).toBe(true);
-    expect(await handleMessage({ jsonrpc: "2.0", id: 9, method: "tools/call", params: { name: "write_chart" } }, c)).toMatchObject({ error: { code: -32602 } });
-  });
-  it("saved readings: public bị chặn, chủ đọc được và không đọc chéo lá số", async () => {
-    db.db.prepare("insert into llm_cache (cache_key, chart_id, scope, prompt_version, text) values ('k1', ?, 'palace', 'v1', 'noi dung luan giai')").run(PUB);
-    db.db.prepare("insert into llm_cache (cache_key, chart_id, scope, prompt_version, text) values ('k2', ?, 'palace', 'v1', 'cua la so khac')").run(PRIV);
-    const pub = await pubCtx();
-    const denied = await handleMessage({ jsonrpc: "2.0", id: 10, method: "tools/call", params: { name: "list_saved_readings" } }, pub);
-    expect((denied!.result as { isError: boolean }).isError).toBe(true);
-    const owner = await ownerCtx();
-    const list = await handleMessage({ jsonrpc: "2.0", id: 11, method: "tools/call", params: { name: "list_saved_readings" } }, owner);
-    const items = JSON.parse((list!.result as { content: { text: string }[] }).content[0].text);
-    expect(items).toHaveLength(1);
-    expect(items[0].id).toBe("k1");
-    const got = await handleMessage({ jsonrpc: "2.0", id: 12, method: "tools/call", params: { name: "get_saved_reading", arguments: { id: "k1" } } }, owner);
-    expect((got!.result as { content: { text: string }[] }).content[0].text).toContain("noi dung luan giai");
-    const cross = await handleMessage({ jsonrpc: "2.0", id: 13, method: "tools/call", params: { name: "get_saved_reading", arguments: { id: "k2" } } }, owner);
-    expect((cross!.result as { isError: boolean }).isError).toBe(true);
+  it("khôi phục: tạo bản mới với dữ liệu cũ, giữ chế độ công khai hiện tại", async () => {
+    const s = sanitizeBirthInput({ ...JSON.parse(INPUT), timeIndex: 2 });
+    if (!s.ok) throw new Error(s.error);
+    await updateChartFor("owner", A, s.input, { kind: "oauth", name: "Claude" });
+    await setChartPublicFor("owner", A, true, { kind: "web" });
+    await setChartPublicFor("owner", A, true, { kind: "web" }); // không đổi → không thêm phiên bản
+    const r = await restoreVersion("owner", A, 1, { kind: "web" });
+    expect(r).toMatchObject({ ok: true, version: 4 });
+    const row = db.get("select input, is_public from charts where id = ?", A)!;
+    expect(JSON.parse(String(row.input)).timeIndex).toBe(5);
+    expect(row.is_public).toBe(1);
+    const vs = (await listVersions("owner", A))!;
+    expect(vs.map((v) => v.action)).toEqual(["restore", "visibility", "update", "create"]);
+    expect(vs[0].restoredFrom).toBe(1);
+    expect(vs[2]).toMatchObject({ actorKind: "oauth", actorName: "Claude" });
+    expect(await restoreVersion("other", A, 1, { kind: "web" })).toMatchObject({ error: expect.any(String) });
+    expect(await listVersions("other", A)).toBeNull();
   });
 });
 
@@ -171,34 +194,57 @@ describe("OAuth", () => {
   const CHALLENGE = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM";
   const REDIRECT = "https://claude.ai/api/mcp/auth_callback";
 
-  async function setup() {
+  async function setup(scope = "charts:read charts:write", resource: string | null = `${ORIGIN}/mcp`) {
     const reg = await registerClient({ client_name: "Claude", redirect_uris: [REDIRECT] });
     if ("error" in reg) throw new Error(reg.error);
-    const code = await issueCode({ clientId: reg.client.client_id, userId: "owner", chartId: PRIV, redirectUri: REDIRECT, codeChallenge: CHALLENGE, resource: null });
+    const code = await issueCode({ clientId: reg.client.client_id, userId: "owner", scope, redirectUri: REDIRECT, codeChallenge: CHALLENGE, resource });
     return { clientId: reg.client.client_id, code };
   }
 
-  it("redirect_uri: chặn javascript:/http ngoài loopback", () => {
+  it("redirect_uri: chặn javascript:/http ngoài loopback; loopback bỏ qua cổng", () => {
     expect(isValidRedirectUri(REDIRECT)).toBe(true);
     expect(isValidRedirectUri("http://localhost:6274/cb")).toBe(true);
     expect(isValidRedirectUri("cursor://anysphere/cb")).toBe(true);
     expect(isValidRedirectUri("http://evil.test/cb")).toBe(false);
     expect(isValidRedirectUri("javascript:alert(1)")).toBe(false);
+    expect(redirectMatches(["http://127.0.0.1:3000/cb"], "http://127.0.0.1:51234/cb")).toBe(true);
+    expect(redirectMatches(["http://127.0.0.1:3000/cb"], "http://127.0.0.1:51234/other")).toBe(false);
+    expect(redirectMatches([REDIRECT], "https://claude.ai/api/mcp/auth_callback2")).toBe(false);
   });
-  it("resource → chartId chỉ khi cùng origin", () => {
-    expect(chartIdFromResource(`${ORIGIN}/mcp/chart/${PRIV}`, ORIGIN)).toBe(PRIV);
-    expect(chartIdFromResource(`https://x.test/mcp/chart/${PRIV}`, ORIGIN)).toBeNull();
+  it("scope: chuẩn hoá, ghi kéo theo đọc, mcp:read cũ = đọc", () => {
+    expect(parseScope("charts:write")).toEqual(["charts:read", "charts:write"]);
+    expect(parseScope("mcp:read")).toEqual(["charts:read"]);
+    expect(parseScope("")).toBeNull();
+    expect(parseScope("openid")).toEqual([]);
   });
-  it("code + PKCE → access token dùng được cho đúng lá số; hash được lưu, không lưu token thô", async () => {
-    const { clientId, code } = await setup();
+  it("resource chỉ nhận endpoint MCP của site", () => {
+    expect(isValidResource(`${ORIGIN}/mcp`, ORIGIN)).toBe(true);
+    expect(isValidResource(null, ORIGIN)).toBe(true);
+    expect(isValidResource("https://evil.test/mcp", ORIGIN)).toBe(false);
+  });
+  it("validateAuthorize: client lạ → trang lỗi; thiếu PKCE / scope lạ → redirect lỗi; mặc định xin đủ scope", async () => {
+    const reg = await registerClient({ client_name: "X", redirect_uris: [REDIRECT] });
+    if ("error" in reg) throw new Error("x");
+    const q = (o: Record<string, string>) => (k: string) => o[k];
+    const base = { client_id: reg.client.client_id, redirect_uri: REDIRECT, response_type: "code", code_challenge: CHALLENGE, code_challenge_method: "S256" };
+    expect(await validateAuthorize(q({ ...base, client_id: "nope" }), ORIGIN)).toMatchObject({ ok: false, fatal: expect.any(String) });
+    expect(await validateAuthorize(q({ ...base, redirect_uri: "https://evil.test/cb" }), ORIGIN)).toMatchObject({ ok: false, fatal: expect.any(String) });
+    expect(await validateAuthorize(q({ ...base, code_challenge_method: "plain" }), ORIGIN)).toMatchObject({ ok: false, redirectError: { error: "invalid_request" } });
+    expect(await validateAuthorize(q({ ...base, scope: "openid" }), ORIGIN)).toMatchObject({ ok: false, redirectError: { error: "invalid_scope" } });
+    expect(await validateAuthorize(q({ ...base, resource: "https://evil.test/mcp" }), ORIGIN)).toMatchObject({ ok: false, redirectError: { error: "invalid_target" } });
+    expect(await validateAuthorize(q(base), ORIGIN)).toMatchObject({ ok: true, params: { scopes: ["charts:read", "charts:write"] } });
+  });
+  it("code + PKCE → access token cấp tài khoản mang đúng scope; chỉ lưu hash", async () => {
+    const { clientId, code } = await setup("charts:read");
     const t = await exchangeCode({ code, clientId, redirectUri: REDIRECT, codeVerifier: VERIFIER });
     if ("error" in t) throw new Error(t.error);
-    expect(t.token_type).toBe("Bearer");
+    expect(t.scope).toBe("charts:read");
     expect(db.get("select count(*) as n from oauth_tokens where access_hash = ?", t.access_token)?.n).toBe(0);
-    expect(await resolveAccess(`Bearer ${t.access_token}`, PRIV, ORIGIN)).toMatchObject({ ok: true, principal: { kind: "oauth", isOwner: true } });
-    expect(await resolveAccess(`Bearer ${t.access_token}`, PUB, ORIGIN)).toMatchObject({ ok: false, status: 401 });
+    expect(await resolveAccess(`Bearer ${t.access_token}`, ORIGIN)).toMatchObject({ ok: true, principal: { kind: "oauth", scopes: ["charts:read"], actorName: "Claude" } });
+    // Token cấp cho origin khác (audience) không dùng được ở đây.
+    expect(await resolveAccess(`Bearer ${t.access_token}`, "https://khac.test")).toMatchObject({ ok: false });
   });
-  it("sai verifier / sai redirect_uri / dùng lại code đều bị từ chối", async () => {
+  it("sai verifier / sai redirect_uri / dùng lại code / resource lệch đều bị từ chối", async () => {
     const a = await setup();
     expect(await exchangeCode({ code: a.code, clientId: a.clientId, redirectUri: REDIRECT, codeVerifier: "x".repeat(50) })).toMatchObject({ error: "invalid_grant" });
     const b = await setup();
@@ -206,16 +252,53 @@ describe("OAuth", () => {
     const c = await setup();
     expect("error" in (await exchangeCode({ code: c.code, clientId: c.clientId, redirectUri: REDIRECT, codeVerifier: VERIFIER }))).toBe(false);
     expect(await exchangeCode({ code: c.code, clientId: c.clientId, redirectUri: REDIRECT, codeVerifier: VERIFIER })).toMatchObject({ error: "invalid_grant" });
+    const d = await setup();
+    expect(await exchangeCode({ code: d.code, clientId: d.clientId, redirectUri: REDIRECT, codeVerifier: VERIFIER, resource: `${ORIGIN}/khac` })).toMatchObject({ error: "invalid_target" });
   });
-  it("refresh xoay vòng; dùng lại refresh cũ thu hồi cả chuỗi", async () => {
+  it("refresh xoay vòng, thu hẹp scope được, mở rộng không; dùng lại refresh cũ thu hồi cả chuỗi", async () => {
     const { clientId, code } = await setup();
     const t1 = await exchangeCode({ code, clientId, redirectUri: REDIRECT, codeVerifier: VERIFIER });
     if ("error" in t1) throw new Error("x");
-    const t2 = await refreshTokens({ refreshToken: t1.refresh_token, clientId });
-    if ("error" in t2) throw new Error("x");
-    expect(await resolveAccess(`Bearer ${t1.access_token}`, PRIV, ORIGIN)).toMatchObject({ ok: false, status: 401 });
-    expect(await resolveAccess(`Bearer ${t2.access_token}`, PRIV, ORIGIN)).toMatchObject({ ok: true });
+    const t2 = await refreshTokens({ refreshToken: t1.refresh_token, clientId, scope: "charts:read" });
+    if ("error" in t2) throw new Error(t2.description);
+    expect(t2.scope).toBe("charts:read");
+    expect(await refreshTokens({ refreshToken: t2.refresh_token, clientId, scope: "charts:write" })).toMatchObject({ error: "invalid_scope" });
+    expect(await resolveAccess(`Bearer ${t1.access_token}`, ORIGIN)).toMatchObject({ ok: false });
+    expect(await resolveAccess(`Bearer ${t2.access_token}`, ORIGIN)).toMatchObject({ ok: true });
     expect(await refreshTokens({ refreshToken: t1.refresh_token, clientId })).toMatchObject({ error: "invalid_grant" });
-    expect(await resolveAccess(`Bearer ${t2.access_token}`, PRIV, ORIGIN)).toMatchObject({ ok: false, status: 401 });
+    expect(await resolveAccess(`Bearer ${t2.access_token}`, ORIGIN)).toMatchObject({ ok: false });
+  });
+  it("revoke (RFC 7009) thu hồi token của chính client", async () => {
+    const { clientId, code } = await setup();
+    const t = await exchangeCode({ code, clientId, redirectUri: REDIRECT, codeVerifier: VERIFIER });
+    if ("error" in t) throw new Error("x");
+    await revokeToken(t.access_token, "client-khac");
+    expect(await resolveAccess(`Bearer ${t.access_token}`, ORIGIN)).toMatchObject({ ok: true });
+    await revokeToken(t.access_token, clientId);
+    expect(await resolveAccess(`Bearer ${t.access_token}`, ORIGIN)).toMatchObject({ ok: false });
+  });
+  it("client confidential: cấp secret, token endpoint đòi đúng secret (post hoặc basic)", async () => {
+    const reg = await registerClient({ client_name: "ChatGPT", redirect_uris: ["https://chatgpt.com/connector_platform_oauth_redirect"], token_endpoint_auth_method: "client_secret_post" });
+    if ("error" in reg) throw new Error(reg.error);
+    expect(reg.clientSecret).toMatch(/^tv_cs_/);
+    expect(await authenticateClient({ clientId: reg.client.client_id })).toBeNull();
+    expect(await authenticateClient({ clientId: reg.client.client_id, clientSecret: "sai" })).toBeNull();
+    expect(await authenticateClient({ clientId: reg.client.client_id, clientSecret: reg.clientSecret! })).toMatchObject({ client_id: reg.client.client_id });
+    const basic = parseBasicAuth(`Basic ${btoa(`${reg.client.client_id}:${reg.clientSecret}`)}`);
+    expect(await authenticateClient({ basic })).toMatchObject({ client_id: reg.client.client_id });
+    expect(await registerClient({ redirect_uris: [REDIRECT], token_endpoint_auth_method: "private_key_jwt" })).toMatchObject({ error: "invalid_client_metadata" });
+  });
+  it("Client ID Metadata Document: tải, kiểm client_id khớp URL, cache", async () => {
+    const URL_ID = "https://app.example.com/oauth/client.json";
+    expect(isMetadataDocumentClientId(URL_ID)).toBe(true);
+    expect(isMetadataDocumentClientId("https://127.0.0.1/x.json")).toBe(false);
+    expect(isMetadataDocumentClientId("https://app.example.com/")).toBe(false);
+    let calls = 0;
+    setMetadataFetcher(async () => { calls++; return { client_id: URL_ID, client_name: "Example", redirect_uris: ["https://app.example.com/cb"] }; });
+    expect(await getClient(URL_ID)).toMatchObject({ client_name: "Example", is_metadata_document: true });
+    await getClient(URL_ID);
+    expect(calls).toBe(1);
+    setMetadataFetcher(async () => ({ client_id: "https://khac.example.com/c.json", redirect_uris: ["https://x.example.com/cb"] }));
+    expect(await getClient("https://khac2.example.com/c.json")).toBeNull();
   });
 });

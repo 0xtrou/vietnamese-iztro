@@ -42,6 +42,8 @@ export function MenuPanel({ children, align = "left", width = 300 }: { children:
         padding: 6,
         display: "flex",
         flexDirection: "column",
+        // Khe giữa các mục: mục hover và mục đang chọn (cùng nền) không dính vào nhau.
+        gap: 2,
         zIndex: 70,
       }}
     >

@@ -1,136 +1,223 @@
 "use client";
 
-import { useState } from "react";
+/**
+ * Đăng nhập không mật khẩu: passkey · mã 6 số qua email · Google (nếu cấu hình).
+ * Tài khoản mới được tạo ở lần đăng nhập email đầu tiên.
+ */
+import { useEffect, useRef, useState } from "react";
 import { authClient } from "@/lib/auth/client";
 import { AppNav } from "@/components/nav/AppNav";
-import { AUTH_USER_ERROR } from "@/lib/user-facing-errors";
 
-type Provider = "google";
+type Step = "start" | "code";
 
-export function SignInForm({ googleEnabled, next = "/" }: { googleEnabled: boolean; next?: string }) {
+const ERRORS: Record<string, string> = {
+  INVALID_OTP: "Mã không đúng. Kiểm tra lại thư mới nhất.",
+  OTP_EXPIRED: "Mã đã hết hạn. Gửi mã mới.",
+  TOO_MANY_ATTEMPTS: "Nhập sai quá nhiều lần. Gửi mã mới.",
+  AUTH_CANCELLED: "Đã huỷ đăng nhập bằng passkey.",
+  AUTHENTICATION_FAILED: "Không xác thực được passkey này. Thử cách khác.",
+  PASSKEY_NOT_FOUND: "Passkey này chưa gắn với tài khoản nào. Đăng nhập bằng email rồi thêm passkey ở trang Tài khoản.",
+};
+
+function messageOf(error: { code?: string; status?: number; message?: string } | null | undefined, fallback: string): string {
+  if (!error) return fallback;
+  if (error.status === 429) return "Thao tác quá nhanh. Đợi một chút rồi thử lại.";
+  return (error.code && ERRORS[error.code]) || fallback;
+}
+
+export function SignInForm({ googleEnabled, next = "/", notice }: { googleEnabled: boolean; next?: string; notice?: string | null }) {
+  const [step, setStep] = useState<Step>("start");
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<
-    | { kind: "idle" }
-    | { kind: "loading" }
-    | { kind: "sent" }
-    | { kind: "error"; message: string }
-  >({ kind: "idle" });
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState<null | "passkey" | "google" | "send" | "verify">(null);
+  const [error, setError] = useState<string | null>(null);
+  const [cooldown, setCooldown] = useState(0);
+  const [passkeyOk, setPasskeyOk] = useState(false);
+  const codeRef = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    setPasskeyOk(typeof window !== "undefined" && !!window.PublicKeyCredential);
+  }, []);
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const t = setTimeout(() => setCooldown((c) => c - 1), 1000);
+    return () => clearTimeout(t);
+  }, [cooldown]);
+  useEffect(() => {
+    if (step === "code") codeRef.current?.focus();
+  }, [step]);
 
-  async function sendMagicLink(e: React.FormEvent) {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setStatus({ kind: "loading" });
-    const { error } = await authClient.signIn.magicLink({
-      email: email.trim(),
-      callbackURL: next,
-      errorCallbackURL: `/auth/signin?error=callback&next=${encodeURIComponent(next)}`,
-    });
-    if (error) {
-      console.warn("[auth/signin] magic link failed", error);
-      setStatus({ kind: "error", message: AUTH_USER_ERROR });
-    } else {
-      setStatus({ kind: "sent" });
+  const done = () => window.location.assign(next);
+
+  async function withPasskey() {
+    setBusy("passkey");
+    setError(null);
+    try {
+      const { error: e } = await authClient.signIn.passkey();
+      if (e) setError(messageOf(e, "Không đăng nhập được bằng passkey."));
+      else done();
+    } catch {
+      setError("Trình duyệt không hỗ trợ passkey ở đây.");
+    } finally {
+      setBusy(null);
     }
   }
 
-  async function signInWithProvider(provider: Provider) {
-    setStatus({ kind: "loading" });
-    const { error } = await authClient.signIn.social({
-      provider,
+  async function withGoogle() {
+    setBusy("google");
+    setError(null);
+    const { error: e } = await authClient.signIn.social({
+      provider: "google",
       callbackURL: next,
       errorCallbackURL: `/auth/signin?error=callback&next=${encodeURIComponent(next)}`,
     });
-    if (error) {
-      console.warn("[auth/signin] provider sign-in failed", error);
-      setStatus({ kind: "error", message: AUTH_USER_ERROR });
+    if (e) {
+      setError(messageOf(e, "Không đăng nhập được bằng Google."));
+      setBusy(null);
     }
-    // OAuth redirects browser — no need to handle success here
   }
+
+  async function sendCode(e?: React.FormEvent) {
+    e?.preventDefault();
+    const addr = email.trim();
+    if (!addr) return;
+    setBusy("send");
+    setError(null);
+    const { error: err } = await authClient.emailOtp.sendVerificationOtp({ email: addr, type: "sign-in" });
+    setBusy(null);
+    if (err) {
+      setError(messageOf(err, "Chưa gửi được mã. Thử lại sau ít phút."));
+      return;
+    }
+    setStep("code");
+    setCode("");
+    setCooldown(60);
+  }
+
+  async function verify(e?: React.FormEvent) {
+    e?.preventDefault();
+    if (code.length !== 6) return;
+    setBusy("verify");
+    setError(null);
+    const { error: err } = await authClient.signIn.emailOtp({ email: email.trim(), otp: code });
+    if (err) {
+      setError(messageOf(err, "Không đăng nhập được. Thử gửi mã mới."));
+      setBusy(null);
+      return;
+    }
+    done();
+  }
+
+  const primary: React.CSSProperties = { justifyContent: "center", padding: "12px 16px", fontSize: 14, fontWeight: 500, minHeight: 46 };
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
       <AppNav />
 
       <main className="screen-main" style={{ maxWidth: 420 }}>
-        <div style={{ marginBottom: 28 }}>
+        <div style={{ marginBottom: 24 }}>
           <div className="label-eyebrow" style={{ marginBottom: 8 }}>Đăng nhập</div>
           <h1 className="h1-screen" style={{ fontFamily: "var(--serif)", fontWeight: 500 }}>
             Lưu lá số <em style={{ fontStyle: "italic", color: "var(--accent)" }}>của bạn</em>
           </h1>
           <p style={{ marginTop: 12, fontSize: 14, color: "var(--ink-2)", lineHeight: 1.6 }}>
-            Đăng nhập để lưu lá số và chia sẻ qua đường dẫn riêng. Không cần mật khẩu.
+            Không dùng mật khẩu. Đăng nhập bằng passkey hoặc mã gửi qua email.
           </p>
         </div>
 
-        {status.kind === "sent" ? (
-          <div style={{ padding: 18, border: "1px solid var(--rule-soft)", borderLeft: "3px solid var(--accent)", borderRadius: 14, background: "var(--paper-raised)" }}>
-            <div style={{ fontFamily: "var(--serif)", fontSize: 16, color: "var(--ink)", marginBottom: 8 }}>
-              Đã gửi đường dẫn xác thực
-            </div>
-            <p style={{ fontSize: 13, color: "var(--ink-2)", lineHeight: 1.6 }}>
-              Đường dẫn xác thực đã được gửi tới <strong>{email}</strong>. Bạn có thể mở hộp thư và bấm vào đường dẫn để đăng nhập.
-            </p>
-            <button
-              onClick={() => setStatus({ kind: "idle" })}
-              className="btn btn-ghost"
-              style={{ marginTop: 12, padding: "6px 12px", fontSize: 12 }}
-            >Dùng địa chỉ thư khác</button>
+        {notice && (
+          <div role="status" style={{ marginBottom: 18, padding: "10px 12px", borderRadius: 10, background: "var(--accent-soft)", fontSize: 13, lineHeight: 1.5 }}>
+            {notice}
           </div>
-        ) : (
+        )}
+
+        {step === "start" ? (
           <>
-            {/* Social providers */}
-            <div style={{ display: "grid", gap: 8, marginBottom: 20 }}>
-              <button
-                onClick={() => signInWithProvider("google")}
-                disabled={status.kind === "loading"}
-                className="btn btn-ghost"
-                style={{ justifyContent: "center", padding: "12px 16px", fontSize: 14, fontWeight: 500 }}
-              >
-                <span style={{ fontSize: 16 }}>G</span>
-                Tiếp tục với Google
-              </button>
+            <div style={{ display: "grid", gap: 8 }}>
+              {passkeyOk && (
+                <button type="button" onClick={withPasskey} disabled={busy !== null} className="btn btn-primary" style={primary}>
+                  {busy === "passkey" ? "Đang chờ passkey…" : "Đăng nhập bằng passkey"}
+                </button>
+              )}
+              {googleEnabled && (
+                <button type="button" onClick={withGoogle} disabled={busy !== null} className="btn btn-ghost" style={primary}>
+                  {busy === "google" ? "Đang chuyển…" : "Tiếp tục với Google"}
+                </button>
+              )}
             </div>
 
-            {/* Divider */}
-            <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "20px 0", color: "var(--ink-3)", fontSize: 11, fontFamily: "var(--sans)", textTransform: "uppercase", letterSpacing: 1 }}>
-              <div style={{ flex: 1, height: 1, background: "var(--rule-soft)" }} />
-              hoặc
-              <div style={{ flex: 1, height: 1, background: "var(--rule-soft)" }} />
-            </div>
+            {(passkeyOk || googleEnabled) && (
+              <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "20px 0", color: "var(--ink-3)", fontSize: 11, textTransform: "uppercase", letterSpacing: 1 }}>
+                <div style={{ flex: 1, height: 1, background: "var(--rule-soft)" }} />
+                hoặc nhận mã qua email
+                <div style={{ flex: 1, height: 1, background: "var(--rule-soft)" }} />
+              </div>
+            )}
 
-            {/* Email — đường dẫn xác thực */}
-            <form onSubmit={sendMagicLink} style={{ display: "grid", gap: 12 }}>
+            <form onSubmit={sendCode} style={{ display: "grid", gap: 12 }}>
               <input
                 type="email"
                 className="input"
                 placeholder="ban@vidu.com"
+                aria-label="Địa chỉ email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                autoComplete="email"
+                autoComplete="username webauthn"
+                maxLength={254}
               />
-              <button
-                type="submit"
-                disabled={status.kind === "loading" || !email.trim()}
-                className="btn btn-accent"
-                style={{ justifyContent: "center", padding: "12px 16px", fontSize: 14, fontWeight: 500 }}
-              >
-                {status.kind === "loading" ? "Đang gửi…" : "Gửi đường dẫn xác thực"}
+              <button type="submit" disabled={busy !== null || !email.trim()} className="btn btn-accent" style={primary}>
+                {busy === "send" ? "Đang gửi…" : "Gửi mã đăng nhập"}
               </button>
             </form>
-
-            {status.kind === "error" && (
-              <div style={{ marginTop: 14, padding: "10px 12px", border: "1px solid var(--crimson)", borderRadius: 8, color: "var(--crimson)", fontSize: 13 }}>
-                {status.message}
-              </div>
-            )}
-
-            <p style={{ marginTop: 24, fontSize: 11, color: "var(--ink-3)", lineHeight: 1.6, textAlign: "center" }}>
-              Không cần mật khẩu. Xác thực qua thư điện tử hoặc tài khoản Google.
-            </p>
           </>
+        ) : (
+          <form onSubmit={verify} style={{ display: "grid", gap: 12 }}>
+            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: "var(--ink-2)" }}>
+              Đã gửi mã 6 số tới <strong style={{ color: "var(--ink)", overflowWrap: "anywhere" }}>{email.trim()}</strong>. Mã hiệu lực 10 phút.
+            </p>
+            <input
+              ref={codeRef}
+              className="input"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9]{6}"
+              maxLength={6}
+              aria-label="Mã 6 số"
+              placeholder="••••••"
+              value={code}
+              onChange={(e) => {
+                const v = e.target.value.replace(/\D/g, "").slice(0, 6);
+                setCode(v);
+              }}
+              style={{ fontSize: 24, letterSpacing: 10, textAlign: "center", fontFamily: "ui-monospace, Menlo, monospace", minHeight: 56 }}
+            />
+            <button type="submit" disabled={busy !== null || code.length !== 6} className="btn btn-accent" style={primary}>
+              {busy === "verify" ? "Đang kiểm tra…" : "Đăng nhập"}
+            </button>
+            <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
+              <button type="button" className="btn btn-ghost" style={{ fontSize: 13, minHeight: 44 }} onClick={() => { setStep("start"); setError(null); }}>
+                Đổi email
+              </button>
+              <button type="button" className="btn btn-ghost" style={{ fontSize: 13, minHeight: 44 }} disabled={cooldown > 0 || busy !== null} onClick={() => sendCode()}>
+                {cooldown > 0 ? `Gửi lại sau ${cooldown}s` : "Gửi lại mã"}
+              </button>
+            </div>
+            <p style={{ margin: 0, fontSize: 12, color: "var(--ink-3)", lineHeight: 1.55 }}>
+              Nếu bạn đã đặt mã chống lừa đảo, thư thật từ chúng tôi luôn có mã đó ở đầu thư. Không thấy mã đó thì đừng nhập.
+            </p>
+          </form>
         )}
+
+        {error && (
+          <div role="alert" style={{ marginTop: 14, padding: "10px 12px", border: "1px solid var(--crimson)", borderRadius: 8, color: "var(--crimson)", fontSize: 13, lineHeight: 1.5 }}>
+            {error}
+          </div>
+        )}
+
+        <p style={{ marginTop: 24, fontSize: 11, color: "var(--ink-3)", lineHeight: 1.6, textAlign: "center" }}>
+          Lần đầu đăng nhập bằng email sẽ tạo tài khoản. Bằng việc tiếp tục, bạn đồng ý với <a href="/terms" style={{ color: "inherit" }}>điều khoản</a> và <a href="/privacy" style={{ color: "inherit" }}>chính sách bảo mật</a>.
+        </p>
       </main>
     </div>
   );

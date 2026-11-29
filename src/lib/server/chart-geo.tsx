@@ -13,9 +13,9 @@ export function chartLlmPath(id: string): string {
   return `/chart/${id}/llm.md`;
 }
 
-/** Gộp alternates (markdown + canonical) vào metadata của trang con; no-op nếu lá số riêng tư. */
+/** Gộp alternates (markdown + canonical) vào metadata của trang con; lá số riêng tư → noindex. */
 export function withChartGeoMetadata(chart: ChartRow, path: string, base: Metadata): Metadata {
-  if (!chart.is_public) return base;
+  if (!chart.is_public) return { ...base, robots: { index: false, follow: false } };
   return { ...base, alternates: { canonical: path, types: { "text/markdown": chartLlmPath(chart.id) } } };
 }
 

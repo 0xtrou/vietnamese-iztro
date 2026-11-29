@@ -20,3 +20,16 @@ export function originOf(req: Request): string {
 export function preflight(): Response {
   return new Response(null, { status: 204, headers: CORS_HEADERS });
 }
+
+/** Tham số form (x-www-form-urlencoded) hoặc JSON của token / revoke endpoint. */
+export async function readParams(req: Request): Promise<Record<string, string>> {
+  const ct = req.headers.get("content-type") ?? "";
+  const out: Record<string, string> = {};
+  if (ct.includes("application/json")) {
+    const b = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+    for (const [k, v] of Object.entries(b)) if (typeof v === "string") out[k] = v;
+  } else {
+    new URLSearchParams(await req.text()).forEach((v, k) => { out[k] = v; });
+  }
+  return out;
+}

@@ -16,8 +16,11 @@ Triết lý cốt lõi: tách rigorous calendar math (iztro library) khỏi di�
 - localStorage persistence cho journal + prefs (charts của user đăng nhập lưu D1)
 - **Hosting**: Cloudflare Workers qua `@opennextjs/cloudflare` (1.15.x — bản cuối hỗ trợ Next 14). Config: `wrangler.jsonc`, `open-next.config.ts`.
 - **DB**: Cloudflare D1 (binding `DB`, truy cập qua `getDB()` ở `src/lib/db/d1.ts`). Schema `migrations/0001_init.sql`; knowledge seed `migrations/0002_knowledge.sql` là GENERATED (`npm run db:seedgen`, xem `scripts/d1-seedgen/`). Không còn Supabase runtime.
-- **Auth**: Better Auth (`src/lib/auth/`) — Google OAuth + magic link (Resend), lưu trên D1.
+- **Auth**: Better Auth (`src/lib/auth/`) — passkey + OTP email (Resend) + Google (tuỳ chọn), rate limit lưu D1.
 - API routes: `/api/interpret` (LLM SSE), `/api/knowledge`, `/api/auth/[...all]` (Better Auth).
+- **MCP**: `/mcp` một endpoint cấp tài khoản (`src/lib/server/mcp/`), OAuth 2.1 tự viết ở `/oauth/*` (authorize = màn đồng ý, consent, token, register, revoke). Scope `charts:read` / `charts:write` (tạo + sửa, KHÔNG xoá). Mọi ghi lá số (web hay agent) đi qua `src/lib/server/chart-store.ts` để ghi `chart_versions` (lịch sử + khôi phục). UI quản lý ở trang `/chart/<id>/ket-noi`.
+- **Không còn drawer**: Cách luận / Thông tin / Kết nối là trang riêng của lá số, link trên nav. Cách luận (frame + layer) lưu RIÊNG từng lá số (`src/lib/settings-context.tsx`: chủ → D1 `chart_lens`, người xem → localStorage theo id).
+- **Tài khoản** `/tai-khoan` (tab Hồ sơ / Đăng nhập / Bảo mật / Thiết bị): đăng nhập không mật khẩu (passkey + OTP email), mã chống lừa đảo in ở đầu mọi thư (`src/lib/auth/email.ts`). Guard: `src/middleware.ts` (cookie) + `src/lib/auth/guards.ts` (server); trang lỗi dùng `StatusPage`. Trang cần đăng nhập phải noindex (metadata + `next.config.js` X-Robots-Tag + `robots.ts`).
 
 ## Architecture
 
@@ -66,7 +69,7 @@ src/
 3. **Interpretation depth**: visual markers + plain-language reading. Không full natal-vs-period interaction (đó là v2).
 4. **Reading style**: archetype patterns viết như behavioral observations, có cả mặt sáng và shadow side. KHÔNG predictive language.
 5. **Storage + privacy**: charts + journal + prefs vẫn 100% localStorage. Khi user bấm "Đọc sâu hơn" trong PalaceScreen, app gửi cấu trúc lá số (palace + sao + brightness + period + detected patterns + birth info) lên `/api/interpret`, từ đó proxy lên LLM endpoint trong `.env.local`. **KHÔNG gửi journal entries**. Đây là update so với v1 ban đầu (vốn 100% offline) — boundary mới được document trong `INTERPRETATION.md`.
-6. **Theme**: light/dark/auto cycle, persisted in localStorage.
+6. **Theme**: light/dark/auto cycle, persisted in localStorage. Cách luận thì theo từng lá số (xem trên).
 7. **Interpretation tiers**: 3 tầng đọc — Truyền thống / Tâm lý / Tâm linh — toggle qua tab. Default là Tâm lý. Tầng Tâm linh dùng frame "Người Chứng Kiến / Tín hiệu vs Màn hình 3D" — opt-in, không default.
 8. **LLM frame**: system prompt encode nguyên tắc "phản chiếu, không phải bói" — KHÔNG predictive ("sẽ giàu/ốm/cưới"), KHÔNG khẳng định bản chất linh hồn ("bạn LÀ Old Soul"). Kết bằng MỘT QUAN SÁT TRẦN THUẬT — KHÔNG kết bằng câu hỏi mở (chốt lại 2026-11; câu hỏi cuối phá nhịp đọc).
 9. **Luận giải chung**: 4 khía cạnh — Tâm linh (Mệnh+Phúc+Tật) / Xã hội (Mệnh+Di+Quan+Nô) / Sự nghiệp-Gia đình (tam hợp Bản thể + trục Phu-Thê + Phụ + Huynh + Tử + Điền) / Di sản (vòng Phụ-Tử-Nô + Điền). Mỗi domain stream LLM song song, share 1 layer toggle. Truy cập qua nút "Luận giải chung" trên ChartScreen header.

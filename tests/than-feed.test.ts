@@ -314,7 +314,7 @@ describe("chart-export + MCP", () => {
   });
 
   it("tool lookup_knowledge nhận kind than_cu", async () => {
-    const r = await callTool("lookup_knowledge", { kind: "than_cu", name: "Mệnh" }, { chart: chartOf(OTHER_INPUT), principal: { kind: "public" } as never });
+    const r = await callTool("lookup_knowledge", { kind: "than_cu", name: "Mệnh" }, { principal: { kind: "token", userId: "t", scopes: ["charts:read"], actorName: "test" } as never });
     expect(r.isError).toBeFalsy();
     expect(r.content[0].text).toContain("Thân cư Mệnh");
   });

@@ -6,6 +6,9 @@ import { getDB } from "@/lib/db/d1";
 import { getSessionUser } from "@/lib/auth/server";
 import type { BirthInput } from "@/lib/iztro-service";
 import { validateBirthInput } from "@/lib/birth-validate";
+import {
+  createChartFor, listVersions, restoreVersion, setChartPublicFor, updateChartFor, type ChartVersion,
+} from "@/lib/server/chart-store";
 
 export interface ChartRow {
   id: string;
@@ -41,13 +44,11 @@ export async function createChart(input: BirthInput): Promise<{ id: string } | {
   const user = await getSessionUser();
   if (!user) return { error: "Bạn cần đăng nhập để tạo lá số" };
 
-  const id = crypto.randomUUID();
-  const name = input.name?.trim() || "Lá số";
+  let id: string;
   try {
-    await getDB()
-      .prepare("insert into charts (id, user_id, name, input, is_public) values (?1, ?2, ?3, ?4, 0)")
-      .bind(id, user.id, name, JSON.stringify(input))
-      .run();
+    const r = await createChartFor(user.id, input, { kind: "web" });
+    if ("error" in r) return r;
+    id = r.id;
   } catch (error) {
     console.warn("[chart/create] insert failed", error);
     return { error: "Chưa an được lá số. Bạn có thể thử lại sau ít phút." };
@@ -103,20 +104,9 @@ export async function updateChart(id: string, input: BirthInput): Promise<{ ok: 
   const v = validateBirthInput(input);
   if (!v.ok) return { error: Object.values(v.errors)[0] ?? "Thông tin chưa hợp lệ" };
 
-  const name = input.name.trim() || "Lá số";
-  const db = getDB();
   try {
-    const [res] = await db.batch([
-      db
-        .prepare(
-          "update charts set name = ?1, input = ?2, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') where id = ?3 and user_id = ?4",
-        )
-        .bind(name, JSON.stringify({ ...input, name }), id, user.id),
-      db
-        .prepare("delete from llm_cache where chart_id = ?1 and exists (select 1 from charts where id = ?1 and user_id = ?2)")
-        .bind(id, user.id),
-    ]);
-    if (!res.meta?.changes) return { error: "Bạn không có quyền sửa lá số này" };
+    const r = await updateChartFor(user.id, id, input, { kind: "web" });
+    if ("error" in r) return r;
   } catch (error) {
     console.warn("[chart/update] update failed", error);
     return { error: "Chưa lưu được thay đổi. Bạn có thể thử lại sau ít phút." };
@@ -136,11 +126,8 @@ export async function setChartPublic(id: string, isPublic: boolean): Promise<{ o
   if (!user) return { error: "Bạn cần đăng nhập" };
   if (!UUID_RE.test(id)) return { error: "Lá số không tồn tại" };
   try {
-    const res = await getDB()
-      .prepare("update charts set is_public = ?1, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') where id = ?2 and user_id = ?3")
-      .bind(isPublic ? 1 : 0, id, user.id)
-      .run();
-    if (!res.meta?.changes) return { error: "Bạn không có quyền sửa lá số này" };
+    const r = await setChartPublicFor(user.id, id, isPublic, { kind: "web" });
+    if ("error" in r) return r;
   } catch (error) {
     console.warn("[chart/public] update failed", error);
     return { error: "Chưa đổi được chế độ chia sẻ. Bạn có thể thử lại sau ít phút." };
@@ -177,25 +164,65 @@ export async function importLocalCharts(
   if (charts.length === 0) return { imported: 0, skipped: 0 };
 
   const db = getDB();
-  const stmts = charts.map((c) => {
+  const stmts = charts.flatMap((c) => {
     const id = c.id && UUID_RE.test(c.id) ? c.id : crypto.randomUUID();
     const createdAt = c.createdAt && !Number.isNaN(Date.parse(c.createdAt))
       ? new Date(c.createdAt).toISOString()
       : new Date().toISOString();
-    return db
+    const insert = db
       .prepare(
         `insert into charts (id, user_id, name, input, is_public, created_at, updated_at)
          values (?1, ?2, ?3, ?4, 0, ?5, ?5)
          on conflict (id) do nothing`,
       )
       .bind(id, user.id, c.input.name?.trim() || "Lá số", JSON.stringify(c.input), createdAt);
+    // Phiên bản 1 chỉ khi lá số vừa được chèn (chưa có lịch sử) — on conflict do nothing thì bỏ qua.
+    const v1 = db
+      .prepare(
+        `insert into chart_versions (id, chart_id, user_id, version, action, name, input, is_public, actor_kind, created_at)
+         select ?1, c.id, c.user_id, 1, 'import', c.name, c.input, c.is_public, 'web', c.created_at
+           from charts c where c.id = ?2 and c.user_id = ?3
+            and not exists (select 1 from chart_versions v where v.chart_id = c.id)`,
+      )
+      .bind(crypto.randomUUID(), id, user.id);
+    return [insert, v1];
   });
 
   try {
     const results = await db.batch(stmts);
-    const imported = results.reduce((n, r) => n + (r.meta?.changes ?? 0), 0);
+    const imported = results.filter((_, i) => i % 2 === 0).reduce((n, r) => n + (r.meta?.changes ?? 0), 0);
     return { imported, skipped: charts.length - imported };
   } catch {
     return { imported: 0, skipped: charts.length };
+  }
+}
+
+/** Lịch sử thay đổi của lá số (mới nhất trước). Owner-only. */
+export async function getChartVersions(id: string): Promise<{ versions: ChartVersion[] } | { error: string }> {
+  const user = await getSessionUser();
+  if (!user) return { error: "Bạn cần đăng nhập" };
+  try {
+    const versions = await listVersions(user.id, id, 100);
+    if (!versions) return { error: "Bạn không có quyền với lá số này" };
+    return { versions };
+  } catch (error) {
+    console.warn("[chart/versions] failed", error);
+    return { error: "Chưa tải được lịch sử." };
+  }
+}
+
+/** Khôi phục thông tin sinh của một phiên bản cũ (tạo phiên bản mới, không mất lịch sử). Owner-only. */
+export async function restoreChartVersion(id: string, version: number): Promise<{ ok: true; version: number } | { error: string }> {
+  const user = await getSessionUser();
+  if (!user) return { error: "Bạn cần đăng nhập" };
+  try {
+    const r = await restoreVersion(user.id, id, version, { kind: "web" });
+    if ("error" in r) return r;
+    revalidatePath("/");
+    revalidatePath(`/chart/${id}`, "layout");
+    return r;
+  } catch (error) {
+    console.warn("[chart/restore] failed", error);
+    return { error: "Chưa khôi phục được. Thử lại sau." };
   }
 }
