@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 /**
  * Trang "Vận hạn" riêng: chọn Bản mệnh / Đại hạn / Lưu niên / Tiểu hạn + năm, dải Đại hạn,
  * luận giải vận hạn (LLM — PeriodSynthesisCard, logic giữ nguyên) và lối sang Luận giải chung / Cân xương.
@@ -60,12 +61,12 @@ export function VanHanScreen({
             <h1 style={{ margin: 0, fontFamily: "var(--serif)", fontSize: phone ? 24 : 28, fontWeight: 500, whiteSpace: "nowrap" }}>Vận hạn</h1>
             <span style={{ fontSize: 14, color: "var(--ink-soft)" }}>{periodKind === "natal" ? "Bản Mệnh" : period.label}</span>
           </div>
-          <a
+          <Link
             href={`/chart/${chartId}?${q}`}
             style={{ minHeight: 44, display: "inline-flex", alignItems: "center", padding: "0 16px", borderRadius: 8, border: "1px solid var(--rule)", color: "var(--ink)", textDecoration: "none", fontSize: 14, fontWeight: 500, whiteSpace: "nowrap" }}
           >
             Xem vận hạn này trên lá số →
-          </a>
+          </Link>
         </div>
 
         <TimePath

@@ -191,11 +191,19 @@ export function isMetadataDocumentClientId(id: string): boolean {
 
 type Fetcher = (url: string) => Promise<unknown>;
 
+/**
+ * Tải Client ID Metadata Document. Không đi theo chuyển hướng: Workers KHÔNG hỗ trợ `redirect: "error"`
+ * (ném TypeError) → dùng "manual" và coi mọi 3xx là thất bại. Lỗi ném ra để loadMetadataDocument ghi log lý do.
+ */
 async function defaultFetcher(url: string): Promise<unknown> {
-  const res = await fetch(url, { redirect: "error", headers: { Accept: "application/json" }, signal: AbortSignal.timeout(5000) });
-  if (!res.ok) return null;
+  const res = await fetch(url, {
+    redirect: "manual",
+    headers: { Accept: "application/json", "User-Agent": "tuvi-oauth/1.0 (+https://iztro.solo.engineer)" },
+    signal: AbortSignal.timeout(5000),
+  });
+  if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
   const text = await res.text();
-  if (text.length > 32_768) return null;
+  if (text.length > 32_768) throw new Error("document quá lớn");
   return JSON.parse(text);
 }
 
@@ -206,19 +214,23 @@ export function setMetadataFetcher(f: Fetcher | null) {
 }
 
 async function loadMetadataDocument(clientId: string): Promise<OAuthClient | null> {
+  const reject = (why: string) => {
+    console.warn("[oauth/cimd] từ chối", clientId, why);
+    return null;
+  };
   let doc: unknown;
   try {
     doc = await fetcher(clientId);
-  } catch {
-    return null;
+  } catch (e) {
+    return reject(`không tải được: ${e instanceof Error ? e.message : String(e)}`);
   }
-  if (typeof doc !== "object" || doc === null) return null;
+  if (typeof doc !== "object" || doc === null) return reject("không phải JSON object");
   const d = doc as Record<string, unknown>;
-  if (d.client_id !== clientId) return null;
+  if (d.client_id !== clientId) return reject("client_id trong document không khớp URL");
   const uris = d.redirect_uris;
-  if (!Array.isArray(uris) || uris.length === 0 || uris.length > 10 || !uris.every((u) => typeof u === "string" && isValidRedirectUri(u))) return null;
+  if (!Array.isArray(uris) || uris.length === 0 || uris.length > 10 || !uris.every((u) => typeof u === "string" && isValidRedirectUri(u))) return reject("redirect_uris không hợp lệ");
   // Client metadata document là public client: chỉ none (private_key_jwt chưa hỗ trợ).
-  if (d.token_endpoint_auth_method !== undefined && d.token_endpoint_auth_method !== "none") return null;
+  if (d.token_endpoint_auth_method !== undefined && d.token_endpoint_auth_method !== "none") return reject(`token_endpoint_auth_method=${String(d.token_endpoint_auth_method)}`);
   const host = new URL(clientId).hostname;
   return {
     client_id: clientId,

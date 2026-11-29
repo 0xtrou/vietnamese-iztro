@@ -8,8 +8,8 @@ import { UUID_RE } from "@/lib/server/mcp/access";
 import { SCOPE_READ, SCOPE_WRITE } from "@/lib/server/mcp/oauth";
 
 /**
- * Server actions cho tab "Kết nối" (MCP cấp tài khoản). Endpoint, token và ứng dụng OAuth thuộc TÀI KHOẢN;
- * riêng công tắc "agent thấy lá số này" là theo từng lá số. Tất cả cần đăng nhập.
+ * Server actions cho kết nối agent (MCP). Endpoint, token và ứng dụng OAuth thuộc TÀI KHOẢN (tab Tài khoản →
+ * Kết nối agent); công tắc "agent thấy lá số này" theo từng lá số (cả ở tab đó lẫn trang Kết nối của lá số).
  */
 
 export interface McpGrantInfo {
@@ -21,13 +21,20 @@ export interface McpGrantInfo {
   lastUsedAt: string | null;
 }
 
-export interface McpSettings {
-  /** Agent thấy lá số đang mở. */
+export interface AgentChartInfo {
+  id: string;
+  name: string;
+  /** Agent thấy lá số này (mcp_settings.enabled, mặc định bật). */
   enabled: boolean;
+}
+
+/** Kết nối agent cấp TÀI KHOẢN (tab Tài khoản → Kết nối agent). */
+export interface AccountMcp {
   /** URL đầy đủ, vd https://iztro.solo.engineer/mcp — chung cho cả tài khoản. */
   endpoint: string;
   tokens: McpGrantInfo[];
   clients: McpGrantInfo[];
+  charts: AgentChartInfo[];
 }
 
 const MAX_ACTIVE_TOKENS = 20;
@@ -59,16 +66,15 @@ function siteOrigin(): string {
 
 const canWrite = (scope: unknown) => String(scope ?? "").split(" ").includes(SCOPE_WRITE);
 
-export async function getMcpSettings(chartId: string): Promise<McpSettings | { error: string }> {
-  const owner = await requireOwner(chartId);
-  if ("error" in owner) return owner;
+export async function getAccountMcp(): Promise<AccountMcp | { error: string }> {
+  const u = await requireUser();
+  if ("error" in u) return u;
   try {
     const db = getDB();
-    const [s, t, c] = await db.batch<Record<string, unknown>>([
-      db.prepare("select enabled from mcp_settings where chart_id = ?1").bind(chartId),
+    const [t, c, ch] = await db.batch<Record<string, unknown>>([
       db
         .prepare("select id, name, scope, created_at, last_used_at from mcp_tokens where user_id = ?1 and revoked_at is null order by created_at desc")
-        .bind(owner.userId),
+        .bind(u.userId),
       // Một dòng / ứng dụng: scope rộng nhất còn hiệu lực, lần dùng gần nhất.
       db
         .prepare(
@@ -78,22 +84,41 @@ export async function getMcpSettings(chartId: string): Promise<McpSettings | { e
             where t.user_id = ?1 and t.revoked_at is null and t.refresh_expires_at > ?2
             group by t.client_id order by max(coalesce(t.last_used_at, t.created_at)) desc`,
         )
-        .bind(owner.userId, nowIso()),
+        .bind(u.userId, nowIso()),
+      db
+        .prepare(
+          `select c.id, c.name, coalesce(s.enabled, 1) as enabled
+             from charts c left join mcp_settings s on s.chart_id = c.id
+            where c.user_id = ?1 order by c.created_at desc limit 200`,
+        )
+        .bind(u.userId),
     ]);
-    const enabled = s.results[0] ? !!(s.results[0] as { enabled: number }).enabled : true;
     const base = (r: Record<string, unknown>) => ({
       id: String(r.id), name: String(r.name), createdAt: String(r.created_at),
       lastUsedAt: r.last_used_at ? String(r.last_used_at) : null,
     });
     return {
-      enabled,
       endpoint: `${siteOrigin()}/mcp`,
       tokens: t.results.map((r) => ({ ...base(r), canWrite: canWrite(r.scope) })),
       clients: c.results.map((r) => ({ ...base(r), canWrite: Number(r.w) === 1 })),
+      charts: ch.results.map((r) => ({ id: String(r.id), name: String(r.name), enabled: Number(r.enabled) === 1 })),
     };
   } catch (e) {
-    console.warn("[mcp/settings] failed", e);
+    console.warn("[mcp/account] failed", e);
     return { error: "Chưa tải được cài đặt kết nối" };
+  }
+}
+
+/** Agent có thấy một lá số không (trang Kết nối của lá số). Owner-only. */
+export async function getChartAgentVisibility(chartId: string): Promise<{ enabled: boolean } | { error: string }> {
+  const owner = await requireOwner(chartId);
+  if ("error" in owner) return owner;
+  try {
+    const row = await getDB().prepare("select enabled from mcp_settings where chart_id = ?1").bind(chartId).first<{ enabled: number }>();
+    return { enabled: row ? !!row.enabled : true };
+  } catch (e) {
+    console.warn("[mcp/visibility] failed", e);
+    return { error: "Chưa tải được cài đặt" };
   }
 }
 

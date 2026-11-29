@@ -1,3 +1,4 @@
+import { routeKey } from "@/lib/route-key";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getChart } from "@/lib/actions/chart";
@@ -30,6 +31,7 @@ export default async function PalacePage({
   return (
     <>
     <PalaceShell
+      key={routeKey([chart.id, params.branch], searchParams)}
       chart={chart}
       branch={decodeURIComponent(params.branch)}
       periodKind={searchParams.periodKind}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 export function Footer() {
   return (
     <footer
@@ -17,11 +18,11 @@ export function Footer() {
     >
       <span>© {new Date().getFullYear()} Tử Vi Đẩu Số Việt</span>
       <span style={{ opacity: 0.4 }}>·</span>
-      <a href="/privacy" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Chính sách bảo mật</a>
+      <Link href="/privacy" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Chính sách bảo mật</Link>
       <span style={{ opacity: 0.4 }}>·</span>
-      <a href="/terms" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Điều khoản sử dụng</a>
+      <Link href="/terms" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Điều khoản sử dụng</Link>
       <span style={{ opacity: 0.4 }}>·</span>
-      <a href="/science" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Khung luận tỉnh táo</a>
+      <Link href="/science" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Khung luận tỉnh táo</Link>
     </footer>
   );
 }

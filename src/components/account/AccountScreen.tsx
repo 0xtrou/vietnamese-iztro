@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 /**
  * Trang Tài khoản (/tai-khoan): hồ sơ · đăng nhập (passkey, email OTP, Google) · mã chống lừa đảo · phiên đăng nhập.
  * Không có mật khẩu.
  */
 import { useCallback, useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from "react";
 import { authClient } from "@/lib/auth/client";
+import { useSignOut } from "@/lib/auth/use-sign-out";
 import {
   getAccountOverview,
   removeAvatar,
@@ -17,6 +19,7 @@ import {
 } from "@/lib/actions/account";
 import { ANTI_PHISHING_RE, DISPLAY_NAME_MAX } from "@/lib/account-rules";
 import { AppNav } from "@/components/nav/AppNav";
+import { AccountAgentConnect } from "@/components/agent/AccountAgentConnect";
 
 // ---------------------------------------------------------------- style
 
@@ -487,22 +490,31 @@ function Sessions({ currentId }: { currentId: string | null }) {
 
 // ---------------------------------------------------------------- trang
 
-export type AccountTab = "profile" | "signin" | "security" | "devices";
+export type AccountTab = "profile" | "signin" | "security" | "devices" | "connect";
 
 export const ACCOUNT_TABS: { key: AccountTab; href: string; label: string }[] = [
   { key: "profile", href: "/tai-khoan", label: "Hồ sơ" },
   { key: "signin", href: "/tai-khoan/dang-nhap", label: "Đăng nhập" },
   { key: "security", href: "/tai-khoan/bao-mat", label: "Bảo mật" },
   { key: "devices", href: "/tai-khoan/thiet-bi", label: "Thiết bị" },
+  { key: "connect", href: "/tai-khoan/ket-noi", label: "Kết nối agent" },
 ];
 
 function Tabs({ active }: { active: AccountTab }) {
+  const navRef = useRef<HTMLElement>(null);
+  // Hàng tab cuộn ngang trên điện thoại: đưa tab đang mở vào giữa (chỉ cuộn hàng tab, không cuộn trang).
+  useEffect(() => {
+    const nav = navRef.current;
+    const el = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !el) return;
+    nav.scrollLeft = Math.max(0, el.offsetLeft - (nav.clientWidth - el.offsetWidth) / 2);
+  }, [active]);
   return (
-    <nav aria-label="Mục tài khoản" className="acc-tabs" style={{ display: "flex", gap: 4, borderBottom: "1px solid var(--line)", overflowX: "auto", scrollbarWidth: "none" }}>
+    <nav ref={navRef} aria-label="Mục tài khoản" className="acc-tabs" style={{ position: "relative", display: "flex", gap: 4, borderBottom: "1px solid var(--line)", overflowX: "auto", scrollbarWidth: "none" }}>
       {ACCOUNT_TABS.map((t) => {
         const on = t.key === active;
         return (
-          <a
+          <Link
             key={t.key}
             href={t.href}
             aria-current={on ? "page" : undefined}
@@ -513,7 +525,7 @@ function Tabs({ active }: { active: AccountTab }) {
             }}
           >
             {t.label}
-          </a>
+          </Link>
         );
       })}
     </nav>
@@ -523,6 +535,7 @@ function Tabs({ active }: { active: AccountTab }) {
 export function AccountScreen({ initial, tab }: { initial: AccountOverview; tab: AccountTab }) {
   const [data, setData] = useState(initial);
   const { data: session } = authClient.useSession();
+  const { signOut, pending: signingOut } = useSignOut();
   const refresh = useCallback(async () => {
     const r = await getAccountOverview();
     if (!("error" in r)) setData(r);
@@ -578,15 +591,24 @@ export function AccountScreen({ initial, tab }: { initial: AccountOverview; tab:
           </Section>
         )}
 
+        {tab === "connect" && (
+          <Section
+            title="Kết nối agent"
+            desc="Cho Claude, ChatGPT hay agent khác đọc (và nếu bạn cho phép, tạo/sửa) lá số qua MCP. Không agent nào xoá được lá số hay đọc nhật ký."
+          >
+            <AccountAgentConnect />
+          </Section>
+        )}
+
         {tab === "devices" && (
           <>
             <Section title="Phiên đăng nhập" desc="Các thiết bị đang đăng nhập tài khoản. Đăng xuất thiết bị bạn không nhận ra.">
               <Sessions currentId={session?.session?.id ?? null} />
             </Section>
             <Section title="Đăng xuất">
-              <form action="/auth/signout" method="post">
-                <button type="submit" data-cta style={{ ...danger, display: "inline-flex", alignItems: "center" }}>Đăng xuất khỏi thiết bị này</button>
-              </form>
+              <Btn style={{ ...danger, alignSelf: "flex-start" }} loading={signingOut} onClick={signOut}>
+                {signingOut ? "Đang đăng xuất…" : "Đăng xuất khỏi thiết bị này"}
+              </Btn>
             </Section>
           </>
         )}
