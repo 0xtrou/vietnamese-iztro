@@ -149,6 +149,21 @@ export interface TrangSinhRow {
 }
 
 /**
+ * Thân cư (bảng tuvi_than_cu, content/than_cu.jsonl). key = tên cung natal chứa Thân:
+ * "Mệnh" | "Phúc Đức" | "Quan Lộc" | "Thiên Di" | "Tài Bạch" | "Phu Thê" (Thân chỉ cư 6 cung này).
+ */
+export interface ThanCuRow {
+  key: string;
+  title: string;
+  essence: string;
+  description: string;
+  light_side: string;
+  shadow_side: string;
+  authored_by?: string | null;
+  last_authored_at?: string | null;
+}
+
+/**
  * Full knowledge dump — fetch 1 lần per session, cache in-memory client side.
  * Lookups dùng Map (build từ array sau khi fetch).
  */
@@ -165,6 +180,8 @@ export interface KnowledgeDump {
   layerFrames: LayerFrameRow[];
   /** Vòng Tràng Sinh: 12 sao + 4 bộ tam hợp × (chung + 4 nhóm cung). */
   trangSinh?: TrangSinhRow[];
+  /** Thân cư: 6 dòng theo cung chứa Thân. */
+  thanCu?: ThanCuRow[];
   /** Schema version — bump khi migration thay đổi shape. */
   version: string;
 }
@@ -187,6 +204,8 @@ export interface KnowledgeIndex {
   trangSinhStar: Map<string, TrangSinhRow>;
   /** key: `${triad}|${group}` (group "chung" | nhóm cung) */
   trangSinhTriad: Map<string, TrangSinhRow>;
+  /** key: tên cung natal chứa Thân */
+  thanCu: Map<string, ThanCuRow>;
 }
 
 export function buildKnowledgeIndex(dump: KnowledgeDump): KnowledgeIndex {
@@ -225,6 +244,7 @@ export function buildKnowledgeIndex(dump: KnowledgeDump): KnowledgeIndex {
     ),
     trangSinhStar: new Map((dump.trangSinh ?? []).filter((r) => r.kind === "star").map((r) => [r.key, r])),
     trangSinhTriad: new Map((dump.trangSinh ?? []).filter((r) => r.kind === "triad").map((r) => [r.key, r])),
+    thanCu: new Map((dump.thanCu ?? []).map((r) => [r.key, r])),
   };
 }
 
