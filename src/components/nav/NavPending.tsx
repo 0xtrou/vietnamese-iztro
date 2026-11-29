@@ -1,7 +1,8 @@
 "use client";
 
 /**
- * Spinner tức thì cho CTA điều hướng: bấm <a href> nội bộ (hoặc phần tử có data-cta) → đặt data-pending="1"
+ * Spinner tức thì cho CTA điều hướng: bấm <a href> nội bộ (kể cả next/link — client-side routing) hoặc phần tử
+ * có data-cta → đặt data-pending="1"
  * (CSS ở globals.css vẽ spinner + chặn bấm lặp) cho tới khi pathname+search đổi, tối đa 10 giây.
  * Không đổi hành vi điều hướng — chỉ gắn thuộc tính hiển thị.
  */
@@ -40,10 +41,13 @@ export function NavPending() {
     }
 
     function onClick(e: MouseEvent) {
-      // React handler chạy trước (root container), nên preventDefault của app đã được phản ánh ở đây.
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const t = e.target as Element | null;
       const cta = t?.closest<HTMLElement>("[data-cta]");
+      // React handler chạy trước (root container). next/link gọi preventDefault để điều hướng phía client,
+      // nên với <a href> nội bộ vẫn bật spinner dù defaultPrevented; còn lại tôn trọng preventDefault của app.
+      if (e.defaultPrevented && (cta || !t?.closest("a[href]"))) return;
+      if (t?.closest("[data-no-pending]")) return;
       if (cta) {
         const inner = t?.closest("button, a[href]"); // nút/liên kết con (vd Xoá trong hàng) không kích hoạt spinner của hàng
         if (inner && inner !== cta && cta.contains(inner)) return;

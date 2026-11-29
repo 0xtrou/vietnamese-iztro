@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   BirthInput,
@@ -222,7 +223,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onDbDeleted, onPickDb, signe
         {!signedIn && (
           <div style={{ marginBottom: 24, padding: "12px 16px", border: "1px solid var(--rule)", borderLeft: "3px solid var(--accent)", borderRadius: 12, background: "var(--paper-raised)", fontSize: 13, color: "var(--ink-2)", lineHeight: 1.5 }}>
             <strong style={{ color: "var(--ink)" }}>Gợi ý:</strong> đăng nhập để lưu lá số vào tài khoản và chia sẻ bằng đường dẫn riêng.{" "}
-            <a href="/auth/signin" style={{ color: "var(--accent)", textDecoration: "underline" }}>Đăng nhập</a>
+            <Link href="/auth/signin" style={{ color: "var(--accent)", textDecoration: "underline" }}>Đăng nhập</Link>
           </div>
         )}
 

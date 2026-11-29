@@ -20,5 +20,5 @@ export default async function Page({ params }: { params: { id: string } }) {
       />
     );
   }
-  return <ChartSettingsShell chart={chart} isOwner page="info" />;
+  return <ChartSettingsShell key={chart.id} chart={chart} isOwner page="info" />;
 }

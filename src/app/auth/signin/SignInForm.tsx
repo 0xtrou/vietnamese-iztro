@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 /**
  * Đăng nhập không mật khẩu: passkey · mã 6 số qua email · Google (nếu cấu hình).
  * Tài khoản mới được tạo ở lần đăng nhập email đầu tiên.
  */
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
 import { AppNav } from "@/components/nav/AppNav";
 
@@ -47,7 +49,12 @@ export function SignInForm({ googleEnabled, next = "/", notice }: { googleEnable
     if (step === "code") codeRef.current?.focus();
   }, [step]);
 
-  const done = () => window.location.assign(next);
+  const router = useRouter();
+  // Client-side routing: phiên đã có trong cookie → chuyển trang + làm mới dữ liệu server, không tải lại trang.
+  const done = () => {
+    router.replace(next);
+    router.refresh();
+  };
 
   async function withPasskey() {
     setBusy("passkey");
@@ -222,7 +229,7 @@ export function SignInForm({ googleEnabled, next = "/", notice }: { googleEnable
         )}
 
         <p style={{ marginTop: 24, fontSize: 11, color: "var(--ink-3)", lineHeight: 1.6, textAlign: "center" }}>
-          Lần đầu đăng nhập bằng email sẽ tạo tài khoản. Bằng việc tiếp tục, bạn đồng ý với <a href="/terms" style={{ color: "inherit" }}>điều khoản</a> và <a href="/privacy" style={{ color: "inherit" }}>chính sách bảo mật</a>.
+          Lần đầu đăng nhập bằng email sẽ tạo tài khoản. Bằng việc tiếp tục, bạn đồng ý với <Link href="/terms" style={{ color: "inherit" }}>điều khoản</Link> và <Link href="/privacy" style={{ color: "inherit" }}>chính sách bảo mật</Link>.
         </p>
       </main>
     </div>

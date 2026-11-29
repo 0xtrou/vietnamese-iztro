@@ -25,7 +25,7 @@ export default async function CanXuongPage({
 
   return (
     <>
-      <CanXuongShell chart={chart} result={result} interpretation={interpretation} isOwner={user?.id === chart.user_id} />
+      <CanXuongShell key={chart.id} chart={chart} result={result} interpretation={interpretation} isOwner={user?.id === chart.user_id} />
       <Suspense fallback={null}>
         <ChartGeoBlock chart={chart} path={`/chart/${chart.id}/can-xuong`} />
       </Suspense>

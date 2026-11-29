@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect } from "react";
 import { IconInfo, IconList, IconMap, IconPlug, IconScale } from "./icons";
 import type { AppNavTab } from "./AppNav";
@@ -61,10 +62,10 @@ export function MobileTabBar({ chartId, active, isOwner }: { chartId: string; ac
       }}
     >
       {items.map((it) => (
-        <a key={it.key} href={it.href} aria-current={isActive(it.key) ? "page" : undefined} style={cell(isActive(it.key))}>
+        <Link key={it.key} href={it.href} aria-current={isActive(it.key) ? "page" : undefined} style={cell(isActive(it.key))}>
           {it.icon}
           {it.label}
-        </a>
+        </Link>
       ))}
     </nav>
   );

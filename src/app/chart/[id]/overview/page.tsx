@@ -1,3 +1,4 @@
+import { routeKey } from "@/lib/route-key";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getChart } from "@/lib/actions/chart";
@@ -30,6 +31,7 @@ export default async function OverviewPage({
   return (
     <>
     <OverviewShell
+      key={routeKey([chart.id], searchParams)}
       chart={chart}
       periodKind={searchParams.periodKind}
       refYear={searchParams.refYear ? parseInt(searchParams.refYear) : undefined}
