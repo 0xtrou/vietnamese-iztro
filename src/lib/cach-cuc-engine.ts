@@ -28,6 +28,7 @@
  *   any_of: string[]          ít nhất một sao trong danh sách có mặt trong phạm vi position_type
  *   any_of_min: number        (mặc định 1) cần ít nhất ngần ấy sao khác nhau trong any_of — cho các cách đòi "phần lớn bộ"
  *   excluded_scope: string[]  không sao nào trong danh sách có mặt trong phạm vi position_type
+ *   self_stars: string[]      TẤT CẢ sao trong danh sách phải TỌA THỦ trong chính cung đang xét (vd Tử Vi tọa Mệnh trong "Tử Phủ Vũ Tướng")
  *   self_any_of: string[]     ít nhất một sao trong danh sách TỌA THỦ trong chính cung đang xét ("Phủ hoặc Tướng tọa thủ, sao kia chiếu")
  *   self_any_of_brightness: string[]  nếu có: sao tọa thủ vừa tìm được còn phải có độ sáng thuộc danh sách
  *   where: {sao: vị trí}      sao phải đứng đúng vị trí tương đối so với cung đang xét:
@@ -60,6 +61,7 @@ export interface BranchConstraints {
   no_major?: boolean;
   any_of?: string[];
   any_of_min?: number;
+  self_stars?: string[];
   self_any_of?: string[];
   self_any_of_brightness?: string[];
   excluded_scope?: string[];
@@ -247,6 +249,7 @@ export function ruleMatchesPalace(rule: CachCucRule, a: AstrolabeLike, palaceBra
     });
     if (!ok) return false;
   }
+  if (bc.self_stars?.length && !bc.self_stars.map(canonicalStarName).every((n) => selfNames.has(n))) return false;
   if (bc.self_any_of?.length) {
     const want = bc.self_any_of.map(canonicalStarName);
     const okBr = bc.self_any_of_brightness;

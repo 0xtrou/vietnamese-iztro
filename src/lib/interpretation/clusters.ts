@@ -105,7 +105,7 @@ const CLUSTERS: ClusterDef[] = [
     layers: {
       truyenthong: {
         title: "Bộ Sát Phá Tham: đổi thay và khai phá",
-        body: "Thất Sát chủ quyết đoán, cắt đứt. Phá Quân chủ phá cái cũ để dựng cái mới. Tham Lang chủ ham muốn và sức hút. Ba sao này luôn đứng ở tam hợp của nhau nên thường đi thành bộ. Mảng đời sống có bộ này hay chuyển động, ít chịu yên một chỗ. Nó hợp với vai mở đường, làm lại từ đầu, đứng mũi chịu sào lúc mọi thứ đang đổi.",
+        body: "Thất Sát chủ quyết đoán, cắt đứt. Phá Quân chủ phá cái cũ để dựng cái mới. Tham Lang chủ ham muốn và sức hút. Ba sao này luôn đứng ở tam hợp của nhau nên thường đi thành bộ (đây là cách gom nhóm theo vòng tam hợp; Tân Biên chỉ nhắc nhóm Sát, Phá, Liêm, Tham, không đặt tên thành một cách cục). Mảng đời sống có bộ này hay chuyển động, ít chịu yên một chỗ. Nó hợp với vai mở đường, làm lại từ đầu, đứng mũi chịu sào lúc mọi thứ đang đổi.",
       },
       tamly: {
         title: "Nhu cầu làm mới mình",
@@ -404,8 +404,8 @@ const CLUSTERS: ClusterDef[] = [
     scope: "tam-phuong",
     layers: {
       truyenthong: {
-        title: "Hỏa Linh: lửa bùng và lửa âm ỉ",
-        body: "Hỏa Tinh và Linh Tinh đều là sát tinh thuộc Hỏa. Hỏa Tinh là lửa bùng, đến nhanh đi nhanh. Linh Tinh là lửa âm ỉ, cháy lâu và kín. Mảng đời sống có cặp này mang nhiệt cảm xúc cao, có thể nổ ra hoặc cháy ngầm. Nó ít hợp với nơi đòi hỏi sự điềm đạm kéo dài, mà hợp với việc cần phản ứng nhanh.",
+        title: "Hỏa Linh: hai ngọn lửa",
+        body: "Hỏa Tinh và Linh Tinh là cặp sát tinh thuộc Hỏa; Tân Biên tả chung cả hai là \"thâm trầm, nham hiểm\". Một số sách phân biệt thêm: Hỏa lộ ra ngoài, dễ thấy trước (\"Hỏa minh\"), còn Linh kín và bất ngờ (\"Linh ám\"). Mảng đời sống có cặp này mang nhiệt cảm xúc cao, có thể nổ ra hoặc cháy ngầm. Nó ít hợp với nơi đòi hỏi sự điềm đạm kéo dài, mà hợp với việc cần phản ứng nhanh.",
       },
       tamly: {
         title: "Nóng nhanh và uất ức ngầm",

@@ -257,8 +257,9 @@ export const CITATION_RULES = [
 export const ANTI_FABRICATION = [
   "═══ ANTI-FABRICATION ═══",
   "1. KHÔNG nhắc sao KHÔNG có trong BẢN ĐỒ SAO trên (ngoại lệ: 12 sao vòng Tràng Sinh chỉ nằm trong khối VÒNG TRÀNG SINH nếu có).",
-  "2. KHÔNG đặt tên cách cục cổ điển (Sát Phá Liêm Tham, Tử Phủ Vũ Tướng, ...) trừ khi",
-  "   ĐỦ 4 sao đó hiện trong tam phương tứ chính của cung được luận.",
+  "2. KHÔNG đặt tên cách cục cổ điển (Tử Phủ Vũ Tướng, ...) trừ khi đủ điều kiện:",
+  "   Tử Phủ Vũ Tướng = Tử Vi TỌA THỦ Mệnh + Thiên Phủ, Vũ Khúc, Thiên Tướng trong tam phương tứ chính.",
+  "   Sát Phá Liêm Tham chỉ là tên một bộ sao, không phải cách cục cổ điển.",
   "3. KHÔNG tiên đoán năm/sự kiện cụ thể.",
   "4. KHÔNG khẳng định bản chất linh hồn (\"bạn LÀ Old Soul\").",
   "5. Khi không chắc → cite nhiều, KHÔNG bịa thêm.",
