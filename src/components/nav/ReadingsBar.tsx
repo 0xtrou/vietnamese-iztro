@@ -1,10 +1,12 @@
 "use client";
 
 /**
- * Thanh ngang "Luận giải": liệt kê mọi bản luận giải có thể của lá số (Khung lá số, Luận giải chung,
- * Cung, Sao, Vận hạn, Cân xương). Chủ lá số thấy thêm trạng thái "Đã luận" + bộ đếm.
+ * Nav chung của lá số (một hàng): Lá số · các bản luận giải (Khung lá số, Luận giải chung, Cung, Sao,
+ * Vận hạn, Cân xương) · thiết lập (Cách luận, Thông tin, Kết nối — truyền qua `trailing`).
+ * Chủ lá số thấy thêm trạng thái "Đã luận" + bộ đếm.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import type { AppNavTab } from "./AppNav";
 import { computeAstrolabe, resolvePeriod, type BirthInput } from "@/lib/iztro-service";
 import { DOMAIN_LABELS, type OverviewDomain } from "@/lib/interpretation/overview";
 import { listSavedReadings, type SavedReadingRef } from "@/lib/actions/readings";
@@ -30,7 +32,17 @@ const DOMAINS: OverviewDomain[] = ["spiritual", "social", "career-family", "lega
 /** Vị trí 12 cung theo lưới 4×4 truyền thống (hàng trên xuống, "" = ô giữa). */
 const GRID: string[] = ["Tỵ", "Ngọ", "Mùi", "Thân", "Thìn", "", "", "Dậu", "Mão", "", "", "Tuất", "Dần", "Sửu", "Tý", "Hợi"];
 
-export function ReadingsBar({ chartId, isOwner, input }: { chartId: string; isOwner?: boolean; input?: BirthInput }) {
+export function ReadingsBar({
+  chartId, isOwner, input, active, trailing,
+}: {
+  chartId: string;
+  isOwner?: boolean;
+  input?: BirthInput;
+  /** Trang đang mở → mục tương ứng được đánh dấu. */
+  active?: AppNavTab;
+  /** Mục thiết lập ở cuối hàng (Cách luận, Thông tin, Kết nối). */
+  trailing?: ReactNode;
+}) {
   const { layer, frame } = useSettings();
   const [open, setOpen] = useState<GroupKey | null>(null);
   const [refs, setRefs] = useState<SavedReadingRef[] | null>(null);
@@ -114,9 +126,10 @@ export function ReadingsBar({ chartId, isOwner, input }: { chartId: string; isOw
     ? astrolabe.palaces.filter((p) => hasPalaceReading(list, f, p.earthlyBranch)).length
     : list.filter((r) => r.scope === "palace-synthesis" && r.layer === layer && r.frame === frame && r.periodKey?.startsWith("natal:")).length;
 
-  const groupBtn = (key: GroupKey, label: string, count: ReactNode) => (
+  const groupBtn = (key: GroupKey, label: string, count: ReactNode, on = false) => (
     <button
       key={key}
+      data-active={on ? "1" : undefined}
       ref={(el) => { triggerRefs.current[key] = el; }}
       type="button"
       className="rb-btn"
@@ -131,8 +144,8 @@ export function ReadingsBar({ chartId, isOwner, input }: { chartId: string; isOw
       <IconChevronDown size={12} />
     </button>
   );
-  const linkBtn = (href: string, label: string, extra?: ReactNode) => (
-    <a key={label} href={href} className="rb-btn" style={{ textDecoration: "none" }}>
+  const linkBtn = (href: string, label: string, extra?: ReactNode, on = false) => (
+    <a key={label} href={href} className="rb-btn" aria-current={on ? "page" : undefined} data-active={on ? "1" : undefined} style={{ textDecoration: "none" }}>
       <span>{label}</span>
       {extra}
     </a>
@@ -140,17 +153,23 @@ export function ReadingsBar({ chartId, isOwner, input }: { chartId: string; isOw
 
   return (
     <div ref={wrapRef} className="rb-wrap" data-open={open ? "1" : undefined}>
-      <div className="rb-row" role="group" aria-label="Luận giải">
-        {linkBtn(base, "Lá số")}
+      <nav className="rb-row" aria-label="Lá số">
+        {linkBtn(base, "Lá số", undefined, active === "map")}
         <span aria-hidden="true" style={{ width: 1, height: 24, background: "var(--rule)", flexShrink: 0, margin: "0 4px" }} />
         <span className="rb-title">Luận giải</span>
-        {linkBtn(`${base}/overview?periodKind=natal#khung-la-so`, "Khung lá số", done(hasFrameReading(list, f), false))}
+        {linkBtn(`${base}/overview?periodKind=natal#khung-la-so`, "Khung lá số", done(hasFrameReading(list, f), false), active === "overview")}
         {groupBtn("domain", "Luận giải chung", counter(domainDone, DOMAINS.length))}
-        {groupBtn("palace", "Cung", counter(palaceDone, 12))}
+        {groupBtn("palace", "Cung", counter(palaceDone, 12), active === "palace")}
         {input && groupBtn("star", "Sao", counter(countStarReadings(list, f), starTotal))}
-        {groupBtn("period", "Vận hạn", counter(countPeriodReadings(list, f)))}
-        {linkBtn(`${base}/can-xuong`, "Cân xương")}
-      </div>
+        {groupBtn("period", "Vận hạn", counter(countPeriodReadings(list, f)), active === "vanhan")}
+        {linkBtn(`${base}/can-xuong`, "Cân xương", undefined, active === "canxuong")}
+        {trailing && (
+          <>
+            <span className="rb-spacer" aria-hidden="true" />
+            {trailing}
+          </>
+        )}
+      </nav>
 
       {open && (
         <>

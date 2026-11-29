@@ -614,6 +614,16 @@ html, body {
 .rb-title { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); margin-right: 6px; white-space: nowrap; flex-shrink: 0; }
 .rb-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--ink); font: 500 14px var(--sans); white-space: nowrap; cursor: pointer; flex-shrink: 0; }
 .rb-btn:hover, .rb-btn[data-open="1"] { background: var(--paper-raised); border-color: var(--line); }
+.rb-btn[data-active="1"] { background: var(--paper-raised); border-color: var(--line); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+.rb-spacer { flex: 1 0 12px; }
+.rb-lens { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--ink); font: 500 13px var(--sans); white-space: nowrap; flex-shrink: 0; text-decoration: none; box-sizing: border-box; }
+.rb-lens[data-active="1"] { box-shadow: inset 0 0 0 1px var(--accent); }
+/* Màn vừa: hàng không đủ chỗ → gọn lại, Cách luận lên đầu (luôn thấy), phần còn lại cuộn ngang. */
+@media (max-width: 1279px) {
+  .rb-title { display: none; }
+  .rb-row .rb-btn { padding: 0 9px; }
+  .rb-lens { order: -1; }
+}
 .rb-btn:focus-visible, .rb-item:focus-visible, .rb-step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .rb-backdrop { display: none; }
 .rb-panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper-raised); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0,0,0,0.14); padding: 16px 24px 20px; max-height: min(70vh, 620px); overflow-y: auto; }
@@ -634,6 +644,9 @@ html, body {
 @media (max-width: 767px) {
   .rb-wrap[data-open="1"] { z-index: 110; }
   .rb-row { padding: 4px 12px; gap: 4px; }
+  /* Điện thoại: Cách luận lên đầu hàng (hàng cuộn ngang); Thông tin / Kết nối đã có ở tab bar đáy. */
+  .rb-lens { order: -1; min-height: 40px; }
+  .rb-spacer, .rb-desk { display: none !important; }
   .rb-backdrop { display: block; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 100; }
   .rb-panel { position: fixed; left: 0; right: 0; top: auto; bottom: 0; z-index: 101; max-height: 80vh; border-radius: 16px 16px 0 0; border-top: 1px solid var(--line); padding: 4px 16px calc(16px + env(safe-area-inset-bottom)); }
   .rb-sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
