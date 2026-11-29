@@ -23,7 +23,7 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
     essence: "Trường tự chủ + định vị — phẩm chất 'làm chủ vị trí' của bản thể.",
     tendencies:
       "Khi trường này được kích hoạt, biểu hiện là khả năng giữ trục, đứng vững giữa biến động, tự đặt quy tắc cho mình. Mặt sáng: tự chủ điềm đạm, có khả năng dung chứa người khác mà không bị cuốn theo. Mặt khuất: cô lập trên đỉnh, khó tiếp nhận giúp đỡ vì 'tự đủ', dễ sinh cảm giác 'hơn người' không nói ra.",
-    brightnessNote: "Miếu/Vượng: trục vững tự nhiên, không cần phải cố. Hãm: bị động ngồi vào vai trò không hợp, cảm giác mệt khi phải 'làm vua' miễn cưỡng.",
+    brightnessNote: "Miếu (Tỵ, Ngọ, Dần, Thân) và Vượng (Thìn, Tuất): trục vững tự nhiên, không cần phải cố. Đắc (Sửu, Mùi): vững nhưng hay liều. Bình hòa (Hợi, Tý, Mão, Dậu): trục kém rực rỡ, uy lực giảm, cần chủ động nuôi hơn. Tân Biên không xếp Tử Vi vào Hãm địa.",
   },
 
   "Thiên Cơ": {
@@ -37,7 +37,7 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
     essence: "Trường biểu đạt + soi sáng — năng lượng chiếu ra ngoài, làm rõ.",
     tendencies:
       "Trường này tăng xác suất biểu hiện rõ ràng, công khai, nhiệt thành. Mặt sáng: cởi mở, ấm, dễ cho người khác thấy mình. Mặt khuất: cháy nhanh, cần được công nhận, dễ kiệt sức khi chiếu sáng cho quá nhiều người.",
-    brightnessNote: "Miếu (Mão-Tỵ-Ngọ): rạng rỡ, năng lượng dương ổn định. Hãm (Tuất-Hợi-Tý): ánh sáng yếu, dễ cảm thấy bản thân 'không nổi', cần học cách chiếu sáng nội tâm trước khi chiếu ra ngoài.",
+    brightnessNote: "Miếu (Tỵ, Ngọ) và Vượng (Dần, Mão, Thìn): rạng rỡ, năng lượng dương ổn định, thuận hơn với người sinh ban ngày. Đắc (Sửu, Mùi). Hãm (Thân, Dậu, Tuất, Hợi, Tý): ánh sáng yếu, dễ cảm thấy bản thân 'không nổi', cần học chiếu sáng nội tâm trước khi chiếu ra ngoài.",
   },
 
   "Vũ Khúc": {
@@ -72,14 +72,14 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
     essence: "Trường nội tâm + tinh tế — chiều sâu thầm lặng, ánh trăng không chiếu thẳng.",
     tendencies:
       "Trường này tăng xác suất cảm nhận tinh, đọc người qua không-lời. Mặt sáng: trực giác sắc, lòng từ ngầm, sáng tạo nội tại. Mặt khuất: dễ đắm trong tâm trạng, ngại bộc lộ, có thể tự cô lập về cảm xúc.",
-    brightnessNote: "Miếu (Hợi-Tý-Sửu): trăng tròn, năng lượng âm sâu mà sáng. Hãm (Mão-Tỵ-Ngọ): trăng yếu, dễ rơi vào u uẩn không tên.",
+    brightnessNote: "Miếu (Dậu, Tuất, Hợi) và Vượng (Thân, Tý): trăng sáng, năng lượng âm sâu mà rõ, thuận hơn với người sinh ban đêm. Đắc (Sửu, Mùi). Hãm (Dần, Mão, Thìn, Tỵ, Ngọ): trăng yếu, dễ rơi vào u uẩn không tên.",
   },
 
   "Tham Lang": {
     essence: "Trường khao khát + giao cảm — động cơ muốn (vật chất, người, trải nghiệm).",
     tendencies:
       "Trường này tăng cường nhu cầu kết nối, khám phá, sở hữu. Mặt sáng: duyên xã hội cao, sống động, đa năng. Mặt khuất: thèm muốn không nguôi, dễ phân tâm, có thể đánh đổi chiều sâu lấy chiều rộng.",
-    brightnessNote: "Miếu: khao khát hướng vào sáng tạo + tu tập. Hãm: khao khát rời rạc, đuổi theo nhiều thứ cùng lúc.",
+    brightnessNote: "Miếu (Sửu, Mùi), Vượng (Thìn, Tuất), Đắc (Dần, Thân): khao khát gắn với uy quyền và tài lộc nhưng đa dục. Hãm (Tỵ, Hợi, Tý, Ngọ, Mão, Dậu): khao khát rối, đuổi theo nhiều thứ cùng lúc; Tân Biên cũng gắn Tham hãm với xu hướng xuất thế.",
   },
 
   "Cự Môn": {
@@ -100,8 +100,7 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
     essence: "Trường che chở + minh triết — phẩm chất 'người lớn tuổi' bên trong.",
     tendencies:
       "Trường này có sẵn sự khôn ngoan để hóa giải, hòa giải, kéo dài. Mặt sáng: từ tâm, có khả năng giải nạn cho mình + người, ánh nhìn xa. Mặt khuất: cô độc của người 'biết quá nhiều', đôi khi quá xa cách thực tại đời thường.",
-    brightnessNote:
-      "Cách đọc hiện tại: Vượng tại Thân khi tạo thành cách Lương Mã giao trì; Hãm tại Dậu khi mất phù tá Thái Dương.",
+    brightnessNote: "Miếu (Ngọ, Thìn, Tuất), Vượng (Tý, Mão, Dần, Thân), Đắc (Sửu, Mùi): sự che chở rõ, hóa giải được cho mình và người. Hãm (Dậu, Tỵ, Hợi): lòng tốt dễ nhầm lẫn, thất thường, ham chơi.",
   },
 
   "Thất Sát": {
@@ -138,14 +137,14 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
     essence: "Trường tri thức cấu trúc — chữ viết, hệ thống, lý luận.",
     tendencies:
       "Trường này gia tăng khả năng sắp xếp ý thành chữ, học có hệ thống. Mặt sáng: học giỏi, viết được, có khung tư duy rõ. Mặt khuất: lý thuyết suông, mất kết nối với cảm xúc thực.",
-    brightnessNote: "Đắc/Vượng: chữ nghĩa có sức nặng. Hãm: viết nhiều mà ít đọng.",
+    brightnessNote: "Đắc (Thìn, Tuất, Sửu, Mùi, Tỵ, Hợi): chữ nghĩa có sức nặng. Ngoài các cung đó là Hãm: viết nhiều mà ít đọng. Sát tinh, Kỵ, Riêu hội hợp làm cảm hứng lệch sang đam mê.",
   },
 
   "Văn Khúc": {
     essence: "Trường nghệ thuật + biểu cảm — chiều sâu cảm xúc qua hình thức đẹp.",
     tendencies:
       "Trường này tăng tinh tế trong nghệ thuật, lời nói có duyên. Mặt sáng: tài nghệ, thẩm mỹ, kể chuyện hay. Mặt khuất: dễ ủy mị, nghiêng cảm xúc hơn lý.",
-    brightnessNote: "Đắc/Vượng: nghệ thuật chạm sâu. Hãm: cảm xúc tràn không có hình.",
+    brightnessNote: "Đắc (Thìn, Tuất, Sửu, Mùi, Tỵ, Hợi): nghệ thuật chạm sâu. Ngoài các cung đó là Hãm: cảm xúc tràn không có hình.",
   },
 
   "Thiên Khôi": {
@@ -164,28 +163,28 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
     essence: "Trường nhiệt độ cao + bùng phát — lửa rực không kiểm soát hết.",
     tendencies:
       "Trường này tăng xác suất sự kiện đến nhanh và mạnh. Mặt sáng: động lực bùng, hành động nhanh. Mặt khuất: nóng nảy, cháy nhanh, đốt người xung quanh.",
-    brightnessNote: "Miếu: lửa có hướng. Hãm: bùng vào sai chỗ.",
+    brightnessNote: "Đắc (Dần, Mão, Thìn, Tỵ, Ngọ): lửa có hướng. Ngoài các cung đó là Hãm: bùng vào sai chỗ.",
   },
 
   "Linh Tinh": {
     essence: "Trường âm ỉ + uất tích — lửa cháy ngầm dai dẳng.",
     tendencies:
       "Trường này tăng xác suất cảm xúc tích tụ, không bùng ra. Mặt sáng: bền bỉ, khó dập tắt. Mặt khuất: ức chế ngầm, có thể bùng đột ngột sau dồn nén.",
-    brightnessNote: "Miếu: nhiệt nội bền vững. Hãm: chuyển thành nỗi buồn dai.",
+    brightnessNote: "Đắc (Dần, Mão, Thìn, Tỵ, Ngọ): nhiệt nội bền, có hướng. Ngoài các cung đó là Hãm: chuyển thành nỗi buồn dai.",
   },
 
   "Kình Dương": {
     essence: "Trường sắc bén + đối đầu trực diện — thanh đao ra mặt.",
     tendencies:
       "Trường này tăng xác suất xung đột mở, không né. Mặt sáng: dứt khoát, không bị bắt nạt. Mặt khuất: dễ va chạm, làm người ta đề phòng.",
-    brightnessNote: "Miếu: sắc đúng việc. Hãm: tự cắt mình.",
+    brightnessNote: "Đắc (Thìn, Tuất, Sửu, Mùi): sắc đúng việc, quả quyết. Ngoài các cung đó là Hãm: tự cắt mình, dễ liều lĩnh.",
   },
 
   "Đà La": {
     essence: "Trường vướng mắc + vòng vo — đường đi không thẳng.",
     tendencies:
       "Trường này tăng xác suất phải đi đường vòng. Mặt sáng: học được nhiều qua từng đoạn quanh. Mặt khuất: mất thời gian, dễ rơi vào vòng lặp tổn thương.",
-    brightnessNote: "Miếu: vòng có ý nghĩa. Hạn: vòng vô ích, mệt.",
+    brightnessNote: "Đắc (Thìn, Tuất, Sửu, Mùi): đường vòng có ý nghĩa, bền bỉ. Ngoài các cung đó là Hãm: vòng vô ích, mệt.",
   },
 
   "Địa Không": {
@@ -217,23 +216,23 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   // ============================================================
 
   "Long Trì": {
-    essence: "Trường nguồn nước thanh — phẩm chất tinh tế từ chiều sâu.",
-    tendencies: "Tăng xác suất biểu hiện cao quý ngầm, khiếu thẩm mỹ riêng. Mặt sáng: phẩm hạnh, đài các. Mặt khuất: kiêu ngầm, khó hòa nhập với đám đông.",
+    essence: "Trường ôn hòa thanh nhã — nguồn nước trong.",
+    tendencies: "Tăng xu hướng thông minh, ôn hòa, vui vẻ. Tân Biên gắn Long Trì (Thủy) với chuyện cưới hỏi, sinh nở và nhà đất thêm cao đẹp. Mặt sáng: dễ chịu, được lòng người. Mặt khuất: bình thường, ít bứt phá.",
   },
 
   "Phượng Các": {
-    essence: "Trường vương miện — nghi lễ, hình thức cao đẹp.",
-    tendencies: "Tăng xác suất sống trong môi trường có chuẩn mực. Mặt sáng: thanh nhã, trật tự. Mặt khuất: hình thức quá nặng, không thực.",
+    essence: "Trường nhã nhặn vui vẻ — gác phượng.",
+    tendencies: "Tăng xu hướng thông minh, ôn hòa, vui vẻ. Phượng Các (Mộc đới Thổ) cùng Long Trì gắn với cưới hỏi, sinh nở; gặp Xương, Khúc, Khôi, Việt, Tả, Hữu thì thành bộ phò tá Tử, Phủ. Mặt khuất: nhẹ nhàng quá mức, thiếu sức đẩy.",
   },
 
   "Hoa Cái": {
-    essence: "Trường tán thiêng — cô độc của người có thị hiếu khác biệt.",
-    tendencies: "Tăng xu hướng nghiêng về tâm linh, nghệ thuật, độc đáo. Mặt sáng: chiều sâu tinh thần. Mặt khuất: cô độc, khó tìm được người thật sự đồng điệu.",
+    essence: "Trường vẻ uy nghi bên ngoài — cái lọng hoa che trên đầu.",
+    tendencies: "Tăng xu hướng toát ra dáng vẻ đẹp đẽ, trang trọng, được nể. Mặt sáng: uy nghi, hợp việc cầu công danh; gặp Long Trì, Phượng Các, Bạch Hổ thì thành bộ Tứ Linh. Mặt khuất: chú trọng vẻ ngoài, kiêu kỳ; gặp Mộc Dục, Thiên Riêu hội hợp thì nghiêng về đa tình.",
   },
 
   "Bạch Hổ": {
-    essence: "Trường sát khí + uy lực — không phô nhưng có sức răn.",
-    tendencies: "Tăng xác suất gặp việc cần đối đầu hoặc xung đột pháp lý. Mặt sáng: uy nghiêm, được nể. Mặt khuất: dễ liên quan kiện tụng, tranh chấp.",
+    essence: "Trường dũng mãnh bạo tợn — Bại tinh thuộc Kim.",
+    tendencies: "Tăng xu hướng gặp việc cần đối đầu, mất mát, hao tài. Tân Biên xếp Bạch Hổ vào nhóm Bại tinh; gặp Tấu Thư thì thành 'Hổ đội hòm sắt', lợi cho học hành, thi cử, công danh; gặp Phi Liêm thành 'Hổ mọc cánh'. Mặt sáng: dứt khoát, được nể. Mặt khuất: va chạm, tang thương, bệnh tật khi gặp nhiều sao mờ ám.",
   },
 
   "Thái Tuế": {
@@ -247,8 +246,8 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
 
   "Điếu Khách": {
-    essence: "Trường viếng-thăm — đến gặp lúc người khác đang khó.",
-    tendencies: "Tăng xác suất ở vai 'người an ủi'. Mặt sáng: lòng từ. Mặt khuất: dễ hấp thu năng lượng nặng từ người khác.",
+    essence: "Trường nói năng phóng khoáng — khách đến thăm.",
+    tendencies: "Tăng xu hướng hay khoe khoang, nói năng thiếu cẩn thận, ham chơi, hơi khinh người. Tân Biên gắn Điếu Khách (Hỏa) với bệnh tật, tai nạn, tang thương, nhất là khi gặp Tang, Hình. Mặt sáng: hoạt bát, cởi mở. Mặt khuất: dễ phát ngôn gây hiểu lầm, dễ gặp việc buồn.",
   },
 
   "Quan Phù": {
@@ -307,13 +306,13 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
 
   "Thiên Hình": {
-    essence: "Trường giới luật + tự khắc — vị quan tòa nội tâm.",
-    tendencies: "Tăng kỷ luật tự thân. Mặt sáng: nguyên tắc rõ. Mặt khuất: tự ngược đãi, phán xét bản thân quá nghiêm.",
+    essence: "Trường dũng mãnh và kỷ luật — thanh kiếm của vị quan tòa.",
+    tendencies: "Tăng xu hướng dũng mãnh, sát phạt, có oai phong; liên quan đến quân sự, giải phẫu. Tân Biên ghi Thiên Hình (Hỏa) chế được tính hoa nguyệt của Đào, Hồng; ở Dần đắc cách 'Hổ hàm kiếm'. Mặt sáng: nguyên tắc rõ. Mặt khuất: tự phán xét quá nghiêm, hoặc gặp sát tinh thì thành va chạm gay gắt.",
   },
 
   "Thiên Riêu": {
-    essence: "Trường mê đắm — sức hấp dẫn nguy hiểm.",
-    tendencies: "Tăng xác suất chìm vào điều ham. Mặt sáng: đam mê sâu. Mặt khuất: lụy, mất tự chủ.",
+    essence: "Trường đa nghi và say mê — sức hút khó cưỡng.",
+    tendencies: "Tăng xu hướng đa nghi, huyễn hoặc, có tín ngưỡng. Tân Biên ghi Thiên Riêu (Thủy) đắc địa (Dần, Mão, Dậu, Tuất) thì chìm vào tửu sắc cũng không nhơ nhuốc, hãm địa thì nguy khốn vì tửu sắc. Mặt sáng: đam mê sâu. Mặt khuất: lụy, mất tự chủ.",
   },
 
   "Thiên Diêu": {
@@ -332,8 +331,8 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
 
   "Ân Quang": {
-    essence: "Trường ân điển ngầm — phước báu từ Văn Xương lan tỏa.",
-    tendencies: "Tăng xác suất nhận được điều tốt mà không xin. Mặt sáng: ân ngầm bền. Mặt khuất: dễ coi nhẹ ân nhân.",
+    essence: "Trường ôn hòa trọng ân nghĩa.",
+    tendencies: "Tăng xu hướng thông minh, vui vẻ, ôn hòa, trọng ân nghĩa. Tân Biên ghi Ân Quang (Mộc) cứu khổn phò nguy, chế được tính hoa nguyệt của Đào, Hồng. Mặt sáng: được nhiều người quý. Mặt khuất: dễ coi nhẹ ân nhân.",
   },
 
   "Thiên Quý": {
@@ -342,8 +341,8 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
 
   "Thiên Tài": {
-    essence: "Trường năng khiếu — tài tự nhiên không cần học hết.",
-    tendencies: "Tăng tài năng bẩm sinh. Mặt sáng: làm dễ thứ người khác phải vật lộn. Mặt khuất: lười luyện, đứng yên một chỗ.",
+    essence: "Trường điều tiết — làm nhẹ bớt sao đi cùng.",
+    tendencies: "Tân Biên mô tả Thiên Tài (Thổ) giảm bớt ảnh hưởng của sao đi cùng, dù sao đó sáng hay mờ. Gặp Nhật hoặc Nguyệt sáng sủa thì che bớt ánh sáng, gặp Nhật hoặc Nguyệt mờ thì làm sáng tỏ. Mặt sáng: hạ nhiệt điều quá cực. Mặt khuất: làm nhạt điều đang cần rực rỡ.",
   },
 
   "Thiên Thọ": {
@@ -352,18 +351,18 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
 
   "Cô Thần": {
-    essence: "Trường cô đơn nam — đứng riêng, không hòa.",
-    tendencies: "Tăng xác suất cảm thấy 'không thuộc về'. Mặt sáng: tự lập nội tâm. Mặt khuất: cô đơn dai, khó chia sẻ.",
+    essence: "Trường cô độc lạnh lùng — đứng riêng.",
+    tendencies: "Tăng xu hướng cô độc, lạnh lùng, khó tính, không thích giao thiệp. Tân Biên ghi Cô Thần (Thổ) giữ của bền vững nhưng bất lợi cho cưới hỏi và sự đoàn tụ của vợ chồng. Mặt sáng: tự lập nội tâm. Mặt khuất: khó chia sẻ, ngại thân mật.",
   },
 
   "Quả Tú": {
-    essence: "Trường cô đơn nữ — phẩm chất 'một mình' đặc trưng.",
-    tendencies: "Tăng xác suất chọn ở một mình. Mặt sáng: tự tại. Mặt khuất: ngại thân mật.",
+    essence: "Trường cô độc lạnh lùng — đi cùng Cô Thần.",
+    tendencies: "Tăng xu hướng cô độc, lạnh lùng, khó tính, không thích giao thiệp. Tân Biên ghi Quả Tú (Thổ) cùng Cô Thần giữ của bền vững nhưng bất lợi cho cưới hỏi và sự đoàn tụ. Mặt sáng: tự tại. Mặt khuất: ngại thân mật.",
   },
 
   "Phá Toái": {
-    essence: "Trường vỡ vụn — cấu trúc tan thành mảnh.",
-    tendencies: "Tăng xác suất sự kiện tan rã. Mặt sáng: dạy chấp nhận đổ nát như chu kỳ. Mặt khuất: tổn thất nhỏ tích thành lớn.",
+    essence: "Trường táo bạo chóng chán — phá ngang.",
+    tendencies: "Tăng xu hướng táo bạo, chóng chán, làm dở rồi bỏ, gây trở ngại cho công việc. Tân Biên ghi Phá Toái (Hỏa đới Kim) có hao tán. Mặt sáng: dám cắt bỏ. Mặt khuất: tổn thất nhỏ tích thành lớn.",
   },
 
   "Hỉ Thần": {
@@ -387,18 +386,18 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
 
   "Tấu Thư": {
-    essence: "Trường văn thư — giấy tờ + giao tiếp chính thức.",
-    tendencies: "Tăng xác suất thư từ, thông báo, tin tức. Mặt sáng: kết nối hành chính suôn. Mặt khuất: rườm rà, vướng giấy tờ.",
+    essence: "Trường ăn nói khéo — lời nói và văn chương.",
+    tendencies: "Tăng xu hướng vui vẻ, nói năng khôn khéo. Tân Biên ghi Tấu Thư (Kim) lợi cho làm văn, đàm luận và đàn hát. Mặt sáng: diễn đạt có duyên. Mặt khuất: khéo lời hơn khéo việc.",
   },
 
   "Phi Liêm": {
-    essence: "Trường truyền tin nhanh — gió đưa tin xa.",
-    tendencies: "Tăng xác suất tin lan tỏa nhanh (đúng hoặc sai). Mặt sáng: tiếng vang. Mặt khuất: tin đồn không kiểm chứng.",
+    essence: "Trường nhanh nhẹn — mũi tên bay.",
+    tendencies: "Tăng xu hướng vui vẻ, nhanh nhẹn; đi cùng sao nào thì đưa điều của sao đó đến nhanh. Tân Biên ghi Phi Liêm (Hỏa) không lợi cho sinh nở, ở Tử Tức hay Huynh Đệ làm giảm số con hoặc số anh chị em. Mặt sáng: nhanh. Mặt khuất: vội, dễ đến cả điều không mong.",
   },
 
   "Lưu Hà": {
-    essence: "Trường dòng chảy ngầm — chảy qua mà không hiện rõ.",
-    tendencies: "Tăng xác suất ảnh hưởng từ xa, không nhìn thấy nguồn. Mặt sáng: được trợ ngầm. Mặt khuất: bị tác động mà không biết.",
+    essence: "Trường thâm trầm gay gắt — sao Thủy hay gây họa.",
+    tendencies: "Tân Biên ghi Lưu Hà (Thủy) thâm trầm, gian hiểm, hay gây tai họa, nhất là khi gặp Kiếp Sát đồng cung. Mặt sáng: cảnh giác với điều ngầm. Mặt khuất: dễ nghi kỵ, tự làm căng mình.",
   },
 
   "Giải Thần": {
@@ -407,8 +406,8 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
 
   "Đài Phụ": {
-    essence: "Trường danh hiệu — bằng cấp, chức vị chính thức.",
-    tendencies: "Tăng xác suất đạt được danh phận. Mặt sáng: được công nhận. Mặt khuất: gắn giá trị bản thân vào danh hiệu.",
+    essence: "Trường hiếu danh — chuộng hình thức bề ngoài.",
+    tendencies: "Tăng xu hướng tự đắc, khoe khoang, hiếu danh, ưa hình thức. Tân Biên ghi Thai Phụ (Kim đới Thổ) lợi cho thi cử, cầu công danh. Mặt sáng: được công nhận chính thức. Mặt khuất: gắn giá trị bản thân vào danh hiệu.",
   },
 
   "Phong Cáo": {
@@ -417,13 +416,13 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
 
   "Thiên Quan": {
-    essence: "Trường quan trên — quyền uy cao.",
-    tendencies: "Tăng xác suất gặp người có quyền giúp. Mặt sáng: quan hệ cấp cao. Mặt khuất: phụ thuộc cấp trên.",
+    essence: "Trường đức độ tín ngưỡng — Thiên Quan Quý Nhân.",
+    tendencies: "Tăng xu hướng có đức độ, lòng tín ngưỡng, nhân hậu, từ thiện. Tân Biên ghi Thiên Quan (Hỏa) giải trừ bệnh tật, tai họa và gia tăng phúc thọ. Mặt sáng: được nâng đỡ. Mặt khuất: ỷ lại vào phước.",
   },
 
   "Thiên Phúc": {
-    essence: "Trường phước thần — ân điển từ cao.",
-    tendencies: "Tăng xác suất được che chở tinh thần. Mặt sáng: an tâm sâu. Mặt khuất: ỷ lại 'phước có sẵn'.",
+    essence: "Trường đức độ tín ngưỡng — Thiên Phúc Quý Nhân.",
+    tendencies: "Tăng xu hướng có đức độ, lòng tín ngưỡng, nhân hậu, từ thiện. Tân Biên ghi Thiên Phúc (Thổ) giải trừ bệnh tật, tai họa và gia tăng phúc thọ. Mặt sáng: an tâm sâu. Mặt khuất: ỷ lại 'phước có sẵn'.",
   },
 
   "Thiên Trù": {
@@ -437,13 +436,13 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
 
   "Thiên Thương": {
-    essence: "Trường tổn thương — vết xước âm thầm.",
-    tendencies: "Tăng xác suất cảm xúc bị chạm. Mặt sáng: nhạy cảm tinh tế. Mặt khuất: dễ tổn thương dài.",
+    essence: "Trường buồn thảm — vết xước âm thầm.",
+    tendencies: "Tân Biên ghi Thiên Thương (Thổ) buồn thảm, gây tang thương, bệnh tật, ngăn trở công việc; gặp Xương, Khúc thì nặng thêm. Mặt sáng: nhạy cảm tinh tế. Mặt khuất: dễ tổn thương dài.",
   },
 
   "Thiên Sứ": {
-    essence: "Trường sứ giả của tổn — tin xấu đến.",
-    tendencies: "Tăng xác suất nghe tin không vui. Mặt sáng: chuẩn bị tâm. Mặt khuất: mang nỗi buồn của người khác.",
+    essence: "Trường buồn thảm — đi cùng Thiên Thương.",
+    tendencies: "Tân Biên ghi Thiên Sứ (Thủy) buồn thảm, đem lại điều không may, ngăn trở công việc. Mặt sáng: chuẩn bị tâm trước. Mặt khuất: mang nỗi buồn của người khác.",
   },
 
   "Hoa Cái ": {
@@ -452,8 +451,8 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
 
   "Triệt Lộ": {
-    essence: "Trường phanh đột ngột — cắt dòng năng lượng.",
-    tendencies: "Tăng xác suất chuyện đang đi bị 'ngắt' tạm. Mặt sáng: cơ hội rẽ hướng, lùi quan sát. Mặt khuất: chậm phát, đứt mạch.",
+    essence: "Trường phanh đột ngột — Triệt Lộ Không Vong.",
+    tendencies: "Tân Biên viết Triệt chỉ có ảnh hưởng mạnh từ lúc sinh đến năm 30 tuổi, sau đó kém dần. Sao sáng gặp Triệt thì bị che bớt, sao mờ (hãm) gặp Triệt lại thành sáng. Mặt sáng: cơ hội rẽ hướng, lùi quan sát. Mặt khuất: chậm phát, đứt mạch.",
     brightnessNote: "Hai cung Triệt được đọc như một cặp — xem dấu 'Triệt ↔ X' trên ô cung.",
   },
 
@@ -463,9 +462,9 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
 
   "Tuần Không": {
-    essence: "Trường không-tuần — chi không nằm trong Hoa Giáp tuần.",
-    tendencies: "Tăng xác suất giai đoạn 'lửng' — chưa có gì rõ. Mặt sáng: thời gian chiêm nghiệm. Mặt khuất: phát triển bị chậm.",
-    brightnessNote: "Tuần làm chậm khí ở hai cung kề: một cung được an trực tiếp và một cung đi cùng để đọc thành cặp.",
+    essence: "Trường án ngữ suốt đời — Tuần Trung Không Vong.",
+    tendencies: "Tân Biên viết Tuần có ảnh hưởng mạnh mẽ suốt đời người, án ngữ hai cung kề. Sao sáng gặp Tuần thì bị che bớt ánh sáng, sao mờ (hãm) gặp Tuần lại thành sáng. Mặt sáng: cơ hội lùi lại chiêm nghiệm. Mặt khuất: phát triển bị chậm.",
+    brightnessNote: "Tuần án ngữ hai cung kề: một cung được an trực tiếp và một cung đi cùng để đọc thành cặp.",
   },
 
   "Thiên Vu": {
@@ -517,8 +516,8 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
     tendencies: "Cung này pha 'nghỉ' — không phải bệnh, là tạm dừng. Mặt sáng: thời gian ngắn nghỉ-có-chủ-ý. Mặt khuất: trì trệ kéo dài.",
   },
   "Kiếp Sát": {
-    essence: "Trường cướp đoạt — mất đột ngột không báo.",
-    tendencies: "Tăng xác suất mất đi (vật chất, người, niềm tin). Mặt sáng: dạy không bám chấp. Mặt khuất: tổn thương nặng nếu không phòng bị.",
+    essence: "Trường sát phạt — Địa Kiếp thứ hai.",
+    tendencies: "Tân Biên ghi Kiếp Sát (Hỏa) sát phạt, gây tai họa, liên quan đến đâm chém, mổ cắt; tọa thủ Mệnh hoặc Tật Ách thì có đặc tính như Địa Kiếp. Mặt sáng: dạy không bám chấp. Mặt khuất: tổn thương nặng nếu không phòng bị.",
   },
   "Tai Sát": {
     essence: "Trường tai họa — chuyện đến từ ngoài.",
@@ -558,6 +557,86 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
     tendencies: "Tăng xác suất liên quan giấy tờ pháp lý, kỷ luật chính thức. Mặt sáng: được công nhận chính danh. Mặt khuất: kiện cáo, vướng pháp lý.",
   },
 
+  "Thiên Y": {
+    essence: "Trường cẩn thận sạch sẽ — cứu giải bệnh.",
+    tendencies: "Tăng xu hướng sạch sẽ, cẩn thận. Tân Biên ghi Thiên Y (Thủy) cứu giải bệnh tật; gặp Thiên Hình, Lộc thì liên quan đến y dược. Mặt sáng: chăm sóc thân thể kỹ. Mặt khuất: lo lắng về sức khỏe quá mức.",
+  },
+
+  "Thiên Giải": {
+    essence: "Trường khoan hòa cứu khổn.",
+    tendencies: "Tăng xu hướng có đức độ, khoan hòa, nhân hậu, từ thiện, cứu khổn phò nguy. Tân Biên ghi Thiên Giải (Hỏa) giải trừ bệnh tật, tai họa và gia tăng phúc thọ. Mặt sáng: gỡ rối cho mình và người. Mặt khuất: ỷ lại 'sẽ có người gỡ'.",
+  },
+
+  "Địa Giải": {
+    essence: "Trường khoan hòa cứu khổn — đi cùng Thiên Giải.",
+    tendencies: "Tăng xu hướng có đức độ, khoan hòa, nhân hậu, từ thiện. Tân Biên ghi Địa Giải (Thổ) giải trừ bệnh tật, tai họa và gia tăng phúc thọ. Mặt sáng: hóa giải. Mặt khuất: ngại va chạm.",
+  },
+
+  "Lưu Niên Văn Tinh": {
+    essence: "Trường chuộng văn chương — sao Hỏa theo năm.",
+    tendencies: "Tăng xu hướng thông minh, chuộng bằng sắc. Tân Biên ghi Lưu Niên Văn Tinh (Hỏa) lợi cho học hành, thi cử, cầu công danh. Mặt sáng: học hành thuận. Mặt khuất: chuộng danh hơn thực học.",
+  },
+
+  "Đẩu Quân": {
+    essence: "Trường nghiêm nghị khắc nghiệt — giữ của bền.",
+    tendencies: "Tăng xu hướng nghiêm nghị, khắc nghiệt, giữ của bền vững. Tân Biên ghi Đẩu Quân (Hỏa) không lợi cho sinh nở; gặp nhiều sát tinh thì gian giả, quỷ quyệt; ở Quan Lộc gặp nhiều sao sáng, nhất là Tử, Phủ thì hiển đạt. Mặt sáng: kỷ cương. Mặt khuất: cứng nhắc, xa cách.",
+  },
+
+  "Thiên La": {
+    essence: "Trường kìm hãm ở Thìn — lưới trời.",
+    tendencies: "Tân Biên ghi Thiên La (Thổ) kìm hãm, gây rắc rối, ngăn trở công việc, nghĩa gốc là bắt bớ giam cầm. Cố định ở cung Thìn. Mặt sáng: dạy sự kiên nhẫn gỡ từng mối. Mặt khuất: cảm giác bị giữ lại, càng gắng càng chặt.",
+  },
+
+  "Địa Võng": {
+    essence: "Trường kìm hãm ở Tuất — lưới đất.",
+    tendencies: "Tân Biên ghi Địa Võng (Thổ) kìm hãm, gây rắc rối, ngăn trở công việc, nghĩa gốc là bắt bớ giam cầm. Cố định ở cung Tuất. Mặt sáng: dạy sự kiên nhẫn gỡ từng mối. Mặt khuất: cảm giác bị giữ lại.",
+  },
+
+  "Thiếu Dương": {
+    essence: "Trường vui vẻ hòa nhã — mặt trời nhỏ.",
+    tendencies: "Tăng xu hướng thông minh, vui vẻ, hòa nhã, nhân hậu, từ thiện. Tân Biên ghi Thiếu Dương (Hỏa) giải trừ bệnh tật, tai họa nhỏ; đồng cung Nhật sáng sủa thì rất rực rỡ ('mặt trời thứ hai'). Mặt sáng: ấm áp. Mặt khuất: nhẹ dạ.",
+  },
+
+  "Thiếu Âm": {
+    essence: "Trường vui vẻ hòa nhã — mặt trăng nhỏ.",
+    tendencies: "Tăng xu hướng thông minh, vui vẻ, hòa nhã, nhân hậu, từ thiện. Tân Biên ghi Thiếu Âm (Thủy) giải trừ bệnh tật, tai họa nhỏ; gặp Khoa thì thành bộ gia tăng phúc thọ, cứu khổn phò nguy. Mặt sáng: dịu dàng. Mặt khuất: ngại va chạm.",
+  },
+
+  "Tử Phù": {
+    essence: "Trường buồn thảm — Tử Phù (Hỏa).",
+    tendencies: "Tân Biên ghi Tử Phù (Hỏa) buồn thảm, chủ tang thương, gây rắc rối, ngăn trở mọi việc. Mặt sáng: nhắc nhớ sự hữu hạn. Mặt khuất: u uẩn kéo dài.",
+  },
+
+  "Trực Phù": {
+    essence: "Trường buồn thảm — Trực Phù (Hỏa).",
+    tendencies: "Tân Biên ghi Trực Phù (Hỏa) buồn thảm, chủ tang thương, gây rắc rối, ngăn trở mọi việc. Mặt sáng: nhắc nhớ sự hữu hạn. Mặt khuất: u uẩn kéo dài.",
+  },
+
+  "Tuế Phá": {
+    essence: "Trường ngang ngược phá tán — Tuế Phá (Hỏa).",
+    tendencies: "Tăng xu hướng ngang ngược, phá tán. Tân Biên ghi Tuế Phá tọa thủ Mệnh hoặc Thân thì răng xấu, hay đau. Mặt sáng: dám phá lệ. Mặt khuất: phá luôn điều đang tốt.",
+  },
+
+  "Nguyệt Đức": {
+    essence: "Trường đức độ đoan chính.",
+    tendencies: "Tăng xu hướng có đức độ, đoan chính, nhân hậu. Tân Biên ghi Nguyệt Đức (Hỏa) chế được tính hoa nguyệt của Đào, Hồng và giải trừ bệnh tật nhỏ. Mặt sáng: ngay thẳng. Mặt khuất: quá tự tin vào cái 'đúng' của mình.",
+  },
+
+  "Quốc Ấn": {
+    essence: "Trường giữ chức vị quyền hành.",
+    tendencies: "Tân Biên ghi Quốc Ấn (Thổ) lợi cho thi cử, cầu công danh, gìn giữ chức vị quyền hành; gặp Tuần, Triệt án ngữ thì ngăn trở công việc. Mặt sáng: vai trò rõ. Mặt khuất: cứng nhắc trong khuôn.",
+  },
+
+  "Thiên Không": {
+    essence: "Trường hoang hủy — rỗng ruột.",
+    tendencies: "Tân Biên ghi Thiên Không (Hỏa) hoang hủy, phá tán, gian hùng, quỷ quyệt nhưng chẳng làm nên việc gì. Ở Mệnh đồng cung Đào thì xảo trá đa mưu, đồng cung Hồng thì thích ẩn dật, tu hành. Mặt sáng: không bám hình tướng. Mặt khuất: bỏ dở, thiếu kết quả.",
+  },
+
+  "Đường Phù": {
+    essence: "Trường đường bệ uy nghi.",
+    tendencies: "Tăng xu hướng đường bệ, uy nghi. Tân Biên ghi Đường Phù (Mộc) lợi cho cầu công danh và việc tậu nhà đất; đồng cung Hổ thì có chuyện bắt bớ. Mặt sáng: có phong thái. Mặt khuất: nặng về hình thức.",
+  },
+
   // Vòng Tràng Sinh (12 stages)
   "Tràng Sinh": { essence: "Khởi đầu — sinh khí non.", tendencies: "Cung mang giai đoạn 'mới chào đời' — nguyên sơ, đầy tiềm năng nhưng chưa định hình." },
   "Mộc Dục": { essence: "Tắm gội — thanh lọc đầu đời.", tendencies: "Cung có pha 'rửa sạch' — dễ bị cám dỗ + cũng dễ thay đổi tích cực." },
@@ -577,8 +656,9 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
 const ALIASES: Record<string, string> = {
   "Triệt": "Triệt Lộ",
   "Tuần": "Tuần Không",
-  "Bác Sỹ": "Bác Sĩ",
-  "Lực Sỹ": "Lực Sĩ",
+  "Bác Sĩ": "Bác Sỹ",
+  "Lực Sĩ": "Lực Sỹ",
+  "Hỷ Thần": "Hỉ Thần",
   "Đào Hoa": "Hàm Trì",
   "Thiên Riêu": "Thiên Diêu",
   "Thai Phụ": "Đài Phụ",
