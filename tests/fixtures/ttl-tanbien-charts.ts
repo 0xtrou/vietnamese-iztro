@@ -3,7 +3,7 @@
  * trang 272-275 của bản scan https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf.
  * Chép theo TÊN CUNG (không theo ô vị trí, vì sơ đồ in trong sách xoay/đặt nhãn chi không nhất quán).
  * Bỏ: chính tinh + độ sáng (agent độ sáng lo), Tuần/Triệt (hình vẽ trong sách không khớp bảng 8.37),
- * Lưu Hà (bảng 8.31 mâu thuẫn với lá số 2 và 4 — chưa chốt, app chưa an Lưu Hà), hai sao "Quan Phù/Quan Phủ" (sách in lẫn tên vòng Thái Tuế và vòng Bác Sĩ), "Thiếu Dương" lặp ở lá số 4.
+ * Lưu Hà (lá số 2 và 4 vẽ ở Thìn, lệch bảng 8.31 Tân → Mão: lỗi dàn trang bản gõ lại, chủ dự án chốt theo bảng), hai sao "Quan Phù/Quan Phủ" (sách in lẫn tên vòng Thái Tuế và vòng Bác Sĩ), "Thiếu Dương" lặp ở lá số 4.
  * Tên sao theo cách viết của app (Bác Sĩ, Lực Sĩ, "Lưu Niên" → "Lưu Niên Văn Tinh").
  */
 export interface TanBienChart {

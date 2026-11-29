@@ -26,6 +26,8 @@ const REF_QUAN_PHUC: [string, string][] = [ // 8.24 (Thiên Quan, Thiên Phúc)
   ["Mùi", "Dậu"], ["Thìn", "Thân"], ["Tỵ", "Tý"], ["Dần", "Hợi"], ["Mão", "Mão"],
   ["Dậu", "Dần"], ["Hợi", "Ngọ"], ["Dậu", "Tỵ"], ["Tuất", "Ngọ"], ["Ngọ", "Tỵ"],
 ];
+// 8.31 Lưu Hà (Giáp…Quý)
+const REF_LUU_HA = ["Dậu", "Tuất", "Mùi", "Thìn", "Tỵ", "Ngọ", "Thân", "Mão", "Hợi", "Dần"].map(b);
 const REF_THIEN_TRU = ["Tỵ", "Ngọ", "Tý", "Tỵ", "Ngọ", "Thân", "Dần", "Ngọ", "Dậu", "Tuất"].map(b); // 8.32
 const REF_VAN_TINH = ["Tỵ", "Ngọ", "Thân", "Dậu", "Thân", "Dậu", "Hợi", "Tý", "Dần", "Mão"].map(b); // 8.33
 const grp = (groups: string[][], vals: string[]) => {
@@ -106,13 +108,14 @@ describe("lá số mẫu trong Tân Biên (tr. 272–275): phụ tinh + 4 vòng 
     expect(String(a.chineseDate).startsWith(c.chinese)).toBe(true);
     expect(a.fiveElementsClass).toBe(c.cuc);
     const SKIP = new Set(["Quan Phù", "Quan Phủ", "Thiếu Dương"]); // sách in lẫn tên hai vòng
+    // Lưu Hà không có trong fixture: lá số mẫu 2 và 4 (năm Tân) vẽ Lưu Hà ở Thìn, lệch bảng 8.31 (Tân → Mão) — lỗi dàn trang, test Lưu Hà ở bài quét 10 can.
     for (const p of a.palaces) {
       const bookName = p.name === "Tử Nữ" ? "Tử Tức" : p.name;
       const expected = c.stars[bookName];
       expect(expected, `thiếu cung ${bookName} trong fixture`).toBeTruthy();
       const have = new Set<string>([
         ...[...p.minorStars, ...p.adjectiveStars].map((s) => s.name as string),
-        p.changsheng12, p.boshi12, p.suiqian12, p.jiangqian12, // Kiếp Sát của iztro chỉ nằm ở vòng Tướng Tiền
+        p.changsheng12, p.boshi12, p.suiqian12,
       ]);
       for (const s of [...p.majorStars, ...p.minorStars, ...p.adjectiveStars]) if (s.mutagen) have.add("Hóa " + s.mutagen);
       for (const s of expected) {
@@ -134,6 +137,13 @@ describe("quét nhiều lá số: mọi phụ tinh + 4 vòng theo đúng bảng 
       }
     }
   }
+  it("Lưu Hà đủ 10 can (bảng 8.31, Tân → Mão)", () => {
+    for (let y = 1990; y < 2000; y++) {
+      const { a, stem } = lunarChart(y, 6, 10, 4, "male");
+      expect(starMap(a).get("Lưu Hà")).toBe(REF_LUU_HA[stem]);
+    }
+    expect(BR[REF_LUU_HA[7]]).toBe("Mão");
+  });
   it(`${cases.length} lá số`, () => {
     const problems: string[] = [];
     const chk = (cond: boolean, msg: string) => { if (!cond && problems.length < 25) problems.push(msg); };
@@ -157,13 +167,16 @@ describe("quét nhiều lá số: mọi phụ tinh + 4 vòng theo đúng bảng 
       chk(at("Quốc Ấn") === m12(loc + 8) && at("Đường Phù") === m12(loc - 7), `${id}: Quốc Ấn/Đường Phù`);
       chk(at("Lưu Niên Văn Tinh") === REF_VAN_TINH[stem] && at("Lưu Niên Văn Tinh") === m12(loc + 3), `${id}: Lưu Niên Văn Tinh`);
       chk(at("Thiên Trù") === REF_THIEN_TRU[stem], `${id}: Thiên Trù`);
-      // Canh: bản scan 8.10 ghi Canh–Tân → Ngọ/Dần, còn iztro + vần "Giáp Mậu Canh ngưu dương" → Sửu/Mùi. CHƯA CHỐT → bỏ qua can Canh.
-      if (stem !== 6) chk(at("Thiên Khôi") === b(REF_KHOI_VIET[stem][0]) && at("Thiên Việt") === b(REF_KHOI_VIET[stem][1]), `${id}: Khôi/Việt`);
+      // 8.10: Giáp–Mậu Sửu/Mùi, Ất–Kỷ Tý/Thân, Canh–Tân Ngọ/Dần (chủ dự án chốt theo sách, khác iztro ở can Canh), Bính–Đinh, Nhâm–Quý
+      chk(at("Thiên Khôi") === b(REF_KHOI_VIET[stem][0]) && at("Thiên Việt") === b(REF_KHOI_VIET[stem][1]), `${id}: Khôi/Việt`);
       chk(at("Thiên Quan") === b(REF_QUAN_PHUC[stem][0]) && at("Thiên Phúc") === b(REF_QUAN_PHUC[stem][1]), `${id}: Quan/Phúc`);
       // theo chi năm
       chk(at("Đào Hoa") === REF_DAO_HOA[branch], `${id}: Đào Hoa`);
       chk(at("Thiên Mã") === REF_THIEN_MA[branch], `${id}: Thiên Mã`);
-      chk(ringAt(a, "jiangqian12").get("Kiếp Sát") === REF_KIEP_SAT[branch], `${id}: Kiếp Sát`);
+      chk(at("Kiếp Sát") === REF_KIEP_SAT[branch] && count(a, "Kiếp Sát") === 1, `${id}: Kiếp Sát (sao riêng)`);
+      chk(at("Lưu Hà") === REF_LUU_HA[stem] && count(a, "Lưu Hà") === 1, `${id}: Lưu Hà`);
+      for (const n of ["Thiên Vu", "Thiên Nguyệt", "Âm Sát", "Tướng Tinh", "Phan Án", "Tuế Dịch", "Tức Thần", "Tai Sát", "Thiên Sát", "Chỉ Bối", "Nguyệt Sát", "Vong Thần"]) chk(count(a, n) === 0, `${id}: còn ${n}`);
+      chk(a.palaces.every((p) => !(p as unknown as { jiangqian12?: string }).jiangqian12), `${id}: còn vòng Tướng Tiền`);
       chk(at("Phá Toái") === REF_PHA_TOAI[branch], `${id}: Phá Toái`);
       chk(at("Hoa Cái") === REF_HOA_CAI[branch], `${id}: Hoa Cái`);
       chk(at("Cô Thần") === REF_CO_QUA[branch][0] && at("Quả Tú") === REF_CO_QUA[branch][1], `${id}: Cô/Quả`);
