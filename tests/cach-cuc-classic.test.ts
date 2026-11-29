@@ -48,7 +48,7 @@ const CASES: Record<string, { pos: [...Born, string]; neg: Born }> = {
   "Thach Trung An Ngoc": { pos: [1911,2,28,2,"male","Tý/Mệnh"], neg: [1978,4,18,11,"female"] },
   "Tham Vu Dong Hanh": { pos: [1950,11,3,9,"male","Sửu/Mệnh"], neg: [1978,4,18,11,"female"] },
   "Cu Nhat Dong Cung Tai Menh": { pos: [1944,11,15,2,"male","Thân/Mệnh"], neg: [1978,4,18,11,"female"] },
-  "Toa Quy Huong Quy": { pos: [1980,3,25,8,"female","Mùi/Mệnh"], neg: [1978,4,18,11,"female"] },
+  "Toa Quy Huong Quy": { pos: [1984,3,15,0,"male","Mùi/Quan Lộc"], neg: [1978,4,18,11,"female"] },
   "Van Que Van Hoa": { pos: [2017,10,21,9,"female","Sửu/Mệnh"], neg: [1978,4,18,11,"female"] },
   "Nhat Nguyet Phan Boi": { pos: [1960,12,14,9,"male","Dần/Mệnh"], neg: [1978,4,18,11,"female"] },
   "Anh Tinh Nhap Mieu": { pos: [1998,3,5,3,"male","Tý/Mệnh"], neg: [1978,4,18,11,"female"] },

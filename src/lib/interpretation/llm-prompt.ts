@@ -357,8 +357,8 @@ const BRIGHTNESS_TRADITION_NOTE = [
   "- Khi dữ liệu lệch với phái Việt, luận theo PHÁI VIỆT làm chính. KHÔNG ghi chú phái khác. KHÔNG đưa so sánh phái Bắc/Trung vào prose.",
   "",
   "LƯU Ý VỀ TRIỆT VÀ TUẦN:",
-  "- Triệt (phái Việt) án ngữ 2 cung kề, dữ liệu ghi \"Triệt\" ở cả 2 cung — bài học về 'cánh cửa đột ngột đóng lại để mở hướng khác'.",
-  "- Tuần (phái Việt) ngăn 2 cung kề, dữ liệu ghi \"Tuần\" ở cả 2 cung — bài học về 'giai đoạn lửng để chiêm nghiệm trước khi định hình'.",
+  "- Triệt và Tuần (phái Việt) mỗi sao án ngữ 2 cung kề; dữ liệu ghi \"Triệt\" / \"Tuần\" ở cả 2 cung.",
+  "- Theo Tân Biên: sao sáng gặp Tuần/Triệt bị che bớt sức, sao hãm gặp Tuần/Triệt lại trở nên sáng hơn; Mệnh vô chính diệu rất cần Tuần, Triệt. Triệt mạnh từ lúc sinh đến khoảng 30 tuổi rồi kém dần; Tuần ảnh hưởng suốt đời.",
   "- Năm sinh can-chi: ứng dụng đã đặt 'chính xác' = bắt đầu từ Lập Xuân (đúng phái Việt).",
 ].join("\n");
 

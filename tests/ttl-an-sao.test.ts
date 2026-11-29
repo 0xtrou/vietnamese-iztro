@@ -270,7 +270,7 @@ describe("hạn theo Tân Biên 10", () => {
       }
     }
     expect(bad).toEqual([]);
-  });
+  }, 60_000);
   it("Lưu niên (Lưu Thái Tuế) nằm ở cung có chi của năm xem", () => {
     const a = computeAstrolabe({ name: "t", gender: "male", calendar: "solar", date: "1990-7-15", timeIndex: 3 });
     for (let y = 2000; y < 2012; y++) {

@@ -301,8 +301,8 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
 
   "Hàm Trì": {
-    essence: "Trường nước đào hoa — sức hút lãng mạn.",
-    tendencies: "Tăng sức hút giới tính + nghệ thuật. Mặt sáng: duyên, vẻ đẹp. Mặt khuất: lụy tình, dễ bị lôi.",
+    essence: "Trường đa tình vui vẻ — Đào Hoa (Mộc).",
+    tendencies: "Tăng xu hướng vui vẻ, mau mắn, đa tình. Tân Biên ghi Đào Hoa chủ mọi sự thuộc về phụ nữ, có ảnh hưởng đến chuyện vợ chồng, làm Tử, Phủ, Nhật, Nguyệt thêm rực rỡ; Mệnh hoặc Thân có Đào thủ thì dễ có hai lần duyên. Mặt sáng: duyên, dễ được yêu mến. Mặt khuất: lụy tình, hoa nguyệt khi gặp Riêu, Đà, Kỵ.",
   },
 
   "Thiên Hình": {
@@ -637,6 +637,16 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
     tendencies: "Tăng xu hướng đường bệ, uy nghi. Tân Biên ghi Đường Phù (Mộc) lợi cho cầu công danh và việc tậu nhà đất; đồng cung Hổ thì có chuyện bắt bớ. Mặt sáng: có phong thái. Mặt khuất: nặng về hình thức.",
   },
 
+  "Bác Sĩ": {
+    essence: "Trường thông minh khoan hòa — vòng Bác Sĩ.",
+    tendencies: "Tăng xu hướng thông minh, khoan hòa, nhân hậu. Tân Biên ghi Bác Sỹ (Thủy) lợi cho học hành, thi cử và giải trừ bệnh tật. Mặt sáng: hiểu biết, dễ gần. Mặt khuất: thiên về nghĩ hơn làm.",
+  },
+
+  "Lực Sĩ": {
+    essence: "Trường sức khỏe mạnh bạo — vòng Bác Sĩ.",
+    tendencies: "Tăng xu hướng có sức khỏe, mạnh bạo, nhanh nhẹn, hay ăn uống, chủ uy lực. Tân Biên ghi Lực Sỹ (Hỏa) đi cùng sao nào thì đưa điều của sao đó đến nhanh. Mặt sáng: làm việc dồn sức. Mặt khuất: nóng vội, kéo cả điều không mong đến sớm.",
+  },
+
   // Vòng Tràng Sinh (12 stages)
   "Tràng Sinh": { essence: "Khởi đầu — sinh khí non.", tendencies: "Cung mang giai đoạn 'mới chào đời' — nguyên sơ, đầy tiềm năng nhưng chưa định hình." },
   "Mộc Dục": { essence: "Tắm gội — thanh lọc đầu đời.", tendencies: "Cung có pha 'rửa sạch' — dễ bị cám dỗ + cũng dễ thay đổi tích cực." },
@@ -656,8 +666,8 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
 const ALIASES: Record<string, string> = {
   "Triệt": "Triệt Lộ",
   "Tuần": "Tuần Không",
-  "Bác Sĩ": "Bác Sỹ",
-  "Lực Sĩ": "Lực Sỹ",
+  "Bác Sỹ": "Bác Sĩ",
+  "Lực Sỹ": "Lực Sĩ",
   "Hỷ Thần": "Hỉ Thần",
   "Đào Hoa": "Hàm Trì",
   "Thiên Riêu": "Thiên Diêu",
