@@ -9,6 +9,7 @@ import { ThemeIcon, themeLabel, useTheme } from "./ThemeButton";
 export function AccountMenu({ connectHref, infoHref, compact }: { connectHref?: string; infoHref?: string; compact?: boolean }) {
   const { data: session, isPending } = authClient.useSession();
   const [open, setOpen] = useState(false);
+  const [imgFailed, setImgFailed] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const ref = useDismiss(open, close);
   const { theme, cycle } = useTheme();
@@ -65,9 +66,15 @@ export function AccountMenu({ connectHref, infoHref, compact }: { connectHref?: 
           fontWeight: 600,
           cursor: "pointer",
           padding: 0,
+          overflow: "hidden",
         }}
       >
-        {initial}
+        {user.image && !imgFailed ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={user.image} alt="" width={size} height={size} referrerPolicy="no-referrer" onError={() => setImgFailed(true)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+        ) : (
+          initial
+        )}
       </button>
       {open && (
         <MenuPanel align="right" width={260}>

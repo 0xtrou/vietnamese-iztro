@@ -1,13 +1,24 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { loadChartOrSignIn } from "@/lib/auth/require-chart";
+import { requireChartOwner } from "@/lib/auth/guards";
+import { StatusPage } from "@/components/StatusPage";
 import { ChartSettingsShell } from "@/components/chart-settings/ChartSettingsShellLazy";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Thông tin lá số", robots: { index: false } };
+export const metadata: Metadata = { title: "Thông tin lá số", robots: { index: false, follow: false } };
 
 export default async function Page({ params }: { params: { id: string } }) {
-  const { chart, user } = await loadChartOrSignIn(params.id, `/chart/${params.id}/thong-tin`);
-  if (user?.id !== chart.user_id) redirect(`/chart/${chart.id}`);
+  const { chart, forbidden } = await requireChartOwner(params.id, `/chart/${params.id}/thong-tin`);
+  if (forbidden) {
+    return (
+      <StatusPage
+        code={403}
+        message="Chỉ chủ lá số mới mở được trang này. Bạn vẫn xem được lá số công khai."
+        actions={[
+          { label: "Xem lá số", href: `/chart/${chart.id}`, primary: true },
+          { label: "Lá số của tôi", href: "/" },
+        ]}
+      />
+    );
+  }
   return <ChartSettingsShell chart={chart} isOwner page="info" />;
 }

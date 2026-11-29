@@ -1,10 +1,12 @@
 import { betterAuth } from "better-auth";
-import { magicLink } from "better-auth/plugins";
+import { emailOTP } from "better-auth/plugins";
+import { passkey } from "@better-auth/passkey";
 import { dash } from "@better-auth/infra";
 import { nextCookies } from "better-auth/next-js";
 import { headers } from "next/headers";
 import { getDB } from "@/lib/db/d1";
-import { sendMagicLinkEmail } from "./email";
+import { sendOtpEmail } from "./email";
+import { isAllowedAvatarUrl } from "./avatar-url";
 
 /**
  * Better Auth trên D1. SERVER ONLY.
@@ -16,29 +18,77 @@ import { sendMagicLinkEmail } from "./email";
  *   BETTER_AUTH_SECRET    — bắt buộc
  *   BETTER_AUTH_URL       — origin public, vd https://tuvi.<subdomain>.workers.dev
  *   GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET — tuỳ chọn; thiếu thì ẩn nút Google
- *   RESEND_API_KEY / EMAIL_FROM — gửi magic link
+ *   RESEND_API_KEY / EMAIL_FROM — gửi mã OTP đăng nhập (thiếu ở dev → in ra console)
  *   BETTER_AUTH_API_KEY  — Better Auth Dash (xác minh ownership + analytics)
  */
+/** Đăng nhập không mật khẩu: passkey, mã OTP qua email, Google (tuỳ chọn). */
 function createAuth(db: D1Database) {
   const google = googleConfig();
+  const baseURL = process.env.BETTER_AUTH_URL;
+  let rpID = "localhost";
+  try {
+    if (baseURL) rpID = new URL(baseURL).hostname;
+  } catch { /* giữ localhost */ }
   return betterAuth({
     database: db,
     secret: process.env.BETTER_AUTH_SECRET,
-    baseURL: process.env.BETTER_AUTH_URL,
-    trustedOrigins: process.env.BETTER_AUTH_URL ? [process.env.BETTER_AUTH_URL] : undefined,
+    baseURL,
+    trustedOrigins: baseURL ? [baseURL] : undefined,
     socialProviders: google ? { google } : undefined,
     session: {
       expiresIn: 60 * 60 * 24 * 30, // 30 ngày
       updateAge: 60 * 60 * 24,
       cookieCache: { enabled: true, maxAge: 5 * 60 },
     },
+    advanced: {
+      // Sau Cloudflare: IP thật nằm ở cf-connecting-ip (rate limit theo IP).
+      ipAddress: { ipAddressHeaders: ["cf-connecting-ip", "x-forwarded-for"] },
+    },
+    // Lưu D1: bộ nhớ isolate của Worker không dùng chung giữa các instance.
+    rateLimit: {
+      enabled: true,
+      storage: "database",
+      window: 60,
+      max: 100,
+      customRules: {
+        "/email-otp/send-verification-otp": { window: 60, max: 3 },
+        "/sign-in/email-otp": { window: 300, max: 10 },
+        "/passkey/verify-authentication": { window: 60, max: 10 },
+        "/passkey/generate-authenticate-options": { window: 60, max: 20 },
+        "/update-user": { window: 60, max: 10 },
+      },
+    },
+    databaseHooks: {
+      user: {
+        update: {
+          // Chặn client tự đặt user.image thành URL tuỳ ý (theo dõi / nội dung lạ): chỉ avatar tự host hoặc ảnh Google.
+          before: async (data) => {
+            if ("image" in data && data.image != null && !isAllowedAvatarUrl(String(data.image))) return false;
+            if ("name" in data && data.name != null) {
+              const n = String(data.name).replace(/[\u0000-\u001f\u007f]/g, "").trim();
+              if (!n || n.length > 60) return false;
+              return { data: { ...data, name: n } };
+            }
+          },
+        },
+      },
+    },
     plugins: [
       dash({ apiKey: process.env.BETTER_AUTH_API_KEY }),
-      magicLink({
-        expiresIn: 60 * 15,
-        sendMagicLink: async ({ email, url }) => {
-          await sendMagicLinkEmail(email, url);
+      emailOTP({
+        otpLength: 6,
+        expiresIn: 10 * 60,
+        allowedAttempts: 5,
+        storeOTP: "hashed",
+        sendVerificationOTP: async ({ email, otp, type }) => {
+          await sendOtpEmail(email, otp, type);
         },
+      }),
+      passkey({
+        rpID,
+        rpName: "Tử Vi Đẩu Số",
+        origin: baseURL ? new URL(baseURL).origin : undefined,
+        authenticatorSelection: { residentKey: "preferred", userVerification: "preferred" },
       }),
       nextCookies(), // phải đứng cuối — cho phép server actions set cookie
     ],
