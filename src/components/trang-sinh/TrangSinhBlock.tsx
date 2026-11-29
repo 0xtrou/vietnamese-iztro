@@ -38,12 +38,12 @@ export function TrangSinhBlock({
         <div className="label-eyebrow">Vòng Tràng Sinh</div>
         <h2 style={{ margin: "6px 0 0", fontFamily: "var(--serif)", fontWeight: 500, fontSize: 24, lineHeight: 1.2, overflowWrap: "anywhere" }}>
           {t.stage}
-          <span style={{ fontSize: 14, color: "var(--ink-soft)", fontWeight: 400 }}> · tại cung {t.palaceName}{t.isBody ? " (cũng là cung Thân)" : ""}</span>
+          <span style={{ fontSize: 14, color: "var(--ink-soft)", fontWeight: 400 }}> · tại cung {t.palaceName}{t.isBody ? " (đồng cung Thân)" : ""}</span>
         </h2>
       </div>
 
       {loading ? (
-        <SkelRegion label="Đang tải bản đọc vòng Tràng Sinh" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+        <SkelRegion label="Đang tải luận giải vòng Tràng Sinh" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <Skel h={22} w="60%" />
           <Skel h={16} />
           <Skel h={16} />
@@ -54,18 +54,18 @@ export function TrangSinhBlock({
           row={starRow}
           notes={noteKeys.map((k) => (
             <div key={k} style={{ borderLeft: "3px solid var(--accent)", paddingLeft: 12, fontSize: 14, lineHeight: 1.6, color: "var(--ink)" }}>
-              <div style={{ ...eyebrow, fontSize: 10, marginBottom: 2 }}>Khi đóng cung {k}</div>
+              <div style={{ ...eyebrow, fontSize: 10, marginBottom: 2 }}>Khi tọa thủ cung {k}</div>
               {starRow.palace_notes?.[k]}
             </div>
           ))}
         />
       ) : (
-        <p style={{ margin: 0, fontSize: 13, color: "var(--ink-soft)", fontStyle: "italic" }}>Chưa có bản đọc cho sao {t.stage}.</p>
+        <p style={{ margin: 0, fontSize: 13, color: "var(--ink-soft)", fontStyle: "italic" }}>Chưa có luận giải cho sao {t.stage}.</p>
       )}
 
       <div style={{ borderTop: "1px solid var(--rule)", paddingTop: 12, display: "flex", flexDirection: "column", gap: 10 }}>
         <div>
-          <div style={eyebrow}>Bộ tam hợp</div>
+          <div style={eyebrow}>Bộ tam hợp vòng Tràng Sinh</div>
           <div style={{ marginTop: 4, fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500 }}>{TRANG_SINH_TRIADS[t.triad].label}</div>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 8 }}>
@@ -91,8 +91,8 @@ export function TrangSinhBlock({
         </div>
         {!loading && (groupRow || commonRow) && (
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {groupRow && <ReadingBlock label={`Bộ này ở nhóm ${PALACE_GROUPS[t.group].label}`} row={groupRow} />}
-            {commonRow && <ReadingBlock label="Bản đọc chung của bộ" row={commonRow} />}
+            {groupRow && <ReadingBlock label={`Bộ này tại tam phương ${PALACE_GROUPS[t.group].label}`} row={groupRow} />}
+            {commonRow && <ReadingBlock label="Luận chung của bộ tam hợp" row={commonRow} />}
           </div>
         )}
       </div>

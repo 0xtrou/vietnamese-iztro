@@ -101,7 +101,7 @@ export function buildChartTrangSinhTriads(astrolabe: Astrolabe, index: Knowledge
 
 /** 1–2 dòng cho model biết khối này nghĩa là gì. */
 export const TRANG_SINH_GUIDE =
-  "Vòng Tràng Sinh = 12 sao an theo Cục, chia 4 bộ tam hợp; mỗi bộ rơi vào một nhóm cung (Mệnh–Tài–Quan, Phu–Di–Phúc, Huynh–Tật–Điền, Tử–Nô–Phụ). Đọc như nhịp vận hành (khởi, thịnh, thu, ẩn) của vùng đời sống đó, theo khung phản chiếu — KHÔNG phải tuổi thọ, cát/hung hay tiên đoán.";
+  "Vòng Tràng Sinh = 12 sao an theo Cục (khởi Tràng Sinh ở Thân, Hợi, Tỵ, Thân, Dần cho Thủy, Mộc, Kim, Thổ, Hỏa; chiều thuận hay nghịch theo âm dương nam nữ), chia thành 4 bộ tam hợp sinh–vượng–mộ; mỗi bộ rơi vào một nhóm cung tam phương (Mệnh–Tài–Quan, Phu–Di–Phúc, Huynh–Tật–Điền, Tử–Nô–Phụ). Đọc như trạng thái khí (sinh khí, vượng khí, suy khí, khí thu tàng, khí đứt nối) của vùng đời sống đó, theo khung phản chiếu — KHÔNG phải tuổi thọ, cát/hung hay tiên đoán; Bệnh, Tử, Mộ, Tuyệt chỉ là tên giai đoạn của khí, không phải sự kiện.";
 
 const members = (m: TrangSinhMember[]) => m.map((x) => `${x.palaceName}(${x.branch})=${x.stage}`).join(" · ");
 

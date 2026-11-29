@@ -19,7 +19,7 @@ export function TrangSinhChart({ astrolabe }: { astrolabe: Astrolabe }) {
       aria-label="Vòng Tràng Sinh của lá số"
       style={{ background: "var(--paper-raised)", border: "1px solid var(--rule-soft)", borderRadius: 14, padding: "14px 16px", display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}
     >
-      <div className="label-eyebrow">Vòng Tràng Sinh của lá số</div>
+      <div className="label-eyebrow">Vòng Tràng Sinh theo bốn bộ tam hợp</div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 10 }}>
         {triads.map((tr) => {
           const row = triadRowOf(index, tr.triad, tr.group);

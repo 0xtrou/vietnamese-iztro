@@ -74,7 +74,7 @@ beforeAll(async () => {
 
 describe("seed + schema + index", () => {
   it("version k10, dump.thanCu, index.thanCu theo tên cung", () => {
-    expect(KNOWLEDGE_VERSION).toBe("k12");
+    expect(KNOWLEDGE_VERSION).toBe("k13");
     expect(dumpLen).toBe(6);
     expect([...index.thanCu.keys()].sort()).toEqual([...THAN_CU_PALACES].sort());
     expect(index.thanCu.get("Quan Lộc")!.essence).toBe("TESS-Quan Lộc");
@@ -97,7 +97,7 @@ describe("seed + schema + index", () => {
   });
 
   it("PROMPT_VERSION đã bump p6.7", () => {
-    expect(PROMPT_VERSION).toBe("p7.0-ttl-decisions");
+    expect(PROMPT_VERSION).toBe("p7.1-trang-sinh-tone");
   });
 });
 
