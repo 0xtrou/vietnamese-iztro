@@ -103,7 +103,7 @@ export function RightDrawer({
           {active === "chart" && canOwner && chart && input && (
             <ChartTab chartId={chart.id} input={input} isPublic={isPublic} footer={setFooter} />
           )}
-          {active === "connect" && canOwner && chart && <ConnectTab chartId={chart.id} onPublic={setIsPublic} />}
+          {active === "connect" && canOwner && chart && <ConnectTab chartId={chart.id} />}
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 20px calc(12px + env(safe-area-inset-bottom))", borderTop: "1px solid var(--line)", background: "var(--paper)", minHeight: 44 }}>

@@ -72,6 +72,7 @@ export function isGoogleEnabled(): boolean {
 export interface SessionUser {
   id: string;
   email: string;
+  name?: string;
 }
 
 /** User hiện tại từ cookie session (Server Components, Route Handlers, Server Actions). */
@@ -79,7 +80,7 @@ export async function getSessionUser(reqHeaders?: Headers): Promise<SessionUser 
   try {
     const session = await getAuth().api.getSession({ headers: reqHeaders ?? headers() });
     if (!session?.user) return null;
-    return { id: session.user.id, email: session.user.email };
+    return { id: session.user.id, email: session.user.email, name: session.user.name || undefined };
   } catch (error) {
     console.warn("[auth] getSession failed", error);
     return null;

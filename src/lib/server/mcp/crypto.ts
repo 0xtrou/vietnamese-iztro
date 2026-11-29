@@ -40,6 +40,8 @@ export async function verifyPkceS256(verifier: string, challenge: string): Promi
 
 export const TOKEN_PREFIX = {
   manual: "tv_ro_",
+  manualWrite: "tv_rw_",
+  clientSecret: "tv_cs_",
   access: "tv_oa_",
   refresh: "tv_or_",
   code: "tv_oc_",

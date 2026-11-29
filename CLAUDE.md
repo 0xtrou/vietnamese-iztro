@@ -18,6 +18,7 @@ Triết lý cốt lõi: tách rigorous calendar math (iztro library) khỏi di�
 - **DB**: Cloudflare D1 (binding `DB`, truy cập qua `getDB()` ở `src/lib/db/d1.ts`). Schema `migrations/0001_init.sql`; knowledge seed `migrations/0002_knowledge.sql` là GENERATED (`npm run db:seedgen`, xem `scripts/d1-seedgen/`). Không còn Supabase runtime.
 - **Auth**: Better Auth (`src/lib/auth/`) — Google OAuth + magic link (Resend), lưu trên D1.
 - API routes: `/api/interpret` (LLM SSE), `/api/knowledge`, `/api/auth/[...all]` (Better Auth).
+- **MCP**: `/mcp` một endpoint cấp tài khoản (`src/lib/server/mcp/`), OAuth 2.1 tự viết ở `/oauth/*` (authorize = màn đồng ý, consent, token, register, revoke). Scope `charts:read` / `charts:write` (tạo + sửa, KHÔNG xoá). Mọi ghi lá số (web hay agent) đi qua `src/lib/server/chart-store.ts` để ghi `chart_versions` (lịch sử + khôi phục). UI quản lý ở tab "Kết nối" của drawer lá số.
 
 ## Architecture
 
