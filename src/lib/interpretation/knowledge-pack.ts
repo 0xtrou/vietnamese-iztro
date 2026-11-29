@@ -6,6 +6,8 @@
  * cấu trúc lá số: tên cung, sao, độ sáng, mutagen tự nhiên, branch/stem.
  */
 
+import { buildBodyPack, type BodyPack } from "./than-pack";
+import { isBodyBranch } from "@/lib/than-cung";
 import type {
   Astrolabe,
   Palace,
@@ -33,6 +35,7 @@ import type {
   PalaceMutagenRow,
 } from "./knowledge-types";
 import { normalizeBrightness } from "./annotations";
+import { buildPalaceTrangSinhPack, type PalaceTrangSinhPack } from "./trang-sinh-pack";
 
 const BRANCH_ORDER = [
   "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ",
@@ -161,6 +164,12 @@ export interface PalaceKnowledgePack {
 
   /* Cluster context: tam phương tứ chính */
   related: RelatedPalaceSlot[];
+
+  /* Vòng Tràng Sinh: sao tại cung + bộ tam hợp (null nếu không xác định được) */
+  trangSinh: PalaceTrangSinhPack | null;
+
+  /* Cung Thân: chỉ có khi cung này là cung chứa Thân (null nếu không). */
+  than: BodyPack | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -338,11 +347,16 @@ export function buildPalaceKnowledgePack({
         // Directed lookup: target × source × mutagen
         const receiveKey = `${palaceNameInScope}|${sourceName}|${o.key}`;
         const receiveMeaning = index.receiveDirected.get(receiveKey) ?? null;
-        // Tránh trùng nếu đã có entry từ landing (cùng key + starName)
-        const dup = phiHoaIn.some(
-          (p) => p.key === o.key && p.starName === o.starName,
+        // Hai cung trùng can cùng bắn 1 Hóa vào cùng sao → là 2 mũi phi hóa thật (khác cung phát), giữ cả hai.
+        // Chỉ gộp với entry landing chưa rõ nguồn (Hóa gốc / hóa giai đoạn) cùng key + starName: gán nguồn thật
+        // và lấy lại nghĩa nhận theo cặp cung (thay nghĩa tự-nhận dự phòng).
+        const landingOnly = phiHoaIn.find(
+          (p) => p.key === o.key && p.starName === o.starName && !p.sourcePalaceName,
         );
-        if (!dup) {
+        if (landingOnly) {
+          landingOnly.sourcePalaceName = sourceName;
+          landingOnly.receiveMeaning = receiveMeaning;
+        } else {
           phiHoaIn.push({
             key: o.key,
             starName: o.starName,
@@ -350,18 +364,6 @@ export function buildPalaceKnowledgePack({
             receiveMeaning,
             mutagenInfo,
           });
-        } else {
-          // Nếu trùng nhưng sourcePalace chưa set → cập nhật cả sourcePalaceName
-          // VÀ receiveMeaning (landing-only entry trước đó dùng self-receive
-          // fallback vì source unknown — giờ có source thật thì re-fetch cross-palace
-          // receive meaning để tránh prose nói "từ chính {tgt}" khi nguồn thật là cung khác).
-          const existing = phiHoaIn.find(
-            (p) => p.key === o.key && p.starName === o.starName,
-          );
-          if (existing && !existing.sourcePalaceName) {
-            existing.sourcePalaceName = sourceName;
-            existing.receiveMeaning = receiveMeaning;
-          }
         }
       });
   });
@@ -487,6 +489,8 @@ export function buildPalaceKnowledgePack({
     phiHoaIn,
     trietTuan,
     related,
+    trangSinh: buildPalaceTrangSinhPack(astrolabe, palace, index),
+    than: isBodyBranch(astrolabe, branch) ? buildBodyPack(astrolabe, index, period) : null,
   };
 }
 

@@ -108,7 +108,7 @@ const PALACE_MEANINGS: Record<string, PalaceMeaning> = {
       { name: "Người ngoài (không thân quen)", note: "cách xử với người lạ, khách qua đường, môi trường công cộng" },
       { name: "Môi trường ngoài nhà / xã hội rộng", note: "ấn tượng + cảm nhận của xã hội về bạn" },
       { name: "Cách thế giới đối xử với mình", note: "vận khí ngoại lai — may rủi gặp người, gặp việc" },
-      { name: "Vận hậu vận / cuối đời", note: "giai đoạn xa nguyên gốc, trở về cội" },
+      { name: "Giao thiệp bên ngoài + may rủi khi rời nhà", note: "cách bạn xoay xở với người ngoài, cơ hội và va chạm gặp phải lúc ra khỏi chỗ quen (theo Tân Biên, Thiên Di xung chiếu Mệnh nên cần đọc cùng Mệnh)" },
     ],
   },
   "Tật Ách": {

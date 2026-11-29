@@ -32,7 +32,10 @@ const out = [
 const jsonCols = {};
 for (const [table, { primaryKey, columns }] of Object.entries(schema)) {
   const file = path.join(CONTENT, `${table.replace(/^tuvi_/, "")}.jsonl`);
-  const rows = fs.readFileSync(file, "utf8").split("\n").filter(Boolean).map((l, i) => {
+  // File content chưa có (vd trang_sinh.jsonl đang được biên soạn) → vẫn tạo bảng rỗng để runtime SELECT không lỗi.
+  const missing = !fs.existsSync(file);
+  if (missing) console.warn(`${table}: thiếu ${path.relative(REPO, file)} — tạo bảng rỗng, chưa có seed`);
+  const rows = (missing ? "" : fs.readFileSync(file, "utf8")).split("\n").filter(Boolean).map((l, i) => {
     try { return JSON.parse(l); } catch (e) { throw new Error(`${file}:${i + 1}: ${e.message}`); }
   });
   const seen = new Set();

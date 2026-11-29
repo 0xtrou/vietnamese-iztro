@@ -7,6 +7,7 @@ import type { IFunctionalAstrolabe } from "iztro/lib/astro/FunctionalAstrolabe";
 import type { IFunctionalPalace } from "iztro/lib/astro/FunctionalPalace";
 import { applyKnownCorrections } from "./iztro-corrections";
 import { addVietStars, vietnamize } from "./viet-stars";
+import { applyVietThanChu } from "./viet-than-chu";
 
 // Năm Tử Vi theo trường phái Việt (cụ Thiên Lương, Vũ Tài Lục) bắt đầu từ Lập Xuân
 // (tiết khí, ~Feb 4-5), KHÔNG phải mồng 1 âm lịch.
@@ -121,7 +122,7 @@ export function computeAstrolabe(input: BirthInput): Astrolabe {
         fixLeap,
         locale,
       );
-  const astrolabe = addVietStars(vietnamize(applyKnownCorrections(raw)));
+  const astrolabe = applyVietThanChu(addVietStars(vietnamize(applyKnownCorrections(raw))));
   const horoscope = astrolabe.horoscope.bind(astrolabe);
   astrolabe.horoscope = ((...args: Parameters<typeof horoscope>) => {
     applyIztroConfig(opts);
@@ -288,7 +289,6 @@ export function resolveYearlyExtras(
   if (!yearly?.yearlyDecStar) return result;
 
   const suiqian12: string[] = yearly.yearlyDecStar.suiqian12 ?? [];
-  const jiangqian12: string[] = yearly.yearlyDecStar.jiangqian12 ?? [];
   const mutagenStars: string[] = yearly.mutagen ?? [];
 
   // Per-palace mutagens: find which palace contains each mutagen star
@@ -318,7 +318,7 @@ export function resolveYearlyExtras(
       }));
     result.set(p.earthlyBranch, {
       suiqianStar: suiqian12[i] ?? null,
-      jiangqianStar: jiangqian12[i] ?? null,
+      jiangqianStar: null, // TTL không có vòng Tướng Tiền (đã bỏ khỏi lá số gốc) → không hiện Lưu Tướng Tiền
       yearlyMutagens: palaceMutagens.get(p.earthlyBranch) ?? [],
       extraStars,
     });
@@ -475,7 +475,12 @@ export function resolveSelfMutagens(palace: Palace): MutagenKey[] {
 /**
  * Mapping thiên can → 4 sao tứ hóa (Lộc/Quyền/Khoa/Kỵ).
  * Dùng để xác định chính xác sao nào trong cung được "tự hóa" theo can của cung đó.
- * Phái Trung Châu / Vương Đình Chi standard.
+ * Khớp bảng Tứ Hóa của Thái Thứ Lang (Tử Vi Đẩu Số Tân Biên, mục 8.23, tr. 13–14 bản scan) và bảng iztro dùng cho Hóa gốc:
+ * Giáp Liêm Phá Vũ Dương · Ất Cơ Lương Tử Âm · Bính Đồng Cơ Xương Liêm · Đinh Âm Đồng Cơ Cự · Mậu Tham Âm Bật Cơ ·
+ * Kỷ Vũ Tham Lương Khúc · Canh Nhật Vũ Âm Đồng · Tân Cự Nhật Khúc Xương · Nhâm Lương Tử Tả Vũ · Quý Phá Cự Âm Tham.
+ * Lưu ý riêng Tân-Quyền: bảng in trong bản scan ghi "Thiên Lương" nhưng cả hai lá số mẫu năm Tân (tr. 273, 275) đặt
+ * Hóa Quyền cùng cung Thái Dương → giữ Thái Dương (chủ dự án đã chốt). Đối chiếu: tuvisonkhiem.vn, lyso.vn t102897.
+ * Test khoá: tests/ttl-an-sao.test.ts.
  */
 const STEM_TO_MUTAGEN_STARS: Record<string, Record<MutagenKey, string>> = {
   "Giáp": { loc: "Liêm Trinh", quyen: "Phá Quân", khoa: "Vũ Khúc", ki: "Thái Dương" },
@@ -484,7 +489,7 @@ const STEM_TO_MUTAGEN_STARS: Record<string, Record<MutagenKey, string>> = {
   "Đinh": { loc: "Thái Âm",    quyen: "Thiên Đồng", khoa: "Thiên Cơ",  ki: "Cự Môn" },
   "Mậu":  { loc: "Tham Lang",  quyen: "Thái Âm",    khoa: "Hữu Bật",   ki: "Thiên Cơ" },
   "Kỷ":   { loc: "Vũ Khúc",    quyen: "Tham Lang",  khoa: "Thiên Lương", ki: "Văn Khúc" },
-  "Canh": { loc: "Thái Dương", quyen: "Vũ Khúc",    khoa: "Thiên Phủ", ki: "Thiên Đồng" },
+  "Canh": { loc: "Thái Dương", quyen: "Vũ Khúc",    khoa: "Thái Âm",   ki: "Thiên Đồng" }, // Nhật Vũ Âm Đồng — phái Việt phổ biến, khớp bảng iztro dùng cho Hóa gốc
   "Tân":  { loc: "Cự Môn",     quyen: "Thái Dương", khoa: "Văn Khúc",  ki: "Văn Xương" },
   "Nhâm": { loc: "Thiên Lương", quyen: "Tử Vi",     khoa: "Tả Phù",    ki: "Vũ Khúc" },
   "Quý":  { loc: "Phá Quân",   quyen: "Cự Môn",     khoa: "Thái Âm",   ki: "Tham Lang" },

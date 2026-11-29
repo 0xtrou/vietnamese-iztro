@@ -14,7 +14,7 @@ interface ClusterDef {
   id: string;
   name: string;
   stars: string[];
-  match: "all" | "any-2-of-3" | "any-3-of-4";
+  match: "all" | "any-2-of-3";
   scope: ClusterScope;
   layers: Partial<Record<Layer, NarrativeBlock>>;
   questions: string[];
@@ -130,7 +130,7 @@ const CLUSTERS: ClusterDef[] = [
     layers: {
       truyenthong: {
         title: "Cách Cơ Nguyệt Đồng Lương: nghĩ sâu và nâng đỡ",
-        body: "Thiên Cơ chủ mưu tính, xoay xở khéo. Thái Âm chủ cảm nhận tinh và đời sống nội tâm. Thiên Đồng chủ sự hoà nhã, dễ chịu. Thiên Lương chủ che chở và bao dung. Cổ thư xếp bộ này vào hàng sao văn, hợp với nghề làm công ăn lương ổn định hơn là mạo hiểm. Mảng đời sống này hợp với việc tư vấn, dạy học, nghiên cứu, chăm sóc người khác.",
+        body: "Thiên Cơ chủ mưu tính, xoay xở khéo. Thái Âm chủ cảm nhận tinh và đời sống nội tâm. Thiên Đồng chủ sự hoà nhã, dễ chịu. Thiên Lương chủ che chở và bao dung. Đọc theo hướng phản chiếu, mảng đời sống này nghiêng về tư vấn, dạy học, nghiên cứu, chăm sóc người khác hơn là mạo hiểm.",
       },
       tamly: {
         title: "Tâm trí mềm, nhạy và dễ quá tải",
@@ -230,7 +230,7 @@ const CLUSTERS: ClusterDef[] = [
     layers: {
       truyenthong: {
         title: "Long Trì gặp Hoa Cái: vẻ thanh và sự trang trọng",
-        body: "Long Trì là ao rồng, gợi vẻ thanh nhã và khéo tay. Hoa Cái là cái lọng hoa che trên đầu người quyền quý, gợi sự trang trọng và một chút cách biệt. Cặp này mang gu thẩm mỹ riêng, khó lẫn vào đám đông. Mảng đời sống này thường có nét độc đáo, khó thay thế.",
+        body: "Tân Biên tả Long Trì (Thủy) là thông minh, ôn hòa, vui vẻ; Hoa Cái (Kim) là đẹp đẽ, bên ngoài có vẻ uy nghi, chủ quyền thế và lợi cho việc cầu công danh. Hoa Cái là cái lọng hoa che trên đầu người quyền quý, gợi sự trang trọng và một chút cách biệt. Cặp này mang gu thẩm mỹ riêng, khó lẫn vào đám đông.",
       },
       tamly: {
         title: "Kiêu hãnh ngầm và nỗi cô đơn của người có gu riêng",
@@ -250,12 +250,12 @@ const CLUSTERS: ClusterDef[] = [
     id: "tu-linh",
     name: "Tứ Linh (Long Trì, Phượng Các, Bạch Hổ, Hoa Cái)",
     stars: ["Long Trì", "Phượng Các", "Bạch Hổ", "Hoa Cái"],
-    match: "any-3-of-4",
+    match: "all",
     scope: "tam-phuong",
     layers: {
       truyenthong: {
         title: "Tứ Linh: giữ chuẩn mực giữa môi trường nhiễu",
-        body: "Tứ Linh gồm Long Trì, Phượng Các, Bạch Hổ và Hoa Cái. Cổ thư gắn bộ này với tiếng tăm, sự trang trọng và dáng vẻ được người khác nể. Khi bộ này hội tụ, cách đọc nhấn vào khả năng giữ chuẩn mực, giữ gu và giữ ranh giới trong một môi trường phức tạp.",
+        body: "Tứ Linh gồm Long Trì, Phượng Các, Bạch Hổ và Hoa Cái. Tân Biên (Thái Thứ Lang) viết Hoa Cái gặp Hổ, Long, Phượng thì kết hợp thành bộ Tứ Linh, chủ công danh, chức vị, uy quyền. Cách đọc nhấn vào dáng vẻ trang trọng, được người khác nể, và khả năng giữ chuẩn mực, giữ ranh giới trong một môi trường phức tạp.",
       },
       tamly: {
         title: "Bộ lọc tự nhiên",
@@ -380,7 +380,7 @@ const CLUSTERS: ClusterDef[] = [
     layers: {
       truyenthong: {
         title: "Triệt: phanh gấp",
-        body: "Triệt là sao chặn, án ngữ hai cung kề. Cung có Triệt thì việc của cung ấy như bị cắt đi một đoạn: chậm thành, hoặc rẽ ngoặt bất ngờ. Cách đọc phổ biến cho rằng sức chặn của Triệt nặng hơn ở nửa đầu đời. Không nên đọc Triệt là hỏng. Đó là một nhịp dừng để đổi hướng hoặc nhìn lại.",
+        body: "Triệt là sao chặn, án ngữ hai cung kề. Cung có Triệt thì việc của cung ấy như bị cắt đi một đoạn: chậm thành, hoặc rẽ ngoặt bất ngờ. Tân Biên (Thái Thứ Lang) viết Triệt chỉ có ảnh hưởng mạnh từ lúc sinh đến khoảng 30 tuổi, sau đó kém dần. Sách cũng luận Triệt đảo chiều theo độ sáng của sao: sao sáng gặp Triệt thì bị che bớt, sao mờ (hãm) gặp Triệt lại thành sáng. Vì vậy không nên đọc Triệt là hỏng. Đó là một nhịp dừng để đổi hướng hoặc nhìn lại.",
       },
       tamly: {
         title: "Cơ chế phanh khẩn cấp",
@@ -455,7 +455,7 @@ const CLUSTERS: ClusterDef[] = [
     layers: {
       truyenthong: {
         title: "Riêu Hình: ham muốn và giới luật",
-        body: "Thiên Riêu, còn gọi Thiên Diêu, thuộc Thủy, là sao đào hoa, chủ ham muốn, sự quyến rũ và mê đắm. Thiên Hình thuộc Hỏa, chủ giới luật, kỷ cương, sự tự khắc chế. Gặp nhau, chúng tạo một sức căng giữa điều mình muốn và điều mình cho là phải.",
+        body: "Thiên Riêu thuộc Thủy, Tân Biên tả là đa nghi, huyễn hoặc, có tín ngưỡng, và dễ lôi về tửu sắc (Riêu đắc địa thì ít bị nhơ nhuốc, hãm địa thì nguy khốn vì tửu sắc). Thiên Hình thuộc Hỏa, dũng mãnh, kỷ luật, và theo sách chế được tính hoa nguyệt, dâm đãng của Đào, Hồng. Gặp nhau, chúng tạo một sức căng giữa điều mình muốn và điều mình cho là phải.",
       },
       tamly: {
         title: "Giằng co bên trong",
@@ -480,7 +480,7 @@ const CLUSTERS: ClusterDef[] = [
     layers: {
       truyenthong: {
         title: "Thái Tuế: lời nói và lẽ phải",
-        body: "Thái Tuế là sao đầu vòng Thái Tuế, an theo năm sinh. Cung có Thái Tuế thường gắn với lời nói, lý lẽ, chuyện đúng sai và danh phận chính đáng. Mảng đời sống này dễ có tranh luận, thị phi. Cách đọc truyền thống cho rằng ai đứng trên lẽ phải ở đây thì vững, còn lời nói thiếu căn cứ dễ thành điều tiếng.",
+        body: "Thái Tuế là sao đầu vòng Thái Tuế, an theo năm sinh. Cung có Thái Tuế (Hỏa) thường gắn với lời nói, lý lẽ, chuyện đúng sai. Tân Biên tả Thái Tuế là biết xét đoán, hay lý luận, nhưng cũng khinh người, lạnh lùng, ít giao thiệp; gặp Đà, Kỵ thì dễ thị phi, kiện cáo. Mảng đời sống này vì thế dễ có tranh luận, và lời nói thiếu căn cứ dễ thành điều tiếng.",
       },
       tamly: {
         title: "Nhạy với điều không thật",
@@ -517,7 +517,6 @@ export function detectClusters(chart: ChartStars, branch: string): ClusterMatch[
     let matched = false;
     if (def.match === "all") matched = present.length === def.stars.length;
     else if (def.match === "any-2-of-3") matched = present.length >= 2;
-    else if (def.match === "any-3-of-4") matched = present.length >= 3;
     if (matched && def.scope === "tam-phuong") {
       matched = present.some((s) => starsAt(chart, branch).has(s));
     }

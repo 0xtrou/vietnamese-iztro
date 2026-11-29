@@ -18,7 +18,7 @@ const PATTERNS: Record<string, PatternBundle> = {
     layers: {
       truyenthong: {
         title: "Thiên La, Địa Võng",
-        body: "Thìn là Thiên La, Tuất là Địa Võng. Cung đặt tại một trong hai chi này nằm trên trục La Võng, cổ thư luận là vùng dễ vướng ràng buộc, trách nhiệm cũ, những việc không gỡ nhanh được. Lĩnh vực của cung ấy hay có những quãng như lưới giăng: càng dùng sức đẩy càng chậm, kiên nhẫn gỡ từng mối thì dễ thông hơn.",
+        body: "Thìn là Thiên La, Tuất là Địa Võng, hai sao Thổ cố định ở hai cung này. Tân Biên (Thái Thứ Lang) mô tả cặp sao này là kìm hãm, gây rắc rối và ngăn trở công việc, nghĩa gốc là bắt bớ, giam cầm. Đọc theo hướng phản chiếu, lĩnh vực của cung nằm ở Thìn hoặc Tuất hay có những quãng như bị giữ lại: càng dùng sức đẩy càng chậm, kiên nhẫn gỡ từng mối thì dễ thông hơn.",
       },
       tamly: {
         title: "Cảm giác bị cấu trúc giữ lại",
@@ -30,33 +30,14 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
     },
   },
-  tuLinhChauThaiTue: {
-    id: "tu-linh-chau-thai-tue",
-    name: "Tứ Linh chầu Thái Tuế",
-    scope: "chart",
-    layers: {
-      truyenthong: {
-        title: "Long Phượng Hổ Cái quanh Thái Tuế",
-        body: "Long Trì, Phượng Các, Bạch Hổ, Hoa Cái hợp thành bộ Tứ Linh. Ở đây ít nhất ba sao của bộ này đứng ở tam hợp hoặc đối cung của Thái Tuế, và Thái Tuế lại nằm trong tam hợp của cung đang xem. Cách này thường được đọc là thanh: người có nó giữ được nếp riêng, ít bị môi trường tạp kéo theo.",
-      },
-      tamly: {
-        title: "Bộ lọc tự nhiên",
-        body: "Người có cách này thường nhạy với những gì lệch chuẩn: một lời hứa suông, một môi trường thiếu ngay thẳng. Họ hay tự rút khỏi chỗ ồn ào, nhiều thị phi mà không cần lý lẽ dài. Mặt sáng là giữ được phẩm cách trước áp lực. Mặt khuất là dễ khắt khe, khó chấp nhận người chưa trọn vẹn, đôi khi rút lui trước cả khi kịp tìm hiểu.",
-      },
-      tamlinh: {
-        title: "Phẩm cách được rèn lâu",
-        body: "Cách cục này có thể đọc như dấu hiệu của một nếp sống được mài giũa qua thời gian: khó tự lừa mình, dễ nhận ra khi mình đi lệch. Giữa áp lực bên ngoài, người này có xu hướng giữ một trục riêng. Sự trong sạch ấy là chỗ dựa, khi nó không biến thành bức tường ngăn mình với người khác.",
-      },
-    },
-  },
   tuPhuVuTuongLiem: {
     id: "tu-phu-vu-tuong-liem",
-    name: "Bộ Tử Phủ Vũ Tướng Liêm",
+    name: "Bộ Tử Phủ Vũ Tướng",
     scope: "chart",
     layers: {
       truyenthong: {
-        title: "Tử Phủ Vũ Tướng Liêm hội Mệnh",
-        body: "Ít nhất bốn trong năm sao Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng, Liêm Trinh có mặt trong tam phương tứ chính của Mệnh. Đây là nhóm sao thiên về tổ chức và gánh vác: Tử Vi làm chủ, Thiên Phủ giữ kho, Vũ Khúc thực thi, Thiên Tướng giữ nguyên tắc, Liêm Trinh tạo động lực. Cổ thư luận nhóm này hợp với vai trò quản lý, đứng mũi chịu sào.",
+        title: "Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng hội Mệnh",
+        body: "Cả bốn sao Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng có mặt trong tam phương tứ chính của Mệnh. Tân Biên nêu Tử Vi gặp Phủ, Vũ, Tướng cùng nhiều sao sáng sủa là cách uy quyền (quân thần khánh hội), nhưng có Kình, Kiếp hội hợp thì khó dựng nghiệp lớn trong thời loạn; Tử Vi và Thiên Phủ đều kỵ Tuần, Triệt án ngữ. Trong bộ này Tử Vi chủ định hướng, Thiên Phủ giữ kho, Vũ Khúc là tài tinh, Thiên Tướng là quyền tinh. Đọc theo hướng phản chiếu, đây là nhóm sao thiên về tổ chức và gánh vác.",
       },
       tamly: {
         title: "Sức tự chủ mạnh",
@@ -94,7 +75,7 @@ const PATTERNS: Record<string, PatternBundle> = {
     layers: {
       truyenthong: {
         title: "Triệt tại Mệnh",
-        body: "Triệt án ngữ Mệnh. Cổ thư luận Triệt tác động mạnh ở nửa đầu đời: thời trẻ dễ gập ghềnh, hướng đi chưa rõ, việc khởi sự hay bị ngắt quãng. Chính những quãng chững ấy cũng là lúc người này dần định ra hướng riêng của mình.",
+        body: "Triệt án ngữ Mệnh. Theo Tân Biên, Triệt chỉ có ảnh hưởng mạnh từ lúc sinh đến khoảng 30 tuổi, sau đó kém dần. Cách luận của sách còn tuỳ chính tinh: sao sáng gặp Triệt thì ánh sáng bị che bớt, sao mờ (hãm) gặp Triệt lại thành sáng, còn Mệnh vô chính diệu thì sách coi Tuần, Triệt là cần có. Vì thế Triệt ở Mệnh không đọc một chiều tốt hay xấu; phải xem Mệnh có chính tinh nào, sáng hay mờ. Những quãng chững ở nửa đầu đời cũng là lúc người này dần định ra hướng riêng của mình.",
       },
       tamly: {
         title: "Một cơ chế tự ngắt",
@@ -113,7 +94,7 @@ const PATTERNS: Record<string, PatternBundle> = {
     layers: {
       truyenthong: {
         title: "Triệt tại Tật Ách",
-        body: "Triệt án ngữ Tật Ách. Cách đọc truyền thống cho rằng chuyện sức khoẻ ở đây hay đến và đi đột ngột: mệt bất ngờ rồi cũng hồi lại nhanh, nhịp ăn ngủ có những lần tự lập lại. Đó không phải dấu hiệu hỏng hóc, mà giống cơ thể tự ngắt để điều chỉnh.",
+        body: "Triệt án ngữ Tật Ách. Tân Biên xếp Tuần, Triệt án ngữ ở Tật Ách vào nhóm sao cứu giải (sách viết: suốt đời mạnh khỏe, không đáng lo ngại nhiều về bệnh nạn). Như vậy ở cung này Triệt được đọc như một lớp che chắn chứ không phải dấu hiệu hao tổn. Đây là cách luận cổ về xu hướng chung; việc chăm sóc cơ thể vẫn cần như với mọi người.",
       },
       tamly: {
         title: "Cắt ngang vòng xoáy bên trong",
@@ -146,6 +127,16 @@ const PATTERNS: Record<string, PatternBundle> = {
   },
 };
 
+/** Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng cùng nằm trong tam phương tứ chính (không tính Liêm Trinh). */
+export function matchTuPhuVuTuong(starsInTamPhuong: Set<string>): boolean {
+  return ["Tử Vi", "Thiên Phủ", "Vũ Khúc", "Thiên Tướng"].every((n) => starsInTamPhuong.has(n));
+}
+
+/** Thất Sát, Phá Quân, Tham Lang luôn đứng cùng một vòng tam hợp; "triều Mệnh" = đủ cả ba trong tam phương tứ chính. */
+export function matchSatPhaTham(starsInTamPhuong: Set<string>): boolean {
+  return ["Thất Sát", "Phá Quân", "Tham Lang"].every((n) => starsInTamPhuong.has(n));
+}
+
 export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string): SpecialPatternMatch[] {
   const result: SpecialPatternMatch[] = [];
 
@@ -174,13 +165,19 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
     : starsHere.includes("Triệt Lộ") || starsHere.includes("Triệt");
   if (hasTriet) {
     if (palace.name === "Mệnh") {
-      result.push({ ...PATTERNS.trietOMenh, evidence: "Triệt án ngữ cung Mệnh." });
+      const vo = palace.majorStars.length === 0;
+      result.push({
+        ...PATTERNS.trietOMenh,
+        evidence: vo
+          ? "Triệt án ngữ cung Mệnh; Mệnh vô chính diệu (Tân Biên: Mệnh vô chính diệu rất cần Tuần, Triệt án ngữ)."
+          : `Triệt án ngữ cung Mệnh có chính tinh ${palace.majorStars.map((st: { name: string }) => st.name).join(", ")} (sao sáng bị Triệt che bớt, sao hãm gặp Triệt thành sáng).`,
+      });
     } else if (palace.name === "Tật Ách") {
-      result.push({ ...PATTERNS.trietOTat, evidence: "Triệt án ngữ cung Tật Ách." });
+      result.push({ ...PATTERNS.trietOTat, evidence: "Triệt án ngữ cung Tật Ách (Tân Biên xếp vào nhóm cứu giải)." });
     }
   }
 
-  // ---- Pattern: Tử Phủ Vũ Tướng Liêm trên vòng tam hợp Mệnh ----
+  // ---- Pattern: Tử Phủ Vũ Tướng (không Liêm) + Sát Phá Tham trong tam phương tứ chính Mệnh ----
   // Tam hợp = current palace + (current + 4) + (current + 8) by branch index
   const branchOrder = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
   const idx = branchOrder.indexOf(palaceBranch);
@@ -194,50 +191,18 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
   if (oppBranch) allStarsAt(oppBranch).forEach((s) => starsInTri.add(s));
 
   if (palace.name === "Mệnh") {
-    const tuPhuFamily = ["Tử Vi", "Thiên Phủ", "Vũ Khúc", "Thiên Tướng", "Liêm Trinh"];
-    const found = tuPhuFamily.filter((s) => starsInTri.has(s));
-    if (found.length >= 4) {
+    const tpvt = matchTuPhuVuTuong(starsInTri);
+    if (tpvt) {
       result.push({
         ...PATTERNS.tuPhuVuTuongLiem,
-        evidence: `Tam phương tứ chính của Mệnh có ${found.length}/5 sao bộ Tử Phủ Vũ Tướng Liêm: ${found.join(", ")}.`,
+        evidence: `Tam phương tứ chính của Mệnh có đủ Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng${starsHere.includes("Tử Vi") ? " (Tử Vi tọa thủ Mệnh)" : ""}.`,
       });
     }
 
-    const satPhaTham = ["Thất Sát", "Phá Quân", "Tham Lang"];
-    const spt = satPhaTham.filter((s) => starsInTri.has(s));
-    if (spt.length >= 2) {
+    if (matchSatPhaTham(starsInTri)) {
       result.push({
         ...PATTERNS.satPhaThamTrieuMenh,
-        evidence: `Tam phương tứ chính của Mệnh có ${spt.length}/3 sao Sát Phá Tham: ${spt.join(", ")}.`,
-      });
-    }
-  }
-
-  // ---- Pattern: Tứ Linh chầu Thái Tuế ----
-  // Need to check across the WHOLE chart not just this palace
-  let thaiTueBranch: string | null = null;
-  for (const p of astrolabe.palaces) {
-    if (starsAt(chart, p.earthlyBranch).has("Thái Tuế")) {
-      thaiTueBranch = p.earthlyBranch;
-      break;
-    }
-  }
-  if (thaiTueBranch) {
-    const ttIdx = branchOrder.indexOf(thaiTueBranch);
-    const ttRing = ttIdx >= 0 ? [
-      branchOrder[ttIdx],
-      branchOrder[(ttIdx + 4) % 12],
-      branchOrder[(ttIdx + 8) % 12],
-      branchOrder[(ttIdx + 6) % 12],
-    ] : [];
-    const ttStars = new Set<string>();
-    ttRing.forEach((b) => allStarsAt(b).forEach((s) => ttStars.add(s)));
-    const tuLinh = ["Long Trì", "Phượng Các", "Bạch Hổ", "Hoa Cái"];
-    const tlFound = tuLinh.filter((s) => ttStars.has(s));
-    if (tlFound.length >= 3 && triBranches.includes(thaiTueBranch)) {
-      result.push({
-        ...PATTERNS.tuLinhChauThaiTue,
-        evidence: `Tứ Linh (${tlFound.join(", ")}) đứng ở tam hợp hoặc đối cung của Thái Tuế tại ${thaiTueBranch}; Thái Tuế nằm trong tam hợp của cung này.`,
+        evidence: "Tam phương tứ chính của Mệnh có đủ Thất Sát, Phá Quân, Tham Lang.",
       });
     }
   }

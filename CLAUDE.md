@@ -6,7 +6,7 @@ Hướng dẫn cho Claude Code khi làm việc trong project này.
 
 **tuvi** — ứng dụng web Next.js 14 hiển thị lá số Tử Vi Đẩu Số tiếng Việt với khung **phản chiếu, không phải bói**.
 
-Triết lý cốt lõi: tách rigorous calendar math (iztro library) khỏi diễn giải hành vi (archetypes như MBTI, không phải tiên đoán). Frame là "phản chiếu, không phải bói" — không bao giờ predict, luôn ask questions.
+Triết lý cốt lõi: tách rigorous calendar math (iztro library) khỏi diễn giải hành vi (archetypes như MBTI, không phải tiên đoán). Frame là "phản chiếu, không phải bói" — không bao giờ predict; gợi mở bằng quan sát trần thuật, không đặt câu hỏi cuối bài.
 
 ## Stack
 
@@ -71,7 +71,7 @@ src/
 5. **Storage + privacy**: charts + journal + prefs vẫn 100% localStorage. Khi user bấm "Đọc sâu hơn" trong PalaceScreen, app gửi cấu trúc lá số (palace + sao + brightness + period + detected patterns + birth info) lên `/api/interpret`, từ đó proxy lên LLM endpoint trong `.env.local`. **KHÔNG gửi journal entries**. Đây là update so với v1 ban đầu (vốn 100% offline) — boundary mới được document trong `INTERPRETATION.md`.
 6. **Theme**: light/dark/auto cycle, persisted in localStorage. Cách luận thì theo từng lá số (xem trên).
 7. **Interpretation tiers**: 3 tầng đọc — Truyền thống / Tâm lý / Tâm linh — toggle qua tab. Default là Tâm lý. Tầng Tâm linh dùng frame "Người Chứng Kiến / Tín hiệu vs Màn hình 3D" — opt-in, không default.
-8. **LLM frame**: system prompt encode nguyên tắc "phản chiếu, không phải bói" — KHÔNG predictive ("sẽ giàu/ốm/cưới"), KHÔNG khẳng định bản chất linh hồn ("bạn LÀ Old Soul"), kết bằng câu hỏi mở.
+8. **LLM frame**: system prompt encode nguyên tắc "phản chiếu, không phải bói" — KHÔNG predictive ("sẽ giàu/ốm/cưới"), KHÔNG khẳng định bản chất linh hồn ("bạn LÀ Old Soul"). Kết bằng MỘT QUAN SÁT TRẦN THUẬT — KHÔNG kết bằng câu hỏi mở (chốt lại 2026-11; câu hỏi cuối phá nhịp đọc).
 9. **Luận giải chung**: 4 khía cạnh — Tâm linh (Mệnh+Phúc+Tật) / Xã hội (Mệnh+Di+Quan+Nô) / Sự nghiệp-Gia đình (tam hợp Bản thể + trục Phu-Thê + Phụ + Huynh + Tử + Điền) / Di sản (vòng Phụ-Tử-Nô + Điền). Mỗi domain stream LLM song song, share 1 layer toggle. Truy cập qua nút "Luận giải chung" trên ChartScreen header.
 
 ## iztro API — findings quan trọng

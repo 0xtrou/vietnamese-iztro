@@ -9,6 +9,11 @@
  * Khác biệt giữa hai trường phái KHÔNG nằm ở đây — xử lý qua LLM system prompt.
  */
 
+/**
+ * GHI CHÚ (2026-11): `vietnamize()` (viet-stars.ts) chạy SAU file này và đè độ sáng chính tinh + phụ tinh
+ * hoàn toàn theo bảng Tân Biên (viet-brightness.ts) — nên correction độ sáng ở đây hiện không còn tác dụng
+ * lên lá số của app (Thái Âm Dậu đã là Miếu trong bảng TTL). Giữ lại như lưới an toàn cho bug iztro #270.
+ */
 import type { Astrolabe } from "./iztro-service";
 
 interface BrightnessCorrection {
