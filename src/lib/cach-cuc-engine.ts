@@ -18,6 +18,7 @@
  *   giap | adjacent_palaces | giap_menh          → sao "chủ" (nếu có) trong cung, sao còn lại ở 2 cung kề;
  *                                                  ≥2 sao kẹp thì phải có mặt ở CẢ hai bên. giap_menh: cung phải là Mệnh.
  *   tam_hop                                      → cung + 2 cung tam hợp (KHÔNG gồm xung chiếu; khác tam_phuong)
+ *   nhi_hop                                      → cung + cung nhị hợp (lục hợp: Tý–Sửu, Dần–Hợi, Mão–Tuất, Thìn–Dậu, Tỵ–Thân, Ngọ–Mùi)
  *
  * branch_constraints (đều tuỳ chọn, AND với nhau):
  *   branches: string[]        chi của cung đang xét phải thuộc danh sách
@@ -26,8 +27,10 @@
  *   no_major: true            cung đang xét không có chính tinh (vô chính diệu)
  *   any_of: string[]          ít nhất một sao trong danh sách có mặt trong phạm vi position_type
  *   excluded_scope: string[]  không sao nào trong danh sách có mặt trong phạm vi position_type
+ *   self_any_of: string[]     ít nhất một sao trong danh sách TỌA THỦ trong chính cung đang xét ("Phủ hoặc Tướng tọa thủ, sao kia chiếu")
+ *   self_any_of_brightness: string[]  nếu có: sao tọa thủ vừa tìm được còn phải có độ sáng thuộc danh sách
  *   where: {sao: vị trí}      sao phải đứng đúng vị trí tương đối so với cung đang xét:
- *                             "self" | "opposite" (xung chiếu) | "tam_hop" (2 cung tam hợp) | "giap" (2 cung kề)
+ *                             "self" | "opposite" (xung chiếu) | "tam_hop" (2 cung tam hợp) | "giap" (2 cung kề) | "nhi_hop" (cung nhị hợp)
  *                             — cho phép mô tả "X tọa, Y Z hội" (X ở self, Y Z trong phạm vi tam phương tứ chính)
  *   star_branches: {sao: chi[]}  sao phải đứng trong phạm vi, tại cung có chi thuộc danh sách
  *                                (vd Minh Châu xuất hải: Thái Dương ở Mão, Thái Âm ở Hợi)
@@ -47,7 +50,7 @@ export interface CachCucRule {
   branch_constraints: BranchConstraints | null;
 }
 
-export type RelativePlace = "self" | "opposite" | "tam_hop" | "giap";
+export type RelativePlace = "self" | "opposite" | "tam_hop" | "giap" | "nhi_hop";
 
 export interface BranchConstraints {
   branches?: string[];
@@ -55,6 +58,8 @@ export interface BranchConstraints {
   palaces?: string[];
   no_major?: boolean;
   any_of?: string[];
+  self_any_of?: string[];
+  self_any_of_brightness?: string[];
   excluded_scope?: string[];
   where?: Record<string, RelativePlace>;
   star_branches?: Record<string, string[]>;
@@ -148,6 +153,7 @@ function palaceAtOffset(a: AstrolabeLike, branch: string, offset: number): Palac
 const SELF = new Set(["toa_thu", "dong_cung", "same_palace", "cung_menh", "cung_phu_mau", "dac_palace"]);
 const TAM_PHUONG = new Set(["tam_phuong", "tu_chinh", "tam_phuong_tu_chinh"]);
 const TAM_HOP = "tam_hop";
+const NHI_HOP = "nhi_hop";
 const GIAP = new Set(["giap", "adjacent_palaces", "giap_menh"]);
 const REQUIRED_PALACE: Record<string, string> = {
   cung_menh: "Mệnh",
@@ -155,9 +161,16 @@ const REQUIRED_PALACE: Record<string, string> = {
   cung_phu_mau: "Phụ Mẫu",
 };
 
-export const KNOWN_POSITION_TYPES = new Set([...SELF, ...TAM_PHUONG, ...GIAP, "doi_xung", TAM_HOP]);
+export const KNOWN_POSITION_TYPES = new Set([...SELF, ...TAM_PHUONG, ...GIAP, "doi_xung", TAM_HOP, NHI_HOP]);
 
-const PLACE_OFFSETS: Record<RelativePlace, number[]> = { self: [0], opposite: [6], tam_hop: [4, 8], giap: [-1, 1] };
+const PLACE_OFFSETS: Record<Exclude<RelativePlace, "nhi_hop">, number[]> = { self: [0], opposite: [6], tam_hop: [4, 8], giap: [-1, 1] };
+
+/** Chênh lệch (số cung, theo chiều Tý → Sửu …) từ chi `branch` tới chi nhị hợp của nó. */
+function nhiHopOffset(branch: string): number {
+  const i = BRANCHES.indexOf(branch);
+  return (((1 - 2 * i) % 12) + 12) % 12;
+}
+const offsetsOf = (place: RelativePlace, branch: string): number[] => (place === "nhi_hop" ? [nhiHopOffset(branch)] : PLACE_OFFSETS[place]);
 
 function brightnessOk(pool: StarSnapshot[], conds: CachCucRule["brightness_conditions"]): boolean {
   if (!conds) return true;
@@ -199,9 +212,10 @@ export function ruleMatchesPalace(rule: CachCucRule, a: AstrolabeLike, palaceBra
   else if (SELF.has(rule.position_type)) scope = [palace];
   else if (rule.position_type === "doi_xung") scope = [palace, at(6)!];
   else if (rule.position_type === TAM_HOP) scope = [palace, at(4)!, at(8)!];
+  else if (rule.position_type === NHI_HOP) scope = [palace, at(nhiHopOffset(palaceBranch))!];
   else scope = [palace, at(6)!, at(4)!, at(8)!]; // tam phương tứ chính (mặc định cho type lạ)
   // `where` có thể trỏ ra ngoài phạm vi (vd position tam_phuong_tu_chinh nhưng sao ở "giap") — gộp thêm
-  for (const [, place] of where) for (const off of PLACE_OFFSETS[place]) {
+  for (const [, place] of where) for (const off of offsetsOf(place, palaceBranch)) {
     const p = at(off);
     if (p && !scope.includes(p)) scope.push(p);
   }
@@ -225,11 +239,17 @@ export function ruleMatchesPalace(rule: CachCucRule, a: AstrolabeLike, palaceBra
 
   // where: sao phải đứng đúng chỗ
   for (const [name, place] of where) {
-    const ok = PLACE_OFFSETS[place].some((off) => {
+    const ok = offsetsOf(place, palaceBranch).some((off) => {
       const p = at(off);
       return !!p && (p === palace ? selfNames : new Set(palaceStarPool(p).map((s) => s.name))).has(name);
     });
     if (!ok) return false;
+  }
+  if (bc.self_any_of?.length) {
+    const want = bc.self_any_of.map(canonicalStarName);
+    const okBr = bc.self_any_of_brightness;
+    const found = self.some((st) => want.includes(st.name) && (!okBr?.length || okBr.includes(normalizeBrightness(st.brightness) ?? "")));
+    if (!found) return false;
   }
   if (bc.any_of?.length && !bc.any_of.map(canonicalStarName).some((n) => poolNames.has(n))) return false;
   if (bc.excluded_scope?.length && bc.excluded_scope.map(canonicalStarName).some((n) => poolNames.has(n))) return false;
