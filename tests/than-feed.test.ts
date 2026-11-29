@@ -74,7 +74,7 @@ beforeAll(async () => {
 
 describe("seed + schema + index", () => {
   it("version k10, dump.thanCu, index.thanCu theo tên cung", () => {
-    expect(KNOWLEDGE_VERSION).toBe("k10");
+    expect(KNOWLEDGE_VERSION).toBe("k11");
     expect(dumpLen).toBe(6);
     expect([...index.thanCu.keys()].sort()).toEqual([...THAN_CU_PALACES].sort());
     expect(index.thanCu.get("Quan Lộc")!.essence).toBe("TESS-Quan Lộc");
