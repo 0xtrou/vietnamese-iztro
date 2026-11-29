@@ -84,7 +84,7 @@ export function AccountMenu({ connectHref, infoHref, compact }: { connectHref?: 
           </div>
           <a href="/" role="menuitem" className="nav-item" style={menuItemStyle}>Lá số của tôi</a>
           <a href="/tai-khoan" role="menuitem" className="nav-item" style={menuItemStyle}>Tài khoản</a>
-          {infoHref && <a href={infoHref} role="menuitem" className="nav-item nav-m-only" style={menuItemStyle}>Thông tin lá số</a>}
+          {infoHref && <a href={infoHref} role="menuitem" className="nav-item" style={menuItemStyle}>Thông tin lá số</a>}
           {connectHref && <a href={connectHref} role="menuitem" className="nav-item" style={menuItemStyle}>Kết nối agent</a>}
           <a href="/science" role="menuitem" className="nav-item" style={menuItemStyle}>Nguyên tắc phản chiếu</a>
           <button type="button" role="menuitem" className="nav-item nav-m-only" style={menuItemStyle} onClick={cycle}>

@@ -10,7 +10,7 @@
  * Không còn drawer: Cách luận / Thông tin / Kết nối là trang riêng (/chart/<id>/cach-luan|thong-tin|ket-noi).
  * - subBar: dải phụ dưới thanh trên (đường dẫn + chuyển cung ở trang chi tiết)
  */
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { BirthInput } from "@/lib/iztro-service";
 import { useBindChartLens, useSettings } from "@/lib/settings-context";
 import { AccountMenu } from "./AccountMenu";
@@ -41,52 +41,20 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
   const lensHref = `${base}/cach-luan`;
   const lensOn = active === "lens";
 
-  const navLink = (href: string, label: string, on: boolean) => (
-    <a
-      key={href}
-      href={href}
-      aria-current={on ? "page" : undefined}
-      className="nav-item"
-      style={{
-        height: 40, padding: "0 12px", borderRadius: 8, display: "inline-flex", alignItems: "center", flexShrink: 0,
-        textDecoration: "none", whiteSpace: "nowrap", fontSize: 14, fontWeight: on ? 600 : 500,
-        color: on ? "var(--ink)" : "var(--ink-soft)", background: on ? "var(--paper-deep)" : "transparent",
-      } as CSSProperties}
-    >
-      {label}
-    </a>
-  );
-
-  const lensBtn = (compact: boolean) => (
-    <a
-      href={lensHref}
-      aria-label={`Cách luận: ${lensLabel}`}
-      aria-current={lensOn ? "page" : undefined}
-      style={{
-        textDecoration: "none",
-        boxSizing: "border-box",
-        height: compact ? 44 : 40,
-        padding: "0 12px 0 10px",
-        borderRadius: 999,
-        border: `${lensOn ? 2 : 1}px solid var(--accent)`,
-        background: "var(--accent-soft)",
-        color: "var(--ink)",
-        fontFamily: "var(--sans)",
-        display: "flex",
-        alignItems: "center",
-        gap: 8,
-        cursor: "pointer",
-        whiteSpace: "nowrap",
-        flexShrink: 0,
-        minWidth: 0,
-      }}
-    >
-      <span style={{ color: "var(--accent)", display: "inline-flex" }}><IconLens /></span>
-      <span style={{ fontSize: 13, fontWeight: 500 }}>
-        {LAYER_NAME[layer]}
-        {!compact && <span className="nav-hide-md">{" · " + FRAME_NAME[frame]}</span>}
-      </span>
-    </a>
+  // Mục thiết lập ở cuối nav chung của lá số (ReadingsBar).
+  const settingsItems = chart && (
+    <>
+      <a href={lensHref} className="rb-lens" aria-label={`Cách luận: ${lensLabel}`} aria-current={lensOn ? "page" : undefined} data-active={lensOn ? "1" : undefined}>
+        <span style={{ color: "var(--accent)", display: "inline-flex" }}><IconLens /></span>
+        <span>{LAYER_NAME[layer]}<span className="nav-hide-md">{" · " + FRAME_NAME[frame]}</span></span>
+      </a>
+      {canOwner && (
+        <>
+          <a href={`${base}/thong-tin`} className="rb-btn rb-desk" aria-current={active === "info" ? "page" : undefined} data-active={active === "info" ? "1" : undefined} style={{ textDecoration: "none" }}>Thông tin</a>
+          <a href={`${base}/ket-noi`} className="rb-btn rb-desk" aria-current={active === "connect" ? "page" : undefined} data-active={active === "connect" ? "1" : undefined} style={{ textDecoration: "none" }}>Kết nối</a>
+        </>
+      )}
+    </>
   );
 
   return (
@@ -114,13 +82,6 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
             </>
           )}
           <div style={{ flexGrow: 1 }} />
-          {chart && lensBtn(false)}
-          {canOwner && (
-            <nav aria-label="Thiết lập lá số" style={{ display: "flex", gap: 2, flexShrink: 0 }}>
-              {navLink(`${base}/thong-tin`, "Thông tin", active === "info")}
-              {navLink(`${base}/ket-noi`, "Kết nối", active === "connect")}
-            </nav>
-          )}
           <ThemeButton />
           <AccountMenu connectHref={canOwner ? `${base}/ket-noi` : undefined} infoHref={canOwner ? `${base}/thong-tin` : undefined} />
         </div>
@@ -137,11 +98,10 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
               <span style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500, whiteSpace: "nowrap" }}>Tử Vi</span>
             </a>
           )}
-          {chart && lensBtn(true)}
           <AccountMenu connectHref={canOwner ? `${base}/ket-noi` : undefined} infoHref={canOwner ? `${base}/thong-tin` : undefined} compact />
         </div>
       </header>
-      {chart && <ReadingsBar chartId={chart.id} isOwner={isOwner} input={input} />}
+      {chart && <ReadingsBar chartId={chart.id} isOwner={isOwner} input={input} active={active} trailing={settingsItems} />}
       {subBar}
       {chart && <MobileTabBar chartId={chart.id} active={active} isOwner={canOwner} />}
     </>

@@ -54,11 +54,12 @@ export function SignInForm({ googleEnabled, next = "/", notice }: { googleEnable
     setError(null);
     try {
       const { error: e } = await authClient.signIn.passkey();
-      if (e) setError(messageOf(e, "Không đăng nhập được bằng passkey."));
-      else done();
+      if (e) {
+        setError(messageOf(e, "Không đăng nhập được bằng passkey."));
+        setBusy(null);
+      } else done(); // giữ spinner tới khi trang chuyển
     } catch {
       setError("Trình duyệt không hỗ trợ passkey ở đây.");
-    } finally {
       setBusy(null);
     }
   }
@@ -136,11 +137,13 @@ export function SignInForm({ googleEnabled, next = "/", notice }: { googleEnable
             <div style={{ display: "grid", gap: 8 }}>
               {passkeyOk && (
                 <button type="button" onClick={withPasskey} disabled={busy !== null} className="btn btn-primary" style={primary}>
+                  {busy === "passkey" && <span className="spinner" aria-hidden="true" />}
                   {busy === "passkey" ? "Đang chờ passkey…" : "Đăng nhập bằng passkey"}
                 </button>
               )}
               {googleEnabled && (
                 <button type="button" onClick={withGoogle} disabled={busy !== null} className="btn btn-ghost" style={primary}>
+                  {busy === "google" && <span className="spinner" aria-hidden="true" />}
                   {busy === "google" ? "Đang chuyển…" : "Tiếp tục với Google"}
                 </button>
               )}
@@ -167,6 +170,7 @@ export function SignInForm({ googleEnabled, next = "/", notice }: { googleEnable
                 maxLength={254}
               />
               <button type="submit" disabled={busy !== null || !email.trim()} className="btn btn-accent" style={primary}>
+                {busy === "send" && <span className="spinner" aria-hidden="true" />}
                 {busy === "send" ? "Đang gửi…" : "Gửi mã đăng nhập"}
               </button>
             </form>
@@ -193,6 +197,7 @@ export function SignInForm({ googleEnabled, next = "/", notice }: { googleEnable
               style={{ fontSize: 24, letterSpacing: 10, textAlign: "center", fontFamily: "ui-monospace, Menlo, monospace", minHeight: 56 }}
             />
             <button type="submit" disabled={busy !== null || code.length !== 6} className="btn btn-accent" style={primary}>
+              {busy === "verify" && <span className="spinner" aria-hidden="true" />}
               {busy === "verify" ? "Đang kiểm tra…" : "Đăng nhập"}
             </button>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
@@ -200,7 +205,8 @@ export function SignInForm({ googleEnabled, next = "/", notice }: { googleEnable
                 Đổi email
               </button>
               <button type="button" className="btn btn-ghost" style={{ fontSize: 13, minHeight: 44 }} disabled={cooldown > 0 || busy !== null} onClick={() => sendCode()}>
-                {cooldown > 0 ? `Gửi lại sau ${cooldown}s` : "Gửi lại mã"}
+                {busy === "send" && <span className="spinner" aria-hidden="true" />}
+                {busy === "send" ? "Đang gửi…" : cooldown > 0 ? `Gửi lại sau ${cooldown}s` : "Gửi lại mã"}
               </button>
             </div>
             <p style={{ margin: 0, fontSize: 12, color: "var(--ink-3)", lineHeight: 1.55 }}>
