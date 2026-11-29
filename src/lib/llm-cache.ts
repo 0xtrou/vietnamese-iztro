@@ -6,7 +6,7 @@
  * exports the key shape + version so client + server agree on key format.
  */
 
-const PROMPT_VERSION = "p6.6-trang-sinh-cach-cuc"; // p6.6: thêm Vòng Tràng Sinh + sửa/bổ sung cách cục kinh điển. Trước: p6.5.1: fix bug merge phi hoa receive — landing entry trước đó dùng self-receive fallback (target=source), khi merge với outgoing entry thật phải re-fetch cross-palace receive meaning thay vì giữ self text.
+const PROMPT_VERSION = "p6.7-than"; // p6.7: thêm Cung Thân (than_cu) + 3 bài luận mới (body / menh-tai-quan / menh-tat-than), feed Thân vào 4 khía cạnh / vận hạn / luận cung / khung lá số. p6.6: thêm Vòng Tràng Sinh + sửa/bổ sung cách cục kinh điển. Trước: p6.5.1: fix bug merge phi hoa receive — landing entry trước đó dùng self-receive fallback (target=source), khi merge với outgoing entry thật phải re-fetch cross-palace receive meaning thay vì giữ self text.
 
 export interface CacheKeyParts {
   chartId: string;

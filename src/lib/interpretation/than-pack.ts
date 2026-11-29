@@ -84,7 +84,7 @@ export function buildBodyPack(astrolabe: Astrolabe, index: KnowledgeIndex | null
     .map(([d, role]) => {
       const b = BRANCH_ORDER[(bi + d) % 12];
       const p = astrolabe.palaces.find((x) => x.earthlyBranch === b);
-      return p ? { role, branch: b, palaceName: p.name, major: starsOf(p) } : null;
+      return p ? { role, branch: b, palaceName: String(p.name), major: starsOf(p) } : null;
     })
     .filter((x): x is BodyRelatedPalace => !!x);
   return {

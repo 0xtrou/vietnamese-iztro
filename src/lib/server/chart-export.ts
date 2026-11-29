@@ -38,6 +38,7 @@ import { DOMAIN_LABELS, gatherChartHighlights, gatherDomainContext, type Overvie
 import { buildPalaceKnowledgePack, type PalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
 import { buildPeriodKnowledgePack, type PeriodKnowledgePack } from "@/lib/interpretation/period-pack";
 import { buildKnowledgeIndex, type KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
+import { buildBodyPack, BODY_GUIDE, type BodyPack } from "@/lib/interpretation/than-pack";
 import { buildChartTrangSinhTriads, type ChartTrangSinhTriad } from "@/lib/interpretation/trang-sinh-pack";
 import { PALACE_GROUPS, TRANG_SINH_TRIADS, trangSinhAt } from "@/lib/trang-sinh";
 import { loadKnowledgeDump, KNOWLEDGE_VERSION } from "@/lib/server/knowledge-db";
@@ -155,6 +156,9 @@ export interface ChartExportJson {
   highlights: ReturnType<typeof gatherChartHighlights>;
   /** 4 bộ tam hợp Tràng Sinh ↔ 4 nhóm cung (reading = văn xuôi theo nhóm cung, chỉ mức full). */
   trangSinhTriads: ChartTrangSinhTriad[];
+  /** Cung Thân: Thân cư cung nào, sao tại cung, tam phương tứ chính, Tràng Sinh; reading = văn xuôi than_cu (chỉ mức full). */
+  than: BodyPack | null;
+  /** 7 mục luận giải chung: 4 khía cạnh + 3 bài (Cung Thân, Mệnh–Tài–Quan, Mệnh–Tật Ách–Thân). */
   domains: { key: OverviewDomain; label: string; palaces: string[]; specialPatterns: { name: string; evidence: string }[]; phiHoaInScope: { key: string; star: string; palace: string | null }[] }[];
   palaces: ExportPalace[];
 }
@@ -431,6 +435,7 @@ export function exportChart(chart: ChartRow, opts: ExportOptions): Promise<Chart
       trietTuan: { triet: tt.triet?.branches ?? [], tuan: tt.tuan?.branches ?? [] },
       highlights: gatherChartHighlights(astrolabe, period),
       trangSinhTriads: buildChartTrangSinhTriads(astrolabe, index),
+      than: buildBodyPack(astrolabe, index, period),
       domains,
       palaces,
     };
@@ -587,6 +592,16 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
       }
       L.push("");
     }
+    if (p.isBody && k?.than) {
+      const th = k.than;
+      L.push(`${h2} Cung này chứa Thân${th.thanCuMenh ? " (Thân cư Mệnh)" : ""}`, "");
+      if (th.reading && first(`than:${th.palaceName}`)) {
+        L.push(`- **${th.reading.title}** — ${th.reading.essence}`, `- Mô tả: ${th.reading.description}`);
+        if (th.reading.lightSide) L.push(`- Mặt sáng: ${th.reading.lightSide}`);
+        if (th.reading.shadowSide) L.push(`- Mặt khuất: ${th.reading.shadowSide}`);
+      } else L.push(`- Đọc thêm lớp Thân cạnh vai trò vốn có của cung (xem mục Cung Thân của lá số).`);
+      L.push("");
+    }
     const starInfo = [...(k?.stars.major ?? []), ...(k?.stars.minor ?? []), ...(k?.stars.adjective ?? [])].filter((s) => s.info);
     if (starInfo.length) {
       L.push(`${h2} Sao trong cung`, "");
@@ -675,7 +690,19 @@ function renderChartMarkdown(j: ChartExportJson, level: ExportLevel): string {
     L.push("");
   }
 
-  L.push("## Bốn khía cạnh (luận giải chung)", "");
+  if (j.than) {
+    const th = j.than;
+    L.push("## Cung Thân", "", BODY_GUIDE, "");
+    L.push(`- ${th.thanCuMenh ? "Thân cư Mệnh — bản thể và hành trình đồng quy" : `Thân cư ${th.palaceName} (chi ${th.branch})`}${th.periodPalaceName && th.periodPalaceName !== th.palaceName ? ` · trong giai đoạn đang xem mang tên ${th.periodPalaceName}` : ""}`);
+    const sl = (a: BodyPack["major"]) => (a.length ? a.map((s) => `${s.name}${s.brightness ? ` (${s.brightness})` : ""}${s.mutagen ? ` [Hóa ${s.mutagen}]` : ""}`).join("; ") : "không có chính tinh");
+    L.push(`- Sao tại cung Thân: ${sl(th.major)}${th.minor.length ? ` · phụ tinh: ${th.minor.join(", ")}` : ""}`);
+    for (const r of th.related) L.push(`- ${r.role[0].toUpperCase()}${r.role.slice(1)} ${r.palaceName} (${r.branch}): ${sl(r.major)}`);
+    if (th.trangSinhStage) L.push(`- Tràng Sinh tại cung Thân: ${th.trangSinhStage}`);
+    if (th.reading) L.push(`- **${th.reading.title}** — ${th.reading.essence}`, `- Mô tả: ${th.reading.description}`, ...(th.reading.lightSide ? [`- Mặt sáng: ${th.reading.lightSide}`] : []), ...(th.reading.shadowSide ? [`- Mặt khuất: ${th.reading.shadowSide}`] : []));
+    L.push("");
+  }
+
+  L.push("## Luận giải chung — 4 khía cạnh và 3 bài (Cung Thân, Mệnh – Tài – Quan, Mệnh – Tật Ách – Thân)", "");
   for (const d of j.domains) {
     L.push(`- ${d.label}: cung ${d.palaces.join(" · ")}${d.specialPatterns.length ? ` · cách cục: ${d.specialPatterns.map((p) => p.name).join(", ")}` : ""}${d.phiHoaInScope.length ? ` · Hóa rơi vào: ${d.phiHoaInScope.map((p) => `Hóa ${p.key} ${p.star}→${p.palace ?? "?"}`).join(", ")}` : ""}`);
   }

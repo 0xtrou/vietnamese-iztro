@@ -31,5 +31,6 @@ export const KNOWLEDGE_JSON_COLUMNS: Record<string, readonly string[]> = {
   "tuvi_trang_sinh": [
     "palace_notes",
     "stars"
-  ]
+  ],
+  "tuvi_than_cu": []
 };

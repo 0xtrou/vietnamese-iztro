@@ -69,8 +69,8 @@ beforeAll(async () => {
 });
 
 describe("seed + knowledge-db", () => {
-  it("version k9, dump.trangSinh parse JSON, index dựng sẵn", () => {
-    expect(KNOWLEDGE_VERSION).toBe("k9");
+  it("version k10, dump.trangSinh parse JSON, index dựng sẵn", () => {
+    expect(KNOWLEDGE_VERSION).toBe("k10");
     expect(dumpLen).toBe(32);
     expect(index.trangSinhStar.size).toBe(12);
     expect(index.trangSinhTriad.size).toBe(20);

@@ -54,6 +54,9 @@ const DOMAIN_ORDER: OverviewDomain[] = [
   "social",
   "career-family",
   "legacy",
+  "body",
+  "menh-tai-quan",
+  "menh-tat-than",
 ];
 
 // 12 palace order — standard Tử Vi ordering used in the old PrintFullReport.
@@ -164,7 +167,7 @@ export async function buildFullReportDocDefinition(
         return buildPalaceKnowledgePack({ astrolabe, palace, period, index: index! });
       }).filter((p): p is PalaceKnowledgePack => p !== null);
 
-  // 4 domains
+  // 7 mục luận giải chung (4 khía cạnh + Cung Thân + Mệnh–Tài–Quan + Mệnh–Tật Ách–Thân)
   const domainPacks = isChartOnly
     ? []
     : DOMAIN_ORDER.map((domain) => ({
