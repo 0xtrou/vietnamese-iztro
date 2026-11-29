@@ -84,7 +84,7 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
           )}
           <div style={{ flexGrow: 1 }} />
           <ThemeButton />
-          <AccountMenu connectHref={canOwner ? `${base}/ket-noi` : undefined} infoHref={canOwner ? `${base}/thong-tin` : undefined} />
+          <AccountMenu infoHref={canOwner ? `${base}/thong-tin` : undefined} />
         </div>
 
         {/* Mobile */}
@@ -99,7 +99,7 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
               <span style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500, whiteSpace: "nowrap" }}>Tử Vi</span>
             </Link>
           )}
-          <AccountMenu connectHref={canOwner ? `${base}/ket-noi` : undefined} infoHref={canOwner ? `${base}/thong-tin` : undefined} compact />
+          <AccountMenu infoHref={canOwner ? `${base}/thong-tin` : undefined} compact />
         </div>
       </header>
       {chart && <ReadingsBar chartId={chart.id} isOwner={isOwner} input={input} active={active} trailing={settingsItems} />}

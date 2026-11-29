@@ -240,7 +240,7 @@ export default async function AuthorizePage({ searchParams }: { searchParams: SP
         </div>
 
         <p style={{ color: "var(--ink-faint)", fontSize: 12, lineHeight: 1.5, margin: "14px 0 0", textAlign: "center" }}>
-          Sau khi chọn, bạn sẽ được chuyển về <span style={{ color: "var(--ink-soft)" }}>{dest.display}</span>. Thu hồi bất cứ lúc nào ở tab Kết nối của lá số.
+          Sau khi chọn, bạn sẽ được chuyển về <span style={{ color: "var(--ink-soft)" }}>{dest.display}</span>. Thu hồi bất cứ lúc nào ở Tài khoản → Kết nối agent.
           {" "}<a href="/privacy" style={{ color: "var(--ink-soft)" }}>Quyền riêng tư</a>
         </p>
       </form>

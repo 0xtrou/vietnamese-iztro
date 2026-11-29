@@ -19,6 +19,7 @@ import {
 } from "@/lib/actions/account";
 import { ANTI_PHISHING_RE, DISPLAY_NAME_MAX } from "@/lib/account-rules";
 import { AppNav } from "@/components/nav/AppNav";
+import { AccountAgentConnect } from "@/components/agent/AccountAgentConnect";
 
 // ---------------------------------------------------------------- style
 
@@ -489,18 +490,27 @@ function Sessions({ currentId }: { currentId: string | null }) {
 
 // ---------------------------------------------------------------- trang
 
-export type AccountTab = "profile" | "signin" | "security" | "devices";
+export type AccountTab = "profile" | "signin" | "security" | "devices" | "connect";
 
 export const ACCOUNT_TABS: { key: AccountTab; href: string; label: string }[] = [
   { key: "profile", href: "/tai-khoan", label: "Hồ sơ" },
   { key: "signin", href: "/tai-khoan/dang-nhap", label: "Đăng nhập" },
   { key: "security", href: "/tai-khoan/bao-mat", label: "Bảo mật" },
   { key: "devices", href: "/tai-khoan/thiet-bi", label: "Thiết bị" },
+  { key: "connect", href: "/tai-khoan/ket-noi", label: "Kết nối agent" },
 ];
 
 function Tabs({ active }: { active: AccountTab }) {
+  const navRef = useRef<HTMLElement>(null);
+  // Hàng tab cuộn ngang trên điện thoại: đưa tab đang mở vào giữa (chỉ cuộn hàng tab, không cuộn trang).
+  useEffect(() => {
+    const nav = navRef.current;
+    const el = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !el) return;
+    nav.scrollLeft = Math.max(0, el.offsetLeft - (nav.clientWidth - el.offsetWidth) / 2);
+  }, [active]);
   return (
-    <nav aria-label="Mục tài khoản" className="acc-tabs" style={{ display: "flex", gap: 4, borderBottom: "1px solid var(--line)", overflowX: "auto", scrollbarWidth: "none" }}>
+    <nav ref={navRef} aria-label="Mục tài khoản" className="acc-tabs" style={{ position: "relative", display: "flex", gap: 4, borderBottom: "1px solid var(--line)", overflowX: "auto", scrollbarWidth: "none" }}>
       {ACCOUNT_TABS.map((t) => {
         const on = t.key === active;
         return (
@@ -578,6 +588,15 @@ export function AccountScreen({ initial, tab }: { initial: AccountOverview; tab:
             desc="Mã riêng bạn đặt sẽ hiện ở đầu mọi thư chúng tôi gửi (mã đăng nhập, thông báo bảo mật). Thư nào không có đúng mã này là giả mạo — đừng bấm link hay nhập mã trong thư đó."
           >
             <AntiPhishing data={data} onChange={refresh} />
+          </Section>
+        )}
+
+        {tab === "connect" && (
+          <Section
+            title="Kết nối agent"
+            desc="Cho Claude, ChatGPT hay agent khác đọc (và nếu bạn cho phép, tạo/sửa) lá số qua MCP. Không agent nào xoá được lá số hay đọc nhật ký."
+          >
+            <AccountAgentConnect />
           </Section>
         )}
 

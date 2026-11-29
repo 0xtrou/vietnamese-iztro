@@ -7,8 +7,8 @@ import { useSignOut } from "@/lib/auth/use-sign-out";
 import { MenuDivider, MenuPanel, menuItemStyle, useDismiss } from "./popover";
 import { ThemeIcon, themeLabel, useTheme } from "./ThemeButton";
 
-/** connectHref / infoHref: có khi đang ở lá số của chính mình (lối tắt trên điện thoại, nơi nav không có chỗ). */
-export function AccountMenu({ connectHref, infoHref, compact }: { connectHref?: string; infoHref?: string; compact?: boolean }) {
+/** infoHref: có khi đang ở lá số của chính mình (lối tắt tới Thông tin lá số). Kết nối agent luôn trỏ về tab tài khoản. */
+export function AccountMenu({ infoHref, compact }: { infoHref?: string; compact?: boolean }) {
   const { data: session, isPending } = authClient.useSession();
   const [open, setOpen] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
@@ -88,7 +88,7 @@ export function AccountMenu({ connectHref, infoHref, compact }: { connectHref?: 
           <Link href="/" role="menuitem" className="nav-item" style={menuItemStyle}>Lá số của tôi</Link>
           <Link href="/tai-khoan" role="menuitem" className="nav-item" style={menuItemStyle}>Tài khoản</Link>
           {infoHref && <Link href={infoHref} role="menuitem" className="nav-item" style={menuItemStyle}>Thông tin lá số</Link>}
-          {connectHref && <Link href={connectHref} role="menuitem" className="nav-item" style={menuItemStyle}>Kết nối agent</Link>}
+          <Link href="/tai-khoan/ket-noi" role="menuitem" className="nav-item" style={menuItemStyle}>Kết nối agent</Link>
           <Link href="/science" role="menuitem" className="nav-item" style={menuItemStyle}>Nguyên tắc phản chiếu</Link>
           <button type="button" role="menuitem" className="nav-item nav-m-only" style={menuItemStyle} onClick={cycle}>
             <span style={{ flexGrow: 1, textAlign: "left" }}>Giao diện: {themeLabel(theme)}</span>

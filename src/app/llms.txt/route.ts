@@ -21,7 +21,7 @@ const BODY = `# Tử Vi Đẩu Số Việt
 ## Kết nối MCP
 
 - Một endpoint cho cả tài khoản: \`https://iztro.solo.engineer/mcp\` (Streamable HTTP, JSON-RPC 2.0, giao thức 2025-11-25 / 2025-06-18).
-- Luôn cần Bearer token: OAuth 2.1 (đăng ký client động hoặc Client ID Metadata Document, PKCE S256; metadata ở \`/.well-known/oauth-protected-resource/mcp\`) hoặc token thủ công chủ tài khoản tạo ở tab Kết nối.
+- Luôn cần Bearer token: OAuth 2.1 (đăng ký client động hoặc Client ID Metadata Document, PKCE S256; metadata ở \`/.well-known/oauth-protected-resource/mcp\`) hoặc token thủ công chủ tài khoản tạo ở Tài khoản → Kết nối agent (\`/tai-khoan/ket-noi\`).
 - Scope: \`charts:read\` (list_charts, get_chart, get_palace, get_period, list_chart_history, list_saved_readings, get_saved_reading, lookup_knowledge) và \`charts:write\` (create_chart, update_chart). Không có thao tác xoá.
 - Mỗi lần sửa tạo một phiên bản lá số; chủ khôi phục được. Chủ có thể ẩn từng lá số khỏi agent.
 

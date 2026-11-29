@@ -3,7 +3,7 @@
  *  - Đọc (scope charts:read): list_charts, get_chart, get_palace, get_period, list_chart_history,
  *    list_saved_readings, get_saved_reading, lookup_knowledge.
  *  - Ghi (scope charts:write): create_chart, update_chart. Mọi lần ghi tạo một phiên bản trong lịch sử,
- *    chủ khôi phục được ở tab Kết nối. KHÔNG có tool xoá, không đổi chế độ công khai, không gọi LLM.
+ *    chủ khôi phục được ở trang Kết nối của lá số. KHÔNG có tool xoá, không đổi chế độ công khai, không gọi LLM.
  */
 
 import { getDB } from "@/lib/db/d1";
@@ -317,7 +317,7 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
         const r = await updateChartFor(principal.userId, c.chart.id, s.input, actor, { expectedVersion: expected as number | undefined });
         if ("error" in r) return fail(r.error);
         const after = await loadAgentChart(principal.userId, c.chart.id);
-        return text(`Đã sửa ${changed.join(", ")} → phiên bản ${r.version}. Chủ có thể khôi phục bản trước ở tab Kết nối.\n${pretty(after ? birthSummary(after) : { id: c.chart.id })}`);
+        return text(`Đã sửa ${changed.join(", ")} → phiên bản ${r.version}. Chủ có thể khôi phục bản trước ở trang Kết nối của lá số.\n${pretty(after ? birthSummary(after) : { id: c.chart.id })}`);
       }
       default:
         return fail("Tool không tồn tại");
