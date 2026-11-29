@@ -288,6 +288,27 @@ describe("OAuth", () => {
     expect(await authenticateClient({ basic })).toMatchObject({ client_id: reg.client.client_id });
     expect(await registerClient({ redirect_uris: [REDIRECT], token_endpoint_auth_method: "private_key_jwt" })).toMatchObject({ error: "invalid_client_metadata" });
   });
+  it("CIMD fetcher mặc định: không dùng redirect \"error\" (Workers không hỗ trợ), 3xx bị từ chối, document của Claude được nhận", async () => {
+    const CLAUDE = "https://claude.ai/oauth/mcp-oauth-client-metadata";
+    const doc = { client_id: CLAUDE, client_name: "Claude", client_uri: "https://claude.ai", redirect_uris: ["https://claude.ai/api/mcp/auth_callback"], grant_types: ["authorization_code", "refresh_token", "urn:ietf:params:oauth:grant-type:jwt-bearer"], response_types: ["code"], token_endpoint_auth_method: "none" };
+    const seen: RequestInit[] = [];
+    const orig = globalThis.fetch;
+    let status = 302;
+    globalThis.fetch = (async (_u: unknown, init?: RequestInit) => {
+      seen.push(init ?? {});
+      if (init?.redirect === "error") throw new TypeError("Invalid redirect value");
+      return new Response(status === 200 ? JSON.stringify(doc) : "", { status, headers: status === 302 ? { Location: "https://evil.example/x.json" } : {} });
+    }) as typeof fetch;
+    try {
+      setMetadataFetcher(null);
+      expect(await getClient(CLAUDE)).toBeNull(); // 302 → từ chối, không đi theo
+      status = 200;
+      expect(await getClient(CLAUDE)).toMatchObject({ client_name: "Claude", is_metadata_document: true, redirect_uris: ["https://claude.ai/api/mcp/auth_callback"] });
+      expect(seen.every((i) => i.redirect === "manual")).toBe(true);
+    } finally {
+      globalThis.fetch = orig;
+    }
+  });
   it("Client ID Metadata Document: tải, kiểm client_id khớp URL, cache", async () => {
     const URL_ID = "https://app.example.com/oauth/client.json";
     expect(isMetadataDocumentClientId(URL_ID)).toBe(true);
