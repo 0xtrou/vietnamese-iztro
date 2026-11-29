@@ -5,24 +5,23 @@
  *   <AppNav chart={{ id, name, subtitle }} active="map" isOwner={isOwner} input={birthInput} subBar={<.../>} />
  * - chart: lá số đang xem (không có = trang chung như home / signin)
  * - active: tab đang mở
- * - isOwner: chủ lá số → drawer có tab "Lá số" (sửa) và "Kết nối" (MCP)
- * - input: BirthInput của lá số (cho tab "Lá số" của drawer)
+ * - isOwner: chủ lá số → thêm mục "Thông tin" (sửa lá số) và "Kết nối" (MCP) trên nav
+ * - input: BirthInput của lá số
+ * Không còn drawer: Cách luận / Thông tin / Kết nối là trang riêng (/chart/<id>/cach-luan|thong-tin|ket-noi).
  * - subBar: dải phụ dưới thanh trên (đường dẫn + chuyển cung ở trang chi tiết)
  */
-import { useEffect, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { BirthInput } from "@/lib/iztro-service";
 import { useSettings } from "@/lib/settings-context";
 import { AccountMenu } from "./AccountMenu";
 import { ChartSwitcher } from "./ChartSwitcher";
 import { ReadingsBar } from "./ReadingsBar";
-import { useDrawer } from "./drawer-context";
-import { IconLens, IconLogo, IconSliders } from "./icons";
+import { IconLens, IconLogo } from "./icons";
 import { FRAME_NAME, LAYER_NAME } from "./lens-labels";
 import { MobileTabBar } from "./MobileTabBar";
-import { RightDrawer } from "./RightDrawer";
-import { ThemeButton, iconBtn } from "./ThemeButton";
+import { ThemeButton } from "./ThemeButton";
 
-export type AppNavTab = "map" | "overview" | "palace" | "canxuong" | "vanhan";
+export type AppNavTab = "map" | "overview" | "palace" | "canxuong" | "vanhan" | "lens" | "info" | "connect";
 
 export interface AppNavProps {
   chart?: { id: string; name: string; subtitle?: string };
@@ -33,29 +32,42 @@ export interface AppNavProps {
 }
 
 export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
-  const { openDrawer } = useDrawer();
   const { frame, layer } = useSettings();
-
-  // Tương thích sự kiện cũ "tuvi:open-settings".
-  useEffect(() => {
-    const open = () => openDrawer("lens");
-    window.addEventListener("tuvi:open-settings", open);
-    return () => window.removeEventListener("tuvi:open-settings", open);
-  }, [openDrawer]);
 
   const canOwner = !!(isOwner && chart && input);
   const lensLabel = `${LAYER_NAME[layer]} · ${FRAME_NAME[frame]}`;
+  const base = chart ? `/chart/${chart.id}` : "";
+  const lensHref = chart ? `${base}/cach-luan` : "/cach-luan";
+  const lensOn = active === "lens";
+
+  const navLink = (href: string, label: string, on: boolean) => (
+    <a
+      key={href}
+      href={href}
+      aria-current={on ? "page" : undefined}
+      className="nav-item"
+      style={{
+        height: 40, padding: "0 12px", borderRadius: 8, display: "inline-flex", alignItems: "center", flexShrink: 0,
+        textDecoration: "none", whiteSpace: "nowrap", fontSize: 14, fontWeight: on ? 600 : 500,
+        color: on ? "var(--ink)" : "var(--ink-soft)", background: on ? "var(--paper-deep)" : "transparent",
+      } as CSSProperties}
+    >
+      {label}
+    </a>
+  );
 
   const lensBtn = (compact: boolean) => (
-    <button
-      type="button"
-      aria-label={`Mở cách luận: ${lensLabel}`}
-      onClick={() => openDrawer("lens")}
+    <a
+      href={lensHref}
+      aria-label={`Cách luận: ${lensLabel}`}
+      aria-current={lensOn ? "page" : undefined}
       style={{
+        textDecoration: "none",
+        boxSizing: "border-box",
         height: compact ? 44 : 40,
         padding: "0 12px 0 10px",
         borderRadius: 999,
-        border: "1px solid var(--accent)",
+        border: `${lensOn ? 2 : 1}px solid var(--accent)`,
         background: "var(--accent-soft)",
         color: "var(--ink)",
         fontFamily: "var(--sans)",
@@ -73,7 +85,7 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
         {LAYER_NAME[layer]}
         {!compact && <span className="nav-hide-md">{" · " + FRAME_NAME[frame]}</span>}
       </span>
-    </button>
+    </a>
   );
 
   return (
@@ -103,12 +115,13 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
           <div style={{ flexGrow: 1 }} />
           {lensBtn(false)}
           {canOwner && (
-            <button type="button" aria-label="Cài đặt lá số" title="Cài đặt lá số" className="nav-hide-900" onClick={() => openDrawer("chart")} style={iconBtn}>
-              <IconSliders />
-            </button>
+            <nav aria-label="Thiết lập lá số" style={{ display: "flex", gap: 2, flexShrink: 0 }}>
+              {navLink(`${base}/thong-tin`, "Thông tin", active === "info")}
+              {navLink(`${base}/ket-noi`, "Kết nối", active === "connect")}
+            </nav>
           )}
           <ThemeButton />
-          <AccountMenu canConnect={canOwner} />
+          <AccountMenu connectHref={canOwner ? `${base}/ket-noi` : undefined} infoHref={canOwner ? `${base}/thong-tin` : undefined} />
         </div>
 
         {/* Mobile */}
@@ -124,12 +137,11 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
             </a>
           )}
           {lensBtn(true)}
-          <AccountMenu canConnect={canOwner} compact />
+          <AccountMenu connectHref={canOwner ? `${base}/ket-noi` : undefined} infoHref={canOwner ? `${base}/thong-tin` : undefined} compact />
         </div>
       </header>
       {chart && <ReadingsBar chartId={chart.id} isOwner={isOwner} input={input} />}
       {subBar}
-      <RightDrawer chart={chart} isOwner={isOwner} input={input} />
       {chart && <MobileTabBar chartId={chart.id} active={active} isOwner={canOwner} />}
     </>
   );

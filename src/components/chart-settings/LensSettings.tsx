@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { useSettings } from "@/lib/settings-context";
 import { useKnowledge } from "@/lib/knowledge-context";
 import { Markdown } from "../Markdown";
-import { FRAMES, FRAME_NAME, LAYERS, LAYER_NAME } from "./lens-labels";
+import { FRAMES, FRAME_NAME, LAYERS, LAYER_NAME } from "../nav/lens-labels";
 
 export const clamp2: CSSProperties = {
   display: "-webkit-box",
@@ -35,7 +35,7 @@ function Radio({ checked }: { checked: boolean }) {
   );
 }
 
-export function LensTab() {
+export function LensSettings() {
   const { frame, layer, setFrame, setLayer } = useSettings();
   const { index } = useKnowledge();
   const comboRow = index?.layerFrameByCombo.get(`${frame}|${layer}`);

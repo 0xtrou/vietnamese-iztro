@@ -4,14 +4,13 @@ import { useCallback, useState } from "react";
 import { authClient } from "@/lib/auth/client";
 import { MenuDivider, MenuPanel, menuItemStyle, useDismiss } from "./popover";
 import { ThemeIcon, themeLabel, useTheme } from "./ThemeButton";
-import { useDrawer } from "./drawer-context";
 
-export function AccountMenu({ canConnect, compact }: { canConnect: boolean; compact?: boolean }) {
+/** connectHref / infoHref: có khi đang ở lá số của chính mình (lối tắt trên điện thoại, nơi nav không có chỗ). */
+export function AccountMenu({ connectHref, infoHref, compact }: { connectHref?: string; infoHref?: string; compact?: boolean }) {
   const { data: session, isPending } = authClient.useSession();
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const ref = useDismiss(open, close);
-  const { openDrawer } = useDrawer();
   const { theme, cycle } = useTheme();
   const size = compact ? 44 : 40;
 
@@ -77,20 +76,9 @@ export function AccountMenu({ canConnect, compact }: { canConnect: boolean; comp
             <span style={{ overflowWrap: "anywhere", minWidth: 0, fontSize: 12, color: "var(--ink-faint)" }}>{user.email}</span>
           </div>
           <a href="/" role="menuitem" className="nav-item" style={menuItemStyle}>Lá số của tôi</a>
-          {canConnect && (
-            <button
-              type="button"
-              role="menuitem"
-              className="nav-item"
-              style={menuItemStyle}
-              onClick={() => {
-                setOpen(false);
-                openDrawer("connect");
-              }}
-            >
-              Kết nối agent
-            </button>
-          )}
+          <a href="/tai-khoan" role="menuitem" className="nav-item" style={menuItemStyle}>Tài khoản</a>
+          {infoHref && <a href={infoHref} role="menuitem" className="nav-item nav-m-only" style={menuItemStyle}>Thông tin lá số</a>}
+          {connectHref && <a href={connectHref} role="menuitem" className="nav-item" style={menuItemStyle}>Kết nối agent</a>}
           <a href="/science" role="menuitem" className="nav-item" style={menuItemStyle}>Nguyên tắc phản chiếu</a>
           <button type="button" role="menuitem" className="nav-item nav-m-only" style={menuItemStyle} onClick={cycle}>
             <span style={{ flexGrow: 1, textAlign: "left" }}>Giao diện: {themeLabel(theme)}</span>

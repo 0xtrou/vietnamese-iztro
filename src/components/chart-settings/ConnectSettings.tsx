@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Tab "Kết nối" của drawer lá số — gom mọi thứ về agent vào MỘT chỗ:
+ * Trang "Kết nối" của lá số (/chart/<id>/ket-noi) — gom mọi thứ về agent vào MỘT chỗ:
  *  1. Công tắc agent thấy lá số này (theo lá số)
  *  2. Địa chỉ MCP chung của tài khoản + cách thêm vào Claude / ChatGPT / app khác
  *  3. Ứng dụng đã kết nối (OAuth) — thu hồi
@@ -319,7 +319,7 @@ function History({ chartId }: { chartId: string }) {
 
 // ---------------------------------------------------------------- tab
 
-export function ConnectTab({ chartId }: { chartId: string }) {
+export function ConnectSettings({ chartId }: { chartId: string }) {
   const [data, setData] = useState<McpSettings | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);

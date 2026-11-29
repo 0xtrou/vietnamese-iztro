@@ -13,7 +13,6 @@ import {
   type Gender,
 } from "@/lib/iztro-service";
 import { deleteChart, setChartPublic, updateChart } from "@/lib/actions/chart";
-import { useDrawer } from "./drawer-context";
 
 interface OptionDef {
   key: keyof ChartOptions;
@@ -162,20 +161,18 @@ export interface ChartTabApi {
   pending: boolean;
 }
 
-export function ChartTab({
+/** Trang "Thông tin" của lá số (/chart/<id>/thong-tin): sửa thông tin sinh, cách an sao, chia sẻ, xoá. Chủ lá số. */
+export function ChartInfoSettings({
   chartId,
   input,
   isPublic,
-  footer,
 }: {
   chartId: string;
   input: BirthInput;
   isPublic: boolean | null;
-  /** Nhận node footer (nút lưu) để RightDrawer đặt ở đáy cố định. */
-  footer: (node: React.ReactNode) => void;
 }) {
   const router = useRouter();
-  const { closeDrawer } = useDrawer();
+  const [saved, setSaved] = useState(false);
   const [pending, startTransition] = useTransition();
   const [form, setForm] = useState(() => toForm(input));
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -203,9 +200,8 @@ export function ChartTab({
     setServerError(null);
   }, [input]);
 
-  const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setForm((f) => ({ ...f, [k]: v }));
-  const setOpt = (k: keyof ChartOptions, v: ChartOptions[keyof ChartOptions]) =>
-    setForm((f) => ({ ...f, options: { ...f.options, [k]: v } }));
+  const set = <K extends keyof FormState>(k: K, v: FormState[K]) => { setSaved(false); setForm((f) => ({ ...f, [k]: v })); };
+  const setOpt = (k: keyof ChartOptions, v: ChartOptions[keyof ChartOptions]) => { setSaved(false); setForm((f) => ({ ...f, options: { ...f.options, [k]: v } })); };
 
   function handleSave() {
     const next = fromForm(form, input);
@@ -219,7 +215,7 @@ export function ChartTab({
         setServerError(res.error);
         return;
       }
-      closeDrawer();
+      setSaved(true);
       router.refresh();
     });
   }
@@ -234,22 +230,17 @@ export function ChartTab({
     });
   }
 
-  // Đẩy footer lên RightDrawer mỗi lần state liên quan đổi.
-  const footerNode = (
-    <>
-      <span style={{ fontSize: 12, color: "var(--ink-faint)", flex: 1, minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }} title="Lưu sẽ an lại lá số và xoá các luận giải chi tiết đã tạo cho lá số này vì không còn khớp.">
-        Đổi thông tin sẽ xoá luận giải đã lưu
+  // Thanh lưu dính đáy trang (trên tab bar mobile).
+  const saveBar = (
+    <div className="settings-savebar">
+      <span style={{ fontSize: 12, color: saved ? "var(--hoa-loc)" : "var(--ink-faint)", flex: 1, minWidth: 0, lineHeight: 1.4 }}>
+        {saved ? "Đã lưu và an lại lá số." : "Đổi thông tin sẽ xoá luận giải đã lưu (lịch sử vẫn khôi phục được)."}
       </span>
       <button className="btn btn-accent" onClick={handleSave} disabled={pending} style={{ whiteSpace: "nowrap", flexShrink: 0, minHeight: 44 }}>
         {pending ? "Đang lưu…" : "Lưu và an lại"}
       </button>
-    </>
+    </div>
   );
-  useEffect(() => {
-    footer(footerNode);
-    return () => footer(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [form, pending, input]);
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
@@ -329,6 +320,7 @@ export function ChartTab({
       </Section>
 
       {serverError && <div style={{ fontSize: 13, color: "var(--crimson)" }}>{serverError}</div>}
+      {saveBar}
 
       {pub !== null && (
         <Section title="Chia sẻ">
@@ -337,8 +329,8 @@ export function ChartTab({
               <span style={{ fontSize: 14, fontWeight: 500, whiteSpace: "nowrap" }}>{pub ? "Công khai" : "Riêng tư"}</span>
               <span style={{ fontSize: 12, color: "var(--ink-faint)", lineHeight: 1.45 }}>
                 {pub
-                  ? "Ai có link đều xem được lá số, kể cả agent qua MCP. Luận giải chi tiết vẫn chỉ bạn đọc."
-                  : "Chỉ bạn xem được lá số. Agent cần token hoặc quyền OAuth bạn cấp."}
+                  ? "Ai có link đều xem được lá số và bản llm.md. Luận giải chi tiết vẫn chỉ bạn đọc."
+                  : "Chỉ bạn xem được lá số (và agent bạn cấp quyền ở trang Kết nối)."}
               </span>
             </span>
             <button
