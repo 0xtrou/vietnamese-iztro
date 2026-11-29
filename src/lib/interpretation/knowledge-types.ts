@@ -128,6 +128,27 @@ export interface LayerFrameRow {
 }
 
 /**
+ * Vòng Tràng Sinh (bảng tuvi_trang_sinh, content/trang_sinh.jsonl).
+ * - kind "star": key = tên sao (Tràng Sinh … Dưỡng); palace_notes = câu đọc riêng khi sao đóng Mệnh / Thân / Tài Bạch / Quan Lộc.
+ * - kind "triad": key = `${triad}|${group}` (triad: TrangSinhTriadKey; group: "chung" hoặc nhóm cung tam hợp — xem src/lib/trang-sinh.ts).
+ */
+export interface TrangSinhRow {
+  kind: "star" | "triad";
+  key: string;
+  title: string;
+  essence: string;
+  description: string;
+  light_side: string;
+  shadow_side: string;
+  /** chỉ kind "star": { "Mệnh": "...", "Thân": "...", "Tài Bạch": "...", "Quan Lộc": "..." } */
+  palace_notes: Record<string, string> | null;
+  /** chỉ kind "triad": 3 tên sao của bộ */
+  stars: string[] | null;
+  authored_by?: string | null;
+  last_authored_at?: string | null;
+}
+
+/**
  * Full knowledge dump — fetch 1 lần per session, cache in-memory client side.
  * Lookups dùng Map (build từ array sau khi fetch).
  */
@@ -142,6 +163,8 @@ export interface KnowledgeDump {
   phiHoaReceive: PhiHoaReceiveRow[];
   frames: FrameRow[];
   layerFrames: LayerFrameRow[];
+  /** Vòng Tràng Sinh: 12 sao + 4 bộ tam hợp × (chung + 4 nhóm cung). */
+  trangSinh?: TrangSinhRow[];
   /** Schema version — bump khi migration thay đổi shape. */
   version: string;
 }
@@ -160,6 +183,10 @@ export interface KnowledgeIndex {
   receiveDirected: Map<string, string>;
   frameByKey: Map<FrameKey, FrameRow>;
   layerFrameByCombo: Map<string, LayerFrameRow>; // key: `${frame}|${layer}`
+  /** key: tên sao vòng Tràng Sinh */
+  trangSinhStar: Map<string, TrangSinhRow>;
+  /** key: `${triad}|${group}` (group "chung" | nhóm cung) */
+  trangSinhTriad: Map<string, TrangSinhRow>;
 }
 
 export function buildKnowledgeIndex(dump: KnowledgeDump): KnowledgeIndex {
@@ -196,6 +223,8 @@ export function buildKnowledgeIndex(dump: KnowledgeDump): KnowledgeIndex {
     layerFrameByCombo: new Map(
       layerFrames.map((lf) => [`${lf.frame_key}|${lf.layer_key}`, lf]),
     ),
+    trangSinhStar: new Map((dump.trangSinh ?? []).filter((r) => r.kind === "star").map((r) => [r.key, r])),
+    trangSinhTriad: new Map((dump.trangSinh ?? []).filter((r) => r.kind === "triad").map((r) => [r.key, r])),
   };
 }
 
