@@ -3,7 +3,7 @@
  * trang 272-275 của bản scan https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf.
  * Chép theo TÊN CUNG (không theo ô vị trí, vì sơ đồ in trong sách xoay/đặt nhãn chi không nhất quán).
  * Bỏ: chính tinh + độ sáng (agent độ sáng lo), Tuần/Triệt (hình vẽ trong sách không khớp bảng 8.37),
- * hai sao "Quan Phù/Quan Phủ" (sách in lẫn tên vòng Thái Tuế và vòng Bác Sĩ), "Thiếu Dương" lặp ở lá số 4.
+ * Lưu Hà (bảng 8.31 mâu thuẫn với lá số 2 và 4 — chưa chốt, app chưa an Lưu Hà), hai sao "Quan Phù/Quan Phủ" (sách in lẫn tên vòng Thái Tuế và vòng Bác Sĩ), "Thiếu Dương" lặp ở lá số 4.
  * Tên sao theo cách viết của app (Bác Sĩ, Lực Sĩ, "Lưu Niên" → "Lưu Niên Văn Tinh").
  */
 export interface TanBienChart {
@@ -31,7 +31,7 @@ export const TAN_BIEN_CHARTS: TanBienChart[] = [
       "Phụ Mẫu": L("Tiểu Hao - Bạch Hổ - Thiên Riêu - Địa Không - Phượng Các - Thiên Quý - Thiên Y - Giải Thần - Thiên Tài - Hóa Khoa - Quan Đới"),
       "Tật Ách": L("Đại Hao - Tang Môn - Thiên Sứ - Thiên Khôi - Địa Giải - Lưu Niên Văn Tinh - Mộ"),
       "Phúc Đức": L("Địa Võng - Quả Tú - Hóa Kỵ - Thanh Long - Phúc Đức - Tam Thai - Thiên Đức - Thiên Trù - Mộc Dục"),
-      "Thiên Di": L("Phục Binh - Cô Thần - Lưu Hà - Kiếp Sát - Thiên Không - Thiếu Dương - Hữu Bật - Hồng Loan - Tuyệt"),
+      "Thiên Di": L("Phục Binh - Cô Thần - Kiếp Sát - Thiên Không - Thiếu Dương - Hữu Bật - Hồng Loan - Tuyệt"),
       "Nô Bộc": L("Thái Tuế - Thiên Thương - Phá Toái - Kình Dương - Địa Kiếp - Hỏa Tinh - Thiên Thọ - Hoa Cái - Thai"),
       "Quan Lộc": L("Trực Phù - Linh Tinh - Lộc Tồn - Bác Sĩ - Tả Phù - Dưỡng"),
       "Điền Trạch": L("Điếu Khách - Đà La - Lực Sĩ - Hóa Quyền - Thiên Mã - Tràng Sinh"),
@@ -54,7 +54,7 @@ export const TAN_BIEN_CHARTS: TanBienChart[] = [
       "Tử Tức": L("Bệnh Phù - Quả Tú - Điếu Khách - Linh Tinh - Thiên Giải - Thiên Thọ - Đẩu Quân - Hóa Quyền - Tử"),
       "Phu Thê": L("Trực Phù - Thiên Hình - Địa Kiếp - Hỷ Thần - Tam Thai - Thiên Việt - Đường Phù - Bệnh"),
       "Huynh Đệ": L("Phi Liêm - Thái Tuế - Thiên Khốc - Thiên Quý - Hóa Lộc - Suy"),
-      "Mệnh": L("Thiên La - Lưu Hà - Thiên Không - Tấu Thư - Thiếu Dương - Đế Vượng"),
+      "Mệnh": L("Thiên La - Thiên Không - Tấu Thư - Thiếu Dương - Đế Vượng"),
     },
   },
   {
@@ -67,7 +67,7 @@ export const TAN_BIEN_CHARTS: TanBienChart[] = [
       "Phúc Đức": L("Bệnh Phù - Tang Môn - Phượng Các - Giải Thần - Suy"),
       "Điền Trạch": L("Hỷ Thần - Thiếu Âm - Thiên Việt - Đường Phù - Thiên Quan - Hóa Quyền - Đế Vượng"),
       "Quan Lộc": L("Phi Liêm - Hỏa Tinh - Long Trì - Phong Cáo - Thiên Tài - Thiên Thọ - Lâm Quan"),
-      "Nô Bộc": L("Tử Phù - Thiên Riêu - Thiên Thương - Lưu Hà - Tấu Thư - Tam Thai - Nguyệt Đức - Thiên Y - Đào Hoa - Thiên Phúc - Quan Đới"),
+      "Nô Bộc": L("Tử Phù - Thiên Riêu - Thiên Thương - Tấu Thư - Tam Thai - Nguyệt Đức - Thiên Y - Đào Hoa - Thiên Phúc - Quan Đới"),
       "Thiên Di": L("Tuế Phá - Thiên Hư - Địa Võng - Tướng Quân - Văn Khúc - Quốc Ấn - Mộc Dục"),
       "Tật Ách": L("Tiểu Hao - Thiên Sứ - Long Đức - Hồng Loan - Hóa Lộc - Tràng Sinh"),
       "Tài Bạch": L("Bạch Hổ - Thanh Long - Tả Phù - Ân Quang - Thai Phụ - Dưỡng"),
@@ -87,7 +87,7 @@ export const TAN_BIEN_CHARTS: TanBienChart[] = [
       "Tài Bạch": L("Tiểu Hao - Trực Phù - Văn Khúc - Thiên Khôi - Thiên Giải - Thiên Trù - Hóa Khoa - Suy"),
       "Tử Tức": L("Thái Tuế - Thiên Hình - Hỏa Tinh - Thanh Long - Tam Thai - Bát Tọa - Hoa Cái - Đế Vượng"),
       "Phu Thê": L("Cô Thần - Kiếp Sát - Hóa Kỵ - Thiên Không - Đà La - Lực Sĩ - Văn Xương - Hồng Loan - Thai Phụ - Hóa Quyền - Hóa Lộc - Lâm Quan"),
-      "Thiên Di": L("Thiên La - Quả Tú - Lưu Hà - Tấu Thư - Phúc Đức - Thiên Đức - Phong Cáo - Tử"),
+      "Thiên Di": L("Thiên La - Quả Tú - Tấu Thư - Phúc Đức - Thiên Đức - Phong Cáo - Tử"),
       "Huynh Đệ": L("Tang Môn - Địa Không - Lộc Tồn - Bác Sĩ - Thiên Thọ - Thiên Quan - Quan Đới"),
       "Nô Bộc": L("Phi Liêm - Bạch Hổ - Thiên Thương - Phượng Các - Giải Thần - Mộ"),
       "Mệnh": L("Địa Võng - Kình Dương - Thiếu Âm - Mộc Dục"),

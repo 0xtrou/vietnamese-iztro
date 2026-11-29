@@ -112,7 +112,7 @@ describe("lá số mẫu trong Tân Biên (tr. 272–275): phụ tinh + 4 vòng 
       expect(expected, `thiếu cung ${bookName} trong fixture`).toBeTruthy();
       const have = new Set<string>([
         ...[...p.minorStars, ...p.adjectiveStars].map((s) => s.name as string),
-        p.changsheng12, p.boshi12, p.suiqian12,
+        p.changsheng12, p.boshi12, p.suiqian12, p.jiangqian12, // Kiếp Sát của iztro chỉ nằm ở vòng Tướng Tiền
       ]);
       for (const s of [...p.majorStars, ...p.minorStars, ...p.adjectiveStars]) if (s.mutagen) have.add("Hóa " + s.mutagen);
       for (const s of expected) {
@@ -162,7 +162,7 @@ describe("quét nhiều lá số: mọi phụ tinh + 4 vòng theo đúng bảng 
       // theo chi năm
       chk(at("Đào Hoa") === REF_DAO_HOA[branch], `${id}: Đào Hoa`);
       chk(at("Thiên Mã") === REF_THIEN_MA[branch], `${id}: Thiên Mã`);
-      chk(at("Kiếp Sát") === REF_KIEP_SAT[branch], `${id}: Kiếp Sát`);
+      chk(ringAt(a, "jiangqian12").get("Kiếp Sát") === REF_KIEP_SAT[branch], `${id}: Kiếp Sát`);
       chk(at("Phá Toái") === REF_PHA_TOAI[branch], `${id}: Phá Toái`);
       chk(at("Hoa Cái") === REF_HOA_CAI[branch], `${id}: Hoa Cái`);
       chk(at("Cô Thần") === REF_CO_QUA[branch][0] && at("Quả Tú") === REF_CO_QUA[branch][1], `${id}: Cô/Quả`);
