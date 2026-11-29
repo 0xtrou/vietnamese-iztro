@@ -160,16 +160,16 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
 
   "Hỏa Tinh": {
-    essence: "Trường nhiệt độ cao + bùng phát — lửa rực không kiểm soát hết.",
+    essence: "Trường nhiệt độ cao, thâm trầm — lửa mạnh, khó kiểm soát hết.",
     tendencies:
-      "Trường này tăng xác suất sự kiện đến nhanh và mạnh. Mặt sáng: động lực bùng, hành động nhanh. Mặt khuất: nóng nảy, cháy nhanh, đốt người xung quanh.",
+      "Trường này tăng xác suất sự kiện đến nhanh và mạnh. Mặt sáng: động lực lớn, hành động nhanh. Mặt khuất: nóng nảy, đốt người xung quanh. Một số sách tả Hỏa là lửa lộ ra ngoài, dễ thấy trước (\"Hỏa minh\").",
     brightnessNote: "Đắc (Dần, Mão, Thìn, Tỵ, Ngọ): lửa có hướng. Ngoài các cung đó là Hãm: bùng vào sai chỗ.",
   },
 
   "Linh Tinh": {
-    essence: "Trường âm ỉ + uất tích — lửa cháy ngầm dai dẳng.",
+    essence: "Trường nhiệt độ cao, thâm trầm — lửa mạnh, khó kiểm soát hết.",
     tendencies:
-      "Trường này tăng xác suất cảm xúc tích tụ, không bùng ra. Mặt sáng: bền bỉ, khó dập tắt. Mặt khuất: ức chế ngầm, có thể bùng đột ngột sau dồn nén.",
+      "Trường này tăng xác suất cảm xúc dồn nén và những biến động đến không báo trước. Mặt sáng: bền bỉ, khó dập tắt. Mặt khuất: ức chế ngầm, có thể bùng đột ngột sau dồn nén. Một số sách tả Linh là lửa kín, bất ngờ (\"Linh ám\").",
     brightnessNote: "Đắc (Dần, Mão, Thìn, Tỵ, Ngọ): nhiệt nội bền, có hướng. Ngoài các cung đó là Hãm: chuyển thành nỗi buồn dai.",
   },
 

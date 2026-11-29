@@ -43,7 +43,7 @@ import { buildChartTrangSinhTriads, type ChartTrangSinhTriad } from "@/lib/inter
 import { PALACE_GROUPS, TRANG_SINH_TRIADS, trangSinhAt } from "@/lib/trang-sinh";
 import { loadKnowledgeDump, KNOWLEDGE_VERSION } from "@/lib/server/knowledge-db";
 import { findMatchingCachCucForPalace, type CachCucMatch } from "@/lib/server/cach-cuc-matcher";
-import { dimensionsOf } from "@/lib/palace-meanings";
+import { dimensionsOf, originOf } from "@/lib/palace-meanings";
 import { ELEMENT_LABELS, elementOf } from "@/lib/star-elements";
 import { PROMPT_VERSION } from "@/lib/llm-cache";
 import type { ChartRow } from "@/lib/actions/chart";
@@ -91,7 +91,7 @@ export interface ExportPalace {
   decadal: { range: [number, number]; stem: string; branch: string } | null;
   /** Các tuổi tiểu hạn rơi vào cung này. */
   tieuHanAges: number[];
-  dimensions: { name: string; note: string }[];
+  dimensions: { name: string; note: string; modern?: boolean }[];
   stars: { major: ExportStar[]; minor: ExportStar[]; adjective: ExportStar[] };
   rings: { label: string; star: string }[];
   /** Vòng Tràng Sinh tại cung (theo cung Bản Mệnh): sao + bộ tam hợp + nhóm cung + 3 cung–sao của bộ. */
@@ -560,7 +560,9 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
     L.push(`- Lưu niên: Thái Tuế ${p.yearly.suiqianStar ?? "—"}${p.yearly.yearlyMutagens.length ? ` · Hóa lưu: ${p.yearly.yearlyMutagens.map((m) => `Hóa ${m.key} (${m.star})`).join(", ")}` : ""}${p.yearly.extraStars.length ? ` · Lưu sao: ${p.yearly.extraStars.map((s) => s.name).join(", ")}` : ""}`);
   }
   L.push(`- Tam phương tứ chính: ${p.tamPhuongTuChinh.map((t) => `${t.role} ${t.palace} (${t.branch})`).join("; ")}`);
-  if (p.dimensions.length) L.push(`- Chiều đời sống: ${p.dimensions.map((d) => `${d.name}${d.note ? ` (${d.note})` : ""}`).join("; ")}`);
+  const origin = originOf(p.name);
+  if (origin) L.push(`- Nghĩa gốc: ${origin}`);
+  if (p.dimensions.length) L.push(`- Chiều đời sống (mục [cách đọc hiện đại] là phần mở rộng ngoài nghĩa gốc): ${p.dimensions.map((d) => `${d.name}${d.modern ? " [cách đọc hiện đại]" : ""}${d.note ? ` (${d.note})` : ""}`).join("; ")}`);
   if (p.clusters.length) L.push(`- Cụm sao: ${p.clusters.map((c) => `${c.name} [${c.stars.join(" + ")}]`).join("; ")}`);
   if (p.axis) L.push(`- Trục đối: ${p.axis.name} (${p.axis.selfPalace} ⇄ ${p.axis.oppositePalace})`);
   if (p.triangle) L.push(`- Vòng tam hợp: ${p.triangle.name} (${p.triangle.palaces.join(" – ")})`);
