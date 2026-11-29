@@ -15,8 +15,8 @@ for (const line of fs.readFileSync(path.join(REPO, "content/stars.jsonl"), "utf8
   const r = JSON.parse(line);
   const notes = r.brightness_notes ?? {};
   const keys = Object.keys(notes);
-  // Chỉ chính tinh + phụ tinh chính (iztro có độ sáng cho nhóm này); bảng của sao lẻ trong content chưa kiểm.
-  if (keys.length === 0 || !["major", "minor"].includes(r.category)) continue;
+  // Mọi sao có bảng (chính tinh, phụ tinh, sao lẻ có "đắc địa" trong Tân Biên). Chi không ghi → để trống, không bịa "Bình".
+  if (keys.length === 0) continue;
   if (!keys.every((k) => BR.includes(k)) || !Object.values(notes).every((v) => LEVELS.has(v))) {
     throw new Error(`${r.name}: brightness_notes không đúng dạng {chi: Miếu|Vượng|Đắc|Bình|Hãm}`);
   }

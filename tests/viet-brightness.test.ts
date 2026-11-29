@@ -317,6 +317,77 @@ const EXPECTED: Record<string, Record<string, string[]>> = {
   }
 };
 
+/**
+ * Phụ tinh + sao lẻ: Tân Biên (Vân Đằng Thái Thứ Lang, ấn bản Sài Gòn 1956, mục 3.14–3.32, bản scan
+ * https://tuvithuchanh.com/wp-content/uploads/2022/11/Tu-vi-dau-so.pdf) chỉ ghi chi "Đắc địa";
+ * chi không ghi → để trống (KHÔNG bịa Bình/Hãm).
+ */
+const MO = ["Thìn", "Tuất", "Sửu", "Mùi"];
+const DAC_ONLY: Record<string, string[]> = {
+  "Kình Dương": MO,
+  "Đà La": MO,
+  "Hỏa Tinh": ["Dần", "Mão", "Thìn", "Tỵ", "Ngọ"],
+  "Linh Tinh": ["Dần", "Mão", "Thìn", "Tỵ", "Ngọ"],
+  "Văn Xương": [...MO, "Tỵ", "Hợi"],
+  "Văn Khúc": [...MO, "Tỵ", "Hợi"],
+  "Địa Không": ["Dần", "Thân", "Tỵ", "Hợi"],
+  "Địa Kiếp": ["Dần", "Thân", "Tỵ", "Hợi"],
+  "Đại Hao": ["Dần", "Thân", "Mão", "Dậu"],
+  "Tiểu Hao": ["Dần", "Thân", "Mão", "Dậu"],
+  "Tang Môn": ["Dần", "Thân", "Mão", "Dậu"],
+  "Bạch Hổ": ["Dần", "Thân", "Mão", "Dậu"],
+  "Thiên Khốc": ["Tý", "Ngọ", "Mão", "Dậu", "Sửu", "Mùi"],
+  "Thiên Hư": ["Tý", "Ngọ", "Mão", "Dậu", "Sửu", "Mùi"],
+  "Thiên Mã": ["Tỵ", "Dần"],
+  "Thiên Hình": ["Dần", "Thân", "Mão", "Dậu"],
+  "Thiên Riêu": ["Dần", "Mão", "Dậu", "Tuất"],
+};
+const BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+
+describe("Độ sáng phụ tinh — chỉ 'Đắc địa' theo Tân Biên", () => {
+  for (const [star, dac] of Object.entries(DAC_ONLY)) {
+    it(star, () => {
+      for (const b of BRANCHES) {
+        expect(VIET_BRIGHTNESS[star]?.[b], `${star} tại ${b}`).toBe(dac.includes(b) ? "Đắc" : undefined);
+      }
+    });
+  }
+
+  it("sao Tân Biên không có bảng độ sáng → không có trong bảng", () => {
+    for (const s of ["Tả Phù", "Hữu Bật", "Thiên Khôi", "Thiên Việt", "Lộc Tồn", "Đào Hoa", "Hồng Loan", "Thiên Hỷ", "Cô Thần", "Quả Tú", "Thiên Không", "Tuần", "Triệt"]) {
+      expect(VIET_BRIGHTNESS[s], s).toBeUndefined();
+    }
+  });
+
+  it("toàn bộ bảng chỉ gồm 14 chính tinh + các phụ tinh/sao lẻ ở trên", () => {
+    expect(Object.keys(VIET_BRIGHTNESS).sort()).toEqual([...Object.keys(EXPECTED), ...Object.keys(DAC_ONLY)].sort());
+  });
+
+  it("14 chính tinh: đủ 12 chi, mỗi chi đúng một mức", () => {
+    for (const [star, groups] of Object.entries(EXPECTED)) {
+      const all = Object.values(groups).flat();
+      expect([...all].sort(), star).toEqual([...BRANCHES].sort());
+    }
+  });
+
+  it("lá số thật: độ sáng phụ tinh theo bảng, chi không ghi thì trống", () => {
+    let seen = 0;
+    for (let y = 1970; y < 1990; y++) for (const h of [0, 4, 8]) {
+      const a = computeAstrolabe({ name: "x", gender: "male", calendar: "solar", date: `${y}-${(y % 12) + 1}-${(y % 27) + 1}`, timeIndex: h });
+      for (const p of a.palaces) {
+        for (const s of [...p.minorStars, ...p.adjectiveStars] as unknown as { name: string; brightness?: string }[]) {
+          const want = VIET_BRIGHTNESS[s.name]?.[p.earthlyBranch];
+          if (["Kình Dương", "Thiên Khôi", "Thiên Hình", "Văn Xương"].includes(s.name)) {
+            expect(s.brightness || undefined, `${s.name}@${p.earthlyBranch}`).toBe(want);
+            seen++;
+          }
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(20);
+  });
+});
+
 describe("Độ sáng 14 chính tinh — bảng phái Việt", () => {
   for (const [star, groups] of Object.entries(EXPECTED)) {
     it(star, () => {

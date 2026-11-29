@@ -63,7 +63,7 @@ type RingPalace = { changsheng12?: string; boshi12?: string; jiangqian12?: strin
 /**
  * Đổi lá số iztro sang phái Việt (gọi ngay sau iztro, trước addVietStars):
  * 1. Tên sao + tên trong 4 vòng → tên phái Việt (viet-names.ts).
- * 2. Độ sáng chính tinh + phụ tinh chính → bảng phái Việt (viet-brightness.ts, sinh từ content).
+ * 2. Độ sáng → bảng phái Việt (Tân Biên) (viet-brightness.ts, sinh từ content).
  * 3. Tuần: iztro chỉ đặt 1 cung; phái Việt Tuần án 2 cung kề (cặp dương–âm) → thêm "Tuần" vào cung còn lại.
  *    Triệt: iztro đã đặt 2 cung (Triệt Lộ + Không Vong) → sau bước 1 cả hai thành "Triệt".
  * Idempotent.
@@ -73,7 +73,12 @@ export function vietnamize(astrolabe: Astrolabe): Astrolabe {
     for (const s of [...p.majorStars, ...p.minorStars, ...p.adjectiveStars] as unknown as Writable[]) {
       s.name = vietStarName(s.name);
     }
+    // Chính tinh + phụ tinh: độ sáng CHỈ theo bảng TTL; chi sách không ghi → xoá độ sáng iztro (để trống, không bịa).
     for (const s of [...p.majorStars, ...p.minorStars] as unknown as Writable[]) {
+      s.brightness = VIET_BRIGHTNESS[s.name]?.[p.earthlyBranch] ?? "";
+    }
+    // Sao lẻ (Hình, Riêu, Khốc, Hư, Hao, Tang, Hổ…): iztro không có độ sáng; chỉ gán khi Tân Biên ghi "đắc địa".
+    for (const s of p.adjectiveStars as unknown as Writable[]) {
       const b = VIET_BRIGHTNESS[s.name]?.[p.earthlyBranch];
       if (b) s.brightness = b;
     }
