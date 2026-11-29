@@ -33,14 +33,14 @@ export const TOOLS = [
     name: "get_chart",
     title: "Tổng quan lá số",
     description:
-      "Toàn bộ dữ liệu cấu trúc của lá số: thông tin sinh, khung lá số, 12 cung (mọi sao, độ sáng, ngũ hành, Hóa natal, tự hóa, 4 vòng, Tuần/Triệt, tuổi Đại hạn, cụm sao, trục, tam hợp, cách cục), bốn khía cạnh và giai đoạn đang xem. Khung đọc: phản chiếu, không phải bói.",
+      "Toàn bộ dữ liệu cấu trúc của lá số: thông tin sinh, khung lá số, 12 cung (mọi sao, độ sáng, ngũ hành, Hóa natal, tự hóa, 4 vòng, vòng Tràng Sinh + bốn bộ tam hợp ↔ nhóm cung, Tuần/Triệt, tuổi Đại hạn, cụm sao, trục, tam hợp, cách cục), bốn khía cạnh và giai đoạn đang xem. Khung đọc: phản chiếu, không phải bói.",
     inputSchema: { type: "object", properties: periodProps, additionalProperties: false },
     annotations: READ_ONLY,
   },
   {
     name: "get_palace",
     title: "Một cung",
-    description: "Chi tiết một cung kèm văn xuôi kiến thức (bản chất cung, mô tả sao, ý nghĩa phi hóa, cụm sao, cách cục). `branch` là chi (Tý…Hợi) hoặc tên cung theo giai đoạn (vd Tài Bạch).",
+    description: "Chi tiết một cung kèm văn xuôi kiến thức (bản chất cung, mô tả sao, sao Tràng Sinh + bộ tam hợp, ý nghĩa phi hóa, cụm sao, cách cục). `branch` là chi (Tý…Hợi) hoặc tên cung theo giai đoạn (vd Tài Bạch).",
     inputSchema: {
       type: "object",
       properties: { branch: { type: "string", description: `Chi cung (${BRANCHES.join(", ")}) hoặc tên cung.` }, ...periodProps },
@@ -72,7 +72,7 @@ export const TOOLS = [
   {
     name: "lookup_knowledge",
     title: "Tra cứu kiến thức",
-    description: "Tra kho kiến thức: sao, cung, Tứ Hóa, độ sáng, chi, cách cục. Bỏ trống `name` để liệt kê các mục.",
+    description: "Tra kho kiến thức: sao, cung, Tứ Hóa, độ sáng, chi, cách cục, trang_sinh (12 sao vòng Tràng Sinh hoặc bộ tam hợp: tra theo tên sao, id bộ như quan_tu_duong, hoặc tên bộ). Bỏ trống `name` để liệt kê các mục.",
     inputSchema: {
       type: "object",
       properties: {
