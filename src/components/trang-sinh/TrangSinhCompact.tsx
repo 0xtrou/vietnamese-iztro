@@ -22,10 +22,10 @@ export function TrangSinhCompact({
     <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 13, minWidth: 0 }}>
       <div style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500 }}>
         {t.stage}
-        <span style={{ fontSize: 12, color: "var(--ink-soft)", fontWeight: 400 }}> · bộ {TRANG_SINH_TRIADS[t.triad].label}</span>
+        <span style={{ fontSize: 12, color: "var(--ink-soft)", fontWeight: 400 }}> · bộ tam hợp {TRANG_SINH_TRIADS[t.triad].label}</span>
       </div>
       {loading ? (
-        <SkelRegion label="Đang tải mô tả sao vòng Tràng Sinh"><Skel h={36} /></SkelRegion>
+        <SkelRegion label="Đang tải luận giải sao vòng Tràng Sinh"><Skel h={36} /></SkelRegion>
       ) : row?.essence ? (
         <div style={{ color: "var(--ink)", lineHeight: 1.55 }}>{row.essence}</div>
       ) : null}

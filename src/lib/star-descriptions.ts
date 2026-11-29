@@ -648,18 +648,18 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
 
   // Vòng Tràng Sinh (12 stages)
-  "Tràng Sinh": { essence: "Khởi đầu — sinh khí non.", tendencies: "Cung mang giai đoạn 'mới chào đời' — nguyên sơ, đầy tiềm năng nhưng chưa định hình." },
-  "Mộc Dục": { essence: "Tắm gội — thanh lọc đầu đời.", tendencies: "Cung có pha 'rửa sạch' — dễ bị cám dỗ + cũng dễ thay đổi tích cực." },
-  "Quan Đới": { essence: "Đeo mũ áo — bước vào vai trò.", tendencies: "Cung mang pha 'trưởng thành xã hội' — sẵn sàng nhận trách nhiệm." },
-  "Lâm Quan": { essence: "Lên ngôi — đỉnh phát triển.", tendencies: "Cung mang pha 'giữa đỉnh sự nghiệp' — năng động cao." },
-  "Đế Vượng": { essence: "Đỉnh vương — cực thịnh.", tendencies: "Cung mang pha mạnh nhất — lực dồi dào, cần biết tiết chế." },
-  "Suy": { essence: "Suy giảm — qua đỉnh.", tendencies: "Cung pha xuống — học buông bớt." },
-  "Bệnh": { essence: "Bệnh tật — cấu trúc yếu.", tendencies: "Cung pha có yếu điểm cần chú ý." },
-  "Tử": { essence: "Chết — kết thúc chu kỳ.", tendencies: "Cung pha 'kết thúc' — không phải hung, mà là đóng để mở mới." },
-  "Mộ": { essence: "Mộ phần — cất giữ.", tendencies: "Cung pha 'tích trữ ngầm' — chứa kho." },
-  "Tuyệt": { essence: "Tuyệt tự — đứt mạch.", tendencies: "Cung pha 'sạch trơn' — tờ giấy trắng." },
-  "Thai": { essence: "Thai nghén — ấp ủ.", tendencies: "Cung pha 'ươm mầm' — chứa tiềm năng chưa hiện." },
-  "Dưỡng": { essence: "Nuôi dưỡng — chăm sóc trước sinh.", tendencies: "Cung pha 'chăm chút' — chuẩn bị cho ra đời." },
+  "Tràng Sinh": { essence: "Sinh khí đầu nguồn, hành Thủy.", tendencies: "Cung được nuôi bằng khí mới: dễ có người nâng đỡ, dễ học, còn nhiều chỗ lớn thêm, chưa vội gặt." },
+  "Mộc Dục": { essence: "Khí tắm gội, hành Thủy.", tendencies: "Cung mang nhịp lột vỏ: nhạy cảm, dễ đổi thay, hay bỏ dở; gặp Đào, Hồng, Riêu, Cái thì nghiêng về sắc tình." },
+  "Quan Đới": { essence: "Khí đội mũ mặc áo, hành Kim.", tendencies: "Cung thiên về lập danh phận, thể diện và khuôn phép; gặp bại tinh thì danh phận thành sợi dây ràng." },
+  "Lâm Quan": { essence: "Khí sắp nhậm chức, hành Kim.", tendencies: "Cung có đà tiến: đủ tư cách, muốn nhận trọng trách và được nhìn thấy; dễ phô và vội khi chưa chín." },
+  "Đế Vượng": { essence: "Vượng khí cực thịnh, hành Kim.", tendencies: "Cung ở thế mạnh nhất của vòng: sức đầy, uy nghi, đứng giữa; cần biết lùi vì đỉnh không kéo dài." },
+  "Suy": { essence: "Suy khí sau thế vượng, hành Thủy.", tendencies: "Cung giảm tốc: ít tranh giành, nhiều điềm đạm; gặp bại tinh thì thành mỏi mòn, mất đà." },
+  "Bệnh": { essence: "Khí nhược, chỗ vướng lộ ra, hành Hỏa.", tendencies: "Cung là nơi giới hạn lộ rõ: cần nghỉ, chăm và để ý; đây là trạng thái khí, không phải bệnh cụ thể." },
+  "Tử": { essence: "Khí khép vòng, thu về, hành Thủy.", tendencies: "Cung có nhịp khép: việc cũ trọn, khí lắng sâu, kín đáo; không phải cái chết mà là dừng để nhường chỗ." },
+  "Mộ": { essence: "Khí nhập kho, thu tàng, hành Thổ.", tendencies: "Cung giữ nhiều hơn mở: tích lũy, kín đáo, có chiều sâu; gặp bại tinh thì khí kho thành mê muội." },
+  "Tuyệt": { essence: "Khí đứt nối giữa hai vòng, hành Thổ.", tendencies: "Cung vắng điểm tựa nhưng tỉnh táo, tự lập; cần chính diệu sinh Bản Mệnh để nối mạch, cổ thư gọi là tuyệt xứ phùng sinh." },
+  "Thai": { essence: "Khí thụ thai, mầm còn kín, hành Thổ.", tendencies: "Cung đang ấp ủ: ý tưởng, kế hoạch chưa nên phô; gặp Tuần, Triệt hay bại tinh thì mầm khó vững." },
+  "Dưỡng": { essence: "Khí nuôi dưỡng, hành Mộc.", tendencies: "Cung mang nhịp vun trồng: chu đáo, kiên nhẫn, nâng đỡ; chăm quá dễ thành bao bọc, khó buông." },
 };
 
 // Tên phái Việt (sau vietnamize) → key mô tả (một số key còn theo tên iztro cũ).
