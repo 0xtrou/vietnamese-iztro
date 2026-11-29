@@ -478,11 +478,6 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
     tendencies: "Tăng cảm thức nội tâm. Mặt sáng: nhạy cảm. Mặt khuất: ảnh hưởng âm tính dai.",
   },
 
-  "Niên Giải": {
-    essence: "Trường giải nạn theo năm — hóa giải tạm.",
-    tendencies: "Tăng xác suất qua được hạn từng năm. Mặt sáng: phước nhỏ tích. Mặt khuất: hóa tạm, không gốc.",
-  },
-
   "Âm Sát": {
     essence: "Trường âm khí — sát khí ngầm.",
     tendencies: "Tăng xác suất cảm thức không an. Mặt sáng: cảnh giác hữu ích. Mặt khuất: hoài nghi quá mức.",

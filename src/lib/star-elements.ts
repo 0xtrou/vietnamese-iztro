@@ -132,7 +132,13 @@ const STAR_ELEMENTS: Record<string, Element> = {
 
   // Phái Việt — bổ sung cho khớp content/stars.jsonl (sao lẻ)
   "Âm Sát": "thuy",
-  "Niên Giải": "moc",
+  "Thiên Y": "thuy",
+  "Thiên Giải": "hoa",
+  "Địa Giải": "tho",
+  "Lưu Niên Văn Tinh": "hoa",
+  "Đẩu Quân": "hoa",
+  "Thiên La": "tho",
+  "Địa Võng": "tho",
   "Thái Tuế": "hoa",
   "Thiên Không": "hoa",
   "Thiên Trù": "tho",
