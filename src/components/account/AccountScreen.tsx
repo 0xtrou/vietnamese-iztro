@@ -4,7 +4,7 @@
  * Trang Tài khoản (/tai-khoan): hồ sơ · đăng nhập (passkey, email OTP, Google) · mã chống lừa đảo · phiên đăng nhập.
  * Không có mật khẩu.
  */
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from "react";
 import { authClient } from "@/lib/auth/client";
 import {
   getAccountOverview,
@@ -59,6 +59,25 @@ function Msg({ kind, children }: { kind: "error" | "ok"; children: ReactNode }) 
   );
 }
 
+/**
+ * Nút hành động theo guideline spinner: đang chạy → spinner trước nhãn, khoá bấm, aria-busy.
+ * Mỗi nút có trạng thái riêng (`loading`), không xoay cả nhóm.
+ */
+function Btn({ loading, children, style, disabled, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { loading?: boolean }) {
+  return (
+    <button
+      type="button"
+      {...rest}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      style={{ ...style, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, opacity: disabled && !loading ? 0.55 : 1 }}
+    >
+      {loading && <span className="spinner" aria-hidden="true" />}
+      {children}
+    </button>
+  );
+}
+
 // ---------------------------------------------------------------- hồ sơ
 
 /** Thu nhỏ + cắt vuông ở trình duyệt → WebP 256px (server chỉ nhận ≤ 256 KB). */
@@ -80,14 +99,16 @@ async function toAvatarBlob(file: File): Promise<Blob> {
 function Profile({ data, onChange }: { data: AccountOverview; onChange: () => void }) {
   const [name, setName] = useState(data.name);
   const [image, setImage] = useState(data.image);
-  const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState<null | "name" | "upload" | "remove">(null);
+  const busy = pending !== null;
+  const setBusy = (v: false | "name" | "upload" | "remove") => setPending(v || null);
   const [msg, setMsg] = useState<{ kind: "error" | "ok"; text: string } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const initial = (name.trim() || data.email)[0]?.toUpperCase() ?? "?";
 
   async function saveName(e: React.FormEvent) {
     e.preventDefault();
-    setBusy(true);
+    setBusy("name");
     setMsg(null);
     const clean = name.replace(/[\u0000-\u001f\u007f]/g, "").trim();
     if (!clean || clean.length > DISPLAY_NAME_MAX) {
@@ -115,7 +136,7 @@ function Profile({ data, onChange }: { data: AccountOverview; onChange: () => vo
       setMsg({ kind: "error", text: "Ảnh gốc quá lớn (tối đa 15 MB)." });
       return;
     }
-    setBusy(true);
+    setBusy("upload");
     setMsg(null);
     try {
       const blob = await toAvatarBlob(file);
@@ -138,7 +159,7 @@ function Profile({ data, onChange }: { data: AccountOverview; onChange: () => vo
   }
 
   async function dropAvatar() {
-    setBusy(true);
+    setBusy("remove");
     setMsg(null);
     const r = await removeAvatar();
     const err = "error" in r ? r.error : (await authClient.updateUser({ image: null })).error ? "Chưa xoá được ảnh. Thử lại sau." : null;
@@ -169,15 +190,17 @@ function Profile({ data, onChange }: { data: AccountOverview; onChange: () => vo
         </span>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp,image/heic,image/heif,image/avif" hidden onChange={(e) => pick(e.target.files?.[0])} />
-          <button type="button" style={ghost} disabled={busy} onClick={() => fileRef.current?.click()}>{image ? "Đổi ảnh" : "Tải ảnh lên"}</button>
-          {image && <button type="button" style={danger} disabled={busy} onClick={dropAvatar}>Xoá ảnh</button>}
+          <Btn style={ghost} loading={pending === "upload"} disabled={busy} onClick={() => fileRef.current?.click()}>
+            {pending === "upload" ? "Đang tải ảnh…" : image ? "Đổi ảnh" : "Tải ảnh lên"}
+          </Btn>
+          {image && <Btn style={danger} loading={pending === "remove"} disabled={busy} onClick={dropAvatar}>{pending === "remove" ? "Đang xoá…" : "Xoá ảnh"}</Btn>}
         </div>
       </div>
       <form onSubmit={saveName} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         <label htmlFor="acc-name" style={{ fontSize: 13, fontWeight: 500 }}>Tên hiển thị</label>
         <div style={{ display: "flex", gap: 8 }}>
           <input id="acc-name" className="input" value={name} maxLength={DISPLAY_NAME_MAX} onChange={(e) => setName(e.target.value)} style={{ minWidth: 0, minHeight: 44 }} autoComplete="name" />
-          <button type="submit" style={solid} disabled={busy || !name.trim() || name.trim() === data.name}>Lưu</button>
+          <Btn type="submit" style={solid} loading={pending === "name"} disabled={busy || !name.trim() || name.trim() === data.name}>{pending === "name" ? "Đang lưu…" : "Lưu"}</Btn>
         </div>
       </form>
       <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
@@ -202,7 +225,8 @@ function defaultPasskeyName(): string {
 
 function Passkeys() {
   const [list, setList] = useState<PasskeyRow[] | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState<null | "add" | string>(null); // "add" hoặc id passkey đang xoá
+  const busy = pending !== null;
   const [msg, setMsg] = useState<{ kind: "error" | "ok"; text: string } | null>(null);
   const [supported, setSupported] = useState(true);
   const [confirmId, setConfirmId] = useState<string | null>(null);
@@ -218,7 +242,7 @@ function Passkeys() {
   }, [load]);
 
   async function add() {
-    setBusy(true);
+    setPending("add");
     setMsg(null);
     try {
       const res = await authClient.passkey.addPasskey({ name: defaultPasskeyName() });
@@ -231,15 +255,15 @@ function Passkeys() {
         await load();
       }
     } finally {
-      setBusy(false);
+      setPending(null);
     }
   }
 
   async function remove(id: string) {
-    setBusy(true);
+    setPending(id);
     setMsg(null);
     const { error } = await authClient.passkey.deletePasskey({ id });
-    setBusy(false);
+    setPending(null);
     setConfirmId(null);
     if (error) setMsg({ kind: "error", text: "Chưa xoá được passkey." });
     else await load();
@@ -257,16 +281,16 @@ function Passkeys() {
           </span>
           {confirmId === p.id ? (
             <span style={{ display: "flex", gap: 6 }}>
-              <button type="button" style={ghost} disabled={busy} onClick={() => setConfirmId(null)}>Huỷ</button>
-              <button type="button" style={{ ...danger, borderColor: "var(--crimson)" }} disabled={busy} onClick={() => remove(p.id)}>Xoá passkey</button>
+              <Btn style={ghost} disabled={busy} onClick={() => setConfirmId(null)}>Huỷ</Btn>
+              <Btn style={{ ...danger, borderColor: "var(--crimson)" }} loading={pending === p.id} disabled={busy} onClick={() => remove(p.id)}>{pending === p.id ? "Đang xoá…" : "Xoá passkey"}</Btn>
             </span>
           ) : (
-            <button type="button" style={danger} disabled={busy} onClick={() => setConfirmId(p.id)}>Xoá</button>
+            <Btn style={danger} disabled={busy} onClick={() => setConfirmId(p.id)}>Xoá</Btn>
           )}
         </div>
       ))}
       {supported ? (
-        <button type="button" style={{ ...ghost, alignSelf: "flex-start" }} disabled={busy} onClick={add}>Thêm passkey</button>
+        <Btn style={{ ...ghost, alignSelf: "flex-start" }} loading={pending === "add"} disabled={busy} onClick={add}>{pending === "add" ? "Đang chờ thiết bị…" : "Thêm passkey"}</Btn>
       ) : (
         <span style={small}>Trình duyệt này không hỗ trợ passkey.</span>
       )}
@@ -282,7 +306,8 @@ function AntiPhishing({ data, onChange }: { data: AccountOverview; onChange: () 
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [code, setCode] = useState("");
   const [otp, setOtp] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState<null | "send" | "confirm" | "reveal">(null);
+  const busy = pending !== null;
   const [msg, setMsg] = useState<{ kind: "error" | "ok"; text: string } | null>(null);
   const [revealed, setRevealed] = useState<string | null>(null);
   const ap = data.antiPhishing;
@@ -296,10 +321,10 @@ function AntiPhishing({ data, onChange }: { data: AccountOverview; onChange: () 
   }
 
   async function send() {
-    setBusy(true);
+    setPending("send");
     setMsg(null);
     const r = await requestAntiPhishingChallenge();
-    setBusy(false);
+    setPending(null);
     if ("error" in r) setMsg({ kind: "error", text: r.error });
     else setSentTo(r.email);
   }
@@ -310,10 +335,10 @@ function AntiPhishing({ data, onChange }: { data: AccountOverview; onChange: () 
       setMsg({ kind: "error", text: "Mã gồm 4–20 ký tự: chữ không dấu, số hoặc dấu gạch dưới." });
       return;
     }
-    setBusy(true);
+    setPending("confirm");
     setMsg(null);
     const r = await setAntiPhishingCode(mode === "remove" ? null : code, otp);
-    setBusy(false);
+    setPending(null);
     if ("error" in r) setMsg({ kind: "error", text: r.error });
     else {
       setMode(null);
@@ -325,8 +350,13 @@ function AntiPhishing({ data, onChange }: { data: AccountOverview; onChange: () 
 
   async function toggleReveal() {
     if (revealed) return setRevealed(null);
-    const r = await revealAntiPhishingCode();
-    if ("code" in r && r.code) setRevealed(r.code);
+    setPending("reveal");
+    try {
+      const r = await revealAntiPhishingCode();
+      if ("code" in r && r.code) setRevealed(r.code);
+    } finally {
+      setPending(null);
+    }
   }
 
   return (
@@ -343,9 +373,9 @@ function AntiPhishing({ data, onChange }: { data: AccountOverview; onChange: () 
           )}
         </span>
         <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-          {ap.set && <button type="button" style={ghost} onClick={toggleReveal}>{revealed ? "Ẩn" : "Hiện"}</button>}
-          <button type="button" style={ap.set ? ghost : solid} disabled={busy} onClick={() => start("set")}>{ap.set ? "Đổi mã" : "Đặt mã"}</button>
-          {ap.set && <button type="button" style={danger} disabled={busy} onClick={() => start("remove")}>Xoá</button>}
+          {ap.set && <Btn style={ghost} loading={pending === "reveal"} disabled={busy} onClick={toggleReveal}>{revealed ? "Ẩn" : "Hiện"}</Btn>}
+          <Btn style={ap.set ? ghost : solid} disabled={busy} onClick={() => start("set")}>{ap.set ? "Đổi mã" : "Đặt mã"}</Btn>
+          {ap.set && <Btn style={danger} disabled={busy} onClick={() => start("remove")}>Xoá</Btn>}
         </span>
       </div>
 
@@ -356,8 +386,8 @@ function AntiPhishing({ data, onChange }: { data: AccountOverview; onChange: () 
             <>
               <span style={small}>Để bảo vệ tài khoản, cần xác minh bằng mã gửi tới email của bạn{ap.set ? " (thư này có mã chống lừa đảo hiện tại)" : ""}.</span>
               <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
-                <button type="button" style={ghost} onClick={() => setMode(null)}>Huỷ</button>
-                <button type="button" style={solid} disabled={busy} onClick={send}>{busy ? "Đang gửi…" : "Gửi mã xác minh"}</button>
+                <Btn style={ghost} disabled={busy} onClick={() => setMode(null)}>Huỷ</Btn>
+                <Btn style={solid} loading={pending === "send"} disabled={busy} onClick={send}>{pending === "send" ? "Đang gửi…" : "Gửi mã xác minh"}</Btn>
               </div>
             </>
           ) : (
@@ -374,11 +404,11 @@ function AntiPhishing({ data, onChange }: { data: AccountOverview; onChange: () 
                 <input className="input" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="••••••" style={{ ...mono, minHeight: 44, letterSpacing: 6 }} />
               </label>
               <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", flexWrap: "wrap" }}>
-                <button type="button" style={ghost} disabled={busy} onClick={send}>Gửi lại mã</button>
-                <button type="button" style={ghost} onClick={() => setMode(null)}>Huỷ</button>
-                <button type="submit" style={mode === "remove" ? { ...danger, borderColor: "var(--crimson)" } : solid} disabled={busy || otp.length !== 6}>
-                  {mode === "remove" ? "Xoá mã" : "Lưu mã"}
-                </button>
+                <Btn style={ghost} loading={pending === "send"} disabled={busy} onClick={send}>{pending === "send" ? "Đang gửi…" : "Gửi lại mã"}</Btn>
+                <Btn style={ghost} disabled={busy} onClick={() => setMode(null)}>Huỷ</Btn>
+                <Btn type="submit" style={mode === "remove" ? { ...danger, borderColor: "var(--crimson)" } : solid} loading={pending === "confirm"} disabled={busy || otp.length !== 6}>
+                  {pending === "confirm" ? "Đang lưu…" : mode === "remove" ? "Xoá mã" : "Lưu mã"}
+                </Btn>
               </div>
             </form>
           )}
@@ -402,7 +432,8 @@ function describeUA(ua: string | null | undefined): string {
 
 function Sessions({ currentId }: { currentId: string | null }) {
   const [list, setList] = useState<SessionRow[] | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState<null | "others" | string>(null); // "others" hoặc token phiên đang đăng xuất
+  const busy = pending !== null;
   const [msg, setMsg] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -413,16 +444,16 @@ function Sessions({ currentId }: { currentId: string | null }) {
   useEffect(() => { load(); }, [load]);
 
   async function revoke(token: string) {
-    setBusy(true);
+    setPending(token);
     const { error } = await authClient.revokeSession({ token });
-    setBusy(false);
+    setPending(null);
     if (error) setMsg("Chưa đăng xuất được phiên này.");
     else await load();
   }
   async function revokeOthers() {
-    setBusy(true);
+    setPending("others");
     const { error } = await authClient.revokeOtherSessions();
-    setBusy(false);
+    setPending(null);
     if (error) setMsg("Chưa đăng xuất được các thiết bị khác.");
     else await load();
   }
@@ -442,12 +473,12 @@ function Sessions({ currentId }: { currentId: string | null }) {
               </span>
               <span style={{ ...small, ...wrap }}>{s.ipAddress ? `${s.ipAddress} · ` : ""}hoạt động {fmt(s.updatedAt, true)}</span>
             </span>
-            {!current && <button type="button" style={danger} disabled={busy} onClick={() => revoke(s.token)}>Đăng xuất</button>}
+            {!current && <Btn style={danger} loading={pending === s.token} disabled={busy} onClick={() => revoke(s.token)}>{pending === s.token ? "Đang đăng xuất…" : "Đăng xuất"}</Btn>}
           </div>
         );
       })}
       {others.length > 0 && (
-        <button type="button" style={{ ...danger, alignSelf: "flex-start" }} disabled={busy} onClick={revokeOthers}>Đăng xuất mọi thiết bị khác</button>
+        <Btn style={{ ...danger, alignSelf: "flex-start" }} loading={pending === "others"} disabled={busy} onClick={revokeOthers}>{pending === "others" ? "Đang đăng xuất…" : "Đăng xuất mọi thiết bị khác"}</Btn>
       )}
       {msg && <Msg kind="error">{msg}</Msg>}
     </div>
@@ -554,7 +585,7 @@ export function AccountScreen({ initial, tab }: { initial: AccountOverview; tab:
             </Section>
             <Section title="Đăng xuất">
               <form action="/auth/signout" method="post">
-                <button type="submit" style={danger}>Đăng xuất khỏi thiết bị này</button>
+                <button type="submit" data-cta style={{ ...danger, display: "inline-flex", alignItems: "center" }}>Đăng xuất khỏi thiết bị này</button>
               </form>
             </Section>
           </>
