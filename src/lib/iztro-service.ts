@@ -484,7 +484,7 @@ const STEM_TO_MUTAGEN_STARS: Record<string, Record<MutagenKey, string>> = {
   "Đinh": { loc: "Thái Âm",    quyen: "Thiên Đồng", khoa: "Thiên Cơ",  ki: "Cự Môn" },
   "Mậu":  { loc: "Tham Lang",  quyen: "Thái Âm",    khoa: "Hữu Bật",   ki: "Thiên Cơ" },
   "Kỷ":   { loc: "Vũ Khúc",    quyen: "Tham Lang",  khoa: "Thiên Lương", ki: "Văn Khúc" },
-  "Canh": { loc: "Thái Dương", quyen: "Vũ Khúc",    khoa: "Thiên Phủ", ki: "Thiên Đồng" },
+  "Canh": { loc: "Thái Dương", quyen: "Vũ Khúc",    khoa: "Thái Âm",   ki: "Thiên Đồng" }, // Nhật Vũ Âm Đồng — phái Việt phổ biến, khớp bảng iztro dùng cho Hóa gốc
   "Tân":  { loc: "Cự Môn",     quyen: "Thái Dương", khoa: "Văn Khúc",  ki: "Văn Xương" },
   "Nhâm": { loc: "Thiên Lương", quyen: "Tử Vi",     khoa: "Tả Phù",    ki: "Vũ Khúc" },
   "Quý":  { loc: "Phá Quân",   quyen: "Cự Môn",     khoa: "Thái Âm",   ki: "Tham Lang" },
