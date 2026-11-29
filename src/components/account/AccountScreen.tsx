@@ -407,7 +407,7 @@ function AntiPhishing({ data, onChange }: { data: AccountOverview; onChange: () 
                 <Btn style={ghost} loading={pending === "send"} disabled={busy} onClick={send}>{pending === "send" ? "Đang gửi…" : "Gửi lại mã"}</Btn>
                 <Btn style={ghost} disabled={busy} onClick={() => setMode(null)}>Huỷ</Btn>
                 <Btn type="submit" style={mode === "remove" ? { ...danger, borderColor: "var(--crimson)" } : solid} loading={pending === "confirm"} disabled={busy || otp.length !== 6}>
-                  {pending === "confirm" ? "Đang lưu…" : mode === "remove" ? "Xoá mã" : "Lưu mã"}
+                  {pending === "confirm" ? (mode === "remove" ? "Đang xoá…" : "Đang lưu…") : mode === "remove" ? "Xoá mã" : "Lưu mã"}
                 </Btn>
               </div>
             </form>
