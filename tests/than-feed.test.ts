@@ -97,7 +97,7 @@ describe("seed + schema + index", () => {
   });
 
   it("PROMPT_VERSION đã bump p6.7", () => {
-    expect(PROMPT_VERSION).toBe("p6.7-than");
+    expect(PROMPT_VERSION).toBe("p6.8-ttl");
   });
 });
 

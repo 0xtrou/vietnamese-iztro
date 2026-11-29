@@ -13,6 +13,8 @@ const byBranch = (b: string) => a.palaces.find((p) => p.earthlyBranch === b)!;
 const index = buildKnowledgeIndex({ version: "test" } as unknown as KnowledgeDump);
 const period = resolvePeriod(a, "natal", new Date("2026-06-15"));
 
+// Ghi chú TTL: bảng này theo tuvibacphai.com (Bắc phái), chỉ dùng cho can mà bảng Tứ Hóa Tân Biên 8.23 trùng Bắc phái — hiện
+// cả 10 can đều trùng (xem tests/ttl-an-sao.test.ts; riêng Tân-Quyền sách in 'Thiên Lương' nhưng lá số mẫu dùng Thái Dương).
 // Bảng tuvibacphai.com: chi → [Lộc, Quyền, Khoa, Kỵ] (tên cung đích; "tự" = tự hóa)
 const REFERENCE: Record<string, string[]> = {
   "Tý": ["tự", "Tật Ách", "Phúc Đức", "Phụ Mẫu"],

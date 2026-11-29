@@ -26,6 +26,7 @@
  *   palaces: string[]         tên cung đang xét thuộc danh sách (vd ["Mệnh", "Quan Lộc"])
  *   no_major: true            cung đang xét không có chính tinh (vô chính diệu)
  *   any_of: string[]          ít nhất một sao trong danh sách có mặt trong phạm vi position_type
+ *   any_of_min: number        (mặc định 1) cần ít nhất ngần ấy sao khác nhau trong any_of — cho các cách đòi "phần lớn bộ"
  *   excluded_scope: string[]  không sao nào trong danh sách có mặt trong phạm vi position_type
  *   self_any_of: string[]     ít nhất một sao trong danh sách TỌA THỦ trong chính cung đang xét ("Phủ hoặc Tướng tọa thủ, sao kia chiếu")
  *   self_any_of_brightness: string[]  nếu có: sao tọa thủ vừa tìm được còn phải có độ sáng thuộc danh sách
@@ -58,6 +59,7 @@ export interface BranchConstraints {
   palaces?: string[];
   no_major?: boolean;
   any_of?: string[];
+  any_of_min?: number;
   self_any_of?: string[];
   self_any_of_brightness?: string[];
   excluded_scope?: string[];
@@ -251,7 +253,10 @@ export function ruleMatchesPalace(rule: CachCucRule, a: AstrolabeLike, palaceBra
     const found = self.some((st) => want.includes(st.name) && (!okBr?.length || okBr.includes(normalizeBrightness(st.brightness) ?? "")));
     if (!found) return false;
   }
-  if (bc.any_of?.length && !bc.any_of.map(canonicalStarName).some((n) => poolNames.has(n))) return false;
+  if (bc.any_of?.length) {
+    const have = new Set(bc.any_of.map(canonicalStarName).filter((n) => poolNames.has(n))).size;
+    if (have < Math.min(bc.any_of_min ?? 1, bc.any_of.length)) return false;
+  }
   if (bc.excluded_scope?.length && bc.excluded_scope.map(canonicalStarName).some((n) => poolNames.has(n))) return false;
   for (const [rawName, branches] of Object.entries(bc.star_branches ?? {})) {
     const name = canonicalStarName(rawName);

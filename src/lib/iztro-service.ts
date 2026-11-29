@@ -476,7 +476,11 @@ export function resolveSelfMutagens(palace: Palace): MutagenKey[] {
 /**
  * Mapping thiên can → 4 sao tứ hóa (Lộc/Quyền/Khoa/Kỵ).
  * Dùng để xác định chính xác sao nào trong cung được "tự hóa" theo can của cung đó.
- * Phái Trung Châu / Vương Đình Chi standard.
+ * Khớp bảng Tứ Hóa của Thái Thứ Lang (Tử Vi Đẩu Số Tân Biên, mục 8.23, tr. 13–14 bản scan) và bảng iztro dùng cho Hóa gốc:
+ * Giáp Liêm Phá Vũ Dương · Ất Cơ Lương Tử Âm · Bính Đồng Cơ Xương Liêm · Đinh Âm Đồng Cơ Cự · Mậu Tham Âm Bật Cơ ·
+ * Kỷ Vũ Tham Lương Khúc · Canh Nhật Vũ Âm Đồng · Tân Cự Nhật Khúc Xương · Nhâm Lương Tử Tả Vũ · Quý Phá Cự Âm Tham.
+ * Lưu ý riêng Tân-Quyền: bảng in trong bản scan ghi "Thiên Lương" nhưng cả hai lá số mẫu năm Tân (tr. 273, 275) đặt
+ * Hóa Quyền cùng cung Thái Dương → giữ Thái Dương; chờ chủ dự án xác nhận. Test: tests/ttl-an-sao.test.ts.
  */
 const STEM_TO_MUTAGEN_STARS: Record<string, Record<MutagenKey, string>> = {
   "Giáp": { loc: "Liêm Trinh", quyen: "Phá Quân", khoa: "Vũ Khúc", ki: "Thái Dương" },

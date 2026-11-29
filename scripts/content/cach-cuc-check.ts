@@ -8,6 +8,7 @@
  *
  * "Tần suất" = % lá số có ít nhất một cung thành lập cách cục.
  * Dòng chết (0%) gần như chắc chắn là điều kiện bất khả (vd Kình Đà đồng cung).
+ * TOO_BROAD (>=60%) = cách gần như lá số nào cũng khớp, thường do thiếu ràng buộc cung (vd "tại Mệnh" mà dùng toa_thu).
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -21,7 +22,8 @@ const rows: (CachCucRule & { vi_label?: string })[] = readFileSync(resolve(__dir
   .split("\n").filter(Boolean).map((l) => JSON.parse(l));
 
 const charts: AstrolabeLike[] = [];
-for (let y = 1930; y < 2015; y++) for (const m of [1, 4, 7, 10]) for (const h of [0, 2, 5, 8, 11]) {
+// Đủ 12 giờ: các cách đòi Xương Khúc / Khôi Việt / Hỏa Linh phụ thuộc giờ sinh; thiếu giờ thì luật hiếm bị báo DEAD oan.
+for (let y = 1930; y < 2015; y++) for (const m of [1, 4, 7, 10]) for (const h of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
   // Cùng đường an sao với app: iztro → phái Việt (tên sao, độ sáng, Tuần/Triệt) → sao phái Việt bổ sung.
   const raw = astro.bySolar(`${y}-${m}-${((y * 7 + m) % 27) + 1}`, h, (y + h) % 2 ? "male" : "female", true, "vi-VN");
   charts.push(addVietStars(vietnamize(applyKnownCorrections(raw))) as unknown as AstrolabeLike);
@@ -62,6 +64,7 @@ if (args[0] === "--name") {
 }
 
 const problems: string[] = [];
+const info: string[] = []; // chỉ in ra, không làm fail
 for (const r of rows) {
   const names = [...(r.required_stars ?? []), ...(r.excluded_stars ?? []), ...Object.keys(r.brightness_conditions ?? {})];
   const unknown = names.map(canonicalStarName).filter((n) => !known.has(n));
@@ -70,7 +73,9 @@ for (const r of rows) {
   const p = pct(freq.get(r.name)!.charts);
   if (p === 0) problems.push(`DEAD          ${r.name} [${r.position_type}] ${JSON.stringify(r.required_stars)} ${JSON.stringify(r.brightness_conditions ?? {})} ${JSON.stringify(r.branch_constraints ?? {})}`);
   else if (p >= 60) problems.push(`TOO_BROAD ${p}% ${r.name} [${r.position_type}] ${JSON.stringify(r.required_stars)}`);
+  else if (p >= 40) info.push(`BROAD_40+ ${p}% ${r.name} [${r.position_type}] ${JSON.stringify(r.required_stars)}`);
 }
 console.log(`${rows.length} cách cục × ${charts.length} lá số`);
 console.log(problems.join("\n") || "OK — không có dòng chết / quá rộng / tên lạ");
+if (info.length) console.log(`\nGhi chú (cách cấu trúc, đọc theo từng cung nên không tính là lỗi):\n${info.join("\n")}`);
 process.exit(problems.some((l) => l.startsWith("DEAD") || l.startsWith("UNKNOWN") || l.startsWith("BAD")) ? 1 : 0);
