@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tuvi",
-  "main": ".open-next/worker.js",
+  "main": "worker.ts",
   "compatibility_date": "2025-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
@@ -17,6 +17,11 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Job luận giải chạy nền (src/lib/server/llm-job): Durable Object loại SQLite — dùng được ở gói Cloudflare free.
+  "durable_objects": {
+    "bindings": [{ "name": "LLM_JOB", "class_name": "LlmJob" }]
+  },
+  "migrations": [{ "tag": "v1-llm-job", "new_sqlite_classes": ["LlmJob"] }],
   "vars": {
     "LLM_BASE_URL": "https://llm.solo.engineer/v1",
     "LLM_MODEL": "codex"

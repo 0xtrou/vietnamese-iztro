@@ -44,6 +44,36 @@ function keepAlive(p: Promise<unknown>) {
   }
 }
 import { loadConfig } from "@/lib/server/config";
+import { llmJobName, type LlmJobStart } from "@/lib/server/llm-job/types";
+
+/** Namespace Durable Object `LlmJob` (job luận giải chạy nền); null khi chạy ngoài Workers (next dev, test). */
+function llmJobNamespace(): DurableObjectNamespace | null {
+  try {
+    return (getCloudflareContext().env as { LLM_JOB?: DurableObjectNamespace }).LLM_JOB ?? null;
+  } catch {
+    return null;
+  }
+}
+
+const SSE_HEADERS = { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-cache, no-transform" };
+
+/**
+ * Nối lại bài đang viết (tải lại trang / mở tab khác): job cho cacheKey này còn chạy → phát lại phần đã có rồi chạy tiếp.
+ * runningOnly: chỉ nối khi đang chạy (dùng cho "Luận lại"); mặc định cũng nhận bài vừa xong còn giữ trong job.
+ */
+async function resumeLlmJob(cacheKey: string, runningOnly: boolean): Promise<Response | null> {
+  const ns = llmJobNamespace();
+  if (!ns) return null;
+  try {
+    const stub = ns.get(ns.idFromName(llmJobName(cacheKey)));
+    const r = await stub.fetch(`https://llm-job/stream${runningOnly ? "?runningOnly=1" : ""}`);
+    if (r.status !== 200 || !r.body) return null;
+    return new Response(r.body, { headers: { ...SSE_HEADERS, "X-Cache": "RESUME" } });
+  } catch (e) {
+    console.warn("[api/interpret] resume job failed", e);
+    return null;
+  }
+}
 import { getCachedText, getCachedTextByParams, saveCachedText, deleteCachedText } from "@/lib/server/llm-cache-db";
 import { checkAndConsumeQuota, releaseInFlight } from "@/lib/server/llm-quota";
 import { checkAndConsumeBudget } from "@/lib/server/llm-budget";
@@ -190,6 +220,10 @@ export async function POST(req: NextRequest) {
       },
     });
   }
+
+  // Bài này đang được viết ở nền (vd vừa tải lại trang) → nối lại, không gọi LLM lần hai, không tốn lượt.
+  const resumed = await resumeLlmJob(cacheKey, !!body.force);
+  if (resumed) return resumed;
 
   // Probe mode: client chỉ check cache có hay không. Cache miss → 204 No Content,
   // không consume quota, không gọi LLM. Dùng để auto-load cache khi component mount.
@@ -402,7 +436,62 @@ export async function POST(req: NextRequest) {
     return jsonError(400, SYNTHESIS_DATA_USER_ERROR);
   }
 
-  // ── 10. Upstream LLM with timeout
+  // ── 10a. Giao job cho Durable Object: chạy ở nền tới khi xong, tải lại trang vẫn nối lại được.
+  const jobNs = llmJobNamespace();
+  if (jobNs) {
+    const job: LlmJobStart = {
+      systemPrompt,
+      userPrompt,
+      cache: {
+        enabled: config.features.cache_enabled,
+        cacheKey,
+        chartId,
+        scope: params.scope,
+        layer: params.layer,
+        frame: params.frame,
+        branch: payloadForCache.branch,
+        domain: payloadForCache.domain,
+        periodKey: payloadForCache.periodKey,
+        promptVersion: PROMPT_VERSION,
+      },
+      audit: {
+        enabled: config.features.audit_enabled,
+        userId: user.id,
+        scope: params.scope,
+        layer: params.layer,
+        frame: params.frame,
+        startedAt,
+      },
+      quotaSlots: quotaSlotsConsumed,
+      userId: user.id,
+    };
+    let started = false;
+    const stub = jobNs.get(jobNs.idFromName(llmJobName(cacheKey)));
+    try {
+      const res = await stub.fetch("https://llm-job/start", { method: "POST", body: JSON.stringify(job) });
+      const { state } = (await res.json()) as { state?: string };
+      started = true;
+      if (state === "running") {
+        // Một tab khác vừa bắt đầu đúng bài này: lượt này không dùng tới.
+        await releaseConsumedQuota();
+      } else {
+        quotaSlotsConsumed = 0; // job giữ lượt, tự nhả khi xong
+      }
+    } catch (e) {
+      console.error("[api/interpret] start job failed, chạy trực tiếp", e);
+    }
+    if (started) {
+      try {
+        const s = await stub.fetch("https://llm-job/stream");
+        if (s.status === 200 && s.body) return new Response(s.body, { headers: { ...SSE_HEADERS, "X-Cache": "MISS" } });
+      } catch (e) {
+        console.error("[api/interpret] stream job failed", e);
+      }
+      return jsonError(502, SYNTHESIS_USER_ERROR);
+    }
+  }
+
+  // ── 10b. Không có Durable Object (next dev, test) hoặc giao job lỗi: gọi LLM trực tiếp trong request như trước.
   const upstreamCtrl = new AbortController();
   let idleTimer = setTimeout(() => upstreamCtrl.abort(), UPSTREAM_IDLE_TIMEOUT_MS);
   const totalTimer = setTimeout(() => upstreamCtrl.abort(), UPSTREAM_TOTAL_TIMEOUT_MS);
