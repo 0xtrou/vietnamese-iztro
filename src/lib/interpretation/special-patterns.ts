@@ -2,6 +2,7 @@ import type { Astrolabe } from "../iztro-service";
 import { resolveTrietTuanPairs } from "../iztro-service";
 import type { Layer, NarrativeBlock, SpecialPatternMatch } from "./types";
 import { buildChartStars, starsAt } from "./chart-stars";
+import { describeTamKhong, detectTamKhong, tamKhongLabel } from "./tam-khong";
 
 interface PatternBundle {
   id: string;
@@ -27,6 +28,44 @@ const PATTERNS: Record<string, PatternBundle> = {
       tamlinh: {
         title: "Vùng ràng buộc khó gỡ",
         body: "Trục La Võng có thể đọc như một bài học về sức lực. Có những nút thắt không mở bằng lực, chỉ mở khi đủ chậm để thấy nó được thắt thế nào. Người Chứng Kiến nơi đây có dịp quan sát cái tôi muốn vùng thoát, và phần lặng hơn biết chờ. Lưới chỉ chặt với người đang giằng co.",
+      },
+    },
+  },
+  tamKhongDac: {
+    id: "tam-khong-dac",
+    name: "Vô chính diệu đắc Tam Không",
+    scope: "palace",
+    layers: {
+      truyenthong: {
+        title: "Vô chính diệu, Tuần hoặc Triệt án ngữ, đủ Tam Không",
+        body: "Cung không có chính tinh, có Tuần hoặc Triệt án ngữ tại cung, và đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính. Tam Không ở đây là Tuần, Triệt, Thiên Không; Địa Không không tính. Cổ thư coi cung trống gặp thế này là cung trống được lấp bằng chính các sao Không, nên không mượn chính tinh của cung đối làm tọa thủ. Cổ thư nói cách này phát mạnh theo từng đợt rồi thu lại; người mang cách hay trải qua những khúc rẽ lớn. Hành bản mệnh Hỏa hoặc Kim được nói là hưởng mạnh hơn.",
+      },
+      tamly: {
+        title: "Trống mà có trục",
+        body: "Cung trống thường để môi trường tô màu lên. Khi ba sao Không cùng tụ về, lĩnh vực của cung có xu hướng đi theo nhịp riêng: lúc dồn lực mở rộng, lúc buông sạch để làm lại. Người mang cách này hay quen với việc bỏ cái đã dựng để dựng cái khác. Sức mạnh nằm ở chỗ không bám khuôn; chỗ dễ hụt là cảm giác nền chưa bao giờ đủ chắc để nghỉ.",
+      },
+      tamlinh: {
+        title: "Cái trống được nhìn thấy",
+        body: "Ba sao Không có thể đọc như ba lần buông: buông lớp che, buông điều đã cắt, buông điều không còn chỗ bám. Cung trống ở đây ít bị lấp bằng vai trò có sẵn, nên có nhiều chỗ để quan sát cái muốn nắm và cái tự rơi đi. Cổ thư cũng ghi nhận có người đắc Tam Không mà đời vẫn bình thường, nên cách này là một hình dạng của cung, không phải lời hứa.",
+      },
+    },
+  },
+  tamKhongKien: {
+    id: "tam-khong-kien",
+    name: "Mệnh vô chính diệu kiến Không",
+    scope: "palace",
+    layers: {
+      truyenthong: {
+        title: "Vô chính diệu, đủ Tam Không nhưng không án ngữ",
+        body: "Mệnh không có chính tinh, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính, nhưng Tuần và Triệt không án ngữ tại cung (thường là Thiên Không thủ, Tuần Triệt chiếu về). Theo cách tính chặt của Sơn Chu, đây là kiến Không, chưa phải đắc Tam Không. Theo cách đọc khác trên lyso.vn, một sao Không thủ và hai sao Không chiếu tam hợp lại là thế đẹp nhất. Bản luận nêu cả hai cách, không chọn một bên.",
+      },
+      tamly: {
+        title: "Sức nén đến từ xa",
+        body: "Ba sao Không không nằm cùng chỗ nên sức nén không dồn lên cung mà chiếu từ các hướng. Người mang thế này thường thấy mình bị kéo theo những chuyển biến từ ngoài vào hơn là tự mở ra. Khi có một trục riêng, những chuyển biến ấy thành chất liệu; khi chưa có, Mệnh dễ trôi theo.",
+      },
+      tamlinh: {
+        title: "Ba nguồn Không từ xa",
+        body: "Ba sao Không chiếu về từ ba hướng có thể đọc như ba lời nhắc rằng không điều gì ở đây đứng yên mãi. Cung trống không bị án ngữ nên vẫn mở: nhìn thấy cái đến và cái đi mà chưa bị chặn bởi một vai nào.",
       },
     },
   },
@@ -175,6 +214,16 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
     } else if (palace.name === "Tật Ách") {
       result.push({ ...PATTERNS.trietOTat, evidence: "Triệt án ngữ cung Tật Ách (Tân Biên xếp vào nhóm cứu giải)." });
     }
+  }
+
+  // ---- Pattern: Vô chính diệu đắc Tam Không / kiến Không (Mệnh; mở rộng Phúc Đức, Điền Trạch, Phu Thê) ----
+  const tamKhong = detectTamKhong(astrolabe, palaceBranch);
+  if (tamKhong) {
+    result.push({
+      ...(tamKhong.kind === "dac" ? PATTERNS.tamKhongDac : PATTERNS.tamKhongKien),
+      name: tamKhongLabel(tamKhong),
+      evidence: describeTamKhong(tamKhong).join(" "),
+    });
   }
 
   // ---- Pattern: Tử Phủ Vũ Tướng (Tử Vi tọa Mệnh, gặp Phủ Vũ Tướng) + Sát Phá Tham trong tam phương tứ chính Mệnh ----
