@@ -91,6 +91,11 @@ rows.forEach((r, i) => {
       if (r.palace_notes != null) err("triad không có palace_notes (phải null)");
     } else err(`kind "${r.kind}" không hợp lệ (star | triad)`);
   }
+  if (table === "cach_cuc") {
+    if (!["kinh_dien", "phu"].includes(r.tier)) { errors++; out.push(`ERROR ${id}: tier "${r.tier}" phải là kinh_dien | phu`); }
+    if (!["ky_cach", "phan_vi_ky_cach", "pha_cach", "cach"].includes(r.cach_type)) { errors++; out.push(`ERROR ${id}: cach_type "${r.cach_type}" phải là ky_cach | phan_vi_ky_cach | pha_cach | cach`); }
+    if (/\((?:[^()]*)(phản vi kỳ cách|phản cách|phá cách)/.test(r.vi_label ?? "") || /— phản cách$/.test(r.vi_label ?? "")) { warns++; out.push(`WARN  ${id}: vi_label còn hậu tố loại (đã có chip cach_type)`); }
+  }
   if (table === "than_cu") {
     const THAN_KEYS = ["Mệnh", "Phúc Đức", "Quan Lộc", "Thiên Di", "Tài Bạch", "Phu Thê"];
     if (!THAN_KEYS.includes(r.key)) { errors++; out.push(`ERROR ${id}: key "${r.key}" không thuộc 6 cung Thân cư`); }

@@ -24,7 +24,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
       branch: p.branch,
       palaceName: p.name,
       cachCuc: p.cachCuc,
-      specialPatterns: p.specialPatterns.map((s) => ({ id: s.id, name: s.name, evidence: s.evidence, layers: s.layers })),
+      specialPatterns: p.specialPatterns.map((s) => ({ id: s.id, name: s.name, evidence: s.evidence, layers: s.layers, tier: s.tier ?? "kinh_dien", cachType: s.cachType ?? "cach" })),
     }));
     return Response.json(
       { palaces },

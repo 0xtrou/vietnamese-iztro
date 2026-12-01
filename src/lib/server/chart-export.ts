@@ -106,7 +106,7 @@ export interface ExportPalace {
   clusters: { id: string; name: string; stars: string[]; layers: unknown; questions: string[] }[];
   axis: { id: string; name: string; selfPalace: string; oppositePalace: string; layers: unknown; questions: string[] } | null;
   triangle: { id: string; name: string; palaces: string[]; layers: unknown; questions: string[] } | null;
-  specialPatterns: { id: string; name: string; scope: string; evidence: string; layers: unknown }[];
+  specialPatterns: { id: string; name: string; scope: string; evidence: string; layers: unknown; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach" }[];
   cachCuc: { name: string; label: string; category: string; tier: "kinh_dien" | "phu"; cachType: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach"; description: string; outcomeSummary: string | null; lightSide: string | null; shadowSide: string | null }[];
   questions: string[];
   /** Lưu sao của năm (chỉ khi Lưu Niên). */
@@ -353,7 +353,7 @@ async function buildPalaces(
       triangle: narrative?.triangleContext
         ? { id: narrative.triangleContext.id, name: narrative.triangleContext.name, palaces: [...narrative.triangleContext.palaces], layers: narrative.triangleContext.layers, questions: narrative.triangleContext.questions }
         : null,
-      specialPatterns: (narrative?.specialPatterns ?? []).map((s) => ({ id: s.id, name: s.name, scope: s.scope, evidence: s.evidence, layers: s.layers })),
+      specialPatterns: (narrative?.specialPatterns ?? []).map((s) => ({ id: s.id, name: s.name, scope: s.scope, evidence: s.evidence, layers: s.layers, tier: s.tier, cachType: s.cachType })),
       cachCuc: cachCuc.map(toCachCuc),
       questions: narrative?.questions ?? [],
       ...(y

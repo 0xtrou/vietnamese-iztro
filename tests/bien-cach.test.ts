@@ -230,7 +230,7 @@ describe("luật mới (phản vi kỳ cách, phá cách, vô chính diệu)", (
 
   it("quét lá số: điều kiện độc lập khớp đúng từng luật", () => {
     const seen: Record<string, [number, number]> = {};
-    const tally = (k: string, hit: boolean) => { (seen[k] ??= [0, 0])[hit ? 0 : 1]++; };
+    const tally = (k: string, got: boolean, want: boolean) => { expect(got, k).toBe(want); (seen[k] ??= [0, 0])[want ? 0 : 1]++; };
     let n = 0;
     for (let y = 1930; y < 2010; y++) for (const h of [0, 4, 8]) {
       n++;
@@ -242,29 +242,29 @@ describe("luật mới (phản vi kỳ cách, phá cách, vô chính diệu)", (
         const major = (n2: string) => p.majorStars.find((s) => s.name === n2);
         // Kình hãm + Tuần/Triệt tại Mệnh
         const kinh = [...p.minorStars].find((s) => s.name === "Kình Dương");
-        tally("kinh", hit("Kinh Duong Ham Tuan Triet") === (p.name === "Mệnh" && !!kinh && normalizeBrightness(kinh.brightness) === "Hãm" && covered(p)));
+        tally("kinh", hit("Kinh Duong Ham Tuan Triet"), p.name === "Mệnh" && !!kinh && normalizeBrightness(kinh.brightness) === "Hãm" && covered(p));
         // Thiên Phủ + Tuần/Triệt tại Mệnh
-        tally("phu", hit("Thien Phu Tuan Triet Pha Cach") === (p.name === "Mệnh" && !!major("Thiên Phủ") && covered(p)));
+        tally("phu", hit("Thien Phu Tuan Triet Pha Cach"), p.name === "Mệnh" && !!major("Thiên Phủ") && covered(p));
         // Tham cư Tý + Tuần/Triệt tại Mệnh
-        tally("tham-ty", hit("Tham Ty Tuan Triet") === (p.name === "Mệnh" && br === "Tý" && !!major("Tham Lang") && covered(p)));
+        tally("tham-ty", hit("Tham Ty Tuan Triet"), p.name === "Mệnh" && br === "Tý" && !!major("Tham Lang") && covered(p));
         // Mệnh vô chính diệu Tứ Mộ + Tuần/Triệt
-        tally("vcd-tu-mo", hit("Menh VCD Tu Mo Tuan Triet") === (p.name === "Mệnh" && ["Thìn", "Tuất", "Sửu", "Mùi"].includes(br) && p.majorStars.length === 0 && covered(p)));
+        tally("vcd-tu-mo", hit("Menh VCD Tu Mo Tuan Triet"), p.name === "Mệnh" && ["Thìn", "Tuất", "Sửu", "Mùi"].includes(br) && p.majorStars.length === 0 && covered(p));
         // Cự Môn Tý/Ngọ: ngọc lộ khi có Tuần/Triệt hoặc Hóa Lộc đồng cung; ngọc chìm khi không
         if (p.name === "Mệnh" && ["Tý", "Ngọ"].includes(br) && major("Cự Môn")) {
           const loc = [...p.majorStars, ...p.minorStars, ...p.adjectiveStars].some((s) => s.mutagen === "Lộc" || s.mutagen === "禄");
           const lo = covered(p) || loc;
           expect(hit("Cu Mon Ty Ngo Ngoc Lo")).toBe(lo);
           expect(hit("Cu Mon Ty Ngo Ngoc Chim")).toBe(!lo);
-          tally("cu", lo);
+          tally("cu", hit("Cu Mon Ty Ngo Ngoc Lo"), lo);
         }
         // Đà La độc thủ Phúc Đức vô chính diệu Dần/Thân, không Tuần/Triệt
         const da = [...p.minorStars].find((s) => s.name === "Đà La");
-        tally("da-la", hit("Phuc Duc Da La Doc Thu") === (p.name === "Phúc Đức" && ["Dần", "Thân"].includes(br) && p.majorStars.length === 0 && !!da && !covered(p)));
+        tally("da-la", hit("Phuc Duc Da La Doc Thu"), p.name === "Phúc Đức" && ["Dần", "Thân"].includes(br) && p.majorStars.length === 0 && !!da && !covered(p));
       }
     }
     expect(n).toBeGreaterThan(200);
     // mỗi vế (khớp / không khớp) phải gặp ít nhất ở các luật đủ phổ biến
-    for (const k of ["kinh", "phu", "vcd-tu-mo", "cu"]) expect(seen[k]?.[0], `khớp ${k}`).toBeGreaterThan(0);
+    for (const k of ["kinh", "phu", "vcd-tu-mo", "cu", "da-la"]) expect(seen[k]?.[0], `khớp ${k}`).toBeGreaterThan(0);
     for (const k of ["kinh", "phu", "tham-ty", "vcd-tu-mo", "da-la"]) expect(seen[k]?.[1], `không khớp ${k}`).toBeGreaterThan(0);
     expect(seen.cu?.[1]).toBeGreaterThan(0);
   }, 120000);
@@ -276,6 +276,30 @@ describe("luật mới (phản vi kỳ cách, phá cách, vô chính diệu)", (
       const t = `${r.vi_label} ${(r as unknown as { description: string }).description}`;
       expect(t).not.toMatch(/\bbạn\b|chắc chắn|\bsẽ\b/i);
       expect(t).not.toMatch(/\?/);
+    }
+  });
+});
+
+describe("nối vào special patterns (payload LLM, UI)", () => {
+  it("cách biến và pattern cũ đều mang tier + cachType", async () => {
+    const { detectSpecialPatterns } = await import("@/lib/interpretation/special-patterns");
+    const a = astroOf([1925, 1, 10, 1, "male"]) as never;
+    const got = detectSpecialPatterns(a, "Dậu");
+    const m = got.find((p) => p.id === "tuan-triet-ham-sang");
+    expect(m).toBeTruthy();
+    expect([m!.tier, m!.cachType]).toEqual(["kinh_dien", "phan_vi_ky_cach"]);
+    expect(m!.evidence).toContain("Tham Lang hãm địa tại Dậu");
+    let sawLaVong = false;
+    for (const br of ["Thìn", "Tuất"]) {
+      const lv = detectSpecialPatterns(a, br).find((p) => p.id === "la-vong");
+      if (lv) { sawLaVong = true; expect([lv.tier, lv.cachType]).toEqual(["kinh_dien", "cach"]); }
+    }
+    expect(sawLaVong).toBe(true);
+    for (const br of ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]) {
+      for (const p of detectSpecialPatterns(a, br)) {
+        expect(["kinh_dien", "phu"]).toContain(p.tier);
+        expect(["ky_cach", "phan_vi_ky_cach", "pha_cach", "cach"]).toContain(p.cachType);
+      }
     }
   });
 });

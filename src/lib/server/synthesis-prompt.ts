@@ -65,6 +65,13 @@ const POSITION_LABELS: Record<string, string> = {
   tu_chinh: "tam phương tứ chính",
 };
 
+const CACH_TYPE_LABELS: Record<string, string> = {
+  ky_cach: "kỳ cách",
+  phan_vi_ky_cach: "phản vi kỳ cách",
+  pha_cach: "phá cách",
+  cach: "cách mô tả",
+};
+
 function buildCachCucBlock(
   matches: CachCucMatch[],
   scopeNote: string,
@@ -83,12 +90,17 @@ function buildCachCucBlock(
   lines.push(
     `Lá số ${scopeNote} khớp ${matches.length} cách cục dưới đây. KHI luận giải có thể tham chiếu các cách cục này theo TÊN, kèm ý nghĩa từ kho dữ liệu — KHÔNG bịa cách cục ngoài danh sách. Khi không phù hợp với mạch luận giải có thể bỏ qua.`,
   );
+  lines.push(
+    "Hạng: 'cách kinh điển' là cách có tên truyền thống (Tân Biên, phú); 'phối hợp phụ' là phối hợp mô tả, nhắc ngắn. Loại: 'kỳ cách' (cách đẹp); 'phản vi kỳ cách' (sao hãm hoặc sát tinh gặp điều kiện đổi chiều, đọc như thế được nâng lên, không nói là tốt hẳn); 'phá cách' (cách vốn đẹp bị Tuần, Triệt, sát tinh hoặc Hóa Kỵ làm giảm lực); 'cách mô tả' (trung tính). Dùng đúng thuật ngữ: tọa thủ, án ngữ, hội chiếu, xung chiếu, tam phương tứ chính, miếu vượng đắc hãm.",
+  );
   lines.push("");
   matches.forEach((cc, i) => {
     const catLabel = CATEGORY_LABELS[cc.category] ?? cc.category;
     const posLabel = POSITION_LABELS[cc.position_type] ?? cc.position_type;
     const requiredStarStr = cc.required_stars.join(" + ");
-    lines.push(`### ${i + 1}. ${cc.vi_label} [${catLabel} · ${posLabel}]`);
+    const tierLabel = cc.tier === "kinh_dien" ? "cách kinh điển" : "phối hợp phụ";
+    const typeLabel = CACH_TYPE_LABELS[cc.cach_type] ?? "cách mô tả";
+    lines.push(`### ${i + 1}. ${cc.vi_label} [${catLabel} · ${posLabel} · ${tierLabel} · ${typeLabel}]`);
     lines.push(`Sao yêu cầu: ${requiredStarStr}`);
     if (cc.brightness_conditions) {
       const bs = Object.entries(cc.brightness_conditions)

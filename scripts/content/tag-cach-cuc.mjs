@@ -126,6 +126,9 @@ const OVERRIDE = {
   "Menh VCD Dac Tam Khong Tam Hop": [null, "ky_cach"],
   "Cung VCD Dac Tam Khong": [null, "ky_cach"],
   "Cung VCD Dac Tam Khong Tam Hop": [null, "ky_cach"],
+  "Menh VCD Kien Khong": [null, "cach"],
+  "Cung VCD Kien Khong": [null, "cach"],
+  "Menh VCD Tuan Triet An Ngu": [null, "cach"],
 };
 
 const reqOf = (r) => r.required_stars ?? [];
@@ -192,7 +195,8 @@ const lines = fs.readFileSync(FILE, "utf8").split("\n").filter(Boolean);
 const rows = lines.map((l) => JSON.parse(l));
 const table = [];
 const out = rows.map((r) => {
-  const [tier, cach_type] = tagOf(r);
+  // Luật bien-cach-* đã tự mang tier / cach_type (viết tay cùng nguồn): giữ nguyên.
+  const [tier, cach_type] = /^bien-cach-/.test(r.authored_by ?? "") && r.tier && r.cach_type ? [r.tier, r.cach_type] : tagOf(r);
   table.push([r.name, r.vi_label, r.category, tier, cach_type].join("\t"));
   const { tier: _t, cach_type: _c, ...rest } = r;
   return { ...rest, vi_label: stripTypeSuffix(r.vi_label), tier, cach_type };

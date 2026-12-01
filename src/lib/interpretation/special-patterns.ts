@@ -3,6 +3,7 @@ import { resolveTrietTuanPairs } from "../iztro-service";
 import type { Layer, NarrativeBlock, SpecialPatternMatch } from "./types";
 import { buildChartStars, starsAt } from "./chart-stars";
 import { describeTamKhong, detectTamKhong, tamKhongMainLabel, tamKhongTanBienLabel } from "./tam-khong";
+import { detectBienCach } from "./bien-cach";
 
 interface PatternBundle {
   id: string;
@@ -223,6 +224,22 @@ const PATTERNS: Record<string, PatternBundle> = {
   },
 };
 
+/** Hạng (tier) và loại (cachType) của từng special pattern; khớp 2 cột content/cach_cuc.jsonl. */
+const PATTERN_TAGS: Record<string, Pick<SpecialPatternMatch, "tier" | "cachType">> = {
+  "la-vong": { tier: "kinh_dien", cachType: "cach" },
+  "tam-khong-dac": { tier: "kinh_dien", cachType: "ky_cach" },
+  "tam-khong-cung-dac": { tier: "kinh_dien", cachType: "ky_cach" },
+  "tam-khong-kien": { tier: "kinh_dien", cachType: "cach" },
+  "tam-khong-cung-kien": { tier: "kinh_dien", cachType: "cach" },
+  "tam-khong-tan-bien": { tier: "kinh_dien", cachType: "ky_cach" },
+  "tu-phu-vu-tuong": { tier: "kinh_dien", cachType: "ky_cach" },
+  "sat-pha-tham-hoi-menh": { tier: "phu", cachType: "cach" }, // bộ sao, không phải cách cổ thư (TTL-DECISIONS A.1)
+  "triet-o-menh": { tier: "phu", cachType: "cach" },
+  "triet-o-tat": { tier: "phu", cachType: "cach" },
+  "phi-hoa-hoi-tu": { tier: "phu", cachType: "cach" },
+};
+const tagged = (p: SpecialPatternMatch): SpecialPatternMatch => (p.tier ? p : { ...p, ...(PATTERN_TAGS[p.id] ?? {}) });
+
 /** Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng cùng nằm trong tam phương tứ chính (không tính Liêm Trinh). */
 export function matchTuPhuVuTuong(starsInTamPhuong: Set<string>): boolean {
   return ["Tử Vi", "Thiên Phủ", "Vũ Khúc", "Thiên Tướng"].every((n) => starsInTamPhuong.has(n));
@@ -287,6 +304,11 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
     }
   }
 
+  // ---- Cách "biến" theo Tân Biên: chính tinh + độ sáng + Tuần/Triệt án ngữ, ứng hợp tuổi (bien-cach.ts) ----
+  for (const m of detectBienCach(astrolabe, palaceBranch)) {
+    result.push({ id: m.id, name: m.name, scope: m.scope, layers: m.layers, evidence: m.evidence.join("; "), tier: m.tier, cachType: m.cachType });
+  }
+
   // ---- Pattern: Tử Phủ Vũ Tướng (Tử Vi tọa Mệnh, gặp Phủ Vũ Tướng) + Sát Phá Tham trong tam phương tứ chính Mệnh ----
   // Tam hợp = current palace + (current + 4) + (current + 8) by branch index
   const branchOrder = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
@@ -319,15 +341,15 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
 
   // ---- Pattern: Phi hóa hội tụ — defer to composer (since it has phiHoa) ----
 
-  return result;
+  return result.map(tagged);
 }
 
 export function detectPhiHoaHoiTu(palaceBranch: string, phiHoaCount: number): SpecialPatternMatch | null {
   if (phiHoaCount >= 2) {
-    return {
+    return tagged({
       ...PATTERNS.phiHoaHoiTu,
       evidence: `Cung này nhận ${phiHoaCount} Hóa trong cùng giai đoạn.`,
-    };
+    });
   }
   return null;
 }
