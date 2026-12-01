@@ -50,7 +50,7 @@ describe("tier / cach_type ở mọi dòng cach_cuc", () => {
     expect(t("Phu Tuong Trieu Vien")).toEqual(["kinh_dien", "ky_cach"]);
     expect(t("Thach Trung An Ngoc")).toEqual(["kinh_dien", "phan_vi_ky_cach"]);
     expect(t("Tham Lang Mieu Hoa Tinh")[0]).toBe("phu");
-    expect(t("Sat Pha Tham Liem")).toEqual(["phu", "cach"]); // bộ sao, không phải cách cổ thư (TTL-DECISIONS A.1)
+    expect(t("Sat Pha Tham Liem")).toEqual(["kinh_dien", "cach"]); // bộ sao hội tam hợp: hiện trên lá số, loại "cách" (không phải cách cổ có tên; TTL-DECISIONS A.1, mục L)
     expect(t("Ma Lac Khong Vong")).toEqual(["kinh_dien", "pha_cach"]);
     expect(t("Tuan Che Tu Vi")).toEqual(["kinh_dien", "pha_cach"]);
     expect(t("Truong Sinh Hoa Loc")[0]).toBe("phu");

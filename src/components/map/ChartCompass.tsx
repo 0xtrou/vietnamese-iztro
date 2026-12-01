@@ -18,7 +18,7 @@ import { ChartCenterInfoCard } from "@/components/ChartCenterInfoCard";
 import { HOA_VAR } from "@/lib/mien";
 import { ChartComboTotal } from "@/components/cach-cuc/ChartComboTotal";
 import { calculateCanXuongFromBirthInput } from "@/lib/can-xuong";
-import { CAN_XUONG_CA, CAN_XUONG_NGHIA } from "@/lib/can-xuong-ca";
+import { CAN_XUONG_CA } from "@/lib/can-xuong-ca";
 import { laiNhanCung } from "@/lib/lai-nhan";
 
 const eyebrow: CSSProperties = {
@@ -57,14 +57,12 @@ function CanXuongLaiNhan({ astrolabe, input }: { astrolabe: Astrolabe; input: Bi
   let weight: string | null = null;
   let band: string | null = null;
   let ca: string | null = null;
-  let nghia: string | null = null;
   try {
     const r = calculateCanXuongFromBirthInput(input);
     const row = CAN_XUONG_CA[r.totalChi];
     weight = row?.weight ?? r.formatted;
     band = row?.band ?? null;
     ca = row?.ca ?? null;
-    nghia = CAN_XUONG_NGHIA[r.totalChi] ?? null;
   } catch {
     /* ngày sinh ngoài bảng: bỏ qua */
   }
@@ -79,12 +77,9 @@ function CanXuongLaiNhan({ astrolabe, input }: { astrolabe: Astrolabe; input: Bi
             {weight}
             {band && <span style={{ fontFamily: "var(--sans)", fontSize: 12, color: "var(--ink-soft)", fontWeight: 400 }}> · {band}</span>}
           </div>
-          {(nghia || ca) && (
-            <div
-              title={nghia && ca ? `Nguyên văn (Hán Việt): ${ca}` : undefined}
-              style={{ marginTop: 3, fontSize: 12, fontStyle: "italic", color: "var(--ink-soft)", lineHeight: 1.5, overflowWrap: "anywhere" }}
-            >
-              Lời ca: {nghia ?? ca}
+          {ca && (
+            <div style={{ marginTop: 3, fontSize: 12, fontStyle: "italic", color: "var(--ink-soft)", lineHeight: 1.5, overflowWrap: "anywhere" }}>
+              Lời ca: {ca}
             </div>
           )}
         </div>

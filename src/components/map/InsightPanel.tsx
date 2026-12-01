@@ -234,7 +234,7 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
 
       <section aria-label="Câu hỏi luận cung" style={wide ? { minWidth: 0 } : { borderTop: "1px solid var(--rule)", paddingTop: 14 }}>
         <div style={eyebrow}>Câu hỏi luận cung</div>
-        <ul style={{ margin: "8px 0 0", paddingLeft: 18, fontSize: 14, lineHeight: 1.65, color: "var(--ink)" }}>
+        <ul style={{ margin: "8px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 8, fontSize: 14, lineHeight: 1.6, color: "var(--ink)" }}>
           {questions.map((q) => <li key={q}>{q}</li>)}
         </ul>
       </section>
