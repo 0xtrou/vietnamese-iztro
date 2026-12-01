@@ -16,6 +16,7 @@ import {
 } from "./cach-cuc-engine";
 import type { CachCucHit, CachCucMatch } from "./cach-cuc-types";
 import { dedupPalace } from "./cach-cuc-dedup";
+import { isChinhTinhRule, isChinhTinhSpecial, stableFirst } from "./cach-cuc-order";
 import type { SpecialPatternMatch } from "./interpretation/types";
 
 /** Luật khớp tại cung `branch` (đã sắp theo nhóm ưu tiên) kèm dữ kiện "vì sao thành cách". */
@@ -113,5 +114,7 @@ export function postProcessPalace(
 ): PalaceCachResult {
   // Đổi loại trước (đắc cách hạn chế), rồi mới gộp cách gốc vào biến thể: mỗi cách chỉ còn một thẻ theo trạng thái cuối.
   const t = applyDacCachBiPha(astrolabe, branch, ruleHits, specials);
-  return dedupPalace(t.rules, t.specials);
+  const d = dedupPalace(t.rules, t.specials);
+  // Cách của chính tinh đứng trước (chủ dự án chốt 2026-12-01).
+  return { rules: stableFirst(d.rules, isChinhTinhRule), specials: stableFirst(d.specials, isChinhTinhSpecial) };
 }

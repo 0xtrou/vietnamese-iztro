@@ -1,4 +1,5 @@
 import type { PalaceCachCuc } from "./useCachCuc";
+import { isChinhTinhSpecial } from "@/lib/cach-cuc-order";
 
 export type ComboKind = "dac" | "phanvi" | "pha" | "dacpha" | "dacbiet" | "cach";
 
@@ -47,12 +48,14 @@ export function comboOf(row: PalaceCachCuc | undefined): PalaceCombo {
     const why = e.length ? e.join("; ") : fallback || null;
     out[kind].push({ key, name, why: why ? clip(why) : null, branch: row.branch, palaceName: row.palaceName });
   };
-  for (const sp of row.specialPatterns) {
-    push(kindOf(sp.cachType), `s:${sp.id}`, sp.name, sp.evidenceLines?.length ? sp.evidenceLines : sp.evidence ? [sp.evidence] : [], sp.lyDoLoai);
-  }
+  const sp = (s: PalaceCachCuc["specialPatterns"][number]) =>
+    push(kindOf(s.cachType), `s:${s.id}`, s.name, s.evidenceLines?.length ? s.evidenceLines : s.evidence ? [s.evidence] : [], s.lyDoLoai);
+  // Cách của chính tinh trước (mẫu chính tinh, luật đã sắp chính tinh trước), rồi các mẫu còn lại.
+  row.specialPatterns.filter(isChinhTinhSpecial).forEach(sp);
   for (const c of row.cachCuc) {
     push(kindOf(c.cachType), `c:${c.name}`, c.label || c.name, c.evidence, c.outcomeSummary || c.lyDoLoai);
   }
+  row.specialPatterns.filter((s) => !isChinhTinhSpecial(s)).forEach(sp);
   return out;
 }
 

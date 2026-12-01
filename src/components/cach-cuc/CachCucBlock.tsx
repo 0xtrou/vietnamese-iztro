@@ -11,6 +11,7 @@ import { Markdown } from "@/components/Markdown";
 import { periodQuery } from "@/components/detail/DetailBar";
 import { CachTypeChip } from "./CachTypeChip";
 import { ComboBadges } from "./ComboBadge";
+import { isChinhTinhSpecial } from "@/lib/cach-cuc-order";
 import { comboOf } from "./combo";
 import { CACH_CUC_ANCHOR, useCachCuc, type CachCucItem, type SpecialPatternItem } from "./useCachCuc";
 
@@ -62,8 +63,9 @@ export function CachCucBlock({ branch, period, chartId, astrolabe }: { branch: s
       {state.status === "ready" && row && total > 0 && (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {(classic.length > 0 || row.specialPatterns.length > 0) && <div style={sub}>Cách cục kinh điển</div>}
+          {row.specialPatterns.filter(isChinhTinhSpecial).map((s) => <SpecialCard key={s.id} item={s} layer={layer} />)}
           {classic.map((c) => <CachCucCard key={c.name} item={c} />)}
-          {row.specialPatterns.map((s) => <SpecialCard key={s.id} item={s} layer={layer} />)}
+          {row.specialPatterns.filter((s) => !isChinhTinhSpecial(s)).map((s) => <SpecialCard key={s.id} item={s} layer={layer} />)}
           {minor.length > 0 && <div style={sub}>Phối hợp phụ</div>}
           {minor.map((c) => <CachCucCard key={c.name} item={c} />)}
         </div>

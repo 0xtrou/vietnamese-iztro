@@ -21,6 +21,7 @@ import {
 import { normalizeBrightness } from "@/lib/interpretation/annotations";
 import { mienOf, type Mien } from "@/lib/mien";
 import type { PalaceCachCuc } from "@/components/cach-cuc/useCachCuc";
+import { isChinhTinhSpecial } from "@/lib/cach-cuc-order";
 
 export const BRANCH_ORDER = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
 
@@ -163,14 +164,17 @@ function tipOf(evidence: string[] | undefined, fallback: string | null): string 
  */
 export function cachLinesOf(row: PalaceCachCuc | undefined): CellCachLine[] {
   if (!row) return [];
-  const out: CellCachLine[] = [];
+  const rules: CellCachLine[] = [];
   for (const c of row.cachCuc) {
     if (c.tier !== "kinh_dien" && (c.cachType ?? "cach") === "cach") continue;
-    out.push({ key: `c:${c.name}`, name: c.label || c.name, type: c.cachType ?? "cach", tip: tipOf(c.evidence, c.outcomeSummary) });
+    rules.push({ key: `c:${c.name}`, name: c.label || c.name, type: c.cachType ?? "cach", tip: tipOf(c.evidence, c.outcomeSummary) });
   }
+  const ct: CellCachLine[] = [];
+  const other: CellCachLine[] = [];
   for (const sp of row.specialPatterns as RawSpecial[]) {
     if (sp.tier && sp.tier !== "kinh_dien" && (sp.cachType ?? "cach") === "cach") continue;
-    out.push({ key: `s:${sp.id}`, name: sp.name, type: sp.cachType ?? null, tip: tipOf(sp.evidenceLines, sp.evidence || null) });
+    (isChinhTinhSpecial(sp) ? ct : other).push({ key: `s:${sp.id}`, name: sp.name, type: sp.cachType ?? null, tip: tipOf(sp.evidenceLines, sp.evidence || null) });
   }
-  return out;
+  // Cách của chính tinh trước: mẫu chính tinh, rồi luật (đã sắp chính tinh trước), rồi các mẫu còn lại.
+  return [...ct, ...rules, ...other];
 }

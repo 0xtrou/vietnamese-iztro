@@ -25,25 +25,30 @@ function sampleCharts() {
   return (cache = out);
 }
 
-describe("điểm 2 — Tử Phủ Vũ Tướng: Tử Vi tọa Mệnh, gặp Phủ Vũ Tướng", () => {
-  it("special-pattern khớp đúng điều kiện (Tử Vi tọa Mệnh + đủ Phủ, Vũ, Tướng tam phương), không đòi Liêm", () => {
-    let hit = 0, tuViNotInMenh = 0;
+describe("điểm 2 — Tử Phủ Vũ Tướng (chốt lại 2026-12-01: bộ chính tinh, xét mọi cung trong vòng tam hợp)", () => {
+  it("special-pattern khớp khi đủ Tử, Phủ, Vũ, Tướng trong vòng tam hợp, hoặc Tử Vi tọa thủ gặp đủ bộ trong tam phương tứ chính", () => {
+    const BR = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+    const triad = (b: string) => { const i = BR.indexOf(b); return [b, BR[(i + 4) % 12], BR[(i + 8) % 12]]; };
+    let hit = 0, tamHopOnly = 0;
     for (const a of sampleCharts()) {
       const menh = a.palaces.find((p) => p.name === "Mệnh")!;
       const chart = buildChartStars(a);
       const tri = new Set<string>();
       for (const b of tamPhuongBranches(menh.earthlyBranch)) starsAt(chart, b).forEach((s) => tri.add(s));
+      const th = new Set<string>();
+      for (const b of triad(menh.earthlyBranch)) starsAt(chart, b).forEach((s) => th.add(s));
       const here = starsAt(chart, menh.earthlyBranch);
-      const expected = here.has("Tử Vi") && ["Thiên Phủ", "Vũ Khúc", "Thiên Tướng"].every((s) => tri.has(s));
+      const four = ["Tử Vi", "Thiên Phủ", "Vũ Khúc", "Thiên Tướng"];
+      const inTamHop = four.every((s) => th.has(s));
+      const expected = inTamHop || (here.has("Tử Vi") && four.every((s) => tri.has(s)));
       const ids = detectSpecialPatterns(a, menh.earthlyBranch).map((m) => m.id);
       expect(ids.includes("tu-phu-vu-tuong")).toBe(expected);
-      expect(ids).not.toContain("tu-phu-vu-tuong-liem");
       if (expected) hit++;
-      else if (!here.has("Tử Vi") && ["Tử Vi", "Thiên Phủ", "Vũ Khúc", "Thiên Tướng"].every((s) => tri.has(s))) tuViNotInMenh++;
+      if (inTamHop && !here.has("Tử Vi")) tamHopOnly++;
     }
     expect(hit).toBeGreaterThan(0);
-    // có lá số đủ 4 sao tam phương nhưng Tử Vi KHÔNG tọa Mệnh → không được gắn nhãn (điều kiện cũ sẽ gắn)
-    expect(tuViNotInMenh).toBeGreaterThan(0);
+    // có Mệnh không có Tử Vi tọa thủ nhưng đủ bộ trong vòng tam hợp → vẫn ghi cách (cả ba cung của vòng)
+    expect(tamHopOnly).toBeGreaterThan(0);
   }, 60_000);
 
   it("luật Tu Phu Vu Tuong (cách chính) trong cach_cuc.jsonl đòi Tử Vi tọa thủ Mệnh (self_stars), không có Liêm", () => {

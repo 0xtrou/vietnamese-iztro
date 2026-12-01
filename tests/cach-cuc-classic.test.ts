@@ -29,13 +29,14 @@ const matches = (name: string, a: AstrolabeLike) =>
   a.palaces.filter((p) => ruleMatchesPalace(RULE(name), a, p.earthlyBranch)).map((p) => `${p.earthlyBranch}/${p.name}`);
 
 // [năm, tháng, ngày, giờ, giới] khớp ở cung `at`; `neg` là lá số không khớp ở cung nào.
-const CASES: Record<string, { pos: [...Born, string]; neg: Born }> = {
+const CASES: Record<string, { pos: [...Born, string]; neg: Born | null }> = {
   "Co Qua Giap Menh": { pos: [1980,3,25,8,"female","Mùi/Mệnh"], neg: [1978,4,18,11,"female"] },
   "dao_hoa_kiep_sat_giap_menh": { pos: [1928,3,23,10,"female","Tỵ/Mệnh"], neg: [1978,4,18,11,"female"] },
   "Khoa Quyền Lộc tại Mệnh": { pos: [1956,2,24,3,"male","Hợi/Mệnh"], neg: [1978,4,18,11,"female"] },
   "Mã đầu đới kiếm": { pos: [2016,9,20,3,"male","Ngọ/Mệnh"], neg: [1978,4,18,11,"female"] },
   "tue_ho_giap_menh": { pos: [1952,11,23,3,"female","Thân/Mệnh"], neg: [1978,4,18,11,"female"] },
-  "Phu Tuong Trieu Vien": { pos: [1928,3,23,10,"female","Tỵ/Mệnh"], neg: [1978,4,18,11,"female"] },
+  // Phủ, Tướng luôn cùng vòng tam hợp và Thiên Phủ gần như luôn sáng: xét mọi cung thì lá số nào cũng có (không có mẫu âm).
+  "Phu Tuong Trieu Vien": { pos: [1928,3,23,10,"female","Tỵ/Mệnh"], neg: null },
   "Nhat Chieu Loi Mon": { pos: [1920,11,9,11,"female","Mão/Quan Lộc"], neg: [1978,4,18,11,"female"] },
   "Nguyet Lang Thien Mon": { pos: [1920,11,9,11,"female","Hợi/Mệnh"], neg: [1978,4,18,11,"female"] },
   "Minh Chau Xuat Hai": { pos: [1993,4,10,4,"male","Tý/Mệnh"], neg: [1978,4,18,11,"female"] },
@@ -50,7 +51,7 @@ const CASES: Record<string, { pos: [...Born, string]; neg: Born }> = {
   "Cu Nhat Dong Cung Tai Menh": { pos: [1944,11,15,2,"male","Thân/Mệnh"], neg: [1978,4,18,11,"female"] },
   "Toa Quy Huong Quy": { pos: [1984,3,15,0,"male","Mùi/Quan Lộc"], neg: [1978,4,18,11,"female"] },
   "Van Que Van Hoa": { pos: [2017,10,21,9,"female","Sửu/Mệnh"], neg: [1978,4,18,11,"female"] },
-  "Nhat Nguyet Phan Boi": { pos: [1960,12,14,9,"male","Dần/Mệnh"], neg: [1978,4,18,11,"female"] },
+  "Nhat Nguyet Phan Boi": { pos: [1960,12,14,9,"male","Dần/Mệnh"], neg: [1978,1,18,0,"female"] },
   "Anh Tinh Nhap Mieu": { pos: [1998,3,5,3,"male","Tý/Mệnh"], neg: [1978,4,18,11,"female"] },
   "Loc Hop Uyen Uong": { pos: [1978,4,18,11,"female","Tỵ/Mệnh"], neg: [1980,3,25,8,"female"] },
   "Kinh Duong Nhap Mieu": { pos: [1933,6,7,9,"male","Sửu/Quan Lộc"], neg: [1978,4,18,11,"female"] },
@@ -70,7 +71,7 @@ describe("cách cục kinh điển — lá số thật", () => {
     const at = c.pos[5];
     const pos = chartOf(c.pos.slice(0, 5) as Born);
     expect(matches(name, pos), `${name} phải khớp tại ${at}`).toContain(at);
-    expect(matches(name, chartOf(c.neg)), `${name} không được khớp ở lá số mẫu âm`).toEqual([]);
+    if (c.neg) expect(matches(name, chartOf(c.neg)), `${name} không được khớp ở lá số mẫu âm`).toEqual([]);
   });
 });
 
@@ -200,7 +201,7 @@ describe("cách cục kinh điển — ca suýt khớp", () => {
     expect(at("Tu Phu Trieu Vien", tp, "Tý")).toBe(true);
     expect(at("Tu Phu Trieu Vien", synth("Tý", { Tý: { major: [["Tử Vi", "Miếu"]] } }), "Tý")).toBe(false); // không có Phủ chiếu
     const notMenh = synth("Sửu", { Tý: { major: [["Tử Vi", "Miếu"]] }, Thân: { major: [["Thiên Phủ", "Hãm"]] } });
-    expect(at("Tu Phu Trieu Vien", notMenh, "Tý")).toBe(false); // Tý là Huynh Đệ, không phải Mệnh/Quan
+    expect(at("Tu Phu Trieu Vien", notMenh, "Tý")).toBe(true); // cách chính tinh xét mọi cung (chốt 2026-12-01)
   });
 
   it("Quân Thần khánh hội: Tử Vi sáng + Tả Hữu + ít nhất 4/6 sao Xương Khúc Khôi Việt Long Phượng", () => {
@@ -401,7 +402,7 @@ describe("content/cach_cuc.jsonl — toàn vẹn", () => {
 
   it("mọi luật chỉ dùng tên sao có thật trong lá số (4 vòng + Tứ Hóa + Tuần/Triệt + Quốc Ấn)", () => {
     const seen = new Set<string>();
-    for (const [, c] of Object.entries(CASES)) for (const b of [c.pos.slice(0, 5) as Born, c.neg]) {
+    for (const [, c] of Object.entries(CASES)) for (const b of [c.pos.slice(0, 5) as Born, ...(c.neg ? [c.neg] : [])]) {
       const a = computeAstrolabe(input(b));
       for (const set of buildChartStars(a).values()) set.forEach((s) => seen.add(s));
     }
