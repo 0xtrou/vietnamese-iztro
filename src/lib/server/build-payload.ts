@@ -389,6 +389,7 @@ export function buildStarPayload(
   return {
     chartId: chart.id,
     frame: params.frame,
+    layer: params.layer,
     star: {
       name: params.starName,
       type: params.starType,
