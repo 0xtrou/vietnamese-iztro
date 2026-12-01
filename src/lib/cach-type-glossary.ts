@@ -3,7 +3,7 @@
  * Trích dẫn lấy nguyên văn từ Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), giữ cả chính tả gốc của bản in.
  * Khung: phản chiếu, không phải bói — đây là cách cổ thư phân loại, đọc như khuynh hướng.
  */
-export type CachTypeKey = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach";
+export type CachTypeKey = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "cach";
 
 export interface CachTypeQuote {
   text: string;
@@ -65,6 +65,19 @@ export const CACH_TYPE_GLOSSARY: Record<CachTypeKey, CachTypeEntry> = {
     quotes: [
       { text: "Miếu, vượng địa gặp Tuần, Triệt án ngữ bị che lấp ánh sáng, thành mờ ám, xấu xa.", source: "Tân Biên, luận Thái Âm" },
       { text: "Suốt đời mạnh khỏe, không đáng lo ngại nhiều về bệnh nạn.", source: "Tân Biên, mục 11.1.10 (Tuần, Triệt án ngữ tại Tật Ách)" },
+    ],
+    note: NOTE,
+  },
+  dac_cach_bi_pha: {
+    title: "Đắc cách bị phá",
+    short: "Đắc cách đã thành nhưng bị Tuần, Triệt án ngữ chắn ngang, phần tốt ra không trọn.",
+    body: [
+      "Đắc cách bị phá là một đắc cách đủ điều kiện thành lập, nhưng cung ấy lại có Tuần hoặc Triệt án ngữ. Nền đẹp của cách vẫn còn, chỉ là phần tốt bị chặn bớt: đến chậm hơn, thiếu hơn, hoặc phải đi đường vòng mới tới nơi.",
+      "Lá số chỉ ghi một thẻ cho trường hợp này, không ghi tách thành một thẻ đắc cách và một thẻ phá cách. Phần \"vì sao thành cách\" nêu đủ cả căn cứ thành đắc cách lẫn căn cứ bị phá.",
+      "Ngoại lệ: ở Tật Ách, Tuần, Triệt án ngữ được xếp vào thế cứu giải (Tân Biên 11.1.10), nên đắc cách ở cung này không bị tính là bị phá.",
+    ],
+    quotes: [
+      { text: "Miếu, vượng địa gặp Tuần, Triệt án ngữ bị che lấp ánh sáng, thành mờ ám, xấu xa.", source: "Tân Biên, luận Thái Âm" },
     ],
     note: NOTE,
   },

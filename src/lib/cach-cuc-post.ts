@@ -1,11 +1,12 @@
 /**
  * Hậu xử lý cách cục cho MỘT cung — hàm THUẦN dùng chung client (useCachCuc) + server (matcher, chart-export).
  *
- *   luật khớp + detector  →  dedupPalace (cach-cuc-dedup.ts)  →  thêm mục "đắc cách bị Tuần/Triệt án ngữ" (pha_cach phái sinh)
+ *   luật khớp + detector  →  applyDacCachBiPha (đắc cách gặp Tuần/Triệt án ngữ → "Đắc cách bị phá", một thẻ)
+ *                         →  dedupPalace (cách trùng + cách gốc gộp vào biến thể đắc / phản vi / phá)
  *
- * Phá cách phái sinh (Tân Biên 3.1 Tử Vi, 3.7 Thiên Phủ kỵ Tuần, Triệt án ngữ; 3.5, 3.8 sao sáng gặp Tuần, Triệt bị che):
- * mỗi cách ky_cach đã khớp tại một cung có Tuần hoặc Triệt án ngữ → thêm một mục pha_cach cùng tier.
- * Không phái sinh: cách chính điều kiện đã đòi Tuần/Triệt, cách đòi vô chính diệu (Tuần/Triệt là sao cứu), và cung Tật Ách
+ * Mỗi cách chỉ hiện MỘT lần theo trạng thái cuối (chủ dự án chốt 2026-12-01): Cách → Đắc cách / Phản vi kỳ cách / Phá cách /
+ * Đắc cách bị phá. Đắc cách bị phá (Tân Biên 3.1 Tử Vi, 3.7 Thiên Phủ kỵ Tuần, Triệt án ngữ; 3.5, 3.8 sao sáng gặp Tuần, Triệt bị che).
+ * Không đổi: cách chính điều kiện đã đòi Tuần/Triệt, cách đòi vô chính diệu (Tuần/Triệt là sao cứu), và cung Tật Ách
  * (Tân Biên 11.1.10: Tuần, Triệt ở Tật Ách là sao cứu giải).
  */
 import type { Astrolabe } from "./iztro-service";
@@ -48,64 +49,52 @@ const SPECIAL_EXEMPT = /^(tam-khong|tuan-triet|nhat-nguyet-dac-tuan-triet)/;
 
 const PHA_NGUON =
   "Tân Biên 3.5, 3.8 (sao sáng gặp Tuần, Triệt án ngữ bị che), 3.1 và 3.7 (Tử Vi, Thiên Phủ kỵ Tuần, Triệt án ngữ)";
-const PHA_LY_DO = `Cách đẹp gặp Tuần hoặc Triệt án ngữ thì phần tốt bị chặn bớt nên là phá cách (${PHA_NGUON}).`;
 
 function coverOfBranch(astrolabe: Astrolabe, branch: string) {
   const { tuan, triet } = resolveTrietTuanPairs(astrolabe);
   return { tuan: tuan?.branches.includes(branch) ? tuan : null, triet: triet?.branches.includes(branch) ? triet : null };
 }
 
-/** Mục phá cách phái sinh cho từng cách đắc đã khớp (đã qua dedup) tại cung có Tuần / Triệt án ngữ. */
-export function derivePhaCach(
+/**
+ * Đắc cách tại cung có Tuần / Triệt án ngữ → đổi NGAY thẻ đó thành "Đắc cách bị phá" (cach_type dac_cach_bi_pha):
+ * một thẻ duy nhất, giữ tên + nội dung của đắc cách, dữ kiện thêm dòng Tuần/Triệt án ngữ. Không sinh thẻ phá cách riêng.
+ */
+export function applyDacCachBiPha(
   astrolabe: Astrolabe,
   branch: string,
   rules: CachCucHit[],
   specials: SpecialPatternMatch[],
-): CachCucHit[] {
+): { rules: CachCucHit[]; specials: SpecialPatternMatch[] } {
   const palace = astrolabe.palaces.find((p) => p.earthlyBranch === branch);
-  if (!palace || palace.name === "Tật Ách") return [];
+  if (!palace || palace.name === "Tật Ách") return { rules, specials };
   const { tuan, triet } = coverOfBranch(astrolabe, branch);
-  if (!tuan && !triet) return [];
+  if (!tuan && !triet) return { rules, specials };
   const coverName = tuan && triet ? "Tuần, Triệt" : triet ? "Triệt" : "Tuần";
   const coverLines = [
     ...(tuan ? [`Tuần án ngữ cung này (đóng cặp ${tuan.branches.join("–")})`] : []),
     ...(triet ? [`Triệt án ngữ cung này (đóng cặp ${triet.branches.join("–")})`] : []),
   ];
+  const lyDo = (own: string | null | undefined) =>
+    `${own ? `${own.replace(/[.\s]+$/, "")}. ` : ""}Đắc cách này lại gặp ${coverName} án ngữ: phần tốt bị chặn bớt nên là đắc cách bị phá (${PHA_NGUON}).`;
+  const withCover = (lines: string[]) => [...lines, ...coverLines.filter((l) => !lines.includes(l))];
 
-  const sources: { id: string; label: string; tier: CachCucHit["tier"]; evidence: string[]; tags: string[] }[] = [];
-  for (const h of rules) {
-    if (h.cach_type !== "ky_cach" || h.derived || ruleNeedsTuanTriet(h)) continue;
-    sources.push({ id: h.name, label: h.vi_label || h.name, tier: h.tier, evidence: h.evidence, tags: h.required_stars });
-  }
-  for (const sp of specials) {
-    if (sp.cachType !== "ky_cach" || SPECIAL_EXEMPT.test(sp.id)) continue;
-    sources.push({ id: sp.id, label: sp.name, tier: sp.tier ?? "kinh_dien", evidence: sp.evidenceLines ?? (sp.evidence ? [sp.evidence] : []), tags: [] });
-  }
-
-  return sources.map((src): CachCucHit => ({
-    name: `pha_cach_tuan_triet:${src.id}`,
-    vi_label: `Đắc cách bị ${coverName} án ngữ — ${src.label}`,
-    category: "la_vong_tuan_triet",
-    subcategory: null,
-    required_stars: [],
-    brightness_conditions: null,
-    excluded_stars: null,
-    position_type: "toa_thu",
-    branch_constraints: null,
-    description:
-      `${src.label} thành lập tại cung ${palace.name} (${branch}), nhưng cung này có ${coverName} án ngữ. ` +
-      `Tân Biên nói cách đẹp gặp Tuần, Triệt án ngữ thì bị chặn bớt: nền của cách vẫn còn đó, phần tốt ra chậm hơn, thiếu hơn hoặc phải đi đường vòng mới tới nơi. ` +
-      `Đọc hai thẻ đi cùng nhau: thẻ đắc cách cho biết cái nền, thẻ này cho biết chỗ nền bị chắn.`,
-    light_side: null,
-    shadow_side: null,
-    outcome_summary: `${src.label} có nền đẹp nhưng bị ${coverName} chắn ngang, phần tốt ra không trọn.`,
-    tier: src.tier,
-    cach_type: "pha_cach",
-    ly_do_loai: PHA_LY_DO,
-    branch,
-    evidence: [...coverLines, `đắc cách: ${src.label} (cung ${palace.name}, ${branch})`],
-    derived: true,
-  }));
+  const outRules = rules.map((h): CachCucHit => {
+    if (h.cach_type !== "ky_cach" || ruleNeedsTuanTriet(h)) return h;
+    return {
+      ...h,
+      cach_type: "dac_cach_bi_pha",
+      ly_do_loai: lyDo(h.ly_do_loai),
+      evidence: withCover(h.evidence),
+      outcome_summary: h.outcome_summary ? `${h.outcome_summary.replace(/[.\s]+$/, "")}; nhưng ${coverName} án ngữ chặn bớt, phần tốt ra không trọn.` : h.outcome_summary,
+      derived: true,
+    };
+  });
+  const outSpecials = specials.map((sp): SpecialPatternMatch => {
+    if (sp.cachType !== "ky_cach" || SPECIAL_EXEMPT.test(sp.id)) return sp;
+    const lines = sp.evidenceLines?.length ? sp.evidenceLines : sp.evidence ? [sp.evidence] : [];
+    return { ...sp, cachType: "dac_cach_bi_pha", lyDoLoai: lyDo(sp.lyDoLoai), evidenceLines: withCover(lines) };
+  });
+  return { rules: outRules, specials: outSpecials };
 }
 
 export interface PalaceCachResult {
@@ -120,7 +109,7 @@ export function postProcessPalace(
   ruleHits: CachCucHit[],
   specials: SpecialPatternMatch[],
 ): PalaceCachResult {
-  const d = dedupPalace(ruleHits, specials);
-  const derived = derivePhaCach(astrolabe, branch, d.rules, d.specials);
-  return { rules: derived.length ? sortByPriority([...d.rules, ...derived]) : d.rules, specials: d.specials };
+  // Đổi loại trước (đắc cách bị phá), rồi mới gộp cách gốc vào biến thể: mỗi cách chỉ còn một thẻ theo trạng thái cuối.
+  const t = applyDacCachBiPha(astrolabe, branch, ruleHits, specials);
+  return dedupPalace(t.rules, t.specials);
 }

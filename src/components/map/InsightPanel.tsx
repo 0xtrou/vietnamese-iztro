@@ -188,7 +188,7 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
                 ? `Cách cục: ${cachCucNames.join(", ")}${cachCucPhu ? ` và ${cachCucPhu} phối hợp phụ` : ""}`
                 : cachCucPhu ? `Cách cục: ${cachCucPhu} phối hợp phụ` : "Cung này chưa hợp cách nào trong kho."}
             </div>
-            <ComboBadges dac={cachCombo.dac} phanvi={cachCombo.phanvi} size="normal" minCount={1} hrefOf={(b) => `/chart/${chartId}/palace/${encodeURIComponent(b)}${periodQuery(period)}`} />
+            <ComboBadges combo={cachCombo} size="normal" hrefOf={(b) => `/chart/${chartId}/palace/${encodeURIComponent(b)}${periodQuery(period)}`} />
             {chartId && cachCucAny && (
               <Link
                 href={`/chart/${chartId}/palace/${encodeURIComponent(cell.branch)}${periodQuery(period)}#${CACH_CUC_ANCHOR}`}

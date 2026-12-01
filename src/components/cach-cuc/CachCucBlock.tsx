@@ -42,7 +42,7 @@ export function CachCucBlock({ branch, period, chartId, astrolabe }: { branch: s
         </h2>
         {state.status === "ready" && (
           <div style={{ marginTop: 8 }}>
-            <ComboBadges dac={combo.dac} phanvi={combo.phanvi} size="normal" minCount={1} hrefOf={(b) => `/chart/${chartId}/palace/${encodeURIComponent(b)}${q}`} />
+            <ComboBadges combo={combo} size="normal" hrefOf={(b) => `/chart/${chartId}/palace/${encodeURIComponent(b)}${q}`} />
           </div>
         )}
       </div>

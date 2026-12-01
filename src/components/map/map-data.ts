@@ -138,7 +138,7 @@ export function relationsOf(branch: string): { trine: string[]; opposite: string
 // ---------------------------------------------------------------------------
 // Cách cục kinh điển hiện trên ô cung.
 
-export type CachType = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach";
+export type CachType = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "cach";
 
 export interface CellCachLine {
   key: string;

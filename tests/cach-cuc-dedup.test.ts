@@ -75,10 +75,42 @@ describe("gộp trùng ở cung Mệnh lá số 1996-09-21 giờ Tý nam", () =>
     expect(sp.merged?.join(" | ")).toMatch(/Thiên Lương Hãm \+ Tuần/);
   });
 
-  it("Đào Không Sát, Tuần án ngữ Mệnh: mỗi nhóm một thẻ", () => {
+  it("Đào Không Sát một thẻ; Tuần án ngữ Mệnh (cách gốc) gộp vào phản vi kỳ cách hãm gặp Tuần", () => {
     const labels = menh.cachCuc.map((c) => c.label);
     expect(labels.filter((n) => /Đào Không Sát|Đào Hoa Kiếp Sát/.test(n))).toHaveLength(1);
-    expect(labels.filter((n) => /Tuần án ngữ Mệnh|Đức tinh Tuần Triệt/.test(n))).toHaveLength(1);
+    expect(labels.filter((n) => /Tuần án ngữ Mệnh|Đức tinh Tuần Triệt/.test(n))).toHaveLength(0);
+    const sp = menh.specialPatterns.find((s) => s.id === "tuan-triet-ham-sang")!;
+    expect(sp.merged?.join(" | ")).toMatch(/Tuần án ngữ Mệnh/);
+  });
+});
+
+describe("cách gốc chỉ hiện một lần theo trạng thái cuối", () => {
+  const res = compute(SAMPLE);
+  it("Phu Thê Mùi: Đồng Cự đồng cung + Hóa Lộc → một thẻ phản vi kỳ cách", () => {
+    const p = at(res, "Mùi");
+    const labels = p.cachCuc.map((c) => c.label);
+    expect(labels).not.toContain("Đồng Cự đồng cung");
+    expect(labels.filter((n) => /Hãm \+ Hóa Lộc/.test(n))).toHaveLength(1);
+  });
+  it("Huynh Đệ Thân: Vũ Tướng đồng cung (cách gốc) gộp vào phá cách sao sáng gặp Tuần", () => {
+    const p = at(res, "Thân");
+    expect(p.cachCuc.map((c) => c.label)).not.toContain("Vũ Tướng đồng cung");
+    const sp = p.specialPatterns.find((s) => s.id === "tuan-triet-mieu-che")!;
+    expect(sp.merged).toContain("Vũ Tướng đồng cung");
+  });
+  it("quét lá số: cách mô tả không cùng hiện với biến thể chứa trọn bộ sao của nó", () => {
+    let seed = 777;
+    const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+    for (let i = 0; i < 20; i++) {
+      const input: BirthInput = { name: "x", gender: rnd() > 0.5 ? "male" : "female", calendar: "solar", date: `${1945 + Math.floor(rnd() * 60)}-${1 + Math.floor(rnd() * 12)}-${1 + Math.floor(rnd() * 28)}`, timeIndex: Math.floor(rnd() * 12) };
+      for (const p of compute(input)) {
+        const ids = new Set([...p.cachCuc.map((c) => c.name), ...p.specialPatterns.map((s) => s.id)]);
+        if (ids.has("tuan-triet-mieu-che") || ids.has("tuan-triet-ham-sang")) {
+          expect(ids.has("Tuan An Ngu Menh")).toBe(false);
+          expect(ids.has("Triet An Ngu Menh")).toBe(false);
+        }
+      }
+    }
   });
 });
 
@@ -114,27 +146,25 @@ describe("quét nhiều lá số: không còn cặp trùng trong bảng", () => 
   });
 });
 
-describe("phá cách phái sinh (đắc cách bị Tuần/Triệt án ngữ)", () => {
+describe("đắc cách bị phá (đắc cách gặp Tuần/Triệt án ngữ → một thẻ)", () => {
   // 1960-07-15 giờ Mão (timeIndex 3) nam: Điền Trạch tại Mùi có Thiên Phủ + Triệt, Nhật Nguyệt giáp Tài (Phủ cư Mùi)
   const { astrolabe, period } = chartOf({ name: "x", gender: "male", calendar: "solar", date: "1960-7-15", timeIndex: 3 });
   const res = computeChartCachCuc(astrolabe, period, staticRows);
   const mui = at(res, "Mùi");
 
-  it("Điền Trạch Mùi: đắc cách Nhật Nguyệt giáp Tài và phá cách phái sinh cùng hiện", () => {
+  it("Điền Trạch Mùi: Nhật Nguyệt giáp Tài gặp Triệt → một thẻ Đắc cách bị phá, không còn thẻ đắc cách riêng", () => {
     expect(mui.palaceName).toBe("Điền Trạch");
-    const dac = mui.cachCuc.find((c) => c.label === "Nhật Nguyệt giáp Tài (Phủ cư Mùi)")!;
-    expect(dac.cachType).toBe("ky_cach");
-    const pha = mui.cachCuc.find((c) => c.derived && c.label.includes("Nhật Nguyệt giáp Tài (Phủ cư Mùi)"))!;
-    expect(pha).toBeTruthy();
-    expect(pha.cachType).toBe("pha_cach");
-    expect(pha.tier).toBe(dac.tier);
-    expect(pha.label).toMatch(/^Đắc cách bị Triệt án ngữ — /);
-    expect(pha.evidence.join(" ")).toMatch(/Triệt án ngữ cung này \(đóng cặp [^)]*Mùi[^)]*\)/);
-    expect(pha.evidence.join(" ")).toMatch(/đắc cách: Nhật Nguyệt giáp Tài/);
-    expect(pha.lyDoLoai).toMatch(/Tuần hoặc Triệt án ngữ/);
+    const cards = mui.cachCuc.filter((c) => c.label.includes("Nhật Nguyệt giáp Tài (Phủ cư Mùi)"));
+    expect(cards).toHaveLength(1);
+    const c = cards[0];
+    expect(c.label).toBe("Nhật Nguyệt giáp Tài (Phủ cư Mùi)");
+    expect(c.cachType).toBe("dac_cach_bi_pha");
+    expect(c.evidence.join(" ")).toMatch(/Triệt án ngữ cung này \(đóng cặp [^)]*Mùi[^)]*\)/);
+    expect(c.lyDoLoai).toMatch(/đắc cách bị phá/);
+    expect(mui.cachCuc.some((x) => x.cachType === "ky_cach")).toBe(false);
   });
 
-  it("không phái sinh ở Tật Ách, ở cách đòi Tuần/Triệt hay vô chính diệu (Tam Không)", () => {
+  it("không đổi ở Tật Ách, ở cách đòi Tuần/Triệt hay vô chính diệu (Tam Không)", () => {
     let seen = 0;
     let seed = 4242;
     const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
@@ -142,13 +172,10 @@ describe("phá cách phái sinh (đắc cách bị Tuần/Triệt án ngữ)", (
       const input: BirthInput = { name: "x", gender: "female", calendar: "solar", date: `${1945 + Math.floor(rnd() * 60)}-${1 + Math.floor(rnd() * 12)}-${1 + Math.floor(rnd() * 28)}`, timeIndex: Math.floor(rnd() * 12) };
       const r = compute(input);
       for (const p of r) {
-        const derived = p.cachCuc.filter((c) => c.derived);
+        const derived = [...p.cachCuc.filter((c) => c.cachType === "dac_cach_bi_pha").map((c) => c.label), ...p.specialPatterns.filter((s) => s.cachType === "dac_cach_bi_pha").map((s) => s.name)];
         seen += derived.length;
         if (p.palaceName === "Tật Ách") expect(derived).toHaveLength(0);
-        for (const d of derived) {
-          expect(d.cachType).toBe("pha_cach");
-          expect(d.label).not.toMatch(/Tam Không|vô chính diệu|Tật Ách/);
-        }
+        for (const d of derived) expect(d).not.toMatch(/Tam Không|vô chính diệu|Tật Ách/);
       }
     }
     expect(seen).toBeGreaterThan(0);

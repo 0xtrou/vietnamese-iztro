@@ -9,7 +9,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { useMedia } from "@/components/map/use-layout-mode";
-import { COMBO_LABEL, comboLevel, type ComboItem, type ComboKind } from "./combo";
+import { COMBO_KINDS, COMBO_LABEL, COMBO_TONE, comboLevel, type ComboItem, type ComboKind, type PalaceCombo } from "./combo";
 import { CACH_CUC_ANCHOR } from "./useCachCuc";
 
 const FOCUSABLE = 'button, [href], [tabindex]:not([tabindex="-1"])';
@@ -52,7 +52,7 @@ export function ComboBadge({ kind, count, size = "normal", items, hrefOf, showCo
         aria-controls={open ? id : undefined}
         aria-haspopup="dialog"
         aria-label={`${text}: xem danh sách cách`}
-        className={`cb ${kind === "phanvi" ? "cb-pv" : "cb-dac"} cb-l${lv}`}
+        className={`cb cb-${kind} cb-l${lv}`}
         onClick={(e) => { e.stopPropagation(); setOpen((v) => !v); }}
         onKeyDown={stop}
         onKeyUp={stop}
@@ -121,7 +121,7 @@ function ComboList({ id, kind, count, items, hrefOf, withPalace, anchor, onClose
     ? { position: "fixed", left: 0, right: 0, bottom: 0, maxHeight: "80vh", borderRadius: "16px 16px 0 0", paddingBottom: "calc(16px + env(safe-area-inset-bottom))", boxShadow: "0 -6px 24px rgba(0,0,0,0.2)" }
     : { position: "fixed", top: pos?.top ?? 0, left: pos?.left ?? 0, width: pos?.width ?? 440, maxHeight: "min(70vh, 560px)", borderRadius: 8, boxShadow: "0 8px 28px rgba(0,0,0,0.2)", visibility: pos ? "visible" : "hidden" };
   const label = COMBO_LABEL[kind];
-  const tone = kind === "phanvi" ? "var(--teal)" : "var(--accent)";
+  const tone = COMBO_TONE[kind];
 
   return createPortal(
     <>
@@ -173,19 +173,17 @@ function ComboList({ id, kind, count, items, hrefOf, withPalace, anchor, onClose
   );
 }
 
-/** Hai badge của một cung (hoặc của cả lá số khi showCount) — mỗi nhóm có ≥ minCount cách mới hiện. */
-export function ComboBadges({ dac, phanvi, hrefOf, size, minCount = 2, showCount, withPalace, max = 2 }: {
-  dac: ComboItem[]; phanvi: ComboItem[]; hrefOf?: (b: string) => string; size?: "normal" | "small" | "tiny";
-  minCount?: number; showCount?: boolean; withPalace?: boolean; max?: number;
+/** Badge các loại cách của một cung (hoặc của cả lá số khi showCount) — mỗi loại có ≥ minCount cách mới hiện. */
+export function ComboBadges({ combo, hrefOf, size, minCount = 1, showCount = true, withPalace, kinds = COMBO_KINDS }: {
+  combo: PalaceCombo; hrefOf?: (b: string) => string; size?: "normal" | "small" | "tiny";
+  minCount?: number; showCount?: boolean; withPalace?: boolean; kinds?: readonly ComboKind[];
 }) {
-  const list: { kind: ComboKind; items: ComboItem[] }[] = [];
-  if (dac.length >= minCount) list.push({ kind: "dac", items: dac });
-  if (phanvi.length >= minCount) list.push({ kind: "phanvi", items: phanvi });
+  const list = kinds.filter((k) => combo[k].length >= minCount);
   if (list.length === 0) return null;
   return (
     <div data-combo-row style={{ display: "flex", flexWrap: "wrap", gap: size === "tiny" ? 3 : 6, alignItems: "flex-start", minWidth: 0 }}>
-      {list.slice(0, max).map((b) => (
-        <ComboBadge key={b.kind} kind={b.kind} count={b.items.length} items={b.items} hrefOf={hrefOf} size={size} showCount={showCount} withPalace={withPalace} />
+      {list.map((k) => (
+        <ComboBadge key={k} kind={k} count={combo[k].length} items={combo[k]} hrefOf={hrefOf} size={size} showCount={showCount} withPalace={withPalace} />
       ))}
     </div>
   );

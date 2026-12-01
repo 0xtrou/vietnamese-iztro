@@ -351,7 +351,7 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
 
   // ---- Cách "biến" theo Tân Biên: chính tinh + độ sáng + Tuần/Triệt án ngữ, ứng hợp tuổi (bien-cach.ts) ----
   for (const m of detectBienCach(astrolabe, palaceBranch)) {
-    result.push({ id: m.id, name: m.name, scope: m.scope, layers: m.layers, evidence: m.evidence.join("; "), evidenceLines: m.evidence, lyDoLoai: m.lyDoLoai, tier: m.tier, cachType: m.cachType });
+    result.push({ id: m.id, name: m.name, scope: m.scope, layers: m.layers, evidence: m.evidence.join("; "), evidenceLines: m.evidence, lyDoLoai: m.lyDoLoai, tier: m.tier, cachType: m.cachType, ...(m.stars?.length ? { stars: m.stars } : {}) });
   }
 
   // ---- Pattern: Tử Phủ Vũ Tướng (Tử Vi tọa Mệnh, gặp Phủ Vũ Tướng) + Sát Phá Tham trong tam phương tứ chính Mệnh ----

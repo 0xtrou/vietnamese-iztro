@@ -97,7 +97,7 @@ describe("seed + schema + index", () => {
   });
 
   it("PROMPT_VERSION đã bump p6.7", () => {
-    expect(PROMPT_VERSION).toBe("p7.14-dedup-noi-thang");
+    expect(PROMPT_VERSION).toBe("p7.15-mot-trang-thai");
   });
 });
 
@@ -180,14 +180,14 @@ describe("prompt 3 domain mới", () => {
     return { pack, text: buildOverviewSynthesisUserPrompt(pack, buildChartCenterInfo(a), a, p, []) };
   };
 
-  it("system prompt: nhiệm vụ riêng + 3 heading + giữ khối quy tắc chung, không câu hỏi", () => {
+  it("system prompt: nhiệm vụ riêng + 4 heading + giữ khối quy tắc chung, không câu hỏi", () => {
     for (const d of NEW_DOMAINS) {
       for (const layer of ["tamly", "truyenthong"] as const) {
         const s = sys(d, layer);
         expect(s).toContain("QUY TẮC NGÔN NGỮ");
         expect(s).toContain("NHIỆM VỤ RIÊNG CỦA BÀI NÀY");
         expect(s).toContain(`Khía cạnh: ${DOMAIN_LABELS[d]}`);
-        expect((s.match(/^## /gm) ?? []).length).toBe(3);
+        expect((s.match(/^## /gm) ?? []).length).toBe(4);
         expect(s).toContain("KHÔNG câu hỏi");
         expect(s).not.toContain("Chủ đề khía cạnh");
       }
@@ -309,15 +309,15 @@ describe("chart-export + MCP", () => {
     expect(menh.phanViKyCach.length).toBeGreaterThan(0);
     const tat = s.byPalace.find((b) => b.branch === "Thìn")!;
     expect(tat.dacCach.length).toBeGreaterThan(0);
-    const sum = (k: "dacCach" | "phanViKyCach" | "phaCach" | "cach") => s.byPalace.reduce((n, b) => n + b[k].length, 0);
-    expect(s.totals).toEqual({ dacCach: sum("dacCach"), phanViKyCach: sum("phanViKyCach"), phaCach: sum("phaCach"), cach: sum("cach") });
+    const sum = (k: "dacCach" | "phanViKyCach" | "phaCach" | "dacCachBiPha" | "cach") => s.byPalace.reduce((n, b) => n + b[k].length, 0);
+    expect(s.totals).toEqual({ dacCach: sum("dacCach"), phanViKyCach: sum("phanViKyCach"), phaCach: sum("phaCach"), dacCachBiPha: sum("dacCachBiPha"), cach: sum("cach") });
     // Mỗi cung: số tên trong summary = số mẫu đặc biệt + số cách cục.
     for (const p of r.json.palaces) {
       const cs = p.cachSummary;
-      expect(cs.dacCach.length + cs.phanViKyCach.length + cs.phaCach.length + cs.cach.length).toBe(p.specialPatterns.length + p.cachCuc.length);
+      expect(cs.dacCach.length + cs.phanViKyCach.length + cs.phaCach.length + cs.dacCachBiPha.length + cs.cach.length).toBe(p.specialPatterns.length + p.cachCuc.length);
     }
     expect(r.markdown).toContain("## Cách cục toàn lá số");
-    expect(r.markdown).toMatch(/- Tổng: Đắc cách \d+ · Phản vi kỳ cách \d+ · Phá cách \d+ · Cách \d+/);
+    expect(r.markdown).toMatch(/- Tổng \(đúng số trên các badge ×N của lá số\): Đắc cách \d+ · Phản vi kỳ cách \d+ · Phá cách \d+ · Đắc cách bị phá \d+ · Cách \d+/);
     expect(r.markdown).toContain("[Phản vi kỳ cách · kinh điển]");
     expect(r.markdown).toContain("- Tổng hợp cách cục:");
     const pal = (await exportPalace(C, "Dậu", { periodKind: "natal", refYear: 2026 }))!;

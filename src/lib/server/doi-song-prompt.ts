@@ -1,7 +1,7 @@
 /**
  * Prompt luận giải theo ĐỜI SỐNG (quyết định văn phong 2026-12-01, xem docs/TTL-DECISIONS.md).
  *
- * - Bố cục: 2 mục đời sống theo chủ đề + mục cuối "Xu hướng phía trước" (không theo lớp kỹ thuật).
+ * - Bố cục 4 mục: mục chủ đề · "Khi thuận" · "Khi nghịch" · "Xu hướng phía trước" (không theo lớp kỹ thuật; chốt 2026-12-01).
  * - Dữ kiện lá số chỉ làm điểm neo ngắn cho một ý đời sống, không liệt kê lại.
  * - Xu hướng phía trước: theo nhân quả, nhiều nhánh, có mốc vận hạn; không phán sự kiện.
  * - Giọng Tử Vi / Thái Thứ Lang (Tân Biên) đậm hơn, mỗi tầng một sắc.
@@ -12,7 +12,8 @@ import type { OverviewDomain } from "@/lib/interpretation/domain-pack";
 import type { Frame, Layer } from "@/lib/interpretation/types";
 
 export const TREND_HEADING = "Xu hướng phía trước";
-export const SNAG_HEADING = "Chỗ dễ vướng";
+export const THUAN_HEADING = "Khi thuận";
+export const NGHICH_HEADING = "Khi nghịch";
 
 /** Tiêu đề mục 1 theo chủ đề từng cung. */
 export const PALACE_HEADINGS: Record<string, string> = {
@@ -52,11 +53,11 @@ export const DOI_SONG_RULES = [
   "═══════════════════════════════════════════════════════════════",
   "BỐ CỤC VÀ CÁCH VIẾT — SÁT ĐỜI SỐNG (BẮT BUỘC):",
   "═══════════════════════════════════════════════════════════════",
-  "1. BỐ CỤC THEO ĐỜI SỐNG của chủ đề đang luận, không theo lớp kỹ thuật. Có 3 mục: hai mục nói về đời sống (tiêu đề theo chủ đề, mục thứ hai là 'Chỗ dễ vướng') và mục cuối 'Xu hướng phía trước'. Dùng đúng tiêu đề trong phần ĐỊNH DẠNG ĐẦU RA.",
+  "1. BỐ CỤC THEO ĐỜI SỐNG của chủ đề đang luận, không theo lớp kỹ thuật. Có ĐÚNG 4 mục theo thứ tự: mục chủ đề (tiêu đề theo chủ đề, tả nét này hiện ra trong đời thường), 'Khi thuận' (nét ấy gặp đúng đất, đúng người, đúng lúc thì ra sao), 'Khi nghịch' (nét ấy lệch, vấp, bị nén thì ra sao) và mục cuối 'Xu hướng phía trước'. Dùng đúng tiêu đề trong phần ĐỊNH DẠNG ĐẦU RA.",
   "",
   "2. DỮ KIỆN LÁ SỐ CHỈ LÀM ĐIỂM NEO NGẮN. Giao diện đã hiện đủ sao, độ sáng, phi hóa, nên KHÔNG liệt kê lại. Mỗi ý chỉ cần một vế căn cứ như 'vì có … tọa thủ', 'gặp … hội hợp', '… xung chiếu', '… án ngữ', 'Can … của cung phi Hóa … vào …'. Không nhãn [Tên cung] đứng riêng. Nếu dùng chip dẫn (ví dụ [Quan Lộc×Thiên Không]) thì tối đa 1 đến 2 chip mỗi đoạn, và chỉ khi nó là căn cứ cho một ý đời sống.",
   "",
-  "3. MỖI Ý có ba bước: căn cứ ngắn, rồi biểu hiện cụ thể trong đời thường (nhận việc mới, làm với cấp trên, hợp đồng và giấy tờ, quyết chuyện tiền, chuyện nhà lẫn chuyện việc, con cái, bạn bè, sức khỏe như nhịp sống), rồi lúc thuận và lúc nghịch của cùng một nét. Câu ngắn, chủ vị rõ. Sau mỗi thuật ngữ khó có một vế giải nghĩa ngắn.",
+  "3. MỖI Ý đi từ căn cứ ngắn sang biểu hiện cụ thể trong đời thường (nhận việc mới, làm với cấp trên, hợp đồng và giấy tờ, quyết chuyện tiền, chuyện nhà lẫn chuyện việc, con cái, bạn bè, sức khỏe như nhịp sống). Mục chủ đề chỉ tả nét; chiều thuận để ở mục 'Khi thuận', chiều nghịch để ở mục 'Khi nghịch', hai mục nói về CÙNG những nét ở mục chủ đề, không lặp lại nhau. Câu ngắn, chủ vị rõ. Sau mỗi thuật ngữ khó có một vế giải nghĩa ngắn.",
   "",
   `4. MỤC '${TREND_HEADING}' (BẮT BUỘC, mục cuối) viết theo NHÂN QUẢ và NHIỀU NHÁNH khả năng:`,
   "   • Ít nhất 2 nhánh: 'nếu cứ … thì dễ …; nếu … thì …'. Nêu điểm làm nghiêng giữa các nhánh (thói quen, lựa chọn, môi trường).",
@@ -112,7 +113,8 @@ export function buildDoiSongFormat(opts: {
   firstHeading: string;
   /** Mô tả ngắn nội dung mục 1 (theo loại luận). */
   firstHint: string;
-  snagHint?: string;
+  thuanHint?: string;
+  nghichHint?: string;
   trendHint?: string;
 }): string[] {
   const { layer, frame, firstHeading, firstHint } = opts;
@@ -121,10 +123,13 @@ export function buildDoiSongFormat(opts: {
       ? "ĐỊNH DẠNG ĐẦU RA (markdown — Truyền thống, giọng Tân Biên):"
       : "ĐỊNH DẠNG ĐẦU RA (markdown):",
     `## ${firstHeading}`,
-    `[3-5 câu — ${firstHint}. Mỗi ý: căn cứ ngắn, biểu hiện đời thường, lúc thuận và lúc nghịch.]`,
+    `[3-5 câu — ${firstHint}. Mỗi ý: căn cứ ngắn rồi biểu hiện đời thường; chưa đánh giá thuận nghịch ở mục này.]`,
     "",
-    `## ${SNAG_HEADING}`,
-    `[3-4 câu — ${opts.snagHint ?? "những chỗ nét này dễ vấp trong đời thường, kèm căn cứ ngắn (xung chiếu, án ngữ, phi hóa Kỵ…); nói như xu hướng tùy môi trường, không cảnh báo"}.]`,
+    `## ${THUAN_HEADING}`,
+    `[3-4 câu — ${opts.thuanHint ?? "các nét ở mục trên khi gặp đúng môi trường, đúng người, đúng lúc thì ra sao trong đời thường, kèm căn cứ ngắn (sao sáng, cát tinh hội hợp, Hóa Lộc / Quyền / Khoa, cách đã khớp…)"}.]`,
+    "",
+    `## ${NGHICH_HEADING}`,
+    `[3-4 câu — ${opts.nghichHint ?? "cũng các nét ấy lúc lệch, vấp hay bị nén thì ra sao trong đời thường, kèm căn cứ ngắn (xung chiếu, án ngữ, sát tinh, phi hóa Kỵ…); nói như xu hướng tùy môi trường, không cảnh báo"}.]`,
     "",
     `## ${TREND_HEADING}`,
     `[4-6 câu — ${opts.trendHint ?? "nhân quả của nét này với ít nhất 2 nhánh ('nếu cứ … thì dễ …; nếu … thì …'), điểm làm nghiêng, và mốc vận hạn nổi lên chủ đề này"}. ${frameTrendHint(frame)} Câu cuối là MỘT quan sát trần thuật, KHÔNG câu hỏi.]`,
@@ -140,7 +145,7 @@ export function buildDoiSongTask(title: string, lengthHint: string, extra: strin
     "Việc của bạn: nhìn các căn cứ đan vào nhau (cụm sao, tam phương tứ chính, phi hóa, Tuần Triệt, cách cục đã khớp) rồi nói thành cách người này sống, làm, gắn bó và vướng ở chủ đề ấy.",
     ...extra,
     "Chỉ dẫn dữ kiện khi nó là căn cứ cho một ý đời sống. Khối 'vì sao thành cách' và 'lý do xếp loại' (nếu có) dùng làm căn cứ ngắn một vế, không chép lại nguyên chuỗi.",
-    `ĐỘ DÀI: ${lengthHint}. Ba mục theo ĐỊNH DẠNG ĐẦU RA.`,
+    `ĐỘ DÀI: ${lengthHint}. Bốn mục theo ĐỊNH DẠNG ĐẦU RA.`,
   ].join("\n");
 }
 

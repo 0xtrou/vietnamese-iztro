@@ -5,7 +5,7 @@
 import type { BranchConstraints } from "@/lib/cach-cuc-engine";
 
 export type CachTier = "kinh_dien" | "phu";
-export type CachTypeKey = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach";
+export type CachTypeKey = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "cach";
 
 export interface CachCucMatch {
   name: string;

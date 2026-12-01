@@ -87,6 +87,11 @@ export const SUPERSEDES: Supersede[] = [
   // Tật Ách: dạng vô chính diệu cụ thể hơn dạng thường.
   { keep: r("Tat Ach VCD Tuan Triet An Ngu"), drop: [r("Tat Ach Tuan Triet An Ngu"), s("tuan-triet-o-tat")], why: "Tật Ách vô chính diệu có Tuần/Triệt là dạng cụ thể của Tuần/Triệt án ngữ Tật Ách" },
   // Tử Vi + Thất Sát Hỏa Linh ≈ Tử Sát đồng cung giữ nguyên (khác nội dung) — không gộp.
+  // Cách gốc → biến thể mà quy tắc chung theo bộ sao không nhận ra (mỗi cách chỉ hiện một lần theo trạng thái cuối, chốt 2026-12-01).
+  { keep: r("Cu Mon Ham Hoa Loc"), drop: [r("Thien Dong Ham + Hoa Loc"), r("Dong Cu Dong Cung")], why: "Đồng Cự đồng cung gặp Hóa Lộc là một cách gốc (Đồng Cự) chuyển thành phản vi kỳ cách, không tách hai thẻ Cự, Đồng" },
+  { keep: r("Thien Dong Ham + Hoa Loc"), drop: [r("Dong Cu Dong Cung")], why: "Đồng Cự đồng cung gặp Hóa Lộc chuyển thành phản vi kỳ cách" },
+  { keep: s("tuan-triet-ham-sang"), drop: [r("Tuan An Ngu Menh"), r("Triet An Ngu Menh")], why: "Tuần/Triệt án ngữ Mệnh có chính tinh hãm: cách gốc chuyển thành phản vi kỳ cách" },
+  { keep: s("tuan-triet-mieu-che"), drop: [r("Tuan An Ngu Menh"), r("Triet An Ngu Menh")], why: "Tuần/Triệt án ngữ Mệnh có chính tinh sáng: cách gốc chuyển thành phá cách" },
 ];
 
 const tierRank = (t: CachTier) => (t === "kinh_dien" ? 1 : 0);
@@ -210,6 +215,21 @@ export function resolveDuplicates(items: DedupItem[]): DedupResult {
     }
   }
 
+  // 4. Cách gốc → biến thể (chủ dự án chốt 2026-12-01: mỗi cách chỉ hiện một lần theo trạng thái cuối).
+  //    Cách mô tả (cach) gộp vào cách đã có chiều (đắc / phản vi / phá / đắc cách bị phá) khi bộ sao bắt buộc của cách gốc
+  //    nằm trọn trong bộ sao bắt buộc của biến thể, cùng phạm vi. Phá cách cùng bộ sao gộp vào "đắc cách bị phá" (một thẻ).
+  const withStars = items.filter((it) => it.must && it.must.length > 0);
+  const absorbs = (a: DedupItem, b: DedupItem) =>
+    (b.cachType === "cach" && a.cachType !== "cach") || (b.cachType === "pha_cach" && a.cachType === "dac_cach_bi_pha");
+  for (const a of withStars) {
+    for (const b of withStars) {
+      if (a === b || edge.has(keyOf(b)) || !absorbs(a, b)) continue;
+      const A = new Set(a.must);
+      if (!b.must!.every((x) => A.has(x)) || !posImplies(a, b)) continue;
+      link(b, a);
+    }
+  }
+
   // resolve chuỗi (chống vòng): lần theo cạnh tới cách không bị thay.
   const replacedBy = new Map<string, string>();
   for (const [drop] of edge) {
@@ -251,6 +271,7 @@ export interface RuleHitLike {
 export interface SpecialLike {
   id: string;
   name: string;
+  stars?: string[];
   tier?: CachTier;
   cachType?: CachTypeKey;
   evidence: string;
@@ -271,7 +292,10 @@ export function dedupPalace<R extends RuleHitLike, S extends SpecialLike>(rules:
       kind: "rule", id: c.name, name: c.vi_label || c.name, tier: c.tier, cachType: c.cach_type, category: c.category,
       stars: ruleContent(c), must: ruleMust(c), pos: c.position_type, bright: ruleBrightness(c), specificity: ruleSpecificity(c),
     })),
-    ...specialsKept.map((sp): DedupItem => ({ kind: "special", id: sp.id, name: sp.name, tier: sp.tier ?? "kinh_dien", cachType: sp.cachType ?? "cach" })),
+    ...specialsKept.map((sp): DedupItem => ({
+      kind: "special", id: sp.id, name: sp.name, tier: sp.tier ?? "kinh_dien", cachType: sp.cachType ?? "cach",
+      ...(sp.stars?.length ? { must: canonicalStars(sp.stars), stars: canonicalStars(sp.stars), pos: "toa_thu" } : {}),
+    })),
   ];
   const { replacedBy, absorbed, mergeEvidence } = resolveDuplicates(items);
   if (replacedBy.size === 0) return { rules, specials: specialsKept };
@@ -279,6 +303,9 @@ export function dedupPalace<R extends RuleHitLike, S extends SpecialLike>(rules:
   const uniq = (xs: string[]) => [...new Set(xs)];
   const evidenceOfRule = new Map(rules.map((c) => [`r:${c.name}`, c.evidence]));
   const evidenceOfSpecial = new Map(specialsKept.map((sp) => [`s:${sp.id}`, sp.evidenceLines?.length ? sp.evidenceLines : sp.evidence ? [sp.evidence] : []]));
+  // Cách giữ lại nhận tier cao nhất của các cách nó gộp (cách gốc kinh điển gộp vào biến thể vẫn hiện trên lá số).
+  const promote = (keep: string, tier: CachTier): CachTier =>
+    tier === "kinh_dien" || (absorbed.get(keep) ?? []).some((x) => x.tier === "kinh_dien") ? "kinh_dien" : tier;
   const mergedInfo = (keep: string) => {
     const list = absorbed.get(keep) ?? [];
     const names = uniq(list.map((x) => x.name));
@@ -292,7 +319,7 @@ export function dedupPalace<R extends RuleHitLike, S extends SpecialLike>(rules:
       const { names, extra } = mergedInfo(`r:${c.name}`);
       if (!names.length) return c;
       const own = new Set(c.evidence);
-      return { ...c, merged: uniq([...(c.merged ?? []), ...names]), evidence: [...c.evidence, ...extra.filter((l) => !own.has(l))] } as R;
+      return { ...c, tier: promote(`r:${c.name}`, c.tier), merged: uniq([...(c.merged ?? []), ...names]), evidence: [...c.evidence, ...extra.filter((l) => !own.has(l))] } as R;
     });
   const outSpecials = specialsKept
     .filter((sp) => !replacedBy.has(`s:${sp.id}`))
@@ -301,7 +328,7 @@ export function dedupPalace<R extends RuleHitLike, S extends SpecialLike>(rules:
       if (!names.length) return sp;
       const lines = sp.evidenceLines?.length ? sp.evidenceLines : sp.evidence ? [sp.evidence] : [];
       const own = new Set(lines);
-      return { ...sp, merged: uniq([...(sp.merged ?? []), ...names]), evidenceLines: [...lines, ...extra.filter((l) => !own.has(l))] } as S;
+      return { ...sp, tier: promote(`s:${sp.id}`, sp.tier ?? "kinh_dien"), merged: uniq([...(sp.merged ?? []), ...names]), evidenceLines: [...lines, ...extra.filter((l) => !own.has(l))] } as S;
     });
   return { rules: outRules, specials: outSpecials };
 }

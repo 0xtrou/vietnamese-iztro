@@ -47,6 +47,7 @@ import {
 } from "@/lib/interpretation/than-pack";
 import type { CachCucHit, CachCucMatch } from "./cach-cuc-matcher";
 import { dedupPalace } from "@/lib/cach-cuc-dedup";
+import { applyDacCachBiPha } from "@/lib/cach-cuc-post";
 import { buildTamKhongBlock } from "@/lib/interpretation/tam-khong";
 import { detectSpecialPatterns } from "@/lib/interpretation/special-patterns";
 import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
@@ -82,6 +83,7 @@ const CACH_TYPE_LABELS: Record<string, string> = {
   ky_cach: "kỳ cách",
   phan_vi_ky_cach: "phản vi kỳ cách",
   pha_cach: "phá cách",
+  dac_cach_bi_pha: "đắc cách bị phá",
   cach: "cách mô tả",
 };
 
@@ -137,39 +139,48 @@ function buildCachCucBlock(
   return lines.join("\n");
 }
 
-/**
- * Đếm combo Đắc cách / Phản vi kỳ cách cho prompt, cùng cách đếm với giao diện (src/components/cach-cuc/combo.ts):
- * chỉ cách kinh điển — luật kho tier kinh_dien và mẫu detector (không tier hoặc kinh_dien). Cách phối hợp phụ không đếm.
- */
-/** Mẫu detector tại cung `branch` sau khi gộp trùng với các luật đã khớp tại cung đó (cùng cách-cuc-dedup với UI). */
+/** Mẫu detector tại cung `branch` sau cùng hậu xử lý với UI: đắc cách gặp Tuần/Triệt → đắc cách bị phá, rồi gộp trùng / cách gốc vào biến thể. */
 function specialsAt(astrolabe: Astrolabe, branch: string, matches: CachCucMatch[]) {
-  const here = matches.filter((m) => !(m as Partial<CachCucHit>).branch || (m as Partial<CachCucHit>).branch === branch) as unknown as Parameters<typeof dedupPalace>[0];
-  return dedupPalace(here.map((m) => ({ ...m, evidence: m.evidence ?? [] })), detectSpecialPatterns(astrolabe, branch)).specials;
+  const here = matches.filter((m) => !(m as Partial<CachCucHit>).branch || (m as Partial<CachCucHit>).branch === branch) as unknown as CachCucHit[];
+  const t = applyDacCachBiPha(astrolabe, branch, here.map((m) => ({ ...m, evidence: m.evidence ?? [] })), detectSpecialPatterns(astrolabe, branch));
+  return dedupPalace(t.rules, t.specials).specials;
 }
 
-function comboCounts(astrolabe: Astrolabe, branches: string[], matches: CachCucMatch[]): { dac: number; phanvi: number } {
-  let dac = 0;
-  let phanvi = 0;
+type ComboCounts = { dac: number; phanvi: number; pha: number; dacpha: number; cach: number };
+
+/**
+ * Đếm số cách theo 5 loại cho prompt, cùng cách đếm với badge trên giao diện (src/components/cach-cuc/combo.ts):
+ * mọi tier, mỗi cách một trạng thái cuối (Đắc cách / Phản vi kỳ cách / Phá cách / Đắc cách bị phá / Cách).
+ */
+function comboCounts(astrolabe: Astrolabe, branches: string[], matches: CachCucMatch[]): ComboCounts {
+  const c: ComboCounts = { dac: 0, phanvi: 0, pha: 0, dacpha: 0, cach: 0 };
   const add = (t: string | null | undefined) => {
-    if (t === "ky_cach") dac++;
-    else if (t === "phan_vi_ky_cach") phanvi++;
+    if (t === "ky_cach") c.dac++;
+    else if (t === "phan_vi_ky_cach") c.phanvi++;
+    else if (t === "pha_cach") c.pha++;
+    else if (t === "dac_cach_bi_pha") c.dacpha++;
+    else c.cach++;
   };
-  for (const m of matches) if (m.tier === "kinh_dien") add(m.cach_type);
-  for (const b of branches) for (const sp of specialsAt(astrolabe, b, matches)) if (!sp.tier || sp.tier === "kinh_dien") add(sp.cachType);
-  return { dac, phanvi };
+  const inScope = new Set(branches);
+  for (const m of matches) {
+    const b = (m as Partial<CachCucHit>).branch;
+    if (!b || inScope.has(b)) add(m.cach_type);
+  }
+  for (const b of branches) for (const sp of specialsAt(astrolabe, b, matches)) add(sp.cachType);
+  return c;
 }
 
 /**
- * Dòng tổng combo ở khối cách cục: "Tại cung này: Đắc cách ×N · Phản vi kỳ cách ×M". Khi N hoặc M từ 2 trở lên, hướng dẫn nêu combo.
+ * Dòng tổng số cách ở khối cách cục: "Tại cung này: Đắc cách ×N · Phản vi kỳ cách ×M · Phá cách ×P · Đắc cách bị phá ×Q · Cách ×R".
  * `label` là cụm mở đầu ("Tại cung này", "Tại các cung của khía cạnh", "Toàn lá số").
  */
 function buildComboLine(astrolabe: Astrolabe, branches: string[], matches: CachCucMatch[], label: string): string[] {
-  const { dac, phanvi } = comboCounts(astrolabe, branches, matches);
-  const out = [`${label}: Đắc cách ×${dac} · Phản vi kỳ cách ×${phanvi}`];
+  const { dac, phanvi, pha, dacpha, cach } = comboCounts(astrolabe, branches, matches);
+  const out = [`${label}: Đắc cách ×${dac} · Phản vi kỳ cách ×${phanvi} · Phá cách ×${pha} · Đắc cách bị phá ×${dacpha} · Cách ×${cach}`];
   out.push(
     dac >= 2 || phanvi >= 2
-      ? "Có nhóm từ ×2 trở lên (combo): nói ngắn rằng nhiều cách cùng chiều chồng lên nhau, nêu 1 đến 2 cách làm căn cứ rồi chuyển sang ý đời sống; không đọc lại cả danh sách. Con số này đã đếm sẵn (chỉ cách kinh điển), dùng nguyên, không tự đếm lại; 'Đắc cách' là loại kỳ cách trong danh sách."
-      : "Mỗi nhóm dưới ×2: không cần nêu con số, chỉ nhắc cách theo tên khi cần.",
+      ? "Có nhóm Đắc cách hoặc Phản vi kỳ cách từ ×2 trở lên (combo): nói ngắn rằng nhiều cách cùng chiều chồng lên nhau, nêu 1 đến 2 cách làm căn cứ rồi chuyển sang ý đời sống; không đọc lại cả danh sách. Con số đã đếm sẵn (mỗi cách một lần theo trạng thái cuối), dùng nguyên, không tự đếm lại; 'Đắc cách' là loại kỳ cách trong danh sách; 'Đắc cách bị phá' là đắc cách gặp Tuần/Triệt án ngữ, đọc như nền đẹp mà phần tốt ra không trọn."
+      : "Không có nhóm Đắc cách / Phản vi kỳ cách từ ×2: không cần nêu con số, chỉ nhắc cách theo tên khi cần.",
   );
   out.push("");
   return out;
@@ -234,7 +245,7 @@ const LANGUAGE_RULE = [
   "   • natal → Bản Mệnh / năm sinh",
   "   Quy tắc tự kiểm: trước khi xuống dòng, đọc lại câu vừa viết. Nếu thấy 1 từ tiếng Anh nào (kể cả trong ngoặc đơn) → viết lại bằng tiếng Việt.",
   "3. Thuật ngữ Tử Vi GIỮ NGUYÊN: Mệnh, Phúc Đức, Phụ Mẫu, Thiên Di, Tật Ách, Tử Nữ, Tài Bạch, Quan Lộc, Phu Thê, Huynh Đệ, Nô Bộc, Điền Trạch, Tử Vi, Thiên Phủ, Liêm Trinh, Vũ Khúc, Thái Dương, Thái Âm, Tham Lang, Cự Môn, Thiên Tướng, Thiên Lương, Thất Sát, Phá Quân, Thiên Cơ, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Hỏa Tinh, Linh Tinh, Đà La, Kình Dương, Lộc Tồn, Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ, Triệt, Tuần, miếu, vượng, đắc, bình, hãm, tam phương tứ chính, nhị hợp, lục xung, lục hại, cách cục, v.v.",
-  "4. Tiêu đề PHẢI tiếng Việt (vd: '## Cách làm nghề', '## Chỗ dễ vướng', '## Xu hướng phía trước').",
+  "4. Tiêu đề PHẢI tiếng Việt (vd: '## Cách làm nghề', '## Khi thuận', '## Khi nghịch', '## Xu hướng phía trước').",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 
@@ -603,7 +614,7 @@ export function buildPalaceSynthesisUserPrompt(
   lines.push(ANTI_FABRICATION);
   lines.push("");
   lines.push("---");
-  lines.push("Hãy luận giải theo ĐỊNH DẠNG ĐẦU RA đã quy định (ba mục, kết bằng Xu hướng phía trước).");
+  lines.push("Hãy luận giải theo ĐỊNH DẠNG ĐẦU RA đã quy định (bốn mục: chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước).");
 
   return lines.join("\n");
 }
@@ -837,7 +848,7 @@ export function buildOverviewSynthesisUserPrompt(
   lines.push(ANTI_FABRICATION);
   lines.push("");
   lines.push("---");
-  lines.push("Hãy luận giải khía cạnh theo ĐỊNH DẠNG ĐẦU RA đã quy định (ba mục, kết bằng Xu hướng phía trước).");
+  lines.push("Hãy luận giải khía cạnh theo ĐỊNH DẠNG ĐẦU RA đã quy định (bốn mục: chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước).");
 
   return lines.join("\n");
 }
@@ -878,7 +889,8 @@ export function buildChartFrameSynthesisSystemPrompt(
       frame,
       firstHeading: CHART_FRAME_HEADING,
       firstHint: "nền của bản mệnh nói thành cách đứng, cách làm, nhịp sống; Mệnh nạp âm, Cục, Thân vị làm căn cứ một vế",
-      snagHint: "chỗ nền này dễ vướng trong đời thường (Cục khắc Mệnh, Thân và Mệnh tách vùng…), nói như xu hướng tùy môi trường",
+      thuanHint: "nền này khi gặp đúng môi trường thì ra sao (Mệnh Cục tương sinh, Thân đồng vùng với Mệnh, chính tinh sáng…)",
+      nghichHint: "nền này lúc lệch thì vấp ở đâu trong đời thường (Cục khắc Mệnh, Thân và Mệnh tách vùng…), nói như xu hướng tùy môi trường",
     }),
   );
   return lines.join("\n");
@@ -947,7 +959,7 @@ export function buildChartFrameSynthesisUserPrompt(
   lines.push(ANTI_FABRICATION);
   lines.push("");
   lines.push("---");
-  lines.push("Hãy luận giải khung lá số theo ĐỊNH DẠNG ĐẦU RA đã quy định (ba mục, kết bằng Xu hướng phía trước).");
+  lines.push("Hãy luận giải khung lá số theo ĐỊNH DẠNG ĐẦU RA đã quy định (bốn mục: chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước).");
   return lines.join("\n");
 }
 
@@ -1008,7 +1020,8 @@ export function buildPeriodSynthesisSystemPrompt(
       frame,
       firstHeading: `Chủ đề nổi lên trong ${PERIOD_KIND_LABEL[kind]}`,
       firstHint: "Mệnh giai đoạn dời về cung nào và vùng đời sống nào nổi lên; Hóa phi tinh làm căn cứ một vế",
-      snagHint: "chỗ dễ vướng của giai đoạn (Hóa Kỵ đáp ở đâu, cung nào bị nén), nói như xu hướng",
+      thuanHint: "giai đoạn này thuận ở đâu (Hóa Lộc / Quyền / Khoa của giai đoạn đáp vào cung nào, vùng nào được nâng)",
+      nghichHint: "giai đoạn này nghịch ở đâu (Hóa Kỵ đáp ở đâu, cung nào bị nén), nói như xu hướng",
       trendHint: "nhân quả của giai đoạn với ít nhất 2 nhánh, điểm làm nghiêng, và mốc Đại hạn kế tiếp trong khối VẬN HẠN",
     }),
   );
@@ -1097,6 +1110,6 @@ export function buildPeriodSynthesisUserPrompt(
   lines.push(ANTI_FABRICATION);
   lines.push("");
   lines.push("---");
-  lines.push(`Hãy luận giải ${PERIOD_KIND_LABEL[pack.kind].toLowerCase()} theo ĐỊNH DẠNG ĐẦU RA đã quy định (ba mục, kết bằng Xu hướng phía trước).`);
+  lines.push(`Hãy luận giải ${PERIOD_KIND_LABEL[pack.kind].toLowerCase()} theo ĐỊNH DẠNG ĐẦU RA đã quy định (bốn mục: chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước).`);
   return lines.join("\n");
 }
