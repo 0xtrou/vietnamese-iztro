@@ -97,7 +97,7 @@ describe("seed + schema + index", () => {
   });
 
   it("PROMPT_VERSION đã bump p6.7", () => {
-    expect(PROMPT_VERSION).toBe("p7.22-tieu-de-co");
+    expect(PROMPT_VERSION).toBe("p7.23-loi-tu-vi");
   });
 });
 
@@ -212,7 +212,7 @@ describe("prompt 3 domain mới", () => {
 
   it("body khi Thân cư Mệnh: nói rõ đồng quy", () => {
     const { text } = user(MENH_INPUT, "body");
-    expect(text).toContain("Thân cư Mệnh — bản thể và hành trình đồng quy");
+    expect(text).toContain("Thân cư Mệnh — Mệnh Thân đồng cung, tiền vận và hậu vận cùng một gốc");
     expect(text).toContain("TESS-Mệnh");
   });
 

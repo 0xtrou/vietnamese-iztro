@@ -59,7 +59,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Ham muốn mạnh, kiểm soát chặt",
-        body: "Bên trong là khao khát mạnh và một bộ nguyên tắc rất rạch ròi, phần của Liêm Trinh. Song bản năng Thiên Phủ lại muốn giấu kín, giữ chặt. Hai lực này kéo nhau: một bên muốn bùng lên, một bên muốn nén xuống. Khi giữ được nhịp, đó là sự điềm tĩnh có lửa. Khi nén quá lâu, phản ứng có thể bật ra đột ngột, làm chính người trong cuộc cũng bất ngờ.",
+        body: "Bên trong là khao khát mạnh và một bộ nguyên tắc rất rạch ròi, phần của Liêm Trinh. Song bản năng Thiên Phủ lại muốn giấu kín, giữ chặt. Hai lực này kéo nhau: một bên muốn bùng lên, một bên muốn nén xuống. Khi giữ được cân bằng, đó là sự điềm tĩnh có lửa. Khi nén quá lâu, phản ứng có thể bật ra đột ngột, làm chính người trong cuộc cũng bất ngờ.",
       },
       tamlinh: {
         title: "Giữ nguyên tắc mà không tự giam mình",
@@ -234,7 +234,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Kiêu hãnh ngầm và nỗi cô đơn của người có gu riêng",
-        body: "Bên trong có một sự kiêu hãnh không ồn ào. Người này không cần ai công nhận mới biết mình khác. Khi nghịch, người này cô đơn, không phải vì thiếu người quanh mình, mà vì khó gặp người cùng nhịp cảm. Từ chỗ thấy mình khác đến chỗ thấy mình hơn người chỉ cách nhau một bước ngắn.",
+        body: "Bên trong có một sự kiêu hãnh không ồn ào. Người này không cần ai công nhận mới biết mình khác. Khi nghịch, người này cô đơn, không phải vì thiếu người quanh mình, mà vì khó gặp người đồng cảm. Từ chỗ thấy mình khác đến chỗ thấy mình hơn người chỉ cách nhau một bước ngắn.",
       },
       tamlinh: {
         title: "Dấu ấn của sự tu dưỡng",
@@ -380,11 +380,11 @@ const CLUSTERS: ClusterDef[] = [
     layers: {
       truyenthong: {
         title: "Triệt: phanh gấp",
-        body: "Triệt là sao chặn, án ngữ hai cung kề. Cung có Triệt thì việc của cung ấy như bị cắt đi một đoạn: chậm thành, hoặc rẽ ngoặt bất ngờ. Tân Biên (Thái Thứ Lang) viết Triệt chỉ có ảnh hưởng mạnh từ lúc sinh đến khoảng 30 tuổi, sau đó kém dần. Sách cũng luận Triệt đảo chiều theo độ sáng của sao: sao sáng gặp Triệt thì bị che bớt, sao mờ (hãm) gặp Triệt lại thành sáng. Vì vậy không nên đọc Triệt là hỏng. Đó là một nhịp dừng để đổi hướng hoặc nhìn lại.",
+        body: "Triệt là sao chặn, án ngữ hai cung kề. Cung có Triệt thì việc của cung ấy như bị cắt đi một đoạn: chậm thành, hoặc rẽ ngoặt bất ngờ. Tân Biên (Thái Thứ Lang) viết Triệt chỉ có ảnh hưởng mạnh từ lúc sinh đến khoảng 30 tuổi, sau đó kém dần. Sách cũng luận Triệt đảo chiều theo độ sáng của sao: sao sáng gặp Triệt thì bị che bớt, sao mờ (hãm) gặp Triệt lại thành sáng. Vì vậy không nên đọc Triệt là hỏng. Đó là một lần dừng để đổi hướng hoặc nhìn lại.",
       },
       tamly: {
         title: "Cơ chế phanh khẩn cấp",
-        body: "Khi cảm xúc hay suy nghĩ về mảng này lên đến đỉnh, có một cơ chế bên trong cắt ngang. Người có cung này tách ra được khỏi cơn cuốn và lùi lại để nhìn. Khi thuận, họ không dễ rơi vào vòng xoáy. Khi nghịch, phanh có khi bật quá sớm, cắt luôn cả những điều đang cần đi tiếp.",
+        body: "Khi cảm xúc hay suy nghĩ về mảng này lên đến đỉnh, có gì đó bên trong cắt ngang. Người có cung này tách ra được khỏi cơn cuốn và lùi lại để nhìn. Khi thuận, họ không dễ rơi vào vòng xoáy. Khi nghịch, phanh có khi bật quá sớm, cắt luôn cả những điều đang cần đi tiếp.",
       },
       tamlinh: {
         title: "Lùi lại để nhìn",
