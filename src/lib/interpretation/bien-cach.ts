@@ -23,7 +23,7 @@ import type { Layer, NarrativeBlock } from "./types";
 import { yearStemOf } from "../viet-than-chu";
 
 export type CachTier = "kinh_dien" | "phu";
-export type CachType = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach";
+export type CachType = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "cach";
 
 export interface BienCachMatch {
   id: string;
@@ -40,6 +40,8 @@ export interface BienCachMatch {
   /** Nguồn từng luật (Tân Biên mục nào / sách Việt). */
   source: string;
   layers: Partial<Record<Layer, NarrativeBlock>>;
+  /** Chính tinh tọa thủ mà cách nói tới (để gộp cách gốc cùng bộ sao vào cách này — cach-cuc-dedup.ts). */
+  stars?: string[];
 }
 
 const CHINH_TINH = new Set([
@@ -130,6 +132,7 @@ function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
     out.push({
       id: "tuan-triet-ham-sang",
       name: "Chính tinh hãm địa gặp Tuần Triệt án ngữ",
+      stars: ham.map((m) => m.name),
       tier: "kinh_dien",
       cachType: "phan_vi_ky_cach",
       scope: "palace",
@@ -170,6 +173,7 @@ function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
     out.push({
       id: "tuan-triet-mieu-che",
       name: "Chính tinh sáng gặp Tuần Triệt án ngữ",
+      stars: che.map((m) => m.name),
       tier: "kinh_dien",
       cachType: "pha_cach",
       scope: "palace",

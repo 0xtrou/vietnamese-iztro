@@ -173,7 +173,7 @@ LLM luận giải được nói **xu hướng phía trước** — nhưng theo n
 - Mức độ: "dễ", "có xu hướng", "có khả năng cao". Cấm "sẽ", "chắc chắn", "tất", "nhất định", "số đã vậy".
 - Mốc: Đại hạn đến cung nào, tuổi bao nhiêu; Lưu niên, Tiểu hạn khi luận vận hạn. Nói chủ đề nào nổi lên, không nói sự kiện.
 - Vẫn cấm: sự kiện chắc theo năm, tuổi thọ, chết, bệnh nặng, định mệnh.
-- Bố cục luận giải theo đời sống: mục 1 theo chủ đề cung (Quan Lộc: "Cách làm nghề"), mục 2 "Chỗ dễ vướng", mục 3 "Xu hướng phía trước". Dữ kiện lá số chỉ làm điểm neo một vế, không liệt kê lại.
+- Bố cục luận giải theo đời sống: mục 1 theo chủ đề cung (Quan Lộc: "Cách làm nghề"), mục 2 "Khi thuận", mục 3 "Khi nghịch", mục 4 "Xu hướng phía trước". Dữ kiện lá số chỉ làm điểm neo một vế, không liệt kê lại.
 - Giọng Tân Biên: "an tại", "tọa thủ", "hội hợp", "xung chiếu", "án ngữ", "chủ về"; tên cách Hán-Việt nguyên văn; "phú rằng" chỉ khi có thật trong dữ liệu.
 
 #### 2.1.6c Không dùng ẩn dụ thơ thay cho ý (2026-12-01)

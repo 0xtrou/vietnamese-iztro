@@ -12,6 +12,7 @@ const CACH_TYPE_TAG: Record<string, string> = {
   ky_cach: "kỳ cách",
   phan_vi_ky_cach: "phản vi kỳ cách",
   pha_cach: "phá cách",
+  dac_cach_bi_pha: "đắc cách bị phá",
   cach: "",
 };
 /** Hạng + loại của một cách (kinh điển / phụ; kỳ cách, phản vi kỳ cách, phá cách) cho payload LLM. */
@@ -221,17 +222,20 @@ const CANONICAL_SAMPLES = [
   "Lá số mẫu: cung Quan Lộc an tại Sửu, vô chính diệu, đắc Tam Không (Thiên Không tọa thủ, Tuần và Triệt tam hợp chiếu về), Quốc Ấn đồng cung. Tầng Truyền thống, khung Bản chất.",
   "",
   "### Cách làm nghề",
-  "Quan Lộc vô chính diệu tại Sửu, đắc Tam Không: Thiên Không tọa thủ, Tuần và Triệt từ hai cung tam hợp chiếu về. Cổ thư coi cung trống gặp đủ Không là cung trống được lấp đầy. Ứng vào nghề nghiệp, đây là người không yên trong một chức phận vẽ sẵn: nhận việc theo khuôn thì nhanh chán, được giao một mảng còn trống để tự dựng thì làm bền và làm sâu. Thiên Không tọa thủ, Quốc Ấn đồng cung — một bên làm tan cái khuôn cũ, một bên chủ ấn tín, danh phận — nên con đường nghề thường đi theo lối tự lập: có lúc buông hẳn một vị trí đang yên ổn, rồi đứng tên chịu trách nhiệm cho một việc do chính mình gây dựng.",
+  "Quan Lộc vô chính diệu tại Sửu, đắc Tam Không: Thiên Không tọa thủ, Tuần và Triệt từ hai cung tam hợp chiếu về. Cổ thư coi cung trống gặp đủ Không là cung trống được lấp đầy. Ứng vào nghề nghiệp, đây là người không yên trong một chức phận vẽ sẵn. Thiên Không tọa thủ, Quốc Ấn đồng cung — một bên làm tan cái khuôn cũ, một bên chủ ấn tín, danh phận — nên con đường nghề thường đi theo lối tự lập: có lúc buông hẳn một vị trí đang yên ổn, rồi đứng tên chịu trách nhiệm cho một việc do chính mình gây dựng.",
   "",
-  "### Chỗ dễ vướng",
-  "Can Tân của cung phi Hóa Kỵ vào Phụ Mẫu: chỗ nghề dễ vướng nhất là cấp trên, giấy tờ, thủ tục — hợp đồng kéo dài, quy trình đè lên ý tưởng, khó nói không với người trên. Phu Thê xung chiếu có Đồng Cự hãm địa: chuyện nghề và chuyện trong nhà hay chạm nhau.",
+  "### Khi thuận",
+  "Được giao một mảng còn trống để tự dựng thì người này làm bền và làm sâu: Thiên Không làm tan khuôn cũ nên dễ thấy lối mới người khác bỏ qua, Quốc Ấn đồng cung chủ danh phận nên việc tự dựng được ghi nhận dưới tên mình. Những lần đổi hướng lúc ấy thành bước tiến, vì việc làm lại nào cũng mang theo kinh nghiệm của việc trước.",
+  "",
+  "### Khi nghịch",
+  "Nhận việc theo khuôn lâu ngày thì nhanh chán, dễ bỏ ngang trước khi việc thành. Can Tân của cung phi Hóa Kỵ vào Phụ Mẫu: chỗ nghề vướng nhất là cấp trên, giấy tờ, thủ tục — hợp đồng kéo dài, quy trình đè lên ý tưởng, khó nói không với người trên. Phu Thê xung chiếu có Đồng Cự hãm địa: chuyện nghề và chuyện trong nhà hay chạm nhau.",
   "",
   "### Xu hướng phía trước",
   "Theo nhân quả của cách này, có hai nhánh. Nếu cứ nhận vai có sẵn, chọn chỗ yên vì sợ đổi, khí Tam Không dễ thành vòng lặp: chán, bỏ ngang, làm lại mà không tích được gì thành của mình. Nếu chủ động nhận phần việc còn trống, đứng tên dựng hệ thống, giữ quy trình rõ với cấp trên và giấy tờ, Quốc Ấn có đất phát huy và những lần làm lại thành bậc thang. Điểm làm nghiêng là có dám nhận danh phận cho việc tự dựng hay không. Đại hạn 46–55 tuổi đến chính cung Quan Lộc — giai đoạn chủ đề nghề và danh phận riêng nổi lên mạnh nhất; những gì gieo từ trước thường đến lúc này mới thành hình rõ.",
   "",
   "Người có Quan Lộc này khó yên ở một vị trí có sẵn; nghề thường vững lên sau mỗi lần dám bỏ chỗ cũ để tự dựng một việc riêng, nên đổi hướng ở đây hay là bước chuyển chứ không hẳn là thất bại.",
   "",
-  "Để ý: dữ kiện lá số chỉ là vế căn cứ ngắn, không liệt kê lại sao hay từng mũi phi hóa; mỗi ý đi thẳng vào cảnh đời thật; Xu hướng phía trước có hai nhánh, điểm làm nghiêng, mốc vận hạn; không 'sẽ', không phán sự kiện; kết bằng một quan sát. Tầng Tâm lý giữ cấu trúc này nhưng dùng lời đời thường hơn (vẫn neo thuật ngữ Tử Vi trước); tầng Tâm linh dùng nhân quả, nghiệp duyên, phúc đức, tu tâm, câu ngắn, một ý cụ thể.",
+  "Để ý: bốn mục (chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước); dữ kiện lá số chỉ là vế căn cứ ngắn, không liệt kê lại sao hay từng mũi phi hóa; mỗi ý đi thẳng vào cảnh đời thật; Xu hướng phía trước có hai nhánh, điểm làm nghiêng, mốc vận hạn; không 'sẽ', không phán sự kiện; kết bằng một quan sát. Tầng Tâm lý giữ cấu trúc này nhưng dùng lời đời thường hơn (vẫn neo thuật ngữ Tử Vi trước); tầng Tâm linh dùng nhân quả, nghiệp duyên, phúc đức, tu tâm, câu ngắn, một ý cụ thể.",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 
@@ -920,7 +924,7 @@ export function buildStarSystemPrompt(payload: StarLLMPayload): string {
     "ĐIỂM NEO (không phải bảng kiểm): độ sáng, phi hóa, ngũ hành sao với chi cung, tự hóa của cung (nếu có) chỉ dùng như căn cứ MỘT VẾ cho một ý đời sống; KHÔNG mục riêng cho từng thứ, KHÔNG liệt kê lại.",
     "- KHÔNG cụm từ chung chung kiểu 'sao này biểu trưng cho...' — luôn nối sao với một cảnh đời thường cụ thể.",
     "",
-    "CẤU TRÚC ĐẦU RA — ba mục, mỗi mục có `## Tiêu đề`:",
+    "CẤU TRÚC ĐẦU RA — bốn mục (chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước), mỗi mục có `## Tiêu đề`:",
     "",
     ...getStarSections(payload.layer ?? "tamly", payload.frame),
     "",
@@ -992,7 +996,7 @@ export function buildStarUserPrompt(payload: StarLLMPayload): string {
     : "Khung BÀI HỌC NGHIỆP xuyên suốt — gọi tên BÀI HỌC + đường chữa lành.";
   lines.push(
     `Viết báo cáo cho sao **${s.name}** tại cung **${payload.palace.name} (${payload.palace.branch})** trong giai đoạn ${payload.periodLabel}.`,
-    "Theo đúng ba mục trong văn bản chỉ dẫn (kết bằng Xu hướng phía trước, nhân quả, ít nhất 2 nhánh, mốc từ khối VẬN HẠN). Độ sáng, phi hóa, ngũ hành chỉ làm căn cứ một vế.",
+    "Theo đúng bốn mục trong văn bản chỉ dẫn (chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước; nhân quả, ít nhất 2 nhánh, mốc từ khối VẬN HẠN). Độ sáng, phi hóa, ngũ hành chỉ làm căn cứ một vế.",
     "PHẠM VI: chỉ luận sao này tại đây. KHÔNG dệt rộng ra tam phương tứ chính / nhị hợp / lục xung / lục hại / vùng nghĩa cung — đó thuộc luận giải tổng hợp cấp cung (đợt luận giải khác).",
     frameNote,
     "Không phán xét tốt-xấu. KẾT BÀI bằng MỘT QUAN SÁT TRẦN THUẬT — KHÔNG câu hỏi mở. KHÔNG giả định 'nếu có X thì...' về sao/Tứ Hóa không có (xem QUY TẮC VĂN PHONG §4).",

@@ -1,14 +1,14 @@
 import type { PalaceCachCuc } from "./useCachCuc";
 
-export type ComboKind = "dac" | "phanvi" | "pha" | "cach";
+export type ComboKind = "dac" | "phanvi" | "pha" | "dacpha" | "cach";
 
 /** Thứ tự hiện badge. */
-export const COMBO_KINDS: readonly ComboKind[] = ["dac", "phanvi", "pha", "cach"];
+export const COMBO_KINDS: readonly ComboKind[] = ["dac", "phanvi", "pha", "dacpha", "cach"];
 
-export const COMBO_LABEL: Record<ComboKind, string> = { dac: "Đắc cách", phanvi: "Phản vi kỳ cách", pha: "Phá cách", cach: "Cách" };
+export const COMBO_LABEL: Record<ComboKind, string> = { dac: "Đắc cách", phanvi: "Phản vi kỳ cách", pha: "Phá cách", dacpha: "Đắc cách bị phá", cach: "Cách" };
 
 /** Màu chủ đạo từng loại (khớp CachTypeChip). */
-export const COMBO_TONE: Record<ComboKind, string> = { dac: "var(--accent)", phanvi: "var(--teal)", pha: "var(--ink-soft)", cach: "var(--ink-faint)" };
+export const COMBO_TONE: Record<ComboKind, string> = { dac: "var(--accent)", phanvi: "var(--teal)", pha: "var(--ink-soft)", dacpha: "var(--gold)", cach: "var(--ink-faint)" };
 
 export interface ComboItem {
   key: string;
@@ -23,19 +23,20 @@ export interface PalaceCombo {
   dac: ComboItem[];
   phanvi: ComboItem[];
   pha: ComboItem[];
+  dacpha: ComboItem[];
   cach: ComboItem[];
 }
 
-const emptyCombo = (): PalaceCombo => ({ dac: [], phanvi: [], pha: [], cach: [] });
+const emptyCombo = (): PalaceCombo => ({ dac: [], phanvi: [], pha: [], dacpha: [], cach: [] });
 
 const kindOf = (t: string | undefined | null): ComboKind =>
-  t === "ky_cach" ? "dac" : t === "phan_vi_ky_cach" ? "phanvi" : t === "pha_cach" ? "pha" : "cach";
+  t === "ky_cach" ? "dac" : t === "phan_vi_ky_cach" ? "phanvi" : t === "pha_cach" ? "pha" : t === "dac_cach_bi_pha" ? "dacpha" : "cach";
 
 const clip = (s: string): string => (s.length > 220 ? `${s.slice(0, 217).trimEnd()}...` : s);
 
 /**
  * Đếm MỌI cách tại cung (cả kinh điển lẫn phối hợp phụ, gồm mẫu đặc biệt) theo 4 loại
- * Đắc cách / Phản vi kỳ cách / Phá cách / Cách — số trên lá số khớp đúng số ở trang cung.
+ * Đắc cách / Phản vi kỳ cách / Phá cách / Đắc cách bị phá / Cách — mỗi cách một trạng thái cuối, số trên lá số khớp đúng số ở trang cung.
  */
 export function comboOf(row: PalaceCachCuc | undefined): PalaceCombo {
   const out = emptyCombo();
@@ -54,7 +55,7 @@ export function comboOf(row: PalaceCachCuc | undefined): PalaceCombo {
   return out;
 }
 
-export const comboTotal = (c: PalaceCombo): number => c.dac.length + c.phanvi.length + c.pha.length + c.cach.length;
+export const comboTotal = (c: PalaceCombo): number => c.dac.length + c.phanvi.length + c.pha.length + c.dacpha.length + c.cach.length;
 
 export function comboOfChart(byBranch: Map<string, PalaceCachCuc>): PalaceCombo {
   const all = emptyCombo();

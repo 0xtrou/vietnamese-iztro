@@ -266,28 +266,27 @@ describe("payload LLM: dòng tổng combo ở khối cách cục", () => {
   const fake = (tier: "kinh_dien" | "phu", cach_type: CachCucMatch["cach_type"], name: string): CachCucMatch =>
     ({ name, vi_label: name, category: "brightness_mod", required_stars: ["Thái Dương"], position_type: "toa_thu", tier, cach_type, description: "d", light_side: null, shadow_side: null, outcome_summary: null, ly_do_loai: "l" } as unknown as CachCucMatch);
 
-  it("Toàn lá số: Đắc cách ×N · Phản vi kỳ cách ×M, chỉ đếm cách kinh điển (kho + detector), nêu hướng dẫn combo khi từ ×2", () => {
+  it("Toàn lá số: đếm 5 loại, mọi tier (khớp badge), nêu hướng dẫn combo khi Đắc / Phản vi từ ×2", () => {
     const ast = astroOf([1953, 8, 3, 1, "male"]);
     const center = buildChartCenterInfo(ast as never)!;
     const period = { kind: "natal", label: "Bản Mệnh", palaceNamesByBranchIndex: ast.palaces.map((p) => p.name) } as never;
-    let dac = 0, phanvi = 0;
-    for (const p of ast.palaces) for (const sp of detectSpecialPatterns(ast as never, p.earthlyBranch)) {
-      if (sp.tier && sp.tier !== "kinh_dien") continue;
-      if (sp.cachType === "ky_cach") dac++;
-      else if (sp.cachType === "phan_vi_ky_cach") phanvi++;
-    }
+    const RE = /Toàn lá số: Đắc cách ×(\d+) · Phản vi kỳ cách ×(\d+) · Phá cách ×(\d+) · Đắc cách bị phá ×(\d+) · Cách ×(\d+)/;
     const base = buildChartFrameSynthesisUserPrompt(center, ast as never, period, null, []);
-    expect(base).toContain(`Toàn lá số: Đắc cách ×${dac} · Phản vi kỳ cách ×${phanvi}`);
+    const m0 = RE.exec(base)!;
+    expect(m0).toBeTruthy();
+    const [dac, phanvi, pha] = [1, 2, 3].map((k) => Number(m0[k]));
 
-    // thêm 2 đắc cách kinh điển + 3 phản vi kỳ cách (1 kinh điển, 2 phối hợp phụ không đếm) từ kho
+    // thêm 2 đắc cách + 3 phản vi kỳ cách (cả phối hợp phụ cũng đếm) + 1 phá cách từ kho
     const withKho = buildChartFrameSynthesisUserPrompt(center, ast as never, period, null, [
       fake("kinh_dien", "ky_cach", "A"), fake("kinh_dien", "ky_cach", "B"),
       fake("kinh_dien", "phan_vi_ky_cach", "C"), fake("phu", "phan_vi_ky_cach", "D"), fake("phu", "phan_vi_ky_cach", "E"),
+      fake("phu", "pha_cach", "F"),
     ]);
-    expect(withKho).toContain(`Toàn lá số: Đắc cách ×${dac + 2} · Phản vi kỳ cách ×${phanvi + 1}`);
-    expect(withKho).toMatch(/Có nhóm từ ×2 trở lên \(combo\)/);
-
-    // không có gì từ kho và không có nhóm nào từ ×2 thì dùng câu "dưới ×2"
-    if (dac < 2 && phanvi < 2) expect(base).toContain("Mỗi nhóm dưới ×2");
+    const m1 = RE.exec(withKho)!;
+    expect(Number(m1[1])).toBe(dac + 2);
+    expect(Number(m1[2])).toBe(phanvi + 3);
+    expect(Number(m1[3])).toBe(pha + 1);
+    expect(withKho).toMatch(/Có nhóm Đắc cách hoặc Phản vi kỳ cách từ ×2 trở lên \(combo\)/);
+    if (dac < 2 && phanvi < 2) expect(base).toContain("Không có nhóm Đắc cách / Phản vi kỳ cách từ ×2");
   });
 });

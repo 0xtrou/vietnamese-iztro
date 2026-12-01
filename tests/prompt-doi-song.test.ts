@@ -23,7 +23,7 @@ import {
 } from "@/lib/server/synthesis-prompt";
 import { buildSystemPrompt, buildOverviewSystemPrompt, buildStarSystemPrompt } from "@/lib/interpretation/llm-prompt";
 import { findMatchingCachCucForPalace } from "@/lib/server/cach-cuc-matcher";
-import { PALACE_HEADINGS, TREND_HEADING, SNAG_HEADING } from "@/lib/server/doi-song-prompt";
+import { PALACE_HEADINGS, TREND_HEADING, THUAN_HEADING, NGHICH_HEADING } from "@/lib/server/doi-song-prompt";
 import type { Layer, Frame } from "@/lib/interpretation/types";
 
 const LAYERS: Layer[] = ["truyenthong", "tamly", "tamlinh"];
@@ -51,9 +51,12 @@ function allSystemPrompts(): { name: string; text: string }[] {
 }
 
 describe("prompt luận giải theo đời sống", () => {
-  it("mọi system prompt có mục Chỗ dễ vướng + Xu hướng phía trước, cấm 'sẽ', sự kiện, tuổi thọ", () => {
+  it("mọi system prompt có 4 mục: chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước, cấm 'sẽ', sự kiện, tuổi thọ", () => {
     for (const { name, text } of allSystemPrompts()) {
-      expect(text, name).toContain(`## ${SNAG_HEADING}`);
+      expect(text, name).toContain(`## ${THUAN_HEADING}`);
+      expect(text, name).toContain(`## ${NGHICH_HEADING}`);
+      expect(text, name).not.toContain("Chỗ dễ vướng");
+      expect(text.indexOf(`## ${THUAN_HEADING}`), name).toBeLessThan(text.indexOf(`## ${NGHICH_HEADING}`));
       expect(text, name).toContain(`## ${TREND_HEADING}`);
       expect(text, name).toContain("CẤM 'sẽ'");
       expect(text, name).toMatch(/phán sự kiện chắc/);

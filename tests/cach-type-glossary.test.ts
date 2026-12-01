@@ -7,8 +7,8 @@ const TB = "/tmp/claude-0/-home-user-iztro/ebb2de44-225f-54c5-9dff-2be41698d130/
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
 
 describe("cach-type-glossary", () => {
-  it("đủ 4 mục, khớp nhãn chip", () => {
-    expect(CACH_TYPE_KEYS.sort()).toEqual(["cach", "ky_cach", "pha_cach", "phan_vi_ky_cach"]);
+  it("đủ 5 mục, khớp nhãn chip", () => {
+    expect(CACH_TYPE_KEYS.sort()).toEqual(["cach", "dac_cach_bi_pha", "ky_cach", "pha_cach", "phan_vi_ky_cach"]);
     for (const k of CACH_TYPE_KEYS) {
       const e = CACH_TYPE_GLOSSARY[k];
       expect(e.title).toBe(CACH_TYPE_LABEL[k]);

@@ -225,7 +225,7 @@ Gốc: Tân Biên (PDF tuvithuchanh.com), mục 3.5 / 3.8 (Thái Dương, Thái 
 
 ## F. Văn phong luận giải: sát đời sống, xu hướng theo nhân quả, giọng Tân Biên (2026-12-01, chủ dự án chốt)
 
-- **Bố cục theo đời sống**, không theo lớp kỹ thuật. Mỗi luận giải có ba mục: mục 1 theo chủ đề (Quan Lộc "Cách làm nghề", Tài Bạch "Cách kiếm và giữ tiền", Phu Thê "Cách gắn bó"…, bảng đầy đủ ở `src/lib/server/doi-song-prompt.ts`), mục 2 "Chỗ dễ vướng", mục 3 "Xu hướng phía trước". Áp cho luận cung, 7 khía cạnh, khung lá số, vận hạn, và các prompt cũ trong `llm-prompt.ts`.
+- **Bố cục theo đời sống**, không theo lớp kỹ thuật. Mỗi luận giải có bốn mục: mục 1 theo chủ đề (Quan Lộc "Cách làm nghề", Tài Bạch "Cách kiếm và giữ tiền", Phu Thê "Cách gắn bó"…, bảng đầy đủ ở `src/lib/server/doi-song-prompt.ts`), mục 2 "Khi thuận", mục 3 "Khi nghịch", mục 4 "Xu hướng phía trước" (chủ dự án đổi "Chỗ dễ vướng" thành hai mục Khi thuận / Khi nghịch, 2026-12-01). Áp cho luận cung, 7 khía cạnh, khung lá số, vận hạn, và các prompt cũ trong `llm-prompt.ts`.
 - **Dữ kiện chỉ làm điểm neo**: một vế "vì có … tọa thủ / gặp … hội hợp"; không liệt kê lại sao, độ sáng, từng mũi phi hóa; không nhãn [Tên cung]; tối đa 1 đến 2 chip mỗi đoạn. Bỏ bảng kiểm "phải dẫn đủ dữ kiện, phủ ≥ 80%". Khối "vì sao thành cách" và "lý do xếp loại" vẫn nằm trong payload nhưng chỉ làm căn cứ ngắn.
 - **Xu hướng phía trước** theo nhân quả, ít nhất 2 nhánh, nêu điểm làm nghiêng; mức "dễ / có xu hướng / có khả năng cao"; mốc từ khối VẬN HẠN (Đại hạn đến cung nào, tuổi nào; Lưu niên, Tiểu hạn khi luận vận hạn). Vẫn cấm: sự kiện chắc theo năm, tuổi thọ, chết, bệnh nặng, định mệnh, nhãn tốt xấu tuyệt đối, ngôi "bạn", câu hỏi; kết bằng một quan sát trần thuật.
 - **Giọng Tân Biên**: "cung … an tại …", "tọa thủ", "hội hợp / hội chiếu", "xung chiếu", "án ngữ", "giáp", "chủ về …", "Đại hạn đến cung …"; tên cách Hán-Việt nguyên văn; "phú rằng" chỉ khi có trong dữ liệu. Cổ thư quả quyết ("tất được hưởng giàu sang") chuyển thành xu hướng: "cổ thư luận cách này …; đọc theo nhân quả thì …".
@@ -307,3 +307,10 @@ Hổ hàm kiếm (Mệnh hoặc Thân tại Dần, 1,3%); Lộc Tồn cư Tý Ng
 ### Phiên bản
 
 `KNOWLEDGE_VERSION` k25, `PROMPT_VERSION` p7.13-ung-hop (dữ kiện "vì sao thành cách" có thêm cung Thân, tuổi, âm dương, giới tính trong payload LLM, export, MCP, UI).
+
+## I. Mỗi cách một trạng thái cuối (2026-12-01, chủ dự án chốt)
+
+- **Cách là gốc.** Mỗi cách chỉ hiện MỘT lần, theo trạng thái cuối: Cách (chỉ có cách gốc) · Đắc cách · Phản vi kỳ cách (cách gốc đảo chiều thành tốt) · Phá cách (cách gốc bị phá) · Đắc cách bị phá (đắc cách gặp Tuần/Triệt án ngữ). Không ghi trùng vừa cách gốc vừa biến thể, không ghi vừa đắc cách vừa phá cách.
+- **Đắc cách bị phá** là một loại riêng (`dac_cach_bi_pha`): giữ tên và nội dung đắc cách, dữ kiện thêm dòng Tuần/Triệt án ngữ (`applyDacCachBiPha` ở `src/lib/cach-cuc-post.ts`). Tật Ách không tính (Tân Biên 11.1.10, mục E).
+- **Cách gốc gộp vào biến thể** khi bộ sao bắt buộc của cách gốc nằm trọn trong biến thể, cùng phạm vi; ca không suy được theo sao khai tay trong `SUPERSEDES` (`src/lib/cach-cuc-dedup.ts`). Cách giữ lại nhận tier cao nhất của các cách nó gộp.
+- **Badge ×N** trên lá số cho cả 5 loại, đếm mọi tier, khớp đúng số ở trang cung; MCP và prompt LLM dùng cùng cách đếm.
