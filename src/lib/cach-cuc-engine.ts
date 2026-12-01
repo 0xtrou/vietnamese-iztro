@@ -35,7 +35,7 @@
  *                             "self" | "opposite" (xung chiếu) | "tam_hop" (2 cung tam hợp) | "giap" (2 cung kề) | "nhi_hop" (cung nhị hợp)
  *                             — cho phép mô tả "X tọa, Y Z hội" (X ở self, Y Z trong phạm vi tam phương tứ chính)
  *   not_all_where: {sao: vị trí}  loại trừ: nếu TẤT CẢ sao trong bảng cùng đứng đúng vị trí (cùng cú pháp `where`) thì cách KHÔNG thành lập
- *                             (vd kiến Không = đủ ba sao Không nhưng không phải thế "một Không thủ, hai Không tam hợp")
+ *                             (vd kiến Không = đủ ba sao Không nhưng không phải thế "Thiên Không tọa thủ, Tuần Triệt tam hợp chiếu")
  *   star_branches: {sao: chi[]}  sao phải đứng trong phạm vi, tại cung có chi thuộc danh sách
  *                                (vd Minh Châu xuất hải: Thái Dương ở Mão, Thái Âm ở Hợi)
  * required_stars rỗng chỉ hợp lệ khi branch_constraints có branches / palace / palaces (vd La Võng = Mệnh ở Thìn/Tuất).
@@ -319,7 +319,7 @@ export function sortByPriority<T extends { category: string; name: string }>(mat
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface RuleEvidence {
-  /** Từng dữ kiện, giọng Tử Vi: cung, sao tọa thủ / chiếu từ cung nào (chi, quan hệ), độ sáng, sao loại trừ vắng… */
+  /** Từng dữ kiện, giọng Tử Vi: cung, sao tọa thủ / chiếu từ cung nào (chi, quan hệ), độ sáng, sao không được có mặt… */
   lines: string[];
 }
 
@@ -354,7 +354,7 @@ function scopeLabel(positionType: string): string {
 /**
  * Vì sao `rule` thành lập tại cung `palaceBranch` của lá số `a`. Gọi sau khi ruleMatchesPalace đã trả true.
  * Mỗi dòng là một dữ kiện cụ thể theo lá số: cung + chi + vô chính diệu; từng sao tọa thủ / chiếu từ cung nào
- * (kèm chi, quan hệ tam hợp / xung chiếu / nhị hợp / giáp) và độ sáng; độ sáng thỏa điều kiện; sao loại trừ vắng.
+ * (kèm chi, quan hệ tam hợp / xung chiếu / nhị hợp / giáp) và độ sáng; độ sáng thỏa điều kiện; sao không được có mặt (Tuần, Triệt không án ngữ…).
  */
 export function explainRuleMatch(rule: CachCucRule, a: AstrolabeLike, palaceBranch: string): RuleEvidence {
   const palace = a.palaces.find((p) => p.earthlyBranch === palaceBranch);
@@ -424,12 +424,12 @@ export function explainRuleMatch(rule: CachCucRule, a: AstrolabeLike, palaceBran
   }
   if (brLines.length) lines.push(`độ sáng đúng điều kiện của cách: ${brLines.join(", ")}`);
 
-  // Sao loại trừ vắng
+  // Sao không được có mặt
   const exc = (rule.excluded_stars ?? []).map(canonicalStarName);
-  if (exc.length) lines.push(exc.every((n) => n === "Tuần" || n === "Triệt") ? `${listVi(exc)} không án ngữ cung này (sao loại trừ vắng mặt)` : `cung không có ${listVi(exc)} (sao loại trừ vắng mặt)`);
+  if (exc.length) lines.push(exc.every((n) => n === "Tuần" || n === "Triệt") ? `${listVi(exc)} không án ngữ cung này` : `cung không có ${listVi(exc)}`);
   const excScope = (bc.excluded_scope ?? []).map(canonicalStarName);
-  if (excScope.length) lines.push(`${scopeLabel(rule.position_type)} không có ${listVi(excScope)} (sao loại trừ vắng mặt)`);
+  if (excScope.length) lines.push(`${scopeLabel(rule.position_type)} không có ${listVi(excScope)}`);
   const notAll = Object.entries(bc.not_all_where ?? {});
-  if (notAll.length) lines.push(`không rơi vào thế loại trừ (${notAll.map(([n, place]) => `${canonicalStarName(n)} ${PLACE_WORD[place]}`).join(", ")} cùng lúc)`);
+  if (notAll.length) lines.push(`không phải thế ${notAll.map(([n, place]) => `${canonicalStarName(n)} ${PLACE_WORD[place]}`).join(", ")} cùng lúc`);
   return { lines };
 }

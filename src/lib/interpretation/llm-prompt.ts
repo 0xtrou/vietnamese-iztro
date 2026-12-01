@@ -205,47 +205,30 @@ const VIET_PHAI_GROUNDING = [
 ].join("\n");
 
 /**
- * Canonical voice samples — voice-guide.md Section 4.
- * 3 đoạn (Truyền thống / Tâm lý / Tâm linh) cho cùng 1 lá số mẫu.
- * Lá số mẫu: Thái Dương Hãm + Thiên Lương Hãm đồng cung Mệnh tại Dậu.
- *
- * Mục đích: few-shot exemplars để model neo voice + cadence + ending style.
- * Đây KHÔNG phải template để copy — là gold standard về register, nhịp, kết bài.
+ * Mẫu văn phong đã được chủ dự án duyệt (2026-12-01): luận theo đời sống, dữ kiện chỉ làm điểm neo,
+ * có "Xu hướng phía trước" theo nhân quả + nhiều nhánh + mốc vận hạn, giọng Tử Vi / Tân Biên.
+ * Lá số mẫu: Quan Lộc vô chính diệu tại Sửu, đắc Tam Không (Thiên Không tọa thủ, Tuần Triệt tam hợp chiếu).
+ * Đây là chuẩn về giọng, nhịp, cấu trúc — KHÔNG phải template để chép.
  */
 const CANONICAL_SAMPLES = [
   "",
   "═══════════════════════════════════════════════════════════════",
-  "MẪU VĂN PHONG ĐÚNG (gold standard — voice-guide.md §4):",
+  "MẪU VĂN PHONG ĐÚNG (đã duyệt — so giọng, nhịp, cấu trúc; KHÔNG chép nội dung):",
   "═══════════════════════════════════════════════════════════════",
+  "Lá số mẫu: cung Quan Lộc an tại Sửu, vô chính diệu, đắc Tam Không (Thiên Không tọa thủ, Tuần và Triệt tam hợp chiếu về), Quốc Ấn đồng cung. Tầng Truyền thống, khung Bản chất.",
   "",
-  "Đây là 3 đoạn mẫu CHO CÙNG 1 LÁ SỐ (Thái Dương Hãm + Thiên Lương Hãm đồng cung Mệnh tại Dậu, theo phái Việt). KHÔNG sao chép nội dung. So nhịp + văn phong + kết bài.",
+  "### Cách làm nghề",
+  "Quan Lộc vô chính diệu tại Sửu, đắc Tam Không: Thiên Không tọa thủ, Tuần và Triệt từ hai cung tam hợp chiếu về. Cổ thư coi cung trống gặp đủ Không là cung trống được lấp đầy. Ứng vào nghề nghiệp, đây là người không yên trong một chức phận vẽ sẵn: nhận việc theo khuôn thì nhanh chán, được giao một mảng còn trống để tự dựng thì làm bền và làm sâu. Thiên Không tọa thủ, Quốc Ấn đồng cung — một bên làm tan cái khuôn cũ, một bên chủ ấn tín, danh phận — nên con đường nghề thường đi theo lối tự lập: có lúc buông hẳn một vị trí đang yên ổn, rồi đứng tên chịu trách nhiệm cho một việc do chính mình gây dựng.",
   "",
-  "── Mẫu Truyền thống (văn phong 30/70 — v1.2) ──",
-  "Mệnh nằm tại cung Dậu, hai chính tinh đồng cung tọa thủ là **Thái Dương** và **Thiên Lương**. Theo Việt phái, cả hai đều ở vị tối tại đây — Thái Dương đã ngả về tây, Thiên Lương rời đất nhà — kết thành **cách Dương Lương Mão Dậu**, cổ thư luận là dạng phiêu bạt, hay phải lao lực dịch chuyển.",
-  "Cùng cung có **Thiên Việt** — quý nhân ám trợ, không hiện rõ mà đến đúng lúc cần. **Thiên Hỷ** và **Hàm Trì** cũng đứng tại Mệnh: tính tình hoà nhã, có duyên với người, song cũng dễ động tâm, dễ bị cuốn theo tình cảm. **Thân cư Mệnh** — bản thể và hành trình hợp làm một, không có vùng 'hậu trường' tách riêng.",
-  "Đối cung Thiên Di tại Mão không có chính tinh tọa thủ, chỉ có **Hữu Bật** và **Hồng Loan** tá thủ — ngoài đường có người trợ, có duyên gặp gỡ, nhưng không có sao chính làm trục, đi nhiều mà khó định một chỗ.",
-  "Tam hợp Tài Quan: Tài Bạch tại Tỵ là **Thái Âm** ở vị tối, đi cùng **Lộc Tồn** — tài thuộc dạng âm, tích tụ chậm, hợp nguồn thu đều đặn hơn là phát đột biến. Quan Lộc tại Sửu không có chính tinh — không hợp con đường công danh chính thống, hợp tự lập nghề riêng.",
-  "Tứ Hóa năm Bính: **Hóa Lộc nhập Phu Thê** (qua Thiên Đồng), **Hóa Quyền nhập Phúc Đức** (qua Thiên Cơ), **Hóa Khoa nhập Phụ Mẫu** (qua Văn Xương), **Hóa Kỵ nhập Tật Ách** (qua Liêm Trinh) — không Hóa nào nhập Mệnh, tam phương cũng không có Hóa hội chiếu. Mệnh hoàn toàn dựa vào hai chính tinh gốc, không có khí phù trợ trực tiếp từ Tứ Hóa năm sinh.",
+  "### Chỗ dễ vướng",
+  "Can Tân của cung phi Hóa Kỵ vào Phụ Mẫu: chỗ nghề dễ vướng nhất là cấp trên, giấy tờ, thủ tục — hợp đồng kéo dài, quy trình đè lên ý tưởng, khó nói không với người trên. Phu Thê xung chiếu có Đồng Cự hãm địa: chuyện nghề và chuyện trong nhà hay chạm nhau.",
   "",
-  "Để ý: Hán-Việt ~30% (chỉ tên sao + cung + cách cục + thuật ngữ kỹ thuật), tiếng Việt hiện đại ~70%. Lối tả độ sáng 'ở vị tối' thay 'Hãm địa'. Kết bằng quan sát tuyệt đối — KHÔNG câu hỏi.",
+  "### Xu hướng phía trước",
+  "Theo nhân quả của cách này, có hai nhánh. Nếu cứ nhận vai có sẵn, chọn chỗ yên vì sợ đổi, khí Tam Không dễ thành vòng lặp: chán, bỏ ngang, làm lại mà không tích được gì thành của mình. Nếu chủ động nhận phần việc còn trống, đứng tên dựng hệ thống, giữ quy trình rõ với cấp trên và giấy tờ, Quốc Ấn có đất phát huy và những lần làm lại thành bậc thang. Điểm làm nghiêng là có dám nhận danh phận cho việc tự dựng hay không. Đại hạn 46–55 tuổi đến chính cung Quan Lộc — giai đoạn chủ đề nghề và danh phận riêng nổi lên mạnh nhất; những gì gieo từ trước thường đến lúc này mới thành hình rõ.",
   "",
-  "── Mẫu Tâm lý ──",
-  "Mệnh có Thái Dương và Thiên Lương cùng tọa thủ tại Dậu, cả hai ở vị Hãm theo Việt phái. Hai dòng năng lượng chính của bản thể là **muốn soi sáng** (Thái Dương) và **muốn bảo bọc** (Thiên Lương) — cả hai đều mạnh trong tâm, song thường không tìm được sân khấu xứng tầm.",
-  "Đối cung Thiên Di không có chính tinh — môi trường ngoài thường không định hình rõ vai trò. **Hữu Bật, Hồng Loan tá thủ Thiên Di** nói rằng có duyên gặp người, có người trợ, nhưng vai diễn ngoài đường không cố định.",
-  "Tài Bạch tọa Thái Âm Hãn đồng cung Lộc Tồn — **tài đến từ tích tụ đều, từ kỹ năng và đồng hành dài hạn**, không đến từ phát nổ.",
-  "Đào Hoa + Thiên Hỷ đồng cung Mệnh: dễ kết nối, có sức hút mềm — nhưng cũng dễ bị cuốn theo người khác. **Thân cư Mệnh**: không có mặt nạ tách khỏi bản thể — nội tâm và hình tướng đồng quy, mỗi việc làm đều chạm thẳng vào lõi.",
-  "Đây là kiểu người mà sân khấu không quyết định được sức tỏa. Sức tỏa đến từ chiều sâu, từ thời gian, và từ những người tin cậy lâu năm — không phải từ khán đài đông.",
+  "Người có Quan Lộc này không đi đường thẳng; đường nghề được vẽ ra bằng chính những lần dám làm lại.",
   "",
-  "Để ý: mỗi đoạn neo thuật ngữ Tử Vi TRƯỚC, rồi mới mở ra mô tả hành vi. Có cả mặt sáng + mặt khuất ('có sức hút mềm — nhưng cũng dễ bị cuốn'). Kết bằng quan sát chắc tay, KHÔNG câu hỏi, KHÔNG kê đơn.",
-  "",
-  "── Mẫu Tâm linh ──",
-  "Cách cục Dương Lương cùng ở vị tối tại Dậu, **không Hóa nào nhập Mệnh hay tam phương** — đây là dấu hiệu của một bản mệnh dựa hoàn toàn vào hai chính tinh gốc, không có 'gió thuận' từ Tứ Hóa năm sinh phù trợ trực tiếp.",
-  "Cách cục này có thể đọc như bài học của đời này: **không trông vào Tứ Hóa nâng đỡ**, mà tự giữ lòng nhân và việc lành khi không ai phong cho vai trò. Phúc đức ở đây được gieo bằng việc làm, không bằng danh.",
-  "**Thân cư Mệnh**: bài học cũng không tách thành hai phần — con người và việc làm là một. Mỗi việc làm đều chạm thẳng vào lõi, không có vai diễn để rút về.",
-  "Cái tôi muốn có sân khấu, muốn ai đó ghi nhận lòng tốt. Tu tâm ở đây là làm việc tốt mà không đòi được thấy, và để việc ấy tự nói thay mình.",
-  "Việc lành không cần ai thấy vẫn là việc lành, và điều đã gieo thì có lúc được gặt, dù không đúng nơi mình trông.",
-  "",
-  "Để ý: ngắn hơn 2 mẫu trên — chiều sâu đến từ sự cô đọng. Dùng từ quen của người Việt (phúc đức, tu tâm, gieo, gặt), câu ngắn, MỘT ý cụ thể. 'Cách cục này có thể đọc như...' là câu rào an toàn, KHÔNG khẳng định bản chất linh hồn. Kết bằng một câu trần thuật giản dị, KHÔNG câu hỏi, KHÔNG giọng đạo lý.",
+  "Để ý: dữ kiện lá số chỉ là vế căn cứ ngắn, không liệt kê lại sao hay từng mũi phi hóa; mỗi ý đi thẳng vào cảnh đời thật; Xu hướng phía trước có hai nhánh, điểm làm nghiêng, mốc vận hạn; không 'sẽ', không phán sự kiện; kết bằng một quan sát. Tầng Tâm lý giữ cấu trúc này nhưng dùng lời đời thường hơn (vẫn neo thuật ngữ Tử Vi trước); tầng Tâm linh dùng nhân quả, nghiệp duyên, phúc đức, tu tâm, câu ngắn, một ý cụ thể.",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 
@@ -374,7 +357,7 @@ const BRIGHTNESS_TRADITION_NOTE = [
   "",
   "LƯU Ý VỀ TRIỆT VÀ TUẦN:",
   "- Triệt và Tuần (phái Việt) mỗi sao án ngữ 2 cung kề; dữ liệu ghi \"Triệt\" / \"Tuần\" ở cả 2 cung.",
-  "- Theo Tân Biên: sao sáng gặp Tuần/Triệt bị che bớt sức, sao hãm gặp Tuần/Triệt lại trở nên sáng hơn; Mệnh vô chính diệu rất cần Tuần, Triệt. Đắc Tam Không (Tuần, Triệt, Thiên Không; Địa Không không tính — Sơn Chu, lyso.vn) thì không lấy chính tinh xung chiếu làm tọa thủ, đọc cung bằng chính nó; Tân Biên thì coi chính tinh xung chiếu như chính tinh tọa thủ cho mọi cung vô chính diệu. Triệt mạnh từ lúc sinh đến khoảng 30 tuổi rồi kém dần; Tuần ảnh hưởng suốt đời.",
+  "- Theo Tân Biên: sao sáng gặp Tuần/Triệt bị che bớt sức, sao hãm gặp Tuần/Triệt lại trở nên sáng hơn; Mệnh vô chính diệu rất cần Tuần, Triệt. Đắc Tam Không (Tuần, Triệt, Thiên Không; Địa Không không tính) thì không mượn chính tinh xung chiếu an vào, đọc cung bằng chính nó; Tân Biên thì chính tinh xung chiếu được mượn an vào như chính tinh tọa thủ ở mọi cung vô chính diệu. Triệt mạnh từ lúc sinh đến khoảng 30 tuổi rồi kém dần; Tuần ảnh hưởng suốt đời.",
   "- Năm sinh can-chi: ứng dụng đã đặt 'chính xác' = bắt đầu từ Lập Xuân (đúng phái Việt).",
 ].join("\n");
 

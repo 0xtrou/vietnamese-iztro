@@ -1,8 +1,8 @@
 /**
  * Vô chính diệu đắc Tam Không — Sơn Chu + lyso.vn làm chính, Tân Biên bổ sung (docs/TTL-DECISIONS.md mục C).
- * Chính: Tam Không = Tuần, Triệt, Thiên Không (không tính Địa Không). Đắc có hai dạng: (a) Tuần hoặc Triệt thủ + đủ ba sao trong
- * tam phương tứ chính (Sơn Chu); (b) một sao Không thủ + hai sao Không còn lại chiếu từ hai cung tam hợp (lyso.vn 2010).
- * Kiến Không: đủ ba sao trong tam phương tứ chính mà không thỏa (a) hay (b). Cung khác Mệnh: cùng định nghĩa.
+ * Chính: Tam Không = Tuần, Triệt, Thiên Không (không tính Địa Không). Đắc có hai thế: Tuần hoặc Triệt án ngữ + đủ ba sao trong
+ * tam phương tứ chính (Sơn Chu); hoặc một sao Không tọa thủ + hai sao Không còn lại chiếu từ hai cung tam hợp (lyso.vn 2010).
+ * Kiến Không: đủ ba sao trong tam phương tứ chính mà không thỏa thế nào ở trên. Cung khác Mệnh: cùng định nghĩa.
  * Tân Biên (hậu tố TB): Tuần/Triệt án ngữ + Thiên Không, Địa Không hội hợp (Địa Không được tính).
  * Lá số mẫu tìm bằng quét ngày sinh, qua computeAstrolabe (cùng đường an sao với app).
  */
@@ -107,8 +107,8 @@ describe("Mệnh vô chính diệu đắc Tam Không (Sơn Chu, lyso.vn)", () =>
   });
 });
 
-describe("Mệnh vô chính diệu đắc Tam Không dạng (b): một Không thủ, hai Không chiếu từ hai cung tam hợp (lyso.vn 2010)", () => {
-  it("Thiên Không thủ Mệnh, Tuần và Triệt ở tam hợp: đắc Tam Không dạng (b), không phải kiến Không", () => {
+describe("Mệnh vô chính diệu đắc Tam Không thế một Không tọa thủ, hai Không chiếu từ hai cung tam hợp (lyso.vn 2010)", () => {
+  it("Thiên Không thủ Mệnh, Tuần và Triệt ở tam hợp: đắc Tam Không (Thiên Không tọa thủ), không phải kiến Không", () => {
     const a = chartOf([1950, 9, 3, 5]);
     const menh = palaceOf(a, "Mệnh");
     const here = hereStars(a, "Mệnh");
@@ -162,7 +162,7 @@ describe("Mệnh vô chính diệu kiến Không (Sơn Chu): đủ ba sao Không
 });
 
 describe("Cung vô chính diệu đắc Tam Không / kiến Không (mọi cung khác Mệnh)", () => {
-  it("Quan Lộc lá số 1996-09-21 giờ Tý nam: Thiên Không thủ, Triệt tam hợp từ Tỵ, Tuần tam hợp từ Dậu — ĐẮC Tam Không dạng (b)", () => {
+  it("Quan Lộc lá số 1996-09-21 giờ Tý nam: Thiên Không thủ, Triệt tam hợp từ Tỵ, Tuần tam hợp từ Dậu — ĐẮC Tam Không (Thiên Không tọa thủ, Tuần Triệt tam hợp chiếu)", () => {
     const a = chartOf([1996, 9, 21, 0]);
     const q = palaceOf(a, "Quan Lộc");
     expect(q.earthlyBranch).toBe("Sửu");
@@ -176,18 +176,18 @@ describe("Cung vô chính diệu đắc Tam Không / kiến Không (mọi cung k
     expect(m.placements.find((p) => p.star === "Triệt")).toMatchObject({ branch: "Tỵ", palaceName: "Tài Bạch", relation: "tam hợp" });
     expect(m.placements.find((p) => p.star === "Tuần")).toMatchObject({ branch: "Dậu", palaceName: "Mệnh", relation: "tam hợp" });
     const sp = detectSpecialPatterns(a, q.earthlyBranch).find((s) => s.id === "tam-khong-cung-dac")!;
-    expect(sp.name).toBe("Cung vô chính diệu đắc Tam Không");
-    expect(sp.evidence).toContain("dạng (b)");
-    expect(sp.evidence).toContain("lyso.vn 2010");
-    expect(sp.evidence).toContain("Quan Lộc là cách đọc mở rộng");
+    expect(sp.name).toBe("Cung vô chính diệu đắc Tam Không (Thiên Không tọa thủ, Tuần Triệt tam hợp chiếu)");
+    expect(sp.evidence).toContain("Thiên Không tọa thủ, Tuần Triệt tam hợp chiếu");
+    expect(sp.evidence).not.toMatch(/lyso|Sơn Chu|dạng \(/);
+    expect(sp.evidence).toContain("ở cung khác là luận rộng ra");
     expect(sp.evidence).toContain(TAM_KHONG_NO_BORROW_RULE);
   });
 
   it.each([
-    ["Nô Bộc (Tuần/Triệt thủ, dạng a)", "Nô Bộc", [1950, 2, 17, 0], CUNG],
-    ["Tài Bạch (dạng a)", "Tài Bạch", [1950, 2, 17, 3], CUNG],
-    ["Phúc Đức (dạng b)", "Phúc Đức", [1950, 2, 17, 1], CUNG_B],
-    ["Điền Trạch (dạng b)", "Điền Trạch", [1950, 2, 17, 2], CUNG_B],
+    ["Nô Bộc (Tuần/Triệt án ngữ)", "Nô Bộc", [1950, 2, 17, 0], CUNG],
+    ["Tài Bạch (Tuần/Triệt án ngữ)", "Tài Bạch", [1950, 2, 17, 3], CUNG],
+    ["Phúc Đức (Thiên Không tọa thủ)", "Phúc Đức", [1950, 2, 17, 1], CUNG_B],
+    ["Điền Trạch (Thiên Không tọa thủ)", "Điền Trạch", [1950, 2, 17, 2], CUNG_B],
     ["Phúc Đức (kiến Không, không sao thủ)", "Phúc Đức", [1950, 2, 17, 5], CUNG_KIEN],
     ["Quan Lộc (kiến Không, Thiên Không thủ, Triệt xung chiếu)", "Quan Lộc", [1950, 1, 3, 2], CUNG_KIEN],
   ] as [string, string, Born, string][])("%s khớp đúng luật", (_l, name, born, rule) => {
@@ -290,14 +290,14 @@ describe("payload LLM", () => {
     const a = chartOf([1953, 8, 3, 1]);
     const b = palaceOf(a, "Mệnh").earthlyBranch;
     const sp = detectSpecialPatterns(a, b).find((s) => s.id === "tam-khong-dac")!;
-    expect(sp.name).toBe("Mệnh vô chính diệu đắc Tam Không");
+    expect(sp.name).toBe("Mệnh vô chính diệu đắc Tam Không (Tuần hoặc Triệt án ngữ)");
     expect(sp.evidence).toContain("Tuần tọa thủ chính cung");
-    expect(sp.evidence).toContain("dạng (a)");
+    expect(sp.evidence).toContain("Tuần hoặc Triệt án ngữ");
     expect(sp.evidence).toContain("Địa Không không tính");
     expect(sp.evidence).toContain(TAM_KHONG_NO_BORROW_RULE);
-    expect(sp.evidence).toContain("KHÔNG lấy chính tinh xung chiếu làm tọa thủ");
+    expect(sp.evidence).toContain("KHÔNG mượn chính tinh xung chiếu an vào");
     expect(sp.evidence).toContain(TAM_KHONG_TAN_BIEN_BORROW);
-    expect(sp.evidence).toContain("Tân Biên thì coi chính tinh xung chiếu như chính tinh tọa thủ");
+    expect(sp.evidence).toContain("Theo Tân Biên, chính tinh xung chiếu được mượn an vào");
     expect(sp.evidence).toContain("bạo phát bạo tàn");
     expect(sp.evidence).toContain(buildChartCenterInfo(a)!.menhNapAm);
     expect(sp.evidence).toMatch(/Mệnh (Hỏa|Kim)|ngoài Hỏa và Kim|Thổ/);
@@ -311,8 +311,8 @@ describe("payload LLM", () => {
     expect(ps.map((s) => s.id)).not.toContain("tam-khong-dac");
     const ev = ps.find((s) => s.id === "tam-khong-kien")!.evidence;
     expect(ev).toContain("chưa phải đắc Tam Không");
-    expect(ev).toContain("dạng (b)");
-    expect(ev).toContain("chưa chắc áp lệ không lấy chính tinh xung chiếu làm tọa thủ");
+    expect(ev).toContain("Thiên Không tọa thủ với Tuần Triệt tam hợp chiếu");
+    expect(ev).toContain("chưa chắc theo lệ không mượn chính tinh xung chiếu an vào");
   });
 
   it("khớp cả hai hệ: cách chính đứng trước, phần bổ sung theo Tân Biên đứng sau, kèm nhãn hậu tố", () => {
@@ -337,11 +337,11 @@ describe("payload LLM", () => {
     const center = buildChartCenterInfo(a)!;
     const period = { kind: "natal", label: "Bản Mệnh", palaceNamesByBranchIndex: a.palaces.map((p) => p.name) } as never;
     const text = buildChartFrameSynthesisUserPrompt(center, a, period, null);
-    expect(text).toContain("Mệnh vô chính diệu đắc Tam Không");
-    expect(text).toContain("KHÔNG lấy chính tinh xung chiếu làm tọa thủ");
+    expect(text).toContain("Mệnh vô chính diệu đắc Tam Không (");
+    expect(text).toContain("KHÔNG mượn chính tinh xung chiếu an vào");
     const sys = buildPalaceSynthesisSystemPrompt("truyenthong", "nature" as never, { frameLabel: "x", layerLabel: "y" });
-    expect(sys).toContain("KHÔNG lấy chính tinh xung chiếu làm tọa thủ");
-    expect(sys).toContain("Tân Biên thì coi chính tinh xung chiếu như chính tinh tọa thủ");
+    expect(sys).toContain("KHÔNG mượn chính tinh xung chiếu an vào");
+    expect(sys).toContain("Tân Biên thì chính tinh xung chiếu được mượn an vào");
     expect(sys).toContain("Địa Không không tính");
   });
 });
@@ -362,8 +362,10 @@ describe("nội dung luật", () => {
     expect(RULE(DAC).branch_constraints?.self_any_of).toEqual(["Tuần", "Triệt"]);
     expect(RULE(DAC_B).branch_constraints?.where).toEqual({ "Thiên Không": "self", Tuần: "tam_hop", Triệt: "tam_hop" });
     expect(RULE(KIEN).branch_constraints?.not_all_where).toEqual({ "Thiên Không": "self", Tuần: "tam_hop", Triệt: "tam_hop" });
-    expect(RULE(DAC).vi_label).toBe("Mệnh vô chính diệu đắc Tam Không");
-    expect(RULE(CUNG).vi_label).toBe("Cung vô chính diệu đắc Tam Không");
+    expect(RULE(DAC).vi_label).toBe("Mệnh vô chính diệu đắc Tam Không (Tuần hoặc Triệt án ngữ)");
+    expect(RULE(DAC_B).vi_label).toBe("Mệnh vô chính diệu đắc Tam Không (Thiên Không tọa thủ, Tuần Triệt tam hợp chiếu)");
+    expect(RULE(CUNG).vi_label).toBe("Cung vô chính diệu đắc Tam Không (Tuần hoặc Triệt án ngữ)");
+    expect(RULE(CUNG_B).vi_label).toBe("Cung vô chính diệu đắc Tam Không (Thiên Không tọa thủ, Tuần Triệt tam hợp chiếu)");
     expect(RULE(CUNG_KIEN).vi_label).toBe("Cung vô chính diệu kiến Không");
     expect(ROWS.some((r) => r.name === "Cung VCD Gap Tam Khong")).toBe(false);
     expect(RULE(DAC_TB).required_stars).toEqual(["Thiên Không", "Địa Không"]);
@@ -371,12 +373,12 @@ describe("nội dung luật", () => {
       expect(RULE(n).vi_label).toContain("(theo Tân Biên)");
       expect(String(RULE(n).viet_source)).toContain("Tân Biên");
     }
-    expect(RULE(DAC).description).toContain("không lấy chính tinh xung chiếu làm tọa thủ");
+    expect(RULE(DAC).description).toContain("không mượn chính tinh xung chiếu an vào");
     expect(RULE(DAC).description).toMatch(/Hỏa hoặc Kim/);
     for (const n of [CUNG, CUNG_B, CUNG_KIEN]) {
-      expect(RULE(n).description).toContain("mở rộng");
+      expect(RULE(n).description).toContain("ở cung khác là luận rộng ra");
     }
-    expect(RULE(CUNG).description).toContain("Quan Lộc");
-    expect(RULE(DAC_B).description).toContain("lyso.vn 2010");
+    expect(RULE(DAC_B).description).toContain("Thiên Không tọa thủ");
+    for (const n of ALL) expect(RULE(n).description + RULE(n).light_side + RULE(n).shadow_side + RULE(n).outcome_summary, n).not.toMatch(/dạng \(|thế cân|nhẹ tay|Không thủ|lyso|Sơn Chu/);
   });
 });
