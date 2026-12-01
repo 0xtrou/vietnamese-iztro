@@ -126,7 +126,7 @@ const VOICE_RULES = [
   "4. KHÔNG GIẢ ĐỊNH VỀ SAO / TỨ HÓA KHÔNG CÓ TRONG LÁ SỐ:",
   "   • Cấm: 'nếu gặp Tả Hữu thì...', 'nếu Hóa Khoa hội chiếu thì cách này sẽ thành...', 'thiếu Lộc Tồn — nếu có thì...'",
   "   • Lý do: cách cục thực tế PHẢI là chỗ neo. Đặt giả định 'nếu X thì Y' = nước cờ thầy bói.",
-  "   ✓ Được phép QUAN SÁT VẮNG MẶT: 'Tứ Hóa không nhập Mệnh.', 'Tam phương không có Hóa hội chiếu — Mệnh dựa vào các chính tinh gốc.', 'Mệnh không có chính tinh tọa thủ — mượn cung đối.'",
+  "   ✓ Được phép QUAN SÁT VẮNG MẶT: 'Tứ Hóa không nhập Mệnh.', 'Tam phương không có Hóa hội chiếu — Mệnh dựa vào các chính tinh gốc.', 'Mệnh không có chính tinh tọa thủ — mượn cung đối.' (trừ khi cách cục đặc biệt ghi đắc Tam Không: khi đó không lấy chính tinh xung chiếu làm tọa thủ)",
   "",
   "5. THUẬT NGỮ TỬ VI CHÍNH XÁC (kỹ thuật):",
   "   • Dòng phi hóa:",
@@ -358,7 +358,7 @@ const BRIGHTNESS_TRADITION_NOTE = [
   "",
   "LƯU Ý VỀ TRIỆT VÀ TUẦN:",
   "- Triệt và Tuần (phái Việt) mỗi sao án ngữ 2 cung kề; dữ liệu ghi \"Triệt\" / \"Tuần\" ở cả 2 cung.",
-  "- Theo Tân Biên: sao sáng gặp Tuần/Triệt bị che bớt sức, sao hãm gặp Tuần/Triệt lại trở nên sáng hơn; Mệnh vô chính diệu rất cần Tuần, Triệt (Tân Biên: Tuần, Triệt án ngữ và Thiên Không, Địa Không hội hợp); vô chính diệu coi chính tinh xung chiếu như chính tinh tọa thủ, kể cả khi cách cục đặc biệt ghi đắc Tam Không. Triệt mạnh từ lúc sinh đến khoảng 30 tuổi rồi kém dần; Tuần ảnh hưởng suốt đời.",
+  "- Theo Tân Biên: sao sáng gặp Tuần/Triệt bị che bớt sức, sao hãm gặp Tuần/Triệt lại trở nên sáng hơn; Mệnh vô chính diệu rất cần Tuần, Triệt. Đắc Tam Không (Tuần, Triệt, Thiên Không; Địa Không không tính — Sơn Chu, lyso.vn) thì không lấy chính tinh xung chiếu làm tọa thủ, đọc cung bằng chính nó; Tân Biên thì coi chính tinh xung chiếu như chính tinh tọa thủ cho mọi cung vô chính diệu. Triệt mạnh từ lúc sinh đến khoảng 30 tuổi rồi kém dần; Tuần ảnh hưởng suốt đời.",
   "- Năm sinh can-chi: ứng dụng đã đặt 'chính xác' = bắt đầu từ Lập Xuân (đúng phái Việt).",
 ].join("\n");
 

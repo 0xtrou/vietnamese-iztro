@@ -150,30 +150,40 @@ Các dòng trong mục B chỉ ghi nhận quyết định đã chốt, không ki
 
 ---
 
-## C. Mệnh vô chính diệu đắc Tam Không — theo đúng Tân Biên (2026-12-01)
+## C. Vô chính diệu đắc Tam Không — Sơn Chu + lyso.vn làm chính, Tân Biên bổ sung (2026-12-01, lần 3)
 
-**Chủ dự án chốt 2026-12-01: theo ĐÚNG Tân Biên.** Bản đầu cùng ngày (định nghĩa Tam Không = Tuần, Triệt, Thiên Không, không tính Địa Không; có thế kiến Không; không mượn chính tinh xung chiếu khi đắc Tam Không; Hỏa/Kim hưởng mạnh) lấy từ Sơn Chu (Tử Vi Chân Truyền), lyso.vn, cohoc.net và đã bị loại. Các nguồn này chỉ còn là tham khảo đã loại, không dùng trong luật, nội dung hay payload.
+**Chủ dự án chốt 2026-12-01 (lần 3): lấy Sơn Chu (Tử Vi Chân Truyền) và lyso.vn làm CHÍNH, Tân Biên làm BỔ SUNG.** Hai lần chốt trước cùng ngày (lần 1: Sơn Chu thuần; lần 2: Tân Biên thuần) bị thay bởi quyết định này. Luật theo Tân Biên giữ lại, đặt tên có hậu tố "(theo Tân Biên)" và name có hậu tố `TB`.
 
-### Căn cứ (Tân Biên, tb.txt trích từ PDF tuvithuchanh.com)
+### Cách chính (Sơn Chu, lyso.vn)
 
-- Mệnh vô chính diệu: "Mệnh vô Chính diệu rất cần có Tuần, Triệt án ngữ và Thiên Không, Địa Không hội hợp. Nếu không phải có nhiều Chính diệu sáng sủa, tốt đẹp hội chiếu và nhiều trung tinh rực rỡ quần tụ…". Tại Tứ Mộ vô chính diệu "rất cần phải có Tuần, Triệt án ngữ". Nhật Nguyệt chiếu hư không mà lại có Tuần, Triệt án ngữ thì "hoàn mỹ".
-- Phú: "Mệnh vô Chính diệu, hoan ngộ Tam Không, hựu Song Lộc, phú qúy khả kỳ". Giải: "Cung Mệnh vô Chính diệu, có Tuần, Triệt án ngữ và Thiên, Địa Không hội hợp, thật là rực rỡ tốt đẹp. Trong trường hợp này, nếu cung Mệnh lại có thêm Lộc Tồn, Hóa Lộc hội hợp, tất được hưởng giàu sang, nhưng chẳng được lâu bền."
-- Phúc Đức (6.1.61): "Nếu cung Phúc Đức vô Chính diệu có Tuần, Triệt án ngữ, hay có Tam Không hội hợp, phải luận đoán là được hưởng phúc sống lâu"; không có thì kém phúc.
-- Điền Trạch (7.63): vô chính diệu "phải tự tay gây dựng"; "Tuần, Triệt án ngữ: lập nghiệp trước khó sau dễ… Thay đổi nơi ăn chốn ở luôn luôn". Sách chỉ nói Tuần, Triệt án ngữ, không nói Tam Không. Phu Thê: sách không có mục vô chính diệu. Quan Lộc (8.45), Tài Bạch (12.56) chỉ nói Tuần, Triệt, không Tam Không.
-- "Hội hợp" (mục 2.9): "Nhiều sao gặp nhau tại cùng một cung, hay chiếu lẫn nhau" nên đồng cung hoặc chiếu trong tam phương tứ chính đều tính.
-- Lệ thường mọi cung vô chính diệu (mục 1.6, 5.2.31, 6.1.61, 7.63…): "Coi Chính diệu xung chiếu như Chính diệu tọa thủ". Áp cả khi đắc Tam Không.
-- Mục 8.37 gọi Tuần, Triệt là "bộ sao Nhị Không"; sách không định nghĩa "Tam Không" riêng. Luật hiểu Tam Không theo chính lời giải của phú: Tuần hoặc Triệt án ngữ cùng Thiên Không, Địa Không.
+Nguồn: Sơn Chu "Đôi điều về 12 cung vô chính diệu" (sonchu.vn); lyso.vn 2019 "Cung Vô Chính Diệu gặp Tuần, Triệt án ngữ"; lyso.vn 2010 "Mẫu người mệnh vô chính diệu"; cohoc.net "Cụ Thiên Lương: Để giải đoán Mệnh vô chính diệu". Tiêu đề và trích dẫn do chủ dự án cung cấp; phiên làm việc không tải lại được trang gốc nên chưa ghi URL đầy đủ.
 
-### Điều kiện đã chốt
+- **Tam Không = Tuần, Triệt, Thiên Không. KHÔNG tính Địa Không** (Sơn Chu: Mệnh vô chính diệu được Tuần, Triệt và Địa Không hợp chiếu thì không tính là đắc Tam Không; lyso.vn: không tính sao Địa Không).
+- **Đắc Tam Không** (`Menh VCD Dac Tam Khong`): Mệnh vô chính diệu có Tuần hoặc Triệt thủ (án ngữ; cung thứ hai của cặp cũng tính là thủ), đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính.
+- **Kiến Không** (`Menh VCD Kien Khong`, Sơn Chu): đủ ba sao Không trong tam phương tứ chính nhưng Tuần, Triệt không án ngữ tại Mệnh. Ghi kèm lyso.vn 2010: một sao Không thủ, hai sao Không khác ở thế tam hợp chiếu là tốt nhất, không quy định sao nào thủ; thế kiến Không vẫn được coi là dạng đẹp. Luận giải nêu cả hai cách.
+- **Cung vô chính diệu gặp Tam Không** (`Cung VCD Gap Tam Khong`): mọi cung khác Mệnh, vô chính diệu, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính (có án ngữ hay không). Các nguồn viết chủ yếu cho Mệnh, có mở rộng sang Phúc Đức, Điền Trạch, Phu Thê; không nguồn nào nói Quan Lộc hay cung khác, nên các cung ấy là cách đọc mở rộng (nêu rõ trong luật và payload).
+- **Lệ không mượn:** đắc Tam Không thì không lấy chính tinh xung chiếu làm tọa thủ (Sơn Chu, lyso.vn). Payload nêu lệ này làm chính khi có Tuần hoặc Triệt án ngữ tại cung, kèm câu "Tân Biên thì coi chính tinh xung chiếu như chính tinh tọa thủ cho mọi cung vô chính diệu". Kiến Không và cung khác chưa án ngữ: payload ghi lệ này chưa chắc áp, đọc dè dặt, nêu cả hai cách.
+- **Điều kiện phụ (nêu trong luận giải và payload, không chặn detection):** hành bản mệnh (nạp âm năm sinh) Hỏa hoặc Kim hưởng mạnh, Hỏa đẹp hơn Kim, hành khác không hưởng mấy (lyso.vn); một số nguồn nói hợp Hỏa và Thổ. Phú quý theo giai đoạn, bạo phát bạo tàn, có thay đổi bất ngờ (lời cổ thư), diễn đạt theo khung phản chiếu. Cụ Thiên Lương (cohoc.net) ghi nhận có Mệnh vô chính diệu không đắc Không vẫn khá, có Mệnh đắc Tam Không lại kém.
 
-- **Mệnh vô chính diệu đắc Tam Không** (`Menh VCD Dac Tam Khong`): Mệnh không chính tinh; Tuần hoặc Triệt án ngữ tại Mệnh (sách viết "Tuần, Triệt", đọc là Tuần hoặc Triệt; cung thứ hai của cặp cũng tính là thủ); Thiên Không và Địa Không đều hội hợp (đồng cung hoặc chiếu trong tam phương tứ chính). **Địa Không ĐƯỢC TÍNH.**
-- **Ngộ Song Lộc** (`Menh VCD Dac Tam Khong Song Loc`): như trên, thêm Lộc Tồn và Hóa Lộc đều hội hợp.
-- **Phúc Đức vô chính diệu có Tam Không hội hợp** (`Phuc Duc VCD Tam Khong`): Phúc Đức không chính tinh; Tuần hoặc Triệt cùng Thiên Không, Địa Không hội hợp trong tam phương tứ chính (không đòi án ngữ). Sách không định nghĩa Tam Không ở mục này, nên lấy cùng bộ sao như Mệnh: đây là chỗ diễn giải.
-- **Điền Trạch vô chính diệu có Tuần hoặc Triệt án ngữ** (`Dien Trach VCD Tuan Triet An Ngu`): đúng chữ mục 7.63, không Tam Không.
-- **Mệnh vô chính diệu có Tuần hoặc Triệt án ngữ** (`Menh VCD Tuan Triet An Ngu`): lớp nền, giữ.
-- **Đã bỏ:** thế "kiến Không", luật Phúc Đức/Điền Trạch/Phu Thê chung, Phu Thê; ghi chú Hỏa/Kim, "không tính Địa Không", lời Sơn Chu, lyso.vn, lời "bạo phát bạo tàn" và lời cân bằng của cụ Thiên Lương (không kiểm được nguồn). "Chẳng được lâu bền" là lời Tân Biên cho thế Song Lộc, diễn đạt theo khung phản chiếu.
+### Bổ sung theo Tân Biên (tb.txt, PDF tuvithuchanh.com)
+
+- Mệnh: "Mệnh vô Chính diệu rất cần có Tuần, Triệt án ngữ và Thiên Không, Địa Không hội hợp." Phú: "Mệnh vô Chính diệu, hoan ngộ Tam Không, hựu Song Lộc, phú qúy khả kỳ"; giải: "có Tuần, Triệt án ngữ và Thiên, Địa Không hội hợp, thật là rực rỡ tốt đẹp… nếu cung Mệnh lại có thêm Lộc Tồn, Hóa Lộc hội hợp, tất được hưởng giàu sang, nhưng chẳng được lâu bền." Mục 2.9: "hội hợp" là gặp nhau tại cùng một cung hay chiếu lẫn nhau.
+- Phúc Đức (6.1.61): vô chính diệu có Tuần, Triệt án ngữ, hay có Tam Không hội hợp thì luận là hưởng phúc sống lâu. Điền Trạch (7.63): vô chính diệu có Tuần, Triệt án ngữ thì lập nghiệp trước khó sau dễ, đổi chỗ ở luôn (không nói Tam Không). Phu Thê: sách không có mục vô chính diệu.
+- Lệ thường mọi cung vô chính diệu (1.6, 5.2.31, 6.1.61, 7.63…): "Coi Chính diệu xung chiếu như Chính diệu tọa thủ".
+- Luật bổ sung: `Menh VCD Dac Tam Khong TB` (Tuần hoặc Triệt án ngữ tại Mệnh, Thiên Không và Địa Không hội hợp), `Menh VCD Dac Tam Khong Song Loc TB` (thêm Lộc Tồn và Hóa Lộc hội hợp), `Phuc Duc VCD Tam Khong TB` (Tuần hoặc Triệt cùng Thiên Không, Địa Không hội hợp trong tam phương tứ chính; sách không định nghĩa Tam Không ở mục này nên lấy cùng bộ sao như Mệnh), `Dien Trach VCD Tuan Triet An Ngu TB` (đúng chữ 7.63), và `Menh VCD Tuan Triet An Ngu` (lớp nền, giữ).
+
+### Khác biệt giữa hai hệ
+
+| | Sơn Chu, lyso.vn (chính) | Tân Biên (bổ sung) |
+|---|---|---|
+| Tam Không | Tuần, Triệt, Thiên Không | Tân Biên không định nghĩa; giải phú gồm Tuần, Triệt án ngữ và Thiên Không, Địa Không hội hợp |
+| Địa Không | không tính | được tính |
+| Án ngữ | Tuần hoặc Triệt thủ; có thế kiến Không (không án ngữ) | Tuần, Triệt án ngữ; không có thế kiến Không |
+| Chính tinh xung chiếu | không lấy làm tọa thủ khi đắc | coi như tọa thủ cho mọi cung vô chính diệu |
+| Hành bản mệnh | Hỏa, Kim hưởng mạnh | không nói |
+| Cung khác Mệnh | mở rộng Phúc Đức, Điền Trạch, Phu Thê | Phúc Đức (Tam Không), Điền Trạch (Tuần, Triệt) |
 
 ### Triển khai
 
-- `src/lib/interpretation/tam-khong.ts` (phát hiện + payload), special pattern `tam-khong-dac` / `tam-khong-phuc-duc`, khối "CÁCH VÔ CHÍNH DIỆU ĐẮC TAM KHÔNG" trong prompt cung, luận giải chung, khung lá số; payload ghi rõ coi chính tinh xung chiếu như chính tinh tọa thủ.
-- `KNOWLEDGE_VERSION` k15, `PROMPT_VERSION` p7.3-tam-khong-tan-bien. Test: `tests/tam-khong.test.ts`.
+- `src/lib/interpretation/tam-khong.ts` (phát hiện đắc, kiến, cung khác, kèm cờ khớp thêm theo Tân Biên và Song Lộc), special pattern `tam-khong-dac`, `tam-khong-kien`, `tam-khong-cung`, `tam-khong-tan-bien`, khối "CÁCH VÔ CHÍNH DIỆU ĐẮC TAM KHÔNG" trong prompt cung, luận giải chung, khung lá số (cách chính trước, Tân Biên sau).
+- `KNOWLEDGE_VERSION` k16, `PROMPT_VERSION` p7.4-tam-khong-son-chu. Test: `tests/tam-khong.test.ts` (có ca Quan Lộc: sinh 1996-09-21 giờ Tý, nam, dương lịch; Quan Lộc tại Sửu vô chính diệu, Thiên Không thủ, Triệt chiếu từ Tỵ, Tuần chiếu từ Dậu).
