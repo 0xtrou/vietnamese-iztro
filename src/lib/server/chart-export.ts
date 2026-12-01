@@ -67,7 +67,7 @@ export const PERIOD_KIND_LABEL: Record<PeriodKind, string> = {
 };
 
 export const FRAME_STATEMENT =
-  "Khung đọc: phản chiếu, không phải bói. Lá số là bản đồ các khuôn mẫu hành vi để tự quan sát — không dự đoán sự kiện, không khẳng định bản chất con người; mọi nhận định nên kết bằng câu hỏi mở.";
+  "Khung đọc: phản chiếu, không phải bói. Lá số là bản đồ các khuôn mẫu hành vi để tự quan sát — không dự đoán sự kiện, không khẳng định bản chất con người; được nói xu hướng phía trước theo nhân quả và nhiều nhánh khả năng (có mốc vận hạn), không phán sự kiện; kết bằng một quan sát trần thuật, không kết bằng câu hỏi.";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Kiểu dữ liệu xuất
