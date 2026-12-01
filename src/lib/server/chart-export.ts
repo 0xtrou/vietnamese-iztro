@@ -56,7 +56,7 @@ export interface ExportOptions {
   level?: ExportLevel;
 }
 
-export const PERIOD_KINDS: PeriodKind[] = ["natal", "decadal", "yearly", "ageYearly"];
+export { PERIOD_KINDS } from "@/lib/period-kinds";
 export const BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"] as const;
 
 export const PERIOD_KIND_LABEL: Record<PeriodKind, string> = {

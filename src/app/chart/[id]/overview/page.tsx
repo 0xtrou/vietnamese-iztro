@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getChart } from "@/lib/actions/chart";
 import { ChartGeoBlock, withChartGeoMetadata } from "@/lib/server/chart-geo";
-import { PERIOD_KINDS } from "@/lib/server/chart-export";
+import { PERIOD_KINDS } from "@/lib/period-kinds";
 import type { PeriodKind } from "@/lib/iztro-service";
 import { loadChartOrSignIn } from "@/lib/auth/require-chart";
 import { pathWithQuery } from "@/lib/auth/next-path";

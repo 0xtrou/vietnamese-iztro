@@ -1,5 +1,5 @@
 import { getChart } from "@/lib/actions/chart";
-import { PERIOD_KINDS } from "@/lib/server/chart-export";
+import { PERIOD_KINDS } from "@/lib/period-kinds";
 import { deriveAstrolabeAndPeriod } from "@/lib/server/build-payload";
 import { getAllCachCucRules } from "@/lib/server/cach-cuc-matcher";
 import { computeChartCachCuc } from "@/lib/cach-cuc-compute";
