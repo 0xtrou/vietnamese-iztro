@@ -23,7 +23,7 @@ import {
 } from "@/lib/server/synthesis-prompt";
 import { buildSystemPrompt, buildOverviewSystemPrompt, buildStarSystemPrompt } from "@/lib/interpretation/llm-prompt";
 import { findMatchingCachCucForPalace } from "@/lib/server/cach-cuc-matcher";
-import { PALACE_HEADINGS, TREND_HEADING, THUAN_HEADING, NGHICH_HEADING } from "@/lib/server/doi-song-prompt";
+import { PALACE_HEADINGS, TREND_HEADING, THUAN_HEADING, NGHICH_HEADING, CACH_LINK_HEADING, SAO_LE_HEADING } from "@/lib/server/doi-song-prompt";
 import type { Layer, Frame } from "@/lib/interpretation/types";
 
 const LAYERS: Layer[] = ["truyenthong", "tamly", "tamlinh"];
@@ -51,8 +51,13 @@ function allSystemPrompts(): { name: string; text: string }[] {
 }
 
 describe("prompt luận giải theo đời sống", () => {
-  it("mọi system prompt có 4 mục: chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước, cấm 'sẽ', sự kiện, tuổi thọ", () => {
+  it("mọi system prompt có 6 mục: Liên kết cách cục · Sao lẻ · chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước, cấm 'sẽ', sự kiện, tuổi thọ", () => {
     for (const { name, text } of allSystemPrompts()) {
+      expect(text, name).toContain(`## ${CACH_LINK_HEADING}`);
+      expect(text, name).toContain(`## ${SAO_LE_HEADING}`);
+      expect(text.lastIndexOf(`## ${CACH_LINK_HEADING}`), name).toBeLessThan(text.lastIndexOf(`## ${SAO_LE_HEADING}`));
+      expect(text.lastIndexOf(`## ${SAO_LE_HEADING}`), name).toBeLessThan(text.lastIndexOf(`## ${THUAN_HEADING}`));
+      expect(text, name).toContain("5-8 câu");
       expect(text, name).toContain(`## ${THUAN_HEADING}`);
       expect(text, name).toContain(`## ${NGHICH_HEADING}`);
       expect(text, name).not.toContain("Chỗ dễ vướng");
@@ -74,13 +79,14 @@ describe("prompt luận giải theo đời sống", () => {
     for (const { name, text } of allSystemPrompts()) for (const o of OLD) expect(text, `${name} ${o}`).not.toContain(o);
   });
 
-  it("không còn bảng kiểm buộc liệt kê dữ kiện, không còn nhãn [Tên cung]", () => {
-    const sys = allSystemPrompts().map((x) => x.text).join("\n");
-    expect(sys).not.toContain("PHẢI cite");
-    expect(sys).not.toContain("Coverage citation");
-    expect(sys).not.toContain("KHÔNG được bỏ qua sao nào");
-    expect(sys).toContain("DỮ KIỆN LÁ SỐ CHỈ LÀM ĐIỂM NEO");
-    expect(sys).toContain("KHÔNG nhãn [Tên cung]".replace("KHÔNG nhãn", "Không nhãn"));
+  it("căn cứ bắt buộc: mỗi ý có chip dẫn, đi từ liên kết cách cục rồi sao lẻ, không nhãn [Tên cung]", () => {
+    for (const { name, text } of allSystemPrompts()) {
+      expect(text, name).toContain("CĂN CỨ BẮT BUỘC");
+      expect(text, name).toContain("LIÊN KẾT TOÀN BỘ CÁCH CỤC TRƯỚC");
+      expect(text, name).toContain("SAU ĐÓ MỚI ĐẾN SAO LẺ");
+      expect(text, name).not.toContain("DỮ KIỆN LÁ SỐ CHỈ LÀM ĐIỂM NEO");
+      expect(text, name).toContain("Không nhãn [Tên cung]");
+    }
   });
 
   it("giọng Tân Biên: tọa thủ, hội hợp, án ngữ, chủ về, Đại hạn đến cung", () => {
@@ -88,7 +94,7 @@ describe("prompt luận giải theo đời sống", () => {
     for (const w of ["tọa thủ", "hội hợp", "án ngữ", "chủ về", "Đại hạn đến cung"]) expect(t).toContain(w);
   });
 
-  it("payload cung có khối VẬN HẠN với mốc Đại hạn, và không còn bảng kiểm", async () => {
+  it("payload cung có khối VẬN HẠN, SAO LẺ, chip dẫn bắt buộc và căn cứ phải dùng", async () => {
     const a = computeAstrolabe({ name: "T", gender: "male", calendar: "solar", date: "1996-9-21", timeIndex: 0 });
     const period = resolvePeriod(a, "natal", new Date(2026, 11, 1));
     const palace = a.palaces.find((p) => p.name === "Quan Lộc")!;
@@ -98,9 +104,17 @@ describe("prompt luận giải theo đời sống", () => {
     expect(user).toContain("VẬN HẠN");
     expect(user).toMatch(/Đại hạn đến cung Quan Lộc \(\S+\) ở tuổi \d+–\d+/);
     expect(user).toMatch(/Đại hạn đang đi qua cung/);
-    expect(user).not.toContain("PHẢI cite");
-    expect(user).not.toContain("TẤT CẢ chính tinh");
-    expect(user).toContain("ĐIỂM NEO CÓ THỂ DÙNG");
+    expect(user).toContain("CÚ PHÁP CHIP DẪN (BẮT BUỘC");
+    expect(user).not.toContain("tùy chọn, tối đa 1-2 chip");
+    expect(user).toContain("CĂN CỨ PHẢI DÙNG");
+    expect(user).toContain("═══ SAO LẺ");
+    expect(user).toContain("Liên kết cách cục");
+    expect(user).not.toContain("có thể bỏ qua");
+    // Quan Lộc (Sửu) lá số mẫu: Thiên Không thuộc cách Tam Không → không nằm trong danh sách sao lẻ của cung
+    const saoLe = user.slice(user.indexOf("═══ SAO LẺ"), user.indexOf("═══ VẬN HẠN"));
+    expect(saoLe).toMatch(/\[Quan Lộc\|Sửu\] cát\/sát tinh: .*phụ tinh khác: .*Quốc Ấn/);
+    expect(saoLe.split("\n").find((l) => l.startsWith("[Quan Lộc|Sửu]"))).not.toContain("Thiên Không");
+    expect(saoLe).toContain("sao đã nằm trong cách tại cung này");
 
     if (process.env.PROMPT_SAMPLE_OUT) {
       const sys = buildPalaceSynthesisSystemPrompt("truyenthong", "nature", resolveFrameLayerLabels(index, "nature", "truyenthong"), pack.palaceName);

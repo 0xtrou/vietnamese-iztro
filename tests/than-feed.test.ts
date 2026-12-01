@@ -97,7 +97,7 @@ describe("seed + schema + index", () => {
   });
 
   it("PROMPT_VERSION đã bump p6.7", () => {
-    expect(PROMPT_VERSION).toBe("p7.19-vong-dac-cach");
+    expect(PROMPT_VERSION).toBe("p7.20-sau-muc-can-cu");
   });
 });
 
@@ -180,14 +180,14 @@ describe("prompt 3 domain mới", () => {
     return { pack, text: buildOverviewSynthesisUserPrompt(pack, buildChartCenterInfo(a), a, p, []) };
   };
 
-  it("system prompt: nhiệm vụ riêng + 4 heading + giữ khối quy tắc chung, không câu hỏi", () => {
+  it("system prompt: nhiệm vụ riêng + 6 heading + giữ khối quy tắc chung, không câu hỏi", () => {
     for (const d of NEW_DOMAINS) {
       for (const layer of ["tamly", "truyenthong"] as const) {
         const s = sys(d, layer);
         expect(s).toContain("QUY TẮC NGÔN NGỮ");
         expect(s).toContain("NHIỆM VỤ RIÊNG CỦA BÀI NÀY");
         expect(s).toContain(`Khía cạnh: ${DOMAIN_LABELS[d]}`);
-        expect((s.match(/^## /gm) ?? []).length).toBe(4);
+        expect((s.match(/^## /gm) ?? []).length).toBe(6);
         expect(s).toContain("KHÔNG câu hỏi");
         expect(s).not.toContain("Chủ đề khía cạnh");
       }

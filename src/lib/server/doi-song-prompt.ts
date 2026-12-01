@@ -1,8 +1,11 @@
 /**
  * Prompt luận giải theo ĐỜI SỐNG (quyết định văn phong 2026-12-01, xem docs/TTL-DECISIONS.md).
  *
- * - Bố cục 4 mục: mục chủ đề · "Khi thuận" · "Khi nghịch" · "Xu hướng phía trước" (không theo lớp kỹ thuật; chốt 2026-12-01).
- * - Dữ kiện lá số chỉ làm điểm neo ngắn cho một ý đời sống, không liệt kê lại.
+ * - Bố cục 6 mục (chốt lại 2026-12-01): "Liên kết cách cục" (đọc MỌI cách đã khớp như một mạng: nâng, nén, phá, đảo chiều)
+ *   · "Sao lẻ" (sao không thuộc cách nào tô thêm / lệch đi bức tranh ấy) · rồi 4 mục rút ra từ hai lớp trên:
+ *   mục chủ đề · "Khi thuận" · "Khi nghịch" · "Xu hướng phía trước". Mỗi mục trong 4 mục 5-8 câu.
+ * - CĂN CỨ BẮT BUỘC: mỗi ý có chip dẫn [Cung×Sao], [Cung→Cung]+Hóa… (Markdown render thành AnnotationChip).
+ *   Bản trước (e9df9ef) để chip tùy chọn 1-2 chip mỗi đoạn nên LLM bỏ hẳn căn cứ; nay khôi phục.
  * - Xu hướng phía trước: theo nhân quả, nhiều nhánh, có mốc vận hạn; không phán sự kiện.
  * - Giọng Tử Vi / Thái Thứ Lang (Tân Biên) đậm hơn, mỗi tầng một sắc.
  */
@@ -14,6 +17,8 @@ import type { Frame, Layer } from "@/lib/interpretation/types";
 export const TREND_HEADING = "Xu hướng phía trước";
 export const THUAN_HEADING = "Khi thuận";
 export const NGHICH_HEADING = "Khi nghịch";
+export const CACH_LINK_HEADING = "Liên kết cách cục";
+export const SAO_LE_HEADING = "Sao lẻ";
 
 /** Tiêu đề mục 1 theo chủ đề từng cung. */
 export const PALACE_HEADINGS: Record<string, string> = {
@@ -51,24 +56,28 @@ export function palaceHeading(palaceName: string): string {
 export const DOI_SONG_RULES = [
   "",
   "═══════════════════════════════════════════════════════════════",
-  "BỐ CỤC VÀ CÁCH VIẾT — SÁT ĐỜI SỐNG (BẮT BUỘC):",
+  "BỐ CỤC VÀ CÁCH VIẾT — ĐI TỪ CÁCH CỤC, QUA SAO LẺ, RA ĐỜI SỐNG (BẮT BUỘC):",
   "═══════════════════════════════════════════════════════════════",
-  "1. BỐ CỤC THEO ĐỜI SỐNG của chủ đề đang luận, không theo lớp kỹ thuật. Có ĐÚNG 4 mục theo thứ tự: mục chủ đề (tiêu đề theo chủ đề, tả nét này hiện ra trong đời thường), 'Khi thuận' (nét ấy gặp đúng đất, đúng người, đúng lúc thì ra sao), 'Khi nghịch' (nét ấy lệch, vấp, bị nén thì ra sao) và mục cuối 'Xu hướng phía trước'. Dùng đúng tiêu đề trong phần ĐỊNH DẠNG ĐẦU RA.",
+  `1. CÓ ĐÚNG 6 MỤC theo thứ tự: '${CACH_LINK_HEADING}' · '${SAO_LE_HEADING}' · mục chủ đề (tiêu đề theo chủ đề) · '${THUAN_HEADING}' · '${NGHICH_HEADING}' · '${TREND_HEADING}'. Dùng đúng tiêu đề trong phần ĐỊNH DẠNG ĐẦU RA. Hai mục đầu là lập luận; bốn mục sau là kết luận rút ra từ hai mục đầu.`,
   "",
-  "2. DỮ KIỆN LÁ SỐ CHỈ LÀM ĐIỂM NEO NGẮN. Giao diện đã hiện đủ sao, độ sáng, phi hóa, nên KHÔNG liệt kê lại. Mỗi ý chỉ cần một vế căn cứ như 'vì có … tọa thủ', 'gặp … hội hợp', '… xung chiếu', '… án ngữ', 'Can … của cung phi Hóa … vào …'. Không nhãn [Tên cung] đứng riêng. Nếu dùng chip dẫn (ví dụ [Quan Lộc×Thiên Không]) thì tối đa 1 đến 2 chip mỗi đoạn, và chỉ khi nó là căn cứ cho một ý đời sống.",
+  `2. MỤC '${CACH_LINK_HEADING}' — LIÊN KẾT TOÀN BỘ CÁCH CỤC TRƯỚC: nêu ĐỦ MỌI cách trong khối TÓM TẮT CÁCH CỤC, CÁCH CỤC ĐANG NỔI LÊN, MẪU CÁCH KINH ĐIỂN, TAM KHÔNG (đắc cách, phản vi kỳ cách, phá cách, đắc cách hạn chế, cách đặc biệt, cách), gọi theo tên in đậm kèm loại. KHÔNG đọc từng cách rời: chỉ ra cách nào là trục chính, cách nào nâng cách nào, cách nào nén hoặc phá cách nào, cách nào đảo chiều thế xấu, chỗ nào hai cách cùng một chiều thì cộng hưởng. Kết mục bằng một câu gom thành bức tranh cách cục chung. Không có cách nào khớp thì nói thẳng một câu rồi đọc thế chính tinh và tam phương tứ chính thay chỗ đó; KHÔNG bịa cách.`,
   "",
-  "3. MỖI Ý đi từ căn cứ ngắn sang biểu hiện cụ thể trong đời thường (nhận việc mới, làm với cấp trên, hợp đồng và giấy tờ, quyết chuyện tiền, chuyện nhà lẫn chuyện việc, con cái, bạn bè, sức khỏe như nhịp sống). Mục chủ đề chỉ tả nét; chiều thuận để ở mục 'Khi thuận', chiều nghịch để ở mục 'Khi nghịch', hai mục nói về CÙNG những nét ở mục chủ đề, không lặp lại nhau. Câu ngắn, chủ vị rõ. Sau mỗi thuật ngữ khó có một vế giải nghĩa ngắn.",
+  `3. MỤC '${SAO_LE_HEADING}' — SAU ĐÓ MỚI ĐẾN SAO LẺ: các sao trong khối SAO LẺ (sao không thuộc cách nào: cát tinh, sát tinh, phụ tinh, sao vòng Thái Tuế, Lộc Tồn, Bác Sĩ…, cùng Tràng Sinh tại cung). Gom theo nhóm (cát tinh / sát tinh / phụ tinh), nói mỗi nhóm TÔ THÊM, LÀM LỆCH hay LÀM RÕ bức tranh cách cục ở mục trên ra sao. Không bỏ sót cát tinh, sát tinh; phụ tinh nhỏ có thể gộp một câu. Không lặp lại sao đã đọc trong mục cách cục.`,
   "",
-  `4. MỤC '${TREND_HEADING}' (BẮT BUỘC, mục cuối) viết theo NHÂN QUẢ và NHIỀU NHÁNH khả năng:`,
-  "   • Ít nhất 2 nhánh: 'nếu cứ … thì dễ …; nếu … thì …'. Nêu điểm làm nghiêng giữa các nhánh (thói quen, lựa chọn, môi trường).",
+  "4. BỐN MỤC SAU RÚT RA TỪ HAI MỤC ĐẦU, mỗi mục 5-8 câu. Mục chủ đề tả nét ấy hiện ra trong đời thường; 'Khi thuận' (gặp đúng đất, đúng người, đúng lúc thì ra sao), 'Khi nghịch' (lệch, vấp, bị nén thì ra sao), hai mục nói về CÙNG những nét ở mục chủ đề, không lặp lại nhau. Mỗi ý đi từ căn cứ (cách hoặc sao đã nêu ở hai mục đầu) sang biểu hiện cụ thể trong đời thường (nhận việc mới, làm với cấp trên, hợp đồng và giấy tờ, quyết chuyện tiền, chuyện nhà lẫn chuyện việc, con cái, bạn bè, sức khỏe như nhịp sống). Câu ngắn, chủ vị rõ. Sau mỗi thuật ngữ khó có một vế giải nghĩa ngắn.",
+  "",
+  "5. CĂN CỨ BẮT BUỘC: MỖI Ý trong cả 6 mục phải có ít nhất một chip căn cứ theo CÚ PHÁP CHIP DẪN ([Cung×Sao(độ sáng)], [Cung→Cung]+Hóa, [Cung⟵Cung]+Hóa, [Cung↔Cung], [Cung↔Cung]+Triệt/Tuần), đặt ngay sau vế căn cứ. Mỗi đoạn thường 2-5 chip. Chip phải đúng dữ liệu (đúng cung, đúng sao, đúng độ sáng, đúng Hóa); không có trong dữ liệu thì không viết chip. Không nhãn [Tên cung] đứng riêng làm đầu câu. Chip đi kèm ý, không xếp thành danh sách.",
+  "",
+  `6. MỤC '${TREND_HEADING}' (BẮT BUỘC, mục cuối) viết theo NHÂN QUẢ và NHIỀU NHÁNH khả năng:`,
+  "   • Ít nhất 2 nhánh: 'nếu cứ … thì dễ …; nếu … thì …'. Nêu điểm làm nghiêng giữa các nhánh (thói quen, lựa chọn, môi trường), và cách / sao nào ở hai mục đầu nghiêng về nhánh nào.",
   "   • Mức độ chỉ dùng 'dễ', 'có xu hướng', 'có khả năng cao'. CẤM 'sẽ', 'chắc chắn', 'tất', 'nhất định', 'số đã vậy'.",
   "   • Mốc thời gian CHỈ lấy từ khối VẬN HẠN trong dữ liệu (Đại hạn đến cung nào, tuổi bao nhiêu; Lưu niên, Tiểu hạn khi luận vận hạn). Nói giai đoạn nào chủ đề nào nổi lên mạnh; những gì gieo từ trước thường đến lúc ấy mới thành hình rõ. KHÔNG phán sự kiện cụ thể.",
   "   • Không viết chữ 'lượng tử'.",
   "",
-  "5. VẪN CẤM: phán sự kiện chắc ('năm X sẽ cưới / giàu / phá sản / ốm'), tuổi thọ, chết, bệnh nặng, định mệnh, nhãn tốt xấu tuyệt đối, ngôi 'bạn', câu hỏi ở bất cứ đâu. Cổ thư dùng giọng quả quyết ('tất được hưởng giàu sang') thì chuyển thành xu hướng: 'cổ thư luận cách này …; đọc theo nhân quả thì …'.",
+  "7. VẪN CẤM: phán sự kiện chắc ('năm X sẽ cưới / giàu / phá sản / ốm'), tuổi thọ, chết, bệnh nặng, định mệnh, nhãn tốt xấu tuyệt đối, ngôi 'bạn', câu hỏi ở bất cứ đâu. Cổ thư dùng giọng quả quyết ('tất được hưởng giàu sang') thì chuyển thành xu hướng: 'cổ thư luận cách này …; đọc theo nhân quả thì …'.",
   "",
-  "6. KẾT BẰNG MỘT QUAN SÁT TRẦN THUẬT, một câu, không câu hỏi, không lời khuyên bảo.",
-  "7. KHÔNG DÙNG ẨN DỤ THƠ THAY CHO Ý (ráng chiều, ngọn đèn, dòng sông, hạt mầm, cơn gió, người đứng quanh làm sáng…): mỗi câu nói thẳng bằng ngôn ngữ Tử Vi kèm hệ quả đời thường cụ thể. Ẩn dụ chỉ giữ khi thật ngắn và có câu giải nghĩa rõ ngay sau. Câu kết là một quan sát nói thẳng, có hệ quả đời thường cụ thể.",
+  "8. KẾT BẰNG MỘT QUAN SÁT TRẦN THUẬT, một câu, không câu hỏi, không lời khuyên bảo.",
+  "9. KHÔNG DÙNG ẨN DỤ THƠ THAY CHO Ý (ráng chiều, ngọn đèn, dòng sông, hạt mầm, cơn gió, người đứng quanh làm sáng…): mỗi câu nói thẳng bằng ngôn ngữ Tử Vi kèm hệ quả đời thường cụ thể. Ẩn dụ chỉ giữ khi thật ngắn và có câu giải nghĩa rõ ngay sau. Câu kết là một quan sát nói thẳng, có hệ quả đời thường cụ thể.",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 
@@ -122,17 +131,23 @@ export function buildDoiSongFormat(opts: {
     layer === "truyenthong"
       ? "ĐỊNH DẠNG ĐẦU RA (markdown — Truyền thống, giọng Tân Biên):"
       : "ĐỊNH DẠNG ĐẦU RA (markdown):",
+    `## ${CACH_LINK_HEADING}`,
+    "[Đủ MỌI cách đã khớp, mỗi cách ít nhất một câu kèm chip căn cứ, và các câu nối chúng lại: trục chính, cách nâng / nén / phá / đảo chiều cách nào, chỗ cộng hưởng. Câu cuối gom thành bức tranh cách cục chung. Thường 5-10 câu tùy số cách.]",
+    "",
+    `## ${SAO_LE_HEADING}`,
+    "[4-7 câu — sao lẻ trong khối SAO LẺ, gom theo nhóm cát tinh / sát tinh / phụ tinh; mỗi nhóm tô thêm, làm lệch hay làm rõ bức tranh cách cục ở mục trên ra sao, kèm chip căn cứ.]",
+    "",
     `## ${firstHeading}`,
-    `[3-5 câu — ${firstHint}. Mỗi ý: căn cứ ngắn rồi biểu hiện đời thường; chưa đánh giá thuận nghịch ở mục này.]`,
+    `[5-8 câu — ${firstHint}. Rút ra từ hai mục trên; mỗi ý: căn cứ kèm chip rồi biểu hiện đời thường; chưa đánh giá thuận nghịch ở mục này.]`,
     "",
     `## ${THUAN_HEADING}`,
-    `[3-4 câu — ${opts.thuanHint ?? "các nét ở mục trên khi gặp đúng môi trường, đúng người, đúng lúc thì ra sao trong đời thường, kèm căn cứ ngắn (sao sáng, cát tinh hội hợp, Hóa Lộc / Quyền / Khoa, cách đã khớp…)"}.]`,
+    `[5-8 câu — ${opts.thuanHint ?? "các nét ở mục trên khi gặp đúng môi trường, đúng người, đúng lúc thì ra sao trong đời thường, kèm căn cứ (đắc cách, phản vi kỳ cách, sao sáng, cát tinh, Hóa Lộc / Quyền / Khoa…) và chip"}.]`,
     "",
     `## ${NGHICH_HEADING}`,
-    `[3-4 câu — ${opts.nghichHint ?? "cũng các nét ấy lúc lệch, vấp hay bị nén thì ra sao trong đời thường, kèm căn cứ ngắn (xung chiếu, án ngữ, sát tinh, phi hóa Kỵ…); nói như xu hướng tùy môi trường, không cảnh báo"}.]`,
+    `[5-8 câu — ${opts.nghichHint ?? "cũng các nét ấy lúc lệch, vấp hay bị nén thì ra sao trong đời thường, kèm căn cứ (phá cách, xung chiếu, án ngữ, sát tinh, phi hóa Kỵ…) và chip; nói như xu hướng tùy môi trường, không cảnh báo"}.]`,
     "",
     `## ${TREND_HEADING}`,
-    `[4-6 câu — ${opts.trendHint ?? "nhân quả của nét này với ít nhất 2 nhánh ('nếu cứ … thì dễ …; nếu … thì …'), điểm làm nghiêng, và mốc vận hạn nổi lên chủ đề này"}. ${frameTrendHint(frame)} Câu cuối là MỘT quan sát trần thuật, KHÔNG câu hỏi.]`,
+    `[5-8 câu — ${opts.trendHint ?? "nhân quả của nét này với ít nhất 2 nhánh ('nếu cứ … thì dễ …; nếu … thì …'), điểm làm nghiêng, và mốc vận hạn nổi lên chủ đề này"}. ${frameTrendHint(frame)} Câu cuối là MỘT quan sát trần thuật, KHÔNG câu hỏi.]`,
   ];
 }
 
@@ -141,20 +156,72 @@ export function buildDoiSongTask(title: string, lengthHint: string, extra: strin
   return [
     "",
     `NHIỆM VỤ — ${title}:`,
-    "Dữ liệu bên dưới là căn cứ để bạn nhìn ra đời sống của chủ đề này, KHÔNG phải thứ để chép lại. Giao diện đã hiện sao, độ sáng, phi hóa từng mũi.",
-    "Việc của bạn: nhìn các căn cứ đan vào nhau (cụm sao, tam phương tứ chính, phi hóa, Tuần Triệt, cách cục đã khớp) rồi nói thành cách người này sống, làm, gắn bó và vướng ở chủ đề ấy.",
+    "Dữ liệu bên dưới là căn cứ để bạn nhìn ra đời sống của chủ đề này, KHÔNG phải thứ để chép lại nguyên văn.",
+    "Trình tự lập luận BẮT BUỘC: (1) liên kết TOÀN BỘ cách cục đã khớp thành một bức tranh (trục chính, nâng, nén, phá, đảo chiều); (2) đọc sao lẻ (khối SAO LẺ) tô thêm hay làm lệch bức tranh ấy; (3) từ hai lớp đó mới rút ra mục chủ đề, Khi thuận, Khi nghịch, Xu hướng phía trước. Phi hóa, tam phương tứ chính, Tuần Triệt, Tràng Sinh dùng làm căn cứ xuyên suốt.",
     ...extra,
-    "Chỉ dẫn dữ kiện khi nó là căn cứ cho một ý đời sống. Khối 'vì sao thành cách' và 'lý do xếp loại' (nếu có) dùng làm căn cứ ngắn một vế, không chép lại nguyên chuỗi.",
-    `ĐỘ DÀI: ${lengthHint}. Bốn mục theo ĐỊNH DẠNG ĐẦU RA.`,
+    "Mỗi ý phải để lại căn cứ bằng chip dẫn. Khối 'vì sao thành cách' và 'lý do xếp loại' (nếu có) dùng làm căn cứ, viết lại gọn, không chép nguyên chuỗi.",
+    `ĐỘ DÀI: ${lengthHint}. Sáu mục theo ĐỊNH DẠNG ĐẦU RA.`,
   ].join("\n");
 }
 
-/** Hướng dẫn điểm neo (thay bảng kiểm bắt buộc liệt kê dữ kiện). */
+/** Danh sách căn cứ phải dùng (đi cùng chip dẫn). */
 export function buildAnchorGuide(hints: string[]): string {
   return [
-    "ĐIỂM NEO CÓ THỂ DÙNG (chọn vài điểm thật sự làm căn cứ cho ý đời sống, KHÔNG cần dẫn hết, KHÔNG liệt kê lại):",
+    "CĂN CỨ PHẢI DÙNG (mỗi mục dưới đây phải xuất hiện trong bài, kèm chip dẫn; viết thành ý đời sống, KHÔNG liệt kê khô):",
     ...hints.map((h) => `  - ${h}`),
   ].join("\n");
+}
+
+const BRANCH_ORDER = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+const BRIGHT_SHORT: Record<string, string> = { "Miếu": "M", "Vượng": "V", "Đắc": "Đ", "Lợi": "Đ", "Bình": "B", "Hãm": "H", "Bất": "H" };
+const NOT_SAO_LE = new Set(["Tuần", "Triệt", "Tuần Không", "Triệt Không"]);
+
+type StarLike = { name: string; brightness?: string | null; mutagen?: string | null };
+type PalaceLike = { name: string; earthlyBranch: string; minorStars?: StarLike[]; adjectiveStars?: StarLike[] };
+
+function fmtSaoLe(s: StarLike): string {
+  const b = s.brightness ? BRIGHT_SHORT[String(s.brightness)] ?? String(s.brightness) : "";
+  return `${s.name}${b ? `(${b})` : ""}${s.mutagen ? `+${s.mutagen}` : ""}`;
+}
+
+/**
+ * Khối SAO LẺ — sao KHÔNG nằm trong bộ sao bắt buộc của cách nào đã khớp, cho mục "Sao lẻ".
+ * Mỗi cung trọng tâm: phụ tinh (cát / sát, minorStars) + tạp tinh (adjectiveStars) tại cung.
+ * withTamPhuong: thêm cát / sát tinh (minorStars) ở cung xung chiếu và hai cung tam hợp (luận một cung).
+ */
+export function buildSaoLeBlock(
+  astrolabe: Astrolabe,
+  branches: string[],
+  /** Sao thuộc bộ sao bắt buộc của các cách đã khớp tại cung (theo chi). */
+  cachStarsAt: (branch: string) => Iterable<string>,
+  opts: { withTamPhuong?: boolean } = {},
+): string[] {
+  const palaces = (astrolabe as unknown as { palaces: PalaceLike[] }).palaces;
+  const at = (b: string) => palaces.find((p) => String(p.earthlyBranch) === b);
+  const loose = (list: StarLike[] | undefined, used: Set<string>) =>
+    (list ?? []).filter((s) => s?.name && !used.has(s.name) && !NOT_SAO_LE.has(s.name));
+  const lines: string[] = [`═══ SAO LẺ — sao không thuộc cách nào đã khớp (cho mục '${SAO_LE_HEADING}') ═══`];
+  for (const b of [...new Set(branches)]) {
+    const p = at(b);
+    if (!p) continue;
+    const used = new Set(cachStarsAt(b));
+    const phu = loose(p.minorStars, used);
+    const tap = loose(p.adjectiveStars, used);
+    lines.push(`[${p.name}|${b}] cát/sát tinh: ${phu.length ? phu.map(fmtSaoLe).join(" · ") : "(không)"} │ phụ tinh khác: ${tap.length ? tap.map(fmtSaoLe).join(" · ") : "(không)"}`);
+    if (opts.withTamPhuong) {
+      const i = BRANCH_ORDER.indexOf(b);
+      const rel: [string, number][] = [["xung chiếu", 6], ["tam hợp", 4], ["tam hợp", 8]];
+      for (const [label, d] of rel) {
+        const q = at(BRANCH_ORDER[(i + d) % 12]);
+        const qs = q ? loose(q.minorStars, used) : [];
+        if (q && qs.length) lines.push(`  ${label} từ [${q.name}|${q.earthlyBranch}]: ${qs.map(fmtSaoLe).join(" · ")}`);
+      }
+    }
+    const inCach = [...used].filter((n) => !NOT_SAO_LE.has(n));
+    if (inCach.length) lines.push(`  sao đã nằm trong cách tại cung này (đọc ở mục '${CACH_LINK_HEADING}', không lặp lại): ${inCach.join(", ")}`);
+  }
+  lines.push("");
+  return lines;
 }
 
 function birthYear(astrolabe: Astrolabe): number | null {
