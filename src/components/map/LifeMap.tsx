@@ -18,6 +18,8 @@ import type {
 import { HOA_VAR, MIEN_LABEL, MIEN_VAR, type Mien } from "@/lib/mien";
 import { usePathname } from "next/navigation";
 import { useCachCuc } from "@/components/cach-cuc/useCachCuc";
+import { comboOf } from "@/components/cach-cuc/combo";
+import { periodQuery } from "@/components/detail/DetailBar";
 import { MapCell, type CellTag } from "./MapCell";
 import { CompassCell } from "./ChartCompass";
 import { cachLinesOf, relationsOf, type CellModel } from "./map-data";
@@ -68,6 +70,13 @@ export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, s
     if (cachState.status === "ready") cachState.byBranch.forEach((row, b) => m.set(b, cachLinesOf(row)));
     return m;
   }, [cachState]);
+  const comboByBranch = useMemo(() => {
+    const m = new Map<string, ReturnType<typeof comboOf>>();
+    if (cachState.status === "ready") cachState.byBranch.forEach((row, b) => m.set(b, comboOf(row)));
+    return m;
+  }, [cachState]);
+  const comboQuery = periodQuery(period);
+  const comboHref = useCallback((b: string) => `/chart/${chartId}/palace/${encodeURIComponent(b)}${comboQuery}`, [chartId, comboQuery]);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const refs = useRef<Record<string, HTMLDivElement | null>>({});
   const [boxes, setBoxes] = useState<Record<string, Box>>({});
@@ -178,6 +187,8 @@ export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, s
               onSelect={onSelect}
               pin={pinned?.has(c.branch)}
               cach={cachByBranch.get(c.branch)}
+              combo={comboByBranch.get(c.branch)}
+              comboHref={chartId ? comboHref : undefined}
               setRef={setRef}
             />
           ))}
