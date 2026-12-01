@@ -46,6 +46,7 @@ import {
   formatPeriodBody,
 } from "@/lib/interpretation/than-pack";
 import type { CachCucHit, CachCucMatch } from "./cach-cuc-matcher";
+import { dedupPalace } from "@/lib/cach-cuc-dedup";
 import { buildTamKhongBlock } from "@/lib/interpretation/tam-khong";
 import { detectSpecialPatterns } from "@/lib/interpretation/special-patterns";
 import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
@@ -124,6 +125,8 @@ function buildCachCucBlock(
       lines.push(`Điều kiện độ sáng: ${bs}`);
     }
     if (cc.evidence?.length) lines.push(`Vì sao thành cách (dữ kiện theo lá số này): ${cc.evidence.join("; ")}`);
+    const merged = (cc as Partial<CachCucHit>).merged;
+    if (merged?.length) lines.push(`Gồm cả (cùng một ý, đã gộp): ${merged.join("; ")}`);
     if (cc.ly_do_loai) lines.push(`Lý do xếp loại ${typeLabel}: ${cc.ly_do_loai}`);
     lines.push(`Bản chất: ${cc.description}`);
     if (cc.light_side) lines.push(`Thuận: ${cc.light_side}`);
@@ -138,6 +141,12 @@ function buildCachCucBlock(
  * Đếm combo Đắc cách / Phản vi kỳ cách cho prompt, cùng cách đếm với giao diện (src/components/cach-cuc/combo.ts):
  * chỉ cách kinh điển — luật kho tier kinh_dien và mẫu detector (không tier hoặc kinh_dien). Cách phối hợp phụ không đếm.
  */
+/** Mẫu detector tại cung `branch` sau khi gộp trùng với các luật đã khớp tại cung đó (cùng cách-cuc-dedup với UI). */
+function specialsAt(astrolabe: Astrolabe, branch: string, matches: CachCucMatch[]) {
+  const here = matches.filter((m) => !(m as Partial<CachCucHit>).branch || (m as Partial<CachCucHit>).branch === branch) as unknown as Parameters<typeof dedupPalace>[0];
+  return dedupPalace(here.map((m) => ({ ...m, evidence: m.evidence ?? [] })), detectSpecialPatterns(astrolabe, branch)).specials;
+}
+
 function comboCounts(astrolabe: Astrolabe, branches: string[], matches: CachCucMatch[]): { dac: number; phanvi: number } {
   let dac = 0;
   let phanvi = 0;
@@ -146,7 +155,7 @@ function comboCounts(astrolabe: Astrolabe, branches: string[], matches: CachCucM
     else if (t === "phan_vi_ky_cach") phanvi++;
   };
   for (const m of matches) if (m.tier === "kinh_dien") add(m.cach_type);
-  for (const b of branches) for (const sp of detectSpecialPatterns(astrolabe, b)) if (!sp.tier || sp.tier === "kinh_dien") add(sp.cachType);
+  for (const b of branches) for (const sp of specialsAt(astrolabe, b, matches)) if (!sp.tier || sp.tier === "kinh_dien") add(sp.cachType);
   return { dac, phanvi };
 }
 
@@ -174,7 +183,7 @@ function buildSpecialPatternBlock(astrolabe: Astrolabe, branches: string[], matc
   const seen = new Set<string>();
   const out: string[] = [];
   for (const b of branches) {
-    for (const sp of detectSpecialPatterns(astrolabe, b)) {
+    for (const sp of specialsAt(astrolabe, b, matches)) {
       if ((sp.tier ?? "kinh_dien") !== "kinh_dien" || sp.id.startsWith("tam-khong")) continue;
       if (matches.some((m) => (m.vi_label ?? "").startsWith(sp.name))) continue;
       const key = `${sp.id}|${sp.evidence}`;

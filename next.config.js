@@ -1,6 +1,15 @@
+const fs = require("node:fs");
+const path = require("node:path");
+
+// Phiên bản kho kiến thức → tên tệp tĩnh public/data/cach-cuc.<ver>.json (xem scripts/content/build-cach-cuc-static.mjs).
+const KNOWLEDGE_VERSION = /export const KNOWLEDGE_VERSION\s*=\s*"([^"]+)"/.exec(
+  fs.readFileSync(path.join(__dirname, "src/lib/server/knowledge-db.ts"), "utf8"),
+)?.[1];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  env: { NEXT_PUBLIC_KNOWLEDGE_VERSION: KNOWLEDGE_VERSION ?? "" },
   async headers() {
     // Trang cần đăng nhập / cá nhân / giao thức máy: chặn index ở tầng HTTP (cả với crawler bỏ qua robots.txt).
     const noindex = { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" };

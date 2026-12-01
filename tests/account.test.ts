@@ -6,7 +6,7 @@ let session: { id: string; email: string } | null = null;
 const sent: { to: string; code: string; type: string }[] = [];
 
 vi.mock("@/lib/db/d1", async (orig) => ({ ...(await orig<typeof import("@/lib/db/d1")>()), getDB: () => db }));
-vi.mock("@/lib/auth/server", () => ({ getSessionUser: async () => session, getAuth: () => ({}) }));
+vi.mock("@/lib/auth/session", () => ({ getSessionUser: async () => session, getAuth: () => ({}) }));
 vi.mock("@/lib/auth/email", async (orig) => ({
   ...(await orig<typeof import("@/lib/auth/email")>()),
   sendOtpEmail: async (to: string, code: string, type: string) => { sent.push({ to, code, type }); },

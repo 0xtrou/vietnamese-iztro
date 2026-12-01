@@ -75,6 +75,8 @@ export interface SpecialPatternMatch {
   tier?: "kinh_dien" | "phu";
   /** ky_cach | phan_vi_ky_cach | pha_cach | cach (mặc định cach). */
   cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach";
+  /** Tên các cách trùng đã gộp vào mẫu này (cach-cuc-dedup.ts). */
+  merged?: string[];
 }
 
 export interface NarrativeSet {

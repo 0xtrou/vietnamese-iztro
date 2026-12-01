@@ -89,7 +89,7 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
   const { status, index } = useKnowledge();
   const { frame, layer } = useSettings();
   const chartId = /^\/chart\/([^/]+)/.exec(usePathname() ?? "")?.[1] ?? null;
-  const cachCuc = useCachCuc(chartId, period);
+  const cachCuc = useCachCuc(astrolabe, period);
   const cachCucRow = cachCuc.status === "ready" ? cachCuc.byBranch.get(cell.branch) : undefined;
   const cachCucNames = cachCucRow ? [...cachCucRow.cachCuc.filter((c) => c.tier === "kinh_dien").map((c) => c.label || c.name), ...cachCucRow.specialPatterns.map((s) => s.name)] : [];
   const cachCucPhu = cachCucRow ? cachCucRow.cachCuc.filter((c) => c.tier !== "kinh_dien").length : 0;

@@ -64,7 +64,7 @@ export interface LifeMapProps {
 
 export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, selected, onSelect, onOverview, compact, pinned }: LifeMapProps) {
   const chartId = /^\/chart\/([^/]+)/.exec(usePathname() ?? "")?.[1] ?? null;
-  const cachState = useCachCuc(chartId, period);
+  const cachState = useCachCuc(astrolabe, period);
   const cachByBranch = useMemo(() => {
     const m = new Map<string, ReturnType<typeof cachLinesOf>>();
     if (cachState.status === "ready") cachState.byBranch.forEach((row, b) => m.set(b, cachLinesOf(row)));

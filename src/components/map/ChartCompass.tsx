@@ -120,7 +120,7 @@ export function CompassFull({ astrolabe, input, period, phiHoa, onOverview }: Co
           </div>
         </div>
       </div>
-      <ChartComboTotal period={period} />
+      <ChartComboTotal astrolabe={astrolabe} period={period} />
       <div>
         <button
           type="button"
@@ -156,7 +156,7 @@ export function CompassCell({ astrolabe, input, period, phiHoa, onOverview, mini
         <div style={{ fontSize: 11.5, fontWeight: 500, maxWidth: "100%", overflowWrap: "anywhere" }}>
           {period.label}
         </div>
-        <ChartComboTotal period={period} size="tiny" />
+        <ChartComboTotal astrolabe={astrolabe} period={period} size="tiny" />
         <button
           type="button"
           onClick={onOverview}

@@ -1,0 +1,189 @@
+/**
+ * Gộp cách cục trùng (cach-cuc-dedup.ts), phá cách phái sinh (cach-cuc-post.ts) và tính cách cục phía client
+ * (cach-cuc-compute.ts + tệp tĩnh public/data) phải cho đúng kết quả của đường server (matcher D1).
+ */
+import { describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+// @ts-expect-error — script .mjs thuần, không có kiểu
+import { buildCachCucRows, readKnowledgeVersion } from "../scripts/content/build-cach-cuc-static.mjs";
+
+let serverRows: Record<string, unknown>[] = [];
+vi.mock("@/lib/db/d1", async (orig) => ({
+  ...(await orig<typeof import("@/lib/db/d1")>()),
+  getDB: () => ({ prepare: () => ({ all: async () => ({ results: serverRows }) }) }),
+}));
+
+import { computeAstrolabe, resolvePeriod, type BirthInput, type PeriodKind } from "@/lib/iztro-service";
+import { computeChartCachCuc, type PalaceCachCuc } from "@/lib/cach-cuc-compute";
+import { SUPERSEDES } from "@/lib/cach-cuc-dedup";
+import { findCachCucAndSpecials, invalidateCachCucCache } from "@/lib/server/cach-cuc-matcher";
+import { compose } from "@/lib/interpretation/composer";
+import { resolvePhiHoa } from "@/lib/iztro-service";
+
+const CONTENT = resolve(__dirname, "../content/cach_cuc.jsonl");
+const fullRows = readFileSync(CONTENT, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) as Record<string, unknown>[];
+const staticRows = buildCachCucRows(resolve(__dirname, ".."));
+
+const REF = new Date("2026-12-01T00:00:00Z");
+const chartOf = (input: BirthInput, kind: PeriodKind = "natal") => {
+  const astrolabe = computeAstrolabe(input);
+  const period = resolvePeriod(astrolabe, kind, REF);
+  return { astrolabe, period };
+};
+const SAMPLE: BirthInput = { name: "x", gender: "male", calendar: "solar", date: "1996-9-21", timeIndex: 0 };
+const compute = (input: BirthInput, kind: PeriodKind = "natal") => {
+  const { astrolabe, period } = chartOf(input, kind);
+  return computeChartCachCuc(astrolabe, period, staticRows);
+};
+const at = (res: PalaceCachCuc[], branch: string) => res.find((p) => p.branch === branch)!;
+
+describe("tệp tĩnh cách cục", () => {
+  it("đủ luật, đúng trường, tên tệp theo KNOWLEDGE_VERSION", () => {
+    expect(staticRows.length).toBe(fullRows.length);
+    expect(readKnowledgeVersion(resolve(__dirname, ".."))).toMatch(/^k\d+$/);
+    const want = ["branch_constraints", "brightness_conditions", "cach_type", "category", "description", "excluded_stars", "light_side", "ly_do_loai", "name", "outcome_summary", "position_type", "required_stars", "shadow_side", "tier", "vi_label"];
+    for (const r of staticRows) expect(Object.keys(r).sort()).toEqual(want);
+  });
+});
+
+describe("gộp trùng ở cung Mệnh lá số 1996-09-21 giờ Tý nam", () => {
+  const res = compute(SAMPLE);
+  const menh = at(res, "Dậu");
+
+  it("Mệnh Dậu còn đúng 1 thẻ cho nhóm Tam Minh cứu Nhật hãm", () => {
+    expect(menh.palaceName).toBe("Mệnh");
+    const cards = [
+      ...menh.cachCuc.map((c) => c.label),
+      ...menh.specialPatterns.map((s) => s.name),
+    ].filter((n) => /Tam Minh cứu Nhật|Thái Dương hãm gặp|Đào Hồng Hỉ|Thái Dương hãm địa gặp nhiều sao/.test(n));
+    expect(cards).toHaveLength(1);
+    expect(cards[0]).toMatch(/Tam Minh cứu Nhật hãm/);
+    const tamMinh = menh.cachCuc.find((c) => /Tam Minh cứu Nhật/.test(c.label))!;
+    expect(tamMinh.merged?.join(" | ")).toMatch(/Đào Hồng Hỉ/);
+    expect(tamMinh.merged?.join(" | ")).toMatch(/nhiều sao sáng sủa/);
+  });
+
+  it("Mệnh Dậu còn đúng 1 thẻ cho nhóm hãm gặp Tuần, Triệt (detector gộp các luật từng sao)", () => {
+    const cards = [
+      ...menh.cachCuc.map((c) => c.label),
+      ...menh.specialPatterns.map((s) => s.name),
+    ].filter((n) => /Hãm \+ Tuần|Hãm \+ Triệt|hãm địa gặp Tuần Triệt/.test(n));
+    expect(cards).toEqual(["Chính tinh hãm địa gặp Tuần Triệt án ngữ"]);
+    const sp = menh.specialPatterns.find((s) => s.id === "tuan-triet-ham-sang")!;
+    expect(sp.merged?.join(" | ")).toMatch(/Thái Dương Hãm \+ Tuần/);
+    expect(sp.merged?.join(" | ")).toMatch(/Thiên Lương Hãm \+ Tuần/);
+  });
+
+  it("Đào Không Sát, Tuần án ngữ Mệnh: mỗi nhóm một thẻ", () => {
+    const labels = menh.cachCuc.map((c) => c.label);
+    expect(labels.filter((n) => /Đào Không Sát|Đào Hoa Kiếp Sát/.test(n))).toHaveLength(1);
+    expect(labels.filter((n) => /Tuần án ngữ Mệnh|Đức tinh Tuần Triệt/.test(n))).toHaveLength(1);
+  });
+});
+
+/** Mọi cặp (giữ, bị thay) khai báo bằng tên cụ thể trong SUPERSEDES không được cùng hiện ở một cung. */
+describe("quét nhiều lá số: không còn cặp trùng trong bảng", () => {
+  const pairs: [string, string][] = [];
+  const ref = (x: unknown) => (typeof x === "string" ? x : null);
+  for (const e of SUPERSEDES) {
+    const k = ref(e.keep);
+    if (!k) continue;
+    for (const d of e.drop) if (ref(d)) pairs.push([k, ref(d)!]);
+  }
+  const keyOf = (p: PalaceCachCuc) => new Set([...p.cachCuc.map((c) => `r:${c.name}`), ...p.specialPatterns.map((s) => `s:${s.id}`)]);
+
+  it("600 palace ngẫu nhiên", () => {
+    let seed = 20261201;
+    const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+    let palaces = 0;
+    for (let i = 0; i < 25; i++) {
+      const input: BirthInput = {
+        name: "x", gender: rnd() < 0.5 ? "male" : "female", calendar: "solar",
+        date: `${1940 + Math.floor(rnd() * 70)}-${1 + Math.floor(rnd() * 12)}-${1 + Math.floor(rnd() * 28)}`, timeIndex: Math.floor(rnd() * 12),
+      };
+      for (const p of compute(input)) {
+        palaces++;
+        const have = keyOf(p);
+        for (const [keep, drop] of pairs) expect(have.has(keep) && have.has(drop), `${input.date} ${p.branch}: ${keep} + ${drop}`).toBe(false);
+        // cùng một cách không hiện hai lần
+        expect(new Set(p.cachCuc.map((c) => c.name)).size).toBe(p.cachCuc.length);
+      }
+    }
+    expect(palaces).toBe(25 * 12);
+  });
+});
+
+describe("phá cách phái sinh (đắc cách bị Tuần/Triệt án ngữ)", () => {
+  // 1960-07-15 giờ Mão (timeIndex 3) nam: Điền Trạch tại Mùi có Thiên Phủ + Triệt, Nhật Nguyệt giáp Tài (Phủ cư Mùi)
+  const { astrolabe, period } = chartOf({ name: "x", gender: "male", calendar: "solar", date: "1960-7-15", timeIndex: 3 });
+  const res = computeChartCachCuc(astrolabe, period, staticRows);
+  const mui = at(res, "Mùi");
+
+  it("Điền Trạch Mùi: đắc cách Nhật Nguyệt giáp Tài và phá cách phái sinh cùng hiện", () => {
+    expect(mui.palaceName).toBe("Điền Trạch");
+    const dac = mui.cachCuc.find((c) => c.label === "Nhật Nguyệt giáp Tài (Phủ cư Mùi)")!;
+    expect(dac.cachType).toBe("ky_cach");
+    const pha = mui.cachCuc.find((c) => c.derived && c.label.includes("Nhật Nguyệt giáp Tài (Phủ cư Mùi)"))!;
+    expect(pha).toBeTruthy();
+    expect(pha.cachType).toBe("pha_cach");
+    expect(pha.tier).toBe(dac.tier);
+    expect(pha.label).toMatch(/^Đắc cách bị Triệt án ngữ — /);
+    expect(pha.evidence.join(" ")).toMatch(/Triệt án ngữ cung này \(đóng cặp [^)]*Mùi[^)]*\)/);
+    expect(pha.evidence.join(" ")).toMatch(/đắc cách: Nhật Nguyệt giáp Tài/);
+    expect(pha.lyDoLoai).toMatch(/Tuần hoặc Triệt án ngữ/);
+  });
+
+  it("không phái sinh ở Tật Ách, ở cách đòi Tuần/Triệt hay vô chính diệu (Tam Không)", () => {
+    let seen = 0;
+    let seed = 4242;
+    const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+    for (let i = 0; i < 30; i++) {
+      const input: BirthInput = { name: "x", gender: "female", calendar: "solar", date: `${1945 + Math.floor(rnd() * 60)}-${1 + Math.floor(rnd() * 12)}-${1 + Math.floor(rnd() * 28)}`, timeIndex: Math.floor(rnd() * 12) };
+      const r = compute(input);
+      for (const p of r) {
+        const derived = p.cachCuc.filter((c) => c.derived);
+        seen += derived.length;
+        if (p.palaceName === "Tật Ách") expect(derived).toHaveLength(0);
+        for (const d of derived) {
+          expect(d.cachType).toBe("pha_cach");
+          expect(d.label).not.toMatch(/Tam Không|vô chính diệu|Tật Ách/);
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+});
+
+describe("tính cách cục phía client == đường server (matcher D1)", () => {
+  const asD1 = (r: Record<string, unknown>) => ({
+    ...r,
+    required_stars: JSON.stringify(r.required_stars), brightness_conditions: JSON.stringify(r.brightness_conditions),
+    excluded_stars: JSON.stringify(r.excluded_stars), branch_constraints: JSON.stringify(r.branch_constraints),
+    modifiers: JSON.stringify(r.modifiers ?? null), citation: JSON.stringify(r.citation ?? null),
+  });
+  const cases: [string, BirthInput, PeriodKind][] = [
+    ["1996-09-21 Tý nam", SAMPLE, "natal"],
+    ["1960-07-15 Mão nam", { name: "x", gender: "male", calendar: "solar", date: "1960-7-15", timeIndex: 3 }, "natal"],
+    ["1985-02-15 Dậu nam, đại hạn", { name: "x", gender: "male", calendar: "solar", date: "1985-2-15", timeIndex: 9 }, "decadal"],
+    ["1978-04-04 Tuất nữ, lưu niên", { name: "x", gender: "female", calendar: "solar", date: "1978-4-4", timeIndex: 10 }, "yearly"],
+  ];
+  for (const [label, input, kind] of cases) {
+    it(label, async () => {
+      serverRows = fullRows.map(asD1);
+      invalidateCachCucCache();
+      const { astrolabe, period } = chartOf(input, kind);
+      const client = computeChartCachCuc(astrolabe, period, staticRows);
+
+      // đường server: matcher D1 + detector của compose (như chart-export.buildPalaces)
+      const phiHoa = resolvePhiHoa(astrolabe, period);
+      for (const row of client) {
+        const narrative = compose({ astrolabe, palaceBranch: row.branch, period, phiHoa });
+        const srv = await findCachCucAndSpecials(astrolabe, row.branch, narrative?.specialPatterns);
+        expect(srv.rules.map((r) => r.name), `${label} ${row.branch}`).toEqual(row.cachCuc.map((c) => c.name));
+        expect(srv.rules.map((r) => r.evidence), `${label} ${row.branch} evidence`).toEqual(row.cachCuc.map((c) => c.evidence));
+        expect(srv.specials.map((s) => s.id)).toEqual(row.specialPatterns.map((s) => s.id));
+      }
+    });
+  }
+});

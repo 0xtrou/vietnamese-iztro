@@ -7,7 +7,7 @@ vi.mock("@/lib/db/d1", async (orig) => ({
   ...(await orig<typeof import("@/lib/db/d1")>()),
   getDB: () => db,
 }));
-vi.mock("@/lib/auth/server", () => ({ getSessionUser: async () => sessionUser }));
+vi.mock("@/lib/auth/session", () => ({ getSessionUser: async () => sessionUser }));
 
 import { listSavedReadings } from "@/lib/actions/readings";
 

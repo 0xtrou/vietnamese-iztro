@@ -1,12 +1,17 @@
 import { getChart } from "@/lib/actions/chart";
-import { exportChart, PERIOD_KINDS } from "@/lib/server/chart-export";
+import { PERIOD_KINDS } from "@/lib/server/chart-export";
+import { deriveAstrolabeAndPeriod } from "@/lib/server/build-payload";
+import { getAllCachCucRules } from "@/lib/server/cach-cuc-matcher";
+import { computeChartCachCuc } from "@/lib/cach-cuc-compute";
 import type { PeriodKind } from "@/lib/iztro-service";
 
 export const dynamic = "force-dynamic";
 
 /**
- * Cách cục + mẫu đặc biệt theo chi của một lá số, cho UI (trang cung, panel Luận cung).
- * Quyền như trang lá số: public ai xem được, private chỉ chủ (getChart). Dùng lại cache của chart-export (mức overview).
+ * Cách cục + mẫu đặc biệt theo chi của một lá số (cho agent / công cụ ngoài). KHÔNG còn dùng bởi giao diện:
+ * UI tính cách cục ngay trong trình duyệt (src/components/cach-cuc/useCachCuc.ts + tệp tĩnh public/data/cach-cuc.<ver>.json)
+ * để khỏi tốn CPU Worker. Cùng hàm tính với phía client (src/lib/cach-cuc-compute.ts).
+ * Quyền như trang lá số: public ai xem được, private chỉ chủ (getChart).
  */
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   const chart = await getChart(params.id);
@@ -19,14 +24,8 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
     return Response.json({ error: "Tham số vận hạn không hợp lệ" }, { status: 400 });
   }
   try {
-    const { json } = await exportChart(chart, { periodKind: kind, refYear, level: "overview" });
-    const palaces = json.palaces.map((p) => ({
-      branch: p.branch,
-      palaceName: p.name,
-      cachCuc: p.cachCuc,
-      // Mẫu đặc biệt trùng tên với một luật cách cục đã khớp tại cung (vd "Cung vô chính diệu đắc Tam Không") → bỏ để khỏi hiện hai lần.
-      specialPatterns: p.specialPatterns.filter((s) => !p.cachCuc.some((c) => (c.label ?? "").startsWith(s.name))).map((s) => ({ id: s.id, name: s.name, evidence: s.evidence, evidenceLines: s.evidenceLines ?? [s.evidence], lyDoLoai: s.lyDoLoai ?? null, layers: s.layers, tier: s.tier ?? "kinh_dien", cachType: s.cachType ?? "cach" })),
-    }));
+    const { astrolabe, period } = deriveAstrolabeAndPeriod(chart, { periodKind: kind, refYear } as Parameters<typeof deriveAstrolabeAndPeriod>[1]);
+    const palaces = computeChartCachCuc(astrolabe, period, await getAllCachCucRules());
     return Response.json(
       { palaces },
       { headers: { "Cache-Control": chart.is_public ? "public, max-age=0, s-maxage=300, stale-while-revalidate=600" : "private, no-store" } },

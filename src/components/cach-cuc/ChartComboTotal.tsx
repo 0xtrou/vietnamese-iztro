@@ -3,15 +3,15 @@
 /** Badge TỔNG cho cả lá số ("Đắc cách ×A · Phản vi kỳ cách ×B") — bấm mở danh sách theo cung. */
 import { useMemo } from "react";
 import { usePathname } from "next/navigation";
-import type { PeriodInfo } from "@/lib/iztro-service";
+import type { Astrolabe, PeriodInfo } from "@/lib/iztro-service";
 import { periodQuery } from "@/components/detail/DetailBar";
 import { ComboBadge } from "./ComboBadge";
 import { comboOfChart } from "./combo";
 import { useCachCuc } from "./useCachCuc";
 
-export function ChartComboTotal({ period, size = "normal" }: { period: PeriodInfo; size?: "normal" | "small" | "tiny" }) {
+export function ChartComboTotal({ astrolabe, period, size = "normal" }: { astrolabe: Astrolabe; period: PeriodInfo; size?: "normal" | "small" | "tiny" }) {
   const chartId = /^\/chart\/([^/]+)/.exec(usePathname() ?? "")?.[1] ?? null;
-  const state = useCachCuc(chartId, period);
+  const state = useCachCuc(astrolabe, period);
   const q = periodQuery(period);
   const total = useMemo(() => (state.status === "ready" ? comboOfChart(state.byBranch) : null), [state]);
   if (!chartId || !total || (total.dac.length === 0 && total.phanvi.length === 0)) return null;
