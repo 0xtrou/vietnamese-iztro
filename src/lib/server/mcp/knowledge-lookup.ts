@@ -64,7 +64,7 @@ export async function lookupKnowledge(kind: KnowledgeKind, name: string): Promis
       const rows = dump!.stars;
       names = rows.map((r) => r.name);
       out = (q ? pick(rows, q, (r) => [r.name]) : []).map((r) =>
-        md(`${r.name} (${r.category})`, { "Ngũ hành": r.ngu_hanh, "Hình mẫu": r.archetype, "Mô tả": r.description, "Mặt sáng": r.light_side, "Mặt bóng": r.shadow_side, "Theo độ sáng": r.brightness_notes, "Hay đi cùng": r.partners }));
+        md(`${r.name} (${r.category})`, { "Ngũ hành": r.ngu_hanh, "Hình mẫu": r.archetype, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side, "Theo độ sáng": r.brightness_notes, "Hay đi cùng": r.partners }));
       break;
     }
     case "palace": {
@@ -78,7 +78,7 @@ export async function lookupKnowledge(kind: KnowledgeKind, name: string): Promis
       const rows = dump!.mutagens;
       names = rows.map((r) => r.vi_label);
       out = (q ? pick(rows, q, (r) => [r.key, r.vi_label]) : []).map((r) =>
-        md(`Hóa ${r.vi_label}`, { "Mô tả": r.description, "Phi hóa đi ra": r.outgoing_meaning, "Tự hóa": r.self_meaning, "Đáp vào": r.landing_meaning, "Mặt sáng": r.light_side, "Mặt bóng": r.shadow_side }));
+        md(`Hóa ${r.vi_label}`, { "Mô tả": r.description, "Phi hóa đi ra": r.outgoing_meaning, "Tự hóa": r.self_meaning, "Đáp vào": r.landing_meaning, "Thuận": r.light_side, "Nghịch": r.shadow_side }));
       break;
     }
     case "brightness": {
@@ -106,8 +106,8 @@ export async function lookupKnowledge(kind: KnowledgeKind, name: string): Promis
       names = rows.map((r) => (r.kind === "star" ? r.key : `${r.key} — ${r.title}`));
       out = (q ? pick(rows, q, (r) => (r.kind === "star" ? [r.key, r.title] : [r.key, r.title, triadOf(r), TRANG_SINH_TRIADS[triadOf(r)]?.label ?? ""])) : []).map((r) =>
         r.kind === "star"
-          ? md(`Sao Tràng Sinh: ${r.key} — ${r.title}`, { "Bản chất": r.essence, "Mô tả": r.description, "Mặt sáng": r.light_side, "Mặt bóng": r.shadow_side, "Khi ở cung": r.palace_notes })
-          : md(`Bộ tam hợp ${TRANG_SINH_TRIADS[triadOf(r)]?.label ?? r.key} · ${groupLabel(r) === "chung" ? "bản chung" : `nhóm cung ${groupLabel(r)}`} — ${r.title}`, { "Ba sao": r.stars, "Bản chất": r.essence, "Mô tả": r.description, "Mặt sáng": r.light_side, "Mặt bóng": r.shadow_side }));
+          ? md(`Sao Tràng Sinh: ${r.key} — ${r.title}`, { "Bản chất": r.essence, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side, "Khi ở cung": r.palace_notes })
+          : md(`Bộ tam hợp ${TRANG_SINH_TRIADS[triadOf(r)]?.label ?? r.key} · ${groupLabel(r) === "chung" ? "bản chung" : `nhóm cung ${groupLabel(r)}`} — ${r.title}`, { "Ba sao": r.stars, "Bản chất": r.essence, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side }));
       break;
     }
     case "than_cu": {
@@ -116,14 +116,14 @@ export async function lookupKnowledge(kind: KnowledgeKind, name: string): Promis
       names = rows.map((r) => `${r.key} — ${r.title}`);
       const qq = q.replace(/^\s*thân\s*cư\s*/i, "");
       out = (q ? pick(rows, qq, (r) => [r.key, r.title]) : []).map((r) =>
-        md(`Thân cư ${r.key} — ${r.title}`, { "Bản chất": r.essence, "Mô tả": r.description, "Mặt sáng": r.light_side, "Mặt bóng": r.shadow_side }));
+        md(`Thân cư ${r.key} — ${r.title}`, { "Bản chất": r.essence, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side }));
       break;
     }
     case "cach_cuc": {
       const rows = await loadCachCuc();
       names = rows.map((r) => r.vi_label || r.name);
       out = (q ? pick(rows, q, (r) => [r.name, r.vi_label]) : []).map((r) =>
-        md(r.vi_label || r.name, { "Nhóm": [r.category, r.subcategory].filter(Boolean).join(" / "), "Hạng": r.tier === "kinh_dien" ? "Cách kinh điển" : "Phối hợp phụ", "Loại": CACH_TYPE_VI[r.cach_type ?? "cach"] ?? null, "Lý do xếp loại": r.ly_do_loai, "Sao cần có": r.required_stars, "Hình mẫu": r.archetype, "Mô tả": r.description, "Mặt sáng": r.light_side, "Mặt bóng": r.shadow_side, "Tóm tắt": r.outcome_summary }));
+        md(r.vi_label || r.name, { "Nhóm": [r.category, r.subcategory].filter(Boolean).join(" / "), "Hạng": r.tier === "kinh_dien" ? "Cách kinh điển" : "Phối hợp phụ", "Loại": CACH_TYPE_VI[r.cach_type ?? "cach"] ?? null, "Lý do xếp loại": r.ly_do_loai, "Sao cần có": r.required_stars, "Hình mẫu": r.archetype, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side, "Tóm tắt": r.outcome_summary }));
       break;
     }
   }

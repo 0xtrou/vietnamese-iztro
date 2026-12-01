@@ -2,7 +2,7 @@
 
 /**
  * Khối "Cách cục" trên trang cung (anchor #cach-cuc): cách cục khớp tại cung (nhãn + tóm tắt, mở ra xem mô tả /
- * mặt sáng / mặt khuất) và mẫu đặc biệt (tên + dẫn chứng + đoạn theo tầng đang chọn). Tải lười từ /api/chart/<id>/cach-cuc.
+ * thuận / nghịch) và mẫu đặc biệt (tên + dẫn chứng + đoạn theo tầng đang chọn). Tải lười từ /api/chart/<id>/cach-cuc.
  */
 import type { PeriodInfo } from "@/lib/iztro-service";
 import { useSettings } from "@/lib/settings-context";
@@ -72,7 +72,7 @@ function CachCucCard({ item }: { item: CachCucItem }) {
       {item.outcomeSummary && <span style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.55 }}>{item.outcomeSummary}</span>}
       {hasMore && (
         <details style={{ marginTop: 2 }}>
-          <summary style={{ cursor: "pointer", minHeight: 44, display: "flex", alignItems: "center", fontSize: 13, fontWeight: 600, color: "var(--accent)" }}>Xem mô tả, mặt sáng, mặt khuất</summary>
+          <summary style={{ cursor: "pointer", minHeight: 44, display: "flex", alignItems: "center", fontSize: 13, fontWeight: 600, color: "var(--accent)" }}>Xem mô tả, thuận, nghịch</summary>
           <div style={{ marginTop: 4, display: "flex", flexDirection: "column", gap: 10 }}>
             {item.description && (
               <div style={{ fontFamily: "var(--serif)", fontSize: 16, lineHeight: 1.6 }}>
@@ -83,13 +83,13 @@ function CachCucCard({ item }: { item: CachCucItem }) {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 10 }}>
                 {item.lightSide && (
                   <div style={{ ...card, padding: "10px 12px" }}>
-                    <div style={{ ...eyebrow, fontSize: 10, marginBottom: 4 }}>Mặt sáng</div>
+                    <div style={{ ...eyebrow, fontSize: 10, marginBottom: 4 }}>Thuận</div>
                     <div style={{ fontSize: 14, lineHeight: 1.6 }}>{item.lightSide}</div>
                   </div>
                 )}
                 {item.shadowSide && (
                   <div style={{ ...card, padding: "10px 12px", background: "var(--paper-deep)" }}>
-                    <div style={{ ...eyebrow, fontSize: 10, marginBottom: 4 }}>Mặt khuất</div>
+                    <div style={{ ...eyebrow, fontSize: 10, marginBottom: 4 }}>Nghịch</div>
                     <div style={{ fontSize: 14, lineHeight: 1.6 }}>{item.shadowSide}</div>
                   </div>
                 )}

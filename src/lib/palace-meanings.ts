@@ -124,13 +124,13 @@ const PALACE_MEANINGS: Record<string, PalaceMeaning> = {
   },
   "Tật Ách": {
     origin: "Tân Biên: xem cung Tật Ách để biết về những tì vết trong người, bệnh tật có thể mắc và tai ương.",
-    essence: "Lớp học về mặt khuất — vô thức + cơ thể + phản ứng khi chịu áp lực.",
+    essence: "Lớp học về phần ẩn — vô thức + cơ thể + phản ứng khi chịu áp lực.",
     domain: "Bài học qua sức khỏe, tai nạn, phản ứng cơ thể với áp lực + môi trường. Khi học được = biết nghe thân thể; khi chưa học = bệnh tật là tiếng kêu của bài học chưa được nghe.",
     psychological: "Thế giới vô thức + bóng tối tâm lý + cơ chế phòng vệ. 'Vị quan tòa nội tâm', dồn nén, khuôn mẫu phản ứng tự động. Đây là vùng tổn thương đang chờ được nhìn thấy.",
     spiritual: "Bài học nghiệp duyên của Tật Ách là biết lùi lại để quan sát thân tâm thay vì chỉ vùng vẫy với triệu chứng. Cung này nhắc người đọc phân biệt tín hiệu cần chăm sóc với nỗi sợ đang điều khiển mình.",
     dimensions: [
       { name: "Sức khỏe thân thể", note: "bệnh tật, các bộ phận yếu, tai nạn thân thể" },
-      { name: "Tâm lý + cảm xúc + vô thức", modern: true, note: "mặt khuất của bản thân, cơ chế phòng vệ, niềm tin sâu mặc định" },
+      { name: "Tâm lý + cảm xúc + vô thức", modern: true, note: "phần ẩn của bản thân, cơ chế phòng vệ, niềm tin sâu mặc định" },
       { name: "Tổn thương quá khứ chưa lành", modern: true, note: "vết thương sớm vẫn đang ảnh hưởng phản ứng hiện tại" },
       { name: "Phản ứng cơ thể với áp lực", modern: true, note: "áp lực biểu hiện ra thân thể: đau đầu, mất ngủ, tiêu hóa..." },
       { name: "'Vận đen' / khúc mắc khó nói", modern: true, note: "các trở ngại không giải thích logic được" },
@@ -171,7 +171,7 @@ const PALACE_MEANINGS: Record<string, PalaceMeaning> = {
     origin: "Tân Biên gọi cung này là Thê Thiếp (Phu Quân): xem để biết về vợ chồng, việc lập gia đình và hạnh phúc gia đạo.",
     essence: "Lớp học về thân mật — 'tôi hòa nhịp thế nào với người khác'.",
     domain: "Bài học qua vợ/chồng, người yêu, đối tác có cam kết sâu. Khi học được = liên kết bình đẳng; khi chưa học = phụ thuộc, thao túng hoặc tránh né thân mật.",
-    psychological: "Quan hệ thân mật = gương 1:1 sắc nhất. Người bạn yêu = mặt khuất của bạn được người khác đóng vai. Vùng cần nhìn lại: ngừng phóng chiếu, thấy người đồng hành như chính họ.",
+    psychological: "Quan hệ thân mật = gương 1:1 sắc nhất. Người bạn yêu = phần ẩn của bạn được người khác đóng vai. Vùng cần nhìn lại: ngừng phóng chiếu, thấy người đồng hành như chính họ.",
     spiritual: "Bài học nghiệp duyên của Phu Thê nằm ở cách hai người mài giũa lẫn nhau trong cam kết. Người đồng hành không đến để làm bạn hoàn chỉnh, mà để soi rõ phần bạn cần nhận lại và chịu trách nhiệm.",
     dimensions: [
       { name: "Vợ / chồng (hôn nhân chính thức)", note: "cam kết dài hạn có giấy — dấu vết nghiệp duyên mạnh nhất" },

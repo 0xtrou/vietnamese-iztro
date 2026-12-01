@@ -34,7 +34,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Vững vàng và nỗi ngại tỏ ra yếu",
-        body: "Ở mảng này, người có cung Tử Phủ giữ bình tĩnh khá giỏi và tự kiềm chế được mình. Họ hay là người đứng ra thu xếp khi mọi người rối. Mặt khuất là khó cho phép mình yếu, vì sợ mất hình ảnh vững vàng đã quen giữ. Mệt cũng ít nói, lo cũng tự ôm.",
+        body: "Ở mảng này, người có cung Tử Phủ giữ bình tĩnh khá giỏi và tự kiềm chế được mình. Họ hay là người đứng ra thu xếp khi mọi người rối. Khi nghịch, họ khó cho phép mình yếu, vì sợ mất hình ảnh vững vàng đã quen giữ. Mệt cũng ít nói, lo cũng tự ôm.",
       },
       tamlinh: {
         title: "Một trục tự chủ vững",
@@ -84,7 +84,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Cái tôi cần một người giữ phép bên trong",
-        body: "Tử Vi trả lời câu mình là ai, Thiên Tướng đưa ra khuôn phép để cư xử. Khi hai bên cân, người này tự tin mà vẫn có chừng mực. Khi nghịch, họ dễ dựa quá nhiều vào quy tắc bên ngoài, vào lễ nghĩa và kỳ vọng của người khác, để biết mình có giá trị hay không.",
+        body: "Tử Vi trả lời câu mình là ai, Thiên Tướng đưa ra khuôn phép để cư xử. Khi thuận, hai bên cân, người này tự tin mà vẫn có chừng mực. Khi nghịch, họ dễ dựa quá nhiều vào quy tắc bên ngoài, vào lễ nghĩa và kỳ vọng của người khác, để biết mình có giá trị hay không.",
       },
       tamlinh: {
         title: "Vua không đi một mình",
@@ -109,7 +109,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Nhu cầu làm mới mình",
-        body: "Có một nhu cầu liên tục làm mới mình. Ổn định quá lâu dễ sinh cảm giác bí bách. Đôi khi người này tự đẩy mình vào khủng hoảng để có cớ bắt đầu lại. Mặt khuất là phá một mối quan hệ hay một công việc đang yên chỉ để thoát cảm giác tù túng, trong khi sự tù túng ấy nằm ở bên trong nhiều hơn là ở hoàn cảnh.",
+        body: "Có một nhu cầu liên tục làm mới mình. Ổn định quá lâu dễ sinh cảm giác bí bách. Đôi khi người này tự đẩy mình vào khủng hoảng để có cớ bắt đầu lại. Khi nghịch, họ phá một mối quan hệ hay một công việc đang yên chỉ để thoát cảm giác tù túng, trong khi sự tù túng ấy nằm ở bên trong nhiều hơn là ở hoàn cảnh.",
       },
       tamlinh: {
         title: "Nhiều lần đổi hướng để làm lại",
@@ -159,7 +159,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Vị quan toà bên trong",
-        body: "Hóa Kỵ tạo bất mãn ngầm, Đà La khiến tâm trí nghĩ đi nghĩ lại một vết thương cũ, Thiên Hình tự xét mình rất gắt. Gộp lại, chúng dựng lên một vị quan toà bên trong, lúc nào cũng soi và ít khi tha cho chính mình. Mặt sáng là sự nghiêm túc, làm việc gì cũng kỹ. Mặt tối là coi những lời tự kết tội ấy như sự thật về bản thân.",
+        body: "Hóa Kỵ tạo bất mãn ngầm, Đà La khiến tâm trí nghĩ đi nghĩ lại một vết thương cũ, Thiên Hình tự xét mình rất gắt. Gộp lại, chúng dựng lên một vị quan toà bên trong, lúc nào cũng soi và ít khi tha cho chính mình. Khi thuận, đó là sự nghiêm túc, làm việc gì cũng kỹ. Khi nghịch, họ coi những lời tự kết tội ấy như sự thật về bản thân.",
       },
       tamlinh: {
         title: "Nhìn lại tiếng phán xét bên trong",
@@ -184,7 +184,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Cảm giác nền móng có thể sụp",
-        body: "Bên dưới có một linh cảm dai dẳng rằng mọi thứ có thể sụp, đôi khi chẳng vì lý do gì rõ. Để tự vệ, người này có thể không dốc hết lòng vào điều gì. Mặt sáng là sự tỉnh táo, ít ảo tưởng. Mặt tối là thận trọng biến thành tự cách ly, giữ khoảng cách cả với những người đáng tin.",
+        body: "Bên dưới có một linh cảm dai dẳng rằng mọi thứ có thể sụp, đôi khi chẳng vì lý do gì rõ. Để tự vệ, người này có thể không dốc hết lòng vào điều gì. Khi thuận, đó là sự tỉnh táo, ít ảo tưởng. Khi nghịch, thận trọng biến thành tự cách ly, giữ khoảng cách cả với những người đáng tin.",
       },
       tamlinh: {
         title: "Kết quả nào cũng tạm",
@@ -234,7 +234,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Kiêu hãnh ngầm và nỗi cô đơn của người có gu riêng",
-        body: "Bên trong có một sự kiêu hãnh không ồn ào. Người này không cần ai công nhận mới biết mình khác. Mặt khuất là cô đơn, không phải vì thiếu người quanh mình, mà vì khó gặp người cùng nhịp cảm. Từ chỗ thấy mình khác đến chỗ thấy mình hơn người chỉ cách nhau một bước ngắn.",
+        body: "Bên trong có một sự kiêu hãnh không ồn ào. Người này không cần ai công nhận mới biết mình khác. Khi nghịch, người này cô đơn, không phải vì thiếu người quanh mình, mà vì khó gặp người cùng nhịp cảm. Từ chỗ thấy mình khác đến chỗ thấy mình hơn người chỉ cách nhau một bước ngắn.",
       },
       tamlinh: {
         title: "Dấu ấn của sự tu dưỡng",
@@ -309,7 +309,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Sức hút với người muốn giúp",
-        body: "Có một nét dễ mến tự nhiên khiến người khác muốn giúp. Mặt sáng là cửa thường mở ra nhanh hơn. Mặt tối có hai đầu: coi sự giúp đỡ là điều hiển nhiên, hoặc thấy mình kém cỏi vì không tự làm được tất cả.",
+        body: "Có một nét dễ mến tự nhiên khiến người khác muốn giúp. Khi thuận, cửa thường mở ra nhanh hơn. Khi nghịch có hai đầu: coi sự giúp đỡ là điều hiển nhiên, hoặc thấy mình kém cỏi vì không tự làm được tất cả.",
       },
       tamlinh: {
         title: "Duyên gặp người nâng đỡ",
@@ -334,7 +334,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Hăng hái nhất khi có đồng đội",
-        body: "Sức làm việc và tinh thần của người này phụ thuộc khá nhiều vào việc có người cùng làm hay không. Khi bị tách lẻ, họ dễ chùng xuống. Mặt sáng là biết phối hợp, biết chia việc. Mặt tối là khó tự đứng khi thiếu người, và đôi lúc lẫn lộn người quen với người thật sự cùng chí hướng.",
+        body: "Sức làm việc và tinh thần của người này phụ thuộc khá nhiều vào việc có người cùng làm hay không. Khi bị tách lẻ, họ dễ chùng xuống. Khi thuận, họ biết phối hợp, biết chia việc. Khi nghịch, họ khó tự đứng khi thiếu người, và đôi lúc lẫn lộn người quen với người thật sự cùng chí hướng.",
       },
       tamlinh: {
         title: "Không đi một mình",
@@ -359,7 +359,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Niềm tin rằng mình sẽ ổn",
-        body: "Bên dưới có một niềm tin rằng rồi mình sẽ ổn. Chính niềm tin ấy là một nguồn lực, giúp người này không hoảng khi gặp khó về vật chất. Mặt khuất là sự yên tâm dễ trượt thành ỷ lại, chờ mọi thứ tự đến thay vì tự tay lo.",
+        body: "Bên dưới có một niềm tin rằng rồi mình sẽ ổn. Chính niềm tin ấy là một nguồn lực, giúp người này không hoảng khi gặp khó về vật chất. Khi nghịch, sự yên tâm dễ trượt thành ỷ lại, chờ mọi thứ tự đến thay vì tự tay lo.",
       },
       tamlinh: {
         title: "Nguồn phúc nuôi người quanh mình",
@@ -384,7 +384,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Cơ chế phanh khẩn cấp",
-        body: "Khi cảm xúc hay suy nghĩ về mảng này lên đến đỉnh, có một cơ chế bên trong cắt ngang. Người có cung này tách ra được khỏi cơn cuốn và lùi lại để nhìn. Mặt sáng là không dễ rơi vào vòng xoáy. Mặt tối là phanh có khi bật quá sớm, cắt luôn cả những điều đang cần đi tiếp.",
+        body: "Khi cảm xúc hay suy nghĩ về mảng này lên đến đỉnh, có một cơ chế bên trong cắt ngang. Người có cung này tách ra được khỏi cơn cuốn và lùi lại để nhìn. Khi thuận, họ không dễ rơi vào vòng xoáy. Khi nghịch, phanh có khi bật quá sớm, cắt luôn cả những điều đang cần đi tiếp.",
       },
       tamlinh: {
         title: "Lùi lại để nhìn",
@@ -409,7 +409,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Nóng nhanh và uất ức ngầm",
-        body: "Bên trong có sự nóng nảy dễ bùng, đồng thời có những uất ức cũ chưa được giải. Mặt sáng là phản ứng nhanh, dám lên tiếng. Khi không có chỗ xả, sức nóng ấy quay vào trong thành tự giày vò, hoặc bùng vào người không liên quan.",
+        body: "Bên trong có sự nóng nảy dễ bùng, đồng thời có những uất ức cũ chưa được giải. Khi thuận, họ phản ứng nhanh, dám lên tiếng. Khi nghịch, không có chỗ xả, sức nóng ấy quay vào trong thành tự giày vò, hoặc bùng vào người không liên quan.",
       },
       tamlinh: {
         title: "Chuyển hoá cơn nóng",
@@ -434,7 +434,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Hai kiểu phản ứng phòng vệ",
-        body: "Kình Dương là bản năng đối đầu thẳng khi bị đe doạ. Đà La là bản năng né đi rồi tích lại trong lòng. Bị kẹp giữa hai lực ấy, người này khó dứt khoát: vừa muốn đối mặt, vừa muốn rút lui. Mặt sáng là biết lúc nào nên cứng, lúc nào nên mềm. Mặt tối là dùng dằng giữa hai đường mãi không chọn.",
+        body: "Kình Dương là bản năng đối đầu thẳng khi bị đe doạ. Đà La là bản năng né đi rồi tích lại trong lòng. Bị kẹp giữa hai lực ấy, người này khó dứt khoát: vừa muốn đối mặt, vừa muốn rút lui. Khi thuận, họ biết lúc nào nên cứng, lúc nào nên mềm. Khi nghịch, họ dùng dằng giữa hai đường mãi không chọn.",
       },
       tamlinh: {
         title: "Nơi rèn sự rõ ràng bên trong",
@@ -459,7 +459,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Giằng co bên trong",
-        body: "Có những khao khát mạnh, và đồng thời có một vị quan toà khắt khe. Hai lực kéo ngược nhau dễ sinh cảm giác làm gì cũng chưa đúng, lúc nào cũng tự xét mình. Mặt sáng là sức tự chủ và sự tỉnh táo trước cám dỗ. Mặt tối là lẫn kỷ luật lành mạnh với sự tự hành hạ, đè nén đến mức cạn sức.",
+        body: "Có những khao khát mạnh, và đồng thời có một vị quan toà khắt khe. Hai lực kéo ngược nhau dễ sinh cảm giác làm gì cũng chưa đúng, lúc nào cũng tự xét mình. Khi thuận, đó là sức tự chủ và sự tỉnh táo trước cám dỗ. Khi nghịch, họ lẫn kỷ luật lành mạnh với sự tự hành hạ, đè nén đến mức cạn sức.",
       },
       tamlinh: {
         title: "Hiểu thân và hiểu tâm",
@@ -484,7 +484,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Nhạy với điều không thật",
-        body: "Bên trong có một giác quan rất nhạy với điều giả, của người khác lẫn của chính mình. Người này khó dối lòng và khó im lặng trước điều mình cho là sai. Mặt khuất là dễ khắt khe, nói thẳng đến mức làm người khác tổn thương, và ít kiên nhẫn với người chưa thể thành thật như mình.",
+        body: "Bên trong có một giác quan rất nhạy với điều giả, của người khác lẫn của chính mình. Người này khó dối lòng và khó im lặng trước điều mình cho là sai. Khi nghịch, họ dễ khắt khe, nói thẳng đến mức làm người khác tổn thương, và ít kiên nhẫn với người chưa thể thành thật như mình.",
       },
       tamlinh: {
         title: "Giữ lấy sự thật của mình",

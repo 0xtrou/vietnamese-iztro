@@ -104,7 +104,7 @@ rows.forEach((r, i) => {
   }
   if (table.startsWith("phi_hoa")) {
     const m = r.meaning ?? "";
-    if (!/\*\*Khi thuận:\*\*/.test(m) || !/\*\*Khi lệch:\*\*/.test(m)) { errors++; out.push(`ERROR ${id}: thiếu đoạn **Khi thuận:** / **Khi lệch:**`); }
+    if (!/\*\*Thuận:\*\*/.test(m) || !/\*\*Nghịch:\*\*/.test(m)) { errors++; out.push(`ERROR ${id}: thiếu đoạn **Thuận:** / **Nghịch:**`); }
     if (/Tự xét|Cách đắc khí|Cách lệch hướng/.test(m)) { errors++; out.push(`ERROR ${id}: còn cấu trúc 4 phần cũ`); }
     const star = STAR_NAMES.find((s) => m.includes(s));
     if (star) { errors++; out.push(`ERROR ${id}: nêu tên sao cụ thể (${star}) trong phi hoá chung`); }

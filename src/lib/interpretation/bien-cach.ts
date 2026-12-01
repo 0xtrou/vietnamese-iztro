@@ -149,7 +149,7 @@ function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
         ],
         [
           "Thế bị bẻ lại giữa chừng",
-          "Vùng sao hãm vốn là nơi dùng nhiều sức mà ra ít. Tuần hoặc Triệt chắn ngang làm đà ấy dừng sớm, người mang cách hay phải bắt đầu lại rồi mới tìm được lối riêng. Mặt khuất là những khúc cắt ngang, nhiều lần dựng lại từ đầu.",
+          "Vùng sao hãm vốn là nơi dùng nhiều sức mà ra ít. Tuần hoặc Triệt chắn ngang làm đà ấy dừng sớm, người mang cách hay phải bắt đầu lại rồi mới tìm được lối riêng. Khi nghịch, đời có những khúc cắt ngang, nhiều lần dựng lại từ đầu.",
         ],
         [
           "Chỗ sáng lên nhờ bị chặn",

@@ -21,7 +21,7 @@ export const STAR_ARCHETYPES: Record<string, Archetype> = {
     modern: "Người tích luỹ · người giữ kho",
     patterns: [
       { color: "#993C1D", title: "Ưu tiên giữ an toàn", desc: "Quyết định thường dựa trên chuyện không để mất hơn là chuyện được nhiều nhất, nên hợp với việc quản lý tài sản, vận hành." },
-      { color: "#0F6E56", title: "Ngăn nắp, có hệ thống", desc: "Sổ sách, lịch làm việc, chi tiêu đều có trật tự riêng. Mặt khuất là chậm xoay khi hoàn cảnh đã đổi." },
+      { color: "#0F6E56", title: "Ngăn nắp, có hệ thống", desc: "Sổ sách, lịch làm việc, chi tiêu đều có trật tự riêng. Khi nghịch, chậm xoay khi hoàn cảnh đã đổi." },
       { color: "#BA7517", title: "Cần cảm giác đầy đủ", desc: "Thấy bất an khi tiền bạc, quan hệ hay hiểu biết chỉ ở mức vừa đủ, nên đôi khi tích trữ nhiều hơn mức cần." },
     ],
   },
@@ -46,7 +46,7 @@ export const STAR_ARCHETYPES: Record<string, Archetype> = {
     patterns: [
       { color: "#0F6E56", title: "Nhạy với cảm xúc người khác", desc: "Cảm nhận tình huống bằng trực giác trước khi phân tích, hợp với việc chăm sóc, lắng nghe, sáng tạo." },
       { color: "#534AB7", title: "Cần khoảng riêng để hồi lại", desc: "Thấm cảm xúc của môi trường rất nhanh, nên dễ cạn sức khi thiếu thời gian ở một mình." },
-      { color: "#A32D2D", title: "Hay giữ trong lòng", desc: "Buồn phiền thường giấu kín, người ngoài khó nhận ra. Mặt khuất là căng thẳng dồn lại đến lúc vỡ ra." },
+      { color: "#A32D2D", title: "Hay giữ trong lòng", desc: "Buồn phiền thường giấu kín, người ngoài khó nhận ra. Khi nghịch, căng thẳng dồn lại đến lúc vỡ ra." },
     ],
   },
   "Thiên Đồng": {
@@ -61,7 +61,7 @@ export const STAR_ARCHETYPES: Record<string, Archetype> = {
     modern: "Người che chở · người khuyên giải",
     patterns: [
       { color: "#534AB7", title: "Quan sát trước, làm sau", desc: "Thường nhìn kỹ rồi mới quyết, chậm hơn người khác nhưng ít khi hấp tấp." },
-      { color: "#1D9E75", title: "Hay đứng ra gánh giúp", desc: "Người khác tìm đến khi gặp chuyện khó. Mặt khuất là dễ mệt vì ôm việc của người khác vào mình." },
+      { color: "#1D9E75", title: "Hay đứng ra gánh giúp", desc: "Người khác tìm đến khi gặp chuyện khó. Khi nghịch, dễ mệt vì ôm việc của người khác vào mình." },
       { color: "#BA7517", title: "Độc lập, hơi tách biệt", desc: "Thích suy ngẫm sâu, có lúc đứng ngoài những sinh hoạt xã hội thường ngày." },
     ],
   },

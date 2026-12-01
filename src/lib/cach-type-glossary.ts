@@ -73,7 +73,7 @@ export const CACH_TYPE_GLOSSARY: Record<CachTypeKey, CachTypeEntry> = {
     short: "Phối hợp mang tính mô tả, không nghiêng đẹp hay xấu.",
     body: [
       "Cách ở đây là một tổ hợp sao và vị trí được cổ thư đặt tên để tiện nhận ra. Nhãn này chỉ mô tả cấu hình, không nghiêng về đẹp hay xấu.",
-      "Cùng một cách có thể thành mặt sáng hay mặt khuất tùy các sao hội chiếu và hoàn cảnh sống, nên phần mô tả của cách mới là chỗ đọc.",
+      "Cùng một cách có thể thành thuận hay nghịch tùy các sao hội chiếu và hoàn cảnh sống, nên phần mô tả của cách mới là chỗ đọc.",
     ],
     quotes: [],
     note: NOTE,

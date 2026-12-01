@@ -46,7 +46,7 @@ export function buildGlossary(index: KnowledgeIndex): PdfContent[] {
       if (s.light_side) {
         stack.push({
           text: [
-            { text: "Mặt sáng: ", bold: true, color: PALETTE.phiLoc },
+            { text: "Thuận: ", bold: true, color: PALETTE.phiLoc },
             s.light_side,
           ],
           style: "small",
@@ -56,7 +56,7 @@ export function buildGlossary(index: KnowledgeIndex): PdfContent[] {
       if (s.shadow_side) {
         stack.push({
           text: [
-            { text: "Mặt khuất: ", bold: true, color: PALETTE.phiKy },
+            { text: "Nghịch: ", bold: true, color: PALETTE.phiKy },
             s.shadow_side,
           ],
           style: "small",

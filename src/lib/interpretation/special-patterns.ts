@@ -45,7 +45,7 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamly: {
         title: "Cung trống được ba sao Không giữ",
-        body: "Mệnh không chính tinh thường để hoàn cảnh quanh người ấy tô màu lên. Khi ba sao Không cùng giữ và chiếu về Mệnh, người mang cách hay nhìn ra vấn đề nhanh, dám buông cái đã dựng để dựng cái khác. Mặt khuất là cảm giác nền chưa bao giờ đủ chắc để nghỉ, đời có những khúc rẽ lớn.",
+        body: "Mệnh không chính tinh thường để hoàn cảnh quanh người ấy tô màu lên. Khi ba sao Không cùng giữ và chiếu về Mệnh, người mang cách hay nhìn ra vấn đề nhanh, dám buông cái đã dựng để dựng cái khác. Khi nghịch, trong lòng thường có cảm giác nền chưa bao giờ đủ chắc để nghỉ, đời có những khúc rẽ lớn.",
       },
       tamlinh: {
         title: "Ba sao Không như ba lần buông",
@@ -121,7 +121,7 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamly: {
         title: "Trống mà được Không lấp",
-        body: "Theo cách bổ sung của Tân Biên, cung trống có Tuần hoặc Triệt giữ và hai sao Không hội hợp thường sắc sảo, ít bị khuôn cũ giữ chân; mặt khuất là nền chưa bao giờ đủ chắc để nghỉ.",
+        body: "Theo cách bổ sung của Tân Biên, cung trống có Tuần hoặc Triệt giữ và hai sao Không hội hợp thường sắc sảo, ít bị khuôn cũ giữ chân; khi nghịch, họ thấy nền chưa bao giờ đủ chắc để nghỉ.",
       },
       tamlinh: {
         title: "Nhiều lần buông",
@@ -140,7 +140,7 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamly: {
         title: "Sức tự chủ mạnh",
-        body: "Người có cách này khó bị hoàn cảnh kéo lệch. Họ biết mình đứng ở đâu, ôm được nhiều việc, làm đến nơi đến chốn và giữ nguyên tắc. Mặt khuất là dễ tự lo hết mọi thứ, khó mở lời nhờ giúp, và đôi khi coi việc nhận hỗ trợ là yếu.",
+        body: "Người có cách này khó bị hoàn cảnh kéo lệch. Họ biết mình đứng ở đâu, ôm được nhiều việc, làm đến nơi đến chốn và giữ nguyên tắc. Khi nghịch, họ dễ tự lo hết mọi thứ, khó mở lời nhờ giúp, và đôi khi coi việc nhận hỗ trợ là yếu.",
       },
       tamlinh: {
         title: "Gánh vác mà không đứng một mình",
@@ -159,7 +159,7 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamly: {
         title: "Đổi mới liên tục",
-        body: "Người có cách này thường khó chịu với sự ổn định kéo dài. Họ hay coi khủng hoảng là dịp làm lại, và thật sự lớn lên qua mỗi lần đổi hướng. Mặt khuất là dễ nhầm phá bỏ với đổi mới: không phải biến động nào cũng có ý nghĩa, có khi đó chỉ là chạy khỏi sự nhàm chán.",
+        body: "Người có cách này thường khó chịu với sự ổn định kéo dài. Họ hay coi khủng hoảng là dịp làm lại, và thật sự lớn lên qua mỗi lần đổi hướng. Khi nghịch, họ dễ nhầm phá bỏ với đổi mới: không phải biến động nào cũng có ý nghĩa, có khi đó chỉ là chạy khỏi sự nhàm chán.",
       },
       tamlinh: {
         title: "Chu kỳ kết thúc và làm lại",
@@ -197,7 +197,7 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamly: {
         title: "Cắt ngang vòng xoáy bên trong",
-        body: "Khi lo âu hay những suy nghĩ nặng nề bắt đầu cuốn đi, người có Tuần hoặc Triệt ở Tật Ách thường dừng lại được khá nhanh, như thoát ra giữa cơn bão. Đây là một cơ chế tự bảo vệ có ích khi được nhận ra. Mặt khuất là đôi khi dừng quá sớm, cắt ngang cảm xúc trước khi kịp hiểu nó.",
+        body: "Khi lo âu hay những suy nghĩ nặng nề bắt đầu cuốn đi, người có Tuần hoặc Triệt ở Tật Ách thường dừng lại được khá nhanh, như thoát ra giữa cơn bão. Đây là một cơ chế tự bảo vệ có ích khi được nhận ra. Khi nghịch, đôi khi họ dừng quá sớm, cắt ngang cảm xúc trước khi kịp hiểu nó.",
       },
       tamlinh: {
         title: "Chiếc phanh ở cửa ngõ vô thức",

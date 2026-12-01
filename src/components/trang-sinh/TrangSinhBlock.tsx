@@ -3,7 +3,7 @@
 import Link from "next/link";
 /**
  * Khối "Vòng Tràng Sinh" trên trang cung (anchor #trang-sinh): sao vòng tại cung + ghi chú riêng theo cung,
- * bộ tam hợp (3 cung–sao, bấm để sang cung đó), bản đọc theo nhóm cung + bản chung, mặt sáng / mặt khuất.
+ * bộ tam hợp (3 cung–sao, bấm để sang cung đó), bản đọc theo nhóm cung + bản chung, thuận / nghịch.
  * Index chưa có content → chỉ hiện phần cấu trúc lấy từ lá số; đang tải → skeleton.
  */
 import { useMemo } from "react";

@@ -246,7 +246,7 @@ const LANGUAGE_RULE = [
   "   • brightness → độ sáng",
   "   • cluster / pattern → cụm sao / cách cục",
   "   • frame → khung",
-  "   • shadow / light → mặt khuất / mặt sáng",
+  "   • shadow / light → nghịch / thuận",
   "   • flow / energy → dòng / năng lượng",
   "   • core / context → cốt lõi / bối cảnh",
   "   • feedback / block / trigger → phản hồi / cản trở / kích hoạt",
@@ -338,7 +338,7 @@ function getLightShadowRule(frame: Frame): string {
   if (frame === "nature") {
     return "Mỗi cách cục có 2 mặt: 'Khi đặt đúng môi trường + đúng hướng' (cách cục tỏa sáng tự nhiên) + 'Khi đặt lệch môi trường' (cùng năng lượng nhưng dạng nén — KHÔNG sai, chỉ chưa cộng hưởng đất). Cả hai cùng là biểu hiện của một trường, không phải 2 sao khác nhau.";
   }
-  return "Mỗi cách cục có 2 mặt: 'khi học được' (mặt sáng) + 'khi chưa học' (mặt khuất). Cả hai cùng là biểu hiện của trường, không phải 2 sao khác nhau.";
+  return "Mỗi cách cục có hai thế: 'khi học được' (thuận) + 'khi chưa học' (nghịch). Cả hai cùng là biểu hiện của trường, không phải 2 sao khác nhau.";
 }
 
 const BRIGHTNESS_TRADITION_NOTE = [
@@ -365,7 +365,7 @@ const LAYER_GUIDANCE_LESSON: Partial<Record<Layer, string>> = {
   truyenthong:
     "Tầng BÀI HỌC ĐỜI THƯỜNG — bài học về lĩnh vực vật chất cụ thể (sức khỏe, tài, tình, sự nghiệp, gia đình). Ngôn ngữ thực tiễn, gần đời sống. Mô tả bài học đương số đang học trong lĩnh vực này, qua biểu hiện thấy được trong đời thường.",
   tamly:
-    "Tầng BÀI HỌC TÂM LÝ — cách cục tâm lý cần thấy + chữa lành. Vô thức, mặt khuất, cơ chế phòng vệ, khuôn mẫu nghiệp truyền. Mô tả nguồn của bài học (tổn thương / niềm tin) và vùng cần chữa lành để chuyển hóa.",
+    "Tầng BÀI HỌC TÂM LÝ — cách cục tâm lý cần thấy + chữa lành. Vô thức, phần ẩn, cơ chế phòng vệ, khuôn mẫu nghiệp truyền. Mô tả nguồn của bài học (tổn thương / niềm tin) và vùng cần chữa lành để chuyển hóa.",
   tamlinh:
     "Tầng BÀI HỌC NGHIỆP DUYÊN — đọc bằng nhân quả, nghiệp duyên, phúc đức, tu tâm, gieo và gặt, trả nợ nghĩa tình, buông bỏ. Cách cục này gợi bài học nào của đời này? Đương số có thể quan sát khuôn mẫu nào lặp lại trong đời sống thường ngày? Mỗi đoạn một ý cụ thể, câu ngắn, từ quen của người Việt. KHÔNG dùng chữ trừu tượng (tín hiệu, tần số, cộng hưởng, màn hình 3D, người chứng kiến).",
 };
@@ -631,7 +631,7 @@ export interface OverviewLLMPayload {
 
 const DOMAIN_FOCUS_LESSON: Record<OverviewDomain, string> = {
   spiritual:
-    "Khía cạnh BÀI HỌC NỘI TÂM — đọc căn tính Mệnh, phước nền Phúc Đức, vô thức + mặt khuất + cơ chế phòng vệ ở Tật Ách. Nhấn các cách cục như Tứ Linh, Triệt, La Võng như dấu hiệu cần đọc kỹ về ranh giới, áp lực và khả năng tự giữ trục.",
+    "Khía cạnh BÀI HỌC NỘI TÂM — đọc căn tính Mệnh, phước nền Phúc Đức, vô thức + phần ẩn + cơ chế phòng vệ ở Tật Ách. Nhấn các cách cục như Tứ Linh, Triệt, La Võng như dấu hiệu cần đọc kỹ về ranh giới, áp lực và khả năng tự giữ trục.",
   social:
     "Khía cạnh BÀI HỌC XÃ HỘI — bài học khi vận hành trong cộng đồng. Đọc qua Mệnh + Thiên Di + Quan Lộc + Nô Bộc. Trả lời: 'Bài học gì đương số đang học qua giao tiếp, làm nhóm, lan tỏa?'",
   "career-family":

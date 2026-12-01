@@ -126,8 +126,8 @@ function buildCachCucBlock(
     if (cc.evidence?.length) lines.push(`Vì sao thành cách (dữ kiện theo lá số này): ${cc.evidence.join("; ")}`);
     if (cc.ly_do_loai) lines.push(`Lý do xếp loại ${typeLabel}: ${cc.ly_do_loai}`);
     lines.push(`Bản chất: ${cc.description}`);
-    if (cc.light_side) lines.push(`Mặt sáng: ${cc.light_side}`);
-    if (cc.shadow_side) lines.push(`Mặt khuất: ${cc.shadow_side}`);
+    if (cc.light_side) lines.push(`Thuận: ${cc.light_side}`);
+    if (cc.shadow_side) lines.push(`Nghịch: ${cc.shadow_side}`);
     if (cc.outcome_summary) lines.push(`Tổng: ${cc.outcome_summary}`);
     lines.push("");
   });
@@ -179,7 +179,7 @@ const LANGUAGE_RULE = [
   "   • brightness → độ sáng",
   "   • cluster / pattern → cụm sao / cách cục",
   "   • frame → khung",
-  "   • shadow / light → mặt khuất / mặt sáng",
+  "   • shadow / light → nghịch / thuận",
   "   • flow / energy → dòng / năng lượng",
   "   • core / context → cốt lõi / bối cảnh",
   "   • feedback / block / trigger → phản hồi / cản trở / kích hoạt",
@@ -383,7 +383,7 @@ const LAYER_NOTE: Record<Layer, string> = {
   truyenthong:
     "TẦNG ĐỌC: TRUYỀN THỐNG — đọc thuần Tử Vi Đẩu Số phái cổ Việt phái (Thái Thứ Lang là phái chính, Thiên Lương + Nguyễn Phát Lộc là phụ). Giọng Truyền thống nhưng giữ tỷ lệ 30/70: Hán-Việt chỉ cho tên sao, cung, cách cục và thuật ngữ kỹ thuật; phần còn lại là tiếng Việt hiện đại, câu ngắn. Độ sáng phân tích chuyên sâu, cách cục có tên (chỉ khi đủ điều kiện), phi hóa theo phái phi tinh, Triệt/Tuần phái Việt. Cát/hung/phát/khảo/thuận/nghịch chỉ dùng như mô tả khí, không phải nhãn giá trị. Xem khối VĂN PHONG phía dưới.",
   tamly:
-    "TẦNG ĐỌC: TÂM LÝ — quan sát hành vi neo vào sao Tử Vi. Mỗi đoạn neo vào thuật ngữ Tử Vi TRƯỚC, rồi mới mở ra mô tả hành vi. Vô thức, cơ chế phản ứng tự động, mặt khuất / mặt sáng. KHÔNG dùng cát/hung. KHÔNG dùng nhãn chẩn đoán lâm sàng. Dùng câu rào: 'thường biểu lộ thành...', 'có khuynh hướng...', 'trong những giai đoạn dài...'.",
+    "TẦNG ĐỌC: TÂM LÝ — quan sát hành vi neo vào sao Tử Vi. Mỗi đoạn neo vào thuật ngữ Tử Vi TRƯỚC, rồi mới mở ra mô tả hành vi. Vô thức, cơ chế phản ứng tự động, lúc nghịch / lúc thuận. KHÔNG dùng cát/hung. KHÔNG dùng nhãn chẩn đoán lâm sàng. Dùng câu rào: 'thường biểu lộ thành...', 'có khuynh hướng...', 'trong những giai đoạn dài...'.",
   tamlinh:
     "TẦNG ĐỌC: TÂM LINH — tâm linh Việt quen thuộc, gần Tử Vi: nhân quả, nghiệp duyên, phúc đức, tu tâm, gieo trồng, buông bỏ, trả nợ nghĩa tình, duyên lành, bài học của đời này. Tĩnh, gần gũi, không thê lương. Mỗi đoạn một ý cụ thể gắn việc đời thường, câu ngắn. KHÔNG dùng chữ trừu tượng (tín hiệu, tần số, cộng hưởng, màn hình, người chứng kiến). KHÔNG khẳng định các mệnh đề tâm linh như sự thật; dùng 'có thể đọc như …'. KHÔNG thuyết giáo ('bạn cần buông bỏ').",
 };
