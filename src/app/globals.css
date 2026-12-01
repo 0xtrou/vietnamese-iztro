@@ -827,10 +827,24 @@ html, body {
 .book-side {
   position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain;
   display: flex; flex-direction: column; gap: 20px; padding: 2px 4px 16px 0; font-family: var(--sans);
+  scrollbar-width: none;
 }
-.book-mode { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; gap: 3px; border: 1px solid var(--rule-soft); border-radius: 10px; background: var(--paper-raised); }
-.book-mode button { border: none; background: transparent; color: var(--ink-soft); font: inherit; font-size: 13.5px; padding: 8px 0; border-radius: 7px; cursor: pointer; }
-.book-mode button[data-active="true"] { background: var(--ink); color: var(--paper); font-weight: 600; }
+.book-side::-webkit-scrollbar { display: none; }
+
+/* Mục lục hai phần (Phần I · Luận giải / Phần II · Phụ lục dữ kiện) */
+.book-part { display: flex; flex-direction: column; }
+.book-part + .book-part { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule-soft); }
+.book-part-head {
+  display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 8px; width: 100%;
+  text-align: left; border: none; background: transparent; cursor: pointer; padding: 8px 12px; border-radius: 8px; color: var(--ink-soft);
+}
+.book-part-head:hover { background: var(--paper-deep); color: var(--ink); }
+.book-part-num { grid-column: 1; font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; }
+.book-part-label { grid-column: 1; font-family: var(--serif); font-size: 17px; line-height: 1.3; }
+.book-part-caret { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 11px; color: var(--ink-faint); }
+.book-part[data-active="true"] .book-part-num { color: var(--accent); }
+.book-part[data-active="true"] .book-part-label { color: var(--ink); font-weight: 600; }
+.book-part-body { margin: 4px 0 0; }
 .book-toc-toggle { display: none; }
 .book-toc { display: flex; flex-direction: column; gap: 4px; }
 .book-toc-title { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; padding: 0 12px 4px; }
