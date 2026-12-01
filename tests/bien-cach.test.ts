@@ -61,7 +61,7 @@ describe("detector Tuần/Triệt + độ sáng (bien-cach.ts)", () => {
   // [năm, tháng, ngày, giờ, giới, "chi/cung"]
   const POS: Record<string, [...Born, string]> = {
     "tuan-triet-ham-sang": [1925, 1, 10, 1, "male", "Dậu/Tử Nữ"],
-    "tuan-triet-mieu-che": [1925, 1, 1, 0, "female", "Thân/Tật Ách"],
+    "tuan-triet-mieu-che": [1996, 9, 21, 0, "male", "Thân/Huynh Đệ"],
     "nhat-nguyet-dac-tuan-triet": [1925, 3, 23, 9, "male", "Mùi/Phụ Mẫu"],
   };
   for (const [id, pos] of Object.entries(POS)) {
@@ -87,7 +87,7 @@ describe("detector Tuần/Triệt + độ sáng (bien-cach.ts)", () => {
         const at = (id: string) => found.find((f) => f.id === id && f.palaceBranch === p.earthlyBranch);
         const hamCover = covered && mj.some((s) => s.b === "Hãm" && s.n !== "Thiên Tướng");
         expect(!!at("tuan-triet-ham-sang")).toBe(hamCover);
-        const che = covered && mj.some((s) => s.b === "Miếu" || s.b === "Vượng" || (s.b === "Đắc" && ["Thiên Cơ", "Thiên Lương", "Thiên Tướng"].includes(s.n)) || (s.n === "Thiên Tướng" && s.b === "Hãm"));
+        const che = covered && p.name !== "Tật Ách" && mj.some((s) => s.b === "Miếu" || s.b === "Vượng" || (s.b === "Đắc" && ["Thiên Cơ", "Thiên Lương", "Thiên Tướng"].includes(s.n)) || (s.n === "Thiên Tướng" && s.b === "Hãm"));
         expect(!!at("tuan-triet-mieu-che")).toBe(che);
         const dac = covered && mj.some((s) => s.b === "Đắc" && (s.n === "Thái Dương" || s.n === "Thái Âm"));
         expect(!!at("nhat-nguyet-dac-tuan-triet")).toBe(dac);
@@ -106,9 +106,9 @@ describe("detector Tuần/Triệt + độ sáng (bien-cach.ts)", () => {
     const m = detectBienCach(a, "Dậu").find((x) => x.id === "tuan-triet-ham-sang")!;
     expect(m.tier).toBe("kinh_dien");
     expect(m.cachType).toBe("phan_vi_ky_cach");
-    expect(m.evidence.join(" ")).toMatch(/Tham Lang hãm địa tại Dậu, Triệt án ngữ/);
+    expect(m.evidence.join(" ")).toMatch(/Tham Lang hãm địa tọa thủ cung [^;]*\(Dậu\).*Triệt án ngữ/);
     expect(m.layers.truyenthong?.body).toContain("phản vi kỳ cách");
-    const c = detectBienCachChart(astroOf([1925, 1, 1, 0, "female"]) as never).find((x) => x.id === "tuan-triet-mieu-che")!;
+    const c = detectBienCachChart(astroOf([1996, 9, 21, 0, "male"]) as never).find((x) => x.id === "tuan-triet-mieu-che")!;
     expect(c.tier).toBe("kinh_dien");
     expect(c.cachType).toBe("pha_cach");
   });
@@ -144,7 +144,7 @@ describe("detector ứng hợp tuổi (Thiên can năm sinh)", () => {
       expect(yearStemOf(a)).toBe(pos[6]);
       const got = detectBienCachChart(a).filter((m) => m.id === id);
       expect(got.map((m) => `${m.palaceBranch}/${m.palaceName}`)).toContain(pos[5]);
-      expect(got[0].evidence[0]).toContain(`tuổi ${pos[6]}`);
+      expect(got[0].evidence.join(" ")).toContain(`tuổi ${pos[6]}`);
       expect(got[0].layers.truyenthong?.body).toContain("Tân Biên");
     });
   }
@@ -288,7 +288,7 @@ describe("nối vào special patterns (payload LLM, UI)", () => {
     const m = got.find((p) => p.id === "tuan-triet-ham-sang");
     expect(m).toBeTruthy();
     expect([m!.tier, m!.cachType]).toEqual(["kinh_dien", "phan_vi_ky_cach"]);
-    expect(m!.evidence).toContain("Tham Lang hãm địa tại Dậu");
+    expect(m!.evidence).toContain("Tham Lang hãm địa tọa thủ");
     let sawLaVong = false;
     for (const br of ["Thìn", "Tuất"]) {
       const lv = detectSpecialPatterns(a, br).find((p) => p.id === "la-vong");
