@@ -84,11 +84,11 @@ function weightLabel(totalChi: number): string {
 }
 
 function bandFor(totalChi: number): { band: CanXuongBand; label: string } {
-  if (totalChi <= 32) return { band: "very_low", label: "Nhịp tự lực sớm" };
-  if (totalChi <= 42) return { band: "low", label: "Nhịp chậm mở" };
-  if (totalChi <= 52) return { band: "average", label: "Nhịp dựng nền" };
-  if (totalChi <= 60) return { band: "high", label: "Nhịp gom lực" };
-  return { band: "very_high", label: "Nhịp giữ phước" };
+  if (totalChi <= 32) return { band: "very_low", label: "Ly tổ tự lập" };
+  if (totalChi <= 42) return { band: "low", label: "Tiền trở hậu hanh" };
+  if (totalChi <= 52) return { band: "average", label: "Tự lập thành gia" };
+  if (totalChi <= 60) return { band: "high", label: "Phúc lộc hưng gia" };
+  return { band: "very_high", label: "Phúc trạch thâm hậu" };
 }
 
 function openingFor(totalChi: number): string {
