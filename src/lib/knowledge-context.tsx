@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Client knowledge provider — tải kho kiến thức 1 lần per session, cache vào Context.
- * Nguồn: tệp tĩnh /data/knowledge.<ver>.json (sinh lúc build từ content/*.jsonl), fallback /api/knowledge (D1).
+ * Client knowledge provider — fetch /api/knowledge 1 lần per session, cache vào Context.
+ * Source of truth = Supabase (qua /api/knowledge route). Cache chỉ để perf.
  *
  * Pattern: load lazy khi component đầu tiên cần (gọi useKnowledge()) — không block layout.
  * Module-scope promise dedupe để Strict Mode không double-fetch.
@@ -42,22 +42,6 @@ async function fetchKnowledge(): Promise<KnowledgeDump> {
   if (inFlight) return inFlight;
 
   inFlight = (async () => {
-    // Ưu tiên tệp tĩnh theo version (asset của Cloudflare, không chạy Worker); 404 / lỗi → /api/knowledge.
-    const ver = process.env.NEXT_PUBLIC_KNOWLEDGE_VERSION;
-    if (ver) {
-      try {
-        const s = await fetch(`/data/knowledge.${ver}.json`, { credentials: "same-origin" });
-        if (s.ok) {
-          const data = (await s.json()) as KnowledgeDump;
-          if (data && Array.isArray(data.stars)) {
-            cachedDump = data;
-            return data;
-          }
-        }
-      } catch {
-        // rơi xuống API
-      }
-    }
     const res = await fetch("/api/knowledge", { credentials: "same-origin" });
     if (!res.ok) {
       const body = await res.text().catch(() => "");
