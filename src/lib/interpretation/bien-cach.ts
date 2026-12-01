@@ -8,11 +8,16 @@
  *   2. "Ứng hợp tuổi" (phản vi kỳ cách theo Thiên can năm sinh): Đồng hãm Tuất/Ngọ tuổi Đinh, Cự hãm Thìn/Tuất tuổi Quý/Tân…
  *      Engine không có Thiên can năm sinh nên làm ở đây.
  *
+ *   3. Đợt phản vi kỳ cách thứ hai (2026-12): chính tinh hãm gặp nhiều sao sáng (4.2.3, 4.2.4, 4.2.5, 4.2.8, 4.2.10),
+ *      Phá hãm gặp sát tinh đắc địa (4.2.14), Tân nhân tối ái Cự Môn (4.2.10), tuyệt xứ phùng sinh (4.1.3).
+ *
  * Hàm THUẦN theo lá số + chi cung. Kết quả mang `tier` + `cachType` giống cột trong content/cach_cuc.jsonl
  * để UI xếp nhóm (kinh_dien hiện trên ô cung, phu chỉ ở trang cung).
  */
 import type { Astrolabe } from "../iztro-service";
 import { resolveTrietTuanPairs } from "../iztro-service";
+import { palaceStarPool, type PalaceLike } from "../cach-cuc-engine";
+import { buildChartCenterInfo } from "../chart-center-info";
 import { normalizeBrightness } from "./annotations";
 import type { Layer, NarrativeBlock } from "./types";
 
@@ -264,6 +269,19 @@ const TUOI_RULES: TuoiRule[] = [
     tamlinh: "Cái tưởng như thiếu nền lại hợp với thời điểm sinh, giống chiếc thuyền nhỏ gặp đúng dòng nước. Có thể đọc đây là duyên riêng: nên tin vào nhịp của mình hơn là so với người khác.",
   },
   {
+    id: "nhat-ham-ty-binh-dinh",
+    name: "Thái Dương hãm địa Tý ứng hợp tuổi Bính Đinh",
+    tier: "kinh_dien",
+    cachType: "phan_vi_ky_cach",
+    star: "Thái Dương",
+    branches: ["Tý"],
+    stems: ["Bính", "Đinh"],
+    source: "Tân Biên mục 4.2.5 (Thái Dương thủ Mệnh), phú 'Thái Dương cư Tý, Bính, Đinh phú quý trung lương': Mệnh an tại Tý có Nhật tọa thủ thì kém sáng sủa, riêng tuổi Bính, Đinh được giàu sang và là người trung chính lương thiện; các tuổi khác là người tài giỏi nhưng suốt đời bất đắc chí.",
+    title: "Nhật hãm địa Tý, tuổi Bính Đinh ứng hợp",
+    tamly: "Thái Dương hãm ở Tý là thế ánh sáng chìm dưới nước, nhiều tài mà hay thấy mình chưa được dùng đúng chỗ. Tuổi Bính, Đinh ứng hợp nên cùng thế ấy có điểm tựa: người mang cách hay giữ được sự ngay thẳng, làm việc có đạo lý, được tin về nết hơn về tiếng.",
+    tamlinh: "Ánh sáng không cần ở trên cao mới có giá trị. Có thể đọc đây là thế lấy đức làm gốc: càng giữ lòng ngay, càng thấy cái đáng giữ không nằm ở chỗ được nhiều người nhìn.",
+  },
+  {
     id: "cu-ham-thin-tuat-quy-tan",
     name: "Cự Môn hãm địa Thìn Tuất ứng hợp tuổi Quý Tân",
     tier: "kinh_dien",
@@ -384,10 +402,273 @@ function detectTuoi(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
 }
 
 // ---------------------------------------------------------------------------
+// 3. Đợt phản vi kỳ cách thứ hai (2026-12): điều kiện "bất kỳ chính tinh hãm nào", sát tinh đắc địa, Thiên can, ngũ hành Bản Mệnh
+
+const BR = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+type Pal = Astrolabe["palaces"][number];
+type Rel = "tọa thủ" | "xung chiếu" | "tam hợp";
+
+interface Seen {
+  palace: Pal;
+  rel: Rel;
+  brightness: MajorAt["brightness"] | string | null;
+}
+
+/** Tam phương tứ chính của cung `branch`: cung đó, xung chiếu, hai cung tam hợp. */
+function tamPhuong(astrolabe: Astrolabe, branch: string): { p: Pal; rel: Rel }[] {
+  const i = BR.indexOf(branch);
+  const at = (off: number) => astrolabe.palaces.find((x) => x.earthlyBranch === BR[(i + off + 12) % 12]);
+  const out: { p: Pal; rel: Rel }[] = [];
+  const self = at(0);
+  if (self) out.push({ p: self, rel: "tọa thủ" });
+  const opp = at(6);
+  if (opp) out.push({ p: opp, rel: "xung chiếu" });
+  for (const off of [4, 8]) {
+    const t = at(off);
+    if (t) out.push({ p: t, rel: "tam hợp" });
+  }
+  return out;
+}
+
+/** Sao `name` có mặt trong tam phương tứ chính (kể cả Hóa giả "Hóa Lộc"); `okBrightness` đòi độ sáng thuộc nhóm. */
+function seenIn(astrolabe: Astrolabe, branch: string, name: string, okBrightness?: string[]): Seen | null {
+  for (const { p, rel } of tamPhuong(astrolabe, branch)) {
+    const hit = palaceStarPool(p as unknown as PalaceLike).find((x) => x.name === name && (!okBrightness || okBrightness.includes(normalizeBrightness(x.brightness) ?? "")));
+    if (hit) return { palace: p, rel, brightness: normalizeBrightness(hit.brightness) };
+  }
+  return null;
+}
+
+const BRIGHT_WORD: Record<string, string> = { Miếu: "miếu địa", Vượng: "vượng địa", Đắc: "đắc địa", Bình: "bình hòa", Hãm: "hãm địa" };
+
+function seenLine(name: string, f: Seen): string {
+  const br = f.brightness ? ` ${BRIGHT_WORD[f.brightness] ?? String(f.brightness).toLowerCase()}` : "";
+  return f.rel === "tọa thủ" ? `${name}${br} tọa thủ cung này` : `${name}${br} chiếu từ ${f.palace.name} (${f.palace.earthlyBranch}, ${f.rel})`;
+}
+
+const bundle = (m: Omit<BienCachMatch, "scope" | "palaceBranch" | "palaceName">, p: Pal): BienCachMatch => ({ ...m, scope: "palace", palaceBranch: p.earthlyBranch, palaceName: p.name });
+
+// --- 3a. Chính tinh hãm địa gặp nhiều sao sáng sủa tốt đẹp (Tân Biên: Đồng 4.2.3, Vũ 4.2.4, Nhật 4.2.5, Nguyệt 4.2.8, Cự 4.2.10)
+
+/** Các sao sáng Tân Biên liệt kê chung cho Đồng, Vũ, Nhật, Nguyệt, Cự: "nhất là Xương, Khúc, Khôi, Việt, Tả, Hữu, Khoa, Quyền, Lộc". */
+const SAO_SANG_CHUNG = ["Văn Xương", "Văn Khúc", "Thiên Khôi", "Thiên Việt", "Tả Phù", "Hữu Bật", "Hóa Khoa", "Hóa Quyền", "Hóa Lộc", "Lộc Tồn"];
+const DAO_HONG_HY = ["Đào Hoa", "Hồng Loan", "Thiên Hỷ"];
+/** Ngưỡng "nhiều": sách chỉ viết "nhiều sao sáng sủa tốt đẹp", dự án chọn từ 3 sao khác nhau trong danh sách sách nêu. */
+const HAM_SANG_MIN = 3;
+
+const HAM_SANG: { star: string; ref: string; list: string[]; hoaLinhDac?: boolean }[] = [
+  { star: "Thái Dương", ref: "Tân Biên 4.2.5", list: [...SAO_SANG_CHUNG, ...DAO_HONG_HY], hoaLinhDac: true },
+  { star: "Thái Âm", ref: "Tân Biên 4.2.8", list: [...SAO_SANG_CHUNG, ...DAO_HONG_HY] },
+  { star: "Thiên Đồng", ref: "Tân Biên 4.2.3", list: SAO_SANG_CHUNG },
+  { star: "Cự Môn", ref: "Tân Biên 4.2.10", list: SAO_SANG_CHUNG },
+  { star: "Vũ Khúc", ref: "Tân Biên 4.2.4", list: SAO_SANG_CHUNG },
+];
+
+function detectHamNhieuSaoSang(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
+  const p = astrolabe.palaces.find((x) => x.earthlyBranch === branch);
+  if (!p || p.name !== "Mệnh") return [];
+  const majors = majorsOf(p);
+  const out: BienCachMatch[] = [];
+  for (const r of HAM_SANG) {
+    const m = majors.find((x) => x.name === r.star);
+    if (!m || m.brightness !== "Hãm") continue;
+    const found: { name: string; f: Seen }[] = [];
+    for (const n of r.list) {
+      const f = seenIn(astrolabe, branch, n);
+      if (f) found.push({ name: n, f });
+    }
+    if (r.hoaLinhDac) {
+      for (const n of ["Hỏa Tinh", "Linh Tinh"]) {
+        const f = seenIn(astrolabe, branch, n, ["Miếu", "Vượng", "Đắc"]);
+        if (f) found.push({ name: n, f });
+      }
+    }
+    if (found.length < HAM_SANG_MIN) continue;
+    const names = found.map((x) => x.name).join(", ");
+    const lines = found.map((x) => seenLine(x.name, x.f));
+    out.push(
+      bundle(
+        {
+          id: "ham-nhieu-sao-sang",
+          name: `${r.star} hãm địa gặp nhiều sao sáng sủa tốt đẹp`,
+          tier: "phu",
+          cachType: "phan_vi_ky_cach",
+          evidence: [`cung Mệnh (${branch})`, `${r.star} hãm địa tọa thủ`, ...lines, `đủ ${found.length} sao sáng sủa trong tam phương tứ chính (từ ${HAM_SANG_MIN} sao trong danh sách sách nêu)`],
+          lyDoLoai: `${r.star} hãm địa vốn kém sáng, gặp nhiều sao sáng sủa tốt đẹp hội hợp thì vẫn có công danh, tiền tài nên là phản vi kỳ cách (${r.ref}); "nhiều" được dự án đọc là từ ${HAM_SANG_MIN} sao trong danh sách sách nêu.`,
+          source: `${r.ref}: ${r.star} hãm địa gặp nhiều sao sáng sủa tốt đẹp hội hợp, nhất là ${r.list.join(", ")}${r.hoaLinhDac ? " hay Hỏa, Linh đắc địa" : ""}, thì vẫn có công danh, tiền tài. Sách không nêu con số nên ngưỡng ${HAM_SANG_MIN} sao là cách đọc của dự án.${r.star === "Thiên Đồng" ? " (Bản in câu này của Đồng viết 'mờ ám xấu xa' nhưng liệt kê toàn sao sáng, hiểu là lỗi in.)" : ""}`,
+          layers: lay(
+            [
+              `${r.star} hãm địa hội nhiều sao sáng`,
+              `Cung Mệnh có ${r.star} hãm địa tọa thủ, tam phương tứ chính hội ${names}. ${r.ref} nêu: ${r.star} hãm địa gặp nhiều sao sáng sủa tốt đẹp hội hợp thì cũng có công danh và tiền tài${r.star === "Vũ Khúc" ? ", thiên về thủ công, kỹ nghệ hay buôn bán" : r.star === "Cự Môn" ? ", hiểu biết sâu rộng, ăn nói khôn ngoan" : ""}. Đây là phản vi kỳ cách ở mức nâng đỡ, độ sáng của sao chủ vẫn là hãm nên còn phải xét sát tinh hội chiếu.`,
+            ],
+            [
+              "Chỗ yếu có người đỡ",
+              `${r.star} hãm là vùng dùng nhiều sức mà ra ít. Khi quanh nó có nhiều sao sáng hội về, người mang cách có những điểm tựa: một người thầy, một cơ hội, một thế mạnh riêng giúp phần yếu không thành đường cùng. Khi nghịch, họ dễ ỷ vào các điểm tựa ấy mà chậm tự lập.`,
+            ],
+            [
+              "Duyên lành đỡ chỗ thiếu",
+              "Nền chưa đầy nhưng có nhiều duyên lành vây quanh, như người đi đường dài gặp nhiều bàn tay chỉ lối. Có thể đọc đây là phúc đức tích từ trước đang đỡ cho phần còn thiếu; càng biết ơn và gieo lại thì chỗ đỡ càng vững.",
+            ],
+          ),
+        },
+        p,
+      ),
+    );
+  }
+  return out;
+}
+
+// --- 3b. Phá Quân hãm địa gặp Kình, Đà, Không, Kiếp đắc địa hội hợp (Tân Biên 4.2.14)
+
+const SAT_DAC = ["Kình Dương", "Đà La", "Địa Không", "Địa Kiếp"];
+
+function detectPhaHamSatDac(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
+  const p = astrolabe.palaces.find((x) => x.earthlyBranch === branch);
+  if (!p || p.name !== "Mệnh") return [];
+  const m = majorsOf(p).find((x) => x.name === "Phá Quân");
+  if (!m || m.brightness !== "Hãm") return [];
+  const found: { name: string; f: Seen }[] = [];
+  for (const n of SAT_DAC) {
+    const f = seenIn(astrolabe, branch, n, ["Miếu", "Vượng", "Đắc"]);
+    if (f) found.push({ name: n, f });
+  }
+  if (!found.length) return [];
+  const names = found.map((x) => x.name).join(", ");
+  return [
+    bundle(
+      {
+        id: "pha-ham-sat-tinh-dac",
+        name: "Phá Quân hãm địa gặp sát tinh đắc địa",
+        tier: "phu",
+        cachType: "phan_vi_ky_cach",
+        evidence: [`cung Mệnh (${branch})`, "Phá Quân hãm địa tọa thủ", ...found.map((x) => seenLine(x.name, x.f))],
+        lyDoLoai: "Phá Quân hãm địa vốn hay phá tán; gặp Kình, Đà, Không, Kiếp đắc địa hội hợp thì vẫn được giàu sang nhưng hay mắc tai họa, nên là phản vi kỳ cách có điều kiện (Tân Biên 4.2.14).",
+        source: "Tân Biên mục 4.2.14 (Phá Quân thủ Mệnh): 'Phá hãm địa gặp Kình, Đà, Không, Kiếp đắc địa hội hợp, cũng được hưởng giàu sang nhưng hay mắc tai họa.'",
+        layers: lay(
+          [
+            "Phá hãm gặp sát tinh đắc địa",
+            `Cung Mệnh có Phá Quân hãm địa tọa thủ, tam phương tứ chính hội ${names} đắc địa. Tân Biên 4.2.14: Phá hãm địa gặp Kình, Đà, Không, Kiếp đắc địa hội hợp, cũng được hưởng giàu sang nhưng hay mắc tai họa. Sát tinh đắc địa ở đây dùng như lực đẩy có hướng, không còn là sát tinh hãm gây họa thuần; phần phá của Phá Quân vẫn còn nên đời nhiều biến động.`,
+          ],
+          [
+            "Sức phá có chỗ dùng",
+            "Phá Quân hãm hay phá trước khi dựng, sát tinh đắc địa cho thêm sức cứng và gan. Hai thứ cùng chiều làm người mang cách dám làm việc người khác ngại, nếu gom vào một việc đủ lớn thì thành sự nghiệp riêng. Khi nghịch, cũng sức ấy kéo vào những cuộc đánh đổi quá tay, thành công lẫn thua lỗ đều đến nhanh.",
+          ],
+          [
+            "Dao sắc cần có vỏ",
+            "Sức mạnh lớn đi cùng việc dễ làm tổn thương. Có thể đọc đây là thế cần nhiều tự chế: việc gì làm cũng nên để lại đường lui, gieo điều thiện song song với điều quyết liệt, như người cầm dao giữ cho vỏ luôn bên mình.",
+          ],
+        ),
+      },
+      p,
+    ),
+  ];
+}
+
+// --- 3c. Tân nhân tối ái Cự Môn (Tân Biên 4.2.10, phú): tuổi Tân, Cự thủ Mệnh tại Tứ Mộ, Tả Hữu hội hợp
+
+function detectTanCuMon(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
+  const p = astrolabe.palaces.find((x) => x.earthlyBranch === branch);
+  if (!p || p.name !== "Mệnh" || !["Thìn", "Tuất", "Sửu", "Mùi"].includes(branch)) return [];
+  if (yearStemOf(astrolabe) !== "Tân") return [];
+  const cu = majorsOf(p).find((x) => x.name === "Cự Môn");
+  if (!cu) return [];
+  const ta = seenIn(astrolabe, branch, "Tả Phù");
+  const huu = seenIn(astrolabe, branch, "Hữu Bật");
+  if (!ta || !huu) return [];
+  return [
+    bundle(
+      {
+        id: "tan-nhan-cu-mon-ta-huu",
+        name: "Tân nhân tối ái Cự Môn, Tả Hữu cứu Mệnh",
+        tier: "kinh_dien",
+        cachType: "phan_vi_ky_cach",
+        evidence: [`cung Mệnh (${branch}, Tứ Mộ)`, `Cự Môn ${BRIGHT_WORD[cu.brightness ?? ""] ?? "tọa thủ"} tọa thủ`, "tuổi Tân (thiên can năm sinh)", seenLine("Tả Phù", ta), seenLine("Hữu Bật", huu)],
+        lyDoLoai: "Cự Môn ở Tứ Mộ vốn mờ ám; tuổi Tân ứng hợp với Cự, thêm Tả Hữu hội hợp thì thành bộ sao cứu Mệnh nên là phản vi kỳ cách (Tân Biên 4.2.10, phú 'Tân nhân tối ái Cự Môn').",
+        source: "Tân Biên mục 4.2.10, phú 'Tân nhân tối ái Cự Môn, nhược lâm Tứ Mộ hạnh phúc cứu Mệnh chi tinh': tuổi Tân ứng hợp với Cự và cần có Cự thủ Mệnh; Mệnh an tại Tứ Mộ có Cự tọa thủ, tuy ở đây Cự mờ ám cũng vẫn khá giả; nếu Cự gặp Tả, Hữu hội hợp thì thành một bộ sao cứu Mệnh, giải trừ được khá nhiều bệnh tật và tai họa.",
+        layers: lay(
+          [
+            "Tân nhân ái Cự, Tả Hữu cứu Mệnh",
+            `Mệnh an tại ${branch} có Cự Môn tọa thủ, sinh năm Tân, Tả Phù và Hữu Bật hội hợp. Tân Biên 4.2.10: tuổi Tân ứng hợp với Cự nên Cự ở Tứ Mộ tuy mờ ám vẫn khá giả; Cự gặp Tả, Hữu hội hợp thành bộ sao cứu Mệnh, giải được khá nhiều bệnh tật và tai họa. Đây là phản vi kỳ cách bằng ứng hợp tuổi cộng với trợ tinh.`,
+          ],
+          [
+            "Lời nói có người đỡ lưng",
+            "Cự Môn ở Tứ Mộ là thế lời nói và sự nghi ngờ dễ gây va chạm. Tuổi hợp làm phần ấy thành óc phân tích, Tả Hữu thêm người đứng ra giải vây. Người mang cách hay gặp quý nhân đúng lúc chuyện thị phi nổi lên. Khi nghịch, họ dễ chủ quan vì thấy luôn có người đỡ, nói trước khi nghĩ.",
+          ],
+          [
+            "Khẩu nghiệp có người gỡ",
+            "Cái dễ gây thị phi ở đây được đặt vào đúng chỗ và có người cùng gỡ. Có thể đọc là thế giữ khẩu đức mà nhận được phúc báo từ chính điều ấy: nói lời hay thì duyên lành tìm đến, nói lời gắt thì duyên cũng thưa dần.",
+          ],
+        ),
+      },
+      p,
+    ),
+  ];
+}
+
+// --- 3d. Tuyệt xứ phùng sinh (Tân Biên 4.1.3): Mệnh ở Tuyệt địa của Bản Mệnh, chính diệu thủ Mệnh sinh được Bản Mệnh
+
+/** Tuyệt địa theo hành Bản Mệnh (bảng Tân Biên 4.1.3; Thủy và Thổ chung một hàng). */
+const TUYET_DIA: Record<string, string> = { Kim: "Dần", Mộc: "Thân", Hỏa: "Hợi", Thủy: "Tỵ", Thổ: "Tỵ" };
+/** Hành các chính tinh theo đầu mục 3.x của Tân Biên. */
+const HANH_CHINH_TINH: Record<string, string> = {
+  "Tử Vi": "Thổ", "Liêm Trinh": "Hỏa", "Thiên Đồng": "Thủy", "Vũ Khúc": "Kim", "Thái Dương": "Hỏa", "Thiên Cơ": "Mộc", "Thiên Phủ": "Thổ",
+  "Thái Âm": "Thủy", "Tham Lang": "Thủy", "Cự Môn": "Thủy", "Thiên Tướng": "Thủy", "Thiên Lương": "Mộc", "Thất Sát": "Kim", "Phá Quân": "Thủy",
+};
+/** Hành sinh ra hành khác: Kim sinh Thủy, Thủy sinh Mộc, Mộc sinh Hỏa, Hỏa sinh Thổ, Thổ sinh Kim. */
+const SINH: Record<string, string> = { Kim: "Thủy", Thủy: "Mộc", Mộc: "Hỏa", Hỏa: "Thổ", Thổ: "Kim" };
+
+function detectTuyetXuPhungSinh(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
+  const p = astrolabe.palaces.find((x) => x.earthlyBranch === branch);
+  if (!p || p.name !== "Mệnh") return [];
+  const info = buildChartCenterInfo(astrolabe);
+  if (!info) return [];
+  const banMenh = info.menhNapAmElement;
+  if (TUYET_DIA[banMenh] !== branch) return [];
+  const sinh = majorsOf(p).filter((m) => HANH_CHINH_TINH[m.name] && SINH[HANH_CHINH_TINH[m.name]] === banMenh);
+  if (!sinh.length) return [];
+  const names = sinh.map((m) => `${m.name} (hành ${HANH_CHINH_TINH[m.name]})`).join(", ");
+  return [
+    bundle(
+      {
+        id: "tuyet-xu-phung-sinh",
+        name: "Tuyệt xứ phùng sinh",
+        tier: "kinh_dien",
+        cachType: "phan_vi_ky_cach",
+        evidence: [`cung Mệnh (${branch}) là Tuyệt địa của Bản Mệnh ${banMenh} (${info.menhNapAm})`, `${names} tọa thủ`, `hành chính diệu sinh được Bản Mệnh ${banMenh}`],
+        lyDoLoai: "Cung Mệnh ở Tuyệt địa vốn đáng lo; có chính diệu sinh được Bản Mệnh tọa thủ thì gọi là tuyệt xứ phùng sinh, chẳng đáng lo ngại nhiều nên là phản vi kỳ cách (Tân Biên 4.1.3).",
+        source: "Tân Biên mục 4.1.3: cung Mệnh là Tuyệt địa rất cần có chính diệu sáng sủa tọa thủ hay Khoa, Quyền, Lộc hội hợp để cứu giải; chính diệu cứu giải phải là chính diệu sinh được Bản Mệnh. Có chính diệu sinh được Bản Mệnh tọa thủ để cứu giải gọi là 'tuyệt xứ phùng sinh', ví như cành hoa tuy mong manh nhưng lâu tàn, cũng chẳng đáng lo ngại nhiều. Hành chính diệu theo đầu mục 3.x của sách; Bản Mệnh theo nạp âm năm sinh.",
+        layers: lay(
+          [
+            "Tuyệt xứ phùng sinh",
+            `Cung Mệnh an tại ${branch}, đúng Tuyệt địa của Bản Mệnh ${banMenh} (${info.menhNapAm}), có ${names} tọa thủ, hành chính diệu sinh được Bản Mệnh. Tân Biên 4.1.3 gọi thế này là tuyệt xứ phùng sinh: cành hoa tuy mong manh nhưng lâu tàn, chẳng đáng lo ngại nhiều. Đây là phản vi kỳ cách nhờ chính diệu cứu giải; còn phải xét độ sáng chính diệu và các sao hội chiếu.`,
+          ],
+          [
+            "Nền mong mà có chỗ bám",
+            "Mệnh đặt ở Tuyệt địa là thế bắt đầu từ ít, hay phải tự tìm gốc. Chính diệu sinh Bản Mệnh như một mạch nước nhỏ chảy vào gốc cây: đời không rộng nhưng có chỗ bám. Người mang cách hay lớn chậm mà bền, nhờ một thế mạnh cốt lõi. Khi nghịch, họ dễ co lại, sợ mất chỗ bám nên ngại thử cái mới.",
+          ],
+          [
+            "Mầm sống trong chỗ cạn",
+            "Chỗ cạn nhất lại nhận được dòng sinh. Có thể đọc đây là thế phúc đến sau, người mang cách học được rằng điều nhỏ mà giữ đều thì nuôi được lâu; càng chăm gốc rễ càng đỡ lo cành lá.",
+          ],
+        ),
+      },
+      p,
+    ),
+  ];
+}
+
+// ---------------------------------------------------------------------------
 
 /** Mọi cách "biến" thành lập tại cung `palaceBranch`. */
 export function detectBienCach(astrolabe: Astrolabe, palaceBranch: string): BienCachMatch[] {
-  return [...detectCover(astrolabe, palaceBranch), ...detectTuoi(astrolabe, palaceBranch)];
+  return [
+    ...detectCover(astrolabe, palaceBranch),
+    ...detectTuoi(astrolabe, palaceBranch),
+    ...detectHamNhieuSaoSang(astrolabe, palaceBranch),
+    ...detectPhaHamSatDac(astrolabe, palaceBranch),
+    ...detectTanCuMon(astrolabe, palaceBranch),
+    ...detectTuyetXuPhungSinh(astrolabe, palaceBranch),
+  ];
 }
 
 /** Mọi cách "biến" của cả lá số (mọi cung). */

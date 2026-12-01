@@ -135,6 +135,38 @@ function buildCachCucBlock(
 }
 
 /**
+ * Đếm combo Đắc cách / Phản vi kỳ cách cho prompt, cùng cách đếm với giao diện (src/components/cach-cuc/combo.ts):
+ * chỉ cách kinh điển — luật kho tier kinh_dien và mẫu detector (không tier hoặc kinh_dien). Cách phối hợp phụ không đếm.
+ */
+function comboCounts(astrolabe: Astrolabe, branches: string[], matches: CachCucMatch[]): { dac: number; phanvi: number } {
+  let dac = 0;
+  let phanvi = 0;
+  const add = (t: string | null | undefined) => {
+    if (t === "ky_cach") dac++;
+    else if (t === "phan_vi_ky_cach") phanvi++;
+  };
+  for (const m of matches) if (m.tier === "kinh_dien") add(m.cach_type);
+  for (const b of branches) for (const sp of detectSpecialPatterns(astrolabe, b)) if (!sp.tier || sp.tier === "kinh_dien") add(sp.cachType);
+  return { dac, phanvi };
+}
+
+/**
+ * Dòng tổng combo ở khối cách cục: "Tại cung này: Đắc cách ×N · Phản vi kỳ cách ×M". Khi N hoặc M từ 2 trở lên, hướng dẫn nêu combo.
+ * `label` là cụm mở đầu ("Tại cung này", "Tại các cung của khía cạnh", "Toàn lá số").
+ */
+function buildComboLine(astrolabe: Astrolabe, branches: string[], matches: CachCucMatch[], label: string): string[] {
+  const { dac, phanvi } = comboCounts(astrolabe, branches, matches);
+  const out = [`${label}: Đắc cách ×${dac} · Phản vi kỳ cách ×${phanvi}`];
+  out.push(
+    dac >= 2 || phanvi >= 2
+      ? "Có nhóm từ ×2 trở lên (combo): nói ngắn rằng nhiều cách cùng chiều chồng lên nhau, nêu 1 đến 2 cách làm căn cứ rồi chuyển sang ý đời sống; không đọc lại cả danh sách. Con số này đã đếm sẵn (chỉ cách kinh điển), dùng nguyên, không tự đếm lại; 'Đắc cách' là loại kỳ cách trong danh sách."
+      : "Mỗi nhóm dưới ×2: không cần nêu con số, chỉ nhắc cách theo tên khi cần.",
+  );
+  out.push("");
+  return out;
+}
+
+/**
  * Mẫu cách kinh điển do detector tính từ lá số (hãm gặp Tuần Triệt, ứng hợp tuổi, Tử Phủ Vũ Tướng, Tuần Triệt tại Tật Ách…)
  * — kèm dữ kiện cụ thể và lý do xếp loại. Bỏ: đắc Tam Không (đã có khối riêng) và mẫu trùng tên với một cách đã khớp ở kho.
  */
@@ -534,6 +566,7 @@ export function buildPalaceSynthesisUserPrompt(
   // Cách cục matched từ kho dữ liệu — chèn TRƯỚC citation rules để
   // LLM thấy sớm và refer theo tên trong luận giải.
   lines.push(buildCachCucBlock(cachCucMatches, `tại cung ${pack.palaceName}`));
+  lines.push(...buildComboLine(astrolabe, [pack.branch], cachCucMatches, "Tại cung này"));
   lines.push(...buildTamKhongBlock(astrolabe, [pack.branch]));
   lines.push(...buildSpecialPatternBlock(astrolabe, [pack.branch], cachCucMatches));
 
@@ -768,6 +801,7 @@ export function buildOverviewSynthesisUserPrompt(
     ),
   );
 
+  lines.push(...buildComboLine(astrolabe, pack.palaces.map((p) => p.branch), cachCucMatches, "Tại các cung của khía cạnh"));
   lines.push(...buildTamKhongBlock(astrolabe, pack.palaces.map((p) => p.branch)));
   lines.push(...buildSpecialPatternBlock(astrolabe, pack.palaces.map((p) => p.branch), cachCucMatches));
 
@@ -845,6 +879,7 @@ export function buildChartFrameSynthesisUserPrompt(
   astrolabe: Astrolabe,
   period: PeriodInfo,
   index: KnowledgeIndex | null = null,
+  cachCucMatches: CachCucMatch[] = [],
 ): string {
   const lines: string[] = [];
   lines.push("# Luận giải khung lá số");
@@ -882,6 +917,7 @@ export function buildChartFrameSynthesisUserPrompt(
   const bodyPack = buildBodyPack(astrolabe, index, period);
   if (bodyPack) lines.push(...formatBodyBrief(bodyPack));
 
+  lines.push(...buildComboLine(astrolabe, BRANCH_ORDER_ALL, cachCucMatches, "Toàn lá số"));
   lines.push(...buildTamKhongBlock(astrolabe, BRANCH_ORDER_ALL));
   lines.push(...buildSpecialPatternBlock(astrolabe, BRANCH_ORDER_ALL, []));
 
