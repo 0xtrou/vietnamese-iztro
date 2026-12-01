@@ -1,8 +1,14 @@
 import type { PalaceCachCuc } from "./useCachCuc";
 
-export type ComboKind = "dac" | "phanvi";
+export type ComboKind = "dac" | "phanvi" | "pha" | "cach";
 
-export const COMBO_LABEL: Record<ComboKind, string> = { dac: "Đắc cách", phanvi: "Phản vi kỳ cách" };
+/** Thứ tự hiện badge. */
+export const COMBO_KINDS: readonly ComboKind[] = ["dac", "phanvi", "pha", "cach"];
+
+export const COMBO_LABEL: Record<ComboKind, string> = { dac: "Đắc cách", phanvi: "Phản vi kỳ cách", pha: "Phá cách", cach: "Cách" };
+
+/** Màu chủ đạo từng loại (khớp CachTypeChip). */
+export const COMBO_TONE: Record<ComboKind, string> = { dac: "var(--accent)", phanvi: "var(--teal)", pha: "var(--ink-soft)", cach: "var(--ink-faint)" };
 
 export interface ComboItem {
   key: string;
@@ -16,39 +22,45 @@ export interface ComboItem {
 export interface PalaceCombo {
   dac: ComboItem[];
   phanvi: ComboItem[];
+  pha: ComboItem[];
+  cach: ComboItem[];
 }
 
-const kindOf = (t: string | undefined | null): ComboKind | null => (t === "ky_cach" ? "dac" : t === "phan_vi_ky_cach" ? "phanvi" : null);
+const emptyCombo = (): PalaceCombo => ({ dac: [], phanvi: [], pha: [], cach: [] });
+
+const kindOf = (t: string | undefined | null): ComboKind =>
+  t === "ky_cach" ? "dac" : t === "phan_vi_ky_cach" ? "phanvi" : t === "pha_cach" ? "pha" : "cach";
 
 const clip = (s: string): string => (s.length > 220 ? `${s.slice(0, 217).trimEnd()}...` : s);
 
-/** Đếm cách kinh điển (cách cục tier kinh_dien + mẫu đặc biệt không tier hoặc kinh_dien) theo nhóm Đắc cách / Phản vi kỳ cách. */
+/**
+ * Đếm MỌI cách tại cung (cả kinh điển lẫn phối hợp phụ, gồm mẫu đặc biệt) theo 4 loại
+ * Đắc cách / Phản vi kỳ cách / Phá cách / Cách — số trên lá số khớp đúng số ở trang cung.
+ */
 export function comboOf(row: PalaceCachCuc | undefined): PalaceCombo {
-  const out: PalaceCombo = { dac: [], phanvi: [] };
+  const out = emptyCombo();
   if (!row) return out;
-  const push = (kind: ComboKind | null, key: string, name: string, ev: string[] | undefined, fallback: string | null | undefined) => {
-    if (!kind) return;
+  const push = (kind: ComboKind, key: string, name: string, ev: string[] | undefined, fallback: string | null | undefined) => {
     const e = (ev ?? []).filter(Boolean);
     const why = e.length ? e.join("; ") : fallback || null;
     out[kind].push({ key, name, why: why ? clip(why) : null, branch: row.branch, palaceName: row.palaceName });
   };
-  for (const c of row.cachCuc) {
-    if (c.tier !== "kinh_dien") continue;
-    push(kindOf(c.cachType), `c:${c.name}`, c.label || c.name, c.evidence, c.outcomeSummary || c.lyDoLoai);
-  }
   for (const sp of row.specialPatterns) {
-    if (sp.tier && sp.tier !== "kinh_dien") continue;
     push(kindOf(sp.cachType), `s:${sp.id}`, sp.name, sp.evidenceLines?.length ? sp.evidenceLines : sp.evidence ? [sp.evidence] : [], sp.lyDoLoai);
+  }
+  for (const c of row.cachCuc) {
+    push(kindOf(c.cachType), `c:${c.name}`, c.label || c.name, c.evidence, c.outcomeSummary || c.lyDoLoai);
   }
   return out;
 }
 
+export const comboTotal = (c: PalaceCombo): number => c.dac.length + c.phanvi.length + c.pha.length + c.cach.length;
+
 export function comboOfChart(byBranch: Map<string, PalaceCachCuc>): PalaceCombo {
-  const all: PalaceCombo = { dac: [], phanvi: [] };
+  const all = emptyCombo();
   byBranch.forEach((row) => {
     const c = comboOf(row);
-    all.dac.push(...c.dac);
-    all.phanvi.push(...c.phanvi);
+    for (const k of COMBO_KINDS) all[k].push(...c[k]);
   });
   return all;
 }

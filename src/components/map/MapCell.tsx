@@ -14,6 +14,7 @@ import { useKnowledge } from "@/lib/knowledge-context";
 import { CACH_TYPE_LABEL } from "@/components/cach-cuc/useCachCuc";
 import { CachTypeChip } from "@/components/cach-cuc/CachTypeChip";
 import { ComboBadges } from "@/components/cach-cuc/ComboBadge";
+import { COMBO_KINDS } from "@/components/cach-cuc/combo";
 import type { PalaceCombo } from "@/components/cach-cuc/combo";
 import type { CellCachLine, CellModel, StarLine } from "./map-data";
 
@@ -351,16 +352,17 @@ function CompactBody({ cell, cach, combo, comboHref }: { cell: CellModel; cach: 
 }
 
 // ---------------------------------------------------------------------------
-// Cách cục kinh điển: chip loại vuông (không bo) + tên nguyên văn, xuống dòng đủ, không cắt.
+// Cách cục: hàng badge số cách theo loại (đủ cả tầng phụ, khớp trang cung) + tên các cách kinh điển (chip loại + tên nguyên văn).
 
 function CachList({ cach, compact, combo, comboHref }: { cach: CellCachLine[]; compact?: boolean; combo?: PalaceCombo; comboHref?: (b: string) => string }) {
-  if (cach.length === 0) return null;
+  const hasCombo = !!combo && COMBO_KINDS.some((k) => combo[k].length > 0);
+  if (cach.length === 0 && !hasCombo) return null;
   return (
     <div
       data-cach-cuc
       style={{ borderTop: "1px dashed var(--rule)", paddingTop: compact ? 2 : 4, display: "flex", flexDirection: "column", gap: compact ? 2 : 3, minWidth: 0 }}
     >
-      {combo && <ComboBadges dac={combo.dac} phanvi={combo.phanvi} hrefOf={comboHref} size={compact ? "tiny" : "small"} />}
+      {combo && <ComboBadges combo={combo} hrefOf={comboHref} size={compact ? "tiny" : "small"} />}
       {cach.map((l) => {
         return (
           <div

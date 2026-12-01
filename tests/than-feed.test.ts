@@ -317,7 +317,7 @@ describe("chart-export + MCP", () => {
       expect(cs.dacCach.length + cs.phanViKyCach.length + cs.phaCach.length + cs.cach.length).toBe(p.specialPatterns.length + p.cachCuc.length);
     }
     expect(r.markdown).toContain("## Cách cục toàn lá số");
-    expect(r.markdown).toMatch(/- Tổng: Đắc cách \d+ · Phản vi kỳ cách \d+ · Phá cách \d+ · Cách \d+/);
+    expect(r.markdown).toMatch(/- Tổng \(đúng số trên các badge ×N của lá số\): Đắc cách \d+ · Phản vi kỳ cách \d+ · Phá cách \d+ · Cách \d+/);
     expect(r.markdown).toContain("[Phản vi kỳ cách · kinh điển]");
     expect(r.markdown).toContain("- Tổng hợp cách cục:");
     const pal = (await exportPalace(C, "Dậu", { periodKind: "natal", refYear: 2026 }))!;
