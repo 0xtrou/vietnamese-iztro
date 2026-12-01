@@ -686,8 +686,8 @@ html, body {
   animation: spin 0.7s linear infinite; vertical-align: -2px;
 }
 
-/* ---- Badge combo cách cục: Đắc cách (tông accent) / Phản vi kỳ cách (tông teal). Góc vuông. ---- */
-.cb { --cc: var(--accent); position: relative; display: inline-block; overflow: hidden; border-radius: 0; border: 1px solid var(--cc); color: var(--cc);
+/* ---- Badge combo cách cục: Đắc cách (tông accent) / Phản vi kỳ cách (tông teal). ---- */
+.cb { --cc: var(--accent); position: relative; display: inline-block; overflow: hidden; border-radius: 6px; border: 1px solid var(--cc); color: var(--cc);
   background: color-mix(in srgb, var(--cc) 8%, var(--paper-raised)); font-family: inherit; font-weight: 600; letter-spacing: 0.3px; cursor: pointer; --cb-glow: 0px; }
 .cb-pv { --cc: var(--teal); }
 .cb-l2 { background: color-mix(in srgb, var(--cc) 22%, var(--paper-raised)); box-shadow: 0 0 0 1px var(--cc); animation: cb-pulse 3.6s ease-in-out infinite; }
