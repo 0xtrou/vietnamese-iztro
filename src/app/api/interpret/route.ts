@@ -368,7 +368,8 @@ export async function POST(req: NextRequest) {
       const centerInfo = buildChartCenterInfo(astrolabe);
       if (!centerInfo) throw new Error("Không xây dựng được khung lá số");
       systemPrompt = buildChartFrameSynthesisSystemPrompt(params.layer, params.frame, labels);
-      userPrompt = buildChartFrameSynthesisUserPrompt(centerInfo, astrolabe, period, index);
+      const frameCachCuc = await findMatchingCachCucForOverview(astrolabe, astrolabe.palaces.map((pl) => pl.earthlyBranch));
+      userPrompt = buildChartFrameSynthesisUserPrompt(centerInfo, astrolabe, period, index, frameCachCuc);
       payloadForCache = { periodKey: `${params.periodKind}:${period.label}` };
     } else if (params.scope === "overview-synthesis") {
       if (!params.domain) throw new Error("Thiếu domain");
