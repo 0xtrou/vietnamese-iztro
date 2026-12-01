@@ -55,7 +55,7 @@ export function OverviewSkeleton() {
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
       <style>{`
-        .sk-ov-2col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+        .sk-ov-2col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
         .sk-ov-p1 { height: var(--hd); }
         .sk-ov-title { height: calc(clamp(20px, 4.5vw, 30px) * 1.15); }
         .sk-ov-fdesc { height: 18px; }

@@ -713,3 +713,11 @@ html, body {
   50% { filter: brightness(1.18); box-shadow: 0 0 0 1px var(--cc), 0 0 0 3px var(--paper-raised), 0 0 0 4px var(--cc), 0 0 14px 4px color-mix(in srgb, var(--cc) 75%, transparent); } }
 @keyframes cb-shine { 0% { transform: translateX(-130%); } 55%, 100% { transform: translateX(330%); } }
 @media (prefers-reduced-motion: reduce) { .cb, .cb::after { animation: none !important; } }
+
+/* ---- Quy ước: các khối đứng ngang hàng trên cùng một hàng phải cao bằng nhau (app-wide). ----
+   Đặt .eq-row lên grid / flex hàng: mọi cột kéo giãn theo cột cao nhất; trong mỗi cột, khối cuối cùng lấp đầy phần còn lại
+   (để khung viền của thẻ nằm lồng trong wrapper cũng cao bằng nhau). Grid thẻ mà thẻ là con trực tiếp thì chỉ cần không đặt
+   align-items: start. */
+.eq-row { align-items: stretch !important; }
+.eq-row > * { display: flex; flex-direction: column; min-width: 0; }
+.eq-row > * > :last-child { flex: 1 1 auto; }

@@ -286,7 +286,7 @@ function DomainCard({
       </header>
 
       {/* 2-col: Phase 1 content | Phase 2 synthesis */}
-      <div className="domain-card-grid" style={{ padding: "14px 18px 18px" }}>
+      <div className="domain-card-grid eq-row" style={{ padding: "14px 18px 18px" }}>
         <div style={{ minWidth: 0 }}>
           {domain === "body" && <ThanCuSummary astrolabe={astrolabe} />}
           <DomainPhase1 pack={pack} />
@@ -307,7 +307,6 @@ function DomainCard({
           display: grid;
           grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
           gap: 18px;
-          align-items: start;
         }
         @media (max-width: 900px) {
           :global(.domain-card-grid) {
@@ -815,7 +814,7 @@ function KhungLaSoCard({
       <div className="label-eyebrow" style={{ marginBottom: 10 }}>
         Khung lá số
       </div>
-      <div className="khung-grid">
+      <div className="khung-grid eq-row">
         <div style={{ minWidth: 0 }}>
           <ChartCenterInfoCard info={centerInfo} variant="wide" />
         </div>
@@ -834,7 +833,6 @@ function KhungLaSoCard({
           display: grid;
           grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
           gap: 18px;
-          align-items: start;
         }
         @media (max-width: 900px) {
           :global(.khung-grid) {

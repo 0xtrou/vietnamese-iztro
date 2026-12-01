@@ -36,7 +36,7 @@ const CSS = `
   .skm-layout { gap: 24px; }
   .skm-sheet { display: none; }
   .skm-aside { display: flex; flex-direction: column; gap: 16px; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper-raised); padding: 22px 26px; }
-  .skm-aside-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+  .skm-aside-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: stretch; }
   .skm-aside-read { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px; border-top: 1px solid var(--rule); padding-top: 18px; }
 }
 @media (min-width: 641px) and (max-width: 767px) { .skm-sheet { bottom: calc(56px + env(safe-area-inset-bottom)); } }
