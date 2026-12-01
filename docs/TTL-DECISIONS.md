@@ -231,3 +231,23 @@ Gốc: Tân Biên (PDF tuvithuchanh.com), mục 3.5 / 3.8 (Thái Dương, Thái 
 - **Giọng Tân Biên**: "cung … an tại …", "tọa thủ", "hội hợp / hội chiếu", "xung chiếu", "án ngữ", "giáp", "chủ về …", "Đại hạn đến cung …"; tên cách Hán-Việt nguyên văn; "phú rằng" chỉ khi có trong dữ liệu. Cổ thư quả quyết ("tất được hưởng giàu sang") chuyển thành xu hướng: "cổ thư luận cách này …; đọc theo nhân quả thì …".
 - **Ba tầng cùng cấu trúc, khác sắc giọng**: Truyền thống đậm Tân Biên nhất, không dùng từ tâm lý học làm xương sống; Tâm lý dùng lời đời thường nhưng vẫn neo thuật ngữ Tử Vi; Tâm linh dùng nhân quả, nghiệp duyên, phúc đức, tu tâm (đã bỏ khung Tín hiệu / Màn hình / Người Chứng Kiến).
 - Payload: thêm khối VẬN HẠN (`buildVanHanBlock`) cho luận cung, khía cạnh, khung, vận hạn và các prompt cũ. `PROMPT_VERSION` p7.9-doi-song. Test: `tests/prompt-doi-song.test.ts`.
+
+---
+
+## G. Đắc cách bổ sung đợt 2 (2026-12-01, chủ dự án chốt thêm đắc cách; agent "đắc cách")
+
+Gốc: Tân Biên, mục 19.1 / 19.2 (Phân Cục: Phú cục, Quý cục), 3.31 (Thiên Hình), 4.2.1, 4.2.3, 4.2.4, 4.2.6, 4.2.15, 4.2.17, 4.2.18, 4.2.23 (phần Phú giải). Không dùng nguồn ngoài vì Tân Biên đủ điều kiện và tên cách. Nhãn hiển thị `ky_cach` là "Đắc cách".
+
+- **34 luật mới** (authored_by `dac-cach-2026-12`, `tier` kinh_dien, `cach_type` ky_cach), tần suất ước tính trên lá số (quét 23.040 lá số, 1960 đến 1999):
+  - Mục 19.1 Phú cục: Nhật Nguyệt giáp Tài, hai bản (Tham Vũ cư Sửu 5,3%; Phủ cư Mùi 3,6%), Mệnh/Điền Trạch/Tài Bạch.
+  - Mục 19.2 Quý cục: Cự Cơ Mão Dậu (2,7%); Văn Tinh ám củng, hai bản theo chiều tọa thủ (2,7% mỗi bản; Xương Khúc chỉ đối xung khi sinh giờ Tý hoặc Ngọ); Quyền Lộc Sinh phùng (0,04%); Khoa minh Lộc ám và Lộc minh Khoa ám (1,2% mỗi bản); Tài Ấn giáp Lộc (2,1%). Các luật này xét ở Mệnh hoặc Quan Lộc.
+  - Mục 4.2.23 Tứ Hóa (Mệnh): Quyền Lộc trùng phùng (6,4%); Khoa Lộc tuần phùng (6,1%); Khoa Lộc giáp Mệnh (1,4%); Khoa Mệnh Quyền triều (1,7%); Quyền Khốc đồng cung (0,8%); Hóa Lộc cư Tý Ngọ (1,6%); Hóa Lộc đắc địa Dần Mão (1,8%); Hóa Lộc củng Lộc, hai bản Lộc Tồn (1,2%) và Liêm Trinh (0,5%); Hóa Lộc Tham Vũ Mộ cung (0,25%).
+  - Mục 4.2.17 Lộc Tồn: Song Lộc trùng phùng, hai bản theo chiều tọa thủ (2,6% và 2,7%; trường hợp đồng cung đã có luật Song Lộc); Lộc Tồn cư Tý Ngọ ở Mệnh hoặc Thiên Di (4,0%); Lộc Tồn cư Hợi (1,3%).
+  - Mục 4.2.1 / 4.2.3 / 4.2.4 / 4.2.6 / 4.2.15 / 4.2.18 / 3.31: Tử Vi cư Ngọ vô Hình Đà (0,75%); Tử Vi Phụ Bật đồng cung (0,12%); Hổ hàm kiếm, Thiên Hình tại Dần (0,7%); Xương Khúc giáp Trì, Nhật sáng giáp Xương Khúc (0,8%); Văn tinh củng chiếu (4,3%); Văn Xương Vũ Khúc đồng cung (0,3%); Nhị Khúc vượng cung, Văn Khúc Vũ Khúc đồng cung (0,3%); Tả Hữu đồng cung Sửu Mùi (1,4%); Cơ Lương Thìn Tuất (1,3%); Đồng Lương Dần Thân (1,4%); Vũ Khúc Dần Thân gặp Hóa Lộc, Hóa Quyền (0,1%).
+- **Cách hiểu đã chốt khi sách mơ hồ** (ghi ở `modifiers.ghi_chu` từng luật): trong mục Tứ Hóa, "Quyền, Lộc, Khoa" là Hóa Quyền, Hóa Lộc, Hóa Khoa; "chiếu" của Quyền Lộc, Khoa Lộc hiểu rộng là hội chiếu (tam phương tứ chính), riêng Văn Tinh ám củng, Hóa Lộc củng Lộc theo đúng vị trí sách nêu (xung chiếu, tam hợp); Tài Ấn giáp Lộc lấy Lộc là Lộc Tồn (sách không chú); Khoa minh Lộc ám lấy Lộc là Hóa Lộc; "Xương, Khúc giáp Trì" lấy tên theo đầu đề phú. Điều kiện "sao sáng hội hợp" của nhiều phú để ở phần đọc, không đưa vào điều kiện engine.
+- **Không thêm (có tra, ghi nhận):**
+  - Engine chưa biểu đạt được: Phủ Ấn củng Thân (19.1.2, cần cung Thân tức vị trí an Thân), Tử Vi nam Hợi nữ Dần và mọi phú đòi can năm sinh hoặc giới tính, Tài Ấm giáp Ấn (19.1.1) và Tài Lộc giáp Mã (19.1.6, văn bản Tân Biên không rõ nghĩa "giáp" của sao đơn lẻ).
+  - Đã có luật trùng ý: Kim Sán Quang Huy, Nhật Nguyệt chiếu bích, Nhật Nguyệt tịnh minh, Tử Phủ triều viên, Phủ Tướng triều viên, Phụ Bật củng chủ, Quân Thần khánh hội, Lộc Mã bội Ấn, Tọa Quý hướng Quý, Lộc hợp uyên ương (Minh Lộc Ám Lộc), Khoa Quyền Lộc hội Mệnh, Tam hóa liên châu. Khoa Quyền Lộc củng ở Quan Lộc không thêm vì Tam hóa liên châu đã phủ.
+  - Zero lá số khớp trong quét, nên bỏ: Tử Vi cư Tý Ngọ Khoa Quyền Lộc chiếu (4.2.1, ba Hóa cát cùng nằm trong tam phương tứ chính của Mệnh Tý/Ngọ có Tử Vi không xuất hiện); Văn Xương Tả Phụ đồng cung (4.2.15, khi Mệnh có Xương Tả đồng cung thì Xương hãm, trái điều kiện đắc địa của sách).
+  - Thuộc mảng phản vi kỳ cách (agent khác): Kỵ ngộ Khoa tinh cư Hợi Tý, Kỵ đắc địa gặp Nhật Nguyệt sáng đồng cung (4.2.23).
+- Test: `tests/dac-cach-2.test.ts`.
