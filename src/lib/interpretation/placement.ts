@@ -47,7 +47,8 @@ export function placementsInTamPhuong(astrolabe: Astrolabe, palaceBranch: string
 /** "Thiên Không tọa thủ" | "Triệt chiếu từ Tài Bạch (Tỵ, tam hợp)" | "Tử Vi miếu địa tọa thủ". */
 export function placementLine(p: Pick<StarPlacement, "star" | "branch" | "palaceName" | "relation"> & { brightness?: string | null }): string {
   const star = p.brightness ? `${p.star} ${BRIGHT_VI[p.brightness] ?? p.brightness.toLowerCase()}` : p.star;
-  return p.relation === "tọa thủ" ? `${star} tọa thủ` : `${star} chiếu từ ${p.palaceName} (${p.branch}, ${p.relation})`;
+  if (p.relation === "tọa thủ") return `${star} ${p.star === "Tuần" || p.star === "Triệt" ? "án ngữ cung này" : "tọa thủ"}`;
+  return `${star} chiếu từ ${p.palaceName} (${p.branch}, ${p.relation})`;
 }
 
 /** Sắp theo tọa thủ, xung chiếu, tam hợp (theo chiều chi) cho dễ đọc. */
