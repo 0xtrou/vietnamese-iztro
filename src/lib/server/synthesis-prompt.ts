@@ -34,6 +34,9 @@ import {
   buildDoiSongTask,
   buildAnchorGuide,
   buildVanHanBlock,
+  buildSaoLeBlock,
+  CACH_LINK_HEADING,
+  SAO_LE_HEADING,
   palaceHeading,
   DOMAIN_HEADINGS,
   CHART_FRAME_HEADING,
@@ -88,6 +91,24 @@ const CACH_TYPE_LABELS: Record<string, string> = {
   cach: "cách mô tả",
 };
 
+/** Cung trọng tâm của khung lá số: Mệnh + cung an Thân. */
+function frameFocusBranches(astrolabe: Astrolabe, centerInfo: ChartCenterInfo): string[] {
+  const ps = astrolabe.palaces as unknown as { name: string; earthlyBranch: string }[];
+  const menh = ps.find((p) => String(p.name) === "Mệnh");
+  const than = ps.find((p) => String(p.name) === centerInfo.thanPalaceName);
+  return [menh, than].filter(Boolean).map((p) => String(p!.earthlyBranch));
+}
+
+/** Sao bắt buộc của các cách đã khớp, theo chi cung (cho khối SAO LẺ). */
+function cachStarsAt(matches: CachCucMatch[]): (branch: string) => string[] {
+  return (branch) =>
+    matches
+      .filter((m) => { const b = (m as Partial<CachCucHit>).branch; return !b || b === branch; })
+      .flatMap((m) => m.required_stars ?? []);
+}
+
+const SIX_SECTIONS = `sáu mục: ${CACH_LINK_HEADING} · ${SAO_LE_HEADING} · chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước`;
+
 function buildCachCucBlock(
   matches: (CachCucMatch & Partial<Pick<CachCucHit, "evidence" | "branch">>)[],
   scopeNote: string,
@@ -104,7 +125,7 @@ function buildCachCucBlock(
   const lines: string[] = [];
   lines.push("═══ CÁCH CỤC ĐANG NỔI LÊN — kho dữ liệu Tử Vi ═══");
   lines.push(
-    `Lá số ${scopeNote} khớp ${matches.length} cách cục dưới đây. KHI luận giải có thể tham chiếu các cách cục này theo TÊN, kèm ý nghĩa từ kho dữ liệu — KHÔNG bịa cách cục ngoài danh sách. Khi không phù hợp với mạch luận giải có thể bỏ qua.`,
+    `Lá số ${scopeNote} khớp ${matches.length} cách cục dưới đây. Mục 'Liên kết cách cục' PHẢI nêu ĐỦ mọi cách dưới đây theo TÊN, kèm ý nghĩa từ kho dữ liệu, và nối chúng với nhau (trục chính, nâng, nén, phá, đảo chiều) — KHÔNG bịa cách cục ngoài danh sách.`,
   );
   lines.push(
     "Hạng: 'cách kinh điển' là cách có tên truyền thống (Tân Biên, phú); 'phối hợp phụ' là phối hợp mô tả, nhắc ngắn. Loại: 'kỳ cách' (cách đẹp); 'phản vi kỳ cách' (sao hãm hoặc sát tinh gặp điều kiện đổi chiều, đọc như thế được nâng lên, không nói là tốt hẳn); 'phá cách' (cách vốn đẹp bị Tuần, Triệt, sát tinh hoặc Hóa Kỵ làm giảm lực); 'cách mô tả' (trung tính). Dùng đúng thuật ngữ: tọa thủ, án ngữ, hội chiếu, xung chiếu, tam phương tứ chính, miếu vượng đắc hãm.",
@@ -251,7 +272,7 @@ const LANGUAGE_RULE = [
   "   • natal → Bản Mệnh / năm sinh",
   "   Quy tắc tự kiểm: trước khi xuống dòng, đọc lại câu vừa viết. Nếu thấy 1 từ tiếng Anh nào (kể cả trong ngoặc đơn) → viết lại bằng tiếng Việt.",
   "3. Thuật ngữ Tử Vi GIỮ NGUYÊN: Mệnh, Phúc Đức, Phụ Mẫu, Thiên Di, Tật Ách, Tử Nữ, Tài Bạch, Quan Lộc, Phu Thê, Huynh Đệ, Nô Bộc, Điền Trạch, Tử Vi, Thiên Phủ, Liêm Trinh, Vũ Khúc, Thái Dương, Thái Âm, Tham Lang, Cự Môn, Thiên Tướng, Thiên Lương, Thất Sát, Phá Quân, Thiên Cơ, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Hỏa Tinh, Linh Tinh, Đà La, Kình Dương, Lộc Tồn, Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ, Triệt, Tuần, miếu, vượng, đắc, bình, hãm, tam phương tứ chính, nhị hợp, lục xung, lục hại, cách cục, v.v.",
-  "4. Tiêu đề PHẢI tiếng Việt (vd: '## Cách làm nghề', '## Khi thuận', '## Khi nghịch', '## Xu hướng phía trước').",
+  "4. Tiêu đề PHẢI tiếng Việt (vd: '## Liên kết cách cục', '## Sao lẻ', '## Cách làm nghề', '## Khi thuận', '## Khi nghịch', '## Xu hướng phía trước').",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 
@@ -474,7 +495,7 @@ export function buildPalaceSynthesisSystemPrompt(
   if (isClassical) lines.push(TRUYENTHONG_CLASSICAL_STYLE);
   lines.push(
     "",
-    buildDoiSongTask("LUẬN GIẢI MỘT CUNG THEO ĐỜI SỐNG", "350-550 từ", [
+    buildDoiSongTask("LUẬN GIẢI MỘT CUNG THEO ĐỜI SỐNG", "900-1400 từ", [
       "Cung đang luận được nêu trong dữ liệu. Nói về đời sống của chủ đề cung ấy (công việc, tiền bạc, gắn bó, gia đình… tùy cung), không nói về cấu trúc dữ liệu.",
     ]),
     "",
@@ -598,6 +619,7 @@ export function buildPalaceSynthesisUserPrompt(
   lines.push(buildCachCucBlock(cachCucMatches, `tại cung ${pack.palaceName}`));
   lines.push(...buildTamKhongBlock(astrolabe, [pack.branch]));
   lines.push(...buildSpecialPatternBlock(astrolabe, [pack.branch], cachCucMatches));
+  lines.push(...buildSaoLeBlock(astrolabe, [pack.branch], cachStarsAt(cachCucMatches), { withTamPhuong: true }));
 
   // Vận hạn — mốc thời gian cho mục Xu hướng phía trước
   lines.push(...buildVanHanBlock(astrolabe, [pack.natalPalaceName, pack.palaceName], period));
@@ -613,14 +635,15 @@ export function buildPalaceSynthesisUserPrompt(
     ...(pack.trangSinh ? [`sao Tràng Sinh tại cung (${pack.trangSinh.stage}), bộ tam hợp ${pack.trangSinh.triadLabel}`] : []),
     ...(pack.than ? [`cung này chứa Thân (${pack.than.thanCuMenh ? "Thân cư Mệnh" : `Thân cư ${pack.than.palaceName}`})`] : []),
     cachCucMatches.length > 0
-      ? `${cachCucMatches.length} cách cục đã khớp ở trên (nhắc theo tên, một vế căn cứ, không bịa thêm)`
+      ? `TẤT CẢ ${cachCucMatches.length} cách cục đã khớp và mọi mẫu cách kinh điển ở trên, liên kết trong mục '${CACH_LINK_HEADING}' (không bịa thêm)`
       : "không có cách cục có tên khớp — KHÔNG bịa cách cục",
+    `mọi sao trong khối SAO LẺ, đọc trong mục '${SAO_LE_HEADING}'`,
   ]));
   lines.push("");
   lines.push(ANTI_FABRICATION);
   lines.push("");
   lines.push("---");
-  lines.push("Hãy luận giải theo ĐỊNH DẠNG ĐẦU RA đã quy định (bốn mục: chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước).");
+  lines.push(`Hãy luận giải theo ĐỊNH DẠNG ĐẦU RA đã quy định (${SIX_SECTIONS}).`);
 
   return lines.join("\n");
 }
@@ -690,7 +713,7 @@ export function buildOverviewSynthesisSystemPrompt(
     layerVoice(layer),
   ];
   if (isClassical) lines.push(TRUYENTHONG_CLASSICAL_STYLE);
-  lines.push("", buildDoiSongTask("LUẬN GIẢI CHUNG MỘT KHÍA CẠNH THEO ĐỜI SỐNG", "350-500 từ", [
+  lines.push("", buildDoiSongTask("LUẬN GIẢI CHUNG MỘT KHÍA CẠNH THEO ĐỜI SỐNG", "900-1400 từ", [
     "Dữ liệu gồm 3-7 cung của khía cạnh. Nhìn các cung đan vào nhau thành MỘT chủ đề xuyên suốt (cung nào là điểm tỏa, cung nào là điểm nén), không liệt kê từng cung như báo cáo.",
   ]), "");
   const extra = DOMAIN_EXTRA_TASK[domain];
@@ -832,6 +855,7 @@ export function buildOverviewSynthesisUserPrompt(
   );
   lines.push(...buildTamKhongBlock(astrolabe, pack.palaces.map((p) => p.branch)));
   lines.push(...buildSpecialPatternBlock(astrolabe, pack.palaces.map((p) => p.branch), cachCucMatches));
+  lines.push(...buildSaoLeBlock(astrolabe, pack.palaces.map((p) => p.branch), cachStarsAt(cachCucMatches)));
 
   lines.push(...buildVanHanBlock(astrolabe, pack.palaces.flatMap((p) => [p.natalPalaceName, p.palaceName]), period));
 
@@ -846,14 +870,15 @@ export function buildOverviewSynthesisUserPrompt(
       ? [pack.bodyPack.thanCuMenh ? "Thân cư Mệnh (bản thể và hành trình đồng quy)" : `Thân cư ${pack.bodyPack.palaceName} và sao tại cung Thân`]
       : []),
     cachCucMatches.length > 0
-      ? `${cachCucMatches.length} cách cục đã khớp ở trên (nhắc theo tên, một vế căn cứ, không bịa thêm)`
+      ? `TẤT CẢ ${cachCucMatches.length} cách cục đã khớp và mọi mẫu cách kinh điển ở trên, liên kết trong mục '${CACH_LINK_HEADING}' (không bịa thêm)`
       : "không có cách cục có tên khớp — KHÔNG bịa cách cục",
+    `mọi sao trong khối SAO LẺ, đọc trong mục '${SAO_LE_HEADING}'`,
   ]));
   lines.push("");
   lines.push(ANTI_FABRICATION);
   lines.push("");
   lines.push("---");
-  lines.push("Hãy luận giải khía cạnh theo ĐỊNH DẠNG ĐẦU RA đã quy định (bốn mục: chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước).");
+  lines.push(`Hãy luận giải khía cạnh theo ĐỊNH DẠNG ĐẦU RA đã quy định (${SIX_SECTIONS}).`);
 
   return lines.join("\n");
 }
@@ -885,7 +910,7 @@ export function buildChartFrameSynthesisSystemPrompt(
     layerVoice(layer),
   ];
   if (isClassical) lines.push(TRUYENTHONG_CLASSICAL_STYLE);
-  lines.push("", buildDoiSongTask("LUẬN GIẢI KHUNG LÁ SỐ THEO ĐỜI SỐNG", "250-400 từ", [
+  lines.push("", buildDoiSongTask("LUẬN GIẢI KHUNG LÁ SỐ THEO ĐỜI SỐNG", "800-1200 từ", [
     "Khung lá số gồm năm sinh, âm dương giới tính, Mệnh nạp âm, Cục, quan hệ Mệnh – Cục, Thân vị, Mệnh chủ, Thân chủ. Đừng giảng từng yếu tố (giao diện đã hiện). Nói nền của bản mệnh thành cách người này đứng, nhịp làm và nhịp sống: Mệnh nạp âm gặp Cục sinh hay khắc ra sao, Thân cư Mệnh hay cư cung khác thì trục bản thể và đời sống đồng quy hay tách hai vùng, Mệnh chủ và Thân chủ định khí gốc nào.",
   ]), "");
   lines.push(
@@ -949,6 +974,7 @@ export function buildChartFrameSynthesisUserPrompt(
   lines.push(...buildComboLine(astrolabe, BRANCH_ORDER_ALL, cachCucMatches, "Toàn lá số"));
   lines.push(...buildTamKhongBlock(astrolabe, BRANCH_ORDER_ALL));
   lines.push(...buildSpecialPatternBlock(astrolabe, BRANCH_ORDER_ALL, []));
+  lines.push(...buildSaoLeBlock(astrolabe, frameFocusBranches(astrolabe, centerInfo), cachStarsAt(cachCucMatches)));
 
   lines.push(...buildVanHanBlock(astrolabe, ["Mệnh"], period));
 
@@ -959,12 +985,14 @@ export function buildChartFrameSynthesisUserPrompt(
     `Mệnh chủ ${centerInfo.menhChu} và Thân chủ ${centerInfo.thanChu} (vị trí trong lá số nếu xuất hiện)`,
     `vị trí Thân ${centerInfo.thanCuMenh ? "(cư Mệnh)" : `(cư ${centerInfo.thanPalaceName})`}`,
     "Triệt, Tuần ở Mệnh hoặc cung tam hợp Mệnh nếu có",
+    `mọi cách cục trong khối tóm tắt và mẫu cách ở trên, liên kết trong mục '${CACH_LINK_HEADING}'`,
+    `sao lẻ ở Mệnh và cung an Thân (khối SAO LẺ), đọc trong mục '${SAO_LE_HEADING}'`,
   ]));
   lines.push("");
   lines.push(ANTI_FABRICATION);
   lines.push("");
   lines.push("---");
-  lines.push("Hãy luận giải khung lá số theo ĐỊNH DẠNG ĐẦU RA đã quy định (bốn mục: chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước).");
+  lines.push(`Hãy luận giải khung lá số theo ĐỊNH DẠNG ĐẦU RA đã quy định (${SIX_SECTIONS}).`);
   return lines.join("\n");
 }
 
@@ -1015,7 +1043,7 @@ export function buildPeriodSynthesisSystemPrompt(
     layerVoice(layer),
   ];
   if (isClassical) lines.push(TRUYENTHONG_CLASSICAL_STYLE);
-  lines.push("", buildDoiSongTask(`LUẬN GIẢI ${PERIOD_KIND_LABEL[kind].toUpperCase()} THEO ĐỜI SỐNG`, "300-450 từ", [
+  lines.push("", buildDoiSongTask(`LUẬN GIẢI ${PERIOD_KIND_LABEL[kind].toUpperCase()} THEO ĐỜI SỐNG`, "800-1200 từ", [
     `Dữ liệu là cấu trúc giai đoạn ${PERIOD_KIND_LABEL[kind]}: vị trí 12 cung dịch chuyển, 4 Hóa phi tinh giai đoạn, Mệnh giai đoạn. Nói giai đoạn này chủ đề đời sống nào nổi lên (nghề, tiền, nhà, gắn bó, sức bền…), vùng nào được Hóa phi tinh gọi tên, và bản mệnh gốc khoác vai gì trong giai đoạn. ${kind === "decadal" ? "Đại hạn 10 năm: lớp học chậm, chiều dày." : kind === "yearly" ? "Lưu niên 1 năm: chiều xao động ngắn hạn, nói thành chủ đề nổi lên, KHÔNG phán sự kiện." : kind === "ageYearly" ? "Tiểu hạn theo tuổi: nhanh và nông hơn Lưu niên, nói thành chủ đề nổi lên, KHÔNG phán sự kiện." : "Bản Mệnh: nền gốc cả đời."}`,
     "Với luận vận hạn, mục 'Xu hướng phía trước' nối giai đoạn đang xem với Đại hạn kế tiếp trong khối VẬN HẠN (chủ đề nào có xu hướng nổi tiếp, nói theo xu hướng và nhiều nhánh).",
   ]), "");
@@ -1037,6 +1065,8 @@ export function buildPeriodSynthesisUserPrompt(
   pack: PeriodKnowledgePack,
   astrolabe: Astrolabe,
   period: PeriodInfo,
+  /** Cách đã khớp tại cung Mệnh giai đoạn (chi periodMingBranch). */
+  cachCucMatches: CachCucMatch[] = [],
 ): string {
   const lines: string[] = [];
   lines.push(`# Luận giải ${PERIOD_KIND_LABEL[pack.kind]}: ${pack.label}`);
@@ -1102,6 +1132,16 @@ export function buildPeriodSynthesisUserPrompt(
     lines.push("");
   }
 
+  // Cách cục + sao lẻ tại cung Mệnh giai đoạn (cách của lá số gốc ở chi ấy)
+  if (pack.periodMingBranch) {
+    const mb = pack.periodMingBranch;
+    lines.push(...buildComboLine(astrolabe, [mb], cachCucMatches, `Tại cung Mệnh giai đoạn (${mb})`));
+    lines.push(buildCachCucBlock(cachCucMatches, `tại cung Mệnh giai đoạn (chi ${mb})`));
+    lines.push(...buildTamKhongBlock(astrolabe, [mb]));
+    lines.push(...buildSpecialPatternBlock(astrolabe, [mb], cachCucMatches));
+    lines.push(...buildSaoLeBlock(astrolabe, [mb], cachStarsAt(cachCucMatches), { withTamPhuong: true }));
+  }
+
   lines.push(...buildVanHanBlock(astrolabe, [pack.periodMingPalaceName ?? "Mệnh"], period));
 
   lines.push(CITATION_RULES);
@@ -1110,11 +1150,13 @@ export function buildPeriodSynthesisUserPrompt(
     `Mệnh giai đoạn ${pack.periodMingPalaceName ?? "?"} và cung Bản Mệnh khoác vai đó`,
     "4 Hóa phi tinh giai đoạn: chọn Hóa nổi nhất làm căn cứ (đáp xuống đâu, sao nào mang)",
     "vài cung dịch chuyển quan trọng và chính tinh tại các vùng đáp Hóa",
+    `mọi cách cục tại cung Mệnh giai đoạn, liên kết trong mục '${CACH_LINK_HEADING}'`,
+    `sao lẻ tại cung Mệnh giai đoạn (khối SAO LẺ), đọc trong mục '${SAO_LE_HEADING}'`,
   ]));
   lines.push("");
   lines.push(ANTI_FABRICATION);
   lines.push("");
   lines.push("---");
-  lines.push(`Hãy luận giải ${PERIOD_KIND_LABEL[pack.kind].toLowerCase()} theo ĐỊNH DẠNG ĐẦU RA đã quy định (bốn mục: chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước).`);
+  lines.push(`Hãy luận giải ${PERIOD_KIND_LABEL[pack.kind].toLowerCase()} theo ĐỊNH DẠNG ĐẦU RA đã quy định (${SIX_SECTIONS}).`);
   return lines.join("\n");
 }

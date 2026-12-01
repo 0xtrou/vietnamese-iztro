@@ -330,3 +330,10 @@ Hổ hàm kiếm (Mệnh hoặc Thân tại Dần, 1,3%); Lộc Tồn cư Tý Ng
 - Luật `Tuan Triet Dong Cung` bỏ `phai_authority: thai_thu_lang` (không có nguồn Tân Biên), bỏ câu "gột sạch hơn" (không có nguồn).
 - Cung vô chính diệu có cả Tuần lẫn Triệt hiện hai thẻ: Phản vi kỳ cách (mục J) và Cách đặc biệt.
 - Badge ×N, payload LLM, export, MCP đếm 6 loại. `KNOWLEDGE_VERSION` k28, `PROMPT_VERSION` p7.17-cach-dac-biet. Test: `tests/tuan-triet-dong-cung.test.ts`.
+
+## L. Luận giải 6 mục, căn cứ bắt buộc (2026-12-01, chủ dự án chốt)
+
+- Trình tự lập luận: **Liên kết cách cục** (đủ mọi cách đã khớp, đọc như một mạng: trục chính, nâng, nén, phá, đảo chiều) → **Sao lẻ** (sao không thuộc cách nào; khối `SAO LẺ` do `buildSaoLeBlock` tính, luận một cung thêm cát / sát tinh ở cung xung chiếu và hai cung tam hợp) → 4 mục đời sống (chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước), mỗi mục 5-8 câu.
+- Áp cho mọi loại luận: cung, khía cạnh, khung lá số, vận hạn (cách + sao lẻ tại cung Mệnh giai đoạn), và các prompt cũ (cung, khía cạnh, sao).
+- **Căn cứ bắt buộc**: mỗi ý có chip dẫn (`CITATION_RULES`). Nguyên nhân mất căn cứ: commit e9df9ef đổi chip thành "tùy chọn, tối đa 1-2 chip mỗi đoạn" và bỏ checklist, LLM thôi viết chip. Khối "ĐIỂM NEO CÓ THỂ DÙNG" đổi thành "CĂN CỨ PHẢI DÙNG"; khối cách cục bỏ câu "có thể bỏ qua".
+- Độ dài: luận cung, khía cạnh 900-1400 từ; khung lá số, vận hạn 800-1200 từ. `PROMPT_VERSION` p7.20-sau-muc-can-cu.

@@ -242,15 +242,19 @@ export function buildCompactPhiHoaIn(
   return lines.join("\n");
 }
 
-/** Cú pháp chip dẫn — chỉ dùng như điểm neo ngắn (tối đa 1-2 chip mỗi đoạn), không phải bảng kiểm. */
+/**
+ * Cú pháp chip dẫn — BẮT BUỘC, mỗi ý ít nhất một chip (giao diện render thành AnnotationChip = phần căn cứ).
+ * e9df9ef từng hạ xuống "tùy chọn, 1-2 chip mỗi đoạn" nên LLM bỏ hẳn căn cứ; khôi phục 2026-12-01.
+ */
 export const CITATION_RULES = [
-  "═══ CÚ PHÁP CHIP DẪN (tùy chọn, tối đa 1-2 chip mỗi đoạn) ═══",
-  "Chip chỉ làm điểm neo cho MỘT ý đời sống, không dùng để liệt kê. Cú pháp nếu dùng:",
+  "═══ CÚ PHÁP CHIP DẪN (BẮT BUỘC — đây là phần căn cứ hiện trên giao diện) ═══",
+  "MỖI Ý phải có ít nhất một chip, đặt ngay sau vế căn cứ; mỗi đoạn thường 2-5 chip. Chip phải khớp đúng dữ liệu ở trên (cung, sao, độ sáng, Hóa). Cú pháp:",
   "  [Cung×Sao]              → 1 sao tại 1 cung vd: [Mệnh×Thái Dương(H)]",
   "  [Cung→Cung]+Hóa         → 1 phi hóa OUT    vd: [Mệnh→Phu Thê]+Quyền",
   "  [Cung⟵Cung]+Hóa         → 1 phi hóa IN     vd: [Mệnh⟵Phụ Mẫu]+Lộc",
   "  [Cung↔Cung]             → đối/tam hợp      vd: [Mệnh↔Thiên Di]",
   "  [Cung↔Cung]+Triệt/Tuần  → trục Triệt/Tuần  vd: [Mệnh↔Huynh Đệ]+Tuần",
+  "Cách cục nêu bằng tên in đậm (**Tên cách**) kèm chip của sao làm nên cách.",
   "KHÔNG đặt nhãn [Tên cung] đứng riêng làm đầu câu.",
 ].join("\n");
 
