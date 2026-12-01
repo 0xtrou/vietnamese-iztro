@@ -163,7 +163,7 @@ function ComboList({ id, kind, count, items, hrefOf, withPalace, anchor, onClose
           type="button"
           data-close
           onClick={onClose}
-          style={{ alignSelf: "stretch", minHeight: 44, minWidth: 44, border: "1px solid var(--rule)", borderRadius: 0, background: "var(--paper-deep)", color: "var(--ink)", fontSize: 14, fontWeight: 600, cursor: "pointer" }}
+          style={{ alignSelf: "stretch", minHeight: 44, minWidth: 44, border: "1px solid var(--rule)", borderRadius: 8, background: "var(--paper-deep)", color: "var(--ink)", fontSize: 14, fontWeight: 600, cursor: "pointer" }}
         >
           Đóng
         </button>

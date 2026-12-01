@@ -52,7 +52,7 @@ export function CachTypeChip({ type, size = "normal", style }: { type: CachTypeK
         onKeyUp={stop}
         style={{
           flexShrink: 0, alignSelf: "flex-start", fontFamily: "inherit", fontSize: font, fontWeight: 600, lineHeight: 1.3, letterSpacing: 0.3, padding: pad,
-          border: `1px solid ${tone.border}`, borderRadius: 0, color: tone.color, background: tone.bg, whiteSpace: "nowrap", cursor: "help",
+          border: `1px solid ${tone.border}`, borderRadius: 6, color: tone.color, background: tone.bg, whiteSpace: "nowrap", cursor: "help",
           textDecoration: "underline dotted", textUnderlineOffset: 2, ...style,
         }}
       >
@@ -164,7 +164,7 @@ function Explainer({ id, type, anchor, onClose }: { id: string; type: CachTypeKe
           type="button"
           data-close
           onClick={onClose}
-          style={{ alignSelf: "stretch", minHeight: 44, minWidth: 44, border: "1px solid var(--rule)", borderRadius: 0, background: "var(--paper-deep)", color: "var(--ink)", fontSize: 14, fontWeight: 600, cursor: "pointer" }}
+          style={{ alignSelf: "stretch", minHeight: 44, minWidth: 44, border: "1px solid var(--rule)", borderRadius: 8, background: "var(--paper-deep)", color: "var(--ink)", fontSize: 14, fontWeight: 600, cursor: "pointer" }}
         >
           Đóng
         </button>
