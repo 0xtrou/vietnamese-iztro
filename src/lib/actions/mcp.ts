@@ -2,7 +2,7 @@
 
 import { headers } from "next/headers";
 import { getDB, nowIso } from "@/lib/db/d1";
-import { getSessionUser } from "@/lib/auth/server";
+import { getSessionUser } from "@/lib/auth/session";
 import { randomToken, sha256Hex, TOKEN_PREFIX } from "@/lib/server/mcp/crypto";
 import { UUID_RE } from "@/lib/server/mcp/access";
 import { SCOPE_READ, SCOPE_WRITE } from "@/lib/server/mcp/oauth";

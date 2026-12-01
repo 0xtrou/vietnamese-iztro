@@ -9,39 +9,13 @@
 import { getDB, parseJsonColumns } from "@/lib/db/d1";
 import { KNOWLEDGE_JSON_COLUMNS } from "@/lib/db/knowledge-json-columns";
 import type { Astrolabe } from "@/lib/iztro-service";
-import { explainRuleMatch, ruleMatchesPalace, sortByPriority, type AstrolabeLike, type BranchConstraints } from "@/lib/cach-cuc-engine";
+import { sortByPriority } from "@/lib/cach-cuc-engine";
+import type { CachCucHit, CachCucMatch } from "@/lib/cach-cuc-types";
+import { matchRulesAt, postProcessPalace } from "@/lib/cach-cuc-post";
+import { detectSpecialPatterns } from "@/lib/interpretation/special-patterns";
+import type { SpecialPatternMatch } from "@/lib/interpretation/types";
 
-export interface CachCucMatch {
-  name: string;
-  vi_label: string;
-  category: string;
-  subcategory: string | null;
-  required_stars: string[];
-  brightness_conditions: Record<string, string | string[]> | null;
-  excluded_stars: string[] | null;
-  position_type: string;
-  branch_constraints: BranchConstraints | null;
-  modifiers: unknown[] | null;
-  description: string;
-  light_side: string | null;
-  shadow_side: string | null;
-  outcome_summary: string | null;
-  archetype: string | null;
-  /** kinh_dien: cách có tên truyền thống (hiện trên ô cung); phu: phối hợp mô tả (chỉ ở trang cung). */
-  tier: "kinh_dien" | "phu";
-  /** ky_cach (đẹp) | phan_vi_ky_cach (hãm/sát gặp điều kiện hóa đẹp) | pha_cach (cách đẹp bị phá) | cach (mô tả). */
-  cach_type: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach";
-  /** Một câu vì sao cách này thuộc loại đó (kỳ cách / phản vi kỳ cách / phá cách / cách), kèm nguồn ngắn; bắt buộc ở tier kinh_dien. */
-  ly_do_loai: string | null;
-}
-
-/** Cách đã khớp tại một cung: kèm dữ kiện cụ thể theo lá số (vì sao thành cách) và chi cung khớp. */
-export interface CachCucHit extends CachCucMatch {
-  /** Chi của cung mà cách thành lập (với luận giải chung nhiều cung: cung khớp đầu tiên). */
-  branch: string;
-  /** Từng dòng dữ kiện: cung, sao tọa thủ / chiếu từ cung nào, độ sáng, sao không được có mặt (explainRuleMatch). */
-  evidence: string[];
-}
+export type { CachCucHit, CachCucMatch };
 
 interface CacheEntry {
   rows: CachCucMatch[];
@@ -76,8 +50,27 @@ export function invalidateCachCucCache() {
   cached = null;
 }
 
+/** Toàn bộ luật cách cục (cache 5 phút trong isolate). */
+export async function getAllCachCucRules(): Promise<CachCucMatch[]> {
+  return loadAllCachCuc();
+}
+
 /**
- * Match cách cục cho 1 cung. Returns array sorted bằng category priority
+ * Cách cục + mẫu đặc biệt tại 1 cung SAU hậu xử lý (gộp trùng, phá cách phái sinh — cach-cuc-post.ts).
+ * `specials`: mẫu detector đã có (vd từ compose); thiếu thì tự tính. Cùng hàm với phía client (useCachCuc).
+ */
+export async function findCachCucAndSpecials(
+  astrolabe: Astrolabe,
+  palaceBranch: string,
+  specials?: SpecialPatternMatch[],
+): Promise<{ rules: CachCucHit[]; specials: SpecialPatternMatch[] }> {
+  const rows = await loadAllCachCuc();
+  const hits = rows.length ? matchRulesAt(astrolabe, rows, palaceBranch) : [];
+  return postProcessPalace(astrolabe, palaceBranch, hits, specials ?? detectSpecialPatterns(astrolabe, palaceBranch));
+}
+
+/**
+ * Match cách cục cho 1 cung (đã gộp trùng + phá cách phái sinh). Returns array sorted bằng category priority
  * (chinh_tinh_bo > chinh_tinh_doi > brightness_mod > sat_chinh_tinh > tai_loc >
  * dao_hoa > vong_thai_tue > vong_truong_sinh > phu_tinh_giap > la_vong_tuan_triet).
  */
@@ -85,14 +78,7 @@ export async function findMatchingCachCucForPalace(
   astrolabe: Astrolabe,
   palaceBranch: string,
 ): Promise<CachCucHit[]> {
-  const rows = await loadAllCachCuc();
-  if (rows.length === 0) return [];
-  const a = astrolabe as unknown as AstrolabeLike;
-  // explainRuleMatch chỉ chạy cho luật đã khớp — không nằm trên đường lọc.
-  const hits = rows
-    .filter((row) => ruleMatchesPalace(row, a, palaceBranch))
-    .map((row): CachCucHit => ({ ...row, branch: palaceBranch, evidence: explainRuleMatch(row, a, palaceBranch).lines }));
-  return sortByPriority(hits);
+  return (await findCachCucAndSpecials(astrolabe, palaceBranch)).rules;
 }
 
 /**

@@ -1,7 +1,7 @@
 "use server";
 
 import { getDB } from "@/lib/db/d1";
-import { getSessionUser } from "@/lib/auth/server";
+import { getSessionUser } from "@/lib/auth/session";
 import { UUID_RE } from "@/lib/server/mcp/access";
 
 /**

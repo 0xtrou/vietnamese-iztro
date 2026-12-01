@@ -1,5 +1,5 @@
 import { getDB } from "@/lib/db/d1";
-import { getSessionUser } from "@/lib/auth/server";
+import { getSessionUser } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
 

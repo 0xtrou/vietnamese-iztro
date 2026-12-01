@@ -67,6 +67,7 @@ export const DOI_SONG_RULES = [
   "5. VẪN CẤM: phán sự kiện chắc ('năm X sẽ cưới / giàu / phá sản / ốm'), tuổi thọ, chết, bệnh nặng, định mệnh, nhãn tốt xấu tuyệt đối, ngôi 'bạn', câu hỏi ở bất cứ đâu. Cổ thư dùng giọng quả quyết ('tất được hưởng giàu sang') thì chuyển thành xu hướng: 'cổ thư luận cách này …; đọc theo nhân quả thì …'.",
   "",
   "6. KẾT BẰNG MỘT QUAN SÁT TRẦN THUẬT, một câu, không câu hỏi, không lời khuyên bảo.",
+  "7. KHÔNG DÙNG ẨN DỤ THƠ THAY CHO Ý (ráng chiều, ngọn đèn, dòng sông, hạt mầm, cơn gió, người đứng quanh làm sáng…): mỗi câu nói thẳng bằng ngôn ngữ Tử Vi kèm hệ quả đời thường cụ thể. Ẩn dụ chỉ giữ khi thật ngắn và có câu giải nghĩa rõ ngay sau. Câu kết là một quan sát nói thẳng, có hệ quả đời thường cụ thể.",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 

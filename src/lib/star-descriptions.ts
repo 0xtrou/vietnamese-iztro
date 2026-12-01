@@ -83,7 +83,7 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
 
   "Cự Môn": {
-    essence: "Trường phản biện + chiều sâu ngầm — tiếng nói + cánh cửa đóng-mở.",
+    essence: "Trường phản biện + chiều sâu ngầm — lời nói và sự kín đáo, lúc mở lúc đóng.",
     tendencies:
       "Trường này tăng xác suất nhìn thấy điểm yếu của lập luận, đặt câu hỏi sắc. Khi thuận, phản biện chính xác, chuyên gia trong lĩnh vực ngách. Khi nghịch, thị phi xung quanh, lời nói gây hiểu lầm, nội tâm có 'cánh cửa' người khác khó vào.",
     brightnessNote: "Miếu: tiếng nói có sức nặng, được lắng nghe. Hãm: lời ra rắc rối, hay bị người diễn giải sai.",
@@ -241,7 +241,7 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
 
   "Tang Môn": {
-    essence: "Trường mất mát — cánh cửa của chia ly.",
+    essence: "Trường mất mát — chuyện chia ly, xa cách.",
     tendencies: "Tăng xác suất cảm nhận sự kết thúc, mất người-vật quen. Khi thuận, dạy buông + biết ơn lúc còn. Khi nghịch, nỗi buồn dai, khó vượt qua.",
   },
 
@@ -537,7 +537,7 @@ const DESCRIPTIONS: Record<string, StarDescription> = {
   },
   "Vong Thần": {
     essence: "Trường thần-vong — phách lìa, mất tập trung.",
-    tendencies: "Tăng xác suất 'không còn ở đó', đãng trí, mất hồn. Khi thuận, cánh cửa để chiêm nghiệm sâu. Khi nghịch, tan rã chú ý, làm rớt việc.",
+    tendencies: "Tăng xác suất 'không còn ở đó', đãng trí, mất hồn. Khi thuận, có chỗ để chiêm nghiệm sâu. Khi nghịch, tan rã chú ý, làm rớt việc.",
   },
   "Tướng Tinh": {
     essence: "Trường ngôi-tướng — vai chỉ huy.",

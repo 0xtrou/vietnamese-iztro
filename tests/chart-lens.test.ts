@@ -4,7 +4,7 @@ import { FakeD1 } from "./_d1";
 let db: FakeD1;
 let session: { id: string; email: string } | null = null;
 vi.mock("@/lib/db/d1", async (orig) => ({ ...(await orig<typeof import("@/lib/db/d1")>()), getDB: () => db }));
-vi.mock("@/lib/auth/server", () => ({ getSessionUser: async () => session }));
+vi.mock("@/lib/auth/session", () => ({ getSessionUser: async () => session }));
 
 import { getChartLens, saveChartLens } from "@/lib/actions/chart-lens";
 

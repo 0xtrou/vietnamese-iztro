@@ -263,7 +263,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Giữ được điểm tĩnh",
-        body: "Tứ Linh có thể đọc như một lớp giữ cho người có cung này không dễ mất trục giữa môi trường nhiễu. Việc ở đây không phải hơn thua với ai, mà là giữ được một điểm tĩnh trong lòng, như mỏ neo cho con thuyền. Giữ được điểm tĩnh ấy cũng là một cách tu tâm.",
+        body: "Tứ Linh có thể đọc như một lớp giữ cho người có cung này không dễ mất trục giữa môi trường nhiễu. Việc ở đây không phải hơn thua với ai, mà là giữ được một điểm tĩnh trong lòng để quyết định không bị cuốn theo ồn ào bên ngoài. Giữ được điểm tĩnh ấy cũng là một cách tu tâm.",
       },
     },
     questions: [
@@ -388,7 +388,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Lùi lại để nhìn",
-        body: "Triệt có thể đọc như một cánh cửa lùi lại: khi đời sống quá ồn, nó buộc cung này chậm xuống để người trong cuộc dừng cuộc chạy đua mà nhìn rõ hơn. Chủ động lùi lại, như một lần chọn buông, thì nhẹ hơn nhiều so với chờ biến cố bắt mình dừng.",
+        body: "Triệt có thể đọc như một chỗ buộc phải lùi lại: khi đời sống quá ồn, nó buộc cung này chậm xuống để người trong cuộc dừng cuộc chạy đua mà nhìn rõ hơn. Chủ động lùi lại, như một lần chọn buông, thì nhẹ hơn nhiều so với chờ biến cố bắt mình dừng.",
       },
     },
     questions: [

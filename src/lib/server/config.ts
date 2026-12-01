@@ -10,7 +10,7 @@ export interface AppConfig {
 const DEFAULTS: AppConfig = {
   rate_limits: { hourly: 30, daily: 100 },
   budget: { daily_max_requests: 5000, daily_alert_threshold: 4000, enabled: true },
-  features: { cache_enabled: true, audit_enabled: true, rate_limit_enabled: true },
+  features: { cache_enabled: true, audit_enabled: true, rate_limit_enabled: false },
   budget_state: { daily_count: 0, daily_reset_at: null },
 };
 

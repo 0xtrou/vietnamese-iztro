@@ -53,6 +53,9 @@ Tuần, Triệt, Đại Hạn, Lưu Niên, Tiểu Hạn). Phần còn lại là 
 - Mở bằng **ý riêng của dòng đó**, không mở bằng công thức.
 - Thuận / Nghịch (Thuận = gặp thế thuận, được môi trường hợp nên phát huy; Nghịch = gặp thế nghịch, lệch hoặc bị kìm) là hai xu hướng của cùng một năng lượng, không phải "thưởng / phạt".
 - Ưu tiên nói thẳng thay vì ẩn dụ. Ẩn dụ tối đa 1 lần/dòng và phải rõ nghĩa.
+- **Không dùng ẩn dụ thơ thay cho ý** (ráng chiều, ngọn đèn, dòng sông, hạt mầm, cơn gió, cánh cửa, con thuyền, người đứng quanh làm sáng…). Câu kết, câu cuối đoạn, `outcome_summary`, `archetype` phải nói thẳng bằng ngôn ngữ Tử Vi kèm hệ quả đời thường cụ thể. Ẩn dụ chỉ giữ khi thật ngắn VÀ có câu giải nghĩa rõ ngay sau; ưu tiên bỏ. Ví dụ:
+  - Sai: "Đây là phản vi kỳ cách: mặt trời lúc hãm không còn đọc như chìm hẳn, mà như còn ráng chiều có người đứng quanh làm sáng."
+  - Đúng: "Đây là phản vi kỳ cách: Thái Dương hãm vốn kém sáng, nhưng có Đào Hoa, Hồng Loan, Thiên Hỷ hội hợp nên sức sáng được bù lại — người mang cách này dù khởi đầu thiệt thòi vẫn có người giúp, dễ được quý mến và mở được đường."
 - Không bold/italic trong các trường ngắn (archetype, description của sao, …). Bold chỉ dùng cho nhãn đoạn trong trường `meaning` của phi hoá (xem §4.2).
 - Không emoji, không gạch đầu dòng trong văn xuôi.
 

@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { getSessionUser } from "@/lib/auth/server";
+import { getSessionUser } from "@/lib/auth/session";
 import { pathWithQuery, signInHref } from "@/lib/auth/next-path";
 import { getDB } from "@/lib/db/d1";
 import { describeRedirect, redirectWith, validateAuthorize } from "@/lib/server/mcp/authorize";

@@ -1,4 +1,4 @@
-import { getSessionUser } from "@/lib/auth/server";
+import { getSessionUser } from "@/lib/auth/session";
 import { CHALLENGE_RE, redirectWith } from "@/lib/server/mcp/authorize";
 import { getClient, isValidResource, issueCode, parseScope, redirectMatches, scopeString, SCOPE_READ, SCOPE_WRITE } from "@/lib/server/mcp/oauth";
 

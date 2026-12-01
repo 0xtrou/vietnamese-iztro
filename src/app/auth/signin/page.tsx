@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { getSessionUser, isGoogleEnabled } from "@/lib/auth/server";
+import { getSessionUser, isGoogleEnabled } from "@/lib/auth/session";
 import { safeNextPath } from "@/lib/auth/next-path";
 import { SignInForm } from "./SignInForm";
 

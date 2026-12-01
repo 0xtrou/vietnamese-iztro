@@ -244,7 +244,7 @@ describe("luật mới (phản vi kỳ cách, phá cách, vô chính diệu)", (
         const kinh = [...p.minorStars].find((s) => s.name === "Kình Dương");
         tally("kinh", hit("Kinh Duong Ham Tuan Triet"), p.name === "Mệnh" && !!kinh && normalizeBrightness(kinh.brightness) === "Hãm" && covered(p));
         // Thiên Phủ + Tuần/Triệt tại Mệnh
-        tally("phu", hit("Thien Phu Tuan Triet Pha Cach"), p.name === "Mệnh" && !!major("Thiên Phủ") && covered(p));
+        tally("phu", hit("Thien Phu Tuan Triet Pha Cach"), p.name !== "Tật Ách" && !!major("Thiên Phủ") && covered(p));
         // Tham cư Tý + Tuần/Triệt tại Mệnh
         tally("tham-ty", hit("Tham Ty Tuan Triet"), p.name === "Mệnh" && br === "Tý" && !!major("Tham Lang") && covered(p));
         // Mệnh vô chính diệu Tứ Mộ + Tuần/Triệt

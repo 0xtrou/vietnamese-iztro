@@ -44,3 +44,6 @@ tmp-test-*
 content/_work/
 scripts/content/_*.ts
 .claude/worktrees/
+
+# Sinh từ content/cach_cuc.jsonl (scripts/content/build-cach-cuc-static.mjs)
+public/data/cach-cuc.*.json

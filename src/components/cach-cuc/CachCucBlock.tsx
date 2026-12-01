@@ -2,9 +2,9 @@
 
 /**
  * Khối "Cách cục" trên trang cung (anchor #cach-cuc): cách cục khớp tại cung (nhãn + tóm tắt, mở ra xem mô tả /
- * thuận / nghịch) và mẫu đặc biệt (tên + dẫn chứng + đoạn theo tầng đang chọn). Tải lười từ /api/chart/<id>/cach-cuc.
+ * thuận / nghịch) và mẫu đặc biệt (tên + dẫn chứng + đoạn theo tầng đang chọn). Tính phía trình duyệt từ tệp luật tĩnh (useCachCuc).
  */
-import type { PeriodInfo } from "@/lib/iztro-service";
+import type { Astrolabe, PeriodInfo } from "@/lib/iztro-service";
 import { useSettings } from "@/lib/settings-context";
 import { Skel, SkelRegion } from "@/components/skeleton/Skel";
 import { Markdown } from "@/components/Markdown";
@@ -17,8 +17,8 @@ import { CACH_CUC_ANCHOR, useCachCuc, type CachCucItem, type SpecialPatternItem 
 const eyebrow = { fontSize: 11, letterSpacing: 1.3, textTransform: "uppercase" as const, color: "var(--ink-soft)", fontWeight: 600 };
 const card = { border: "1px solid var(--rule)", borderRadius: 10, background: "var(--paper)", minWidth: 0 };
 
-export function CachCucBlock({ branch, period, chartId }: { branch: string; period: PeriodInfo; chartId: string }) {
-  const state = useCachCuc(chartId, period);
+export function CachCucBlock({ branch, period, chartId, astrolabe }: { branch: string; period: PeriodInfo; chartId: string; astrolabe: Astrolabe }) {
+  const state = useCachCuc(astrolabe, period);
   const { layer } = useSettings();
   const row = state.status === "ready" ? state.byBranch.get(branch) : undefined;
   const total = row ? row.cachCuc.length + row.specialPatterns.length : 0;
@@ -78,6 +78,7 @@ function CachCucCard({ item }: { item: CachCucItem }) {
     <div style={{ ...card, padding: "10px 12px", display: "flex", flexDirection: "column", gap: 4 }}>
       <span style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, lineHeight: 1.35, overflowWrap: "anywhere" }}>{item.label || item.name}</span>
       <CachTypeChip type={item.cachType} />
+      <Merged names={item.merged} />
       <Proof lines={item.evidence} reason={item.lyDoLoai} />
       {item.outcomeSummary && <span style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.55 }}>{item.outcomeSummary}</span>}
       {hasMore && (
@@ -112,6 +113,16 @@ function CachCucCard({ item }: { item: CachCucItem }) {
   );
 }
 
+/** Các cách trùng đã gộp vào thẻ này (cach-cuc-dedup.ts). */
+function Merged({ names }: { names?: string[] }) {
+  if (!names?.length) return null;
+  return (
+    <div data-gom-ca style={{ fontSize: 12.5, lineHeight: 1.5, color: "var(--ink-soft)", overflowWrap: "anywhere" }}>
+      Gồm cả: {names.join("; ")}
+    </div>
+  );
+}
+
 /** "Vì sao thành cách" (dữ kiện cụ thể của lá số) + "Lý do xếp loại" — hiện sẵn, không cần bấm. */
 function Proof({ lines, reason }: { lines?: string[]; reason?: string | null }) {
   const ev = (lines ?? []).filter(Boolean);
@@ -142,6 +153,7 @@ function SpecialCard({ item, layer }: { item: SpecialPatternItem; layer: string 
       <div style={{ ...eyebrow, fontSize: 10 }}>Mẫu đặc biệt</div>
       <div style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, lineHeight: 1.35, overflowWrap: "anywhere" }}>{item.name}</div>
       {item.cachType && <CachTypeChip type={item.cachType} />}
+      <Merged names={item.merged} />
       <Proof lines={item.evidenceLines?.length ? item.evidenceLines : item.evidence ? [item.evidence] : []} reason={item.lyDoLoai} />
       {block?.body && (
         <div style={{ fontFamily: "var(--serif)", fontSize: 16, lineHeight: 1.6 }}>

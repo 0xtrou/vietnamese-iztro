@@ -27,22 +27,23 @@ function edgeCache(): Cache | null {
   }
 }
 
-async function knowledgeBody(): Promise<string> {
+/**
+ * Trả BODY dạng stream từ Cache API khi có (không decode / encode lại 1.2MB chuỗi trong isolate — tốn CPU);
+ * chỉ lần đầu (cache trống) mới đọc D1 + JSON.stringify rồi ghi cache. Không có Cache API (dev) → giữ chuỗi trong isolate.
+ */
+async function knowledgeBody(): Promise<BodyInit> {
   if (bodyCache?.version === KNOWLEDGE_VERSION) return bodyCache.body;
   const cache = edgeCache();
   const hit = cache ? await cache.match(EDGE_CACHE_URL).catch(() => undefined) : undefined;
-  let body: string;
-  if (hit) {
-    body = await hit.text();
+  if (hit?.body) return hit.body;
+  const body = JSON.stringify(await loadKnowledgeDump());
+  if (cache) {
+    await cache
+      .put(EDGE_CACHE_URL, new Response(body, { headers: { "Cache-Control": "public, max-age=86400" } }))
+      .catch(() => {});
   } else {
-    body = JSON.stringify(await loadKnowledgeDump());
-    if (cache) {
-      await cache
-        .put(EDGE_CACHE_URL, new Response(body, { headers: { "Cache-Control": "public, max-age=86400" } }))
-        .catch(() => {});
-    }
+    bodyCache = { version: KNOWLEDGE_VERSION, body };
   }
-  bodyCache = { version: KNOWLEDGE_VERSION, body };
   return body;
 }
 

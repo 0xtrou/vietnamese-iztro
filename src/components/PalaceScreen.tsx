@@ -169,7 +169,7 @@ export function PalaceScreen({
             <ThanCuBlock astrolabe={astrolabe} branch={branch} />
           )}
 
-          <CachCucBlock branch={branch} period={period} chartId={chartId} />
+          <CachCucBlock branch={branch} period={period} chartId={chartId} astrolabe={astrolabe} />
 
           {knowledgeStatus !== "error" && (
             <TrangSinhBlock astrolabe={astrolabe} branch={branch} period={period} chartId={chartId} />

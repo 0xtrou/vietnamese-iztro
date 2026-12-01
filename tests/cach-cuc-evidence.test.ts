@@ -267,11 +267,15 @@ describe("matcher D1 + phiên bản", () => {
     ]);
     expect(m.ly_do_loai).toContain("lyso.vn 2010");
     const tat = await findMatchingCachCucForPalace(TAT_VCD_TUAN, palaceOf(TAT_VCD_TUAN, "Tật Ách").earthlyBranch);
-    expect(tat.map((x) => x.name)).toEqual(expect.arrayContaining([TAT, TAT_VCD]));
+    // Dạng vô chính diệu cụ thể hơn nên thay dạng thường (cach-cuc-dedup.ts); tên dạng thường nằm ở `merged`.
+    const tatVcd = tat.find((x) => x.name === TAT_VCD)!;
+    expect(tatVcd).toBeTruthy();
+    expect(tat.map((x) => x.name)).not.toContain(TAT);
+    expect(tatVcd.merged?.join(" ")).toContain("Tuần, Triệt án ngữ cung Tật Ách");
   });
 
   it("KNOWLEDGE_VERSION và PROMPT_VERSION đã tăng", () => {
-    expect(KNOWLEDGE_VERSION).toBe("k25");
-    expect(PROMPT_VERSION).toBe("p7.13-ung-hop");
+    expect(KNOWLEDGE_VERSION).toBe("k26");
+    expect(PROMPT_VERSION).toBe("p7.14-dedup-noi-thang");
   });
 });

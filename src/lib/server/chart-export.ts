@@ -42,7 +42,7 @@ import { buildBodyPack, BODY_GUIDE, type BodyPack } from "@/lib/interpretation/t
 import { buildChartTrangSinhTriads, type ChartTrangSinhTriad } from "@/lib/interpretation/trang-sinh-pack";
 import { PALACE_GROUPS, TRANG_SINH_TRIADS, trangSinhAt } from "@/lib/trang-sinh";
 import { loadKnowledgeDump, KNOWLEDGE_VERSION } from "@/lib/server/knowledge-db";
-import { findMatchingCachCucForPalace, type CachCucHit } from "@/lib/server/cach-cuc-matcher";
+import { findCachCucAndSpecials, type CachCucHit } from "@/lib/server/cach-cuc-matcher";
 import { dimensionsOf, originOf } from "@/lib/palace-meanings";
 import { ELEMENT_LABELS, elementOf } from "@/lib/star-elements";
 import { PROMPT_VERSION } from "@/lib/llm-cache";
@@ -56,7 +56,7 @@ export interface ExportOptions {
   level?: ExportLevel;
 }
 
-export const PERIOD_KINDS: PeriodKind[] = ["natal", "decadal", "yearly", "ageYearly"];
+export { PERIOD_KINDS } from "@/lib/period-kinds";
 export const BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"] as const;
 
 export const PERIOD_KIND_LABEL: Record<PeriodKind, string> = {
@@ -106,8 +106,8 @@ export interface ExportPalace {
   clusters: { id: string; name: string; stars: string[]; layers: unknown; questions: string[] }[];
   axis: { id: string; name: string; selfPalace: string; oppositePalace: string; layers: unknown; questions: string[] } | null;
   triangle: { id: string; name: string; palaces: string[]; layers: unknown; questions: string[] } | null;
-  specialPatterns: { id: string; name: string; scope: string; evidence: string; evidenceLines?: string[]; lyDoLoai?: string; layers: unknown; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach" }[];
-  cachCuc: { name: string; label: string; category: string; tier: "kinh_dien" | "phu"; cachType: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach"; /** Dữ kiện cụ thể theo lá số vì sao thành cách (cung, sao tọa thủ / chiếu từ cung nào, độ sáng…). */ evidence: string[]; /** Một câu vì sao thuộc loại này (đắc cách / phản vi kỳ cách / phá cách / cách). */ lyDoLoai: string | null; description: string; outcomeSummary: string | null; lightSide: string | null; shadowSide: string | null }[];
+  specialPatterns: { id: string; name: string; scope: string; evidence: string; evidenceLines?: string[]; lyDoLoai?: string; layers: unknown; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach"; /** Tên các cách trùng đã gộp vào mẫu này. */ merged?: string[] }[];
+  cachCuc: { name: string; label: string; category: string; tier: "kinh_dien" | "phu"; cachType: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach"; /** Dữ kiện cụ thể theo lá số vì sao thành cách (cung, sao tọa thủ / chiếu từ cung nào, độ sáng…). */ evidence: string[]; /** Một câu vì sao thuộc loại này (đắc cách / phản vi kỳ cách / phá cách / cách). */ lyDoLoai: string | null; description: string; outcomeSummary: string | null; lightSide: string | null; shadowSide: string | null; /** Tên các cách trùng đã gộp vào cách này (cach-cuc-dedup.ts). */ merged?: string[]; /** true: mục phái sinh (đắc cách bị Tuần/Triệt án ngữ). */ derived?: boolean }[];
   questions: string[];
   /** Lưu sao của năm (chỉ khi Lưu Niên). */
   yearly?: { suiqianStar: string | null; jiangqianStar: string | null; yearlyMutagens: { key: string; star: string }[]; extraStars: { name: string; type: string }[] };
@@ -249,6 +249,8 @@ function toCachCuc(m: CachCucHit): ExportPalace["cachCuc"][number] {
     outcomeSummary: m.outcome_summary,
     lightSide: m.light_side,
     shadowSide: m.shadow_side,
+    ...(m.merged?.length ? { merged: m.merged } : {}),
+    ...(m.derived ? { derived: true } : {}),
   };
 }
 
@@ -294,7 +296,8 @@ async function buildPalaces(
     const idx = astrolabe.palaces.indexOf(palace);
     const name = palaceNameAt(branch);
     const narrative = compose({ astrolabe, palaceBranch: branch, period, phiHoa });
-    const cachCuc = await findMatchingCachCucForPalace(astrolabe, branch);
+    const cc = await findCachCucAndSpecials(astrolabe, branch, narrative?.specialPatterns);
+    const cachCuc = cc.rules;
     const rings = getPalaceRings(palace);
     const ringEntries = (Object.keys(rings) as (keyof typeof rings)[])
       .filter((k) => rings[k])
@@ -355,7 +358,7 @@ async function buildPalaces(
       triangle: narrative?.triangleContext
         ? { id: narrative.triangleContext.id, name: narrative.triangleContext.name, palaces: [...narrative.triangleContext.palaces], layers: narrative.triangleContext.layers, questions: narrative.triangleContext.questions }
         : null,
-      specialPatterns: (narrative?.specialPatterns ?? []).map((s) => ({ id: s.id, name: s.name, scope: s.scope, evidence: s.evidence, evidenceLines: s.evidenceLines, lyDoLoai: s.lyDoLoai, layers: s.layers, tier: s.tier, cachType: s.cachType })),
+      specialPatterns: cc.specials.map((s) => ({ id: s.id, name: s.name, scope: s.scope, evidence: s.evidence, evidenceLines: s.evidenceLines, lyDoLoai: s.lyDoLoai, layers: s.layers, tier: s.tier, cachType: s.cachType, ...(s.merged?.length ? { merged: s.merged } : {}) })),
       cachCuc: cachCuc.map(toCachCuc),
       questions: narrative?.questions ?? [],
       ...(y
@@ -574,8 +577,8 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
   if (p.clusters.length) L.push(`- Cụm sao: ${p.clusters.map((c) => `${c.name} [${c.stars.join(" + ")}]`).join("; ")}`);
   if (p.axis) L.push(`- Trục đối: ${p.axis.name} (${p.axis.selfPalace} ⇄ ${p.axis.oppositePalace})`);
   if (p.triangle) L.push(`- Vòng tam hợp: ${p.triangle.name} (${p.triangle.palaces.join(" – ")})`);
-  if (p.specialPatterns.length) L.push(`- Cách cục đặc biệt: ${p.specialPatterns.map((s) => `${s.name} — vì sao thành cách: ${(s.evidenceLines ?? [s.evidence]).join("; ")}${s.lyDoLoai ? `. Lý do xếp loại: ${s.lyDoLoai}` : ""}`).join(" | ")}`);
-  if (p.cachCuc.length) L.push(`- Cách cục khớp: ${p.cachCuc.map((c) => `${c.label || c.name}${c.evidence.length ? ` — vì sao thành cách: ${c.evidence.join("; ")}` : ""}${c.lyDoLoai ? `. Lý do xếp loại: ${c.lyDoLoai}` : ""}${c.outcomeSummary ? `. ${c.outcomeSummary}` : ""}`).join(" | ")}`);
+  if (p.specialPatterns.length) L.push(`- Cách cục đặc biệt: ${p.specialPatterns.map((s) => `${s.name}${s.merged?.length ? ` (gồm cả: ${s.merged.join("; ")})` : ""} — vì sao thành cách: ${(s.evidenceLines ?? [s.evidence]).join("; ")}${s.lyDoLoai ? `. Lý do xếp loại: ${s.lyDoLoai}` : ""}`).join(" | ")}`);
+  if (p.cachCuc.length) L.push(`- Cách cục khớp: ${p.cachCuc.map((c) => `${c.label || c.name}${c.merged?.length ? ` (gồm cả: ${c.merged.join("; ")})` : ""}${c.evidence.length ? ` — vì sao thành cách: ${c.evidence.join("; ")}` : ""}${c.lyDoLoai ? `. Lý do xếp loại: ${c.lyDoLoai}` : ""}${c.outcomeSummary ? `. ${c.outcomeSummary}` : ""}`).join(" | ")}`);
   L.push("");
 
   if (level === "full") {

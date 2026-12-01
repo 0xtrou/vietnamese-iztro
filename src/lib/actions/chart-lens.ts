@@ -1,7 +1,7 @@
 "use server";
 
 import { getDB, nowIso } from "@/lib/db/d1";
-import { getSessionUser } from "@/lib/auth/server";
+import { getSessionUser } from "@/lib/auth/session";
 import type { Frame, Layer } from "@/lib/interpretation/types";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
