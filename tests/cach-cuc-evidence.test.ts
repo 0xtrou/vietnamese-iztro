@@ -1,6 +1,6 @@
 /**
  * "Vì sao thành cách" (evidence cụ thể theo lá số) + lý do xếp loại + Tuần, Triệt tại Tật Ách (cứu giải, Tân Biên 11.1.10).
- * Lá số mẫu: 1996-09-21 giờ Tý nam (Quan Lộc vô chính diệu đắc Tam Không dạng b; Tài Bạch Thái Âm hãm gặp Triệt;
+ * Lá số mẫu: 1996-09-21 giờ Tý nam (Quan Lộc vô chính diệu đắc Tam Không (Thiên Không tọa thủ, Tuần Triệt tam hợp chiếu); Tài Bạch Thái Âm hãm gặp Triệt;
  * Tật Ách Liêm Trinh miếu + Thiên Phủ vượng gặp Triệt). Các lá số Tật Ách khác tìm bằng quét ngày sinh (qua computeAstrolabe).
  */
 import { readFileSync } from "node:fs";
@@ -58,19 +58,19 @@ describe("explainRuleMatch — vì sao đắc cách, cụ thể theo lá số", 
       "Tuần chiếu từ Mệnh (Dậu, tam hợp)",
     ]);
     expect(lines.join("; ")).toContain("Tuần, Triệt không án ngữ cung này");
-    expect(RULE("Cung VCD Dac Tam Khong Tam Hop").ly_do_loai).toContain("một Không thủ hai Không tam hợp (lyso.vn 2010)");
+    expect(RULE("Cung VCD Dac Tam Khong Tam Hop").ly_do_loai).toContain("Một Không tinh tọa thủ, hai Không tinh kia tam hợp chiếu");
   });
 
-  it("special pattern đắc Tam Không cùng dữ kiện, kèm dòng kết dạng (b) và lý do loại", () => {
+  it("special pattern đắc Tam Không cùng dữ kiện, kèm dòng kết thế Thiên Không tọa thủ và lý do loại", () => {
     const sp = detectSpecialPatterns(A1996, palaceOf(A1996, "Quan Lộc").earthlyBranch).find((x) => x.id === "tam-khong-cung-dac")!;
     expect(sp.evidenceLines).toEqual([
       "cung Quan Lộc (Sửu) vô chính diệu",
       "Thiên Không tọa thủ",
       "Triệt chiếu từ Tài Bạch (Tỵ, tam hợp)",
       "Tuần chiếu từ Mệnh (Dậu, tam hợp)",
-      "đủ Tam Không, dạng một Không thủ hai Không tam hợp (lyso.vn 2010)",
+      "đủ Tam Không: Thiên Không tọa thủ, Tuần và Triệt tam hợp chiếu về",
     ]);
-    expect(sp.lyDoLoai).toContain("dạng tốt nhất theo lyso.vn 2010");
+    expect(sp.lyDoLoai).toContain("lyso.vn 2010");
   });
 
   it("Tài Bạch: Thái Âm hãm địa gặp Triệt án ngữ là phản vi kỳ cách, nêu Tân Biên 3.8", () => {
@@ -271,7 +271,7 @@ describe("matcher D1 + phiên bản", () => {
   });
 
   it("KNOWLEDGE_VERSION và PROMPT_VERSION đã tăng", () => {
-    expect(KNOWLEDGE_VERSION).toBe("k21");
-    expect(PROMPT_VERSION).toBe("p7.9-doi-song");
+    expect(KNOWLEDGE_VERSION).toBe("k22");
+    expect(PROMPT_VERSION).toBe("p7.10-tam-khong-viet");
   });
 });

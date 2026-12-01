@@ -39,7 +39,7 @@ export interface CachCucMatch {
 export interface CachCucHit extends CachCucMatch {
   /** Chi của cung mà cách thành lập (với luận giải chung nhiều cung: cung khớp đầu tiên). */
   branch: string;
-  /** Từng dòng dữ kiện: cung, sao tọa thủ / chiếu từ cung nào, độ sáng, sao loại trừ vắng… (explainRuleMatch). */
+  /** Từng dòng dữ kiện: cung, sao tọa thủ / chiếu từ cung nào, độ sáng, sao không được có mặt (explainRuleMatch). */
   evidence: string[];
 }
 

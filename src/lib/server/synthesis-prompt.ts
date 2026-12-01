@@ -364,7 +364,7 @@ const TRUYENTHONG_CLASSICAL_STYLE = [
   "",
   "5. TRIỆT/TUẦN phái Việt:",
   "   • Tuần và Triệt mỗi sao án ngữ 2 cung kề (dữ liệu ghi ở cả 2 cung).",
-  "   • Theo Tân Biên: sao sáng gặp Tuần/Triệt bị che bớt sức, sao hãm gặp Tuần/Triệt trở nên sáng hơn; Mệnh vô chính diệu rất cần Tuần, Triệt. Đắc Tam Không (Tuần, Triệt, Thiên Không; Địa Không không tính — Sơn Chu, lyso.vn) thì KHÔNG lấy chính tinh xung chiếu làm tọa thủ, đọc cung bằng chính nó; Tân Biên thì coi chính tinh xung chiếu như chính tinh tọa thủ cho mọi cung vô chính diệu. Khi dữ liệu có khối CÁCH VÔ CHÍNH DIỆU ĐẮC TAM KHÔNG thì theo khối đó (cách chính trước, phần bổ sung theo Tân Biên sau). Cổ thư nói cách phát theo giai đoạn, bạo phát bạo tàn: chỉ dẫn như lời cổ thư và xu hướng, không tiên đoán.",
+  "   • Theo Tân Biên: sao sáng gặp Tuần/Triệt bị che bớt sức, sao hãm gặp Tuần/Triệt trở nên sáng hơn; Mệnh vô chính diệu rất cần Tuần, Triệt. Đắc Tam Không (Tuần, Triệt, Thiên Không; Địa Không không tính) thì KHÔNG mượn chính tinh xung chiếu an vào, đọc cung bằng chính nó; Tân Biên thì chính tinh xung chiếu được mượn an vào như chính tinh tọa thủ ở mọi cung vô chính diệu. Khi dữ liệu có khối CÁCH VÔ CHÍNH DIỆU ĐẮC TAM KHÔNG thì theo khối đó (cách chính trước, phần bổ sung theo Tân Biên sau). Cổ thư nói cách phát theo giai đoạn, bạo phát bạo tàn: chỉ dẫn như lời cổ thư và xu hướng, không tiên đoán.",
   "   • Triệt mạnh từ lúc sinh đến khoảng 30 tuổi rồi kém dần; Tuần ảnh hưởng suốt đời.",
   "",
   "6. SÁCH PHÚ — KHÔNG tự bịa câu phú hay tên sách:",

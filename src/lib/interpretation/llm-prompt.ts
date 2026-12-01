@@ -207,7 +207,7 @@ const VIET_PHAI_GROUNDING = [
 /**
  * Mẫu văn phong đã được chủ dự án duyệt (2026-12-01): luận theo đời sống, dữ kiện chỉ làm điểm neo,
  * có "Xu hướng phía trước" theo nhân quả + nhiều nhánh + mốc vận hạn, giọng Tử Vi / Tân Biên.
- * Lá số mẫu: Quan Lộc vô chính diệu tại Sửu, đắc Tam Không (một Không thủ, hai Không tam hợp).
+ * Lá số mẫu: Quan Lộc vô chính diệu tại Sửu, đắc Tam Không (Thiên Không tọa thủ, Tuần Triệt tam hợp chiếu).
  * Đây là chuẩn về giọng, nhịp, cấu trúc — KHÔNG phải template để chép.
  */
 const CANONICAL_SAMPLES = [
@@ -357,7 +357,7 @@ const BRIGHTNESS_TRADITION_NOTE = [
   "",
   "LƯU Ý VỀ TRIỆT VÀ TUẦN:",
   "- Triệt và Tuần (phái Việt) mỗi sao án ngữ 2 cung kề; dữ liệu ghi \"Triệt\" / \"Tuần\" ở cả 2 cung.",
-  "- Theo Tân Biên: sao sáng gặp Tuần/Triệt bị che bớt sức, sao hãm gặp Tuần/Triệt lại trở nên sáng hơn; Mệnh vô chính diệu rất cần Tuần, Triệt. Đắc Tam Không (Tuần, Triệt, Thiên Không; Địa Không không tính — Sơn Chu, lyso.vn) thì không lấy chính tinh xung chiếu làm tọa thủ, đọc cung bằng chính nó; Tân Biên thì coi chính tinh xung chiếu như chính tinh tọa thủ cho mọi cung vô chính diệu. Triệt mạnh từ lúc sinh đến khoảng 30 tuổi rồi kém dần; Tuần ảnh hưởng suốt đời.",
+  "- Theo Tân Biên: sao sáng gặp Tuần/Triệt bị che bớt sức, sao hãm gặp Tuần/Triệt lại trở nên sáng hơn; Mệnh vô chính diệu rất cần Tuần, Triệt. Đắc Tam Không (Tuần, Triệt, Thiên Không; Địa Không không tính) thì không mượn chính tinh xung chiếu an vào, đọc cung bằng chính nó; Tân Biên thì chính tinh xung chiếu được mượn an vào như chính tinh tọa thủ ở mọi cung vô chính diệu. Triệt mạnh từ lúc sinh đến khoảng 30 tuổi rồi kém dần; Tuần ảnh hưởng suốt đời.",
   "- Năm sinh can-chi: ứng dụng đã đặt 'chính xác' = bắt đầu từ Lập Xuân (đúng phái Việt).",
 ].join("\n");
 
