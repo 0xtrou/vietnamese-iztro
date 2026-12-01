@@ -70,7 +70,7 @@ beforeAll(async () => {
 
 describe("seed + knowledge-db", () => {
   it("version k10, dump.trangSinh parse JSON, index dựng sẵn", () => {
-    expect(KNOWLEDGE_VERSION).toBe("k14");
+    expect(KNOWLEDGE_VERSION).toBe("k15");
     expect(dumpLen).toBe(32);
     expect(index.trangSinhStar.size).toBe(12);
     expect(index.trangSinhTriad.size).toBe(20);
