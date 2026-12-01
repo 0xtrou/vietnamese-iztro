@@ -95,11 +95,11 @@ export const SUPERSEDES: Supersede[] = [
   // Bộ Sát Phá Tham hội Mệnh (detector) bị luật chi tiết hơn bao trùm.
   // Bộ Phủ Tướng (tam hợp): thẻ triều viên (sáng, có sao tọa thủ) hoặc thẻ Tử Phủ Vũ Tướng gộp vào.
   { keep: r("Phu Tuong Trieu Vien"), drop: [r("Phu Tuong Tam Hop")], why: "Phủ Tướng triều viên là bộ Phủ Tướng có sao tọa thủ sáng" },
-  { keep: s("tu-phu-vu-tuong"), drop: [r("Phu Tuong Tam Hop"), r("Phu Tuong Trieu Vien"), r("Tu Phu Trieu Vien")], why: "vòng Tử Phủ Vũ Tướng đã gồm Phủ Tướng, Tử Phủ" },
+  { keep: s("tu-phu-vu-tuong"), drop: [r("Phu Tuong Tam Hop"), r("Phu Tuong Trieu Vien"), r("Tu Phu Trieu Vien"), r("Tu Phu Vu Tuong Mieu Hoi Menh")], why: "vòng Tử Vũ Phủ Tướng Liêm chỉ ghi một thẻ, đã gồm Phủ Tướng, Tử Phủ và dạng sáng" },
   { keep: r("Nhat Nguyet Chieu Hu Khong Tuan Triet"), drop: [r("Nhat Nguyet Chieu Hu Khong"), r("Nhat Nguyet Chieu Hu Khong Cung Khac")], why: "Nhật Nguyệt chiếu hư không có thêm Tuần/Triệt án ngữ là dạng cụ thể" },
   { keep: r("Nhat Nguyet Chieu Hu Khong Cung Khac"), drop: [r("Nhat Nguyet Chieu Hu Khong")], why: "cùng thế Nhật Nguyệt chiếu hư không, bản ghi riêng cho Phúc, Quan, Tài, Điền" },
   { keep: r("Nhat Nguyet Tinh Minh"), drop: [r("Nhat Nguyet Mieu Chieu Menh")], why: "cùng thế Nhật Nguyệt sáng cùng vòng tam hợp" },
-  { keep: r("Tu Vu Sat Pha Liem Tham"), drop: [r("Sat Pha Tham Liem"), r("Sat Pha Tham Tam Hop"), r("Tử Vi gặp Sát Phá Lang"), s("sat-pha-tham-hoi-menh")], why: "Tử Vũ Sát Phá Liêm Tham là bộ Sát Phá Tham có đủ Tử, Vũ, Liêm trong cùng vòng tam hợp" },
+  { keep: r("Tu Vu Sat Pha Liem Tham"), drop: [r("Sat Pha Tham Liem"), r("Sat Pha Tham Tam Hop"), r("Sat Pha Tham Liem Mieu Hoi Menh"), r("Tử Vi gặp Sát Phá Lang"), s("sat-pha-tham-hoi-menh")], why: "vòng Tử Vũ Liêm Sát Phá Tham chỉ ghi một thẻ, đã gồm Sát Phá Tham, Sát Phá Tham Liêm và dạng sáng" },
   { keep: r("Sat Pha Tham Liem"), drop: [s("sat-pha-tham-hoi-menh"), r("Sat Pha Tham Tam Hop")], why: "Sát Phá Tham Liêm là Sát Phá Tham có thêm Liêm" },
   { keep: r("Sat Pha Tham Tam Hop"), drop: [s("sat-pha-tham-hoi-menh")], why: "cùng bộ Sát Phá Tham" },
   { keep: r("Tử Vi gặp Sát Phá Lang"), drop: [s("sat-pha-tham-hoi-menh")], why: "Tử Vi gặp Sát Phá Lang bao trùm bộ Sát Phá Tham" },

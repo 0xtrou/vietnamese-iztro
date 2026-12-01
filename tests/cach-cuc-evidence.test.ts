@@ -274,7 +274,7 @@ describe("matcher D1 + phiên bản", () => {
   });
 
   it("KNOWLEDGE_VERSION và PROMPT_VERSION đã tăng", () => {
-    expect(KNOWLEDGE_VERSION).toBe("k34");
-    expect(PROMPT_VERSION).toBe("p7.24-bo-sao-vong");
+    expect(KNOWLEDGE_VERSION).toBe("k35");
+    expect(PROMPT_VERSION).toBe("p7.25-phan-biet-bo-sao");
   });
 });
