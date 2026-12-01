@@ -22,14 +22,14 @@ export const SAO_LE_HEADING = "Sao lẻ";
 
 /** Tiêu đề mục 1 theo chủ đề từng cung. */
 export const PALACE_HEADINGS: Record<string, string> = {
-  "Mệnh": "Con người và cách tự đứng",
+  "Mệnh": "Tính cách và cách lập thân",
   "Phụ Mẫu": "Chuyện cha mẹ, thầy dạy và giấy tờ",
   "Phúc Đức": "Nếp sống bên trong và phúc nhà",
   "Điền Trạch": "Nhà cửa và của để lại",
   "Quan Lộc": "Cách làm nghề",
   "Nô Bộc": "Bạn bè và người đi cùng",
   "Thiên Di": "Cách ra ngoài và gặp người",
-  "Tật Ách": "Nhịp thân và sức bền",
+  "Tật Ách": "Thể chất và cách giữ thân",
   "Tài Bạch": "Cách kiếm và giữ tiền",
   "Tử Nữ": "Chuyện con cái và điều gây dựng",
   "Phu Thê": "Cách gắn bó",
@@ -42,8 +42,8 @@ export const DOMAIN_HEADINGS: Record<OverviewDomain, string> = {
   "career-family": "Việc nghề và việc nhà",
   legacy: "Điều gây dựng và để lại",
   "menh-tai-quan": "Cách kiếm sống và đứng giữa đời",
-  "menh-tat-than": "Nhịp sống thân và tâm",
-  body: "Sức dồn của lớp Thân",
+  "menh-tat-than": "Thân tâm và cách tự dưỡng",
+  body: "Thân cư và hậu vận",
 };
 
 export const CHART_FRAME_HEADING = "Nền của bản mệnh";
@@ -60,11 +60,11 @@ export const DOI_SONG_RULES = [
   "═══════════════════════════════════════════════════════════════",
   `1. CÓ ĐÚNG 6 MỤC theo thứ tự: '${CACH_LINK_HEADING}' · '${SAO_LE_HEADING}' · mục chủ đề (tiêu đề theo chủ đề) · '${THUAN_HEADING}' · '${NGHICH_HEADING}' · '${TREND_HEADING}'. Dùng đúng tiêu đề trong phần ĐỊNH DẠNG ĐẦU RA. Hai mục đầu là lập luận; bốn mục sau là kết luận rút ra từ hai mục đầu.`,
   "",
-  `2. MỤC '${CACH_LINK_HEADING}' — LIÊN KẾT TOÀN BỘ CÁCH CỤC TRƯỚC: nêu ĐỦ MỌI cách trong khối TÓM TẮT CÁCH CỤC, CÁCH CỤC ĐANG NỔI LÊN, MẪU CÁCH KINH ĐIỂN, TAM KHÔNG (đắc cách, phản vi kỳ cách, phá cách, đắc cách hạn chế, cách đặc biệt, cách), gọi theo tên in đậm kèm loại. KHÔNG đọc từng cách rời: chỉ ra cách nào là trục chính, cách nào nâng cách nào, cách nào nén hoặc phá cách nào, cách nào đảo chiều thế xấu, chỗ nào hai cách cùng một chiều thì cộng hưởng. Kết mục bằng một câu gom thành bức tranh cách cục chung. Không có cách nào khớp thì nói thẳng một câu rồi đọc thế chính tinh và tam phương tứ chính thay chỗ đó; KHÔNG bịa cách.`,
+  `2. MỤC '${CACH_LINK_HEADING}' — LIÊN KẾT TOÀN BỘ CÁCH CỤC TRƯỚC: nêu ĐỦ MỌI cách trong khối TÓM TẮT CÁCH CỤC, CÁCH CỤC ĐANG NỔI LÊN, MẪU CÁCH KINH ĐIỂN, TAM KHÔNG (đắc cách, phản vi kỳ cách, phá cách, đắc cách hạn chế, cách đặc biệt, cách), gọi theo tên in đậm kèm loại. KHÔNG đọc từng cách rời: chỉ ra cách nào là trục chính, cách nào nâng cách nào, cách nào nén hoặc phá cách nào, cách nào đảo chiều thế xấu, chỗ nào hai cách cùng một chiều thì thêm sức cho nhau. Kết mục bằng một câu gom thành bức tranh cách cục chung. Không có cách nào khớp thì nói thẳng một câu rồi đọc thế chính tinh và tam phương tứ chính thay chỗ đó; KHÔNG bịa cách.`,
   "",
   `3. MỤC '${SAO_LE_HEADING}' — SAU ĐÓ MỚI ĐẾN SAO LẺ: các sao trong khối SAO LẺ (sao không thuộc cách nào: cát tinh, sát tinh, phụ tinh, sao vòng Thái Tuế, Lộc Tồn, Bác Sĩ…, cùng Tràng Sinh tại cung). Gom theo nhóm (cát tinh / sát tinh / phụ tinh), nói mỗi nhóm TÔ THÊM, LÀM LỆCH hay LÀM RÕ bức tranh cách cục ở mục trên ra sao. Không bỏ sót cát tinh, sát tinh; phụ tinh nhỏ có thể gộp một câu. Không lặp lại sao đã đọc trong mục cách cục.`,
   "",
-  "4. BỐN MỤC SAU RÚT RA TỪ HAI MỤC ĐẦU, mỗi mục 5-8 câu. Mục chủ đề tả nét ấy hiện ra trong đời thường; 'Khi thuận' (gặp đúng đất, đúng người, đúng lúc thì ra sao), 'Khi nghịch' (lệch, vấp, bị nén thì ra sao), hai mục nói về CÙNG những nét ở mục chủ đề, không lặp lại nhau. Mỗi ý đi từ căn cứ (cách hoặc sao đã nêu ở hai mục đầu) sang biểu hiện cụ thể trong đời thường (nhận việc mới, làm với cấp trên, hợp đồng và giấy tờ, quyết chuyện tiền, chuyện nhà lẫn chuyện việc, con cái, bạn bè, sức khỏe như nhịp sống). Câu ngắn, chủ vị rõ. Sau mỗi thuật ngữ khó có một vế giải nghĩa ngắn.",
+  "4. BỐN MỤC SAU RÚT RA TỪ HAI MỤC ĐẦU, mỗi mục 5-8 câu. Mục chủ đề tả nét ấy hiện ra trong đời thường; 'Khi thuận' (gặp đúng đất, đúng người, đúng lúc thì ra sao), 'Khi nghịch' (lệch, vấp, bị nén thì ra sao), hai mục nói về CÙNG những nét ở mục chủ đề, không lặp lại nhau. Mỗi ý đi từ căn cứ (cách hoặc sao đã nêu ở hai mục đầu) sang biểu hiện cụ thể trong đời thường (nhận việc mới, làm với cấp trên, hợp đồng và giấy tờ, quyết chuyện tiền, chuyện nhà lẫn chuyện việc, con cái, bạn bè, sức khỏe trong sinh hoạt thường ngày). Câu ngắn, chủ vị rõ. Sau mỗi thuật ngữ khó có một vế giải nghĩa ngắn.",
   "",
   "5. CĂN CỨ BẮT BUỘC: MỖI Ý trong cả 6 mục phải có ít nhất một chip căn cứ theo CÚ PHÁP CHIP DẪN ([Cung×Sao(độ sáng)], [Cung→Cung]+Hóa, [Cung⟵Cung]+Hóa, [Cung↔Cung], [Cung↔Cung]+Triệt/Tuần), đặt ngay sau vế căn cứ. Mỗi đoạn thường 2-5 chip. Chip phải đúng dữ liệu (đúng cung, đúng sao, đúng độ sáng, đúng Hóa); không có trong dữ liệu thì không viết chip. Không nhãn [Tên cung] đứng riêng làm đầu câu. Chip đi kèm ý, không xếp thành danh sách.",
   "",
@@ -87,7 +87,7 @@ export const TTL_VOICE = [
   "═══════════════════════════════════════════════════════════════",
   "GIỌNG TỬ VI — THÁI THỨ LANG / TÂN BIÊN:",
   "═══════════════════════════════════════════════════════════════",
-  "Viết bằng nhịp của Tân Biên rồi giải nghĩa cho dễ hiểu:",
+  "Viết theo lối hành văn Tân Biên rồi giải nghĩa cho dễ hiểu:",
   "- Vị trí: 'cung … an tại …', 'có … tọa thủ', 'đồng cung với …', 'gặp … hội hợp / hội chiếu', '… xung chiếu', '… án ngữ', '… giáp'.",
   "- Độ sáng: 'miếu', 'vượng', 'đắc địa', 'hãm địa' (được dùng khi neo căn cứ); phần diễn giải đời thường vẫn nói sáng / tối.",
   "- Kết luận bằng 'chủ về …', 'là người …', 'nên …', 'thường …'.",
@@ -132,7 +132,7 @@ export function buildDoiSongFormat(opts: {
       ? "ĐỊNH DẠNG ĐẦU RA (markdown — Truyền thống, giọng Tân Biên):"
       : "ĐỊNH DẠNG ĐẦU RA (markdown):",
     `## ${CACH_LINK_HEADING}`,
-    "[Đủ MỌI cách đã khớp, mỗi cách ít nhất một câu kèm chip căn cứ, và các câu nối chúng lại: trục chính, cách nâng / nén / phá / đảo chiều cách nào, chỗ cộng hưởng. Câu cuối gom thành bức tranh cách cục chung. Thường 5-10 câu tùy số cách.]",
+    "[Đủ MỌI cách đã khớp, mỗi cách ít nhất một câu kèm chip căn cứ, và các câu nối chúng lại: trục chính, cách nâng / nén / phá / đảo chiều cách nào, chỗ hai cách cùng chiều thêm sức. Câu cuối gom thành bức tranh cách cục chung. Thường 5-10 câu tùy số cách.]",
     "",
     `## ${SAO_LE_HEADING}`,
     "[4-7 câu — sao lẻ trong khối SAO LẺ, gom theo nhóm cát tinh / sát tinh / phụ tinh; mỗi nhóm tô thêm, làm lệch hay làm rõ bức tranh cách cục ở mục trên ra sao, kèm chip căn cứ.]",

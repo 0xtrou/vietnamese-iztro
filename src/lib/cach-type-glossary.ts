@@ -40,9 +40,9 @@ export const CACH_TYPE_GLOSSARY: Record<CachTypeKey, CachTypeEntry> = {
     short: "Sao vốn ở thế xấu, nhờ điều kiện đặc biệt mà đảo thành sáng sủa.",
     body: [
       "Phản vi kỳ cách là trường hợp sao vốn đứng ở thế kém (hãm địa, kèm sát tinh hay ám tinh) nhưng gặp một điều kiện riêng nên đảo chiều, cổ thư xếp lại vào hàng đẹp. Chữ \"phản vi\" nghĩa là ngược lại mà thành.",
-      "Tân Biên nêu ba cơ chế. Một là ứng hợp theo tuổi: sao ở thế mờ ám nhưng hợp với thiên can của người sinh, như Cự Môn Hóa Kỵ ở Thìn với tuổi Tân. Hai là Tuần, Triệt đảo sáng: sao hãm địa gặp Tuần, Triệt án ngữ thì lại sáng ra. Ba là sát tinh gặp đúng thế: Tham Lang gặp Hỏa, Linh ở Tứ Mộ, hay Kình Dương ở Ngọ (mã đầu đới kiếm) khi tránh được sát tinh khác và có sao sáng hội hợp.",
+      "Tân Biên nêu ba trường hợp. Một là ứng hợp theo tuổi: sao ở thế mờ ám nhưng hợp với thiên can của người sinh, như Cự Môn Hóa Kỵ ở Thìn với tuổi Tân. Hai là Tuần, Triệt đảo sáng: sao hãm địa gặp Tuần, Triệt án ngữ thì lại sáng ra. Ba là sát tinh gặp đúng thế: Tham Lang gặp Hỏa, Linh ở Tứ Mộ, hay Kình Dương ở Ngọ (mã đầu đới kiếm) khi tránh được sát tinh khác và có sao sáng hội hợp.",
       "Theo cùng nguyên tắc ấy, lá số này xếp thêm cung vô chính diệu vào phản vi kỳ cách: cung trống vốn là thế yếu, gặp Tuần hoặc Triệt án ngữ, hay đắc Tam Không (đủ Tuần, Triệt, Thiên Không), thì cái trống có chỗ tựa và thế đảo lại thành hay.",
-      "Cả các cơ chế trên đều có điều kiện kèm theo. Thiếu điều kiện, thế xấu trở về như cũ.",
+      "Cả các trường hợp trên đều có điều kiện kèm theo. Thiếu điều kiện, thế xấu trở về như cũ.",
     ],
     quotes: [
       {
@@ -87,13 +87,13 @@ export const CACH_TYPE_GLOSSARY: Record<CachTypeKey, CachTypeEntry> = {
     title: "Cách đặc biệt",
     short: "Thế riêng theo trường phái ẩn danh, không nghiêng đắc hay phá; đọc như một bài học dài theo đời người.",
     body: [
-      "Cách đặc biệt là loại theo một trường phái ẩn danh, không phải phân loại của cổ thư. Nó dành cho những thế mà sách cổ không xếp thành đắc cách hay phá cách, và cách vận hành của nó cần đọc theo nhịp đời chứ không theo tốt xấu.",
-      "Ví dụ hiện có là Tuần Triệt đồng cung. Tuần thu vào, Triệt mở ra; hai sao cùng một cung tạo thành một lối đi hẹp, giống con đường độc đạo. Khi người ấy tìm ra lối đó, cung trở về bản thể gốc, tức đọc như chưa có Tuần Triệt án ngữ. Nhịp vận hành: mặt Triệt trội ở nửa đầu đời (mạnh rồi kém dần, mốc khoảng 30 tuổi), mặt Tuần yếu lúc đầu rồi đậm dần về sau.",
-      "Đây là quan điểm cần nghiệm lý thêm trên nhiều lá số. Cổ thư Việt còn tranh luận: số đông cho rằng Tuần Triệt đồng cung cộng hưởng chứ không giải nhau, số ít cho rằng hai sao tháo gỡ nhau.",
+      "Cách đặc biệt là loại theo một trường phái ẩn danh, không phải phân loại của cổ thư. Nó dành cho những thế mà sách cổ không xếp thành đắc cách hay phá cách, và cần đọc theo từng chặng đời chứ không theo tốt xấu.",
+      "Ví dụ hiện có là Tuần Triệt đồng cung. Tuần thu vào, Triệt mở ra; hai sao cùng một cung tạo thành một lối đi hẹp, giống con đường độc đạo. Khi người ấy tìm ra lối đó, cung trở về thế gốc, tức đọc như chưa có Tuần Triệt án ngữ. Theo tuổi: mặt Triệt trội ở nửa đầu đời (mạnh rồi kém dần, mốc khoảng 30 tuổi), mặt Tuần yếu lúc đầu rồi đậm dần về sau.",
+      "Đây là quan điểm cần nghiệm lý thêm trên nhiều lá số. Cổ thư Việt còn tranh luận: số đông cho rằng Tuần Triệt đồng cung cùng làm mạnh nhau chứ không giải nhau, số ít cho rằng hai sao tháo gỡ nhau.",
     ],
     quotes: [
       {
-        text: "Tuần, Triệt đồng cung không tháo gỡ nhau mà cộng hưởng cả mặt tốt, mặt xấu (quan điểm số đông; có quan điểm khác cho rằng Tuần, Triệt tháo gỡ nhau khi đồng cung).",
+        text: "Tuần, Triệt đồng cung không tháo gỡ nhau mà cùng làm mạnh cả mặt tốt, mặt xấu (quan điểm số đông; có quan điểm khác cho rằng Tuần, Triệt tháo gỡ nhau khi đồng cung).",
         source: "Sơn Chu, Tuần - Triệt và những dấu hỏi (tóm ý)",
       },
     ],

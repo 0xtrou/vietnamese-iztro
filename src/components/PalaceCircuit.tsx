@@ -778,3 +778,172 @@ function Empty() {
     </div>
   );
 }
+
+// ---------------------------------------------------------------------------
+// Dữ kiện cung dạng sách: mỗi khối là một mục ngang hàng (tab Dữ kiện → BookAppendix, mục lục đầy đủ).
+
+export interface PalaceDataSection {
+  id: string;
+  title: string;
+  /** Mục con hiện trong mục lục (vd từng sao), trỏ tới id phần tử trong mục. */
+  items?: { id: string; label: string }[];
+  node: React.ReactNode;
+}
+
+export function palaceDataSections(pack: PalaceKnowledgePack): PalaceDataSection[] {
+  const out: PalaceDataSection[] = [];
+  const starItems = (list: StarPack[]) => list.map((s) => ({ id: starAnchorId(s.name), label: s.name }));
+
+  if (pack.palaceInfo) {
+    out.push({
+      id: "du-kien-bai-hoc",
+      title: "Bài học cung",
+      node: (
+        <>
+          <BlockField label="Đời thường" body={pack.palaceInfo.domain} />
+          <BlockField label="Tâm lý" body={pack.palaceInfo.psychological} />
+          <BlockField label="Nghiệp duyên" body={pack.palaceInfo.spiritual} />
+        </>
+      ),
+    });
+  }
+  if (pack.branchInfo) {
+    const b = pack.branchInfo;
+    out.push({
+      id: "du-kien-chi",
+      title: `Chi ${b.branch}`,
+      node: (
+        <>
+          <div className="md-inline" style={{ color: "var(--ink)", fontWeight: 500, marginBottom: 4 }}>
+            <Markdown text={b.archetype} inline />
+          </div>
+          <div className="md-inline" style={{ color: "var(--ink-soft)", marginBottom: 10 }}>
+            <Markdown text={b.tendencies} inline />
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            {b.ngu_hanh && <KvRow k="Ngũ hành" v={`${b.ngu_hanh}${b.yang_yin ? ` (${b.yang_yin})` : ""}`} />}
+            {b.season && <KvRow k="Mùa" v={b.season} />}
+            {b.nhi_hop_partner && <KvRow k="Nhị hợp" v={`${b.nhi_hop_partner} — ${b.nhi_hop_meaning ?? ""}`} />}
+            {b.luc_xung_partner && <KvRow k="Lục xung" v={`${b.luc_xung_partner} — ${b.luc_xung_meaning ?? ""}`} />}
+            {b.luc_hai_partner && <KvRow k="Lục hại" v={`${b.luc_hai_partner} — ${b.luc_hai_meaning ?? ""}`} />}
+          </div>
+        </>
+      ),
+    });
+  }
+  if (pack.palaceInfo && pack.palaceInfo.dimensions.length > 0) {
+    out.push({
+      id: "du-kien-khia-canh",
+      title: "Các khía cạnh cung phủ",
+      node: (
+        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          {pack.palaceInfo.dimensions.map((d, i) => (
+            <div key={i} className="md-inline" style={{ color: "var(--ink-soft)", paddingLeft: 10, borderLeft: "2px solid var(--rule-soft)" }}>
+              <span style={{ color: "var(--ink)", fontWeight: 500 }}>{d.name}</span>
+              {d.note ? <span> — <Markdown text={d.note} inline /></span> : null}
+            </div>
+          ))}
+        </div>
+      ),
+    });
+  }
+  if (pack.stars.major.length > 0) {
+    out.push({
+      id: "du-kien-chinh-tinh",
+      title: `Chính tinh (${pack.stars.major.length})`,
+      items: starItems(pack.stars.major),
+      node: pack.stars.major.map((s, i) => <StarRow key={i} star={s} />),
+    });
+  }
+  if (pack.stars.minor.length > 0) {
+    out.push({
+      id: "du-kien-phu-tinh",
+      title: `Phụ tinh (${pack.stars.minor.length})`,
+      items: starItems(pack.stars.minor),
+      node: pack.stars.minor.map((s, i) => <CompactStarRow key={i} star={s} />),
+    });
+  }
+  if (pack.stars.adjective.length > 0) {
+    out.push({
+      id: "du-kien-sao-khac",
+      title: `Sao khác · thần sát (${pack.stars.adjective.length})`,
+      items: starItems(pack.stars.adjective),
+      node: pack.stars.adjective.map((s, i) => <CompactStarRow key={i} star={s} />),
+    });
+  }
+  if (pack.rings.length > 0) {
+    out.push({
+      id: "du-kien-vong-sao",
+      title: `Vòng sao (${pack.rings.length})`,
+      node: pack.rings.map((r, i) => <RingRow key={i} ring={r} />),
+    });
+  }
+  const natalHoa = [...pack.stars.major, ...pack.stars.minor]
+    .filter((s) => s.natalMutagen)
+    .map((s) => ({ key: s.natalMutagen as MutagenKey, carrier: s.name }));
+  if (natalHoa.length > 0) {
+    out.push({
+      id: "du-kien-tu-hoa",
+      title: `Tứ Hóa nội cung (${natalHoa.length})`,
+      node: natalHoa.map((h, i) => {
+        const info = pack.phiHoaOut.find((o) => o.key === h.key)?.mutagenInfo ?? pack.phiHoaIn.find((p) => p.key === h.key)?.mutagenInfo ?? null;
+        return (
+          <div key={i} style={{ padding: "8px 0", borderBottom: "1px dashed var(--rule-soft)" }}>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
+              <span style={{ fontWeight: 600, color: MUTAGEN_COLORS[h.key], fontFamily: "var(--serif)", fontSize: "1.05em" }}>Hóa {MUTAGEN_LABELS[h.key]}</span>
+              <span style={{ color: "var(--ink-faint)", fontSize: "0.88em" }}>
+                gắn vào <span style={{ color: starColor(h.carrier), fontWeight: 500 }}>{h.carrier}</span>
+              </span>
+            </div>
+            {info && (
+              <div className="md-inline" style={{ color: "var(--ink-soft)", marginTop: 4 }}>
+                <Markdown text={info.description} inline />
+              </div>
+            )}
+          </div>
+        );
+      }),
+    });
+  }
+  out.push({
+    id: "du-kien-phi-hoa-xuat",
+    title: `Phi Hóa từ cung này (${pack.phiHoaOut.length})`,
+    node: pack.phiHoaOut.length === 0 ? <Empty /> : pack.phiHoaOut.map((o, i) => <PhiHoaOutItem key={i} item={o} />),
+  });
+  out.push({
+    id: "du-kien-phi-hoa-nhap",
+    title: `Phi Hóa vào cung này (${pack.phiHoaIn.length})`,
+    node: pack.phiHoaIn.length === 0 ? <Empty /> : pack.phiHoaIn.map((o, i) => <PhiHoaInItem key={i} item={o} />),
+  });
+  if (pack.trietTuan.info.length > 0) {
+    out.push({
+      id: "du-kien-tuan-triet",
+      title: "Tuần · Triệt",
+      node: pack.trietTuan.info.map((t, i) => (
+        <div key={i} style={{ padding: "4px 0 10px 14px", marginBottom: 8, borderLeft: `3px solid ${t.kind === "Triệt" ? "var(--crimson)" : "var(--indigo)"}` }}>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
+            <span style={{ fontWeight: 600, color: t.kind === "Triệt" ? "var(--crimson)" : "var(--indigo)", fontFamily: "var(--serif)", fontSize: "1.05em" }}>{t.kind}</span>
+            {t.partnerBranch && <span style={{ color: "var(--ink-faint)", fontSize: "0.88em" }}>cặp với chi {t.partnerBranch}</span>}
+          </div>
+          {t.row && (
+            <div className="md-inline" style={{ color: "var(--ink-soft)", marginTop: 6 }}>
+              <span style={{ color: "var(--ink)", fontWeight: 500 }}>{t.row.archetype}</span> <Markdown text={t.row.description} inline />
+            </div>
+          )}
+        </div>
+      )),
+    });
+  }
+  out.push({
+    id: "du-kien-tam-phuong",
+    title: "Tam phương tứ chính",
+    node: (
+      <div className="book-data-grid">
+        {pack.related.map((r, i) => (
+          <RelatedPalaceCard key={i} slot={r} />
+        ))}
+      </div>
+    ),
+  });
+  return out;
+}

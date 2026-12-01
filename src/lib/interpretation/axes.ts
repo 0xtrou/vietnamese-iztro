@@ -16,7 +16,7 @@ const AXES: AxisDef[] = [
     layers: {
       truyenthong: {
         title: "Mệnh và Thiên Di: trong nhà, ngoài ngõ",
-        body: "Mệnh là con người và cách người này tự định vị mình. Thiên Di là đối cung, cho thấy họ ra sao khi rời chỗ quen: đi xa, gặp người lạ, đứng trước môi trường mới. Sao ở Thiên Di luôn xung chiếu về Mệnh, nên đọc Mệnh cho đủ thì phải đọc cả cung đối. Cái lõi bên trong và sức thích ứng bên ngoài luôn dội vào nhau.",
+        body: "Mệnh là con người và cách người này tự đặt mình giữa đời. Thiên Di là đối cung, cho thấy họ ra sao khi rời chỗ quen: đi xa, gặp người lạ, đứng trước môi trường mới. Sao ở Thiên Di luôn xung chiếu về Mệnh, nên đọc Mệnh cho đủ thì phải đọc cả cung đối. Cái lõi bên trong và sức thích ứng bên ngoài luôn dội vào nhau.",
       },
       tamly: {
         title: "Con người hiện rõ hơn khi rời chỗ quen",
@@ -47,7 +47,7 @@ const AXES: AxisDef[] = [
       },
       tamlinh: {
         title: "Điều được trao và phản ứng bên trong",
-        body: "Phụ Mẫu có thể đọc như điều được trao từ trước: gia đình, nếp nhà, những niềm tin làm nền. Tật Ách là nơi cơ thể và phần sâu trong lòng phản ứng với điều ấy. Bài học của trục này là không oán trách điều được trao, cũng không để phản ứng cũ dẫn đường. Khi nhận ra đâu là nếp cũ và nhẹ nhàng đặt xuống, cơ thể có dịp thở theo nhịp của chính nó.",
+        body: "Phụ Mẫu có thể đọc như điều được trao từ trước: gia đình, nếp nhà, những niềm tin làm nền. Tật Ách là nơi cơ thể và phần sâu trong lòng phản ứng với điều ấy. Bài học của trục này là không oán trách điều được trao, cũng không để phản ứng cũ dẫn đường. Khi nhận ra đâu là nếp cũ và nhẹ nhàng đặt xuống, cơ thể có dịp được nghỉ ngơi đúng sức của nó.",
       },
     },
     questions: [
@@ -70,7 +70,7 @@ const AXES: AxisDef[] = [
       },
       tamlinh: {
         title: "Nền an ổn và dòng tiền",
-        body: "Phúc Đức có thể đọc như mạch nước ngầm, Tài Bạch là dòng chảy trên mặt đất. Chỉ nhìn dòng chảy thì dễ quên mạch ngầm vẫn đang nuôi mình: phúc đức tổ tiên, một niềm tin, một khoảng lặng. Trục này gợi rằng sự đủ đầy có nhiều nguồn, và tiền chỉ là một trong số đó.",
+        body: "Phúc Đức là phần nâng đỡ ngầm, Tài Bạch là tiền ra vào trong tay. Chỉ nhìn tiền trong tay thì dễ quên phần phúc trạch vẫn đang nuôi mình: phúc đức tổ tiên, một niềm tin, một khoảng lặng. Trục này gợi rằng sự đủ đầy có nhiều nguồn, và tiền chỉ là một trong số đó.",
       },
     },
     questions: [

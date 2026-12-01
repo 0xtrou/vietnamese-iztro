@@ -262,7 +262,7 @@ const TUOI_RULES: TuoiRule[] = [
     source: "Tân Biên mục 4.2.3 (Thiên Đồng thủ Mệnh): Đồng hãm địa Tuất, Ngọ ứng hợp với tuổi Đinh; phú Thiên Đồng, Tuất cung vi phản bội.",
     title: "Đồng hãm địa, tuổi Đinh ứng hợp",
     tamly: "Thiên Đồng hãm thường là chỗ dễ đổi ý, đổi việc, đổi nơi ở. Tuổi Đinh ứng hợp nên thế bấp bênh ấy có chỗ tựa: người mang cách hay lung lay ở bước đầu nhưng giữ được một mạch cần cù phía sau.",
-    tamlinh: "Cái tưởng như thiếu nền lại hợp với thời điểm sinh, giống chiếc thuyền nhỏ gặp đúng dòng nước. Có thể đọc đây là duyên riêng: nên tin vào nhịp của mình hơn là so với người khác.",
+    tamlinh: "Cái tưởng như thiếu nền lại hợp với thời điểm sinh, nên thiếu mà vẫn thành. Có thể đọc đây là duyên riêng: nên tin vào bước đi của mình hơn là so với người khác.",
   },
   {
     id: "nhat-ham-ty-binh-dinh",

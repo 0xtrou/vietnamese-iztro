@@ -51,7 +51,7 @@ export interface TrangSinhPayload {
 }
 
 const TRANG_SINH_NOTE =
-  "Vòng Tràng Sinh = 12 sao an theo Cục, chia 4 bộ tam hợp; mỗi bộ rơi vào một nhóm cung. Đọc như nhịp vận hành (khởi, thịnh, thu, ẩn) của vùng đời sống, theo khung phản chiếu — không phải tuổi thọ, cát/hung hay tiên đoán.";
+  "Vòng Tràng Sinh = 12 sao an theo Cục, chia 4 bộ tam hợp; mỗi bộ rơi vào một nhóm cung. Đọc như thế lên xuống (khởi, thịnh, thu, ẩn) của vùng đời sống, theo khung phản chiếu — không phải tuổi thọ, cát/hung hay tiên đoán.";
 
 export interface LLMRequestPayload {
   chartId: string;
@@ -286,9 +286,9 @@ const LESSON_FRAME = [
   "NGÔN NGỮ DÙNG NHẤT QUÁN:",
   "- 'Bài học cần học là...', 'Khảo nghiệm ở đây là...'",
   "- 'Khi học được... / Khi chưa học...'",
-  "- 'Vùng cần chữa lành...', 'Tổn thương đang chờ được nhìn thấy...'",
+  "- 'Chỗ cần tu sửa...', 'Nếp cũ đang lặp lại...'",
   "- 'Cách cục này có thể đọc như một bài học về...'",
-  "- 'Môi trường / nhịp sống phù hợp với bài học...'",
+  "- 'Môi trường / lối sống phù hợp với bài học...'",
   "",
   "ĐIỀU CẤM:",
   "- KHÔNG tiên đoán ('sẽ giàu/ốm/cưới năm X').",
@@ -344,7 +344,7 @@ function getFrameOpening(frame: Frame): string[] {
 
 function getLightShadowRule(frame: Frame): string {
   if (frame === "nature") {
-    return "Mỗi cách cục có 2 mặt: 'Khi đặt đúng môi trường + đúng hướng' (cách cục tỏa sáng tự nhiên) + 'Khi đặt lệch môi trường' (cùng năng lượng nhưng dạng nén — KHÔNG sai, chỉ chưa cộng hưởng đất). Cả hai cùng là biểu hiện của một trường, không phải 2 sao khác nhau.";
+    return "Mỗi cách cục có 2 mặt: 'Khi đặt đúng môi trường + đúng hướng' (cách cục tỏa sáng tự nhiên) + 'Khi đặt lệch môi trường' (cùng một cách nhưng ở dạng nén — KHÔNG sai, chỉ chưa gặp đất hợp). Cả hai cùng là một cách cục, không phải 2 sao khác nhau.";
   }
   return "Mỗi cách cục có hai thế: 'khi học được' (thuận) + 'khi chưa học' (nghịch). Cả hai cùng là biểu hiện của trường, không phải 2 sao khác nhau.";
 }
@@ -359,8 +359,8 @@ const BRIGHTNESS_TRADITION_NOTE = [
   "  * **Thiên Lương tại Dậu**: Trung = Đắc/Bình (dữ liệu) | Việt = Hãm (mất phù tá Thái Dương)",
   "  * **Thái Âm tại Dậu**: cả hai phái = Vượng — lỗi iztro đã sửa",
   "",
-  "- Độ sáng là 'mức trường năng lượng đang phát', KHÔNG phải 'điểm số tốt/xấu'.",
-  "- Miếu/Vượng = bài học rõ ràng dễ thấy, dễ chấp nhận. Hãm/Hạn = bài học ẩn sâu, đòi nhiều công phu để thấy + chữa lành.",
+  "- Độ sáng là 'sức phát của sao ở vị trí ấy', KHÔNG phải 'điểm số tốt/xấu'.",
+  "- Miếu/Vượng = bài học rõ ràng dễ thấy, dễ chấp nhận. Hãm/Hạn = bài học ẩn sâu, đòi nhiều công phu để thấy + tu sửa.",
   "- Khi dữ liệu lệch với phái Việt, luận theo PHÁI VIỆT làm chính. KHÔNG ghi chú phái khác. KHÔNG đưa so sánh phái Bắc/Trung vào prose.",
   "",
   "LƯU Ý VỀ TRIỆT VÀ TUẦN:",
@@ -373,7 +373,7 @@ const LAYER_GUIDANCE_LESSON: Partial<Record<Layer, string>> = {
   truyenthong:
     "Tầng BÀI HỌC ĐỜI THƯỜNG — bài học về lĩnh vực vật chất cụ thể (sức khỏe, tài, tình, sự nghiệp, gia đình). Ngôn ngữ thực tiễn, gần đời sống. Mô tả bài học đương số đang học trong lĩnh vực này, qua biểu hiện thấy được trong đời thường.",
   tamly:
-    "Tầng BÀI HỌC TÂM LÝ — cách cục tâm lý cần thấy + chữa lành. Vô thức, phần ẩn, cơ chế phòng vệ, khuôn mẫu nghiệp truyền. Mô tả nguồn của bài học (tổn thương / niềm tin) và vùng cần chữa lành để chuyển hóa.",
+    "Tầng BÀI HỌC TÂM LÝ — cách cục tâm lý cần thấy + tu sửa. Vô thức, phần ẩn, cách tự vệ, khuôn mẫu truyền trong nhà. Mô tả nguồn của bài học (tổn thương / niềm tin) và chỗ cần tu sửa để chuyển hóa.",
   tamlinh:
     "Tầng BÀI HỌC NGHIỆP DUYÊN — đọc bằng nhân quả, nghiệp duyên, phúc đức, tu tâm, gieo và gặt, trả nợ nghĩa tình, buông bỏ. Cách cục này gợi bài học nào của đời này? Đương số có thể quan sát khuôn mẫu nào lặp lại trong đời sống thường ngày? Mỗi đoạn một ý cụ thể, câu ngắn, từ quen của người Việt. KHÔNG dùng chữ trừu tượng (tín hiệu, tần số, cộng hưởng, màn hình 3D, người chứng kiến).",
 };
@@ -382,7 +382,7 @@ const LAYER_GUIDANCE_NATURE: Partial<Record<Layer, string>> = {
   truyenthong:
     "Tầng BIỂU HIỆN ĐỜI THƯỜNG — cách cục này biểu hiện trong lĩnh vực vật chất nào, thuận dòng ở môi trường nào, nén lại ở môi trường nào. Ngôn ngữ thực tiễn. Mô tả các đất cách cục tỏa sáng (sự nghiệp / quan hệ / tài / gia đình) và biểu hiện khi đặt sai đất.",
   tamly:
-    "Tầng CẤU TRÚC TÂM LÝ — mô thức nội tâm bẩm sinh, chiều sâu cảm xúc, cơ chế phản ứng tự nhiên. KHÔNG phải tổn thương cần chữa. Mô tả thiên hướng cách cục tâm lý gốc, vùng nhạy cảm và giàu chất liệu sẵn có, hướng nuôi dưỡng + môi trường cộng hưởng.",
+    "Tầng CẤU TRÚC TÂM LÝ — mô thức nội tâm bẩm sinh, chiều sâu cảm xúc, phản ứng tự nhiên. KHÔNG phải tổn thương cần chữa. Mô tả thiên hướng cách cục tâm lý gốc, vùng nhạy cảm và giàu chất liệu sẵn có, hướng nuôi dưỡng + môi trường hợp.",
   tamlinh:
     "Tầng PHÚC ĐỨC VÀ GỐC TÂM — cái gốc tâm và phúc đức cách cục này mang, những việc làm và nơi chốn giúp gốc ấy nở ra, cách gieo điều lành trong đời thường. Dùng từ quen của người Việt (phúc đức, tu tâm, nhân quả, duyên lành), câu ngắn, mỗi đoạn một ý cụ thể.",
 };
@@ -408,9 +408,9 @@ export function buildSystemPrompt(layer: Layer, frame: Frame, palaceName?: strin
     getFrameText(frame),
     "",
     "LĂNG KÍNH BỔ TRỢ (Trung Châu phái — tham chiếu, không phải đọc làm chính):",
-    "- Hai lăng kính chính cùng trọng số khi đọc cung: (1) cụm sao + độ sáng (cấu trúc tĩnh), (2) mạch hóa = phi hóa giai đoạn + tự hóa cung (động lực vận hành của cung).",
+    "- Hai lăng kính chính cùng trọng số khi đọc cung: (1) cụm sao + độ sáng (cấu trúc tĩnh), (2) mạch hóa = phi hóa giai đoạn + tự hóa cung (sức động của cung).",
     "- Tứ Hóa là LINH HỒN của Đẩu Số (Vương Đình Chi). Khi cung có phi hóa hoặc tự hóa, đó là TÍN HIỆU MẠNH NHẤT — không được lướt, phải phân tích chi tiết hơn cả thần sát.",
-    "- Tự hóa = sao trong cung TỰ chuyển hóa do chính can cung (chứ không từ thiên can năm sinh) — đặc trưng phái Trung Châu, biểu thị NĂNG LƯỢNG TỰ TIÊU/TỰ TÍCH/TỰ TỎA trong chính lĩnh vực cung phụ trách. Khác phi hóa thường (chảy ra ngoài).",
+    "- Tự hóa = sao trong cung TỰ chuyển hóa do chính can cung (chứ không từ thiên can năm sinh) — đặc trưng phái Trung Châu, biểu thị cái được tự tán, tự tụ, tự hiện ngay trong chính việc của cung. Khác phi hóa thường (đi sang cung khác).",
     "- Đại cục > tiểu tiết: dệt cụm sao + mạch hóa + cung đối ứng mạnh hơn dồn câu vào 1 sao đơn lẻ.",
     "- Cá tính (cách cục tâm lý nội tại) quyết định xu thế biểu hiện — không phán quyết may/rủi.",
     "",
@@ -507,7 +507,7 @@ export function buildUserPrompt(payload: LLMRequestPayload): string {
   if (payload.selfMutagens && payload.selfMutagens.length) {
     lines.push("");
     lines.push("## TỰ HÓA cung này (đặc trưng Trung Châu phái)");
-    lines.push("Sao trong cung tự chuyển hóa do can cung — năng lượng tự tiêu/tự tích trong CHÍNH lĩnh vực cung phụ trách (KHÔNG chảy ra ngoài).");
+    lines.push("Sao trong cung tự chuyển hóa do can cung — tự tán / tự tụ trong CHÍNH việc của cung (KHÔNG đi sang cung khác).");
     payload.selfMutagens.forEach((k) => {
       lines.push(`- **${TU_HOA_LABELS[k]}** (tự ${MUTAGEN_LABELS[k]}) — ${TU_HOA_MEANINGS[k]}`);
     });
@@ -532,8 +532,8 @@ export function buildUserPrompt(payload: LLMRequestPayload): string {
         : "";
       return `${info.branch} (${info.palace}) — chính: ${ms}${ns}${tu}`;
     };
-    lines.push(`- **Tam hợp 1** (cộng hưởng): ${formatTptc(payload.tamPhuongTuChinh.trine1)}`);
-    lines.push(`- **Tam hợp 2** (cộng hưởng): ${formatTptc(payload.tamPhuongTuChinh.trine2)}`);
+    lines.push(`- **Tam hợp 1** (hội chiếu): ${formatTptc(payload.tamPhuongTuChinh.trine1)}`);
+    lines.push(`- **Tam hợp 2** (hội chiếu): ${formatTptc(payload.tamPhuongTuChinh.trine2)}`);
     lines.push(`- **Xung chiếu 180°** (đối pha): ${formatTptc(payload.tamPhuongTuChinh.opposition)}`);
   }
 
@@ -552,7 +552,7 @@ export function buildUserPrompt(payload: LLMRequestPayload): string {
 
     if (payload.branchContext.nhiHop) {
       const r = payload.branchContext.nhiHop;
-      lines.push(`- **Nhị Hợp** (cộng hưởng): ${payload.palaceBranch} ↔ ${r.partner} (cung ${r.partnerPalace}) — ${r.meaning}${formatPartnerStars(r)}`);
+      lines.push(`- **Nhị Hợp** (hợp ngầm): ${payload.palaceBranch} ↔ ${r.partner} (cung ${r.partnerPalace}) — ${r.meaning}${formatPartnerStars(r)}`);
     }
     if (payload.branchContext.lucXung) {
       const r = payload.branchContext.lucXung;
@@ -603,7 +603,7 @@ export function buildUserPrompt(payload: LLMRequestPayload): string {
   lines.push("## Yêu cầu");
   const frameNote = payload.frame === "nature"
     ? "TUYỆT ĐỐI dùng khung BẢN CHẤT — ngôn ngữ 'cách cục sẵn có / môi trường phù hợp / hướng phát triển'. KHÔNG dùng 'bài học cần học', 'cần chữa lành', 'tổn thương đang chờ'. KHÔNG 'khi học được / khi chưa học' — thay bằng 'khi đặt đúng môi trường / khi đặt lệch môi trường'."
-    : "Dùng khung BÀI HỌC nghiệp — gọi tên bài học, đường chữa lành.";
+    : "Dùng khung BÀI HỌC nghiệp — gọi tên bài học, đường tu sửa.";
   lines.push(
     `Viết LUẬN GIẢI TỔNG HỢP cung này theo tầng "${LAYER_LABELS_BY_FRAME[payload.frame][payload.layer]}".`,
     "Theo đúng ĐỊNH DẠNG ĐẦU RA trong văn bản chỉ dẫn: hai mục đời sống rồi 'Xu hướng phía trước' (nhân quả, ít nhất 2 nhánh, mốc lấy từ khối VẬN HẠN).",
@@ -639,11 +639,11 @@ export interface OverviewLLMPayload {
 
 const DOMAIN_FOCUS_LESSON: Record<OverviewDomain, string> = {
   spiritual:
-    "Khía cạnh BÀI HỌC NỘI TÂM — đọc căn tính Mệnh, phước nền Phúc Đức, vô thức + phần ẩn + cơ chế phòng vệ ở Tật Ách. Nhấn các cách cục như Tứ Linh, Triệt, La Võng như dấu hiệu cần đọc kỹ về ranh giới, áp lực và khả năng tự giữ trục.",
+    "Khía cạnh BÀI HỌC NỘI TÂM — đọc căn tính Mệnh, phước nền Phúc Đức, vô thức + phần ẩn + cách tự vệ ở Tật Ách. Nhấn các cách cục như Tứ Linh, Triệt, La Võng như dấu hiệu cần đọc kỹ về ranh giới, áp lực và khả năng tự giữ trục.",
   social:
-    "Khía cạnh BÀI HỌC XÃ HỘI — bài học khi vận hành trong cộng đồng. Đọc qua Mệnh + Thiên Di + Quan Lộc + Nô Bộc. Trả lời: 'Bài học gì đương số đang học qua giao tiếp, làm nhóm, lan tỏa?'",
+    "Khía cạnh BÀI HỌC XÃ HỘI — bài học khi sống giữa cộng đồng. Đọc qua Mệnh + Thiên Di + Quan Lộc + Nô Bộc. Trả lời: 'Bài học gì đương số đang học qua giao tiếp, làm nhóm, gây ảnh hưởng?'",
   "career-family":
-    "Khía cạnh BÀI HỌC HÀNH ĐỘNG — sự nghiệp + gia đình + thân mật. Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan), trục Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Nữ, Điền Trạch. Trả lời: 'Bài học gì trong vai trò công cộng đối với vai trò thân mật? Vùng giằng xé + vùng cộng hưởng?'",
+    "Khía cạnh BÀI HỌC HÀNH ĐỘNG — sự nghiệp + gia đình + thân mật. Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan), trục Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Nữ, Điền Trạch. Trả lời: 'Bài học gì trong vai trò công cộng đối với vai trò thân mật? Vùng giằng xé + vùng nâng nhau?'",
   legacy:
     "Khía cạnh DÒNG TRUYỀN THỪA — vòng Phụ - Tử - Nô + Điền Trạch. Đọc khuôn mẫu nào nên dừng lại, giá trị nào nên được giữ và truyền tiếp.",
   body:
@@ -651,14 +651,14 @@ const DOMAIN_FOCUS_LESSON: Record<OverviewDomain, string> = {
   "menh-tai-quan":
     "Bài luận MỆNH – TÀI – QUAN — khí chất gốc đi vào chuyện kiếm sống, giữ của và vai trò làm việc.",
   "menh-tat-than":
-    "Bài luận MỆNH – TẬT ÁCH – THÂN — thể chất, tinh thần, sức bền như nhịp sống. Không chẩn đoán bệnh, không nói về tuổi thọ.",
+    "Bài luận MỆNH – TẬT ÁCH – THÂN — thể chất, tinh thần, sức bền trong sinh hoạt thường ngày. Không chẩn đoán bệnh, không nói về tuổi thọ.",
 };
 
 const DOMAIN_FOCUS_NATURE: Record<OverviewDomain, string> = {
   spiritual:
     "Khía cạnh NỘI TÂM — đọc căn tính Mệnh, nền an ổn Phúc Đức và chiều sâu phản ứng thân tâm ở Tật Ách. Các cách cục đặc biệt là dấu hiệu cần đọc kỹ, không phải nhãn tâm linh.",
   social:
-    "Khía cạnh BẢN CHẤT XÃ HỘI — cách cục khi vận hành trong cộng đồng. Đọc qua Mệnh + Thiên Di (xuất hiện ngoài), Quan Lộc (cách ảnh hưởng), Nô Bộc (mạng lưới). Trả lời: 'Đương số có thiên hướng giao tiếp + làm nhóm thế nào? Môi trường xã hội nào cộng hưởng — đâu thuận dòng, đâu nén?'",
+    "Khía cạnh BẢN CHẤT XÃ HỘI — cách cục khi sống giữa cộng đồng. Đọc qua Mệnh + Thiên Di (xuất hiện ngoài), Quan Lộc (cách ảnh hưởng), Nô Bộc (mạng lưới). Trả lời: 'Đương số có thiên hướng giao tiếp + làm nhóm thế nào? Môi trường xã hội nào hợp — đâu thuận, đâu nén?'",
   "career-family":
     "Khía cạnh BẢN CHẤT HÀNH ĐỘNG — cách cục hành động trong sự nghiệp + thân mật. Đọc qua tam hợp Bản thể (Mệnh-Tài-Quan) + trục Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Nữ, Điền Trạch. Trả lời: 'Đất sự nghiệp + đất thân mật nào phù hợp với cách cục này? Đặt đúng vai và đặt lệch vai biểu hiện thế nào?'",
   legacy:
@@ -668,7 +668,7 @@ const DOMAIN_FOCUS_NATURE: Record<OverviewDomain, string> = {
   "menh-tai-quan":
     "Bài luận MỆNH – TÀI – QUAN — cách cục khí chất gốc đi vào chuyện kiếm sống, giữ của và vai trò làm việc.",
   "menh-tat-than":
-    "Bài luận MỆNH – TẬT ÁCH – THÂN — nhịp thể chất, tinh thần, sức bền. Không chẩn đoán bệnh, không nói về tuổi thọ.",
+    "Bài luận MỆNH – TẬT ÁCH – THÂN — thể chất, tinh thần, sức bền. Không chẩn đoán bệnh, không nói về tuổi thọ.",
 };
 
 function getDomainFocus(domain: OverviewDomain, frame: Frame): string {
@@ -765,7 +765,7 @@ function describeSnapshot(p: PalaceSnapshot): string[] {
     lines.push(`Thần sát: ${p.adjectiveStarNames.join(", ")}`);
   }
   if (p.selfMutagens && p.selfMutagens.length) {
-    lines.push(`Tự hóa: ${p.selfMutagens.map((k) => `tự ${MUTAGEN_LABELS[k]}`).join(", ")} (Trung Châu — năng lượng tự tiêu/tự tích trong cung)`);
+    lines.push(`Tự hóa: ${p.selfMutagens.map((k) => `tự ${MUTAGEN_LABELS[k]}`).join(", ")} (Trung Châu — tự tán / tự tụ ngay trong cung)`);
   }
   if (p.rings) {
     const ringParts: string[] = [];
@@ -902,7 +902,7 @@ export function buildStarSystemPrompt(payload: StarLLMPayload): string {
   const opening = payload.frame === "nature"
     ? [
         "Bạn là người hướng dẫn nhẹ nhàng giúp đương số đọc lá số Tử Vi theo khung BẢN CHẤT + MÔI TRƯỜNG PHÙ HỢP.",
-        "Bạn đang viết BÁO CÁO CHI TIẾT cho MỘT SAO trong một cung — gọi tên BẢN CHẤT mà cách cục này mang đến tại vị trí cụ thể này, kèm hướng phát triển + đất cộng hưởng.",
+        "Bạn đang viết BÁO CÁO CHI TIẾT cho MỘT SAO trong một cung — gọi tên BẢN CHẤT mà cách cục này mang đến tại vị trí cụ thể này, kèm hướng phát triển + đất hợp.",
       ]
     : [
         "Bạn là người hướng dẫn nhẹ nhàng giúp đương số đọc lá số Tử Vi theo khung BÀI HỌC NGHIỆP.",
@@ -969,7 +969,7 @@ export function buildStarUserPrompt(payload: StarLLMPayload): string {
   lines.push(`- Xu hướng chi: ${payload.palace.chiTendency}`);
   lines.push(`- Ngũ hành chi: ${ELEMENT_LABELS[payload.palace.chiElement]}`);
   if (payload.palace.selfMutagens && payload.palace.selfMutagens.length) {
-    lines.push(`- **Tự hóa cung**: ${payload.palace.selfMutagens.map((k) => `tự ${MUTAGEN_LABELS[k]}`).join(", ")} (Trung Châu phái — năng lượng tự tiêu/tự tích trong cung)`);
+    lines.push(`- **Tự hóa cung**: ${payload.palace.selfMutagens.map((k) => `tự ${MUTAGEN_LABELS[k]}`).join(", ")} (Trung Châu phái — tự tán / tự tụ ngay trong cung)`);
   }
   lines.push("");
 
@@ -993,8 +993,8 @@ export function buildStarUserPrompt(payload: StarLLMPayload): string {
 
   lines.push("## Yêu cầu");
   const frameNote = payload.frame === "nature"
-    ? "Khung BẢN CHẤT xuyên suốt — gọi tên CÁCH CỤC SẴN CÓ + ĐẤT PHÙ HỢP + HƯỚNG PHÁT TRIỂN. KHÔNG dùng 'bài học cần học', 'cần chữa lành', 'tổn thương', 'khi học được/chưa học'. Thay 'khi học được' = 'khi đặt đúng môi trường'; 'khi chưa học' = 'khi đặt lệch môi trường (cùng năng lượng nhưng dạng nén)'."
-    : "Khung BÀI HỌC NGHIỆP xuyên suốt — gọi tên BÀI HỌC + đường chữa lành.";
+    ? "Khung BẢN CHẤT xuyên suốt — gọi tên CÁCH CỤC SẴN CÓ + ĐẤT PHÙ HỢP + HƯỚNG PHÁT TRIỂN. KHÔNG dùng 'bài học cần học', 'cần chữa lành', 'tổn thương', 'khi học được/chưa học'. Thay 'khi học được' = 'khi đặt đúng môi trường'; 'khi chưa học' = 'khi đặt lệch môi trường (cùng một cách nhưng ở dạng nén)'."
+    : "Khung BÀI HỌC NGHIỆP xuyên suốt — gọi tên BÀI HỌC + đường tu sửa.";
   lines.push(
     `Viết báo cáo cho sao **${s.name}** tại cung **${payload.palace.name} (${payload.palace.branch})** trong giai đoạn ${payload.periodLabel}.`,
     "Theo đúng bốn mục trong văn bản chỉ dẫn (chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước; nhân quả, ít nhất 2 nhánh, mốc từ khối VẬN HẠN). Độ sáng, phi hóa, ngũ hành chỉ làm căn cứ một vế.",

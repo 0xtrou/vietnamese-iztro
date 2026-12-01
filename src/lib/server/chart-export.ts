@@ -690,7 +690,7 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
         L.push(`- **${th.reading.title}** — ${th.reading.essence}`, `- Mô tả: ${th.reading.description}`);
         if (th.reading.lightSide) L.push(`- Thuận: ${th.reading.lightSide}`);
         if (th.reading.shadowSide) L.push(`- Nghịch: ${th.reading.shadowSide}`);
-      } else L.push(`- Đọc thêm lớp Thân cạnh vai trò vốn có của cung (xem mục Cung Thân của lá số).`);
+      } else L.push(`- Xét thêm phần Thân bên cạnh vai trò vốn có của cung (xem mục Cung Thân của lá số).`);
       L.push("");
     }
     const starInfo = [...(k?.stars.major ?? []), ...(k?.stars.minor ?? []), ...(k?.stars.adjective ?? [])].filter((s) => s.info);
@@ -800,7 +800,7 @@ function renderChartMarkdown(j: ChartExportJson, level: ExportLevel): string {
   L.push("");
 
   if (j.trangSinhTriads.length) {
-    L.push("## Vòng Tràng Sinh — bốn bộ tam hợp", "", "12 sao Tràng Sinh an theo Cục, chia 4 bộ tam hợp; mỗi bộ rơi vào một nhóm cung. Đọc như nhịp vận hành của vùng đời sống, không phải tuổi thọ hay tiên đoán.", "");
+    L.push("## Vòng Tràng Sinh — bốn bộ tam hợp", "", "12 sao Tràng Sinh an theo Cục, chia 4 bộ tam hợp; mỗi bộ rơi vào một nhóm cung. Đọc như thế lên xuống (khởi, thịnh, thu, ẩn) của vùng đời sống, không phải tuổi thọ hay tiên đoán.", "");
     for (const t of j.trangSinhTriads) {
       L.push(`- Nhóm cung ${t.groupLabel} ← bộ ${t.triadLabel}: ${t.members.map((m) => `${m.palaceName} (${m.branch}) = ${m.stage}`).join("; ")}${t.reading ? ` — ${t.reading.title}: ${t.reading.essence}` : ""}`);
     }
@@ -810,7 +810,7 @@ function renderChartMarkdown(j: ChartExportJson, level: ExportLevel): string {
   if (j.than) {
     const th = j.than;
     L.push("## Cung Thân", "", BODY_GUIDE, "");
-    L.push(`- ${th.thanCuMenh ? "Thân cư Mệnh — bản thể và hành trình đồng quy" : `Thân cư ${th.palaceName} (chi ${th.branch})`}${th.periodPalaceName && th.periodPalaceName !== th.palaceName ? ` · trong giai đoạn đang xem mang tên ${th.periodPalaceName}` : ""}`);
+    L.push(`- ${th.thanCuMenh ? "Thân cư Mệnh — Mệnh Thân đồng cung, tiền vận và hậu vận cùng một gốc" : `Thân cư ${th.palaceName} (chi ${th.branch})`}${th.periodPalaceName && th.periodPalaceName !== th.palaceName ? ` · trong giai đoạn đang xem mang tên ${th.periodPalaceName}` : ""}`);
     const sl = (a: BodyPack["major"]) => (a.length ? a.map((s) => `${s.name}${s.brightness ? ` (${s.brightness})` : ""}${s.mutagen ? ` [Hóa ${s.mutagen}]` : ""}`).join("; ") : "không có chính tinh");
     L.push(`- Sao tại cung Thân: ${sl(th.major)}${th.minor.length ? ` · phụ tinh: ${th.minor.join(", ")}` : ""}`);
     for (const r of th.related) L.push(`- ${r.role[0].toUpperCase()}${r.role.slice(1)} ${r.palaceName} (${r.branch}): ${sl(r.major)}`);

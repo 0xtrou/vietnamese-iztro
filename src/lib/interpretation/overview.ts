@@ -62,11 +62,11 @@ export const DOMAIN_DESCRIPTIONS: Record<OverviewDomain, string> = {
   legacy:
     "Đọc qua Phụ Mẫu, Nô Bộc, Tử Nữ và Điền Trạch: nhận từ ai, đi cùng ai, trao lại cho ai, và giữ gìn nền nhà ra sao. Phần này giúp nhận ra khuôn mẫu nào từ gia đình và các mối quan hệ đang lặp lại, giá trị nào đáng giữ để trao tiếp.",
   body:
-    "Đọc qua cung chứa Thân (cùng cung xung chiếu và hai cung tam hợp làm bối cảnh): nơi đời người dồn sức khi trưởng thành, đặt cạnh Mệnh là gốc khí chất bẩm sinh. Nếu Thân cư Mệnh thì bản thể và hành trình đồng quy.",
+    "Đọc qua cung chứa Thân (cùng cung xung chiếu và hai cung tam hợp làm bối cảnh): nơi đời người dồn sức khi trưởng thành, đặt cạnh Mệnh là gốc khí chất bẩm sinh. Nếu Thân cư Mệnh thì Mệnh Thân đồng cung, tiền vận và hậu vận cùng một gốc.",
   "menh-tai-quan":
     "Đọc qua Mệnh, Tài Bạch và Quan Lộc (cùng Thiên Di xung chiếu Mệnh làm bối cảnh): cách khí chất gốc đi vào chuyện kiếm sống, giữ của và vai trò làm việc; ba cung này nâng đỡ hay giằng co nhau ra sao.",
   "menh-tat-than":
-    "Đọc qua Mệnh, Tật Ách và cung chứa Thân (nếu Thân cư Mệnh thì chỉ Mệnh và Tật Ách): thể chất, tinh thần và sức bền như một nhịp sống. Không phải chẩn đoán bệnh, không nói về tuổi thọ.",
+    "Đọc qua Mệnh, Tật Ách và cung chứa Thân (nếu Thân cư Mệnh thì chỉ Mệnh và Tật Ách): thể chất, tinh thần và sức bền trong sinh hoạt thường ngày. Không phải chẩn đoán bệnh, không nói về tuổi thọ.",
 };
 
 /**

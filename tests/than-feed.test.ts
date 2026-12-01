@@ -74,7 +74,7 @@ beforeAll(async () => {
 
 describe("seed + schema + index", () => {
   it("version k10, dump.thanCu, index.thanCu theo tên cung", () => {
-    expect(KNOWLEDGE_VERSION).toBe("k31");
+    expect(KNOWLEDGE_VERSION).toBe("k33");
     expect(dumpLen).toBe(6);
     expect([...index.thanCu.keys()].sort()).toEqual([...THAN_CU_PALACES].sort());
     expect(index.thanCu.get("Quan Lộc")!.essence).toBe("TESS-Quan Lộc");
@@ -97,7 +97,7 @@ describe("seed + schema + index", () => {
   });
 
   it("PROMPT_VERSION đã bump p6.7", () => {
-    expect(PROMPT_VERSION).toBe("p7.21-bo-sao-tam-hop");
+    expect(PROMPT_VERSION).toBe("p7.23-loi-tu-vi");
   });
 });
 
@@ -192,7 +192,7 @@ describe("prompt 3 domain mới", () => {
         expect(s).not.toContain("Chủ đề khía cạnh");
       }
     }
-    expect(sys("body")).toContain("## Sức dồn của lớp Thân");
+    expect(sys("body")).toContain("## Thân cư và hậu vận");
     expect(sys("menh-tai-quan")).toContain("## Cách kiếm sống và đứng giữa đời");
     expect(sys("menh-tat-than")).toContain("KHÔNG chẩn đoán bệnh");
     expect(sys("menh-tat-than")).toContain("KHÔNG nói về tuổi thọ");
@@ -212,7 +212,7 @@ describe("prompt 3 domain mới", () => {
 
   it("body khi Thân cư Mệnh: nói rõ đồng quy", () => {
     const { text } = user(MENH_INPUT, "body");
-    expect(text).toContain("Thân cư Mệnh — bản thể và hành trình đồng quy");
+    expect(text).toContain("Thân cư Mệnh — Mệnh Thân đồng cung, tiền vận và hậu vận cùng một gốc");
     expect(text).toContain("TESS-Mệnh");
   });
 

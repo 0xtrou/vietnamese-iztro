@@ -24,7 +24,7 @@ const TRIANGLES: TriangleDef[] = [
       },
       tamlinh: {
         title: "Từ bên trong ra đời sống",
-        body: "Tam hợp này có thể đọc như con đường đưa điều mình tin ra làm việc ngoài đời: Mệnh là điểm xuất phát, Quan Lộc là việc làm, Tài Bạch là kết quả nhận về. Khi ba cung lệch nhịp, những lần chững lại trong nghề hay trong tiền bạc có thể đọc như lời nhắc xem lại hướng đi. Kết quả nhận về không phán xét, chỉ cho thấy mình đã gieo gì.",
+        body: "Tam hợp này có thể đọc như con đường đưa điều mình tin ra làm việc ngoài đời: Mệnh là điểm xuất phát, Quan Lộc là việc làm, Tài Bạch là kết quả nhận về. Khi ba cung không đồng thế, những lần chững lại trong nghề hay trong tiền bạc có thể đọc như lời nhắc xem lại hướng đi. Kết quả nhận về không phán xét, chỉ cho thấy mình đã gieo gì.",
       },
     },
     questions: [
@@ -43,7 +43,7 @@ const TRIANGLES: TriangleDef[] = [
       },
       tamly: {
         title: "Nhận, dùng, rồi trao",
-        body: "Cách cha mẹ đối xử với một người dễ thành khuôn mẫu ngầm cho cách họ đối xử với bạn bè, đồng nghiệp, rồi cho cách họ nuôi con hay dìu dắt người trẻ. Vòng này truyền được cả vết thương lẫn sự chữa lành. Người đứng ở giữa có thể nhận ra điều gì đang đi qua mình, và điều gì có thể dừng lại ở mình.",
+        body: "Cách cha mẹ đối xử với một người dễ thành khuôn mẫu ngầm cho cách họ đối xử với bạn bè, đồng nghiệp, rồi cho cách họ nuôi con hay dìu dắt người trẻ. Vòng này truyền được cả điều làm tổn thương lẫn phúc đức nâng đỡ. Người đứng ở giữa có thể nhận ra điều gì đang đi qua mình, và điều gì có thể dừng lại ở mình.",
       },
       tamlinh: {
         title: "Nếp nhà qua các thế hệ",
@@ -70,7 +70,7 @@ const TRIANGLES: TriangleDef[] = [
       },
       tamlinh: {
         title: "Bước vào các mối duyên",
-        body: "Tam hợp này có thể đọc như tấm gương của lòng mình trước mỗi cuộc gặp. Người đến trong đời thường phản chiếu nhịp sống, nhu cầu tình cảm và độ bình yên của người này ở đúng lúc ấy. Cuộc gặp nào cũng mang dấu của tâm trạng mình khi đó.",
+        body: "Tam hợp này có thể đọc như tấm gương của lòng mình trước mỗi cuộc gặp. Người đến trong đời thường phản chiếu lối sống, nhu cầu tình cảm và độ bình yên của người này ở đúng lúc ấy. Cuộc gặp nào cũng mang dấu của tâm trạng mình khi đó.",
       },
     },
     questions: [

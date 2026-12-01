@@ -197,7 +197,7 @@ export function CanXuongScreen({ chartId, input, isOwner = false, result, interp
             </strong>{" "}
             Tra theo năm, tháng, ngày và giờ sinh âm lịch trong bảng Cân xương phổ thông. Phiên bản bảng được ghi nhận nội bộ để đối chiếu khi cần. Nếu bạn nhập ngày dương lịch, hệ thống quy đổi sang âm lịch trước khi tra. Kết quả chỉ là tham chiếu dân gian, không phải thước đo phẩm chất hay vận hạn.
             {result.caveats.length > 0 && (
-              <ul style={{ margin: "8px 0 0", paddingLeft: 18 }}>
+              <ul style={{ margin: "8px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 4 }}>
                 {result.caveats.map((caveat) => (
                   <li key={caveat}>{caveat}</li>
                 ))}

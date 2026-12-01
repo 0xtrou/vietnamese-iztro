@@ -85,7 +85,7 @@ export async function lookupKnowledge(kind: KnowledgeKind, name: string): Promis
       const rows = dump!.brightness;
       names = rows.map((r) => r.vi_label);
       out = (q ? pick(rows, q, (r) => [r.key, r.vi_label]) : []).map((r) =>
-        md(`Độ sáng ${r.vi_label}`, { "Mức năng lượng": r.energy_level, "Mô tả": r.description, "Ý nghĩa": r.meaning }));
+        md(`Độ sáng ${r.vi_label}`, { "Sức phát": r.energy_level, "Mô tả": r.description, "Ý nghĩa": r.meaning }));
       break;
     }
     case "branch": {

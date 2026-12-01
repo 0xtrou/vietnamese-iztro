@@ -37,7 +37,7 @@ export const STAR_ARCHETYPES: Record<string, Archetype> = {
     modern: "Người tính kế · người hoạch định",
     patterns: [
       { color: "#534AB7", title: "Đầu óc linh hoạt, dễ xoay", desc: "Giỏi tìm phương án khác và hình dung nhiều kịch bản, đôi khi đổi ý quá nhanh mỗi khi có thông tin mới." },
-      { color: "#185FA5", title: "Mê học hỏi và mô hình", desc: "Thích đọc, phân tích cách mọi thứ vận hành, có lúc mải mê lý thuyết đến mức chậm bắt tay vào việc." },
+      { color: "#185FA5", title: "Mê học hỏi và mô hình", desc: "Thích đọc, phân tích cách mọi thứ hoạt động, có lúc mải mê lý thuyết đến mức chậm bắt tay vào việc." },
       { color: "#BA7517", title: "Hay lo nghĩ, khó ngủ sâu", desc: "Đầu óc chạy không ngừng; những lúc không có cách xả như viết, vận động hay tĩnh lặng thì dễ kiệt sức." },
     ],
   },
