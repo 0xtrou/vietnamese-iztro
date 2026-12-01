@@ -22,14 +22,14 @@ export const SAO_LE_HEADING = "Sao lẻ";
 
 /** Tiêu đề mục 1 theo chủ đề từng cung. */
 export const PALACE_HEADINGS: Record<string, string> = {
-  "Mệnh": "Con người và cách tự đứng",
+  "Mệnh": "Tính cách và cách lập thân",
   "Phụ Mẫu": "Chuyện cha mẹ, thầy dạy và giấy tờ",
   "Phúc Đức": "Nếp sống bên trong và phúc nhà",
   "Điền Trạch": "Nhà cửa và của để lại",
   "Quan Lộc": "Cách làm nghề",
   "Nô Bộc": "Bạn bè và người đi cùng",
   "Thiên Di": "Cách ra ngoài và gặp người",
-  "Tật Ách": "Nhịp thân và sức bền",
+  "Tật Ách": "Thể chất và cách giữ thân",
   "Tài Bạch": "Cách kiếm và giữ tiền",
   "Tử Nữ": "Chuyện con cái và điều gây dựng",
   "Phu Thê": "Cách gắn bó",
@@ -42,8 +42,8 @@ export const DOMAIN_HEADINGS: Record<OverviewDomain, string> = {
   "career-family": "Việc nghề và việc nhà",
   legacy: "Điều gây dựng và để lại",
   "menh-tai-quan": "Cách kiếm sống và đứng giữa đời",
-  "menh-tat-than": "Nhịp sống thân và tâm",
-  body: "Sức dồn của lớp Thân",
+  "menh-tat-than": "Thân tâm và cách tự dưỡng",
+  body: "Thân cư và hậu vận",
 };
 
 export const CHART_FRAME_HEADING = "Nền của bản mệnh";
