@@ -89,27 +89,50 @@ export function BookShell({
       {empty && !toc ? <div className="book-toc-empty">Mục lục hiện khi có bài luận.</div> : null}
     </>
   );
+  const body = toc ? toc(slotNode) : slotNode;
+
+  // Có hai chế độ (Đọc / Dữ kiện) thì mục lục chia hai phần như sách: phần đang mở hiện các mục con,
+  // bấm tên phần kia để chuyển. Không có thì mục lục chỉ là danh sách mục.
+  const parts: { key: ReadingTab; label: string }[] = [
+    { key: "doc", label: "Luận giải" },
+    { key: "du-kien", label: "Phụ lục dữ kiện" },
+  ];
+  const partLabel = tab ? `Phần ${tab === "doc" ? "I" : "II"} · ${parts.find((p) => p.key === tab)!.label}` : "Mục lục";
 
   return (
     <div className="book-shell">
       <aside className="book-side" aria-label="Mục lục">
-        {tab && onTab ? (
-          <div className="book-mode" role="tablist" aria-label="Chế độ xem">
-            <button type="button" role="tab" aria-selected={tab === "doc"} data-active={tab === "doc"} onClick={() => onTab("doc")}>
-              Đọc
-            </button>
-            <button type="button" role="tab" aria-selected={tab === "du-kien"} data-active={tab === "du-kien"} onClick={() => onTab("du-kien")}>
-              Dữ kiện
-            </button>
-          </div>
-        ) : null}
         <button type="button" className="book-toc-toggle" aria-expanded={tocOpen} onClick={() => setTocOpen((v) => !v)}>
-          <span>Mục lục</span>
+          <span>{tab ? `${partLabel} · Mục lục` : "Mục lục"}</span>
           <span aria-hidden>{tocOpen ? "▴" : "▾"}</span>
         </button>
         <nav className="book-toc" data-open={tocOpen ? "true" : "false"} aria-label="Mục lục">
           <div className="book-toc-title">Mục lục</div>
-          {toc ? toc(slotNode) : slotNode}
+          {tab && onTab ? (
+            parts.map((p, i) => (
+              <div key={p.key} className="book-part" data-active={tab === p.key ? "true" : undefined}>
+                <button
+                  type="button"
+                  className="book-part-head"
+                  aria-expanded={tab === p.key}
+                  aria-current={tab === p.key ? "true" : undefined}
+                  onClick={() => {
+                    if (tab !== p.key) {
+                      onTab(p.key);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }
+                  }}
+                >
+                  <span className="book-part-num">Phần {i === 0 ? "I" : "II"}</span>
+                  <span className="book-part-label">{p.label}</span>
+                  <span className="book-part-caret" aria-hidden>{tab === p.key ? "▾" : "▸"}</span>
+                </button>
+                {tab === p.key ? <div className="book-part-body">{body}</div> : null}
+              </div>
+            ))
+          ) : (
+            body
+          )}
         </nav>
       </aside>
       <div className="book-main">
