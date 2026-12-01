@@ -2,7 +2,8 @@ import { SkelRegion, Skel } from "./Skel";
 import { NavSkeleton } from "./NavSkeleton";
 
 /**
- * Khớp OnboardScreen (maxWidth 760): tiêu đề, (danh sách lá số | gợi ý đăng nhập), form an lá số.
+ * Khớp OnboardScreen (maxWidth 760): tiêu đề, (danh sách lá số + nút "Tạo lá số mới" | gợi ý đăng nhập + khối "Tạo lá số đầu tiên").
+ * Form an lá số ẩn cho đến khi bấm CTA nên skeleton không vẽ form.
  * `signedIn` đoán từ cookie phiên ở loading.tsx; mặc định là khách (hộp gợi ý đăng nhập).
  */
 export function HomeSkeleton({ signedIn = false }: { signedIn?: boolean }) {
@@ -32,7 +33,7 @@ export function HomeSkeleton({ signedIn = false }: { signedIn?: boolean }) {
 
           {signedIn ? (
             <section style={{ marginBottom: 36 }}>
-              <div style={{ height: 17, marginBottom: 12, display: "flex", alignItems: "center" }}><Skel w={170} h={11} /></div>
+              <div style={{ minHeight: 44, marginBottom: 12, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}><Skel w={170} h={11} /><Skel w={150} h={44} r={8} /></div>
               <div style={{ display: "grid", gap: 8 }}>
                 {[0, 1].map((i) => (
                   <div key={i} className="surface" style={{ padding: "12px 16px", borderRadius: 12, background: "var(--paper-raised)", height: 73, boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", gap: 6 }}>
@@ -51,38 +52,17 @@ export function HomeSkeleton({ signedIn = false }: { signedIn?: boolean }) {
             </div>
           )}
 
-          <div className="surface onboard-form" style={{ padding: 24, borderRadius: 14, background: "var(--paper-raised)" }}>
-            <div style={{ height: 17, marginBottom: 18, display: "flex", alignItems: "center" }}><Skel w={130} h={11} /></div>
-            <Field />
-            <div className="form-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-              <Field />
-              <Field />
+          {!signedIn && (
+            <div className="surface" style={{ marginBottom: 24, padding: "28px 24px", borderRadius: 14, background: "var(--paper-raised)", display: "flex", flexDirection: "column", gap: 12 }}>
+              <Skel w={110} h={11} />
+              <Skel w="80%" h={15} />
+              <Skel w={170} h={44} r={8} />
             </div>
-            <Field>
-              <div className="form-3col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
-                <Skel w="100%" h={41} r={8} />
-                <Skel w="100%" h={41} r={8} />
-                <Skel w="100%" h={41} r={8} />
-              </div>
-            </Field>
-            <Field />
-            <Field />
-            <div style={{ marginTop: 20, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-              <div className="sk-home-ft-t" style={{ maxWidth: 360, flex: "1 1 200px", display: "flex", alignItems: "center" }}><Skel w="100%" h={14} /></div>
-              <div className="sk-home-btn"><Skel w="100%" h={43} r={10} /></div>
-            </div>
-          </div>
+          )}
         </SkelRegion>
       </main>
     </div>
   );
 }
 
-function Field({ children }: { children?: React.ReactNode }) {
-  return (
-    <div style={{ marginBottom: 16 }}>
-      <div style={{ height: 18, marginBottom: 6, display: "flex", alignItems: "center" }}><Skel w={90} h={11} /></div>
-      {children ?? <Skel w="100%" h={41} r={8} />}
-    </div>
-  );
-}
+
