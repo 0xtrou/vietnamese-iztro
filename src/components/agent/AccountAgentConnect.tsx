@@ -117,7 +117,7 @@ export function AccountAgentConnect() {
           {guide ? "Ẩn hướng dẫn" : "Cách thêm vào ứng dụng"}
         </button>
         {guide && (
-          <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 6, fontSize: 13, lineHeight: 1.5, color: "var(--ink-soft)" }}>
+          <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 6, fontSize: 13, lineHeight: 1.5, color: "var(--ink-soft)" }}>
             <li><strong style={{ color: "var(--ink)" }}>Claude</strong>: Cài đặt → Connectors → Thêm connector tuỳ chỉnh → dán địa chỉ trên → Kết nối.</li>
             <li><strong style={{ color: "var(--ink)" }}>ChatGPT</strong>: Cài đặt → Apps &amp; Connectors → Nâng cao → bật Developer mode → Tạo → dán địa chỉ, chọn xác thực OAuth.</li>
             <li><strong style={{ color: "var(--ink)" }}>Claude Code, Cursor, VS Code…</strong>: thêm máy chủ HTTP với địa chỉ trên; app sẽ mở trang đồng ý. Hoặc dùng token thủ công ở dưới qua header <span style={mono}>Authorization: Bearer …</span></li>
