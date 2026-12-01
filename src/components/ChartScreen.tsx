@@ -5,7 +5,8 @@ import { chartNavInfo } from "@/components/detail/DetailBar";
 import Link from "next/link";
 /**
  * Trang lá số chính — "Lá số".
- * Lá số 4×4 tô màu theo nhóm + tam phương tứ chính + Phi Hóa, panel "Luận cung" (cột phải / bottom sheet),
+ * Lá số 4×4 tô màu theo nhóm + tam phương tứ chính + Phi Hóa; bấm ô cung → nút "Xem luận giải cung" trong ô
+ * (điện thoại: thanh cung đang chọn ở đáy, PalaceBar),
  * "Vận hạn" (kỳ + Đại hạn) và các card luận giải. Logic iztro/LLM giữ nguyên.
  */
 import { useEffect, useMemo, useState } from "react";
@@ -25,8 +26,7 @@ import { ExportMenu } from "./ExportMenu";
 import type { ChartRow } from "@/lib/actions/chart";
 import { LifeMap } from "./map/LifeMap";
 import { CompassFull } from "./map/ChartCompass";
-import { InsightContent } from "./map/InsightPanel";
-import { InsightSheet, SHEET_PEEK_PX } from "./map/InsightSheet";
+import { PalaceBar, PALACE_BAR_PX } from "./map/PalaceBar";
 import { buildCells } from "./map/map-data";
 import { useLayoutMode } from "./map/use-layout-mode";
 import { MIEN_LABEL } from "@/lib/mien";
@@ -68,8 +68,7 @@ export function ChartScreen({
     updated_at: new Date().toISOString(),
   };
   const { phone } = useLayoutMode();
-  // Lá số chiếm trọn chiều ngang; luận cung đang chọn xếp thành các section bên dưới, cuộn cả trang (desktop + tablet).
-  // Điện thoại giữ bottom sheet.
+  // Desktop + tablet: nút "Xem luận giải cung" nằm trong ô đang chọn. Điện thoại: thanh cung đang chọn ở đáy (PalaceBar).
   const stacked = !phone;
   const customOptions = nonDefaultOptionKeys(input).length > 0;
   const [periodKind] = useState<PeriodKind>(initialKind ?? "natal");
@@ -136,19 +135,6 @@ export function ChartScreen({
   const goPalace = (branch: string) => onPalaceClick(branch, period, refYear);
 
 
-  const insight = cell ? (
-    <InsightContent
-      astrolabe={astrolabe}
-      cell={cell}
-      cells={cells}
-      period={period}
-      onSelect={setSelected}
-      onDeepRead={goPalace}
-      onOverview={goOverview}
-      sheet={!stacked}
-      wide={stacked}
-    />
-  ) : null;
 
   const peekStars = cell ? (cell.major.length ? cell.major : cell.minor.slice(0, 2)) : [];
 
@@ -159,7 +145,7 @@ export function ChartScreen({
       <main
         style={{
           margin: "0 auto", boxSizing: "border-box", maxWidth: 1200,
-          padding: `20px clamp(28px, 8vw, 48px) ${stacked ? 56 : SHEET_PEEK_PX + 96}px`,
+          padding: `20px clamp(28px, 8vw, 48px) ${stacked ? 56 : PALACE_BAR_PX + 96}px`,
         }}
       >
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "10px 16px", marginBottom: 14 }}>
@@ -210,6 +196,7 @@ export function ChartScreen({
               phiHoa={phiHoa}
               selected={selected}
               onSelect={setSelected}
+              onOpen={goPalace}
               onOverview={goOverview}
               compact={phone}
               pinned={pinned}
@@ -224,51 +211,17 @@ export function ChartScreen({
             )}
           </div>
 
-          {stacked && insight && (
-            <section
-              aria-label="Luận cung đang chọn"
-              style={{
-                boxSizing: "border-box",
-                border: "1px solid var(--rule)", borderRadius: 14, background: "var(--paper-raised)", padding: "22px 26px",
-              }}
-            >
-              {insight}
-            </section>
-          )}
         </div>
 
       </main>
 
       {!stacked && cell && (
-        <InsightSheet
-          peek={
-            <>
-              <span style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: 8, minWidth: 0 }}>
-                <span style={{ fontFamily: "var(--serif)", fontSize: 21, fontWeight: 500, overflowWrap: "anywhere", minWidth: 0 }}>
-                  {cell.periodName}
-                </span>
-                <span style={{ fontSize: 12, color: "var(--ink-soft)", whiteSpace: "nowrap", flexShrink: 0 }}>
-                  {cell.mien ? `${MIEN_LABEL[cell.mien]} · ` : ""}{cell.stem} {cell.branch}
-                </span>
-              </span>
-              <span style={{ display: "block", fontSize: 13, color: "var(--ink-soft)", overflowWrap: "anywhere" }}>
-                {peekStars.map((s, i) => (
-                  <span key={s.name}>
-                    {i > 0 && " · "}
-                    <strong style={{ color: starColor(s.name) }}>{s.name}</strong>
-                    {s.brightness ? ` ${s.brightness}` : ""}
-                  </span>
-                ))}
-                {peekStars.length === 0 && "Cung không có chính tinh"}
-              </span>
-              <span style={{ display: "block", fontSize: 12, color: "var(--accent)", fontWeight: 500, marginTop: 2 }}>
-                Kéo lên để xem chi tiết cung
-              </span>
-            </>
-          }
-        >
-          {insight}
-        </InsightSheet>
+        <PalaceBar
+          name={cell.periodName}
+          meta={`${cell.mien ? `${MIEN_LABEL[cell.mien]} · ` : ""}${cell.stem} ${cell.branch}`}
+          stars={peekStars.map((s) => ({ name: s.name, brightness: s.brightness ?? null }))}
+          onOpen={() => goPalace(cell.branch)}
+        />
       )}
     </div>
   );

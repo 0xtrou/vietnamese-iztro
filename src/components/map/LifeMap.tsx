@@ -56,13 +56,15 @@ export interface LifeMapProps {
   phiHoa: PhiHoaLanding[];
   selected: string;
   onSelect: (branch: string) => void;
+  /** Mở trang luận giải cung từ ô đang chọn. */
+  onOpen?: (branch: string) => void;
   onOverview: () => void;
   compact: boolean;
   /** Các chi có bản luận giải đã lưu (ghim "Đã luận"). */
   pinned?: Set<string>;
 }
 
-export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, selected, onSelect, onOverview, compact, pinned }: LifeMapProps) {
+export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, selected, onSelect, onOpen, onOverview, compact, pinned }: LifeMapProps) {
   const chartId = /^\/chart\/([^/]+)/.exec(usePathname() ?? "")?.[1] ?? null;
   const cachState = useCachCuc(astrolabe, period);
   const cachByBranch = useMemo(() => {
@@ -185,6 +187,7 @@ export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, s
               dimmed={!relatedSet.has(c.branch)}
               tags={tagsFor(c)}
               onSelect={onSelect}
+              onOpen={onOpen}
               pin={pinned?.has(c.branch)}
               cach={cachByBranch.get(c.branch)}
               combo={comboByBranch.get(c.branch)}

@@ -78,6 +78,8 @@ export interface MapCellProps {
   dimmed: boolean;
   tags: CellTag[];
   onSelect: (branch: string) => void;
+  /** Mở trang luận giải cung (nút "Xem luận giải cung" trong ô đang chọn; bấm lại ô đang chọn cũng mở). */
+  onOpen?: (branch: string) => void;
   /** Ghim "Đã luận" khi cung này có bản luận giải đã lưu. */
   pin?: boolean;
   /** Cách cục kinh điển khớp tại cung (đã tải lười; rỗng khi đang tải / không có). */
@@ -88,7 +90,7 @@ export interface MapCellProps {
   setRef: (branch: string, el: HTMLDivElement | null) => void;
 }
 
-export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, pin, cach, combo, comboHref, setRef }: MapCellProps) {
+export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, onOpen, pin, cach, combo, comboHref, setRef }: MapCellProps) {
   const compact = mode === "compact";
   const cachLines = cach ?? [];
   const cachAria = cachLines.length > 0 ? ` Cách cục: ${cachLines.map((l) => (l.type ? `${l.name} (${CACH_TYPE_LABEL[l.type]})` : l.name)).join("; ")}.` : "";
@@ -102,12 +104,13 @@ export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, pin, cac
       role="button"
       tabIndex={0}
       aria-pressed={selected}
-      aria-label={`Cung ${cell.periodName}, ${cell.stem} ${cell.branch}${cell.isBody ? (cell.natalName === "Mệnh" ? ". Cung Thân, Thân cư Mệnh" : ". Cung Thân") : ""}.${cachAria} Bấm để xem chi tiết cung.`}
-      onClick={() => onSelect(cell.branch)}
+      aria-label={`Cung ${cell.periodName}, ${cell.stem} ${cell.branch}${cell.isBody ? (cell.natalName === "Mệnh" ? ". Cung Thân, Thân cư Mệnh" : ". Cung Thân") : ""}.${cachAria} ${selected && onOpen ? "Bấm để xem luận giải cung." : "Bấm để chọn cung."}`}
+      onClick={() => (selected && onOpen ? onOpen(cell.branch) : onSelect(cell.branch))}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          onSelect(cell.branch);
+          if (selected && onOpen) onOpen(cell.branch);
+          else onSelect(cell.branch);
         }
       }}
       style={{
@@ -178,6 +181,24 @@ export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, pin, cac
       )}
 
       {compact ? <CompactBody cell={cell} cach={cachLines} combo={combo} comboHref={comboHref} /> : <FullBody cell={cell} cach={cachLines} combo={combo} comboHref={comboHref} />}
+
+      {selected && onOpen && !compact && (
+        <button
+          type="button"
+          data-cta
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpen(cell.branch);
+          }}
+          style={{
+            marginTop: 4, alignSelf: "stretch", minHeight: 38, padding: "0 12px", borderRadius: 8, border: "none",
+            background: "var(--accent)", color: "#FFF8EE", fontFamily: "var(--sans)", fontSize: 13, fontWeight: 600,
+            cursor: "pointer", whiteSpace: "nowrap",
+          }}
+        >
+          Xem luận giải cung →
+        </button>
+      )}
     </div>
   );
 }

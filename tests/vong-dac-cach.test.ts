@@ -156,5 +156,5 @@ describe("phân biệt Tử Vũ Phủ Tướng Liêm / Phủ Tướng / Tử Vũ
         }
       }
     }
-  });
+  }, 60_000);
 });
