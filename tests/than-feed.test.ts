@@ -317,12 +317,14 @@ describe("chart-export + MCP", () => {
       expect(cs.dacCach.length + cs.phanViKyCach.length + cs.phaCach.length + cs.dacCachBiPha.length + cs.cach.length).toBe(p.specialPatterns.length + p.cachCuc.length);
     }
     expect(r.markdown).toContain("## Cách cục toàn lá số");
-    expect(r.markdown).toMatch(/- Tổng \(đúng số trên các badge ×N của lá số\): Đắc cách \d+ · Phản vi kỳ cách \d+ · Phá cách \d+ · Đắc cách bị phá \d+ · Cách \d+/);
+    expect(r.markdown).toMatch(/- Tổng \(đúng số trên các badge ×N của lá số\): Đắc cách \d+ · Phản vi kỳ cách \d+ · Phá cách \d+ · Đắc cách hạn chế \d+ · Cách \d+/);
     expect(r.markdown).toContain("[Phản vi kỳ cách · kinh điển]");
-    expect(r.markdown).toContain("- Tổng hợp cách cục:");
+    expect(r.markdown).toContain("- Tổng hợp cách cục (tóm tắt");
+    expect(r.markdown.indexOf("### Tóm tắt")).toBeLessThan(r.markdown.indexOf("### Danh sách theo cung"));
     const pal = (await exportPalace(C, "Dậu", { periodKind: "natal", refYear: 2026 }))!;
     expect(pal.markdown).toContain("[Phản vi kỳ cách");
-    expect(pal.markdown).toContain("- Tổng hợp cách cục:");
+    // phần tóm tắt đứng trước danh sách cách của cung
+    expect(pal.markdown.indexOf("- Tổng hợp cách cục (tóm tắt")).toBeLessThan(pal.markdown.indexOf("- Cách cục đặc biệt:"));
   });
 
   it("get_palace của cung chứa Thân có khối Thân", async () => {

@@ -137,7 +137,7 @@ export const CACH_TYPE_LABEL: Record<CachTypeKey, string> = {
   ky_cach: "Đắc cách",
   phan_vi_ky_cach: "Phản vi kỳ cách",
   pha_cach: "Phá cách",
-  dac_cach_bi_pha: "Đắc cách bị phá",
+  dac_cach_bi_pha: "Đắc cách hạn chế",
   cach: "Cách",
 };
 export const CACH_TIER_LABEL: Record<"kinh_dien" | "phu", string> = { kinh_dien: "kinh điển", phu: "phối hợp phụ" };
@@ -192,7 +192,7 @@ function cachTag(type: CachTypeKey | undefined, tier: "kinh_dien" | "phu" | unde
 }
 
 function summaryLine(s: { dacCach: number; phanViKyCach: number; phaCach: number; dacCachBiPha: number; cach: number }): string {
-  return `Đắc cách ${s.dacCach} · Phản vi kỳ cách ${s.phanViKyCach} · Phá cách ${s.phaCach} · Đắc cách bị phá ${s.dacCachBiPha} · Cách ${s.cach}`;
+  return `Đắc cách ${s.dacCach} · Phản vi kỳ cách ${s.phanViKyCach} · Phá cách ${s.phaCach} · Đắc cách hạn chế ${s.dacCachBiPha} · Cách ${s.cach}`;
 }
 
 export interface ChartExportJson {
@@ -649,8 +649,8 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
   if (p.clusters.length) L.push(`- Cụm sao: ${p.clusters.map((c) => `${c.name} [${c.stars.join(" + ")}]`).join("; ")}`);
   if (p.axis) L.push(`- Trục đối: ${p.axis.name} (${p.axis.selfPalace} ⇄ ${p.axis.oppositePalace})`);
   if (p.triangle) L.push(`- Vòng tam hợp: ${p.triangle.name} (${p.triangle.palaces.join(" – ")})`);
+  if (p.specialPatterns.length || p.cachCuc.length) L.push(`- Tổng hợp cách cục (tóm tắt, mỗi cách một trạng thái cuối): ${summaryLine({ dacCach: p.cachSummary.dacCach.length, phanViKyCach: p.cachSummary.phanViKyCach.length, phaCach: p.cachSummary.phaCach.length, dacCachBiPha: p.cachSummary.dacCachBiPha.length, cach: p.cachSummary.cach.length })}`);
   if (p.specialPatterns.length) L.push(`- Cách cục đặc biệt: ${p.specialPatterns.map((s) => `${s.name} ${cachTag(s.cachType, s.tier)}${s.merged?.length ? ` (gồm cả: ${s.merged.join("; ")})` : ""} — vì sao thành cách: ${(s.evidenceLines ?? [s.evidence]).join("; ")}${s.lyDoLoai ? `. Lý do xếp loại: ${s.lyDoLoai}` : ""}`).join(" | ")}`);
-  if (p.specialPatterns.length || p.cachCuc.length) L.push(`- Tổng hợp cách cục: ${summaryLine({ dacCach: p.cachSummary.dacCach.length, phanViKyCach: p.cachSummary.phanViKyCach.length, phaCach: p.cachSummary.phaCach.length, dacCachBiPha: p.cachSummary.dacCachBiPha.length, cach: p.cachSummary.cach.length })}`);
   if (p.cachCuc.length) L.push(`- Cách cục khớp: ${p.cachCuc.map((c) => `${c.label || c.name} ${cachTag(c.cachType, c.tier)}${c.merged?.length ? ` (gồm cả: ${c.merged.join("; ")})` : ""}${c.evidence.length ? ` — vì sao thành cách: ${c.evidence.join("; ")}` : ""}${c.lyDoLoai ? `. Lý do xếp loại: ${c.lyDoLoai}` : ""}${c.outcomeSummary ? `. ${c.outcomeSummary}` : ""}`).join(" | ")}`);
   L.push("");
 
@@ -776,15 +776,15 @@ function renderChartMarkdown(j: ChartExportJson, level: ExportLevel): string {
 
   const cs = j.cachCucSummary;
   L.push("## Cách cục toàn lá số", "");
-  L.push("Loại (mỗi cách chỉ ghi một lần, theo trạng thái cuối): Đắc cách (kỳ cách) · Phản vi kỳ cách (xấu hóa tốt) · Phá cách (cách bị phá) · Đắc cách bị phá (đắc cách gặp Tuần/Triệt án ngữ) · Cách (chiều thuận nghịch tùy sao hội). Tier: kinh điển (cổ thư nêu, hiện trên lá số) · phối hợp phụ (chỉ ở trang cung).", "");
-  L.push(`- Tổng (đúng số trên các badge ×N của lá số): ${summaryLine(cs.totals)}`);
+  L.push("Loại (mỗi cách chỉ ghi một lần, theo trạng thái cuối): Đắc cách (kỳ cách) · Phản vi kỳ cách (xấu hóa tốt) · Phá cách (cách bị phá) · Đắc cách hạn chế (đắc cách gặp Tuần/Triệt án ngữ: nền đẹp vẫn còn, phần tốt ra chậm hoặc kín hơn) · Cách (chiều thuận nghịch tùy sao hội). Tier: kinh điển (cổ thư nêu, hiện trên lá số) · phối hợp phụ (chỉ ở trang cung).", "");
+  L.push("### Tóm tắt", "", `- Tổng (đúng số trên các badge ×N của lá số): ${summaryLine(cs.totals)}`, "", "### Danh sách theo cung", "");
   for (const b of cs.byPalace) {
     const groups = (
       [
         ["Đắc cách", b.dacCach],
         ["Phản vi kỳ cách", b.phanViKyCach],
         ["Phá cách", b.phaCach],
-        ["Đắc cách bị phá", b.dacCachBiPha],
+        ["Đắc cách hạn chế", b.dacCachBiPha],
         ["Cách", b.cach],
       ] as const
     ).filter(([, names]) => names.length);

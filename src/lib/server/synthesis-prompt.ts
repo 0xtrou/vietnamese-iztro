@@ -83,7 +83,7 @@ const CACH_TYPE_LABELS: Record<string, string> = {
   ky_cach: "kỳ cách",
   phan_vi_ky_cach: "phản vi kỳ cách",
   pha_cach: "phá cách",
-  dac_cach_bi_pha: "đắc cách bị phá",
+  dac_cach_bi_pha: "đắc cách hạn chế",
   cach: "cách mô tả",
 };
 
@@ -139,7 +139,7 @@ function buildCachCucBlock(
   return lines.join("\n");
 }
 
-/** Mẫu detector tại cung `branch` sau cùng hậu xử lý với UI: đắc cách gặp Tuần/Triệt → đắc cách bị phá, rồi gộp trùng / cách gốc vào biến thể. */
+/** Mẫu detector tại cung `branch` sau cùng hậu xử lý với UI: đắc cách gặp Tuần/Triệt → đắc cách hạn chế, rồi gộp trùng / cách gốc vào biến thể. */
 function specialsAt(astrolabe: Astrolabe, branch: string, matches: CachCucMatch[]) {
   const here = matches.filter((m) => !(m as Partial<CachCucHit>).branch || (m as Partial<CachCucHit>).branch === branch) as unknown as CachCucHit[];
   const t = applyDacCachBiPha(astrolabe, branch, here.map((m) => ({ ...m, evidence: m.evidence ?? [] })), detectSpecialPatterns(astrolabe, branch));
@@ -150,7 +150,7 @@ type ComboCounts = { dac: number; phanvi: number; pha: number; dacpha: number; c
 
 /**
  * Đếm số cách theo 5 loại cho prompt, cùng cách đếm với badge trên giao diện (src/components/cach-cuc/combo.ts):
- * mọi tier, mỗi cách một trạng thái cuối (Đắc cách / Phản vi kỳ cách / Phá cách / Đắc cách bị phá / Cách).
+ * mọi tier, mỗi cách một trạng thái cuối (Đắc cách / Phản vi kỳ cách / Phá cách / Đắc cách hạn chế / Cách).
  */
 function comboCounts(astrolabe: Astrolabe, branches: string[], matches: CachCucMatch[]): ComboCounts {
   const c: ComboCounts = { dac: 0, phanvi: 0, pha: 0, dacpha: 0, cach: 0 };
@@ -171,15 +171,19 @@ function comboCounts(astrolabe: Astrolabe, branches: string[], matches: CachCucM
 }
 
 /**
- * Dòng tổng số cách ở khối cách cục: "Tại cung này: Đắc cách ×N · Phản vi kỳ cách ×M · Phá cách ×P · Đắc cách bị phá ×Q · Cách ×R".
+ * Dòng tổng số cách ở khối cách cục: "Tại cung này: Đắc cách ×N · Phản vi kỳ cách ×M · Phá cách ×P · Đắc cách hạn chế ×Q · Cách ×R".
  * `label` là cụm mở đầu ("Tại cung này", "Tại các cung của khía cạnh", "Toàn lá số").
  */
 function buildComboLine(astrolabe: Astrolabe, branches: string[], matches: CachCucMatch[], label: string): string[] {
   const { dac, phanvi, pha, dacpha, cach } = comboCounts(astrolabe, branches, matches);
-  const out = [`${label}: Đắc cách ×${dac} · Phản vi kỳ cách ×${phanvi} · Phá cách ×${pha} · Đắc cách bị phá ×${dacpha} · Cách ×${cach}`];
+  const out = [
+    "═══ TÓM TẮT CÁCH CỤC (phần 1: số cách theo loại; danh sách từng cách nằm ở các khối bên dưới) ═══",
+    `${label}: Đắc cách ×${dac} · Phản vi kỳ cách ×${phanvi} · Phá cách ×${pha} · Đắc cách hạn chế ×${dacpha} · Cách ×${cach}`,
+    "Mỗi cách chỉ có MỘT trạng thái cuối, không đọc trùng: Cách (cách gốc) · Đắc cách · Phản vi kỳ cách (cách gốc đảo chiều thành tốt) · Phá cách (cách gốc bị phá) · Đắc cách hạn chế (đắc cách gặp Tuần/Triệt án ngữ: nền đẹp vẫn còn, ánh sáng bị che bớt nên phần tốt ra chậm hoặc kín hơn; đọc theo chiều tích cực, KHÔNG gọi là phá cách, không nói 'bị phá').",
+  ];
   out.push(
     dac >= 2 || phanvi >= 2
-      ? "Có nhóm Đắc cách hoặc Phản vi kỳ cách từ ×2 trở lên (combo): nói ngắn rằng nhiều cách cùng chiều chồng lên nhau, nêu 1 đến 2 cách làm căn cứ rồi chuyển sang ý đời sống; không đọc lại cả danh sách. Con số đã đếm sẵn (mỗi cách một lần theo trạng thái cuối), dùng nguyên, không tự đếm lại; 'Đắc cách' là loại kỳ cách trong danh sách; 'Đắc cách bị phá' là đắc cách gặp Tuần/Triệt án ngữ, đọc như nền đẹp mà phần tốt ra không trọn."
+      ? "Có nhóm Đắc cách hoặc Phản vi kỳ cách từ ×2 trở lên (combo): nói ngắn rằng nhiều cách cùng chiều chồng lên nhau, nêu 1 đến 2 cách làm căn cứ rồi chuyển sang ý đời sống; không đọc lại cả danh sách. Con số đã đếm sẵn (mỗi cách một lần theo trạng thái cuối), dùng nguyên, không tự đếm lại; 'Đắc cách' là loại kỳ cách trong danh sách."
       : "Không có nhóm Đắc cách / Phản vi kỳ cách từ ×2: không cần nêu con số, chỉ nhắc cách theo tên khi cần.",
   );
   out.push("");
@@ -588,8 +592,8 @@ export function buildPalaceSynthesisUserPrompt(
 
   // Cách cục matched từ kho dữ liệu — chèn TRƯỚC citation rules để
   // LLM thấy sớm và refer theo tên trong luận giải.
-  lines.push(buildCachCucBlock(cachCucMatches, `tại cung ${pack.palaceName}`));
   lines.push(...buildComboLine(astrolabe, [pack.branch], cachCucMatches, "Tại cung này"));
+  lines.push(buildCachCucBlock(cachCucMatches, `tại cung ${pack.palaceName}`));
   lines.push(...buildTamKhongBlock(astrolabe, [pack.branch]));
   lines.push(...buildSpecialPatternBlock(astrolabe, [pack.branch], cachCucMatches));
 
@@ -816,15 +820,14 @@ export function buildOverviewSynthesisUserPrompt(
     }
   });
 
-  // Cách cục matched từ kho dữ liệu — multi-cung trong khía cạnh.
+  // Phần 1: tóm tắt số cách theo loại; phần 2: cách cục matched từ kho dữ liệu — multi-cung trong khía cạnh.
+  lines.push(...buildComboLine(astrolabe, pack.palaces.map((p) => p.branch), cachCucMatches, "Tại các cung của khía cạnh"));
   lines.push(
     buildCachCucBlock(
       cachCucMatches,
       `qua ${pack.palaces.length} cung của khía cạnh ${DOMAIN_LABELS[pack.domain]}`,
     ),
   );
-
-  lines.push(...buildComboLine(astrolabe, pack.palaces.map((p) => p.branch), cachCucMatches, "Tại các cung của khía cạnh"));
   lines.push(...buildTamKhongBlock(astrolabe, pack.palaces.map((p) => p.branch)));
   lines.push(...buildSpecialPatternBlock(astrolabe, pack.palaces.map((p) => p.branch), cachCucMatches));
 

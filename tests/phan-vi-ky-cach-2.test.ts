@@ -270,7 +270,7 @@ describe("payload LLM: dòng tổng combo ở khối cách cục", () => {
     const ast = astroOf([1953, 8, 3, 1, "male"]);
     const center = buildChartCenterInfo(ast as never)!;
     const period = { kind: "natal", label: "Bản Mệnh", palaceNamesByBranchIndex: ast.palaces.map((p) => p.name) } as never;
-    const RE = /Toàn lá số: Đắc cách ×(\d+) · Phản vi kỳ cách ×(\d+) · Phá cách ×(\d+) · Đắc cách bị phá ×(\d+) · Cách ×(\d+)/;
+    const RE = /Toàn lá số: Đắc cách ×(\d+) · Phản vi kỳ cách ×(\d+) · Phá cách ×(\d+) · Đắc cách hạn chế ×(\d+) · Cách ×(\d+)/;
     const base = buildChartFrameSynthesisUserPrompt(center, ast as never, period, null, []);
     const m0 = RE.exec(base)!;
     expect(m0).toBeTruthy();

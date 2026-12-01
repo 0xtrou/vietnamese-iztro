@@ -146,13 +146,13 @@ describe("quét nhiều lá số: không còn cặp trùng trong bảng", () => 
   });
 });
 
-describe("đắc cách bị phá (đắc cách gặp Tuần/Triệt án ngữ → một thẻ)", () => {
+describe("đắc cách hạn chế (đắc cách gặp Tuần/Triệt án ngữ → một thẻ)", () => {
   // 1960-07-15 giờ Mão (timeIndex 3) nam: Điền Trạch tại Mùi có Thiên Phủ + Triệt, Nhật Nguyệt giáp Tài (Phủ cư Mùi)
   const { astrolabe, period } = chartOf({ name: "x", gender: "male", calendar: "solar", date: "1960-7-15", timeIndex: 3 });
   const res = computeChartCachCuc(astrolabe, period, staticRows);
   const mui = at(res, "Mùi");
 
-  it("Điền Trạch Mùi: Nhật Nguyệt giáp Tài gặp Triệt → một thẻ Đắc cách bị phá, không còn thẻ đắc cách riêng", () => {
+  it("Điền Trạch Mùi: Nhật Nguyệt giáp Tài gặp Triệt → một thẻ Đắc cách hạn chế, không còn thẻ đắc cách riêng", () => {
     expect(mui.palaceName).toBe("Điền Trạch");
     const cards = mui.cachCuc.filter((c) => c.label.includes("Nhật Nguyệt giáp Tài (Phủ cư Mùi)"));
     expect(cards).toHaveLength(1);
@@ -160,7 +160,7 @@ describe("đắc cách bị phá (đắc cách gặp Tuần/Triệt án ngữ �
     expect(c.label).toBe("Nhật Nguyệt giáp Tài (Phủ cư Mùi)");
     expect(c.cachType).toBe("dac_cach_bi_pha");
     expect(c.evidence.join(" ")).toMatch(/Triệt án ngữ cung này \(đóng cặp [^)]*Mùi[^)]*\)/);
-    expect(c.lyDoLoai).toMatch(/đắc cách bị phá/);
+    expect(c.lyDoLoai).toMatch(/đắc cách hạn chế/);
     expect(mui.cachCuc.some((x) => x.cachType === "ky_cach")).toBe(false);
   });
 

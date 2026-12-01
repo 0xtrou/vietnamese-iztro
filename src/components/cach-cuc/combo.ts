@@ -5,7 +5,7 @@ export type ComboKind = "dac" | "phanvi" | "pha" | "dacpha" | "cach";
 /** Thứ tự hiện badge. */
 export const COMBO_KINDS: readonly ComboKind[] = ["dac", "phanvi", "pha", "dacpha", "cach"];
 
-export const COMBO_LABEL: Record<ComboKind, string> = { dac: "Đắc cách", phanvi: "Phản vi kỳ cách", pha: "Phá cách", dacpha: "Đắc cách bị phá", cach: "Cách" };
+export const COMBO_LABEL: Record<ComboKind, string> = { dac: "Đắc cách", phanvi: "Phản vi kỳ cách", pha: "Phá cách", dacpha: "Đắc cách hạn chế", cach: "Cách" };
 
 /** Màu chủ đạo từng loại (khớp CachTypeChip). */
 export const COMBO_TONE: Record<ComboKind, string> = { dac: "var(--accent)", phanvi: "var(--teal)", pha: "var(--ink-soft)", dacpha: "var(--gold)", cach: "var(--ink-faint)" };
@@ -36,7 +36,7 @@ const clip = (s: string): string => (s.length > 220 ? `${s.slice(0, 217).trimEnd
 
 /**
  * Đếm MỌI cách tại cung (cả kinh điển lẫn phối hợp phụ, gồm mẫu đặc biệt) theo 4 loại
- * Đắc cách / Phản vi kỳ cách / Phá cách / Đắc cách bị phá / Cách — mỗi cách một trạng thái cuối, số trên lá số khớp đúng số ở trang cung.
+ * Đắc cách / Phản vi kỳ cách / Phá cách / Đắc cách hạn chế / Cách — mỗi cách một trạng thái cuối, số trên lá số khớp đúng số ở trang cung.
  */
 export function comboOf(row: PalaceCachCuc | undefined): PalaceCombo {
   const out = emptyCombo();

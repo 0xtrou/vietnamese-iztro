@@ -216,8 +216,8 @@ export function resolveDuplicates(items: DedupItem[]): DedupResult {
   }
 
   // 4. Cách gốc → biến thể (chủ dự án chốt 2026-12-01: mỗi cách chỉ hiện một lần theo trạng thái cuối).
-  //    Cách mô tả (cach) gộp vào cách đã có chiều (đắc / phản vi / phá / đắc cách bị phá) khi bộ sao bắt buộc của cách gốc
-  //    nằm trọn trong bộ sao bắt buộc của biến thể, cùng phạm vi. Phá cách cùng bộ sao gộp vào "đắc cách bị phá" (một thẻ).
+  //    Cách mô tả (cach) gộp vào cách đã có chiều (đắc / phản vi / phá / đắc cách hạn chế) khi bộ sao bắt buộc của cách gốc
+  //    nằm trọn trong bộ sao bắt buộc của biến thể, cùng phạm vi. Phá cách cùng bộ sao gộp vào "đắc cách hạn chế" (một thẻ).
   const withStars = items.filter((it) => it.must && it.must.length > 0);
   const absorbs = (a: DedupItem, b: DedupItem) =>
     (b.cachType === "cach" && a.cachType !== "cach") || (b.cachType === "pha_cach" && a.cachType === "dac_cach_bi_pha");
