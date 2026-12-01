@@ -81,6 +81,7 @@ export const SUPERSEDES: Supersede[] = [
   { keep: r("dao_khong_sat_tuan"), drop: [r("dao_khong_sat_hoi_menh"), r("dao_hoa_kiep_sat_giap_menh")], why: "Đào Không Sát có Tuần là dạng cụ thể của Đào Không Sát hội Mệnh" },
   { keep: r("dao_khong_sat_hoi_menh"), drop: [r("dao_hoa_kiep_sat_giap_menh")], why: "Đào Hoa Kiếp Sát là Đào Không Sát thiếu Thiên Không" },
   // Mệnh vô chính diệu có Tuần/Triệt án ngữ ⊃ Tuần/Triệt án ngữ Mệnh ⊃ Đức tinh Tuần Triệt, "Triệt ở cung Mệnh" (detector).
+  { keep: r("tue_ho_phu_hoi_menh"), drop: [r("tue_ho_phu_triet")], why: "Tuế Hổ Phù gặp Triệt: thẻ đắc vòng Thái Tuế tự mang phần Tuần/Triệt (đắc cách hạn chế khi án ngữ Mệnh)" },
   // Đắc Tam Không (phản vi kỳ cách) ⊃ vô chính diệu có Tuần/Triệt án ngữ (phản vi kỳ cách): một thẻ (chốt 2026-12-01).
   { keep: (it) => it.kind === "rule" && TAM_KHONG_RULES.has(it.id), drop: VCD_TUAN_TRIET, why: "đắc Tam Không là dạng đủ ba sao Không của vô chính diệu có Tuần/Triệt án ngữ" },
   { keep: (it) => it.kind === "special" && /^tam-khong-(dac|cung-dac|tan-bien)$/.test(it.id), drop: VCD_TUAN_TRIET, why: "đắc Tam Không là dạng đủ ba sao Không của vô chính diệu có Tuần/Triệt án ngữ" },
