@@ -120,8 +120,8 @@ export function formatPalaceTrangSinh(ts: PalaceTrangSinhPack): string[] {
   const b = ts.triadReading.byGroup;
   if (b) {
     L.push(`### ${b.title} (bộ này ở nhóm cung ${ts.groupLabel})`, `Bản chất: ${b.essence}`, `Mô tả: ${b.description}`);
-    if (b.lightSide) L.push(`Mặt sáng: ${b.lightSide}`);
-    if (b.shadowSide) L.push(`Mặt khuất: ${b.shadowSide}`);
+    if (b.lightSide) L.push(`Thuận: ${b.lightSide}`);
+    if (b.shadowSide) L.push(`Nghịch: ${b.shadowSide}`);
   }
   L.push("");
   return L;

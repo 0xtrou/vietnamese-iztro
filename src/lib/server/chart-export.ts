@@ -598,7 +598,7 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
       if (g && first(`ts:${ts.triad}|chung`)) L.push(`- Bộ ${g.title} (bản chung): ${g.essence} ${g.description}`);
       const b = ts.triadReading.byGroup;
       if (b && first(`ts:${ts.triad}|${ts.group}`)) {
-        L.push(`- ${b.title} (nhóm cung ${ts.groupLabel}): ${b.essence} ${b.description}${b.lightSide ? ` Mặt sáng: ${b.lightSide}` : ""}${b.shadowSide ? ` Mặt khuất: ${b.shadowSide}` : ""}`);
+        L.push(`- ${b.title} (nhóm cung ${ts.groupLabel}): ${b.essence} ${b.description}${b.lightSide ? ` Thuận: ${b.lightSide}` : ""}${b.shadowSide ? ` Nghịch: ${b.shadowSide}` : ""}`);
       }
       L.push("");
     }
@@ -607,8 +607,8 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
       L.push(`${h2} Cung này chứa Thân${th.thanCuMenh ? " (Thân cư Mệnh)" : ""}`, "");
       if (th.reading && first(`than:${th.palaceName}`)) {
         L.push(`- **${th.reading.title}** — ${th.reading.essence}`, `- Mô tả: ${th.reading.description}`);
-        if (th.reading.lightSide) L.push(`- Mặt sáng: ${th.reading.lightSide}`);
-        if (th.reading.shadowSide) L.push(`- Mặt khuất: ${th.reading.shadowSide}`);
+        if (th.reading.lightSide) L.push(`- Thuận: ${th.reading.lightSide}`);
+        if (th.reading.shadowSide) L.push(`- Nghịch: ${th.reading.shadowSide}`);
       } else L.push(`- Đọc thêm lớp Thân cạnh vai trò vốn có của cung (xem mục Cung Thân của lá số).`);
       L.push("");
     }
@@ -617,7 +617,7 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
       L.push(`${h2} Sao trong cung`, "");
       for (const s of starInfo) {
         const i = s.info!;
-        L.push(`- **${s.name}** (${i.archetype}): ${i.description}${i.light_side ? ` Mặt sáng: ${i.light_side}` : ""}${i.shadow_side ? ` Mặt bóng: ${i.shadow_side}` : ""}${s.brightness ? ` Độ sáng ${s.brightnessLabel ?? ""}: ${s.brightness.description}` : ""}`);
+        L.push(`- **${s.name}** (${i.archetype}): ${i.description}${i.light_side ? ` Thuận: ${i.light_side}` : ""}${i.shadow_side ? ` Nghịch: ${i.shadow_side}` : ""}${s.brightness ? ` Độ sáng ${s.brightnessLabel ?? ""}: ${s.brightness.description}` : ""}`);
       }
       L.push("");
     }
@@ -653,8 +653,8 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
       if (c.evidence.length) L.push(`Vì sao thành cách: ${c.evidence.join("; ")}`, "");
       if (c.lyDoLoai) L.push(`Lý do xếp loại: ${c.lyDoLoai}`, "");
       L.push(c.description, "");
-      if (c.lightSide) L.push(`- Mặt sáng: ${c.lightSide}`);
-      if (c.shadowSide) L.push(`- Mặt bóng: ${c.shadowSide}`);
+      if (c.lightSide) L.push(`- Thuận: ${c.lightSide}`);
+      if (c.shadowSide) L.push(`- Nghịch: ${c.shadowSide}`);
       if (c.lightSide || c.shadowSide) L.push("");
     }
     if (p.questions.length) L.push(`${h2} Câu hỏi để tự quan sát`, "", ...p.questions.map((q) => `- ${q}`), "");
@@ -712,7 +712,7 @@ function renderChartMarkdown(j: ChartExportJson, level: ExportLevel): string {
     L.push(`- Sao tại cung Thân: ${sl(th.major)}${th.minor.length ? ` · phụ tinh: ${th.minor.join(", ")}` : ""}`);
     for (const r of th.related) L.push(`- ${r.role[0].toUpperCase()}${r.role.slice(1)} ${r.palaceName} (${r.branch}): ${sl(r.major)}`);
     if (th.trangSinhStage) L.push(`- Tràng Sinh tại cung Thân: ${th.trangSinhStage}`);
-    if (th.reading) L.push(`- **${th.reading.title}** — ${th.reading.essence}`, `- Mô tả: ${th.reading.description}`, ...(th.reading.lightSide ? [`- Mặt sáng: ${th.reading.lightSide}`] : []), ...(th.reading.shadowSide ? [`- Mặt khuất: ${th.reading.shadowSide}`] : []));
+    if (th.reading) L.push(`- **${th.reading.title}** — ${th.reading.essence}`, `- Mô tả: ${th.reading.description}`, ...(th.reading.lightSide ? [`- Thuận: ${th.reading.lightSide}`] : []), ...(th.reading.shadowSide ? [`- Nghịch: ${th.reading.shadowSide}`] : []));
     L.push("");
   }
 

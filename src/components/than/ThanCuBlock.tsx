@@ -28,13 +28,13 @@ function Sides({ row }: { row: ThanCuRow }) {
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 10 }}>
       {row.light_side && (
         <div style={{ border: "1px solid var(--rule)", borderRadius: 8, padding: "10px 12px", background: "var(--paper)", minWidth: 0 }}>
-          <div style={{ ...eyebrow, fontSize: 10, marginBottom: 4 }}>Mặt sáng</div>
+          <div style={{ ...eyebrow, fontSize: 10, marginBottom: 4 }}>Thuận</div>
           <div style={{ fontSize: 14, lineHeight: 1.6, color: "var(--ink)" }}>{row.light_side}</div>
         </div>
       )}
       {row.shadow_side && (
         <div style={{ border: "1px solid var(--rule)", borderRadius: 8, padding: "10px 12px", background: "var(--paper-deep)", minWidth: 0 }}>
-          <div style={{ ...eyebrow, fontSize: 10, marginBottom: 4 }}>Mặt khuất</div>
+          <div style={{ ...eyebrow, fontSize: 10, marginBottom: 4 }}>Nghịch</div>
           <div style={{ fontSize: 14, lineHeight: 1.6, color: "var(--ink)" }}>{row.shadow_side}</div>
         </div>
       )}

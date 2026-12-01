@@ -136,8 +136,8 @@ const starsStr = (a: BodyStar[]) => (a.length ? a.map(starStr).join(", ") : "kh�
 
 function formatReading(r: ThanText): string[] {
   const L = [`### ${r.title}`, `Bản chất: ${r.essence}`, `Mô tả: ${r.description}`];
-  if (r.lightSide) L.push(`Mặt sáng: ${r.lightSide}`);
-  if (r.shadowSide) L.push(`Mặt khuất: ${r.shadowSide}`);
+  if (r.lightSide) L.push(`Thuận: ${r.lightSide}`);
+  if (r.shadowSide) L.push(`Nghịch: ${r.shadowSide}`);
   return L;
 }
 

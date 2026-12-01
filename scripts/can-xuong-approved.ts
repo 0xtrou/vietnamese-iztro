@@ -118,9 +118,9 @@ function lightSide(source: SourceMotif): string {
 function shadowSide(source: SourceMotif): string {
   const [first, second] = source.keywords;
   if (source.totalChi === 55) {
-    return "Khi lệch nhịp, danh lợi dễ biến thành dây cương. Người này có thể mải chứng minh mình có giá trị, ôm vai trò trụ cột quá lâu, rồi hao sức vì không biết đặt bớt trọng lượng xuống đâu.";
+    return "Khi nghịch, danh lợi dễ biến thành dây cương. Người này có thể mải chứng minh mình có giá trị, ôm vai trò trụ cột quá lâu, rồi hao sức vì không biết đặt bớt trọng lượng xuống đâu.";
   }
-  return `Khi lệch nhịp, chủ đề ${first} dễ biến thành áp lực tự chứng minh hoặc thói quen gánh một mình quá lâu. Phần ${second} khi bị đẩy quá mức có thể làm người này khó mềm lại, khó nhận hỗ trợ hoặc khó đổi cách đi.`;
+  return `Khi nghịch, chủ đề ${first} dễ biến thành áp lực tự chứng minh hoặc thói quen gánh một mình quá lâu. Phần ${second} khi bị đẩy quá mức có thể làm người này khó mềm lại, khó nhận hỗ trợ hoặc khó đổi cách đi.`;
 }
 
 function observationHint(source: SourceMotif): string {

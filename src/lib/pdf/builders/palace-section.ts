@@ -79,14 +79,14 @@ function buildStarsBlock(pack: PalaceKnowledgePack): PdfContent[] {
       }
       if (s.info?.light_side) {
         out.push({
-          text: [{ text: "Mặt sáng: ", bold: true, color: PALETTE.phiLoc }, s.info.light_side],
+          text: [{ text: "Thuận: ", bold: true, color: PALETTE.phiLoc }, s.info.light_side],
           style: "small",
           margin: [0, 0, 0, 2],
         });
       }
       if (s.info?.shadow_side) {
         out.push({
-          text: [{ text: "Mặt khuất: ", bold: true, color: PALETTE.phiKy }, s.info.shadow_side],
+          text: [{ text: "Nghịch: ", bold: true, color: PALETTE.phiKy }, s.info.shadow_side],
           style: "small",
           margin: [0, 0, 0, 2],
         });

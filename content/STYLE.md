@@ -23,7 +23,7 @@ Lá số là **tấm gương phản chiếu**, không phải lịch dự đoán.
 - KHÔNG nói "bạn" trong nội dung tĩnh — dùng **"người mang sao này"**, **"người có cung này"**, hoặc chủ ngữ là cung/sao.
 - KHÔNG so sánh phái ("phái Bắc đọc khác", "iztro tính khác"). Đọc thẳng theo phái Việt (Thái Thứ Lang).
 - KHÔNG kết bằng câu hỏi. Câu cuối là một quan sát trần thuật.
-- Mọi mô tả có **cả mặt sáng lẫn mặt tối**, viết như xu hướng tùy môi trường, không phải cảnh báo.
+- Mọi mô tả có **cả lúc thuận lẫn lúc nghịch**, viết như xu hướng tùy môi trường, không phải cảnh báo.
 
 ## 2. Ngôn ngữ — đọc như người Việt viết, không như bản dịch
 
@@ -51,7 +51,7 @@ Tuần, Triệt, Đại Hạn, Lưu Niên, Tiểu Hạn). Phần còn lại là 
 
 - Câu ngắn, chủ–vị rõ. Động từ cụ thể, ví dụ đời thường cụ thể (công việc, tiền bạc, gia đình, bạn bè, sức khoẻ thói quen).
 - Mở bằng **ý riêng của dòng đó**, không mở bằng công thức.
-- Mặt sáng / mặt tối là hai xu hướng của cùng một năng lượng, không phải "thưởng / phạt".
+- Thuận / Nghịch (Thuận = gặp thế thuận, được môi trường hợp nên phát huy; Nghịch = gặp thế nghịch, lệch hoặc bị kìm) là hai xu hướng của cùng một năng lượng, không phải "thưởng / phạt".
 - Ưu tiên nói thẳng thay vì ẩn dụ. Ẩn dụ tối đa 1 lần/dòng và phải rõ nghĩa.
 - Không bold/italic trong các trường ngắn (archetype, description của sao, …). Bold chỉ dùng cho nhãn đoạn trong trường `meaning` của phi hoá (xem §4.2).
 - Không emoji, không gạch đầu dòng trong văn xuôi.
@@ -93,9 +93,9 @@ key dùng 5 cấp Miếu/Vượng/Đắc/Bình/Hãm). Kiểm tra `ngu_hanh`, `ca
 ```
 **<Nguồn> xuất Hóa <X> nhập <Đích>** — <1–2 câu: vùng đời sống nguồn hướng kiểu năng lượng X về vùng đích như thế nào, cụ thể cho cặp cung này>
 
-**Khi thuận:** <2–3 câu mặt sáng, ví dụ đời thường>
+**Thuận:** <2–3 câu khi gặp thế thuận, ví dụ đời thường>
 
-**Khi lệch:** <2–3 câu mặt tối, kết bằng câu trần thuật>
+**Nghịch:** <2–3 câu khi gặp thế nghịch, kết bằng câu trần thuật>
 ```
 - Receive dùng tiêu đề `**<Đích> nhận Hóa <X> từ <Nguồn>**`. Tự hóa: `**<Cung> tự hóa <X>**`.
 - Nghĩa Tứ Hóa: Lộc = dòng chảy, cho–nhận dễ dàng (không phải "phú quý"); Quyền = chủ động, muốn nắm và định hình (không phải "quyền lực");

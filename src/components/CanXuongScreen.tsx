@@ -160,9 +160,9 @@ export function CanXuongScreen({ chartId, input, isOwner = false, result, interp
                 gap: 12,
               }}
             >
-              <div className="label-eyebrow">Khi thuận và khi lệch nhịp</div>
-              <SideNote title="Khi vận hành thuận nhịp" text={interpretation.light_side} />
-              <SideNote title="Khi mất cân bằng" text={interpretation.shadow_side} />
+              <div className="label-eyebrow">Thuận và nghịch</div>
+              <SideNote title="Thuận" text={interpretation.light_side} />
+              <SideNote title="Nghịch" text={interpretation.shadow_side} />
               <div
                 style={{
                   padding: "12px 14px",

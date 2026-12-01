@@ -139,13 +139,13 @@ Use this row as the tone anchor for seed generation and human review.
     "Các bản Cân xương phổ biến đọc 5 lượng 5 chỉ qua hình tượng “thúc ngựa tranh danh lợi”: phần đầu nhiều bôn ba, công sức chưa dễ tụ; phần sau dùng hình ảnh phước lộc như dòng nước có nguồn. Đây là mô-típ cổ truyền, không phải lời phán hậu vận.",
 
   observation_text:
-    "Trong phép Cân xương dân gian, 5 lượng 5 chỉ gợi hình tượng người sớm có chí tiến thủ, từng bôn ba giữa đường danh lợi nhưng chưa dễ thấy thành quả ngay. Lời cổ nói đến cảnh thúc ngựa vung roi, hao tâm vì muốn dựng một chỗ đứng rõ ràng; đặt vào đời sống hiện đại, đây là hình ảnh của nội lực cần thời gian để tụ, không phải lời hứa về địa vị hay tài lộc. Điểm sáng của cân lượng này là khả năng học nhanh từ va chạm, càng đi lâu càng biết gom người, gom việc, gom nguồn lực thành thế đứng. Mặt khuất là dễ chạy theo hư danh, để sự công nhận kéo mình đi nhanh hơn nhịp chín của chính mình. Thành quả ở đây nên được hiểu như sức tích lũy có nguồn, không phải món quà rơi xuống từ trời.",
+    "Trong phép Cân xương dân gian, 5 lượng 5 chỉ gợi hình tượng người sớm có chí tiến thủ, từng bôn ba giữa đường danh lợi nhưng chưa dễ thấy thành quả ngay. Lời cổ nói đến cảnh thúc ngựa vung roi, hao tâm vì muốn dựng một chỗ đứng rõ ràng; đặt vào đời sống hiện đại, đây là hình ảnh của nội lực cần thời gian để tụ, không phải lời hứa về địa vị hay tài lộc. Điểm sáng của cân lượng này là khả năng học nhanh từ va chạm, càng đi lâu càng biết gom người, gom việc, gom nguồn lực thành thế đứng. Khi nghịch, dễ chạy theo hư danh, để sự công nhận kéo mình đi nhanh hơn nhịp chín của chính mình. Thành quả ở đây nên được hiểu như sức tích lũy có nguồn, không phải món quà rơi xuống từ trời.",
 
   light_side:
     "Khi đi đúng nhịp, người này có thể tạo nền vững nhờ kiên trì, học hỏi và giữ chữ tín trong việc dài hơi. Lực không đến từ một lần phát sáng, mà từ khả năng bền bỉ gom từng phần rời thành một thế đứng có thật.",
 
   shadow_side:
-    "Khi lệch nhịp, danh lợi dễ biến thành dây cương. Người này có thể mải chứng minh mình có giá trị, ôm vai trò trụ cột quá lâu, rồi hao sức vì không biết đặt bớt trọng lượng xuống đâu.",
+    "Khi nghịch, danh lợi dễ biến thành dây cương. Người này có thể mải chứng minh mình có giá trị, ôm vai trò trụ cột quá lâu, rồi hao sức vì không biết đặt bớt trọng lượng xuống đâu.",
 
   observation_hint:
     "Điểm đáng quan sát là ranh giới giữa chí tiến thủ và thói quen tự ép mình chạy theo sự công nhận.",

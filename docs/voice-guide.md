@@ -395,7 +395,7 @@ Each layer has a distinct register. The same chart fact reads differently in eac
 
 - **Anchor in the Tử Vi term FIRST**, then translate to a behavioral observation in modern Vietnamese. The Tử Vi anchor must be recognizable — this is not "psychology that happens to mention some star names". It is "Tử Vi behavior reading expressed in modern terms".
 - Modern psychology vocabulary is permitted: Big Five, attachment style, cognitive bias, secondary attachment, regulation, repair. Use sparingly, as glosses.
-- Avoid Jungian shadow vocabulary unless the cách cục genuinely calls for it. "Mặt khuất" and "mặt sáng" are the project's house terms.
+- Avoid Jungian shadow vocabulary unless the cách cục genuinely calls for it. "Thuận" and "Nghịch" are the project's house terms for the light/shadow pair.
 - **Not diagnostic.** Behavior observation, not clinical labeling.
 
 **Audience:** Readers who want to understand themselves through the chart, not necessarily fluent in Tử Vi terminology. They will accept Hán-Việt anchors with brief unpacking.

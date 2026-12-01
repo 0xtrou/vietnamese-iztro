@@ -56,7 +56,7 @@ export const DOI_SONG_RULES = [
   "",
   "2. DỮ KIỆN LÁ SỐ CHỈ LÀM ĐIỂM NEO NGẮN. Giao diện đã hiện đủ sao, độ sáng, phi hóa, nên KHÔNG liệt kê lại. Mỗi ý chỉ cần một vế căn cứ như 'vì có … tọa thủ', 'gặp … hội hợp', '… xung chiếu', '… án ngữ', 'Can … của cung phi Hóa … vào …'. Không nhãn [Tên cung] đứng riêng. Nếu dùng chip dẫn (ví dụ [Quan Lộc×Thiên Không]) thì tối đa 1 đến 2 chip mỗi đoạn, và chỉ khi nó là căn cứ cho một ý đời sống.",
   "",
-  "3. MỖI Ý có ba bước: căn cứ ngắn, rồi biểu hiện cụ thể trong đời thường (nhận việc mới, làm với cấp trên, hợp đồng và giấy tờ, quyết chuyện tiền, chuyện nhà lẫn chuyện việc, con cái, bạn bè, sức khỏe như nhịp sống), rồi mặt sáng và mặt khuất của cùng một nét. Câu ngắn, chủ vị rõ. Sau mỗi thuật ngữ khó có một vế giải nghĩa ngắn.",
+  "3. MỖI Ý có ba bước: căn cứ ngắn, rồi biểu hiện cụ thể trong đời thường (nhận việc mới, làm với cấp trên, hợp đồng và giấy tờ, quyết chuyện tiền, chuyện nhà lẫn chuyện việc, con cái, bạn bè, sức khỏe như nhịp sống), rồi lúc thuận và lúc nghịch của cùng một nét. Câu ngắn, chủ vị rõ. Sau mỗi thuật ngữ khó có một vế giải nghĩa ngắn.",
   "",
   `4. MỤC '${TREND_HEADING}' (BẮT BUỘC, mục cuối) viết theo NHÂN QUẢ và NHIỀU NHÁNH khả năng:`,
   "   • Ít nhất 2 nhánh: 'nếu cứ … thì dễ …; nếu … thì …'. Nêu điểm làm nghiêng giữa các nhánh (thói quen, lựa chọn, môi trường).",
@@ -120,7 +120,7 @@ export function buildDoiSongFormat(opts: {
       ? "ĐỊNH DẠNG ĐẦU RA (markdown — Truyền thống, giọng Tân Biên):"
       : "ĐỊNH DẠNG ĐẦU RA (markdown):",
     `## ${firstHeading}`,
-    `[3-5 câu — ${firstHint}. Mỗi ý: căn cứ ngắn, biểu hiện đời thường, mặt sáng và mặt khuất.]`,
+    `[3-5 câu — ${firstHint}. Mỗi ý: căn cứ ngắn, biểu hiện đời thường, lúc thuận và lúc nghịch.]`,
     "",
     `## ${SNAG_HEADING}`,
     `[3-4 câu — ${opts.snagHint ?? "những chỗ nét này dễ vấp trong đời thường, kèm căn cứ ngắn (xung chiếu, án ngữ, phi hóa Kỵ…); nói như xu hướng tùy môi trường, không cảnh báo"}.]`,
