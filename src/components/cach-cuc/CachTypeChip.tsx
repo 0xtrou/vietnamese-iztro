@@ -13,7 +13,7 @@ import { useMedia } from "@/components/map/use-layout-mode";
 
 const TONE: Record<CachTypeKey, { color: string; border: string; bg: string }> = {
   ky_cach: { color: "var(--accent)", border: "var(--accent)", bg: "var(--paper-raised)" },
-  phan_vi_ky_cach: { color: "var(--accent)", border: "var(--accent)", bg: "var(--paper-raised)" },
+  phan_vi_ky_cach: { color: "var(--teal)", border: "var(--teal)", bg: "var(--paper-raised)" },
   pha_cach: { color: "var(--ink-soft)", border: "var(--ink-soft)", bg: "var(--paper-raised)" },
   cach: { color: "var(--ink-soft)", border: "var(--rule)", bg: "var(--paper-deep)" },
 };
