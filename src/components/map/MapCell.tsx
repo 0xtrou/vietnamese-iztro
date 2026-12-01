@@ -13,6 +13,7 @@ import { HOA_VAR, MIEN_VAR } from "@/lib/mien";
 import { useKnowledge } from "@/lib/knowledge-context";
 import { CACH_TYPE_LABEL } from "@/components/cach-cuc/useCachCuc";
 import { CachTypeChip } from "@/components/cach-cuc/CachTypeChip";
+import { splitCat } from "@/lib/star-class";
 import { ComboBadges } from "@/components/cach-cuc/ComboBadge";
 import { COMBO_KINDS } from "@/components/cach-cuc/combo";
 import type { PalaceCombo } from "@/components/cach-cuc/combo";
@@ -196,24 +197,42 @@ function StarRow({ s, size, bold }: { s: StarLine; size: number; bold?: boolean 
   );
 }
 
+function StarColumn({ minor, adjective }: { minor: StarLine[]; adjective: string[] }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
+      {minor.map((s) => <StarRow key={s.name} s={s} size={12} />)}
+      {adjective.length > 0 && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "0 8px", fontSize: 10.5, fontStyle: "italic", lineHeight: 1.45, marginTop: minor.length ? 2 : 0 }}>
+          {adjective.map((n) => (
+            <span key={n} style={{ color: fadedStarColor(n), whiteSpace: "nowrap" }}>{n}</span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function FullBody({ cell, cach, combo, comboHref }: { cell: CellModel; cach: CellCachLine[]; combo?: PalaceCombo; comboHref?: (b: string) => string }) {
   const { index } = useKnowledge();
   const tsEssence = cell.changsheng ? index?.trangSinhStar.get(cell.changsheng)?.essence : undefined;
   const tsTip = cell.changsheng ? `Vòng Tràng Sinh: ${cell.changsheng}${tsEssence ? ` — ${tsEssence}` : ""}` : undefined;
   const y = cell.yearly;
   const hasYearly = y && (y.suiqianStar || y.jiangqianStar || y.yearlyMutagens.length > 0 || y.extraStars.length > 0);
+  const minorSplit = splitCat(cell.minor, (s) => s.name);
+  const adjSplit = splitCat(cell.adjective, (n) => n);
   return (
     <>
-      <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-        {cell.major.map((s) => <StarRow key={s.name} s={s} size={14} bold />)}
-        {cell.minor.map((s) => <StarRow key={s.name} s={s} size={12} />)}
-      </div>
+      {cell.major.length > 0 && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          {cell.major.map((s) => <StarRow key={s.name} s={s} size={14} bold />)}
+        </div>
+      )}
 
-      {cell.adjective.length > 0 && (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "0 8px", fontSize: 10.5, fontStyle: "italic", lineHeight: 1.45 }}>
-          {cell.adjective.map((n) => (
-            <span key={n} style={{ color: fadedStarColor(n), whiteSpace: "nowrap" }}>{n}</span>
-          ))}
+      {/* Hai cột ngầm (không nhãn): trái là cát tinh, phải là các sao còn lại. Chính tinh không chia, đứng hàng trên. */}
+      {(cell.minor.length > 0 || cell.adjective.length > 0) && (
+        <div data-star-cols style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", columnGap: 10, alignItems: "start" }}>
+          <StarColumn minor={minorSplit.cat} adjective={adjSplit.cat} />
+          <StarColumn minor={minorSplit.other} adjective={adjSplit.other} />
         </div>
       )}
 

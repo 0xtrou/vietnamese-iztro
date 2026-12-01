@@ -65,7 +65,10 @@ export function ChartScreen({
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
   };
-  const { desktop, phone } = useLayoutMode();
+  const { phone } = useLayoutMode();
+  // Lá số chiếm trọn chiều ngang; luận cung đang chọn xếp thành các section bên dưới, cuộn cả trang (desktop + tablet).
+  // Điện thoại giữ bottom sheet.
+  const stacked = !phone;
   const customOptions = nonDefaultOptionKeys(input).length > 0;
   const [periodKind] = useState<PeriodKind>(initialKind ?? "natal");
   const [refYear] = useState<number>(initialYear ?? new Date().getFullYear());
@@ -141,7 +144,8 @@ export function ChartScreen({
       onSelect={setSelected}
       onDeepRead={goPalace}
       onOverview={goOverview}
-      sheet={!desktop}
+      sheet={!stacked}
+      wide={stacked}
     />
   ) : null;
 
@@ -153,8 +157,8 @@ export function ChartScreen({
 
       <main
         style={{
-          maxWidth: 1440, margin: "0 auto", boxSizing: "border-box",
-          padding: `20px clamp(16px, 3vw, 32px) ${desktop ? 56 : SHEET_PEEK_PX + 96}px`,
+          margin: "0 auto", boxSizing: "border-box",
+          padding: `20px clamp(16px, 3vw, 32px) ${stacked ? 56 : SHEET_PEEK_PX + 96}px`,
         }}
       >
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "10px 16px", marginBottom: 14 }}>
@@ -190,8 +194,8 @@ export function ChartScreen({
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: desktop ? "minmax(0, 1fr) 480px" : "minmax(0, 1fr)",
-            gap: desktop ? 28 : 16,
+            gridTemplateColumns: "minmax(0, 1fr)",
+            gap: stacked ? 24 : 16,
             alignItems: "start",
           }}
         >
@@ -219,8 +223,8 @@ export function ChartScreen({
             )}
           </div>
 
-          {desktop && (
-            <aside
+          {stacked && insight && (
+            <section
               aria-label="Luận cung đang chọn"
               style={{
                 boxSizing: "border-box",
@@ -228,13 +232,13 @@ export function ChartScreen({
               }}
             >
               {insight}
-            </aside>
+            </section>
           )}
         </div>
 
       </main>
 
-      {!desktop && cell && (
+      {!stacked && cell && (
         <InsightSheet
           peek={
             <>

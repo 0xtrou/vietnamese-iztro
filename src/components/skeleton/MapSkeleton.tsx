@@ -1,14 +1,14 @@
 /**
  * Skeleton trang Lá số (/chart/[id], ChartScreen). Khớp bố cục thật để khi lá số hiện ra không nhảy layout:
- * tiêu đề + nút PDF, lưới 4×4 (ô giữa 2×2), chú giải; desktop (>=1100px) có panel Luận cung 480px bên phải;
- * dưới 1100px là bottom sheet (peek 132px); <=640px ô gọn 88px + card "Khung lá số".
+ * tiêu đề + nút PDF, lưới 4×4 (ô giữa 2×2) rộng trọn trang, chú giải; >=641px phần Luận cung xếp thành các section
+ * bên dưới lá số (cuộn cả trang); <=640px ô gọn 88px + card "Khung lá số" + bottom sheet (peek 132px).
  * Chiều cao hàng lưới là số đo của lá số điển hình (ô thật cao theo nội dung nên có thể lệch vài chục px).
  */
 import { NavSkeleton } from "./NavSkeleton";
 import { Skel, SkelRegion } from "./Skel";
 
 const CSS = `
-.skm-main { max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 20px clamp(16px, 3vw, 32px) 228px; }
+.skm-main { margin: 0 auto; box-sizing: border-box; padding: 20px clamp(16px, 3vw, 32px) 228px; }
 .skm-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
 .skm-h1 { margin: 0; font-family: var(--serif); font-size: 24px; font-weight: 500; white-space: nowrap; }
 .skm-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
@@ -32,15 +32,17 @@ const CSS = `
   .skm-center { padding: 16px 20px; align-items: stretch; justify-content: flex-start; gap: 12px; }
   .skm-card { display: none; }
   .skm-legend { margin-top: 12px; flex-wrap: nowrap; }
+  .skm-main { padding-bottom: 56px; }
+  .skm-layout { gap: 24px; }
+  .skm-sheet { display: none; }
+  .skm-aside { display: flex; flex-direction: column; gap: 16px; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper-raised); padding: 22px 26px; }
+  .skm-aside-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+  .skm-aside-read { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px; border-top: 1px solid var(--rule); padding-top: 18px; }
 }
 @media (min-width: 641px) and (max-width: 767px) { .skm-sheet { bottom: calc(56px + env(safe-area-inset-bottom)); } }
 @media (min-width: 768px) { .skm-sheet { bottom: 0; } }
 @media (min-width: 1100px) {
-  .skm-main { padding-bottom: 56px; }
-  .skm-layout { grid-template-columns: minmax(0, 1fr) 480px; gap: 28px; }
   .skm-grid { grid-template-rows: 274px 241px 241px 235px; }
-  .skm-aside { display: flex; flex-direction: column; gap: 15px; box-sizing: border-box; height: 1316px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper-raised); padding: 22px 26px; }
-  .skm-sheet { display: none; }
 }
 `;
 
@@ -109,14 +111,20 @@ export function MapSkeleton() {
             </div>
           </div>
 
-          <aside className="skm-aside" aria-hidden="true">
-            <Skel h={79} r={8} />
-            <Skel h={193} r={10} />
-            <Skel h={423} r={10} />
-            <Skel h={272} r={10} />
-            <Skel h={178} r={10} />
-            <Skel h={46} r={10} />
-          </aside>
+          <section className="skm-aside" aria-hidden="true">
+            <Skel h={79} r={8} w="40%" />
+            <div className="skm-aside-cards">
+              <Skel h={193} r={10} />
+              <Skel h={300} r={10} />
+              <Skel h={272} r={10} />
+              <Skel h={178} r={10} />
+            </div>
+            <div className="skm-aside-read">
+              <Skel h={220} r={10} />
+              <Skel h={160} r={10} />
+            </div>
+            <Skel h={46} r={10} w={340} style={{ maxWidth: "100%" }} />
+          </section>
         </div>
       </main>
 
