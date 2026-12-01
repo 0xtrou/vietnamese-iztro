@@ -78,7 +78,7 @@ export function ChartSwitcher({
             </SkelRegion>
           )}
           {charts?.length === 0 && (
-            <div style={{ ...menuItemStyle, color: "var(--ink-faint)", cursor: "default" }}>Chưa có lá số nào của bạn</div>
+            <div style={{ ...menuItemStyle, color: "var(--ink-soft)", cursor: "default" }}>Bạn chưa có lá số nào.</div>
           )}
           {charts?.map((c) => (
             <Link
@@ -99,10 +99,20 @@ export function ChartSwitcher({
             </Link>
           ))}
           <MenuDivider />
-          <Link href="/" role="menuitem" className="nav-item" style={{ ...menuItemStyle, color: "var(--accent)", fontWeight: 500 }}>
-            <IconPlus />
-            An lá số mới
-          </Link>
+          <div style={{ padding: "6px 8px 4px" }}>
+            <Link
+              href="/"
+              role="menuitem"
+              data-cta
+              style={{
+                minHeight: 44, borderRadius: 8, background: "var(--accent)", color: "#FFF8EE", fontWeight: 500, fontSize: 14,
+                display: "flex", alignItems: "center", justifyContent: "center", gap: 6, textDecoration: "none",
+              }}
+            >
+              <IconPlus />
+              {charts && charts.length === 0 ? "Tạo lá số đầu tiên" : "Tạo lá số mới"}
+            </Link>
+          </div>
         </MenuPanel>
       )}
     </div>

@@ -17,6 +17,9 @@ import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import { ChartCenterInfoCard } from "@/components/ChartCenterInfoCard";
 import { HOA_VAR } from "@/lib/mien";
 import { ChartComboTotal } from "@/components/cach-cuc/ChartComboTotal";
+import { calculateCanXuongFromBirthInput } from "@/lib/can-xuong";
+import { CAN_XUONG_CA } from "@/lib/can-xuong-ca";
+import { laiNhanCung } from "@/lib/lai-nhan";
 
 const eyebrow: CSSProperties = {
   fontSize: 11, letterSpacing: 1.2, textTransform: "uppercase", color: "var(--ink-soft)", fontWeight: 600, marginBottom: 4,
@@ -49,6 +52,51 @@ function CenterInfo({ astrolabe }: { astrolabe: Astrolabe }) {
   return <ChartCenterInfoCard info={info} variant="compact" />;
 }
 
+/** Cân xương (cân lượng + lời ca) và Lai Nhân cung — tham chiếu cổ truyền, không phải lời phán. */
+function CanXuongLaiNhan({ astrolabe, input }: { astrolabe: Astrolabe; input: BirthInput }) {
+  let weight: string | null = null;
+  let band: string | null = null;
+  let ca: string | null = null;
+  try {
+    const r = calculateCanXuongFromBirthInput(input);
+    const row = CAN_XUONG_CA[r.totalChi];
+    weight = row?.weight ?? r.formatted;
+    band = row?.band ?? null;
+    ca = row?.ca ?? null;
+  } catch {
+    /* ngày sinh ngoài bảng: bỏ qua */
+  }
+  const lai = laiNhanCung(astrolabe);
+  if (!weight && !lai) return null;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 8, minWidth: 0 }}>
+      {weight && (
+        <div style={{ minWidth: 0 }}>
+          <div style={eyebrow}>Cân xương</div>
+          <div style={{ fontFamily: "var(--serif)", fontSize: 16, fontWeight: 500 }}>
+            {weight}
+            {band && <span style={{ fontFamily: "var(--sans)", fontSize: 12, color: "var(--ink-soft)", fontWeight: 400 }}> · {band}</span>}
+          </div>
+          {ca && (
+            <div style={{ marginTop: 3, fontSize: 12, fontStyle: "italic", color: "var(--ink-soft)", lineHeight: 1.5, overflowWrap: "anywhere" }}>
+              Lời ca: {ca}
+            </div>
+          )}
+        </div>
+      )}
+      {lai && (
+        <div style={{ minWidth: 0 }}>
+          <div style={eyebrow}>Lai Nhân cung</div>
+          <div style={{ fontSize: 13, color: "var(--ink)" }}>
+            <strong style={{ fontWeight: 600 }}>{lai.name}</strong> ({lai.branch})
+            <span style={{ color: "var(--ink-soft)" }}> · can {lai.stem} trùng can năm sinh</span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 interface CompassProps {
   astrolabe: Astrolabe;
   input: BirthInput;
@@ -78,6 +126,7 @@ export function CompassFull({ astrolabe, input, period, phiHoa, onOverview }: Co
             </div>
           </div>
           <CenterInfo astrolabe={astrolabe} />
+          <CanXuongLaiNhan astrolabe={astrolabe} input={input} />
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 10, minWidth: 0 }}>

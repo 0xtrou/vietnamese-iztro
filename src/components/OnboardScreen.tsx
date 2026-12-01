@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BirthInput,
   CalendarType,
@@ -60,6 +60,23 @@ export function OnboardScreen({ onSubmit, dbCharts, onDbDeleted, onPickDb, signe
   const [savedCharts, setSavedCharts] = useState<SavedChart[]>([]);
 
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  // Form an lá số ẩn cho đến khi bấm CTA "Tạo lá số mới" / "Tạo lá số đầu tiên".
+  const [showForm, setShowForm] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const hasCharts = (dbCharts?.length ?? 0) > 0 || savedCharts.length > 0;
+  const listLoading = dbCharts === null;
+  function openForm() {
+    setShowForm(true);
+    requestAnimationFrame(() => {
+      formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      nameRef.current?.focus({ preventScroll: true });
+    });
+  }
+  const ctaStyle: React.CSSProperties = {
+    minHeight: 44, padding: "0 18px", borderRadius: 8, border: "none", background: "var(--accent)", color: "#FFF8EE",
+    fontFamily: "var(--sans)", fontSize: 14, fontWeight: 500, cursor: "pointer", whiteSpace: "nowrap", display: "inline-flex", alignItems: "center", gap: 6,
+  };
   const [skelRows] = useState(lastChartCount);
 
   useEffect(() => {
@@ -112,7 +129,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onDbDeleted, onPickDb, signe
 
       <main className="screen-main" style={{ maxWidth: 760 }}>
         <div style={{ marginBottom: 40 }}>
-          <div className="label-eyebrow" style={{ marginBottom: 8 }}>Nhập thông tin sinh</div>
+          <div className="label-eyebrow" style={{ marginBottom: 8 }}>Lá số của bạn</div>
           <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(26px, 6vw, 38px)", fontWeight: 500, lineHeight: 1.15, margin: 0, letterSpacing: -0.3 }}>
             An lá số <em style={{ fontStyle: "italic", color: "var(--accent)" }}>Tử Vi</em>
           </h1>
@@ -142,7 +159,10 @@ export function OnboardScreen({ onSubmit, dbCharts, onDbDeleted, onPickDb, signe
 
         {dbCharts && dbCharts.length > 0 && (
           <section style={{ marginBottom: 36 }}>
-            <div className="label-eyebrow" style={{ marginBottom: 12 }}>Lá số trong tài khoản</div>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10, marginBottom: 12 }}>
+              <div className="label-eyebrow">Lá số trong tài khoản</div>
+              {!showForm && <button type="button" onClick={openForm} data-cta style={ctaStyle}>+ Tạo lá số mới</button>}
+            </div>
             <div style={{ display: "grid", gap: 8 }}>
               {dbCharts.map((c) => (
                 <div
@@ -188,8 +208,11 @@ export function OnboardScreen({ onSubmit, dbCharts, onDbDeleted, onPickDb, signe
 
         {savedCharts.length > 0 && (
           <section style={{ marginBottom: 36 }}>
-            <div className="label-eyebrow" style={{ marginBottom: 12 }}>
-              {signedIn ? "Lá số trong trình duyệt này (đang đưa vào tài khoản)" : "Lá số đã lưu trong trình duyệt này"}
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10, marginBottom: 12 }}>
+              <div className="label-eyebrow">
+                {signedIn ? "Lá số trong trình duyệt này (đang đưa vào tài khoản)" : "Lá số đã lưu trong trình duyệt này"}
+              </div>
+              {!showForm && !(dbCharts && dbCharts.length > 0) && <button type="button" onClick={openForm} data-cta style={ctaStyle}>+ Tạo lá số mới</button>}
             </div>
             <div style={{ display: "grid", gap: 8 }}>
               {savedCharts.map((c) => (
@@ -227,11 +250,20 @@ export function OnboardScreen({ onSubmit, dbCharts, onDbDeleted, onPickDb, signe
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="surface onboard-form" style={{ padding: 24, borderRadius: 14, background: "var(--paper-raised)" }}>
+        {!hasCharts && !listLoading && !showForm && (
+          <section className="surface" style={{ marginBottom: 24, padding: "28px 24px", borderRadius: 14, background: "var(--paper-raised)", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
+            <div className="label-eyebrow">Lá số của bạn</div>
+            <p style={{ margin: 0, fontSize: 15, color: "var(--ink-2)", lineHeight: 1.55 }}>Bạn chưa có lá số nào. Nhập ngày giờ sinh để an lá số đầu tiên.</p>
+            <button type="button" onClick={openForm} data-cta style={ctaStyle}>Tạo lá số đầu tiên</button>
+          </section>
+        )}
+
+        {showForm && (
+        <form ref={formRef} onSubmit={handleSubmit} className="surface onboard-form" style={{ padding: 24, borderRadius: 14, background: "var(--paper-raised)", scrollMarginTop: 16 }}>
           <div className="label-eyebrow" style={{ marginBottom: 18 }}>Thông tin an lá số</div>
 
           <Field label="Họ và tên" error={errors.name}>
-            <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Vd. Trần Văn A" />
+            <input ref={nameRef} className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Vd. Trần Văn A" />
           </Field>
 
           <div className="form-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
@@ -290,6 +322,7 @@ export function OnboardScreen({ onSubmit, dbCharts, onDbDeleted, onPickDb, signe
             </button>
           </div>
         </form>
+        )}
       </main>
     </div>
   );

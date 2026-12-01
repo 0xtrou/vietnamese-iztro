@@ -224,7 +224,7 @@ function FullBody({ cell, cach, combo, comboHref }: { cell: CellModel; cach: Cel
     <>
       {cell.major.length > 0 && (
         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          {cell.major.map((s) => <StarRow key={s.name} s={s} size={14} bold />)}
+          {cell.major.map((s) => <StarRow key={s.name} s={s} size={17} bold />)}
         </div>
       )}
 
@@ -351,7 +351,7 @@ function CompactBody({ cell, cach, combo, comboHref }: { cell: CellModel; cach: 
       <div style={{ display: "flex", flexDirection: "column", gap: 1 }}>
         {stars.map((s) => (
           <div key={s.name} style={{ display: "flex", alignItems: "flex-start", flexWrap: "wrap", gap: "0 3px", minWidth: 0, lineHeight: 1.25 }}>
-            <span style={{ fontSize: 10.5, fontWeight: 600, color: starColor(s.name), ...ellipsis }}>{s.name}</span>
+            <span style={{ fontSize: 12, fontWeight: 600, color: starColor(s.name), ...ellipsis }}>{s.name}</span>
             {s.brightness && <span style={{ fontSize: 9, color: "var(--ink-soft)", flexShrink: 0 }}>{abbr(s.brightness)}</span>}
             {s.hoa && <span aria-label={`Hóa ${MUTAGEN_LABELS[s.hoa]}`} style={{ width: 7, height: 7, borderRadius: 999, background: HOA_VAR[s.hoa], flexShrink: 0 }} />}
           </div>
