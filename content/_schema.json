@@ -499,6 +499,10 @@
       {
         "name": "cach_type",
         "type": "text"
+      },
+      {
+        "name": "ly_do_loai",
+        "type": "text"
       }
     ]
   },

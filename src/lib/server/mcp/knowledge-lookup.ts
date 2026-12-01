@@ -35,7 +35,7 @@ interface CachCucRow {
   name: string; vi_label: string; category: string; subcategory: string | null;
   required_stars: string[] | null; description: string; light_side: string | null;
   shadow_side: string | null; outcome_summary: string | null; archetype: string | null;
-  tier: string | null; cach_type: string | null;
+  tier: string | null; cach_type: string | null; ly_do_loai: string | null;
 }
 const CACH_TYPE_VI: Record<string, string> = { ky_cach: "Kỳ cách", phan_vi_ky_cach: "Phản vi kỳ cách", pha_cach: "Phá cách", cach: "Cách (mô tả)" };
 let cachCucCache: { at: number; rows: CachCucRow[] } | null = null;
@@ -44,7 +44,7 @@ async function loadCachCuc(): Promise<CachCucRow[]> {
   let rows: CachCucRow[] = [];
   try {
     const { results } = await getDB()
-      .prepare("select name, vi_label, category, subcategory, required_stars, description, light_side, shadow_side, outcome_summary, archetype, tier, cach_type from tuvi_cach_cuc order by name")
+      .prepare("select name, vi_label, category, subcategory, required_stars, description, light_side, shadow_side, outcome_summary, archetype, tier, cach_type, ly_do_loai from tuvi_cach_cuc order by name")
       .all<Record<string, unknown>>();
     rows = results.map((r) => parseJsonColumns<CachCucRow>(r, KNOWLEDGE_JSON_COLUMNS.tuvi_cach_cuc));
   } catch { /* bảng chưa có */ }
@@ -123,7 +123,7 @@ export async function lookupKnowledge(kind: KnowledgeKind, name: string): Promis
       const rows = await loadCachCuc();
       names = rows.map((r) => r.vi_label || r.name);
       out = (q ? pick(rows, q, (r) => [r.name, r.vi_label]) : []).map((r) =>
-        md(r.vi_label || r.name, { "Nhóm": [r.category, r.subcategory].filter(Boolean).join(" / "), "Hạng": r.tier === "kinh_dien" ? "Cách kinh điển" : "Phối hợp phụ", "Loại": CACH_TYPE_VI[r.cach_type ?? "cach"] ?? null, "Sao cần có": r.required_stars, "Hình mẫu": r.archetype, "Mô tả": r.description, "Mặt sáng": r.light_side, "Mặt bóng": r.shadow_side, "Tóm tắt": r.outcome_summary }));
+        md(r.vi_label || r.name, { "Nhóm": [r.category, r.subcategory].filter(Boolean).join(" / "), "Hạng": r.tier === "kinh_dien" ? "Cách kinh điển" : "Phối hợp phụ", "Loại": CACH_TYPE_VI[r.cach_type ?? "cach"] ?? null, "Lý do xếp loại": r.ly_do_loai, "Sao cần có": r.required_stars, "Hình mẫu": r.archetype, "Mô tả": r.description, "Mặt sáng": r.light_side, "Mặt bóng": r.shadow_side, "Tóm tắt": r.outcome_summary }));
       break;
     }
   }

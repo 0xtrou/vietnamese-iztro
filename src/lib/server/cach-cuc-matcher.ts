@@ -9,7 +9,7 @@
 import { getDB, parseJsonColumns } from "@/lib/db/d1";
 import { KNOWLEDGE_JSON_COLUMNS } from "@/lib/db/knowledge-json-columns";
 import type { Astrolabe } from "@/lib/iztro-service";
-import { ruleMatchesPalace, sortByPriority, type AstrolabeLike, type BranchConstraints } from "@/lib/cach-cuc-engine";
+import { explainRuleMatch, ruleMatchesPalace, sortByPriority, type AstrolabeLike, type BranchConstraints } from "@/lib/cach-cuc-engine";
 
 export interface CachCucMatch {
   name: string;
@@ -31,6 +31,16 @@ export interface CachCucMatch {
   tier: "kinh_dien" | "phu";
   /** ky_cach (đẹp) | phan_vi_ky_cach (hãm/sát gặp điều kiện hóa đẹp) | pha_cach (cách đẹp bị phá) | cach (mô tả). */
   cach_type: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach";
+  /** Một câu vì sao cách này thuộc loại đó (kỳ cách / phản vi kỳ cách / phá cách / cách), kèm nguồn ngắn; bắt buộc ở tier kinh_dien. */
+  ly_do_loai: string | null;
+}
+
+/** Cách đã khớp tại một cung: kèm dữ kiện cụ thể theo lá số (vì sao thành cách) và chi cung khớp. */
+export interface CachCucHit extends CachCucMatch {
+  /** Chi của cung mà cách thành lập (với luận giải chung nhiều cung: cung khớp đầu tiên). */
+  branch: string;
+  /** Từng dòng dữ kiện: cung, sao tọa thủ / chiếu từ cung nào, độ sáng, sao loại trừ vắng… (explainRuleMatch). */
+  evidence: string[];
 }
 
 interface CacheEntry {
@@ -49,7 +59,7 @@ async function loadAllCachCuc(): Promise<CachCucMatch[]> {
   try {
     const { results } = await getDB()
       .prepare(
-        "select name, vi_label, category, subcategory, required_stars, brightness_conditions, excluded_stars, position_type, branch_constraints, modifiers, description, light_side, shadow_side, outcome_summary, archetype, tier, cach_type from tuvi_cach_cuc order by name",
+        "select name, vi_label, category, subcategory, required_stars, brightness_conditions, excluded_stars, position_type, branch_constraints, modifiers, description, light_side, shadow_side, outcome_summary, archetype, tier, cach_type, ly_do_loai from tuvi_cach_cuc order by name",
       )
       .all<Record<string, unknown>>();
     rows = results.map((r) => parseJsonColumns<CachCucMatch>(r, KNOWLEDGE_JSON_COLUMNS.tuvi_cach_cuc));
@@ -74,11 +84,15 @@ export function invalidateCachCucCache() {
 export async function findMatchingCachCucForPalace(
   astrolabe: Astrolabe,
   palaceBranch: string,
-): Promise<CachCucMatch[]> {
+): Promise<CachCucHit[]> {
   const rows = await loadAllCachCuc();
   if (rows.length === 0) return [];
   const a = astrolabe as unknown as AstrolabeLike;
-  return sortByPriority(rows.filter((row) => ruleMatchesPalace(row, a, palaceBranch)));
+  // explainRuleMatch chỉ chạy cho luật đã khớp — không nằm trên đường lọc.
+  const hits = rows
+    .filter((row) => ruleMatchesPalace(row, a, palaceBranch))
+    .map((row): CachCucHit => ({ ...row, branch: palaceBranch, evidence: explainRuleMatch(row, a, palaceBranch).lines }));
+  return sortByPriority(hits);
 }
 
 /**
@@ -88,9 +102,9 @@ export async function findMatchingCachCucForPalace(
 export async function findMatchingCachCucForOverview(
   astrolabe: Astrolabe,
   palaceBranches: string[],
-): Promise<CachCucMatch[]> {
+): Promise<CachCucHit[]> {
   const seen = new Set<string>();
-  const out: CachCucMatch[] = [];
+  const out: CachCucHit[] = [];
   for (const branch of palaceBranches) {
     const matches = await findMatchingCachCucForPalace(astrolabe, branch);
     for (const m of matches) {

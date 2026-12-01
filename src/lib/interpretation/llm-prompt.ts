@@ -81,7 +81,7 @@ export interface LLMRequestPayload {
     opposition: TptcPalaceInfo;
   };
   selfMutagens?: MutagenKey[];
-  detectedPatterns: { name: string; stars?: string[]; evidence?: string; tier?: "kinh_dien" | "phu"; cachType?: string }[];
+  detectedPatterns: { name: string; stars?: string[]; evidence?: string; lyDoLoai?: string; tier?: "kinh_dien" | "phu"; cachType?: string }[];
   axisName?: string | null;
   triangleName?: string | null;
   periodLabel: string;
@@ -647,7 +647,8 @@ export function buildUserPrompt(payload: LLMRequestPayload): string {
     payload.detectedPatterns.forEach((p) => {
       const parts = [`- **${p.name}**${patternTag(p)}`];
       if (p.stars && p.stars.length) parts.push(`(${p.stars.join(", ")})`);
-      if (p.evidence) parts.push(`— ${p.evidence}`);
+      if (p.evidence) parts.push(`— Vì sao thành cách (dữ kiện lá số): ${p.evidence}`);
+      if (p.lyDoLoai) parts.push(`Lý do xếp loại: ${p.lyDoLoai}`);
       lines.push(parts.join(" "));
     });
   }
@@ -889,7 +890,7 @@ export function buildOverviewUserPrompt(payload: OverviewLLMPayload): string {
   if (payload.context.specialPatterns.length) {
     lines.push("## Cách cục đặc biệt liên quan");
     payload.context.specialPatterns.forEach((p) => {
-      lines.push(`- **${p.name}**${patternTag(p)} — ${p.evidence}`);
+      lines.push(`- **${p.name}**${patternTag(p)} — Vì sao thành cách (dữ kiện lá số): ${p.evidence}${p.lyDoLoai ? ` Lý do xếp loại: ${p.lyDoLoai}` : ""}`);
     });
     lines.push("");
   }
@@ -911,7 +912,7 @@ export function buildOverviewUserPrompt(payload: OverviewLLMPayload): string {
   if (payload.highlights.tuanBranches.length) lines.push(`- Tuần: ${payload.highlights.tuanBranches.join(", ")}`);
   if (payload.highlights.topPatterns.length) {
     lines.push("- Cách cục toàn lá số:");
-    payload.highlights.topPatterns.forEach((p) => lines.push(`  - **${p.name}**${patternTag(p)} — ${p.evidence}`));
+    payload.highlights.topPatterns.forEach((p) => lines.push(`  - **${p.name}**${patternTag(p)} — Vì sao thành cách (dữ kiện lá số): ${p.evidence}${p.lyDoLoai ? ` Lý do xếp loại: ${p.lyDoLoai}` : ""}`));
   }
   if (payload.trangSinhTriads?.length) {
     lines.push("- Vòng Tràng Sinh — 4 bộ tam hợp của lá số:");

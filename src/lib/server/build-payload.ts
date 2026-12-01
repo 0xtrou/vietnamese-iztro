@@ -288,7 +288,7 @@ export function buildPalacePayload(
     selfMutagens: resolveSelfMutagens(palace),
     detectedPatterns: [
       ...narrative.detectedClusters.map((c) => ({ name: c.name, stars: c.stars })),
-      ...narrative.specialPatterns.map((s) => ({ name: s.name, evidence: s.evidence, tier: s.tier, cachType: s.cachType })),
+      ...narrative.specialPatterns.map((s) => ({ name: s.name, evidence: s.evidence, lyDoLoai: s.lyDoLoai, tier: s.tier, cachType: s.cachType })),
     ],
     axisName: narrative.axisContext?.name ?? null,
     triangleName: narrative.triangleContext?.name ?? null,

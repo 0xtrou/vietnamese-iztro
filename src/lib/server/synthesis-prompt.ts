@@ -34,8 +34,9 @@ import {
   formatBodyFull,
   formatPeriodBody,
 } from "@/lib/interpretation/than-pack";
-import type { CachCucMatch } from "./cach-cuc-matcher";
+import type { CachCucHit, CachCucMatch } from "./cach-cuc-matcher";
 import { buildTamKhongBlock } from "@/lib/interpretation/tam-khong";
+import { detectSpecialPatterns } from "@/lib/interpretation/special-patterns";
 import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import {
   buildChartTrangSinhTriads,
@@ -73,7 +74,7 @@ const CACH_TYPE_LABELS: Record<string, string> = {
 };
 
 function buildCachCucBlock(
-  matches: CachCucMatch[],
+  matches: (CachCucMatch & Partial<Pick<CachCucHit, "evidence" | "branch">>)[],
   scopeNote: string,
 ): string {
   if (matches.length === 0) {
@@ -93,6 +94,9 @@ function buildCachCucBlock(
   lines.push(
     "Hạng: 'cách kinh điển' là cách có tên truyền thống (Tân Biên, phú); 'phối hợp phụ' là phối hợp mô tả, nhắc ngắn. Loại: 'kỳ cách' (cách đẹp); 'phản vi kỳ cách' (sao hãm hoặc sát tinh gặp điều kiện đổi chiều, đọc như thế được nâng lên, không nói là tốt hẳn); 'phá cách' (cách vốn đẹp bị Tuần, Triệt, sát tinh hoặc Hóa Kỵ làm giảm lực); 'cách mô tả' (trung tính). Dùng đúng thuật ngữ: tọa thủ, án ngữ, hội chiếu, xung chiếu, tam phương tứ chính, miếu vượng đắc hãm.",
   );
+  lines.push(
+    "Mỗi cách có hai dòng bằng chứng: 'Vì sao thành cách' (dữ kiện cụ thể của lá số này: cung nào, sao nào tọa thủ hay chiếu từ cung nào, độ sáng, Tuần Triệt án ngữ) và 'Lý do xếp loại' (vì sao là kỳ cách, phản vi kỳ cách hay phá cách). Khi nhắc một cách trong luận giải, nêu NGAY dữ kiện của lá số này làm lý do (vd 'Quan Lộc vô chính diệu, Thiên Không tọa thủ, Triệt và Tuần chiếu từ hai cung tam hợp nên đắc Tam Không') rồi mới nói ý nghĩa; với phản vi kỳ cách và phá cách phải giải thích vì sao đảo chiều (sao hãm gặp Tuần hoặc Triệt trở nên sáng, sao sáng gặp Tuần hoặc Triệt bị che...). Chỉ dùng dữ kiện đã ghi, không thêm sao hay vị trí không có trong danh sách.",
+  );
   lines.push("");
   matches.forEach((cc, i) => {
     const catLabel = CATEGORY_LABELS[cc.category] ?? cc.category;
@@ -108,6 +112,8 @@ function buildCachCucBlock(
         .join(", ");
       lines.push(`Điều kiện độ sáng: ${bs}`);
     }
+    if (cc.evidence?.length) lines.push(`Vì sao thành cách (dữ kiện theo lá số này): ${cc.evidence.join("; ")}`);
+    if (cc.ly_do_loai) lines.push(`Lý do xếp loại ${typeLabel}: ${cc.ly_do_loai}`);
     lines.push(`Bản chất: ${cc.description}`);
     if (cc.light_side) lines.push(`Mặt sáng: ${cc.light_side}`);
     if (cc.shadow_side) lines.push(`Mặt khuất: ${cc.shadow_side}`);
@@ -115,6 +121,34 @@ function buildCachCucBlock(
     lines.push("");
   });
   return lines.join("\n");
+}
+
+/**
+ * Mẫu cách kinh điển do detector tính từ lá số (hãm gặp Tuần Triệt, ứng hợp tuổi, Tử Phủ Vũ Tướng, Tuần Triệt tại Tật Ách…)
+ * — kèm dữ kiện cụ thể và lý do xếp loại. Bỏ: đắc Tam Không (đã có khối riêng) và mẫu trùng tên với một cách đã khớp ở kho.
+ */
+function buildSpecialPatternBlock(astrolabe: Astrolabe, branches: string[], matches: CachCucMatch[]): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const b of branches) {
+    for (const sp of detectSpecialPatterns(astrolabe, b)) {
+      if ((sp.tier ?? "kinh_dien") !== "kinh_dien" || sp.id.startsWith("tam-khong")) continue;
+      if (matches.some((m) => (m.vi_label ?? "").startsWith(sp.name))) continue;
+      const key = `${sp.id}|${sp.evidence}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if (out.length === 0) {
+        out.push("═══ CÁCH TÍNH TỪ LÁ SỐ (detector — kinh điển) ═══");
+        out.push("Mỗi cách có 'Vì sao thành cách' (dữ kiện lá số này) và 'Lý do xếp loại'; khi nhắc cách phải nêu dữ kiện ấy, nhất là phản vi kỳ cách và phá cách.");
+        out.push("");
+      }
+      out.push(`### ${sp.name} [${CACH_TYPE_LABELS[sp.cachType ?? "cach"] ?? "cách mô tả"}]`);
+      out.push(`Vì sao thành cách (dữ kiện theo lá số này): ${(sp.evidenceLines ?? [sp.evidence]).join("; ")}`);
+      if (sp.lyDoLoai) out.push(`Lý do xếp loại: ${sp.lyDoLoai}`);
+      out.push("");
+    }
+  }
+  return out;
 }
 
 /** Labels resolved từ DB qua resolveFrameLayerLabels(). Truyền vào builder để tránh
@@ -529,6 +563,7 @@ export function buildPalaceSynthesisUserPrompt(
   // LLM thấy sớm và refer theo tên trong luận giải.
   lines.push(buildCachCucBlock(cachCucMatches, `tại cung ${pack.palaceName}`));
   lines.push(...buildTamKhongBlock(astrolabe, [pack.branch]));
+  lines.push(...buildSpecialPatternBlock(astrolabe, [pack.branch], cachCucMatches));
 
   // Citation rules
   lines.push(CITATION_RULES);
@@ -883,6 +918,7 @@ export function buildOverviewSynthesisUserPrompt(
   );
 
   lines.push(...buildTamKhongBlock(astrolabe, pack.palaces.map((p) => p.branch)));
+  lines.push(...buildSpecialPatternBlock(astrolabe, pack.palaces.map((p) => p.branch), cachCucMatches));
 
   // Citation rules
   lines.push(CITATION_RULES);
@@ -1038,6 +1074,7 @@ export function buildChartFrameSynthesisUserPrompt(
   if (bodyPack) lines.push(...formatBodyBrief(bodyPack));
 
   lines.push(...buildTamKhongBlock(astrolabe, BRANCH_ORDER_ALL));
+  lines.push(...buildSpecialPatternBlock(astrolabe, BRANCH_ORDER_ALL, []));
 
   // Citation rules — chart-frame ít data hơn nhưng vẫn cần discipline
   lines.push(CITATION_RULES);

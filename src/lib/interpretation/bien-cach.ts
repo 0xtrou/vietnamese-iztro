@@ -27,8 +27,10 @@ export interface BienCachMatch {
   scope: "palace";
   palaceBranch: string;
   palaceName: string;
-  /** Câu dữ kiện cho UI / payload (sao nào, độ sáng, Tuần hay Triệt, tuổi nào). */
+  /** Dữ kiện cụ thể theo lá số cho UI / payload (cung + chi, sao nào độ sáng nào, Tuần hay Triệt án ngữ, tuổi nào). */
   evidence: string[];
+  /** Một câu: vì sao cách này là kỳ cách / phản vi kỳ cách / phá cách (kèm nguồn ngắn). */
+  lyDoLoai: string;
   /** Nguồn từng luật (Tân Biên mục nào / sách Việt). */
   source: string;
   layers: Partial<Record<Layer, NarrativeBlock>>;
@@ -70,6 +72,16 @@ function coverOf(astrolabe: Astrolabe, branch: string): { tuan: boolean; triet: 
 const coverLabel = (c: { tuan: boolean; triet: boolean }) =>
   c.tuan && c.triet ? "Tuần và Triệt án ngữ" : c.triet ? "Triệt án ngữ" : "Tuần án ngữ";
 
+/** Dòng dữ kiện về Tuần/Triệt án ngữ: "Triệt án ngữ cung này (Triệt đóng cặp Tỵ–Thìn)". */
+function coverLines(astrolabe: Astrolabe, branch: string, cover: { tuan: boolean; triet: boolean }): string[] {
+  const { tuan, triet } = resolveTrietTuanPairs(astrolabe);
+  const pair = (x: { branches: string[] } | null | undefined) => (x ? ` (đóng cặp ${x.branches.join("–")})` : "");
+  const out: string[] = [];
+  if (cover.tuan) out.push(`Tuần án ngữ cung này${pair(tuan)}`);
+  if (cover.triet) out.push(`Triệt án ngữ cung này${pair(triet)}`);
+  return out;
+}
+
 const lay = (
   truyenthong: [string, string],
   tamly: [string, string],
@@ -92,6 +104,13 @@ const TUONG = "Thiên Tướng";
 const CHE_CA_DAC = new Set(["Thiên Cơ", "Thiên Lương", TUONG]);
 const NHAT_NGUYET = new Set(["Thái Dương", "Thái Âm"]);
 
+/** Nguồn cho cách "hãm gặp Tuần/Triệt": Thái Dương 3.5, Thái Âm 3.8, sao khác theo nguyên tắc chung của hai mục đó. */
+function hamRef(ham: MajorAt[]): string {
+  const refs = [ham.some((m) => m.name === "Thái Dương") && "Tân Biên 3.5", ham.some((m) => m.name === "Thái Âm") && "Tân Biên 3.8"].filter(Boolean) as string[];
+  if (ham.some((m) => m.name !== "Thái Dương" && m.name !== "Thái Âm")) refs.push("nguyên tắc chung của Tân Biên 3.5, 3.8");
+  return refs.join("; ");
+}
+
 function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
   const p = astrolabe.palaces.find((x) => x.earthlyBranch === branch);
   if (!p) return [];
@@ -101,6 +120,12 @@ function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
   const majors = majorsOf(p);
   const out: BienCachMatch[] = [];
   const ev = (m: MajorAt) => `${m.name} ${String(m.brightness ?? "").toLowerCase()} địa tại ${branch}, ${label}`;
+  const here = `cung ${p.name} (${branch})`;
+  const evLines = (ms: MajorAt[]) => [
+    ...ms.map((m) => `${m.name} ${m.brightness === "Hãm" ? "hãm địa" : m.brightness === "Miếu" ? "miếu địa" : m.brightness === "Vượng" ? "vượng địa" : "đắc địa"} tọa thủ ${here}`),
+    ...coverLines(astrolabe, branch, cover),
+  ];
+  const tat = p.name === "Tật Ách";
 
   const ham = majors.filter((m) => m.brightness === "Hãm" && m.name !== TUONG);
   if (ham.length) {
@@ -112,7 +137,8 @@ function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
       scope: "palace",
       palaceBranch: branch,
       palaceName: p.name,
-      evidence: ham.map(ev),
+      evidence: evLines(ham),
+      lyDoLoai: `Sao hãm vốn kém sáng, gặp Tuần hoặc Triệt án ngữ thì đảo lại thành sáng nên là phản vi kỳ cách (${hamRef(ham)})${tat ? "; ở Tật Ách Tuần, Triệt còn là sao cứu giải (Tân Biên 11.1.10)" : ""}.`,
       source:
         "Tân Biên mục 3.5 (Thái Dương), 3.8 (Thái Âm): hãm địa gặp Tuần, Triệt án ngữ thì tăng thêm vẻ sáng sủa; mục 4.2.5, 4.2.8 (Nhật hãm, Nguyệt hãm gặp Tuần, Triệt lại thành sáng sủa); mục 4.2.9 (Tham, Đào tại nhàn cung, Tham cư Tý ngộ Tuần, Triệt). Chính tinh khác đọc theo nguyên tắc chung (TTL-DECISIONS B22). Thiên Tướng loại ra vì sách viết riêng.",
       layers: lay(
@@ -139,7 +165,10 @@ function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
       (m.brightness === "Đắc" && CHE_CA_DAC.has(m.name)) ||
       (m.name === TUONG && m.brightness === "Hãm"),
   );
-  if (che.length) {
+  // Ngoại lệ Tật Ách (chủ dự án chốt 2026-12-01, docs/TTL-DECISIONS.md mục E): Tân Biên 11.1.10 xếp Tuần, Triệt án ngữ
+  // ở Tật Ách vào nhóm sao cứu giải, nên chính tinh sáng gặp Tuần, Triệt ở cung này KHÔNG phải phá cách.
+  // (Luật "Tuần, Triệt án ngữ cung Tật Ách" trong content/cach_cuc.jsonl ghi nhận thế cứu giải; chính tinh hãm vẫn là phản vi kỳ cách ở trên.)
+  if (che.length && !tat) {
     out.push({
       id: "tuan-triet-mieu-che",
       name: "Chính tinh sáng gặp Tuần Triệt án ngữ",
@@ -148,7 +177,8 @@ function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
       scope: "palace",
       palaceBranch: branch,
       palaceName: p.name,
-      evidence: che.map(ev),
+      evidence: evLines(che),
+      lyDoLoai: "Sao miếu, vượng gặp Tuần hoặc Triệt án ngữ thì ánh sáng bị che bớt nên là phá cách nhẹ (Tân Biên 3.5, 3.8; với Cơ, Lương, Tướng sách nói cả đắc địa).",
       source:
         "Tân Biên mục 3.5, 3.8: Nhật, Nguyệt miếu, vượng địa gặp Tuần, Triệt án ngữ bị che lấp ánh sáng, thành mờ ám; mục 4.2.6 (Thiên Cơ), 4.2.12 (Thiên Lương) miếu, vượng, đắc và 4.2.11 (Thiên Tướng) miếu, vượng, đắc hay hãm gặp Tuần, Triệt án ngữ. Chính tinh khác đọc theo nguyên tắc chung (TTL-DECISIONS B22).",
       layers: lay(
@@ -178,7 +208,8 @@ function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
       scope: "palace",
       palaceBranch: branch,
       palaceName: p.name,
-      evidence: dac.map(ev),
+      evidence: evLines(dac),
+      lyDoLoai: "Nhật, Nguyệt đắc địa là mức giữa, gặp Tuần hoặc Triệt án ngữ thì được đẩy lên sáng hơn nên là kỳ cách (Tân Biên 3.8: đắc địa cần gặp Tuần, Triệt).",
       source: "Tân Biên mục 3.8: Thái Âm đắc địa cần gặp Tuần, Triệt án ngữ để tăng vẻ sáng sủa; mục 4.2.5, 4.2.8 (Nhật, Nguyệt đắc địa gặp Tuần, Triệt).",
       layers: lay(
         [
@@ -323,6 +354,7 @@ function detectTuoi(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
     const m = majors.find((x) => x.name === r.star);
     if (!m || m.brightness !== "Hãm") continue;
     const evidence = `${r.star} hãm địa tọa thủ Mệnh tại ${branch}, tuổi ${stem}`;
+    const evidenceLines = [`cung Mệnh (${branch})`, `${r.star} hãm địa tọa thủ`, `thiên can năm sinh là ${stem}, thuộc nhóm tuổi sách nêu (${r.stems.join(", ")})`];
     out.push({
       id: r.id,
       name: r.name,
@@ -331,7 +363,11 @@ function detectTuoi(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
       scope: "palace",
       palaceBranch: branch,
       palaceName: p.name,
-      evidence: [evidence],
+      evidence: evidenceLines,
+      lyDoLoai:
+        r.cachType === "pha_cach"
+          ? `Sao hãm gặp tuổi khắc hãm (${r.stems.join(", ")}) thì càng mờ nên là phá cách (${r.source.match(/^Tân Biên mục [\d.]+/)?.[0] ?? "Tân Biên"}).`
+          : `Sao hãm gặp tuổi ứng hợp (${r.stems.join(", ")}) thì đảo lại thành sáng nên là phản vi kỳ cách (${r.source.match(/^Tân Biên mục [\d.]+/)?.[0] ?? "Tân Biên"}).`,
       source: r.source,
       layers: lay(
         [

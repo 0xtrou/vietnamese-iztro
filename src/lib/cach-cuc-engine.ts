@@ -190,6 +190,27 @@ function brightnessOk(pool: StarSnapshot[], conds: CachCucRule["brightness_condi
   return true;
 }
 
+type WhereEntry = readonly [string, RelativePlace];
+
+/** Phạm vi (các cung) mà position_type nhìn vào, cộng các cung mà `where` trỏ tới. Dùng chung cho khớp và giải thích. */
+function scopeOf(rule: CachCucRule, a: AstrolabeLike, palace: PalaceLike, palaceBranch: string, where: WhereEntry[]): { scope: PalaceLike[]; isGiap: boolean } {
+  const at = (offset: number) => palaceAtOffset(a, palaceBranch, offset);
+  let scope: PalaceLike[];
+  const isGiap = GIAP.has(rule.position_type);
+  if (isGiap) scope = [palace, at(-1)!, at(1)!];
+  else if (SELF.has(rule.position_type)) scope = [palace];
+  else if (rule.position_type === "doi_xung") scope = [palace, at(6)!];
+  else if (rule.position_type === TAM_HOP) scope = [palace, at(4)!, at(8)!];
+  else if (rule.position_type === NHI_HOP) scope = [palace, at(nhiHopOffset(palaceBranch))!];
+  else scope = [palace, at(6)!, at(4)!, at(8)!]; // tam phương tứ chính (mặc định cho type lạ)
+  // `where` có thể trỏ ra ngoài phạm vi (vd position tam_phuong_tu_chinh nhưng sao ở "giap") — gộp thêm
+  for (const [, place] of where) for (const off of offsetsOf(place, palaceBranch)) {
+    const p = at(off);
+    if (p && !scope.includes(p)) scope.push(p);
+  }
+  return { scope, isGiap };
+}
+
 /** Cách cục `rule` có thành lập tại cung `palaceBranch` không. */
 export function ruleMatchesPalace(rule: CachCucRule, a: AstrolabeLike, palaceBranch: string): boolean {
   const required = (rule.required_stars ?? []).map(canonicalStarName);
@@ -212,20 +233,7 @@ export function ruleMatchesPalace(rule: CachCucRule, a: AstrolabeLike, palaceBra
   const at = (offset: number) => palaceAtOffset(a, palaceBranch, offset);
   const where = Object.entries(bc.where ?? {}).map(([n, place]) => [canonicalStarName(n), place] as const);
 
-  // Phạm vi (các cung) mà position_type nhìn vào
-  let scope: PalaceLike[];
-  const isGiap = GIAP.has(rule.position_type);
-  if (isGiap) scope = [palace, at(-1)!, at(1)!];
-  else if (SELF.has(rule.position_type)) scope = [palace];
-  else if (rule.position_type === "doi_xung") scope = [palace, at(6)!];
-  else if (rule.position_type === TAM_HOP) scope = [palace, at(4)!, at(8)!];
-  else if (rule.position_type === NHI_HOP) scope = [palace, at(nhiHopOffset(palaceBranch))!];
-  else scope = [palace, at(6)!, at(4)!, at(8)!]; // tam phương tứ chính (mặc định cho type lạ)
-  // `where` có thể trỏ ra ngoài phạm vi (vd position tam_phuong_tu_chinh nhưng sao ở "giap") — gộp thêm
-  for (const [, place] of where) for (const off of offsetsOf(place, palaceBranch)) {
-    const p = at(off);
-    if (p && !scope.includes(p)) scope.push(p);
-  }
+  const { scope, isGiap } = scopeOf(rule, a, palace, palaceBranch, where);
   const pool: StarSnapshot[] = scope.flatMap((p) => (p === palace ? self : palaceStarPool(p)));
   const poolNames = new Set(pool.map((s) => s.name));
 
@@ -303,4 +311,122 @@ export function sortByPriority<T extends { category: string; name: string }>(mat
     if (pa !== pb) return pa - pb;
     return a.name.localeCompare(b.name);
   });
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Vì sao thành cách — giải thích cụ thể theo lá số cho MỘT luật ĐÃ khớp.
+// Chỉ gọi sau ruleMatchesPalace (không nằm trên đường khớp nên không làm chậm).
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface RuleEvidence {
+  /** Từng dữ kiện, giọng Tử Vi: cung, sao tọa thủ / chiếu từ cung nào (chi, quan hệ), độ sáng, sao loại trừ vắng… */
+  lines: string[];
+}
+
+const BRIGHT_VI: Record<string, string> = { Miếu: "miếu địa", Vượng: "vượng địa", Đắc: "đắc địa", Bình: "bình hòa", Hãm: "hãm địa" };
+const PLACE_WORD: Record<RelativePlace, string> = { self: "tọa thủ", opposite: "xung chiếu", tam_hop: "tam hợp", giap: "giáp", nhi_hop: "nhị hợp" };
+const RELATION_RANK: Record<string, number> = { "tọa thủ": 0, "xung chiếu": 1, "tam hợp": 2, "nhị hợp": 3, "giáp": 4, "hội chiếu": 5 };
+
+const listVi = (xs: string[]) => xs.join(", ");
+
+/** Cách đọc quan hệ giữa cung `target` và cung đang xét: [quan hệ, offset theo chiều Tý → Sửu]. */
+function relationOf(rule: CachCucRule, palace: PalaceLike, target: PalaceLike, hint: RelativePlace | null): { rel: string; offset: number } {
+  if (target === palace) return { rel: "tọa thủ", offset: 0 };
+  const offset = (BRANCHES.indexOf(target.earthlyBranch) - BRANCHES.indexOf(palace.earthlyBranch) + 12) % 12;
+  const nhi = nhiHopOffset(palace.earthlyBranch);
+  if (hint === "nhi_hop" || (rule.position_type === NHI_HOP && offset === nhi)) return { rel: "nhị hợp", offset };
+  if (hint === "giap" || (GIAP.has(rule.position_type) && (offset === 1 || offset === 11))) return { rel: "giáp", offset };
+  if (offset === 6) return { rel: "xung chiếu", offset };
+  if (offset === 4 || offset === 8) return { rel: "tam hợp", offset };
+  if (offset === 1 || offset === 11) return { rel: "giáp", offset };
+  return { rel: "hội chiếu", offset };
+}
+
+function scopeLabel(positionType: string): string {
+  if (SELF.has(positionType)) return "trong chính cung";
+  if (positionType === "doi_xung") return "trong cung và cung xung chiếu";
+  if (positionType === TAM_HOP) return "trong cung và hai cung tam hợp";
+  if (positionType === NHI_HOP) return "trong cung và cung nhị hợp";
+  if (GIAP.has(positionType)) return "trong cung và hai cung kề";
+  return "trong tam phương tứ chính";
+}
+
+/**
+ * Vì sao `rule` thành lập tại cung `palaceBranch` của lá số `a`. Gọi sau khi ruleMatchesPalace đã trả true.
+ * Mỗi dòng là một dữ kiện cụ thể theo lá số: cung + chi + vô chính diệu; từng sao tọa thủ / chiếu từ cung nào
+ * (kèm chi, quan hệ tam hợp / xung chiếu / nhị hợp / giáp) và độ sáng; độ sáng thỏa điều kiện; sao loại trừ vắng.
+ */
+export function explainRuleMatch(rule: CachCucRule, a: AstrolabeLike, palaceBranch: string): RuleEvidence {
+  const palace = a.palaces.find((p) => p.earthlyBranch === palaceBranch);
+  if (!palace) return { lines: [] };
+  const bc = rule.branch_constraints ?? {};
+  const lines: string[] = [];
+
+  // Điều kiện cung
+  let head = `cung ${palace.name} (${palaceBranch})`;
+  if (bc.no_major) head += " vô chính diệu";
+  lines.push(head);
+  if (bc.branches?.length && bc.branches.length < 12) lines.push(`chi ${palaceBranch} thuộc nhóm chi cách đòi (${listVi(bc.branches)})`);
+
+  const where = Object.entries(bc.where ?? {}).map(([n, place]) => [canonicalStarName(n), place] as const);
+  const whereMap = new Map<string, RelativePlace>(where);
+  const { scope } = scopeOf(rule, a, palace, palaceBranch, where);
+  const self = palaceStarPool(palace);
+  const poolOf = (p: PalaceLike) => (p === palace ? self : palaceStarPool(p));
+  const brightnessOf = (p: PalaceLike, name: string, allowed?: string[]): string | null => {
+    const hits = poolOf(p).filter((s) => s.name === name);
+    const pick = allowed ? hits.find((s) => allowed.includes(normalizeBrightness(s.brightness) ?? "")) : hits[0];
+    return pick ? normalizeBrightness(pick.brightness) : null;
+  };
+
+  // Sao cần nêu vị trí: required + where + self_stars + any_of/self_any_of (chỉ những sao thực sự có mặt)
+  const names: string[] = [];
+  const push = (n: string) => { if (!names.includes(n)) names.push(n); };
+  (rule.required_stars ?? []).map(canonicalStarName).forEach(push);
+  where.forEach(([n]) => push(n));
+  (bc.self_stars ?? []).map(canonicalStarName).forEach(push);
+  const anyOf = (bc.any_of ?? []).map(canonicalStarName);
+  const selfAny = (bc.self_any_of ?? []).map(canonicalStarName);
+  const present = (n: string, inSelfOnly: boolean) => (inSelfOnly ? [palace] : scope).some((p) => poolOf(p).some((s) => s.name === n));
+  anyOf.filter((n) => present(n, false)).forEach(push);
+  const okBr = bc.self_any_of_brightness;
+  selfAny
+    .filter((n) => self.some((s) => s.name === n && (!okBr?.length || okBr.includes(normalizeBrightness(s.brightness) ?? ""))))
+    .forEach(push);
+
+  const starLines: { rank: number; offset: number; order: number; text: string }[] = [];
+  names.forEach((name, order) => {
+    const hint = whereMap.get(name) ?? null;
+    const branchesOk = bc.star_branches ? Object.entries(bc.star_branches).find(([n]) => canonicalStarName(n) === name)?.[1] : undefined;
+    const selfOnly = selfAny.includes(name) && !(rule.required_stars ?? []).map(canonicalStarName).includes(name) && !anyOf.includes(name) && !hint;
+    for (const p of selfOnly ? [palace] : scope) {
+      if (!poolOf(p).some((s) => s.name === name)) continue;
+      if (branchesOk && !branchesOk.includes(p.earthlyBranch)) continue;
+      const { rel, offset } = relationOf(rule, palace, p, hint);
+      if (hint && PLACE_WORD[hint] !== rel) continue; // sao đứng sai chỗ `where` đòi thì không phải dữ kiện của cách này
+      const br = brightnessOf(p, name);
+      const star = br ? `${name} ${BRIGHT_VI[br] ?? br.toLowerCase()}` : name;
+      const how = p === palace ? "tọa thủ" : rel === "giáp" ? `giáp từ ${p.name} (${p.earthlyBranch}, cung kề)` : rel === "nhị hợp" ? `ở ${p.name} (${p.earthlyBranch}, nhị hợp)` : `chiếu từ ${p.name} (${p.earthlyBranch}, ${rel})`;
+      starLines.push({ rank: RELATION_RANK[rel] ?? 9, offset, order, text: `${star} ${how}${branchesOk ? ", đúng chi cách đòi" : ""}` });
+    }
+  });
+  starLines.sort((x, y) => x.rank - y.rank || x.offset - y.offset || x.order - y.order);
+  for (const l of starLines) if (!lines.includes(l.text)) lines.push(l.text);
+
+  // Độ sáng thỏa điều kiện
+  for (const [rawName, required] of Object.entries(rule.brightness_conditions ?? {})) {
+    const name = canonicalStarName(rawName);
+    const allowed = Array.isArray(required) ? required : [required];
+    const actual = scope.map((p) => brightnessOf(p, name, allowed)).find(Boolean);
+    if (actual) lines.push(`độ sáng đúng điều kiện: ${name} ${BRIGHT_VI[actual] ?? actual.toLowerCase()} (cách đòi ${allowed.map((x) => x.toLowerCase()).join(" hoặc ")})`);
+  }
+
+  // Sao loại trừ vắng
+  const exc = (rule.excluded_stars ?? []).map(canonicalStarName);
+  if (exc.length) lines.push(`cung không có ${listVi(exc)} (sao loại trừ vắng mặt)`);
+  const excScope = (bc.excluded_scope ?? []).map(canonicalStarName);
+  if (excScope.length) lines.push(`${scopeLabel(rule.position_type)} không có ${listVi(excScope)} (sao loại trừ vắng mặt)`);
+  const notAll = Object.entries(bc.not_all_where ?? {});
+  if (notAll.length) lines.push(`không rơi vào thế loại trừ (${notAll.map(([n, place]) => `${canonicalStarName(n)} ${PLACE_WORD[place]}`).join(", ")} cùng lúc)`);
+  return { lines };
 }

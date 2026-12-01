@@ -2,8 +2,10 @@ import type { Astrolabe } from "../iztro-service";
 import { resolveTrietTuanPairs } from "../iztro-service";
 import type { Layer, NarrativeBlock, SpecialPatternMatch } from "./types";
 import { buildChartStars, starsAt } from "./chart-stars";
-import { describeTamKhong, detectTamKhong, tamKhongMainLabel, tamKhongTanBienLabel } from "./tam-khong";
+import { describeTamKhong, detectTamKhong, tamKhongEvidenceLines, tamKhongLyDoLoai, tamKhongMainLabel, tamKhongTanBienLabel } from "./tam-khong";
+import { placementLines, placementsInTamPhuong } from "./placement";
 import { detectBienCach } from "./bien-cach";
+import { normalizeBrightness } from "./annotations";
 
 interface PatternBundle {
   id: string;
@@ -184,22 +186,22 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
     },
   },
-  trietOTat: {
-    id: "triet-o-tat",
-    name: "Triệt ở cung Tật Ách",
+  tuanTrietOTat: {
+    id: "tuan-triet-o-tat",
+    name: "Tuần, Triệt án ngữ cung Tật Ách",
     scope: "palace",
     layers: {
       truyenthong: {
-        title: "Triệt tại Tật Ách",
-        body: "Triệt án ngữ Tật Ách. Tân Biên xếp Tuần, Triệt án ngữ ở Tật Ách vào nhóm sao cứu giải (sách viết: suốt đời mạnh khỏe, không đáng lo ngại nhiều về bệnh nạn). Như vậy ở cung này Triệt được đọc như một lớp che chắn chứ không phải dấu hiệu hao tổn. Đây là cách luận cổ về xu hướng chung; việc chăm sóc cơ thể vẫn cần như với mọi người.",
+        title: "Tuần hoặc Triệt tại Tật Ách",
+        body: "Tuần hoặc Triệt án ngữ Tật Ách. Tân Biên (mục 11.1.10) xếp Tuần, Triệt án ngữ ở Tật Ách vào nhóm sao cứu giải (sách viết: suốt đời mạnh khỏe, không đáng lo ngại nhiều về bệnh nạn). Cổ thư xếp vào cách cứu giải: thân thể ít bệnh nạn, có sức hồi phục theo xu hướng. Ở cung này Tuần, Triệt được đọc như một lớp che chắn chứ không phải dấu hiệu hao tổn, và chính tinh sáng gặp Tuần, Triệt ở Tật Ách không bị tính là phá cách. Cung vô chính diệu thì vai cứu giải trọn vẹn hơn. Đây là cách luận cổ về xu hướng chung; việc chăm sóc cơ thể vẫn cần như với mọi người.",
       },
       tamly: {
         title: "Cắt ngang vòng xoáy bên trong",
-        body: "Khi lo âu hay những suy nghĩ nặng nề bắt đầu cuốn đi, người có Triệt ở Tật Ách thường dừng lại được khá nhanh, như thoát ra giữa cơn bão. Đây là một cơ chế tự bảo vệ có ích khi được nhận ra. Mặt khuất là đôi khi dừng quá sớm, cắt ngang cảm xúc trước khi kịp hiểu nó.",
+        body: "Khi lo âu hay những suy nghĩ nặng nề bắt đầu cuốn đi, người có Tuần hoặc Triệt ở Tật Ách thường dừng lại được khá nhanh, như thoát ra giữa cơn bão. Đây là một cơ chế tự bảo vệ có ích khi được nhận ra. Mặt khuất là đôi khi dừng quá sớm, cắt ngang cảm xúc trước khi kịp hiểu nó.",
       },
       tamlinh: {
         title: "Chiếc phanh ở cửa ngõ vô thức",
-        body: "Triệt tại Tật Ách có thể đọc như một chiếc phanh ở cửa ngõ vô thức. Khi sự việc quá nhiễu, nó giúp tách khỏi cơn cuốn và trở về chỗ đứng của người quan sát. Sự lùi lại ấy đến tự nhiên, không cần gắng sức.",
+        body: "Tuần hoặc Triệt tại Tật Ách có thể đọc như một chiếc phanh ở cửa ngõ vô thức. Khi sự việc quá nhiễu, nó giúp tách khỏi cơn cuốn và trở về chỗ đứng của người quan sát. Sự lùi lại ấy đến tự nhiên, không cần gắng sức.",
       },
     },
   },
@@ -235,10 +237,26 @@ const PATTERN_TAGS: Record<string, Pick<SpecialPatternMatch, "tier" | "cachType"
   "tu-phu-vu-tuong": { tier: "kinh_dien", cachType: "ky_cach" },
   "sat-pha-tham-hoi-menh": { tier: "phu", cachType: "cach" }, // bộ sao, không phải cách cổ thư (TTL-DECISIONS A.1)
   "triet-o-menh": { tier: "phu", cachType: "cach" },
-  "triet-o-tat": { tier: "phu", cachType: "cach" },
+  "tuan-triet-o-tat": { tier: "kinh_dien", cachType: "ky_cach" }, // Tân Biên 11.1.10: Tuần, Triệt án ngữ ở Tật Ách là cứu giải (TTL-DECISIONS E)
   "phi-hoa-hoi-tu": { tier: "phu", cachType: "cach" },
 };
-const tagged = (p: SpecialPatternMatch): SpecialPatternMatch => (p.tier ? p : { ...p, ...(PATTERN_TAGS[p.id] ?? {}) });
+/** Vì sao thuộc loại đó — cho các mẫu không tự mang `lyDoLoai` (tam-khong và bien-cach tự trả). */
+const PATTERN_LY_DO: Record<string, string> = {
+  "la-vong": "Thìn là Thiên La, Tuất là Địa Võng, hai cung cố định của lưới La Võng; cung nằm trên trục này chịu thế bị giữ lại, chiều thuận nghịch tùy các sao hội chiếu nên chỉ ghi là cách (Tân Biên).",
+  "tu-phu-vu-tuong": "Tử Vi tọa Mệnh, gặp đủ Thiên Phủ, Vũ Khúc, Thiên Tướng trong tam phương tứ chính (Tân Biên): trục, kho, tài, ấn đủ vai nên là kỳ cách.",
+  "sat-pha-tham-hoi-menh": "Thất Sát, Phá Quân, Tham Lang luôn cùng một vòng tam hợp; hội đủ ba sao ở Mệnh là một bộ sao chứ Tân Biên không đặt tên thành cách cổ nên chỉ ghi là cách.",
+  "triet-o-menh": "Triệt án ngữ Mệnh là thế cắt ngang: chính tinh sáng bị che bớt, chính tinh hãm lại sáng lên, nên chiều thuận nghịch tùy chính tinh và chỉ ghi là cách.",
+  "tuan-triet-o-tat": "Tân Biên 11.1.10 xếp Tuần, Triệt án ngữ ở Tật Ách vào nhóm sao cứu giải: sao Không ở cung này chặn bớt phần nặng của bệnh nạn nên là kỳ cách; chính tinh sáng gặp Tuần, Triệt ở Tật Ách không bị tính là phá cách.",
+  "phi-hoa-hoi-tu": "Hai Hóa trở lên cùng đổ về một cung trong giai đoạn đang xem là điểm nóng của giai đoạn, không nghiêng hẳn về thuận hay nghịch nên chỉ ghi là cách.",
+};
+const tagged = (p: SpecialPatternMatch): SpecialPatternMatch => {
+  const withTag = p.tier ? p : { ...p, ...(PATTERN_TAGS[p.id] ?? {}) };
+  return {
+    ...withTag,
+    lyDoLoai: withTag.lyDoLoai ?? PATTERN_LY_DO[withTag.id],
+    evidenceLines: withTag.evidenceLines ?? (withTag.evidence ? [withTag.evidence] : undefined),
+  };
+};
 
 /** Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng cùng nằm trong tam phương tứ chính (không tính Liêm Trinh). */
 export function matchTuPhuVuTuong(starsInTamPhuong: Set<string>): boolean {
@@ -265,29 +283,56 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
     result.push({
       ...PATTERNS.laVong,
       evidence: `Cung ${palace.name} tại ${palaceBranch} (${palaceBranch === "Thìn" ? "Thiên La" : "Địa Võng"}), thuộc trục La Võng Thìn – Tuất.`,
+      evidenceLines: [
+        `cung ${palace.name} (${palaceBranch}), nơi ${palaceBranch === "Thìn" ? "Thiên La" : "Địa Võng"} đóng cố định`,
+        `trục La Võng là hai cung Thìn (Thiên La) và Tuất (Địa Võng); cung này nằm trên trục ấy`,
+      ],
     });
   }
 
-  // ---- Pattern: Triệt ở cung này ----
-  // Phái Việt: Triệt án ngữ CẶP 2 cung kề nhau (iztro: Triệt Lộ + Không Vong).
-  // Cung đang xem thuộc một trong hai cung đó là có Triệt.
+  // ---- Pattern: Triệt ở Mệnh; Tuần, Triệt ở Tật Ách ----
+  // Phái Việt: Tuần, Triệt án ngữ CẶP 2 cung kề nhau (iztro: Triệt Lộ + Không Vong).
+  // Cung đang xem thuộc một trong hai cung đó là có Tuần / Triệt.
   const starsHere = allStarsAt(palaceBranch);
-  const trietPair = resolveTrietTuanPairs(astrolabe).triet;
+  const { triet: trietPair, tuan: tuanPair } = resolveTrietTuanPairs(astrolabe);
   const hasTriet = trietPair
     ? trietPair.branches.includes(palaceBranch)
     : starsHere.includes("Triệt Lộ") || starsHere.includes("Triệt");
-  if (hasTriet) {
-    if (palace.name === "Mệnh") {
-      const vo = palace.majorStars.length === 0;
-      result.push({
-        ...PATTERNS.trietOMenh,
-        evidence: vo
-          ? "Triệt án ngữ cung Mệnh; Mệnh vô chính diệu (Tân Biên: Mệnh vô chính diệu rất cần Tuần, Triệt án ngữ)."
-          : `Triệt án ngữ cung Mệnh có chính tinh ${palace.majorStars.map((st: { name: string }) => st.name).join(", ")} (sao sáng bị Triệt che bớt, sao hãm gặp Triệt thành sáng).`,
-      });
-    } else if (palace.name === "Tật Ách") {
-      result.push({ ...PATTERNS.trietOTat, evidence: "Triệt án ngữ cung Tật Ách (Tân Biên xếp vào nhóm cứu giải)." });
-    }
+  const hasTuan = tuanPair ? tuanPair.branches.includes(palaceBranch) : starsHere.includes("Tuần Không") || starsHere.includes("Tuần");
+  const pairText = (x: { branches: string[] } | null | undefined) => (x ? ` (đóng cặp ${x.branches.join("–")})` : "");
+  const majorLines = palace.majorStars.map((st: { name: string; brightness?: string }) => {
+    const br = normalizeBrightness(st.brightness);
+    return `${st.name}${br ? ` ${br.toLowerCase()} địa` : ""} tọa thủ`;
+  });
+  if (hasTriet && palace.name === "Mệnh") {
+    const vo = palace.majorStars.length === 0;
+    result.push({
+      ...PATTERNS.trietOMenh,
+      evidence: vo
+        ? "Triệt án ngữ cung Mệnh; Mệnh vô chính diệu (Tân Biên: Mệnh vô chính diệu rất cần Tuần, Triệt án ngữ)."
+        : `Triệt án ngữ cung Mệnh có chính tinh ${palace.majorStars.map((st: { name: string }) => st.name).join(", ")} (sao sáng bị Triệt che bớt, sao hãm gặp Triệt thành sáng).`,
+      evidenceLines: [
+        `cung Mệnh (${palaceBranch})${vo ? " vô chính diệu" : ""}`,
+        ...majorLines,
+        `Triệt án ngữ cung này${pairText(trietPair)}`,
+        vo ? "Mệnh vô chính diệu rất cần Tuần, Triệt án ngữ (Tân Biên)" : "chính tinh sáng gặp Triệt bị che bớt, chính tinh hãm gặp Triệt thành sáng (Tân Biên)",
+      ],
+    });
+  }
+  if ((hasTriet || hasTuan) && palace.name === "Tật Ách") {
+    const vo = palace.majorStars.length === 0;
+    const cover = [hasTuan && "Tuần", hasTriet && "Triệt"].filter(Boolean).join(" và ");
+    result.push({
+      ...PATTERNS.tuanTrietOTat,
+      evidence: `${cover} án ngữ cung Tật Ách${vo ? ", Tật Ách vô chính diệu" : ""} (Tân Biên 11.1.10 xếp vào nhóm cứu giải).`,
+      evidenceLines: [
+        `cung Tật Ách (${palaceBranch})${vo ? " vô chính diệu" : ""}`,
+        ...majorLines,
+        ...(hasTuan ? [`Tuần án ngữ cung này${pairText(tuanPair)}`] : []),
+        ...(hasTriet ? [`Triệt án ngữ cung này${pairText(trietPair)}`] : []),
+        "Tuần, Triệt án ngữ Tật Ách thuộc nhóm sao cứu giải (Tân Biên 11.1.10)",
+      ],
+    });
   }
 
   // ---- Pattern: Vô chính diệu đắc Tam Không / kiến Không / gặp Tam Không (Sơn Chu, lyso.vn), bổ sung theo Tân Biên ----
@@ -297,16 +342,16 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
     if (tamKhong.main) {
       const isMenh = tamKhong.palaceName === "Mệnh";
       const bundle = tamKhong.main.kind === "dac" ? (isMenh ? PATTERNS.tamKhongDac : PATTERNS.tamKhongCungDac) : isMenh ? PATTERNS.tamKhongKien : PATTERNS.tamKhongCungKien;
-      result.push({ ...bundle, name: tamKhongMainLabel(tamKhong)!, evidence: evidenceLines.join(" ") });
+      result.push({ ...bundle, name: tamKhongMainLabel(tamKhong)!, evidence: evidenceLines.join(" "), evidenceLines: tamKhongEvidenceLines(tamKhong, "main"), lyDoLoai: tamKhongLyDoLoai(tamKhong, "main") });
     }
     if (tamKhong.tanBien) {
-      result.push({ ...PATTERNS.tamKhongTanBien, name: tamKhongTanBienLabel(tamKhong)!, evidence: evidenceLines.join(" ") });
+      result.push({ ...PATTERNS.tamKhongTanBien, name: tamKhongTanBienLabel(tamKhong)!, evidence: evidenceLines.join(" "), evidenceLines: tamKhongEvidenceLines(tamKhong, "tanBien"), lyDoLoai: tamKhongLyDoLoai(tamKhong, "tanBien") });
     }
   }
 
   // ---- Cách "biến" theo Tân Biên: chính tinh + độ sáng + Tuần/Triệt án ngữ, ứng hợp tuổi (bien-cach.ts) ----
   for (const m of detectBienCach(astrolabe, palaceBranch)) {
-    result.push({ id: m.id, name: m.name, scope: m.scope, layers: m.layers, evidence: m.evidence.join("; "), tier: m.tier, cachType: m.cachType });
+    result.push({ id: m.id, name: m.name, scope: m.scope, layers: m.layers, evidence: m.evidence.join("; "), evidenceLines: m.evidence, lyDoLoai: m.lyDoLoai, tier: m.tier, cachType: m.cachType });
   }
 
   // ---- Pattern: Tử Phủ Vũ Tướng (Tử Vi tọa Mệnh, gặp Phủ Vũ Tướng) + Sát Phá Tham trong tam phương tứ chính Mệnh ----
@@ -325,16 +370,21 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
   if (palace.name === "Mệnh") {
     // Tân Biên: "Cung Mệnh có Tử tọa thủ, gặp Phủ, Vũ, Tướng…" — Tử Vi phải tọa thủ Mệnh; Liêm Trinh không thuộc bộ.
     if (starsHere.includes("Tử Vi") && matchTuPhuVuTuong(starsInTri)) {
+      const where = placementsInTamPhuong(astrolabe, palaceBranch, ["Tử Vi", "Thiên Phủ", "Vũ Khúc", "Thiên Tướng"]);
+      const lines = placementLines(where);
       result.push({
         ...PATTERNS.tuPhuVuTuong,
-        evidence: "Tử Vi tọa thủ Mệnh; Thiên Phủ, Vũ Khúc, Thiên Tướng đều có mặt trong tam phương tứ chính của Mệnh.",
+        evidence: `Tử Vi tọa thủ Mệnh; Thiên Phủ, Vũ Khúc, Thiên Tướng đều có mặt trong tam phương tứ chính của Mệnh (${lines.join("; ")}).`,
+        evidenceLines: [`cung Mệnh (${palaceBranch})`, ...lines, "đủ Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng trong tam phương tứ chính (Liêm Trinh không thuộc bộ)"],
       });
     }
 
     if (matchSatPhaTham(starsInTri)) {
+      const lines = placementLines(placementsInTamPhuong(astrolabe, palaceBranch, ["Thất Sát", "Phá Quân", "Tham Lang"]));
       result.push({
         ...PATTERNS.satPhaThamTrieuMenh,
-        evidence: "Tam phương tứ chính của Mệnh có đủ Thất Sát, Phá Quân, Tham Lang.",
+        evidence: `Tam phương tứ chính của Mệnh có đủ Thất Sát, Phá Quân, Tham Lang (${lines.join("; ")}).`,
+        evidenceLines: [`cung Mệnh (${palaceBranch})`, ...lines, "đủ ba sao Sát, Phá, Tham trong tam phương tứ chính"],
       });
     }
   }

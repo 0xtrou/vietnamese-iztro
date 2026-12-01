@@ -67,6 +67,10 @@ export interface SpecialPatternMatch {
   scope: "chart" | "palace" | "axis" | "triangle";
   layers: Partial<Record<Layer, NarrativeBlock>>;
   evidence: string;
+  /** Dữ kiện ngắn, cụ thể theo lá số, từng dòng một ("Vì sao thành cách" trên UI). `evidence` là bản nối liền cho payload LLM. */
+  evidenceLines?: string[];
+  /** Một câu: vì sao cách này là kỳ cách / phản vi kỳ cách / phá cách / cách (kèm nguồn ngắn). */
+  lyDoLoai?: string;
   /** kinh_dien (mặc định): hiện trên ô cung bản đồ; phu: chỉ hiện ở trang cung. */
   tier?: "kinh_dien" | "phu";
   /** ky_cach | phan_vi_ky_cach | pha_cach | cach (mặc định cach). */
