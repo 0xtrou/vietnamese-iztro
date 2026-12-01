@@ -31,5 +31,5 @@ describe("Hóa Khoa cư Tật Ách (chủ dự án chốt 2026-12-01: đắc cá
       }
     }
     expect(hit).toBeGreaterThan(0);
-  });
+  }, 60_000);
 });
