@@ -107,7 +107,8 @@ describe("Tật Ách: đắc cách thường gặp Triệt thành đắc cách h
   const p = at(compute(SAMPLE), "Thìn");
   it("Liêm Phủ sáng, đắc vòng Thái Tuế, Tứ Linh chầu → đắc cách hạn chế", () => {
     for (const n of ["Liêm Phủ sáng", "Đắc vòng Thái Tuế (Tuế Hổ Phù)", "Tứ Linh chầu (Long, Phượng, Hổ, Cái hội về)"]) {
-      expect(p.cachCuc.find((c) => c.label === n)?.cachType, n).toBe("dac_cach_bi_pha");
+      const c = p.cachCuc.find((x) => x.label === `${n} (gặp Triệt)`);
+      expect(c?.cachType, n).toBe("dac_cach_bi_pha");
     }
   });
   it("Tuần, Triệt án ngữ cung Tật Ách vẫn là đắc cách", () => {
@@ -188,7 +189,7 @@ describe("đắc cách hạn chế (đắc cách gặp Tuần/Triệt án ngữ 
     const cards = mui.cachCuc.filter((c) => c.label.includes("Nhật Nguyệt giáp Tài (Phủ cư Mùi)"));
     expect(cards).toHaveLength(1);
     const c = cards[0];
-    expect(c.label).toBe("Nhật Nguyệt giáp Tài (Phủ cư Mùi)");
+    expect(c.label).toBe("Nhật Nguyệt giáp Tài (Phủ cư Mùi) (gặp Triệt)");
     expect(c.cachType).toBe("dac_cach_bi_pha");
     expect(c.evidence.join(" ")).toMatch(/Triệt án ngữ cung này \(đóng cặp [^)]*Mùi[^)]*\)/);
     expect(c.lyDoLoai).toMatch(/đắc cách hạn chế/);

@@ -131,12 +131,12 @@ const PATTERNS: Record<string, PatternBundle> = {
   },
   tuPhuVuTuong: {
     id: "tu-phu-vu-tuong",
-    name: "Tử Phủ Vũ Tướng",
+    name: "Tử Vũ Phủ Tướng",
     scope: "chart",
     layers: {
       truyenthong: {
         title: "Tử, Phủ, Vũ, Tướng cùng vòng tam hợp",
-        body: "Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng cùng đi trong một vòng tam hợp (hoặc Tử Vi tọa thủ gặp đủ ba sao kia trong tam phương tứ chính); Liêm Trinh cùng vòng thì gọi đủ là Tử Phủ Vũ Tướng Liêm. Tân Biên luận cách này cho cung Mệnh; ở cung khác là luận rộng ra cho việc của cung ấy. Tân Biên nêu Tử Vi gặp Phủ, Vũ, Tướng cùng nhiều sao sáng sủa là cách uy quyền (quân thần khánh hội), nhưng có Kình, Kiếp hội hợp thì khó dựng nghiệp lớn trong thời loạn; Tử Vi và Thiên Phủ đều kỵ Tuần, Triệt án ngữ. Trong bộ này Tử Vi chủ định hướng, Thiên Phủ giữ kho, Vũ Khúc là tài tinh, Thiên Tướng là quyền tinh. Đọc theo hướng phản chiếu, đây là nhóm sao thiên về tổ chức và gánh vác.",
+        body: "Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng cùng đi trong một vòng tam hợp (hoặc Tử Vi tọa thủ gặp đủ ba sao kia trong tam phương tứ chính); Liêm Trinh cùng vòng thì gọi đủ là Tử Vũ Phủ Tướng Liêm. Phân biệt với Tử Vũ Liêm Sát Phá Tham: ở đây Tử, Vũ, Liêm đi cùng Phủ (kho) và Tướng (ấn) nên thiên về giữ nền, tổ chức, quản trị; vòng tam hợp còn lại của lá số là Sát Phá Tham thuần. Có đủ bộ này thì không tách thêm thẻ Phủ Tướng hay Phủ Tướng triều viên. Tân Biên luận cách này cho cung Mệnh; ở cung khác là luận rộng ra cho việc của cung ấy. Tân Biên nêu Tử Vi gặp Phủ, Vũ, Tướng cùng nhiều sao sáng sủa là cách uy quyền (quân thần khánh hội), nhưng có Kình, Kiếp hội hợp thì khó dựng nghiệp lớn trong thời loạn; Tử Vi và Thiên Phủ đều kỵ Tuần, Triệt án ngữ. Trong bộ này Tử Vi chủ định hướng, Thiên Phủ giữ kho, Vũ Khúc là tài tinh, Thiên Tướng là quyền tinh. Đọc theo hướng phản chiếu, đây là nhóm sao thiên về tổ chức và gánh vác.",
       },
       tamly: {
         title: "Sức tự chủ mạnh",
@@ -370,7 +370,7 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
   // Tử Phủ Vũ Tướng (Liêm) — chủ dự án chốt 2026-12-01: là bộ chính tinh, xét ở mọi cung theo tam hợp.
   //  (a) đủ Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng trong vòng tam hợp của cung (cả ba cung của vòng đều mang bộ này), hoặc
   //  (b) Tử Vi tọa thủ, gặp đủ Phủ, Vũ, Tướng trong tam phương tứ chính (lời Tân Biên cho Mệnh, có tính xung chiếu).
-  //  Liêm Trinh cùng vòng thì gọi đủ là Tử Phủ Vũ Tướng Liêm.
+  //  Liêm Trinh cùng vòng thì gọi đủ là Tử Vũ Phủ Tướng Liêm (phân biệt với Tử Vũ Liêm Sát Phá Tham).
   const starsTamHop = new Set<string>();
   triBranches.forEach((b) => allStarsAt(b).forEach((s) => starsTamHop.add(s)));
   const tpvtTamHop = matchTuPhuVuTuong(starsTamHop);
@@ -383,7 +383,7 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
     const scopeText = tpvtTamHop ? `trong vòng tam hợp ${triBranches.join(" – ")}` : "trong tam phương tứ chính";
     result.push({
       ...PATTERNS.tuPhuVuTuong,
-      name: liem ? "Tử Phủ Vũ Tướng Liêm" : PATTERNS.tuPhuVuTuong.name,
+      name: liem ? "Tử Vũ Phủ Tướng Liêm" : PATTERNS.tuPhuVuTuong.name,
       evidence: `${tpvtTamHop ? "" : `Tử Vi tọa thủ cung ${palace.name}; `}đủ ${set} ${scopeText} (${lines.join("; ")}).`,
       evidenceLines: [`cung ${palace.name} (${palaceBranch})${tpvtTamHop ? ` thuộc vòng tam hợp ${triBranches.join(" – ")}` : ""}`, ...lines, `đủ ${set} ${scopeText}`],
     });

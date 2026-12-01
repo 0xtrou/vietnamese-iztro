@@ -92,6 +92,8 @@ export function applyDacCachBiPha(
     if (h.cach_type !== "ky_cach" || ruleNeedsTuanTriet(h)) return h;
     return {
       ...h,
+      // Ghi rõ vì sao hạn chế ngay trong tên (chủ dự án chốt 2026-12-01): "… (gặp Tuần)", "… (gặp Triệt)".
+      vi_label: `${h.vi_label || h.name} (gặp ${coverName})`,
       cach_type: "dac_cach_bi_pha",
       ly_do_loai: lyDo(h.ly_do_loai),
       evidence: withCover(h.evidence),
@@ -102,7 +104,7 @@ export function applyDacCachBiPha(
   const outSpecials = specials.map((sp): SpecialPatternMatch => {
     if (sp.cachType !== "ky_cach" || SPECIAL_EXEMPT.test(sp.id)) return sp;
     const lines = sp.evidenceLines?.length ? sp.evidenceLines : sp.evidence ? [sp.evidence] : [];
-    return { ...sp, cachType: "dac_cach_bi_pha", lyDoLoai: lyDo(sp.lyDoLoai), evidenceLines: withCover(lines) };
+    return { ...sp, name: `${sp.name} (gặp ${coverName})`, cachType: "dac_cach_bi_pha", lyDoLoai: lyDo(sp.lyDoLoai), evidenceLines: withCover(lines) };
   });
   return { rules: outRules, specials: outSpecials };
 }
