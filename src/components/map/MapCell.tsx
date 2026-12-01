@@ -180,7 +180,7 @@ export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, onOpen, 
         </span>
       )}
 
-      {compact ? <CompactBody cell={cell} cach={cachLines} combo={combo} comboHref={comboHref} /> : <FullBody cell={cell} cach={cachLines} combo={combo} comboHref={comboHref} />}
+      {compact ? <CompactBody cell={cell} /> : <FullBody cell={cell} cach={cachLines} combo={combo} comboHref={comboHref} />}
 
       {selected && onOpen && !compact && (
         <button
@@ -364,7 +364,11 @@ function FullBody({ cell, cach, combo, comboHref }: { cell: CellModel; cach: Cel
   );
 }
 
-function CompactBody({ cell, cach, combo, comboHref }: { cell: CellModel; cach: CellCachLine[]; combo?: PalaceCombo; comboHref?: (b: string) => string }) {
+/**
+ * Ô cung trên điện thoại: chỉ tên cung (ở MapCell), sao chính + độ sáng + chấm Hóa, chi cung và chấm phi Hóa đáp.
+ * Cố ý KHÔNG hiện cách cục (badge đếm, tên cách) cho đỡ rối; xem đủ ở trang cung ("Xem luận giải").
+ */
+function CompactBody({ cell }: { cell: CellModel }) {
   const stars = cell.major.length > 0 ? cell.major : cell.minor.slice(0, 2);
   const abbr = (b: string | null) => (b ? b.slice(0, 1) : "");
   return (
@@ -378,7 +382,6 @@ function CompactBody({ cell, cach, combo, comboHref }: { cell: CellModel; cach: 
           </div>
         ))}
       </div>
-      <CachList cach={cach} compact combo={combo} comboHref={comboHref} />
       <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 3, fontSize: 9.5, color: "var(--ink-soft)" }}>
         <span style={{ whiteSpace: "nowrap" }}>{cell.branch}</span>
         <span style={{ display: "flex", gap: 2 }} aria-hidden>
