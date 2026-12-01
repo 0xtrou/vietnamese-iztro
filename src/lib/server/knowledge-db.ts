@@ -25,7 +25,7 @@ import type {
 /** Bump khi shape table thay đổi (kèm migration). */
 // TĂNG mỗi khi seed lại knowledge (0002_knowledge.sql): /api/knowledge cache body theo version
 // (isolate + Cloudflare Cache API), không bump thì client nhận bản cũ.
-export const KNOWLEDGE_VERSION = "k13"; // k13: viết lại giọng Tràng Sinh (12 sao, 20 bộ, 55 cách cục); k12: Tử Phủ Vũ Tướng self_stars, nghĩa gốc cung, Hỏa/Linh theo TTL. k11: đối chiếu Tân Biên (sao, độ sáng, cách cục 322, sao mới); k10: + bảng tuvi_than_cu (Thân cư 6 cung); k9: + bảng tuvi_trang_sinh (vòng Tràng Sinh: 12 sao + 4 bộ tam hợp × nhóm cung); k8: bảng độ sáng 14 chính tinh theo phái Việt
+export const KNOWLEDGE_VERSION = "k14"; // k14: Vô chính diệu đắc Tam Không, kiến Không (4 cách cục); k13: viết lại giọng Tràng Sinh (12 sao, 20 bộ, 55 cách cục); k12: Tử Phủ Vũ Tướng self_stars, nghĩa gốc cung, Hỏa/Linh theo TTL. k11: đối chiếu Tân Biên (sao, độ sáng, cách cục 322, sao mới); k10: + bảng tuvi_than_cu (Thân cư 6 cung); k9: + bảng tuvi_trang_sinh (vòng Tràng Sinh: 12 sao + 4 bộ tam hợp × nhóm cung); k8: bảng độ sáng 14 chính tinh theo phái Việt
 
 interface CacheEntry {
   dump: KnowledgeDump;
