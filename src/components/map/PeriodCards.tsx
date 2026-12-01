@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { buildCacheKey } from "@/lib/llm-cache";
 import type { PeriodInfo, PeriodKind } from "@/lib/iztro-service";
 import { SYNTHESIS_USER_ERROR } from "@/lib/user-facing-errors";
-import { Markdown } from "@/components/Markdown";
+import { BookReader } from "@/components/book";
 import { useSettings } from "@/lib/settings-context";
 import { Skel } from "@/components/skeleton/Skel";
 import { LlmBlockSkeleton } from "@/components/skeleton/LlmBlockSkeleton";
@@ -257,6 +257,28 @@ export function PeriodSynthesisCard({
   const started = text.length > 0 || done || error !== null;
   const label = PERIOD_KIND_LABEL[periodKind] ?? periodKind;
 
+  if (started && !error) {
+    return (
+      <BookReader
+        eyebrow={`Luận giải ${label.toLowerCase()}${fromCache && done ? " · đã lưu" : ""}`}
+        title={period.label}
+        text={text}
+        done={done}
+        actions={
+          done ? (
+            <button onClick={() => fetchAndStream(true)} className="btn btn-ghost" style={{ padding: "5px 12px", fontSize: 12 }}>
+              Luận lại
+            </button>
+          ) : (
+            <button type="button" disabled className="btn btn-ghost" style={{ padding: "5px 12px", fontSize: 12 }}>
+              <span className="spinner" /> Đang luận…
+            </button>
+          )
+        }
+      />
+    );
+  }
+
   return (
     <div
       style={{
@@ -364,23 +386,7 @@ export function PeriodSynthesisCard({
         >
           {error}
         </div>
-      ) : (
-        <article
-          className="prose-llm"
-          style={{
-            paddingTop: 4,
-            borderTop: "1px solid var(--rule-soft)",
-          }}
-        >
-          <Markdown text={text} />
-          {!done && text && <span className="streaming-cursor" />}
-          {!done && !text && (
-            <div style={{ color: "var(--ink-3)", fontSize: 13 }}>
-              Đang luận giải {label.toLowerCase()}…
-            </div>
-          )}
-        </article>
-      )}
+      ) : null}
     </div>
   );
 }

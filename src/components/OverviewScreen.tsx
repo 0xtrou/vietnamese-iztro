@@ -1,7 +1,7 @@
 "use client";
 
 import { SignInHint } from "./SignInHint";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Astrolabe,
   BirthInput,
@@ -27,7 +27,7 @@ import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
 import { buildCacheKey } from "@/lib/llm-cache";
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
-import { Markdown } from "./Markdown";
+import { BookReader, BookAppendix, BookAppendixSection, BookShell, BookTocItem, BookSlotActive, useReadingTab } from "./book";
 import { ChartCenterInfoCard } from "./ChartCenterInfoCard";
 import { AppNav } from "./nav/AppNav";
 import { Crumb, DetailBar, chartNavInfo, periodQuery } from "./detail/DetailBar";
@@ -107,7 +107,6 @@ export function OverviewScreen({
 }: OverviewProps) {
   const { frame, layer } = useSettings();
   const { status: knowledgeStatus, index } = useKnowledge();
-  useScrollToHash(knowledgeStatus === "ready");
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
@@ -150,65 +149,161 @@ export function OverviewScreen({
             </h1>
           </div>
 
-          {/* Chart center info + LLM synthesis Khung lá số (2-col) */}
-          <KhungLaSoCard
+          <OverviewBook
             astrolabe={astrolabe}
             chartId={chartId}
             layer={layer}
             frame={frame}
             period={period}
             isOwner={isOwner}
+            knowledgeStatus={knowledgeStatus}
+            index={index}
           />
-
-          {(knowledgeStatus === "loading" || knowledgeStatus === "idle") && (
-            <SkelRegion label="Đang tải kiến thức Tử Vi" style={{ display: "grid", gap: 18 }}>
-              {DOMAIN_ORDER.map((d) => (
-                <Skel key={d} h={260} r={14} />
-              ))}
-            </SkelRegion>
-          )}
-          {knowledgeStatus === "error" && (
-            <div
-              style={{
-                padding: 16,
-                border: "1px solid var(--crimson)",
-                borderRadius: 8,
-                color: "var(--crimson)",
-                fontSize: 13,
-              }}
-            >
-              {KNOWLEDGE_USER_ERROR}
-            </div>
-          )}
-
-          {knowledgeStatus === "ready" && index && (
-            <div style={{ display: "grid", gap: 18 }}>
-              <TrangSinhChart astrolabe={astrolabe} />
-              {DOMAIN_ORDER.map((domain) => (
-                <DomainCard
-                  key={`${domain}-${frame}-${layer}`}
-                  chartId={chartId}
-                  domain={domain}
-                  pack={buildDomainKnowledgePack({
-                    astrolabe,
-                    period,
-                    index,
-                    domain,
-                  })}
-                  layer={layer}
-                  frame={frame}
-                  period={period}
-                  isOwner={isOwner}
-                  index={index}
-                  astrolabe={astrolabe}
-                />
-              ))}
-            </div>
-          )}
         </div>
 
       </main>
     </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Luận giải chung dạng sách: tab Đọc (mỗi bài một chương, chọn chương) + tab Dữ kiện (phụ lục).
+// Mọi chương đều được mount (chương khác chỉ ẩn) để bài đang viết không bị ngắt khi đổi chương.
+
+type ChapterKey = "khung" | OverviewDomain;
+
+function chapterFromHash(): ChapterKey | null {
+  if (typeof window === "undefined") return null;
+  const h = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+  if (h === "khung-la-so") return "khung";
+  const m = /^khia-canh-(.+)$/.exec(h);
+  return m && (DOMAIN_ORDER as readonly string[]).includes(m[1]) ? (m[1] as OverviewDomain) : null;
+}
+
+function OverviewBook({
+  astrolabe,
+  chartId,
+  layer,
+  frame,
+  period,
+  isOwner,
+  knowledgeStatus,
+  index,
+}: {
+  astrolabe: Astrolabe;
+  chartId: string;
+  layer: Layer;
+  frame: Frame;
+  period: PeriodInfo;
+  isOwner: boolean;
+  knowledgeStatus: string;
+  index: KnowledgeIndex | null;
+}) {
+  const [tab, setTab] = useReadingTab(isOwner ? "doc" : "du-kien", ["phu-luc", "trang-sinh"]);
+  const [chapter, setChapter] = useState<ChapterKey>("khung");
+  useEffect(() => {
+    const sync = () => {
+      const c = chapterFromHash();
+      if (c) { setChapter(c); setTab("doc"); }
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [setTab]);
+  useScrollToHash(knowledgeStatus === "ready" && tab === "du-kien");
+
+  const chapters: { key: ChapterKey; label: string }[] = [
+    { key: "khung", label: "Khung lá số" },
+    ...DOMAIN_ORDER.map((d) => ({ key: d as ChapterKey, label: DOMAIN_LABELS[d] })),
+  ];
+  const ci = chapters.findIndex((c) => c.key === chapter);
+  const goChapter = (k: ChapterKey) => {
+    setChapter(k);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  const centerInfo = buildChartCenterInfo(astrolabe);
+
+  // Mục lục nhiều chương: danh sách chương; chương đang mở hiện các mục con ngay bên dưới.
+  const chapterToc = (slot: ReactNode) => (
+    <div className="book-toc-list">
+      {chapters.map((c, i) => (
+        <Fragment key={c.key}>
+          <BookTocItem active={c.key === chapter} onClick={() => goChapter(c.key)}>
+            <span className="book-toc-num">{i + 1}</span>
+            {c.label}
+          </BookTocItem>
+          {c.key === chapter ? <div className="book-toc-nested">{slot}</div> : null}
+        </Fragment>
+      ))}
+    </div>
+  );
+
+  return (
+    <BookShell tab={tab} onTab={setTab} toc={tab === "doc" ? chapterToc : undefined}>
+      {tab === "doc" && (
+        <>
+          {!isOwner ? (
+            <div style={{ padding: "14px 16px", border: "1px solid var(--rule-soft)", borderRadius: 14, background: "var(--paper-raised)", fontSize: 13, color: "var(--ink-soft)", textAlign: "center" }}>
+              Luận giải chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ dữ kiện ở mục Dữ kiện.
+              <SignInHint />
+            </div>
+          ) : (
+            chapters.map((c) => (
+              <div key={`${c.key}-${frame}-${layer}`} id={c.key === "khung" ? "khung-la-so" : `khia-canh-${c.key}`} hidden={c.key !== chapter}>
+                <BookSlotActive active={c.key === chapter}>
+                  {c.key === "khung" ? (
+                    <ChartFrameSynthesis chartId={chartId} layer={layer} frame={frame} period={period} isOwner={isOwner} />
+                  ) : (
+                    <DomainPhase2 chartId={chartId} domain={c.key} layer={layer} frame={frame} period={period} isOwner={isOwner} />
+                  )}
+                </BookSlotActive>
+              </div>
+            ))
+          )}
+          <div className="book-chapter-nav">
+            <button type="button" className="btn btn-ghost" disabled={ci <= 0} onClick={() => goChapter(chapters[ci - 1].key)}>
+              ‹ {ci > 0 ? chapters[ci - 1].label : "Chương trước"}
+            </button>
+            <button type="button" className="btn btn-ghost" disabled={ci >= chapters.length - 1} onClick={() => goChapter(chapters[ci + 1].key)}>
+              {ci < chapters.length - 1 ? chapters[ci + 1].label : "Chương sau"} ›
+            </button>
+          </div>
+        </>
+      )}
+
+      {tab === "du-kien" && (
+        <>
+          {knowledgeStatus === "error" && (
+            <div style={{ padding: 16, border: "1px solid var(--crimson)", borderRadius: 8, color: "var(--crimson)", fontSize: 13, marginBottom: 12 }}>
+              {KNOWLEDGE_USER_ERROR}
+            </div>
+          )}
+          <BookAppendix eyebrow={`Phụ lục · ${period.label}`} title="Dữ kiện luận giải chung">
+            {centerInfo ? (
+              <BookAppendixSection id="phu-luc-khung" title="Khung lá số">
+                <ChartCenterInfoCard info={centerInfo} variant="wide" />
+              </BookAppendixSection>
+            ) : null}
+            <BookAppendixSection id="phu-luc-trang-sinh" title="Vòng Tràng Sinh toàn lá số">
+              <TrangSinhChart astrolabe={astrolabe} />
+            </BookAppendixSection>
+            {DOMAIN_ORDER.map((d) => (
+              <BookAppendixSection key={d} id={`phu-luc-${d}`} title={DOMAIN_LABELS[d]}>
+                <p style={{ margin: "0 0 10px", fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.55 }}>{DOMAIN_DESCRIPTIONS[d]}</p>
+                {knowledgeStatus === "ready" && index ? (
+                  <>
+                    {d === "body" && <ThanCuSummary astrolabe={astrolabe} />}
+                    <DomainPhase1 pack={buildDomainKnowledgePack({ astrolabe, period, index, domain: d })} />
+                  </>
+                ) : knowledgeStatus === "error" ? null : (
+                  <Skel h={200} r={12} />
+                )}
+              </BookAppendixSection>
+            ))}
+          </BookAppendix>
+        </>
+      )}
+    </BookShell>
   );
 }
 
@@ -650,6 +745,28 @@ function DomainPhase2({
 
   const started = text.length > 0 || done || error !== null;
 
+  if (started && !error) {
+    return (
+      <BookReader
+        eyebrow={`Luận giải khía cạnh${fromCache && done ? " · đã lưu" : ""}`}
+        title={DOMAIN_LABELS[domain]}
+        text={text}
+        done={done}
+        actions={
+          done ? (
+            <button onClick={() => fetchAndStream(true)} className="btn btn-ghost" style={{ padding: "5px 12px", fontSize: 12 }}>
+              Luận lại
+            </button>
+          ) : (
+            <button type="button" disabled className="btn btn-ghost" style={{ padding: "5px 12px", fontSize: 12 }}>
+              <span className="spinner" /> Đang luận…
+            </button>
+          )
+        }
+      />
+    );
+  }
+
   return (
     <div>
       <div
@@ -755,23 +872,7 @@ function DomainPhase2({
         >
           {error}
         </div>
-      ) : (
-        <div
-          className="prose-llm"
-          style={{
-            borderTop: "1px solid var(--rule-soft)",
-            paddingTop: 10,
-          }}
-        >
-          <Markdown text={text} />
-          {!done && text && <span className="streaming-cursor" />}
-          {!done && !text && (
-            <div style={{ color: "var(--ink-faint)", fontSize: 13 }}>
-              Đang luận giải khía cạnh…
-            </div>
-          )}
-        </div>
-      )}
+      ) : null}
     </div>
   );
 }
@@ -986,6 +1087,28 @@ function ChartFrameSynthesis({
 
   const started = text.length > 0 || done || error !== null;
 
+  if (started && !error) {
+    return (
+      <BookReader
+        eyebrow={`Luận giải khung lá số${fromCache && done ? " · đã lưu" : ""}`}
+        title={"Khung lá số"}
+        text={text}
+        done={done}
+        actions={
+          done ? (
+            <button onClick={() => fetchAndStream(true)} className="btn btn-ghost" style={{ padding: "5px 12px", fontSize: 12 }}>
+              Luận lại
+            </button>
+          ) : (
+            <button type="button" disabled className="btn btn-ghost" style={{ padding: "5px 12px", fontSize: 12 }}>
+              <span className="spinner" /> Đang luận…
+            </button>
+          )
+        }
+      />
+    );
+  }
+
   return (
     <div>
       <div
@@ -1082,20 +1205,7 @@ function ChartFrameSynthesis({
         >
           {error}
         </div>
-      ) : (
-        <div
-          className="prose-llm"
-          
-        >
-          <Markdown text={text} />
-          {!done && text && <span className="streaming-cursor" />}
-          {!done && !text && (
-            <div style={{ color: "var(--ink-faint)", fontSize: 13 }}>
-              Đang luận giải khung lá số…
-            </div>
-          )}
-        </div>
-      )}
+      ) : null}
     </div>
   );
 }

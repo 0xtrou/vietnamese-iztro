@@ -1,5 +1,7 @@
 "use client";
 
+import { chartNavInfo } from "@/components/detail/DetailBar";
+
 /**
  * Khung chung cho 3 trang thiết lập của lá số (thay drawer cũ):
  *   /chart/<id>/cach-luan · /chart/<id>/thong-tin (chủ) · /chart/<id>/ket-noi (chủ)
@@ -21,11 +23,10 @@ const TITLE: Record<SettingsPage, { title: string; sub: string }> = {
 
 export function ChartSettingsShell({ chart, isOwner, page }: { chart: ChartRow; isOwner: boolean; page: SettingsPage }) {
   const t = TITLE[page];
-  const subtitle = `${chart.input.gender === "female" ? "Nữ" : "Nam"} · ${chart.input.date}`;
   return (
     <>
       <AppNav
-        chart={{ id: chart.id, name: chart.name, subtitle }}
+        chart={chartNavInfo(chart.id, chart.input)}
         active={page}
         isOwner={isOwner}
         input={chart.input}

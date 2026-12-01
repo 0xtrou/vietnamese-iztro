@@ -1,7 +1,24 @@
+"use client";
+
+import { Suspense } from "react";
 import { Skel } from "./Skel";
+import { useHasInstantNav } from "../nav/InstantNav";
+
+/** Dải đường dẫn của DetailBar; khi header thật đã vẽ ngay (InstantNav, gồm cả đường dẫn) thì không hiện gì. */
+export function DetailBarSkeleton(props: { crumbW?: number; chip?: boolean; steps?: boolean }) {
+  return (
+    <Suspense fallback={<DetailBarSkeletonBody {...props} />}>
+      <DetailBarOrNothing {...props} />
+    </Suspense>
+  );
+}
+
+function DetailBarOrNothing(props: { crumbW?: number; chip?: boolean; steps?: boolean }) {
+  return useHasInstantNav() ? null : <DetailBarSkeletonBody {...props} />;
+}
 
 /** Dải đường dẫn của DetailBar (cùng khung: padding 8px, nút 44px, viền dưới). */
-export function DetailBarSkeleton({ crumbW = 120, chip = true, steps = false }: { crumbW?: number; chip?: boolean; steps?: boolean }) {
+function DetailBarSkeletonBody({ crumbW = 120, chip = true, steps = false }: { crumbW?: number; chip?: boolean; steps?: boolean }) {
   return (
     <div style={{ borderBottom: "1px solid var(--rule-soft)", background: "var(--paper)" }}>
       <div
