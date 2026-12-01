@@ -89,15 +89,27 @@ function Explainer({ id, type, anchor, onClose }: { id: string; type: CachTypeKe
   }, [sheet, anchor]);
 
   useEffect(() => {
-    ref.current?.querySelector<HTMLElement>("[data-close]")?.focus();
+    const onEsc = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onEsc);
     const onDown = (e: PointerEvent) => {
       const t = e.target as Node;
       if (ref.current?.contains(t) || anchor.current?.contains(t)) return;
       onClose();
     };
     document.addEventListener("pointerdown", onDown, true);
-    return () => document.removeEventListener("pointerdown", onDown, true);
+    return () => {
+      document.removeEventListener("keydown", onEsc);
+      document.removeEventListener("pointerdown", onDown, true);
+    };
   }, [anchor, onClose]);
+
+  // Đưa focus vào hộp khi đã hiện (popover desktop ẩn tới khi có vị trí).
+  const ready = sheet || !!pos;
+  useEffect(() => {
+    if (ready) ref.current?.querySelector<HTMLElement>("[data-close]")?.focus({ preventScroll: true });
+  }, [ready]);
 
   const onKey = (e: KeyboardEvent) => {
     e.stopPropagation();

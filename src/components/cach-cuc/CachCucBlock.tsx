@@ -8,7 +8,8 @@ import type { PeriodInfo } from "@/lib/iztro-service";
 import { useSettings } from "@/lib/settings-context";
 import { Skel, SkelRegion } from "@/components/skeleton/Skel";
 import { Markdown } from "@/components/Markdown";
-import { CACH_CUC_ANCHOR, CACH_TYPE_LABEL, useCachCuc, type CachCucItem, type SpecialPatternItem } from "./useCachCuc";
+import { CachTypeChip } from "./CachTypeChip";
+import { CACH_CUC_ANCHOR, useCachCuc, type CachCucItem, type SpecialPatternItem } from "./useCachCuc";
 
 const eyebrow = { fontSize: 11, letterSpacing: 1.3, textTransform: "uppercase" as const, color: "var(--ink-soft)", fontWeight: 600 };
 const card = { border: "1px solid var(--rule)", borderRadius: 10, background: "var(--paper)", minWidth: 0 };
@@ -66,7 +67,7 @@ function CachCucCard({ item }: { item: CachCucItem }) {
   return (
     <div style={{ ...card, padding: "10px 12px", display: "flex", flexDirection: "column", gap: 4 }}>
       <span style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, lineHeight: 1.35, overflowWrap: "anywhere" }}>{item.label || item.name}</span>
-      <TypeChip type={item.cachType} />
+      <CachTypeChip type={item.cachType} />
       <Proof lines={item.evidence} reason={item.lyDoLoai} />
       {item.outcomeSummary && <span style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.55 }}>{item.outcomeSummary}</span>}
       {hasMore && (
@@ -130,7 +131,7 @@ function SpecialCard({ item, layer }: { item: SpecialPatternItem; layer: string 
     <div style={{ ...card, padding: "10px 12px", display: "flex", flexDirection: "column", gap: 6 }}>
       <div style={{ ...eyebrow, fontSize: 10 }}>Mẫu đặc biệt</div>
       <div style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, lineHeight: 1.35, overflowWrap: "anywhere" }}>{item.name}</div>
-      {item.cachType && <TypeChip type={item.cachType} />}
+      {item.cachType && <CachTypeChip type={item.cachType} />}
       <Proof lines={item.evidenceLines?.length ? item.evidenceLines : item.evidence ? [item.evidence] : []} reason={item.lyDoLoai} />
       {block?.body && (
         <div style={{ fontFamily: "var(--serif)", fontSize: 16, lineHeight: 1.6 }}>
@@ -138,14 +139,5 @@ function SpecialCard({ item, layer }: { item: SpecialPatternItem; layer: string 
         </div>
       )}
     </div>
-  );
-}
-
-/** Chip nhãn loại — vuông góc (không bo). */
-function TypeChip({ type }: { type: CachCucItem["cachType"] }) {
-  return (
-    <span style={{ alignSelf: "flex-start", fontSize: 11, letterSpacing: 0.4, fontWeight: 600, padding: "1px 6px", border: "1px solid var(--rule)", borderRadius: 0, color: "var(--ink-soft)", background: "var(--paper-deep)" }}>
-      {CACH_TYPE_LABEL[type]}
-    </span>
   );
 }
