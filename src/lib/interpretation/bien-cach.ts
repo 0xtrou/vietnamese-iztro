@@ -107,8 +107,9 @@ const NHAT_NGUYET = new Set(["Thái Dương", "Thái Âm"]);
 /** Nguồn cho cách "hãm gặp Tuần/Triệt": Thái Dương 3.5, Thái Âm 3.8, sao khác theo nguyên tắc chung của hai mục đó. */
 function hamRef(ham: MajorAt[]): string {
   const refs = [ham.some((m) => m.name === "Thái Dương") && "Tân Biên 3.5", ham.some((m) => m.name === "Thái Âm") && "Tân Biên 3.8"].filter(Boolean) as string[];
-  if (ham.some((m) => m.name !== "Thái Dương" && m.name !== "Thái Âm")) refs.push("nguyên tắc chung của Tân Biên 3.5, 3.8");
-  return refs.join("; ");
+  const other = ham.some((m) => m.name !== "Thái Dương" && m.name !== "Thái Âm");
+  if (other) return `${refs.length ? `${refs.join(", ")} và ` : ""}nguyên tắc chung của Tân Biên 3.5, 3.8 cho chính tinh khác`;
+  return refs.join(", ");
 }
 
 function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
@@ -354,7 +355,7 @@ function detectTuoi(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
     const m = majors.find((x) => x.name === r.star);
     if (!m || m.brightness !== "Hãm") continue;
     const evidence = `${r.star} hãm địa tọa thủ Mệnh tại ${branch}, tuổi ${stem}`;
-    const evidenceLines = [`cung Mệnh (${branch})`, `${r.star} hãm địa tọa thủ`, `thiên can năm sinh là ${stem}, thuộc nhóm tuổi sách nêu (${r.stems.join(", ")})`];
+    const evidenceLines = [`cung Mệnh (${branch})`, `${r.star} hãm địa tọa thủ`, `tuổi ${stem} (thiên can năm sinh), thuộc nhóm tuổi sách nêu: ${r.stems.join(", ")}`];
     out.push({
       id: r.id,
       name: r.name,

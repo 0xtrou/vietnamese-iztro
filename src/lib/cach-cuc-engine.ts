@@ -406,24 +406,27 @@ export function explainRuleMatch(rule: CachCucRule, a: AstrolabeLike, palaceBran
       if (hint && PLACE_WORD[hint] !== rel) continue; // sao đứng sai chỗ `where` đòi thì không phải dữ kiện của cách này
       const br = brightnessOf(p, name);
       const star = br ? `${name} ${BRIGHT_VI[br] ?? br.toLowerCase()}` : name;
-      const how = p === palace ? "tọa thủ" : rel === "giáp" ? `giáp từ ${p.name} (${p.earthlyBranch}, cung kề)` : rel === "nhị hợp" ? `ở ${p.name} (${p.earthlyBranch}, nhị hợp)` : `chiếu từ ${p.name} (${p.earthlyBranch}, ${rel})`;
+      const an = name === "Tuần" || name === "Triệt";
+      const how = p === palace ? (an ? "án ngữ cung này" : "tọa thủ") : rel === "giáp" ? `giáp từ ${p.name} (${p.earthlyBranch}, cung kề)` : rel === "nhị hợp" ? `ở ${p.name} (${p.earthlyBranch}, nhị hợp)` : `chiếu từ ${p.name} (${p.earthlyBranch}, ${rel})`;
       starLines.push({ rank: RELATION_RANK[rel] ?? 9, offset, order, text: `${star} ${how}${branchesOk ? ", đúng chi cách đòi" : ""}` });
     }
   });
   starLines.sort((x, y) => x.rank - y.rank || x.offset - y.offset || x.order - y.order);
   for (const l of starLines) if (!lines.includes(l.text)) lines.push(l.text);
 
-  // Độ sáng thỏa điều kiện
+  // Độ sáng thỏa điều kiện (một dòng)
+  const brLines: string[] = [];
   for (const [rawName, required] of Object.entries(rule.brightness_conditions ?? {})) {
     const name = canonicalStarName(rawName);
     const allowed = Array.isArray(required) ? required : [required];
     const actual = scope.map((p) => brightnessOf(p, name, allowed)).find(Boolean);
-    if (actual) lines.push(`độ sáng đúng điều kiện: ${name} ${BRIGHT_VI[actual] ?? actual.toLowerCase()} (cách đòi ${allowed.map((x) => x.toLowerCase()).join(" hoặc ")})`);
+    if (actual) brLines.push(`${name} ${BRIGHT_VI[actual] ?? actual.toLowerCase()} (đòi ${allowed.map((x) => x.toLowerCase()).join(" hoặc ")})`);
   }
+  if (brLines.length) lines.push(`độ sáng đúng điều kiện của cách: ${brLines.join(", ")}`);
 
   // Sao loại trừ vắng
   const exc = (rule.excluded_stars ?? []).map(canonicalStarName);
-  if (exc.length) lines.push(`cung không có ${listVi(exc)} (sao loại trừ vắng mặt)`);
+  if (exc.length) lines.push(exc.every((n) => n === "Tuần" || n === "Triệt") ? `${listVi(exc)} không án ngữ cung này (sao loại trừ vắng mặt)` : `cung không có ${listVi(exc)} (sao loại trừ vắng mặt)`);
   const excScope = (bc.excluded_scope ?? []).map(canonicalStarName);
   if (excScope.length) lines.push(`${scopeLabel(rule.position_type)} không có ${listVi(excScope)} (sao loại trừ vắng mặt)`);
   const notAll = Object.entries(bc.not_all_where ?? {});
