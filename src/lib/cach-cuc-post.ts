@@ -6,8 +6,8 @@
  *
  * Mỗi cách chỉ hiện MỘT lần theo trạng thái cuối (chủ dự án chốt 2026-12-01): Cách → Đắc cách / Phản vi kỳ cách / Phá cách /
  * Đắc cách hạn chế (Tân Biên 3.1 Tử Vi, 3.7 Thiên Phủ kỵ Tuần, Triệt án ngữ; 3.5, 3.8 sao sáng gặp Tuần, Triệt bị che).
- * Không đổi: cách chính điều kiện đã đòi Tuần/Triệt, cách đòi vô chính diệu (Tuần/Triệt là sao cứu), và cung Tật Ách
- * (Tân Biên 11.1.10: Tuần, Triệt ở Tật Ách là sao cứu giải).
+ * Không đổi: cách chính điều kiện đã đòi Tuần/Triệt (như Tuần, Triệt án ngữ Tật Ách — cứu giải, Tân Biên 11.1.10)
+ * và cách đòi vô chính diệu (Tuần/Triệt là sao cứu).
  */
 import type { Astrolabe } from "./iztro-service";
 import { resolveTrietTuanPairs } from "./iztro-service";
@@ -66,7 +66,9 @@ export function applyDacCachBiPha(
   specials: SpecialPatternMatch[],
 ): { rules: CachCucHit[]; specials: SpecialPatternMatch[] } {
   const palace = astrolabe.palaces.find((p) => p.earthlyBranch === branch);
-  if (!palace || palace.name === "Tật Ách") return { rules, specials };
+  // Tật Ách không còn miễn (chủ dự án chốt 2026-12-01): đắc cách thường gặp Tuần/Triệt ở Tật Ách cũng thành đắc cách hạn chế;
+  // chỉ đắc cách lấy chính Tuần/Triệt làm điều kiện (Tuần, Triệt án ngữ Tật Ách — cứu giải, Tân Biên 11.1.10) là giữ nguyên.
+  if (!palace) return { rules, specials };
   const { tuan, triet } = coverOfBranch(astrolabe, branch);
   if (!tuan && !triet) return { rules, specials };
   const coverName = tuan && triet ? "Tuần, Triệt" : triet ? "Triệt" : "Tuần";

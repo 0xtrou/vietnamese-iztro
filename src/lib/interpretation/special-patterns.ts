@@ -135,8 +135,8 @@ const PATTERNS: Record<string, PatternBundle> = {
     scope: "chart",
     layers: {
       truyenthong: {
-        title: "Tử Vi tọa thủ, gặp Phủ, Vũ, Tướng",
-        body: "Tử Vi tọa thủ, Thiên Phủ, Vũ Khúc, Thiên Tướng cùng có mặt trong tam phương tứ chính; Liêm Trinh hội về thì gọi đủ là Tử Phủ Vũ Tướng Liêm. Tân Biên luận cách này cho cung Mệnh; ở cung khác là luận rộng ra cho việc của cung ấy. Tân Biên nêu Tử Vi gặp Phủ, Vũ, Tướng cùng nhiều sao sáng sủa là cách uy quyền (quân thần khánh hội), nhưng có Kình, Kiếp hội hợp thì khó dựng nghiệp lớn trong thời loạn; Tử Vi và Thiên Phủ đều kỵ Tuần, Triệt án ngữ. Trong bộ này Tử Vi chủ định hướng, Thiên Phủ giữ kho, Vũ Khúc là tài tinh, Thiên Tướng là quyền tinh. Đọc theo hướng phản chiếu, đây là nhóm sao thiên về tổ chức và gánh vác.",
+        title: "Tử, Phủ, Vũ, Tướng cùng vòng tam hợp",
+        body: "Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng cùng đi trong một vòng tam hợp (hoặc Tử Vi tọa thủ gặp đủ ba sao kia trong tam phương tứ chính); Liêm Trinh cùng vòng thì gọi đủ là Tử Phủ Vũ Tướng Liêm. Tân Biên luận cách này cho cung Mệnh; ở cung khác là luận rộng ra cho việc của cung ấy. Tân Biên nêu Tử Vi gặp Phủ, Vũ, Tướng cùng nhiều sao sáng sủa là cách uy quyền (quân thần khánh hội), nhưng có Kình, Kiếp hội hợp thì khó dựng nghiệp lớn trong thời loạn; Tử Vi và Thiên Phủ đều kỵ Tuần, Triệt án ngữ. Trong bộ này Tử Vi chủ định hướng, Thiên Phủ giữ kho, Vũ Khúc là tài tinh, Thiên Tướng là quyền tinh. Đọc theo hướng phản chiếu, đây là nhóm sao thiên về tổ chức và gánh vác.",
       },
       tamly: {
         title: "Sức tự chủ mạnh",
@@ -243,7 +243,7 @@ const PATTERN_TAGS: Record<string, Pick<SpecialPatternMatch, "tier" | "cachType"
 /** Vì sao thuộc loại đó — cho các mẫu không tự mang `lyDoLoai` (tam-khong và bien-cach tự trả). */
 const PATTERN_LY_DO: Record<string, string> = {
   "la-vong": "Thìn là Thiên La, Tuất là Địa Võng, hai cung cố định của lưới La Võng; cung nằm trên trục này chịu thế bị giữ lại, chiều thuận nghịch tùy các sao hội chiếu nên chỉ ghi là cách (Tân Biên).",
-  "tu-phu-vu-tuong": "Tử Vi tọa thủ, gặp đủ Thiên Phủ, Vũ Khúc, Thiên Tướng trong tam phương tứ chính (Tân Biên luận cho Mệnh, xét rộng ra mọi cung): trục, kho, tài, ấn đủ vai nên là đắc cách.",
+  "tu-phu-vu-tuong": "Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng đủ trong một vòng tam hợp (Tân Biên luận cho Mệnh, xét rộng ra mọi cung): đế tinh, kho, tài, ấn đủ vai nên là đắc cách.",
   "sat-pha-tham-hoi-menh": "Thất Sát, Phá Quân, Tham Lang luôn cùng một vòng tam hợp; hội đủ ba sao ở Mệnh là một bộ sao chứ Tân Biên không đặt tên thành cách cổ nên chỉ ghi là cách.",
   "triet-o-menh": "Triệt án ngữ Mệnh là thế cắt ngang: chính tinh sáng bị che bớt, chính tinh hãm lại sáng lên, nên chiều thuận nghịch tùy chính tinh và chỉ ghi là cách.",
   "tuan-triet-o-tat": "Tân Biên 11.1.10 xếp Tuần, Triệt án ngữ ở Tật Ách vào nhóm sao cứu giải: sao Không ở cung này chặn bớt phần nặng của bệnh nạn nên là kỳ cách; chính tinh sáng gặp Tuần, Triệt ở Tật Ách không bị tính là phá cách.",
@@ -367,17 +367,25 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
   triBranches.forEach((b) => allStarsAt(b).forEach((s) => starsInTri.add(s)));
   if (oppBranch) allStarsAt(oppBranch).forEach((s) => starsInTri.add(s));
 
-  // Tử Phủ Vũ Tướng (Liêm): Tử Vi tọa thủ, gặp đủ Phủ, Vũ, Tướng trong tam phương tứ chính. Tân Biên luận cho Mệnh;
-  // chủ dự án chốt 2026-12-01: xét ở mọi cung, Liêm Trinh hội về thì gọi đủ là Tử Phủ Vũ Tướng Liêm.
-  if (starsHere.includes("Tử Vi") && matchTuPhuVuTuong(starsInTri)) {
-    const liem = starsInTri.has("Liêm Trinh");
+  // Tử Phủ Vũ Tướng (Liêm) — chủ dự án chốt 2026-12-01: là bộ chính tinh, xét ở mọi cung theo tam hợp.
+  //  (a) đủ Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng trong vòng tam hợp của cung (cả ba cung của vòng đều mang bộ này), hoặc
+  //  (b) Tử Vi tọa thủ, gặp đủ Phủ, Vũ, Tướng trong tam phương tứ chính (lời Tân Biên cho Mệnh, có tính xung chiếu).
+  //  Liêm Trinh cùng vòng thì gọi đủ là Tử Phủ Vũ Tướng Liêm.
+  const starsTamHop = new Set<string>();
+  triBranches.forEach((b) => allStarsAt(b).forEach((s) => starsTamHop.add(s)));
+  const tpvtTamHop = matchTuPhuVuTuong(starsTamHop);
+  if (tpvtTamHop || (starsHere.includes("Tử Vi") && matchTuPhuVuTuong(starsInTri))) {
+    const pool = tpvtTamHop ? starsTamHop : starsInTri;
+    const liem = pool.has("Liêm Trinh");
     const where = placementsInTamPhuong(astrolabe, palaceBranch, ["Tử Vi", "Thiên Phủ", "Vũ Khúc", "Thiên Tướng", ...(liem ? ["Liêm Trinh"] : [])]);
     const lines = placementLines(where);
+    const set = `Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng${liem ? ", Liêm Trinh" : ""}`;
+    const scopeText = tpvtTamHop ? `trong vòng tam hợp ${triBranches.join(" – ")}` : "trong tam phương tứ chính";
     result.push({
       ...PATTERNS.tuPhuVuTuong,
       name: liem ? "Tử Phủ Vũ Tướng Liêm" : PATTERNS.tuPhuVuTuong.name,
-      evidence: `Tử Vi tọa thủ cung ${palace.name}; Thiên Phủ, Vũ Khúc, Thiên Tướng${liem ? ", Liêm Trinh" : ""} đều có mặt trong tam phương tứ chính (${lines.join("; ")}).`,
-      evidenceLines: [`cung ${palace.name} (${palaceBranch})`, ...lines, `đủ Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng${liem ? ", Liêm Trinh" : ""} trong tam phương tứ chính`],
+      evidence: `${tpvtTamHop ? "" : `Tử Vi tọa thủ cung ${palace.name}; `}đủ ${set} ${scopeText} (${lines.join("; ")}).`,
+      evidenceLines: [`cung ${palace.name} (${palaceBranch})${tpvtTamHop ? ` thuộc vòng tam hợp ${triBranches.join(" – ")}` : ""}`, ...lines, `đủ ${set} ${scopeText}`],
     });
   }
 

@@ -56,10 +56,10 @@ describe("lá số 1996-09-21 Tý sớm nam: Điền Trạch Tý, Tật Ách Th�
     expect(names("Tý")).toContain("Tử Phủ Vũ Tướng Liêm");
     expect(names("Tý")).toContain("Đắc vòng Thái Tuế (Tuế Hổ Phù)");
   });
-  it("Tật Ách Thìn: Tứ Linh chầu (đắc cách)", () => {
+  it("Tật Ách Thìn: Tứ Linh chầu (đắc cách, gặp Triệt án ngữ nên là đắc cách hạn chế)", () => {
     const c = at("Thìn").cachCuc.find((x) => x.name === "Tu Linh Trieu");
     expect(c).toBeTruthy();
-    expect(c!.cachType).toBe("ky_cach");
+    expect(c!.cachType).toBe("dac_cach_bi_pha");
   });
 });
 

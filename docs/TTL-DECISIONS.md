@@ -344,3 +344,4 @@ Hổ hàm kiếm (Mệnh hoặc Thân tại Dần, 1,3%); Lộc Tồn cư Tý Ng
 - Tử Phủ Vũ Tướng: Tử Vi tọa thủ gặp đủ Phủ, Vũ, Tướng trong tam phương tứ chính, xét mọi cung; Liêm Trinh hội về thì gọi đủ là Tử Phủ Vũ Tướng Liêm (thay mốc cũ "chỉ Mệnh, Liêm không thuộc bộ").
 - Đắc vòng Thái Tuế (Tuế Hổ Phù), Đắc vòng Lộc Tồn (Lộc Tướng Ấn), Tứ Linh chầu (Long, Phượng, Hổ, Cái hội tam phương tứ chính): đắc cách, xét mọi cung.
 - Ô cung liệt kê mọi cách có chiều ở cả hai tầng; "Cách" mô tả tầng phụ chỉ ở trang cung.
+- (2026-12-01, bổ sung) Đắc cách thường ở Tật Ách gặp Tuần/Triệt án ngữ cũng thành **Đắc cách hạn chế** (bỏ ngoại lệ Tật Ách cho đắc cách); đắc cách lấy chính Tuần/Triệt làm điều kiện (Tuần, Triệt án ngữ Tật Ách: cứu giải) giữ nguyên là đắc cách. Chính tinh sáng gặp Tuần/Triệt ở Tật Ách vẫn không tính là phá cách (mục E).
