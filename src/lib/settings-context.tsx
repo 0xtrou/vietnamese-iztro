@@ -23,7 +23,6 @@ import { usePathname } from "next/navigation";
 import type { Frame, Layer } from "@/lib/interpretation/types";
 import { getChartLens, saveChartLens } from "@/lib/actions/chart-lens";
 
-const LEGACY_KEY = "tuvi-app:settings";
 const keyOf = (chartId: string) => `tuvi-app:lens:${chartId}`;
 
 const DEFAULTS: Settings = { frame: "nature", layer: "truyenthong" };
@@ -64,7 +63,8 @@ function parse(raw: string | null): Settings | null {
 function load(chartId: string): Settings {
   try {
     // Lá số chưa có cách luận riêng: lấy cách luận chung cũ (trước khi tách theo lá số) làm điểm xuất phát.
-    return parse(localStorage.getItem(keyOf(chartId))) ?? parse(localStorage.getItem(LEGACY_KEY)) ?? DEFAULTS;
+    // Không còn lấy cách luận chung cũ (key "tuvi-app:settings", thời mặc định Tâm lý) làm mặc định cho lá số mới: chưa chọn thì là Truyền thống.
+    return parse(localStorage.getItem(keyOf(chartId))) ?? DEFAULTS;
   } catch {
     return DEFAULTS;
   }

@@ -926,7 +926,7 @@ export function buildStarSystemPrompt(payload: StarLLMPayload): string {
     "",
     "CẤU TRÚC ĐẦU RA — bốn mục (chủ đề · Khi thuận · Khi nghịch · Xu hướng phía trước), mỗi mục có `## Tiêu đề`:",
     "",
-    ...getStarSections(payload.layer ?? "tamly", payload.frame),
+    ...getStarSections(payload.layer ?? "truyenthong", payload.frame),
     "",
     BRIGHTNESS_TRADITION_NOTE,
     "",

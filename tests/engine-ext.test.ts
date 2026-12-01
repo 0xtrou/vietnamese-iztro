@@ -221,18 +221,18 @@ describe("engine-ext: evidence 'vì sao thành cách' có dòng cung Thân / tu�
     const c = NEW_CASES.find((x) => x[0] === "Cu Co Mao Dau Am Nu At Tan")!;
     const a = chartOf(c[1]);
     const lines = explainRuleMatch(RULE("Cu Co Mao Dau Am Nu At Tan"), a, c[2].split("/")[0]).lines;
-    expect(lines.some((l) => /^tuổi (Ất|Tân) \(thiên can năm sinh\), thuộc nhóm tuổi cách đòi: Ất, Tân$/.test(l))).toBe(true);
+    expect(lines.some((l) => /^tuổi (Ất|Tân) \(thiên can năm sinh\), là tuổi ứng hợp của cách \(Ất, Tân\)$/.test(l))).toBe(true);
     expect(lines.some((l) => /^Âm nữ: nữ mệnh, can (Ất|Tân) thuộc âm$/.test(l))).toBe(true);
   });
   it("Pha Mieu Khac Dan Than nêu địa chi năm sinh", () => {
     const c = NEW_CASES.find((x) => x[0] === "Pha Mieu Khac Dan Than")!;
     const a = chartOf(c[1]);
     const lines = explainRuleMatch(RULE("Pha Mieu Khac Dan Than"), a, c[2].split("/")[0]).lines;
-    expect(lines.some((l) => /^tuổi (Dần|Thân) \(địa chi năm sinh\), thuộc nhóm tuổi cách đòi: Dần, Thân$/.test(l))).toBe(true);
+    expect(lines.some((l) => /^tuổi (Dần|Thân) \(địa chi năm sinh\), là tuổi ứng hợp của cách \(Dần, Thân\)$/.test(l))).toBe(true);
   });
   it("Nam Thiên Phủ nêu nam mệnh", () => {
     const c = NEW_CASES.find((x) => x[0] === "Nam Thien Phu Giao Long")!;
     const lines = explainRuleMatch(RULE("Nam Thien Phu Giao Long"), chartOf(c[1]), c[2].split("/")[0]).lines;
-    expect(lines).toContain("nam mệnh (cách đòi nam)");
+    expect(lines).toContain("nam mệnh (cách chỉ ứng với nam mệnh)");
   });
 });

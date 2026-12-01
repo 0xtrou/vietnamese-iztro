@@ -88,7 +88,7 @@ describe("explainRuleMatch — vì sao đắc cách, cụ thể theo lá số", 
     const lines = explainRuleMatch(RULE("Nhat Nguyet Phan Boi"), like(A1996), "Dậu").lines;
     expect(lines).toContain("Thái Dương hãm địa tọa thủ");
     expect(lines).toContain("Thái Âm hãm địa chiếu từ Tài Bạch (Tỵ, tam hợp)");
-    expect(lines.some((l) => l.startsWith("độ sáng đúng điều kiện của cách") && l.includes("đòi hãm"))).toBe(true);
+    expect(lines.some((l) => l.startsWith("độ sáng hợp cách") && l.includes("cách lấy hãm địa"))).toBe(true);
     // Tuần án ngữ Mệnh: động từ án ngữ, không nói tọa thủ
     expect(explainRuleMatch(RULE("Tuan An Ngu Menh"), like(A1996), "Dậu").lines).toEqual(["cung Mệnh (Dậu)", "Tuần án ngữ cung này"]);
   });
@@ -276,6 +276,6 @@ describe("matcher D1 + phiên bản", () => {
 
   it("KNOWLEDGE_VERSION và PROMPT_VERSION đã tăng", () => {
     expect(KNOWLEDGE_VERSION).toBe("k26");
-    expect(PROMPT_VERSION).toBe("p7.15-mot-trang-thai");
+    expect(PROMPT_VERSION).toBe("p7.16-nam-am-lich");
   });
 });
