@@ -110,10 +110,11 @@ describe("prompt luận giải theo đời sống", () => {
     expect(user).toContain("═══ SAO LẺ");
     expect(user).toContain("Liên kết cách cục");
     expect(user).not.toContain("có thể bỏ qua");
-    // Quan Lộc (Sửu) lá số mẫu: Thiên Không thuộc cách Tam Không → không nằm trong danh sách sao lẻ của cung
+    // Quan Lộc (Sửu) lá số mẫu: Thiên Không thuộc cách Tam Không, Quốc Ấn thuộc cách đắc vòng Lộc Tồn → không nằm trong sao lẻ của cung
     const saoLe = user.slice(user.indexOf("═══ SAO LẺ"), user.indexOf("═══ VẬN HẠN"));
-    expect(saoLe).toMatch(/\[Quan Lộc\|Sửu\] cát\/sát tinh: .*phụ tinh khác: .*Quốc Ấn/);
-    expect(saoLe.split("\n").find((l) => l.startsWith("[Quan Lộc|Sửu]"))).not.toContain("Thiên Không");
+    const quanLoc = saoLe.split("\n").find((l) => l.startsWith("[Quan Lộc|Sửu]")) ?? "";
+    expect(quanLoc).not.toContain("Thiên Không");
+    expect(quanLoc).not.toContain("Quốc Ấn");
     expect(saoLe).toContain("sao đã nằm trong cách tại cung này");
 
     if (process.env.PROMPT_SAMPLE_OUT) {

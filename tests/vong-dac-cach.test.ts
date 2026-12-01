@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { computeAstrolabe } from "@/lib/iztro-service";
 import { explainRuleMatch, palaceStarPool, ruleMatchesPalace, type AstrolabeLike } from "@/lib/cach-cuc-engine";
-import { bodyPalaceOf } from "@/lib/than-cung";
 
 const ROWS = readFileSync(resolve(__dirname, "../content/cach_cuc.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
 const RULE = (n: string) => ROWS.find((r) => r.name === n)!;
@@ -12,7 +11,7 @@ const triad = (b: string) => { const i = BR.indexOf(b); return [b, BR[(i + 4) % 
 const has = (p: unknown, n: string) => palaceStarPool(p as never).some((s) => s.name === n);
 
 describe("đắc cách vòng Thái Tuế / vòng Lộc Tồn (chủ dự án chốt 2026-12-01)", () => {
-  it("cả hai là đắc cách kinh điển, xét Mệnh và Thân, tam hợp", () => {
+  it("cả hai là đắc cách kinh điển, xét mọi cung, tam hợp", () => {
     for (const n of ["tue_ho_phu_hoi_menh", "Menh Dac Vong Loc Ton"]) {
       expect([RULE(n).tier, RULE(n).cach_type, RULE(n).position_type]).toEqual(["kinh_dien", "ky_cach", "tam_hop"]);
     }
@@ -20,17 +19,15 @@ describe("đắc cách vòng Thái Tuế / vòng Lộc Tồn (chủ dự án ch�
     expect(RULE("Menh Dac Vong Loc Ton").required_stars).toEqual(["Lộc Tồn", "Tướng Quân", "Quốc Ấn"]);
   });
 
-  it("quét lá số: khớp đúng khi Mệnh / Thân nằm trong tam hợp chi năm sinh (Tuế Hổ Phù) và tam hợp Lộc Tồn (Lộc Tướng Ấn)", () => {
+  it("quét lá số: khớp đúng ở mọi cung nằm trong tam hợp chi năm sinh (Tuế Hổ Phù) và tam hợp Lộc Tồn (Lộc Tướng Ấn)", () => {
     let tue = 0, loc = 0;
     for (const y of [1984, 1990, 1996, 2001]) for (let m = 1; m <= 12; m += 2) for (let h = 0; h < 12; h += 3) {
       const astro = computeAstrolabe({ name: "x", gender: "male", calendar: "solar", date: `${y}-${m}-15`, timeIndex: h });
       const a = astro as unknown as AstrolabeLike;
       const thaiTue = a.palaces.find((p) => has(p, "Thái Tuế"))!.earthlyBranch;
       const locTon = a.palaces.find((p) => has(p, "Lộc Tồn"))!.earthlyBranch;
-      const menh = astro.palaces.find((p) => p.name === "Mệnh")!.earthlyBranch;
-      const than = bodyPalaceOf(astro)!.branch;
       for (const b of BR) {
-        const target = b === menh || b === than;
+        const target = true;
         const t = ruleMatchesPalace(RULE("tue_ho_phu_hoi_menh"), a, b);
         const l = ruleMatchesPalace(RULE("Menh Dac Vong Loc Ton"), a, b);
         expect(t, `${y}-${m} ${h} ${b} Tuế`).toBe(target && triad(thaiTue).includes(b));
@@ -41,5 +38,63 @@ describe("đắc cách vòng Thái Tuế / vòng Lộc Tồn (chủ dự án ch�
     }
     expect(tue).toBeGreaterThan(0);
     expect(loc).toBeGreaterThan(0);
+  });
+});
+
+describe("lá số 1996-09-21 Tý sớm nam: Điền Trạch Tý, Tật Ách Thìn", async () => {
+  const { readdirSync } = await import("node:fs");
+  const { resolvePeriod } = await import("@/lib/iztro-service");
+  const { computeChartCachCuc } = await import("@/lib/cach-cuc-compute");
+  const f = readdirSync(resolve(__dirname, "../public/data")).find((x) => x.startsWith("cach-cuc."))!;
+  const raw = JSON.parse(readFileSync(resolve(__dirname, "../public/data", f), "utf8"));
+  const rules = Array.isArray(raw) ? raw : raw.rules ?? raw.rows;
+  const a = computeAstrolabe({ name: "x", gender: "male", calendar: "solar", date: "1996-9-21", timeIndex: 0 });
+  const rows = computeChartCachCuc(a, resolvePeriod(a, "natal", new Date(2026, 5, 1)), rules);
+  const at = (b: string) => rows.find((r) => r.branch === b)!;
+  const names = (b: string) => [...at(b).specialPatterns.map((s) => s.name), ...at(b).cachCuc.map((c) => c.label)];
+  it("Điền Trạch Tý: Tử Phủ Vũ Tướng Liêm + đắc vòng Thái Tuế", () => {
+    expect(names("Tý")).toContain("Tử Phủ Vũ Tướng Liêm");
+    expect(names("Tý")).toContain("Đắc vòng Thái Tuế (Tuế Hổ Phù)");
+  });
+  it("Tật Ách Thìn: Tứ Linh chầu (đắc cách)", () => {
+    const c = at("Thìn").cachCuc.find((x) => x.name === "Tu Linh Trieu");
+    expect(c).toBeTruthy();
+    expect(c!.cachType).toBe("ky_cach");
+  });
+});
+
+describe("bộ chính tinh xét theo tam hợp ở mọi cung (chốt 2026-12-01)", async () => {
+  const { readdirSync } = await import("node:fs");
+  const { resolvePeriod } = await import("@/lib/iztro-service");
+  const { computeChartCachCuc } = await import("@/lib/cach-cuc-compute");
+  const f = readdirSync(resolve(__dirname, "../public/data")).find((x) => x.startsWith("cach-cuc."))!;
+  const raw = JSON.parse(readFileSync(resolve(__dirname, "../public/data", f), "utf8"));
+  const rules = Array.isArray(raw) ? raw : raw.rules ?? raw.rows;
+  const rowsOf = (date: string, h: number) => {
+    const a = computeAstrolabe({ name: "x", gender: "male", calendar: "solar", date, timeIndex: h });
+    return computeChartCachCuc(a, resolvePeriod(a, "natal", new Date(2026, 5, 1)), rules);
+  };
+  const labels = (r: ReturnType<typeof rowsOf>[number]) => [...r.cachCuc.map((c) => c.label), ...r.specialPatterns.map((s) => s.name)];
+
+  it("1996-09-21: Sát Phá Tham hiện ở cả ba cung Dần, Ngọ, Tuất (không chỉ Mệnh)", () => {
+    const rows = rowsOf("1996-9-21", 0);
+    for (const b of ["Dần", "Ngọ", "Tuất"]) {
+      const l = labels(rows.find((r) => r.branch === b)!);
+      expect(l.some((x) => /^Sát Phá Tham/.test(x) || x === "Tử Vũ Sát Phá Liêm Tham"), b).toBe(true);
+    }
+  });
+
+  it("quét lá số: có Tử Vũ Sát Phá Liêm Tham thì không còn thẻ Sát Phá Tham / Sát Phá Tham Liêm cùng cung", () => {
+    let seen = 0;
+    for (const y of [1980, 1985, 1990, 1995, 2000]) for (let m = 1; m <= 12; m += 3) for (let h = 0; h < 12; h += 2) {
+      for (const r of rowsOf(`${y}-${m}-10`, h)) {
+        const l = labels(r);
+        if (!l.includes("Tử Vũ Sát Phá Liêm Tham")) continue;
+        seen++;
+        expect(l).not.toContain("Sát Phá Tham");
+        expect(l).not.toContain("Sát Phá Tham Liêm");
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
   });
 });

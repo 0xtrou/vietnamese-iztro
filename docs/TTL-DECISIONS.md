@@ -337,3 +337,10 @@ Hổ hàm kiếm (Mệnh hoặc Thân tại Dần, 1,3%); Lộc Tồn cư Tý Ng
 - Áp cho mọi loại luận: cung, khía cạnh, khung lá số, vận hạn (cách + sao lẻ tại cung Mệnh giai đoạn), và các prompt cũ (cung, khía cạnh, sao).
 - **Căn cứ bắt buộc**: mỗi ý có chip dẫn (`CITATION_RULES`). Nguyên nhân mất căn cứ: commit e9df9ef đổi chip thành "tùy chọn, tối đa 1-2 chip mỗi đoạn" và bỏ checklist, LLM thôi viết chip. Khối "ĐIỂM NEO CÓ THỂ DÙNG" đổi thành "CĂN CỨ PHẢI DÙNG"; khối cách cục bỏ câu "có thể bỏ qua".
 - Độ dài: luận cung, khía cạnh 900-1400 từ; khung lá số, vận hạn 800-1200 từ. `PROMPT_VERSION` p7.20-sau-muc-can-cu.
+
+## L. Bộ chính tinh và các vòng xét theo tam hợp ở mọi cung (2026-12-01, chủ dự án chốt)
+
+- Bộ chính tinh hội tam hợp xét ở mọi cung, không chỉ Mệnh, loại "cách" kinh điển (hiện trên lá số): Sát Phá Tham, Sát Phá Tham Liêm, Tử Vũ Sát Phá Liêm Tham (Tử, Vũ, Liêm cùng Sát Phá Tham trong một vòng tam hợp), Cơ Nguyệt Đồng Lương (tam phương tứ chính). Bộ lớn gộp bộ nhỏ (một thẻ).
+- Tử Phủ Vũ Tướng: Tử Vi tọa thủ gặp đủ Phủ, Vũ, Tướng trong tam phương tứ chính, xét mọi cung; Liêm Trinh hội về thì gọi đủ là Tử Phủ Vũ Tướng Liêm (thay mốc cũ "chỉ Mệnh, Liêm không thuộc bộ").
+- Đắc vòng Thái Tuế (Tuế Hổ Phù), Đắc vòng Lộc Tồn (Lộc Tướng Ấn), Tứ Linh chầu (Long, Phượng, Hổ, Cái hội tam phương tứ chính): đắc cách, xét mọi cung.
+- Ô cung liệt kê mọi cách có chiều ở cả hai tầng; "Cách" mô tả tầng phụ chỉ ở trang cung.

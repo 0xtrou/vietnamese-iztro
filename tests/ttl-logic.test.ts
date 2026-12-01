@@ -32,7 +32,7 @@ describe("Tử Phủ Vũ Tướng: bốn sao Tử Vi, Thiên Phủ, Vũ Khúc, T
         const m = detectSpecialPatterns(a, menh.earthlyBranch).find((x) => x.id === "tu-phu-vu-tuong");
         if (m) {
           hits++;
-          expect(m.evidence).toContain("Tử Vi tọa thủ Mệnh");
+          expect(m.evidence).toContain("Tử Vi tọa thủ cung Mệnh");
           expect(menh.majorStars.map((st: { name: string }) => st.name)).toContain("Tử Vi");
         }
       }
