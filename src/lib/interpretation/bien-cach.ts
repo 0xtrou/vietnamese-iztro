@@ -27,8 +27,10 @@ export interface BienCachMatch {
   scope: "palace";
   palaceBranch: string;
   palaceName: string;
-  /** Câu dữ kiện cho UI / payload (sao nào, độ sáng, Tuần hay Triệt, tuổi nào). */
+  /** Dữ kiện cụ thể theo lá số cho UI / payload (cung + chi, sao nào độ sáng nào, Tuần hay Triệt án ngữ, tuổi nào). */
   evidence: string[];
+  /** Một câu: vì sao cách này là kỳ cách / phản vi kỳ cách / phá cách (kèm nguồn ngắn). */
+  lyDoLoai: string;
   /** Nguồn từng luật (Tân Biên mục nào / sách Việt). */
   source: string;
   layers: Partial<Record<Layer, NarrativeBlock>>;
@@ -70,6 +72,16 @@ function coverOf(astrolabe: Astrolabe, branch: string): { tuan: boolean; triet: 
 const coverLabel = (c: { tuan: boolean; triet: boolean }) =>
   c.tuan && c.triet ? "Tuần và Triệt án ngữ" : c.triet ? "Triệt án ngữ" : "Tuần án ngữ";
 
+/** Dòng dữ kiện về Tuần/Triệt án ngữ: "Triệt án ngữ cung này (Triệt đóng cặp Tỵ–Thìn)". */
+function coverLines(astrolabe: Astrolabe, branch: string, cover: { tuan: boolean; triet: boolean }): string[] {
+  const { tuan, triet } = resolveTrietTuanPairs(astrolabe);
+  const pair = (x: { branches: string[] } | null | undefined) => (x ? ` (đóng cặp ${x.branches.join("–")})` : "");
+  const out: string[] = [];
+  if (cover.tuan) out.push(`Tuần án ngữ cung này${pair(tuan)}`);
+  if (cover.triet) out.push(`Triệt án ngữ cung này${pair(triet)}`);
+  return out;
+}
+
 const lay = (
   truyenthong: [string, string],
   tamly: [string, string],
@@ -92,6 +104,14 @@ const TUONG = "Thiên Tướng";
 const CHE_CA_DAC = new Set(["Thiên Cơ", "Thiên Lương", TUONG]);
 const NHAT_NGUYET = new Set(["Thái Dương", "Thái Âm"]);
 
+/** Nguồn cho cách "hãm gặp Tuần/Triệt": Thái Dương 3.5, Thái Âm 3.8, sao khác theo nguyên tắc chung của hai mục đó. */
+function hamRef(ham: MajorAt[]): string {
+  const refs = [ham.some((m) => m.name === "Thái Dương") && "Tân Biên 3.5", ham.some((m) => m.name === "Thái Âm") && "Tân Biên 3.8"].filter(Boolean) as string[];
+  const other = ham.some((m) => m.name !== "Thái Dương" && m.name !== "Thái Âm");
+  if (other) return `${refs.length ? `${refs.join(", ")} và ` : ""}nguyên tắc chung của Tân Biên 3.5, 3.8 cho chính tinh khác`;
+  return refs.join(", ");
+}
+
 function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
   const p = astrolabe.palaces.find((x) => x.earthlyBranch === branch);
   if (!p) return [];
@@ -101,6 +121,12 @@ function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
   const majors = majorsOf(p);
   const out: BienCachMatch[] = [];
   const ev = (m: MajorAt) => `${m.name} ${String(m.brightness ?? "").toLowerCase()} địa tại ${branch}, ${label}`;
+  const here = `cung ${p.name} (${branch})`;
+  const evLines = (ms: MajorAt[]) => [
+    ...ms.map((m) => `${m.name} ${m.brightness === "Hãm" ? "hãm địa" : m.brightness === "Miếu" ? "miếu địa" : m.brightness === "Vượng" ? "vượng địa" : "đắc địa"} tọa thủ ${here}`),
+    ...coverLines(astrolabe, branch, cover),
+  ];
+  const tat = p.name === "Tật Ách";
 
   const ham = majors.filter((m) => m.brightness === "Hãm" && m.name !== TUONG);
   if (ham.length) {
@@ -112,7 +138,8 @@ function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
       scope: "palace",
       palaceBranch: branch,
       palaceName: p.name,
-      evidence: ham.map(ev),
+      evidence: evLines(ham),
+      lyDoLoai: `Sao hãm vốn kém sáng, gặp Tuần hoặc Triệt án ngữ thì đảo lại thành sáng nên là phản vi kỳ cách (${hamRef(ham)})${tat ? "; ở Tật Ách Tuần, Triệt còn là sao cứu giải (Tân Biên 11.1.10)" : ""}.`,
       source:
         "Tân Biên mục 3.5 (Thái Dương), 3.8 (Thái Âm): hãm địa gặp Tuần, Triệt án ngữ thì tăng thêm vẻ sáng sủa; mục 4.2.5, 4.2.8 (Nhật hãm, Nguyệt hãm gặp Tuần, Triệt lại thành sáng sủa); mục 4.2.9 (Tham, Đào tại nhàn cung, Tham cư Tý ngộ Tuần, Triệt). Chính tinh khác đọc theo nguyên tắc chung (TTL-DECISIONS B22). Thiên Tướng loại ra vì sách viết riêng.",
       layers: lay(
@@ -139,7 +166,10 @@ function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
       (m.brightness === "Đắc" && CHE_CA_DAC.has(m.name)) ||
       (m.name === TUONG && m.brightness === "Hãm"),
   );
-  if (che.length) {
+  // Ngoại lệ Tật Ách (chủ dự án chốt 2026-12-01, docs/TTL-DECISIONS.md mục E): Tân Biên 11.1.10 xếp Tuần, Triệt án ngữ
+  // ở Tật Ách vào nhóm sao cứu giải, nên chính tinh sáng gặp Tuần, Triệt ở cung này KHÔNG phải phá cách.
+  // (Luật "Tuần, Triệt án ngữ cung Tật Ách" trong content/cach_cuc.jsonl ghi nhận thế cứu giải; chính tinh hãm vẫn là phản vi kỳ cách ở trên.)
+  if (che.length && !tat) {
     out.push({
       id: "tuan-triet-mieu-che",
       name: "Chính tinh sáng gặp Tuần Triệt án ngữ",
@@ -148,7 +178,8 @@ function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
       scope: "palace",
       palaceBranch: branch,
       palaceName: p.name,
-      evidence: che.map(ev),
+      evidence: evLines(che),
+      lyDoLoai: "Sao miếu, vượng gặp Tuần hoặc Triệt án ngữ thì ánh sáng bị che bớt nên là phá cách nhẹ (Tân Biên 3.5, 3.8; với Cơ, Lương, Tướng sách nói cả đắc địa).",
       source:
         "Tân Biên mục 3.5, 3.8: Nhật, Nguyệt miếu, vượng địa gặp Tuần, Triệt án ngữ bị che lấp ánh sáng, thành mờ ám; mục 4.2.6 (Thiên Cơ), 4.2.12 (Thiên Lương) miếu, vượng, đắc và 4.2.11 (Thiên Tướng) miếu, vượng, đắc hay hãm gặp Tuần, Triệt án ngữ. Chính tinh khác đọc theo nguyên tắc chung (TTL-DECISIONS B22).",
       layers: lay(
@@ -178,7 +209,8 @@ function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
       scope: "palace",
       palaceBranch: branch,
       palaceName: p.name,
-      evidence: dac.map(ev),
+      evidence: evLines(dac),
+      lyDoLoai: "Nhật, Nguyệt đắc địa là mức giữa, gặp Tuần hoặc Triệt án ngữ thì được đẩy lên sáng hơn nên là kỳ cách (Tân Biên 3.8: đắc địa cần gặp Tuần, Triệt).",
       source: "Tân Biên mục 3.8: Thái Âm đắc địa cần gặp Tuần, Triệt án ngữ để tăng vẻ sáng sủa; mục 4.2.5, 4.2.8 (Nhật, Nguyệt đắc địa gặp Tuần, Triệt).",
       layers: lay(
         [
@@ -229,7 +261,7 @@ const TUOI_RULES: TuoiRule[] = [
     source: "Tân Biên mục 4.2.3 (Thiên Đồng thủ Mệnh): Đồng hãm địa Tuất, Ngọ ứng hợp với tuổi Đinh; phú Thiên Đồng, Tuất cung vi phản bội.",
     title: "Đồng hãm địa, tuổi Đinh ứng hợp",
     tamly: "Thiên Đồng hãm thường là chỗ dễ đổi ý, đổi việc, đổi nơi ở. Tuổi Đinh ứng hợp nên thế bấp bênh ấy có chỗ tựa: người mang cách hay lung lay ở bước đầu nhưng giữ được một mạch cần cù phía sau.",
-    tamlinh: "Cái tưởng như thiếu nền lại hợp với thời điểm sinh, giống chiếc thuyền nhỏ gặp đúng dòng nước. Có thể đọc đây là chỗ nên tin vào nhịp riêng hơn là so với người khác.",
+    tamlinh: "Cái tưởng như thiếu nền lại hợp với thời điểm sinh, giống chiếc thuyền nhỏ gặp đúng dòng nước. Có thể đọc đây là duyên riêng: nên tin vào nhịp của mình hơn là so với người khác.",
   },
   {
     id: "cu-ham-thin-tuat-quy-tan",
@@ -242,7 +274,7 @@ const TUOI_RULES: TuoiRule[] = [
     source: "Tân Biên mục 4.2.10 (Cự Môn thủ Mệnh): Cự hãm địa Thìn, Tuất rất mờ ám nhưng đối với tuổi Quý, Tân lại thành sáng sủa vì ứng hợp; phú Cự Môn Thìn Tuất vi hãm địa, Tân nhân hóa cát.",
     title: "Cự hãm địa Thìn Tuất, tuổi Quý Tân ứng hợp",
     tamly: "Cự Môn hãm là thế lời nói và sự nghi ngờ dễ gây va chạm. Tuổi Quý, Tân ứng hợp nên cùng thế ấy chuyển hướng: lời nói thành công cụ sắc, óc phân tích dùng được vào việc cần soi kỹ thay vì chỉ sinh thị phi.",
-    tamlinh: "Cái dễ gây ồn ào ở đây được đặt vào đúng chỗ nên thành sự tinh tế. Có thể đọc là bài học dùng lời nói như dao mổ, ít như dao găm.",
+    tamlinh: "Cái dễ gây ồn ào ở đây được đặt vào đúng chỗ nên thành sự tinh tế. Có thể đọc là bài học tu khẩu: dùng lời nói như dao mổ để chữa, ít như dao găm để làm đau.",
   },
   {
     id: "cu-ham-suu-mui-at-binh-tan",
@@ -255,7 +287,7 @@ const TUOI_RULES: TuoiRule[] = [
     source: "Tân Biên mục 4.2.10: Cự hãm địa Sửu, Mùi rất mờ ám nhưng đối với tuổi Ất, Bính, Tân lại thành sáng sủa vì ứng hợp.",
     title: "Cự hãm địa Sửu Mùi, tuổi Ất Bính Tân ứng hợp",
     tamly: "Cự Môn hãm ở Sửu, Mùi mang nhiều ngờ vực và chuyện thị phi quanh người. Tuổi hợp làm phần ấy thành chiều sâu: học rộng, kỹ tính, biết đặt câu hỏi đúng chỗ.",
-    tamlinh: "Điều thường làm người ta xa lánh lại là thứ giữ cho tầm nhìn không bị dễ dãi. Đọc như một thế cần nhiều năm để thấy hết giá trị.",
+    tamlinh: "Điều thường làm người ta xa lánh lại là thứ giữ cho tầm nhìn không bị dễ dãi. Đọc như một thế cần nhiều năm gieo mới thấy hết giá trị.",
   },
   {
     id: "sat-ham-mao-dau-at-tan",
@@ -268,7 +300,7 @@ const TUOI_RULES: TuoiRule[] = [
     source: "Tân Biên mục 4.2.13 (Thất Sát thủ Mệnh): Sát hãm địa Mão, Dậu tuy mờ ám xấu xa nhưng ứng hợp với tuổi Ất, Tân.",
     title: "Sát hãm địa Mão Dậu, tuổi Ất Tân ứng hợp",
     tamly: "Thất Sát hãm là thế quyết liệt mà thiếu điểm tựa. Tuổi Ất, Tân ứng hợp nên sự quyết liệt có hướng đi, ít bốc đồng hơn và bền hơn thế hãm thường.",
-    tamlinh: "Cái cứng vốn dễ gãy ở đây có một mạch mềm phía dưới. Có thể đọc là chỗ học dùng sức đúng lúc.",
+    tamlinh: "Cái cứng vốn dễ gãy ở đây có một mạch mềm phía dưới. Có thể đọc là chỗ học dùng sức đúng lúc, biết cương biết nhu.",
   },
   {
     id: "pha-ham-mao-dau-at-tan-quy",
@@ -281,7 +313,7 @@ const TUOI_RULES: TuoiRule[] = [
     source: "Tân Biên mục 4.2.14 (Phá Quân thủ Mệnh): Phá hãm địa Mão, Dậu ứng hợp với tuổi Ất, Tân, Quý.",
     title: "Phá hãm địa Mão Dậu, tuổi Ất Tân Quý ứng hợp",
     tamly: "Phá Quân hãm hay phá trước khi dựng. Tuổi ứng hợp cho phần phá ấy một mục đích: bỏ cái cũ để làm cái đáng làm, cuộc sống vẫn nhiều đổi thay nhưng có chỗ đứng.",
-    tamlinh: "Sức phá ở đây không còn là sức tự làm khó mà là sức dọn đường. Có thể đọc như chu kỳ buông và dựng lại.",
+    tamlinh: "Sức phá ở đây không còn là sức tự làm khó mà là sức dọn đường. Có thể đọc như chu kỳ buông cái cũ và dựng lại cái mới.",
   },
   {
     id: "pha-ham-dan-than-giap-canh-dinh-ky",
@@ -294,7 +326,7 @@ const TUOI_RULES: TuoiRule[] = [
     source: "Tân Biên mục 4.2.14: Phá hãm địa Dần, Thân ứng hợp với tuổi Giáp, Canh, Đinh, Kỷ. (Cặp Tý Hợi và Tỵ Hợi sách tự ghi không nhất quán nên không đưa vào.)",
     title: "Phá hãm địa Dần Thân, tuổi Giáp Canh Đinh Kỷ ứng hợp",
     tamly: "Phá Quân hãm ở Dần, Thân đòi nhiều bước thử sai. Tuổi ứng hợp làm các lần thử ấy tích được kinh nghiệm thay vì chỉ tiêu hao, người mang cách lớn dần bằng đổi hướng.",
-    tamlinh: "Mỗi lần đổ vỡ ở đây để lại một viên gạch cho lần dựng sau. Đọc như thế cách học bằng trải nghiệm.",
+    tamlinh: "Mỗi lần đổ vỡ ở đây để lại một viên gạch cho lần dựng sau. Đọc như thế là cách học bằng chính những lần vấp, mỗi lần gieo thêm một bài học.",
   },
   {
     id: "cu-ham-thin-tuat-dinh-canh-khac",
@@ -323,6 +355,7 @@ function detectTuoi(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
     const m = majors.find((x) => x.name === r.star);
     if (!m || m.brightness !== "Hãm") continue;
     const evidence = `${r.star} hãm địa tọa thủ Mệnh tại ${branch}, tuổi ${stem}`;
+    const evidenceLines = [`cung Mệnh (${branch})`, `${r.star} hãm địa tọa thủ`, `tuổi ${stem} (thiên can năm sinh), thuộc nhóm tuổi sách nêu: ${r.stems.join(", ")}`];
     out.push({
       id: r.id,
       name: r.name,
@@ -331,7 +364,11 @@ function detectTuoi(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
       scope: "palace",
       palaceBranch: branch,
       palaceName: p.name,
-      evidence: [evidence],
+      evidence: evidenceLines,
+      lyDoLoai:
+        r.cachType === "pha_cach"
+          ? `Sao hãm gặp tuổi khắc hãm (${r.stems.join(", ")}) thì càng mờ nên là phá cách (${r.source.match(/^Tân Biên mục [\d.]+/)?.[0] ?? "Tân Biên"}).`
+          : `Sao hãm gặp tuổi ứng hợp (${r.stems.join(", ")}) thì đảo lại thành sáng nên là phản vi kỳ cách (${r.source.match(/^Tân Biên mục [\d.]+/)?.[0] ?? "Tân Biên"}).`,
       source: r.source,
       layers: lay(
         [

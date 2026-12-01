@@ -12,7 +12,8 @@ import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
 import { HOA_VAR, MIEN_VAR } from "@/lib/mien";
 import { useKnowledge } from "@/lib/knowledge-context";
 import { CACH_TYPE_LABEL } from "@/components/cach-cuc/useCachCuc";
-import type { CellCachLine, CellModel, CachType, StarLine } from "./map-data";
+import { CachTypeChip } from "@/components/cach-cuc/CachTypeChip";
+import type { CellCachLine, CellModel, StarLine } from "./map-data";
 
 export function starColor(name: string): string {
   const el = elementOf(name);
@@ -347,13 +348,6 @@ function CompactBody({ cell, cach }: { cell: CellModel; cach: CellCachLine[] }) 
 // ---------------------------------------------------------------------------
 // Cách cục kinh điển: chip loại vuông (không bo) + tên nguyên văn, xuống dòng đủ, không cắt.
 
-const CHIP_TONE: Record<CachType, { color: string; border: string; bg: string }> = {
-  ky_cach: { color: "var(--accent)", border: "var(--accent)", bg: "var(--paper-raised)" },
-  phan_vi_ky_cach: { color: "var(--accent)", border: "var(--accent)", bg: "var(--paper-raised)" },
-  pha_cach: { color: "var(--ink-soft)", border: "var(--ink-soft)", bg: "var(--paper-raised)" },
-  cach: { color: "var(--ink-soft)", border: "var(--rule)", bg: "var(--paper-deep)" },
-};
-
 function CachList({ cach, compact }: { cach: CellCachLine[]; compact?: boolean }) {
   if (cach.length === 0) return null;
   return (
@@ -362,24 +356,13 @@ function CachList({ cach, compact }: { cach: CellCachLine[]; compact?: boolean }
       style={{ borderTop: "1px dashed var(--rule)", paddingTop: compact ? 2 : 4, display: "flex", flexDirection: "column", gap: compact ? 2 : 3, minWidth: 0 }}
     >
       {cach.map((l) => {
-        const tone = l.type ? CHIP_TONE[l.type] : null;
-        const typeLabel = l.type ? CACH_TYPE_LABEL[l.type] : null;
         return (
           <div
             key={l.key}
             title={l.tip ?? undefined}
             style={{ display: "flex", flexDirection: compact ? "column" : "row", alignItems: "flex-start", flexWrap: "wrap", gap: compact ? 1 : "1px 6px", minWidth: 0, lineHeight: 1.3 }}
           >
-            {typeLabel && tone && (
-              <span
-                style={{
-                  flexShrink: 0, fontSize: compact ? 8.5 : 9.5, fontWeight: 600, lineHeight: 1.3, letterSpacing: 0.2, padding: compact ? "0 3px" : "0 5px",
-                  border: `1px solid ${tone.border}`, borderRadius: 0, color: tone.color, background: tone.bg, whiteSpace: "nowrap",
-                }}
-              >
-                {typeLabel}
-              </span>
-            )}
+            {l.type && <CachTypeChip type={l.type} size={compact ? "tiny" : "small"} />}
             <span style={{ fontFamily: "var(--serif)", fontSize: compact ? 10 : 12, fontWeight: 500, color: "var(--ink)", ...ellipsis }}>{l.name}</span>
           </div>
         );

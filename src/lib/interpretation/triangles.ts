@@ -23,8 +23,8 @@ const TRIANGLES: TriangleDef[] = [
         body: "Mệnh cho thấy người này nghĩ mình là ai. Quan Lộc cho thấy họ làm việc ra sao. Tài Bạch cho thấy đời sống trả lại cho họ những gì. Khi ba cung khớp nhau, công việc và thu nhập có cảm giác là của mình. Khi lệch, có thể kiếm đủ tiền, làm đúng việc mà vẫn thấy không phải mình. Đây là chỗ nên nhìn đầu tiên khi cuộc sống có vẻ ổn mà lòng không yên.",
       },
       tamlinh: {
-        title: "Đưa con người vào đời sống",
-        body: "Tam hợp này có thể đọc như con đường đưa phần bên trong ra thế giới: Mệnh là điểm xuất phát, Quan Lộc là hành động, Tài Bạch là phản hồi. Khi ba cung lệch nhịp, những lần chững lại trong nghề hay trong tiền bạc có thể đọc như lời nhắc chỉnh hướng. Phản hồi của đời sống không phán xét, chỉ cho biết mình đang đi về đâu.",
+        title: "Từ bên trong ra đời sống",
+        body: "Tam hợp này có thể đọc như con đường đưa điều mình tin ra làm việc ngoài đời: Mệnh là điểm xuất phát, Quan Lộc là việc làm, Tài Bạch là kết quả nhận về. Khi ba cung lệch nhịp, những lần chững lại trong nghề hay trong tiền bạc có thể đọc như lời nhắc xem lại hướng đi. Kết quả nhận về không phán xét, chỉ cho thấy mình đã gieo gì.",
       },
     },
     questions: [
@@ -46,7 +46,7 @@ const TRIANGLES: TriangleDef[] = [
         body: "Cách cha mẹ đối xử với một người dễ thành khuôn mẫu ngầm cho cách họ đối xử với bạn bè, đồng nghiệp, rồi cho cách họ nuôi con hay dìu dắt người trẻ. Vòng này truyền được cả vết thương lẫn sự chữa lành. Người đứng ở giữa có thể nhận ra điều gì đang đi qua mình, và điều gì có thể dừng lại ở mình.",
       },
       tamlinh: {
-        title: "Dòng khuôn mẫu qua các thế hệ",
+        title: "Nếp nhà qua các thế hệ",
         body: "Những điều cha mẹ chưa gỡ được có thể đọc như phần di sản người này nhận lại. Vòng Phụ Mẫu – Nô Bộc – Tử Nữ gợi một câu chuyện dài hơn một đời người: điều gì nên giữ, điều gì nên đặt xuống trước khi trao cho người sau. Đặt xuống được một nếp cũ cũng là một cách trao lại.",
       },
     },
@@ -70,7 +70,7 @@ const TRIANGLES: TriangleDef[] = [
       },
       tamlinh: {
         title: "Bước vào các mối duyên",
-        body: "Tam hợp này có thể đọc như tấm gương của trạng thái bên trong trước mỗi cuộc gặp. Người đến trong đời thường phản chiếu nhịp sống, nhu cầu tình cảm và độ bình yên của người này ở chính thời điểm ấy. Cuộc gặp nào cũng mang dấu của lúc mình đang là ai.",
+        body: "Tam hợp này có thể đọc như tấm gương của lòng mình trước mỗi cuộc gặp. Người đến trong đời thường phản chiếu nhịp sống, nhu cầu tình cảm và độ bình yên của người này ở đúng lúc ấy. Cuộc gặp nào cũng mang dấu của tâm trạng mình khi đó.",
       },
     },
     questions: [
@@ -93,7 +93,7 @@ const TRIANGLES: TriangleDef[] = [
       },
       tamlinh: {
         title: "Không gian sống, cơ thể và người gần",
-        body: "Tam hợp này có thể đọc như ba lớp của một nền sống. Tật Ách là phản ứng của thân và tâm, Huynh Đệ là những người gần soi lại điều ấy, Điền Trạch là không gian dần thành hình theo nhịp bên trong. Chạm vào một lớp là chạm cả hai lớp kia.",
+        body: "Tam hợp này có thể đọc như ba lớp của một nền sống. Tật Ách là phản ứng của thân và tâm, Huynh Đệ là những người gần soi lại điều ấy, Điền Trạch là chỗ ở dần thành hình theo nếp sống bên trong. Chạm vào một lớp là chạm cả hai lớp kia.",
       },
     },
     questions: [

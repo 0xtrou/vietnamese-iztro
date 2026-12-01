@@ -8,7 +8,8 @@ import type { PeriodInfo } from "@/lib/iztro-service";
 import { useSettings } from "@/lib/settings-context";
 import { Skel, SkelRegion } from "@/components/skeleton/Skel";
 import { Markdown } from "@/components/Markdown";
-import { CACH_CUC_ANCHOR, CACH_TYPE_LABEL, useCachCuc, type CachCucItem, type SpecialPatternItem } from "./useCachCuc";
+import { CachTypeChip } from "./CachTypeChip";
+import { CACH_CUC_ANCHOR, useCachCuc, type CachCucItem, type SpecialPatternItem } from "./useCachCuc";
 
 const eyebrow = { fontSize: 11, letterSpacing: 1.3, textTransform: "uppercase" as const, color: "var(--ink-soft)", fontWeight: 600 };
 const card = { border: "1px solid var(--rule)", borderRadius: 10, background: "var(--paper)", minWidth: 0 };
@@ -64,38 +65,63 @@ export function CachCucBlock({ branch, period, chartId }: { branch: string; peri
 function CachCucCard({ item }: { item: CachCucItem }) {
   const hasMore = !!(item.description || item.lightSide || item.shadowSide);
   return (
-    <details style={{ ...card, padding: "10px 12px" }}>
-      <summary style={{ cursor: hasMore ? "pointer" : "default", listStyle: hasMore ? undefined : "none", minHeight: 44, display: "flex", flexDirection: "column", justifyContent: "center", gap: 2 }}>
-        <span style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, lineHeight: 1.35, overflowWrap: "anywhere" }}>{item.label || item.name}</span>
-        <TypeChip type={item.cachType} />
-        {item.outcomeSummary && <span style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.55 }}>{item.outcomeSummary}</span>}
-      </summary>
+    <div style={{ ...card, padding: "10px 12px", display: "flex", flexDirection: "column", gap: 4 }}>
+      <span style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, lineHeight: 1.35, overflowWrap: "anywhere" }}>{item.label || item.name}</span>
+      <CachTypeChip type={item.cachType} />
+      <Proof lines={item.evidence} reason={item.lyDoLoai} />
+      {item.outcomeSummary && <span style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.55 }}>{item.outcomeSummary}</span>}
       {hasMore && (
-        <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 10 }}>
-          {item.description && (
-            <div style={{ fontFamily: "var(--serif)", fontSize: 16, lineHeight: 1.6 }}>
-              <Markdown text={item.description} />
-            </div>
-          )}
-          {(item.lightSide || item.shadowSide) && (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 10 }}>
-              {item.lightSide && (
-                <div style={{ ...card, padding: "10px 12px" }}>
-                  <div style={{ ...eyebrow, fontSize: 10, marginBottom: 4 }}>Mặt sáng</div>
-                  <div style={{ fontSize: 14, lineHeight: 1.6 }}>{item.lightSide}</div>
-                </div>
-              )}
-              {item.shadowSide && (
-                <div style={{ ...card, padding: "10px 12px", background: "var(--paper-deep)" }}>
-                  <div style={{ ...eyebrow, fontSize: 10, marginBottom: 4 }}>Mặt khuất</div>
-                  <div style={{ fontSize: 14, lineHeight: 1.6 }}>{item.shadowSide}</div>
-                </div>
-              )}
-            </div>
-          )}
+        <details style={{ marginTop: 2 }}>
+          <summary style={{ cursor: "pointer", minHeight: 44, display: "flex", alignItems: "center", fontSize: 13, fontWeight: 600, color: "var(--accent)" }}>Xem mô tả, mặt sáng, mặt khuất</summary>
+          <div style={{ marginTop: 4, display: "flex", flexDirection: "column", gap: 10 }}>
+            {item.description && (
+              <div style={{ fontFamily: "var(--serif)", fontSize: 16, lineHeight: 1.6 }}>
+                <Markdown text={item.description} />
+              </div>
+            )}
+            {(item.lightSide || item.shadowSide) && (
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 10 }}>
+                {item.lightSide && (
+                  <div style={{ ...card, padding: "10px 12px" }}>
+                    <div style={{ ...eyebrow, fontSize: 10, marginBottom: 4 }}>Mặt sáng</div>
+                    <div style={{ fontSize: 14, lineHeight: 1.6 }}>{item.lightSide}</div>
+                  </div>
+                )}
+                {item.shadowSide && (
+                  <div style={{ ...card, padding: "10px 12px", background: "var(--paper-deep)" }}>
+                    <div style={{ ...eyebrow, fontSize: 10, marginBottom: 4 }}>Mặt khuất</div>
+                    <div style={{ fontSize: 14, lineHeight: 1.6 }}>{item.shadowSide}</div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </details>
+      )}
+    </div>
+  );
+}
+
+/** "Vì sao thành cách" (dữ kiện cụ thể của lá số) + "Lý do xếp loại" — hiện sẵn, không cần bấm. */
+function Proof({ lines, reason }: { lines?: string[]; reason?: string | null }) {
+  const ev = (lines ?? []).filter(Boolean);
+  if (ev.length === 0 && !reason) return null;
+  const label = { fontWeight: 600, color: "var(--ink)" };
+  return (
+    <div data-vi-sao style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 14, lineHeight: 1.55, color: "var(--ink-soft)", overflowWrap: "anywhere" }}>
+      {ev.length > 0 && (
+        <div>
+          <span style={label}>Vì sao thành cách: </span>
+          {ev.join("; ")}.
         </div>
       )}
-    </details>
+      {reason && (
+        <div>
+          <span style={label}>Lý do xếp loại: </span>
+          {reason}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -105,21 +131,13 @@ function SpecialCard({ item, layer }: { item: SpecialPatternItem; layer: string 
     <div style={{ ...card, padding: "10px 12px", display: "flex", flexDirection: "column", gap: 6 }}>
       <div style={{ ...eyebrow, fontSize: 10 }}>Mẫu đặc biệt</div>
       <div style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, lineHeight: 1.35, overflowWrap: "anywhere" }}>{item.name}</div>
-      {item.evidence && <div style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.55 }}>{item.evidence}</div>}
+      {item.cachType && <CachTypeChip type={item.cachType} />}
+      <Proof lines={item.evidenceLines?.length ? item.evidenceLines : item.evidence ? [item.evidence] : []} reason={item.lyDoLoai} />
       {block?.body && (
         <div style={{ fontFamily: "var(--serif)", fontSize: 16, lineHeight: 1.6 }}>
           <Markdown text={block.body} />
         </div>
       )}
     </div>
-  );
-}
-
-/** Chip nhãn loại — vuông góc (không bo). */
-function TypeChip({ type }: { type: CachCucItem["cachType"] }) {
-  return (
-    <span style={{ alignSelf: "flex-start", fontSize: 11, letterSpacing: 0.4, fontWeight: 600, padding: "1px 6px", border: "1px solid var(--rule)", borderRadius: 0, color: "var(--ink-soft)", background: "var(--paper-deep)" }}>
-      {CACH_TYPE_LABEL[type]}
-    </span>
   );
 }

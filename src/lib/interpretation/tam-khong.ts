@@ -1,6 +1,7 @@
 import type { Astrolabe } from "../iztro-service";
 import { buildChartCenterInfo } from "../chart-center-info";
 import { BRANCH_ORDER, buildChartStars, starsAt } from "./chart-stars";
+import { placementLine } from "./placement";
 
 /**
  * Vô chính diệu đắc Tam Không — chủ dự án chốt 2026-12-01 (lần 3): SƠN CHU + LYSO.VN làm chính, TÂN BIÊN bổ sung.
@@ -124,6 +125,47 @@ export function tamKhongTanBienLabel(m: TamKhongMatch): string | null {
   if (!m.tanBien) return null;
   if (m.tanBien.kind === "phuc_duc") return "Phúc Đức vô chính diệu có Tam Không hội hợp (theo Tân Biên)";
   return m.tanBien.songLoc ? "Mệnh vô chính diệu đắc Tam Không ngộ Song Lộc (theo Tân Biên)" : "Mệnh vô chính diệu đắc Tam Không (theo Tân Biên)";
+}
+
+const RELATION_RANK: Record<TamKhongPlacement["relation"], number> = { "tọa thủ": 0, "xung chiếu": 1, "tam hợp": 2 };
+const sortedPlacements = (ps: TamKhongPlacement[], from: string) => {
+  const off = (b: string) => (BRANCH_ORDER.indexOf(b) - BRANCH_ORDER.indexOf(from) + 12) % 12;
+  return [...ps].sort((a, b) => RELATION_RANK[a.relation] - RELATION_RANK[b.relation] || off(a.branch) - off(b.branch));
+};
+
+/**
+ * Dữ kiện NGẮN, cụ thể theo lá số cho UI ("Vì sao thành cách"): cung + chi + vô chính diệu, từng sao Không tọa thủ / chiếu từ cung nào,
+ * rồi dòng kết dạng nào (a, b, kiến Không / theo Tân Biên). Khác describeTamKhong (đoạn dài cho LLM).
+ */
+export function tamKhongEvidenceLines(m: TamKhongMatch, part: "main" | "tanBien"): string[] {
+  const lines = [`cung ${m.palaceName} (${m.branch}) vô chính diệu`];
+  const ps = part === "main" ? m.main?.placements : m.tanBien?.placements;
+  if (!ps) return lines;
+  sortedPlacements(ps, m.branch).forEach((p) => lines.push(placementLine(p)));
+  if (part === "main" && m.main) {
+    if (m.main.kind === "dac" && m.main.form === "a") lines.push("đủ Tam Không, dạng (a): Tuần hoặc Triệt án ngữ tại cung, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính (Sơn Chu, Chân Truyền)");
+    else if (m.main.kind === "dac") lines.push("đủ Tam Không, dạng một Không thủ hai Không tam hợp (lyso.vn 2010)");
+    else lines.push("đủ ba sao Không trong tam phương tứ chính nhưng không thỏa dạng (a) hay (b): kiến Không, chưa đắc Tam Không (Sơn Chu)");
+  }
+  if (part === "tanBien" && m.tanBien) {
+    lines.push(m.tanBien.kind === "menh" ? "Tuần hoặc Triệt án ngữ cùng Thiên Không, Địa Không hội hợp (Tân Biên; Địa Không được tính)" : "Tuần hoặc Triệt cùng Thiên Không, Địa Không hội hợp (Tân Biên 6.1.61; Địa Không được tính)");
+    if (m.tanBien.songLoc) sortedPlacements(m.tanBien.songLocPlacements, m.branch).forEach((p) => lines.push(placementLine(p)));
+    if (m.tanBien.songLoc) lines.push("Lộc Tồn và Hóa Lộc cùng hội hợp: Song Lộc (Tân Biên)");
+  }
+  return lines;
+}
+
+/** Một câu: vì sao là đắc Tam Không / kiến Không / theo Tân Biên. */
+export function tamKhongLyDoLoai(m: TamKhongMatch, part: "main" | "tanBien"): string {
+  const mo = m.palaceName === "Mệnh" ? "" : "; với cung ngoài Mệnh đây là cách đọc mở rộng, nhẹ tay hơn";
+  if (part === "tanBien") {
+    return m.tanBien?.kind === "phuc_duc"
+      ? "Tân Biên 6.1.61: Phúc Đức vô chính diệu có Tuần, Triệt án ngữ hay có Tam Không hội hợp thì luận là hưởng phúc, sống lâu nên là kỳ cách."
+      : "Tân Biên ghi Mệnh vô chính diệu rất cần Tuần, Triệt án ngữ cùng Thiên Không, Địa Không hội hợp, phú gọi là hoan ngộ Tam Không nên là kỳ cách (cách bổ sung, Địa Không được tính).";
+  }
+  if (m.main?.kind === "kien") return `Đủ ba sao Không trong tam phương tứ chính nhưng không thỏa dạng (a) hay dạng (b) thì mới là kiến Không, chưa đắc Tam Không (Sơn Chu) nên chỉ ghi là cách${mo}.`;
+  if (m.main?.form === "a") return `Cung vô chính diệu có Tuần hoặc Triệt thủ và đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính là đắc Tam Không dạng (a) (Sơn Chu, Chân Truyền) nên là kỳ cách${mo}.`;
+  return `Đủ Tam Không, dạng một Không thủ hai Không tam hợp: một sao Không thủ tại cung, hai sao Không còn lại chiếu từ hai cung tam hợp, dạng tốt nhất theo lyso.vn 2010 nên là kỳ cách${mo}.`;
 }
 
 const placeText = (p: TamKhongPlacement) =>

@@ -25,8 +25,19 @@ import {
   buildCompactPhiHoaOutMap,
   buildCompactTamPhuong,
   buildCompactPhiHoaIn,
-  buildCitationChecklist,
 } from "./compact-format";
+import {
+  DOI_SONG_RULES,
+  TTL_VOICE,
+  layerVoice,
+  buildDoiSongFormat,
+  buildDoiSongTask,
+  buildAnchorGuide,
+  buildVanHanBlock,
+  palaceHeading,
+  DOMAIN_HEADINGS,
+  CHART_FRAME_HEADING,
+} from "./doi-song-prompt";
 import {
   buildBodyPack,
   formatBodyBrief,
@@ -34,8 +45,9 @@ import {
   formatBodyFull,
   formatPeriodBody,
 } from "@/lib/interpretation/than-pack";
-import type { CachCucMatch } from "./cach-cuc-matcher";
+import type { CachCucHit, CachCucMatch } from "./cach-cuc-matcher";
 import { buildTamKhongBlock } from "@/lib/interpretation/tam-khong";
+import { detectSpecialPatterns } from "@/lib/interpretation/special-patterns";
 import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import {
   buildChartTrangSinhTriads,
@@ -73,7 +85,7 @@ const CACH_TYPE_LABELS: Record<string, string> = {
 };
 
 function buildCachCucBlock(
-  matches: CachCucMatch[],
+  matches: (CachCucMatch & Partial<Pick<CachCucHit, "evidence" | "branch">>)[],
   scopeNote: string,
 ): string {
   if (matches.length === 0) {
@@ -93,6 +105,9 @@ function buildCachCucBlock(
   lines.push(
     "Hạng: 'cách kinh điển' là cách có tên truyền thống (Tân Biên, phú); 'phối hợp phụ' là phối hợp mô tả, nhắc ngắn. Loại: 'kỳ cách' (cách đẹp); 'phản vi kỳ cách' (sao hãm hoặc sát tinh gặp điều kiện đổi chiều, đọc như thế được nâng lên, không nói là tốt hẳn); 'phá cách' (cách vốn đẹp bị Tuần, Triệt, sát tinh hoặc Hóa Kỵ làm giảm lực); 'cách mô tả' (trung tính). Dùng đúng thuật ngữ: tọa thủ, án ngữ, hội chiếu, xung chiếu, tam phương tứ chính, miếu vượng đắc hãm.",
   );
+  lines.push(
+    "Mỗi cách có hai dòng bằng chứng: 'Vì sao thành cách' (dữ kiện cụ thể của lá số này: cung nào, sao nào tọa thủ hay chiếu từ cung nào, độ sáng, Tuần Triệt án ngữ) và 'Lý do xếp loại' (vì sao là kỳ cách, phản vi kỳ cách hay phá cách). Khi nhắc một cách trong luận giải, dùng dữ kiện của lá số này làm CĂN CỨ NGẮN một vế cho một ý đời sống (vd 'Quan Lộc vô chính diệu mà Thiên Không tọa thủ, Triệt Tuần chiếu về nên đắc Tam Không, người này không yên trong chức phận vẽ sẵn'), KHÔNG chép lại cả chuỗi dữ kiện; với phản vi kỳ cách và phá cách nói gọn vì sao đảo chiều (sao hãm gặp Tuần hoặc Triệt trở nên sáng, sao sáng gặp Tuần hoặc Triệt bị che...). Chỉ dùng dữ kiện đã ghi, không thêm sao hay vị trí không có trong danh sách.",
+  );
   lines.push("");
   matches.forEach((cc, i) => {
     const catLabel = CATEGORY_LABELS[cc.category] ?? cc.category;
@@ -108,6 +123,8 @@ function buildCachCucBlock(
         .join(", ");
       lines.push(`Điều kiện độ sáng: ${bs}`);
     }
+    if (cc.evidence?.length) lines.push(`Vì sao thành cách (dữ kiện theo lá số này): ${cc.evidence.join("; ")}`);
+    if (cc.ly_do_loai) lines.push(`Lý do xếp loại ${typeLabel}: ${cc.ly_do_loai}`);
     lines.push(`Bản chất: ${cc.description}`);
     if (cc.light_side) lines.push(`Mặt sáng: ${cc.light_side}`);
     if (cc.shadow_side) lines.push(`Mặt khuất: ${cc.shadow_side}`);
@@ -115,6 +132,34 @@ function buildCachCucBlock(
     lines.push("");
   });
   return lines.join("\n");
+}
+
+/**
+ * Mẫu cách kinh điển do detector tính từ lá số (hãm gặp Tuần Triệt, ứng hợp tuổi, Tử Phủ Vũ Tướng, Tuần Triệt tại Tật Ách…)
+ * — kèm dữ kiện cụ thể và lý do xếp loại. Bỏ: đắc Tam Không (đã có khối riêng) và mẫu trùng tên với một cách đã khớp ở kho.
+ */
+function buildSpecialPatternBlock(astrolabe: Astrolabe, branches: string[], matches: CachCucMatch[]): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const b of branches) {
+    for (const sp of detectSpecialPatterns(astrolabe, b)) {
+      if ((sp.tier ?? "kinh_dien") !== "kinh_dien" || sp.id.startsWith("tam-khong")) continue;
+      if (matches.some((m) => (m.vi_label ?? "").startsWith(sp.name))) continue;
+      const key = `${sp.id}|${sp.evidence}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if (out.length === 0) {
+        out.push("═══ CÁCH TÍNH TỪ LÁ SỐ (detector — kinh điển) ═══");
+        out.push("Mỗi cách có 'Vì sao thành cách' (dữ kiện lá số này) và 'Lý do xếp loại'; khi nhắc cách thì dùng dữ kiện ấy làm căn cứ ngắn một vế cho ý đời sống, không chép lại.");
+        out.push("");
+      }
+      out.push(`### ${sp.name} [${CACH_TYPE_LABELS[sp.cachType ?? "cach"] ?? "cách mô tả"}]`);
+      out.push(`Vì sao thành cách (dữ kiện theo lá số này): ${(sp.evidenceLines ?? [sp.evidence]).join("; ")}`);
+      if (sp.lyDoLoai) out.push(`Lý do xếp loại: ${sp.lyDoLoai}`);
+      out.push("");
+    }
+  }
+  return out;
 }
 
 /** Labels resolved từ DB qua resolveFrameLayerLabels(). Truyền vào builder để tránh
@@ -148,7 +193,7 @@ const LANGUAGE_RULE = [
   "   • natal → Bản Mệnh / năm sinh",
   "   Quy tắc tự kiểm: trước khi xuống dòng, đọc lại câu vừa viết. Nếu thấy 1 từ tiếng Anh nào (kể cả trong ngoặc đơn) → viết lại bằng tiếng Việt.",
   "3. Thuật ngữ Tử Vi GIỮ NGUYÊN: Mệnh, Phúc Đức, Phụ Mẫu, Thiên Di, Tật Ách, Tử Nữ, Tài Bạch, Quan Lộc, Phu Thê, Huynh Đệ, Nô Bộc, Điền Trạch, Tử Vi, Thiên Phủ, Liêm Trinh, Vũ Khúc, Thái Dương, Thái Âm, Tham Lang, Cự Môn, Thiên Tướng, Thiên Lương, Thất Sát, Phá Quân, Thiên Cơ, Văn Xương, Văn Khúc, Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Hỏa Tinh, Linh Tinh, Đà La, Kình Dương, Lộc Tồn, Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ, Triệt, Tuần, miếu, vượng, đắc, bình, hãm, tam phương tứ chính, nhị hợp, lục xung, lục hại, cách cục, v.v.",
-  "4. Tiêu đề PHẢI tiếng Việt (vd: '## Cốt lõi cách cục', '## Tương tác giữa các phần').",
+  "4. Tiêu đề PHẢI tiếng Việt (vd: '## Cách làm nghề', '## Chỗ dễ vướng', '## Xu hướng phía trước').",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 
@@ -192,7 +237,7 @@ const VOICE_RULES = [
   "   - Sát tinh tại Hãm = LỰC PHÁ HOẠI (xung đột, bộc phát, tổn thương). Đây mới là vị tối thực sự.",
   "   - Áp dụng cho: Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, Thiên Không.",
   "",
-  "3. KHÔNG TIÊN ĐOÁN: cấm 'sẽ giàu/ốm/cưới năm X', 'chắc chắn', 'tất yếu', 'có khả năng cao sẽ...', 'sẽ thành công', 'sẽ đổ vỡ'. Thay bằng mô tả cách cục HIỆN TẠI.",
+  "3. KHÔNG PHÁN SỰ KIỆN: cấm 'sẽ giàu/ốm/cưới năm X', 'chắc chắn', 'tất yếu', 'sẽ thành công', 'sẽ đổ vỡ', tuổi thọ, chết, bệnh nặng, định mệnh. ĐƯỢC nói XU HƯỚNG phía trước theo nhân quả và nhiều nhánh ('nếu cứ … thì dễ …; nếu … thì …'), với mức 'dễ / có xu hướng / có khả năng cao' và mốc vận hạn lấy từ khối VẬN HẠN.",
   "",
   "4. KHÔNG NHÃN GIÁ TRỊ THẦY BÓI: cấm 'tốt/xấu/may/xui/hung dữ/phú quý/bần tiện'. Cát/hung/phát/khảo/thuận/nghịch CHỈ trong Truyền thống như mô tả khí. Tâm lý + Tâm linh: KHÔNG dùng cát/hung.",
   "",
@@ -200,7 +245,7 @@ const VOICE_RULES = [
   "   Ví dụ kết đúng:",
   "   • Truyền thống: 'Mệnh hoàn toàn dựa vào hai chính tinh gốc, không có khí phù trợ trực tiếp từ Tứ Hóa năm sinh.'",
   "   • Tâm lý: 'Sức tỏa đến từ chiều sâu, từ thời gian, và từ những người tin cậy lâu năm — không phải từ khán đài đông.'",
-  "   • Tâm linh: 'Ánh sáng không cần soi để vẫn là ánh sáng.'",
+  "   • Tâm linh: 'Việc lành không cần ai thấy vẫn là việc lành.'",
   "",
   "6. THUẬT NGỮ TỬ VI CHÍNH XÁC:",
   "   • Phi hóa: 'nhập' (chảy VÀO cung) / 'xuất' (chảy RA TỪ cung) / 'tự hóa'. CẤM 'bay vào', 'đáp vào', 'rơi vào'.",
@@ -211,7 +256,7 @@ const VOICE_RULES = [
   "",
   "8. KHÔNG CHẨN ĐOÁN LÂM SÀNG ở Tâm lý: cấm các nhãn rối loạn nhân cách (kiểu 'ái kỷ', 'gắn bó né tránh' dùng như chẩn đoán). Dùng câu rào: 'thường biểu lộ thành...', 'có khuynh hướng...'.",
   "",
-  "9. KHÔNG KHẲNG ĐỊNH BẢN CHẤT LINH HỒN ở Tâm linh: cấm 'bạn LÀ Linh hồn già'. Dùng 'cách cục này có thể đọc như...', 'dấu hiệu này gợi mở rằng...'.",
+  "9. KHÔNG KHẲNG ĐỊNH BẢN CHẤT LINH HỒN ở Tâm linh: cấm 'bạn LÀ Linh hồn già', 'linh hồn đã chọn', 'kiếp trước'. Dùng 'cách cục này có thể đọc như bài học của đời này...', 'dấu hiệu này gợi mở rằng...'.",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 
@@ -235,36 +280,6 @@ const VIET_PHAI_GROUNDING = [
   "- Thiên Lương tại Dậu: Việt = Hãm (mất phù tá Thái Dương)",
   "- Triệt / Tuần phái Việt phủ 2 cung kề.",
   "═══════════════════════════════════════════════════════════════",
-].join("\n");
-
-const SYNTHESIS_TASK = [
-  "",
-  "NHIỆM VỤ — PHÂN TÍCH CÁCH CỤC (TỔNG HỢP):",
-  "Đầu vào dưới đây đã được rút ra từ kho dữ liệu Tử Vi: từng sao, từng phi hóa, từng cung",
-  "đều có sẵn mô tả riêng. Giao diện đã hiện phần đó cho người đọc. NHIỆM VỤ của bạn KHÔNG phải",
-  "lặp lại mô tả riêng lẻ, mà là TỔNG HỢP — nhìn cách cục như một bức tranh động đang chạy:",
-  "",
-  "1. Đặt trọng tâm vào các TƯƠNG TÁC giữa các phần:",
-  "   - Mô tả cách cụm sao trong cung tương tác với nhau — cộng hưởng hay đối lập.",
-  "   - Mô tả dòng chảy mà phi hóa xuất + nhập tạo ra cho đời sống cung này.",
-  "   - Mô tả cách tam phương tứ chính bồi đắp hoặc xung khắc với cung.",
-  "   - Mô tả môi trường mà chi đặt cung vào, và độ ăn khớp giữa cung và chi.",
-  "",
-  "2. Nêu CÁCH CỤC đang nổi lên — không cần dùng tên cách cục cổ điển nếu không tự tin,",
-  "   chỉ cần gọi tên hiện tượng vận động: 'Cách cục này có chiều X tỏa ra Y vùng đời sống...'",
-  "",
-  "3. Tránh tuyệt đối:",
-  "   - Lặp lại mô tả từng sao/từng Hóa từ kho dữ liệu (giao diện đã có).",
-  "   - Liệt kê khô khan ('sao A có nghĩa là...; sao B có nghĩa là...').",
-  "   - Tiên đoán ('năm X sẽ...').",
-  "   - Nhãn cát/hung/may/rủi.",
-  "",
-  "4. Ngôn ngữ động:",
-  "   - 'Cách cục này...', 'Khi cụm sao A gặp dòng B, biểu hiện thường là...'",
-  "   - 'Tương tác giữa cung này và xung chiếu cho ra cảm thức...'",
-  "   - 'Đặt vào môi trường chi này, khí chất cốt lõi nén lại / nở ra theo chiều...'",
-  "",
-  "ĐỘ DÀI: 350-550 từ. Chia 3-4 phần có tiêu đề.",
 ].join("\n");
 
 const LESSON_FRAME_TEXT = [
@@ -352,9 +367,9 @@ const TRUYENTHONG_CLASSICAL_STYLE = [
   "   • Theo Tân Biên: sao sáng gặp Tuần/Triệt bị che bớt sức, sao hãm gặp Tuần/Triệt trở nên sáng hơn; Mệnh vô chính diệu rất cần Tuần, Triệt. Đắc Tam Không (Tuần, Triệt, Thiên Không; Địa Không không tính — Sơn Chu, lyso.vn) thì KHÔNG lấy chính tinh xung chiếu làm tọa thủ, đọc cung bằng chính nó; Tân Biên thì coi chính tinh xung chiếu như chính tinh tọa thủ cho mọi cung vô chính diệu. Khi dữ liệu có khối CÁCH VÔ CHÍNH DIỆU ĐẮC TAM KHÔNG thì theo khối đó (cách chính trước, phần bổ sung theo Tân Biên sau). Cổ thư nói cách phát theo giai đoạn, bạo phát bạo tàn: chỉ dẫn như lời cổ thư và xu hướng, không tiên đoán.",
   "   • Triệt mạnh từ lúc sinh đến khoảng 30 tuổi rồi kém dần; Tuần ảnh hưởng suốt đời.",
   "",
-  "6. SÁCH PHÚ — KHÔNG trích câu phú nguyên văn và KHÔNG tự bịa câu phú hay tên sách:",
-  "   - Chỉ được nói chung 'cổ thư luận là ...' khi đó là luận điểm phổ biến thật về cách cục đang có",
-  "   - Nếu cần ý của phú, diễn đạt lại bằng tiếng Việt hiện đại",
+  "6. SÁCH PHÚ — KHÔNG tự bịa câu phú hay tên sách:",
+  "   - 'Phú rằng …' chỉ khi câu đó có trong dữ liệu; còn lại nói 'cổ thư luận …' khi là luận điểm phổ biến thật của Tân Biên về cách đang có",
+  "   - Cổ thư quả quyết ('tất được hưởng giàu sang') thì chuyển thành xu hướng: 'cổ thư luận cách này …; đọc theo nhân quả thì …'",
   "",
   "7. VẪN TUÂN THỦ:",
   "   • KHÔNG tiên đoán năm/sự kiện cụ thể (\"năm X sẽ giàu/ốm/cưới\")",
@@ -370,13 +385,14 @@ const LAYER_NOTE: Record<Layer, string> = {
   tamly:
     "TẦNG ĐỌC: TÂM LÝ — quan sát hành vi neo vào sao Tử Vi. Mỗi đoạn neo vào thuật ngữ Tử Vi TRƯỚC, rồi mới mở ra mô tả hành vi. Vô thức, cơ chế phản ứng tự động, mặt khuất / mặt sáng. KHÔNG dùng cát/hung. KHÔNG dùng nhãn chẩn đoán lâm sàng. Dùng câu rào: 'thường biểu lộ thành...', 'có khuynh hướng...', 'trong những giai đoạn dài...'.",
   tamlinh:
-    "TẦNG ĐỌC: TÂM LINH — Phật-Đạo nhẹ, có chất Đạo Lão. Tĩnh, chiêm nghiệm, không thê lương. Khái niệm: duyên, nghiệp, lớp biểu tượng, tín hiệu bên trong và biểu hiện ngoài đời sống. KHÔNG khẳng định các mệnh đề tâm linh như sự thật; dùng 'ở lớp biểu tượng, cách cục này gợi...'. KHÔNG thuyết giáo ('bạn cần buông bỏ').",
+    "TẦNG ĐỌC: TÂM LINH — tâm linh Việt quen thuộc, gần Tử Vi: nhân quả, nghiệp duyên, phúc đức, tu tâm, gieo trồng, buông bỏ, trả nợ nghĩa tình, duyên lành, bài học của đời này. Tĩnh, gần gũi, không thê lương. Mỗi đoạn một ý cụ thể gắn việc đời thường, câu ngắn. KHÔNG dùng chữ trừu tượng (tín hiệu, tần số, cộng hưởng, màn hình, người chứng kiến). KHÔNG khẳng định các mệnh đề tâm linh như sự thật; dùng 'có thể đọc như …'. KHÔNG thuyết giáo ('bạn cần buông bỏ').",
 };
 
 export function buildPalaceSynthesisSystemPrompt(
   layer: Layer,
   frame: Frame,
   labels: FrameLayerLabels,
+  palaceName?: string,
 ): string {
   const isClassical = layer === "truyenthong";
   const lines: string[] = [
@@ -387,39 +403,29 @@ export function buildPalaceSynthesisSystemPrompt(
     LANGUAGE_RULE,
     VOICE_RULES,
     VIET_PHAI_GROUNDING,
+    DOI_SONG_RULES,
+    TTL_VOICE,
     frame === "nature" ? NATURE_FRAME_TEXT : LESSON_FRAME_TEXT,
     "",
     LAYER_NOTE[layer],
+    layerVoice(layer),
   ];
-  if (isClassical) {
-    lines.push(TRUYENTHONG_CLASSICAL_STYLE);
-  }
-  lines.push("", SYNTHESIS_TASK, "");
-  if (isClassical) {
-    lines.push(
-      "ĐỊNH DẠNG ĐẦU RA (markdown — Truyền thống Việt phái, văn phong 30/70):",
-      "## Cốt cách bộ sao",
-      "[2-3 câu — chính tinh + độ sáng (lối tả sáng/tối) + cách cục nổi (chỉ khi đủ điều kiện)]",
-      "",
-      "## Tam phương tứ chính · phi hóa",
-      "[3-5 câu — tổng hợp tam hợp + đối cung + Triệt Tuần + phi hóa cổ điển. Cát/hung dùng như mô tả khí, không phải nhãn giá trị.]",
-      "",
-      "## " + (frame === "nature" ? "Khí thế cách cục · đất phát huy" : "Khảo nghiệm bản mệnh"),
-      "[3-5 câu — giọng Truyền thống theo tỷ lệ 30/70 (Hán-Việt chỉ cho tên sao, cung, cách cục, thuật ngữ). KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
-    );
-  } else {
-    lines.push(
-      "ĐỊNH DẠNG ĐẦU RA (markdown):",
-      "## Bản chất cách cục",
-      "[2-3 câu mô tả tổng quan cách cục cung này — không liệt kê sao]",
-      "",
-      "## Tương tác giữa các phần",
-      "[3-5 câu nêu các tương tác chính: cụm sao × phi hóa × tam phương × chi]",
-      "",
-      "## " + (frame === "nature" ? "Hướng phát triển" : "Bài học cốt lõi"),
-      "[3-5 câu — nếu khung Bản chất: đất phù hợp + hướng nở; nếu khung Bài học: bài học cần thấy + chữa lành. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
-    );
-  }
+  if (isClassical) lines.push(TRUYENTHONG_CLASSICAL_STYLE);
+  lines.push(
+    "",
+    buildDoiSongTask("LUẬN GIẢI MỘT CUNG THEO ĐỜI SỐNG", "350-550 từ", [
+      "Cung đang luận được nêu trong dữ liệu. Nói về đời sống của chủ đề cung ấy (công việc, tiền bạc, gắn bó, gia đình… tùy cung), không nói về cấu trúc dữ liệu.",
+    ]),
+    "",
+  );
+  lines.push(
+    ...buildDoiSongFormat({
+      layer,
+      frame,
+      firstHeading: palaceName ? palaceHeading(palaceName) : "[Tiêu đề theo chủ đề cung, vd Quan Lộc: 'Cách làm nghề'; Tài Bạch: 'Cách kiếm và giữ tiền'; Phu Thê: 'Cách gắn bó']",
+      firstHint: "cách người này sống chủ đề của cung: thế sao tại cung làm căn cứ một vế, rồi nói thành việc đời thường",
+    }),
+  );
   return lines.join("\n");
 }
 
@@ -529,62 +535,36 @@ export function buildPalaceSynthesisUserPrompt(
   // LLM thấy sớm và refer theo tên trong luận giải.
   lines.push(buildCachCucBlock(cachCucMatches, `tại cung ${pack.palaceName}`));
   lines.push(...buildTamKhongBlock(astrolabe, [pack.branch]));
+  lines.push(...buildSpecialPatternBlock(astrolabe, [pack.branch], cachCucMatches));
 
-  // Citation rules
+  // Vận hạn — mốc thời gian cho mục Xu hướng phía trước
+  lines.push(...buildVanHanBlock(astrolabe, [pack.natalPalaceName, pack.palaceName], period));
+
+  // Chip dẫn + điểm neo (không còn bảng kiểm bắt buộc)
   lines.push(CITATION_RULES);
   lines.push("");
-  lines.push(buildCitationChecklist([
-    `TẤT CẢ chính tinh trong cung ${pack.palaceName}`,
-    "TẤT CẢ chính tinh + sát/cát tại 3 cung tam phương tứ chính (Đối + Tam-3 + Tam-9)",
-    `${pack.phiHoaOut.length}/4 mũi tên Phi hóa XUẤT từ ${pack.palaceName}`,
-    `TẤT CẢ ${pack.phiHoaIn.length} Phi hóa NHẬP vào ${pack.palaceName}`,
-    "Triệt/Tuần nếu có ở cung này hoặc cung tam phương",
-    ...(pack.trangSinh ? [`Sao Tràng Sinh tại cung (${pack.trangSinh.stage}) và bộ tam hợp ${pack.trangSinh.triadLabel}`] : []),
-    ...(pack.than ? [`Cung này chứa Thân (${pack.than.thanCuMenh ? "Thân cư Mệnh" : `Thân cư ${pack.than.palaceName}`}) — đọc thêm lớp Thân`] : []),
+  lines.push(buildAnchorGuide([
+    `chính tinh trong cung ${pack.palaceName} và thế tọa thủ`,
+    "cung xung chiếu và hai cung tam hợp (hội chiếu)",
+    `phi hóa xuất từ ${pack.palaceName} (${pack.phiHoaOut.length} mũi) và phi hóa nhập vào cung (${pack.phiHoaIn.length} dòng) — chọn mũi nào làm căn cứ rõ nhất`,
+    "Triệt, Tuần nếu án ngữ cung hoặc tam phương",
+    ...(pack.trangSinh ? [`sao Tràng Sinh tại cung (${pack.trangSinh.stage}), bộ tam hợp ${pack.trangSinh.triadLabel}`] : []),
+    ...(pack.than ? [`cung này chứa Thân (${pack.than.thanCuMenh ? "Thân cư Mệnh" : `Thân cư ${pack.than.palaceName}`})`] : []),
     cachCucMatches.length > 0
-      ? `${cachCucMatches.length} cách cục từ kho dữ liệu (đã liệt kê — refer theo tên, không bịa thêm)`
-      : "Cách cục từ kho dữ liệu (không có — KHÔNG bịa cách cục có tên)",
+      ? `${cachCucMatches.length} cách cục đã khớp ở trên (nhắc theo tên, một vế căn cứ, không bịa thêm)`
+      : "không có cách cục có tên khớp — KHÔNG bịa cách cục",
   ]));
   lines.push("");
   lines.push(ANTI_FABRICATION);
   lines.push("");
   lines.push("---");
-  lines.push("Hãy phân tích cách cục theo ĐỊNH DẠNG ĐẦU RA đã quy định trong văn bản chỉ dẫn.");
+  lines.push("Hãy luận giải theo ĐỊNH DẠNG ĐẦU RA đã quy định (ba mục, kết bằng Xu hướng phía trước).");
 
   return lines.join("\n");
 }
 
 // ───────────────────────────────────────────────────────────────────────────
 // Overview synthesis — gộp 3-7 cung của 1 domain thành luận giải chung khía cạnh
-
-const OVERVIEW_SYNTHESIS_TASK = [
-  "",
-  "NHIỆM VỤ — TỔNG HỢP KHÍA CẠNH (LUẬN GIẢI CHUNG):",
-  "Đầu vào dưới đây là 3-7 cung thuộc 1 khía cạnh. Mỗi cung đều có sẵn mô tả",
-  "từng sao + phi hóa. Giao diện đã hiện cho người đọc. NHIỆM VỤ của bạn:",
-  "",
-  "1. Đặt trọng tâm vào BỨC TRANH ĐAN XEN giữa các cung trong khía cạnh:",
-  "   - Mô tả chủ đề / cách cục mà cụm cung tạo ra khi đứng cạnh nhau.",
-  "   - Mô tả các dòng phi hóa chảy giữa các cung trong khía cạnh — bồi đắp hay nén.",
-  "   - Xác định cung 'điểm tỏa' và cung 'điểm nén' của khía cạnh.",
-  "   - Mô tả tương tác giữa Mệnh và các cung khác trong khía cạnh.",
-  "",
-  "2. Nêu CHỦ ĐỀ NỔI BẬT của khía cạnh — không liệt kê từng cung, mà thấy được",
-  "   chủ đề đan xuyên qua tất cả các cung trong khía cạnh.",
-  "",
-  "3. Tránh tuyệt đối:",
-  "   - Lặp lại mô tả từng sao/từng cung từ kho dữ liệu (giao diện đã có).",
-  "   - Liệt kê khô khan từng cung như báo cáo.",
-  "   - Tiên đoán ('năm X sẽ...').",
-  "   - Nhãn cát/hung/may/rủi.",
-  "",
-  "4. Ngôn ngữ động:",
-  "   - 'Khía cạnh này có chiều X xuyên suốt...'",
-  "   - 'Tương tác giữa cung A và cung B cho ra cảm thức Y...'",
-  "   - 'Phi hóa từ A sang B làm cho vùng đời sống của khía cạnh nghiêng về...'",
-  "",
-  "ĐỘ DÀI: 350-500 từ. Chia 3-4 phần có tiêu đề.",
-].join("\n");
 
 /** Một dòng nhắc cho 4 khía cạnh cũ: payload có khối CUNG THÂN, đọc Mệnh/Thân như hai lớp. */
 const OVERVIEW_BODY_READING_NOTE =
@@ -624,82 +604,6 @@ const DOMAIN_EXTRA_TASK: Partial<Record<OverviewDomain, string[]>> = {
   ],
 };
 
-/** Heading 3 mục theo tầng cho 3 bài mới; null → dùng heading chung của khía cạnh. */
-function customDomainHeadings(domain: OverviewDomain, isClassical: boolean, frame: Frame): string[] | null {
-  const nature = frame === "nature";
-  const end = "[3-5 câu. KẾT BÀI bằng quan sát trần thuật — KHÔNG thêm câu hỏi mở.]";
-  if (domain === "body") {
-    return isClassical
-      ? [
-          "## Thân vị",
-          "[2-3 câu giọng Truyền thống theo tỷ lệ 30/70 — Thân cư cung nào, sao tại cung Thân và Tràng Sinh]",
-          "",
-          "## Mệnh Thân tương quan · tam phương tứ chính",
-          "[3-5 câu — Mệnh và Thân như hai lớp, tam phương tứ chính của cung Thân, phi hóa chạm cung Thân]",
-          "",
-          "## " + (nature ? "Khí thế Thân cung · đất dồn sức" : "Khảo nghiệm lớp Thân"),
-          end,
-        ]
-      : [
-          "## Thân cư ở đâu",
-          "[2-3 câu nêu Thân cư cung nào, sao tại cung Thân, Tràng Sinh tại cung Thân]",
-          "",
-          "## Mệnh và Thân như hai lớp",
-          "[3-5 câu nêu gốc khí chất (Mệnh) so với nơi dồn sức (Thân); tam phương tứ chính và phi hóa chạm cung Thân. Thân cư Mệnh thì nói hai lớp đồng quy]",
-          "",
-          "## " + (nature ? "Đất dồn sức khi trưởng thành" : "Bài học của lớp Thân"),
-          end,
-        ];
-  }
-  if (domain === "menh-tai-quan") {
-    return isClassical
-      ? [
-          "## Tam hợp bản thể",
-          "[2-3 câu giọng Truyền thống theo tỷ lệ 30/70 — Mệnh, Tài Bạch, Quan Lộc đứng cạnh nhau tạo chủ đề gì]",
-          "",
-          "## Tương tác sao · phi hóa ba cung",
-          "[3-5 câu — sao và phi hóa qua lại giữa ba cung, bộ Tràng Sinh của nhóm, cách cục khớp]",
-          "",
-          "## " + (nature ? "Khí thế Mệnh Tài Quan · đất phát huy" : "Khảo nghiệm Mệnh Tài Quan"),
-          end,
-        ]
-      : [
-          "## Ba cung một mạch",
-          "[2-3 câu nêu chủ đề khi Mệnh, Tài Bạch, Quan Lộc đứng cạnh nhau]",
-          "",
-          "## Tương tác sao và phi hóa giữa ba cung",
-          "[3-5 câu nêu tương tác sao, phi hóa qua lại, bộ Tràng Sinh của nhóm Mệnh–Tài–Quan, cách cục khớp]",
-          "",
-          "## " + (nature ? "Đất phát triển Mệnh – Tài – Quan" : "Bài học Mệnh – Tài – Quan"),
-          end,
-        ];
-  }
-  if (domain === "menh-tat-than") {
-    return isClassical
-      ? [
-          "## Nhịp Mệnh Tật Thân",
-          "[2-3 câu giọng Truyền thống theo tỷ lệ 30/70 — nhịp thể chất, tinh thần, sức bền của bản mệnh; nếu Thân cư Mệnh thì nói rõ bài chỉ đọc Mệnh và Tật Ách]",
-          "",
-          "## Tương tác sao · phi hóa các cung",
-          "[3-5 câu — sao và phi hóa giữa Mệnh, Tật Ách, (Thân); mô tả như nhịp sống, KHÔNG chẩn đoán]",
-          "",
-          "## " + (nature ? "Khí thế sức bền · đất giữ nhịp" : "Khảo nghiệm nhịp sống"),
-          end,
-        ]
-      : [
-          "## Nhịp sống thể chất – tinh thần – sức bền",
-          "[2-3 câu nêu nhịp sống chung của Mệnh, Tật Ách, (Thân); nếu Thân cư Mệnh thì nói rõ bài chỉ đọc Mệnh và Tật Ách]",
-          "",
-          "## Các cung đỡ nhau ra sao",
-          "[3-5 câu nêu tương tác sao và phi hóa: nhịp nào đều, nhịp nào dễ căng. KHÔNG chẩn đoán bệnh, KHÔNG nói tuổi thọ]",
-          "",
-          "## " + (nature ? "Đất giữ sức bền" : "Bài học nhịp sống"),
-          end,
-        ];
-  }
-  return null;
-}
-
 export function buildOverviewSynthesisSystemPrompt(
   layer: Layer,
   domain: OverviewDomain,
@@ -716,46 +620,28 @@ export function buildOverviewSynthesisSystemPrompt(
     LANGUAGE_RULE,
     VOICE_RULES,
     VIET_PHAI_GROUNDING,
+    DOI_SONG_RULES,
+    TTL_VOICE,
     frame === "nature" ? NATURE_FRAME_TEXT : LESSON_FRAME_TEXT,
     "",
     LAYER_NOTE[layer],
+    layerVoice(layer),
   ];
   if (isClassical) lines.push(TRUYENTHONG_CLASSICAL_STYLE);
-  lines.push("", OVERVIEW_SYNTHESIS_TASK, "");
+  lines.push("", buildDoiSongTask("LUẬN GIẢI CHUNG MỘT KHÍA CẠNH THEO ĐỜI SỐNG", "350-500 từ", [
+    "Dữ liệu gồm 3-7 cung của khía cạnh. Nhìn các cung đan vào nhau thành MỘT chủ đề xuyên suốt (cung nào là điểm tỏa, cung nào là điểm nén), không liệt kê từng cung như báo cáo.",
+  ]), "");
   const extra = DOMAIN_EXTRA_TASK[domain];
   if (extra) lines.push(...extra, "");
   else lines.push(OVERVIEW_BODY_READING_NOTE, "");
-  const custom = customDomainHeadings(domain, isClassical, frame);
-  if (custom) {
-    lines.push(
-      isClassical ? "ĐỊNH DẠNG ĐẦU RA (markdown — Truyền thống / Tử Vi cổ điển Việt phái):" : "ĐỊNH DẠNG ĐẦU RA (markdown):",
-      ...custom,
-    );
-  } else if (isClassical) {
-    lines.push(
-      "ĐỊNH DẠNG ĐẦU RA (markdown — Truyền thống / Tử Vi cổ điển Việt phái):",
-      "## Cấu trúc khía cạnh",
-      "[2-3 câu giọng Truyền thống theo tỷ lệ 30/70 — chủ đề bao trùm các cung và bộ sao trong khía cạnh]",
-      "",
-      "## Tam hợp · phi hóa nội bộ",
-      "[3-5 câu — phi hóa giữa các cung trong khía cạnh, có nhịp song hành]",
-      "",
-      "## " + (frame === "nature" ? "Khí thế cách cục · đất phát huy" : "Khảo nghiệm khía cạnh"),
-      "[3-5 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
-    );
-  } else {
-    lines.push(
-      "ĐỊNH DẠNG ĐẦU RA (markdown):",
-      "## Chủ đề khía cạnh",
-      "[2-3 câu nêu chủ đề bao trùm — không liệt kê cung]",
-      "",
-      "## Tương tác giữa các cung",
-      "[3-5 câu nêu các tương tác chính + phi hóa nội bộ giữa cung]",
-      "",
-      "## " + (frame === "nature" ? "Đất phát triển + hướng nở" : "Bài học cốt lõi"),
-      "[3-5 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
-    );
-  }
+  lines.push(
+    ...buildDoiSongFormat({
+      layer,
+      frame,
+      firstHeading: DOMAIN_HEADINGS[domain],
+      firstHint: "chủ đề xuyên các cung của khía cạnh, nói thành cách người này sống; thế sao và cung làm căn cứ một vế",
+    }),
+  );
   return lines.join("\n");
 }
 
@@ -883,28 +769,29 @@ export function buildOverviewSynthesisUserPrompt(
   );
 
   lines.push(...buildTamKhongBlock(astrolabe, pack.palaces.map((p) => p.branch)));
+  lines.push(...buildSpecialPatternBlock(astrolabe, pack.palaces.map((p) => p.branch), cachCucMatches));
 
-  // Citation rules
+  lines.push(...buildVanHanBlock(astrolabe, pack.palaces.flatMap((p) => [p.natalPalaceName, p.palaceName]), period));
+
   lines.push(CITATION_RULES);
   lines.push("");
-  lines.push(buildCitationChecklist([
-    `TẤT CẢ chính tinh tại ${pack.palaces.length} cung trong khía cạnh`,
-    `Tứ Sát + Tứ Cát + Lộc Tồn nếu xuất hiện trong các cung này`,
-    `Phi hóa xuất từ ${pack.palaces.length} cung của khía cạnh (${pack.palaces.length * 4} mũi tên)`,
-    `${pack.internalFlows.length} mũi tên Phi hóa nội bộ trong khía cạnh (nếu có)`,
-    "Triệt/Tuần ở các cung của khía cạnh hoặc cung đối/tam hợp của chúng",
+  lines.push(buildAnchorGuide([
+    `chính tinh và thế tọa thủ tại ${pack.palaces.length} cung của khía cạnh`,
+    "Tứ Sát, Tứ Cát, Lộc Tồn nếu có trong các cung này",
+    `phi hóa nội bộ (${pack.internalFlows.length} mũi tên) và phi hóa xuất từ các cung — chọn vài mũi làm căn cứ rõ nhất`,
+    "Triệt, Tuần ở các cung của khía cạnh hoặc cung đối, tam hợp của chúng",
     ...(pack.bodyPack
-      ? [pack.bodyPack.thanCuMenh ? "Thân cư Mệnh (nói rõ bản thể và hành trình đồng quy)" : `Thân cư ${pack.bodyPack.palaceName} và sao tại cung Thân`]
+      ? [pack.bodyPack.thanCuMenh ? "Thân cư Mệnh (bản thể và hành trình đồng quy)" : `Thân cư ${pack.bodyPack.palaceName} và sao tại cung Thân`]
       : []),
     cachCucMatches.length > 0
-      ? `${cachCucMatches.length} cách cục từ kho dữ liệu (đã liệt kê — refer theo tên, không bịa thêm)`
-      : "Cách cục từ kho dữ liệu (không có — KHÔNG bịa cách cục có tên)",
+      ? `${cachCucMatches.length} cách cục đã khớp ở trên (nhắc theo tên, một vế căn cứ, không bịa thêm)`
+      : "không có cách cục có tên khớp — KHÔNG bịa cách cục",
   ]));
   lines.push("");
   lines.push(ANTI_FABRICATION);
   lines.push("");
   lines.push("---");
-  lines.push("Hãy tổng hợp khía cạnh theo ĐỊNH DẠNG ĐẦU RA đã quy định.");
+  lines.push("Hãy luận giải khía cạnh theo ĐỊNH DẠNG ĐẦU RA đã quy định (ba mục, kết bằng Xu hướng phía trước).");
 
   return lines.join("\n");
 }
@@ -913,37 +800,6 @@ export function buildOverviewSynthesisUserPrompt(
 // ───────────────────────────────────────────────────────────────────────────
 // Chart-frame synthesis — luận giải Khung lá số
 // (Năm sinh / Âm Dương / Mệnh nạp âm / Cục / Mệnh-Cục relation / Thân / Mệnh chủ / Thân chủ)
-
-const CHART_FRAME_TASK = [
-  "",
-  "NHIỆM VỤ — LUẬN GIẢI KHUNG LÁ SỐ (CẤP TOÀN BẢN):",
-  "Đây là tầng sâu nhất của lá số: Năm sinh + Âm Dương Giới Tính + Mệnh nạp âm + Cục +",
-  "quan hệ Mệnh-Cục + Thân vị + Mệnh chủ + Thân chủ. Không phải chi tiết từng cung,",
-  "mà là CẤU TRÚC chung của bản mệnh — chỗ đứng của bản mệnh trong cấu trúc 60 Hoa Giáp.",
-  "",
-  "1. Đặt trọng tâm vào TƯƠNG TÁC giữa các yếu tố KHUNG:",
-  "   - Mệnh nạp âm (vd Giản Hạ Thủy) gặp Cục (vd Hỏa Lục Cục) như thế nào?",
-  "     (Mệnh sinh Cục / Cục sinh Mệnh / Mệnh khắc Cục / Cục khắc Mệnh / đồng hành)",
-  "   - Âm Dương Giới Tính có thuận hay nghịch lý? Ý nghĩa của thuận/nghịch theo",
-  "     lăng kính phái Việt: thuận = thuận lý, nghịch = vận hành đảo chiều quy ước.",
-  "   - Thân cư Mệnh hay cư cung khác? Thân cư Mệnh = bản thể và hành trình đời thường",
-  "     đồng quy; cư khác = trục bản thể và trục đời sống tách thành 2 vùng riêng.",
-  "   - Mệnh chủ + Thân chủ là gì? Hai sao này định khí gốc của bản mệnh (Mệnh chủ) và",
-  "     khí thân (Thân chủ).",
-  "",
-  "2. Nêu CẤU TRÚC đang nổi lên — không liệt kê từng yếu tố mà thấy được cấu trúc đan xen.",
-  "",
-  "3. Tránh tuyệt đối:",
-  "   - Tiên đoán ('năm X sẽ giàu/ốm').",
-  "   - Nhãn cát/hung/may/rủi.",
-  "   - Lặp lại định nghĩa từng yếu tố (giao diện đã hiện rõ).",
-  "",
-  "4. Ngôn ngữ Tử Vi cổ điển: 'Mệnh thủy gặp Hỏa Lục Cục thành cách Cục khắc Mệnh',",
-  "   'Thân cư Mệnh — bản thể-hành trình đồng quy', 'Mệnh chủ Văn Khúc — khí gốc",
-  "   nghệ-văn', có nhịp song hành, Hán-Việt, không lạm dụng từ ngữ hiện đại nặng nề.",
-  "",
-  "ĐỘ DÀI: 250-400 từ. Chia 3-4 phần có tiêu đề.",
-].join("\n");
 
 export function buildChartFrameSynthesisSystemPrompt(
   layer: Layer,
@@ -959,37 +815,26 @@ export function buildChartFrameSynthesisSystemPrompt(
     LANGUAGE_RULE,
     VOICE_RULES,
     VIET_PHAI_GROUNDING,
+    DOI_SONG_RULES,
+    TTL_VOICE,
     frame === "nature" ? NATURE_FRAME_TEXT : LESSON_FRAME_TEXT,
     "",
     LAYER_NOTE[layer],
+    layerVoice(layer),
   ];
   if (isClassical) lines.push(TRUYENTHONG_CLASSICAL_STYLE);
-  lines.push("", CHART_FRAME_TASK, "");
-  if (isClassical) {
-    lines.push(
-      "ĐỊNH DẠNG ĐẦU RA (markdown — Truyền thống / Tử Vi cổ điển Việt phái):",
-      "## Cấu trúc lá số",
-      "[2-3 câu giọng Truyền thống theo tỷ lệ 30/70 — chỉnh thể bản mệnh]",
-      "",
-      "## Mệnh × Cục × Thân",
-      "[3-5 câu — quan hệ Mệnh nạp âm với Cục, Thân vị, Mệnh chủ + Thân chủ với độ sáng]",
-      "",
-      "## " + (frame === "nature" ? "Khí thế khung · đất phát huy" : "Khảo nghiệm cấu trúc"),
-      "[3-4 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
-    );
-  } else {
-    lines.push(
-      "ĐỊNH DẠNG ĐẦU RA (markdown):",
-      "## Cấu trúc lá số",
-      "[2-3 câu nêu chỉnh thể của bản mệnh — không liệt kê yếu tố]",
-      "",
-      "## Tương tác Mệnh × Cục × Thân",
-      "[3-5 câu phân tích quan hệ Mệnh nạp âm với Cục, vị trí Thân, ý nghĩa Mệnh chủ + Thân chủ]",
-      "",
-      "## " + (frame === "nature" ? "Đất phát triển + hướng nở" : "Bài học cốt lõi của khung"),
-      "[3-4 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
-    );
-  }
+  lines.push("", buildDoiSongTask("LUẬN GIẢI KHUNG LÁ SỐ THEO ĐỜI SỐNG", "250-400 từ", [
+    "Khung lá số gồm năm sinh, âm dương giới tính, Mệnh nạp âm, Cục, quan hệ Mệnh – Cục, Thân vị, Mệnh chủ, Thân chủ. Đừng giảng từng yếu tố (giao diện đã hiện). Nói nền của bản mệnh thành cách người này đứng, nhịp làm và nhịp sống: Mệnh nạp âm gặp Cục sinh hay khắc ra sao, Thân cư Mệnh hay cư cung khác thì trục bản thể và đời sống đồng quy hay tách hai vùng, Mệnh chủ và Thân chủ định khí gốc nào.",
+  ]), "");
+  lines.push(
+    ...buildDoiSongFormat({
+      layer,
+      frame,
+      firstHeading: CHART_FRAME_HEADING,
+      firstHint: "nền của bản mệnh nói thành cách đứng, cách làm, nhịp sống; Mệnh nạp âm, Cục, Thân vị làm căn cứ một vế",
+      snagHint: "chỗ nền này dễ vướng trong đời thường (Cục khắc Mệnh, Thân và Mệnh tách vùng…), nói như xu hướng tùy môi trường",
+    }),
+  );
   return lines.join("\n");
 }
 
@@ -1038,22 +883,23 @@ export function buildChartFrameSynthesisUserPrompt(
   if (bodyPack) lines.push(...formatBodyBrief(bodyPack));
 
   lines.push(...buildTamKhongBlock(astrolabe, BRANCH_ORDER_ALL));
+  lines.push(...buildSpecialPatternBlock(astrolabe, BRANCH_ORDER_ALL, []));
 
-  // Citation rules — chart-frame ít data hơn nhưng vẫn cần discipline
+  lines.push(...buildVanHanBlock(astrolabe, ["Mệnh"], period));
+
   lines.push(CITATION_RULES);
   lines.push("");
-  lines.push(buildCitationChecklist([
-    `Trích dẫn Mệnh nạp âm + Cục + quan hệ Mệnh-Cục`,
-    `Trích dẫn Mệnh chủ ${centerInfo.menhChu} (vị trí trong lá số nếu xuất hiện)`,
-    `Trích dẫn Thân chủ ${centerInfo.thanChu} (vị trí trong lá số nếu xuất hiện)`,
-    `Trích dẫn vị trí Thân ${centerInfo.thanCuMenh ? "(cư Mệnh)" : `(cư ${centerInfo.thanPalaceName})`}`,
-    `Trích dẫn Triệt/Tuần ở Mệnh hoặc cung tam hợp Mệnh nếu có`,
+  lines.push(buildAnchorGuide([
+    "Mệnh nạp âm, Cục và quan hệ Mệnh – Cục",
+    `Mệnh chủ ${centerInfo.menhChu} và Thân chủ ${centerInfo.thanChu} (vị trí trong lá số nếu xuất hiện)`,
+    `vị trí Thân ${centerInfo.thanCuMenh ? "(cư Mệnh)" : `(cư ${centerInfo.thanPalaceName})`}`,
+    "Triệt, Tuần ở Mệnh hoặc cung tam hợp Mệnh nếu có",
   ]));
   lines.push("");
   lines.push(ANTI_FABRICATION);
   lines.push("");
   lines.push("---");
-  lines.push("Hãy luận giải khung lá số theo ĐỊNH DẠNG ĐẦU RA đã quy định.");
+  lines.push("Hãy luận giải khung lá số theo ĐỊNH DẠNG ĐẦU RA đã quy định (ba mục, kết bằng Xu hướng phía trước).");
   return lines.join("\n");
 }
 
@@ -1080,35 +926,6 @@ const PERIOD_KIND_DESCRIPTION: Record<PeriodKind, string> = {
     "Tiểu Hạn — vòng 12 chi theo tuổi, mỗi tuổi 1 chi; vận khí năm theo tuổi, nhanh và nông hơn lưu niên.",
 };
 
-const PERIOD_SYNTHESIS_TASK = (kind: PeriodKind) =>
-  [
-    "",
-    `NHIỆM VỤ — LUẬN GIẢI ${PERIOD_KIND_LABEL[kind].toUpperCase()}:`,
-    `Đầu vào dưới đây là cấu trúc giai đoạn ${PERIOD_KIND_LABEL[kind]} — vị trí 12 cung dịch chuyển, 4 Hóa phi tinh giai đoạn,`,
-    "Mệnh giai đoạn, và bối cảnh khung lá số. NHIỆM VỤ: TỔNG HỢP — nhìn ra chiều khí của giai đoạn,",
-    "vùng đời sống được Hóa phi tinh đáp xuống, tương tác giữa cung dịch chuyển và bản mệnh gốc.",
-    "",
-    "1. Đặt trọng tâm vào CHIỀU KHÍ giai đoạn:",
-    "   - Mệnh giai đoạn dịch về chi nào, vùng đời sống nào của Bản Mệnh?",
-    "   - 4 Hóa phi tinh đáp xuống các vùng đời sống nào? Hóa nào tô màu mạnh nhất?",
-    "   - Tương tác Mệnh giai đoạn × Mệnh Bản Mệnh: bản thể trong giai đoạn này khoác vai gì?",
-    "   - Cung Thân gốc rơi vào cung nào của giai đoạn, Tứ Hóa giai đoạn có chạm cung Thân / tam phương tứ chính của nó không (khối CUNG THÂN TRONG GIAI ĐOẠN): đọc như lớp thứ hai cạnh Mệnh giai đoạn, nơi sức sống dồn về — chỉ nhắc khi có chạm hoặc khi Thân cư vùng đáng nói.",
-    `   - ${kind === "decadal" ? "Đại Hạn 10 năm — chiều dày, lớp học chậm." : kind === "yearly" ? "Lưu Niên 1 năm — chiều xao động ngắn hạn, sự kiện thường gọi tên cụ thể." : "Tiểu Hạn — vận khí mềm theo tuổi, ít quyết liệt hơn Lưu Niên."}`,
-    "",
-    "2. Nêu CHỦ ĐỀ giai đoạn — không liệt kê từng cung dịch chuyển mà thấy được luồng chính.",
-    "",
-    "3. Tránh tuyệt đối:",
-    "   - Tiên đoán sự kiện cụ thể ('năm này sẽ cưới/sinh con/đổi việc').",
-    "   - Nhãn cát/hung/may/rủi/đại lợi/đại hung.",
-    "   - Lặp lại định nghĩa 4 Hóa (Lộc/Quyền/Khoa/Kỵ) đã có trong giao diện.",
-    "",
-    "4. Ngôn ngữ Tử Vi cổ điển: 'Đại Hạn dịch về cung X, Mệnh giai đoạn khoác sắc Y',",
-    "   'Hóa Lộc đáp Tài Bạch — vùng tài giai đoạn này có dòng thuận', có nhịp song hành, Hán-Việt,",
-    "   không lạm dụng từ ngữ hiện đại nặng nề. 80% Tử Vi + 20% pha trộn (tâm lý / hành vi / xã hội / tâm linh thức tỉnh).",
-    "",
-    "ĐỘ DÀI: 300-450 từ. Chia 4 phần có tiêu đề.",
-  ].join("\n");
-
 export function buildPeriodSynthesisSystemPrompt(
   layer: Layer,
   frame: Frame,
@@ -1125,37 +942,28 @@ export function buildPeriodSynthesisSystemPrompt(
     LANGUAGE_RULE,
     VOICE_RULES,
     VIET_PHAI_GROUNDING,
+    DOI_SONG_RULES,
+    TTL_VOICE,
     frame === "nature" ? NATURE_FRAME_TEXT : LESSON_FRAME_TEXT,
     "",
     LAYER_NOTE[layer],
+    layerVoice(layer),
   ];
   if (isClassical) lines.push(TRUYENTHONG_CLASSICAL_STYLE);
-  lines.push("", PERIOD_SYNTHESIS_TASK(kind), "");
-  if (isClassical) {
-    lines.push(
-      "ĐỊNH DẠNG ĐẦU RA (markdown — Truyền thống / Tử Vi cổ điển Việt phái):",
-      `## Chiều khí ${PERIOD_KIND_LABEL[kind]}`,
-      "[2-3 câu giọng Truyền thống theo tỷ lệ 30/70 — Mệnh của giai đoạn dời về cung nào, cung đó mang sắc thái gì]",
-      "",
-      "## Phi tinh giai đoạn",
-      "[3-5 câu — 4 Hóa phi tinh đáp xuống cung nào, vị trí Bản Mệnh mang sao gì, có tạo cách cục giai đoạn không]",
-      "",
-      "## " + (frame === "nature" ? "Khí thế giai đoạn · đất phát huy" : "Khảo nghiệm giai đoạn"),
-      "[3-4 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
-    );
-  } else {
-    lines.push(
-      "ĐỊNH DẠNG ĐẦU RA (markdown):",
-      `## Chiều khí ${PERIOD_KIND_LABEL[kind]}`,
-      "[2-3 câu nêu chiều khí giai đoạn — Mệnh giai đoạn dịch đâu, sắc gì]",
-      "",
-      "## Phi tinh + vùng đời sống được gọi tên",
-      "[3-5 câu nêu 4 Hóa phi tinh đáp xuống đâu, vùng nào tô màu mạnh nhất]",
-      "",
-      "## " + (frame === "nature" ? "Đất phát triển trong giai đoạn" : "Bài học giai đoạn"),
-      "[3-4 câu. KẾT BÀI tự nhiên — KHÔNG thêm câu hỏi mở.]",
-    );
-  }
+  lines.push("", buildDoiSongTask(`LUẬN GIẢI ${PERIOD_KIND_LABEL[kind].toUpperCase()} THEO ĐỜI SỐNG`, "300-450 từ", [
+    `Dữ liệu là cấu trúc giai đoạn ${PERIOD_KIND_LABEL[kind]}: vị trí 12 cung dịch chuyển, 4 Hóa phi tinh giai đoạn, Mệnh giai đoạn. Nói giai đoạn này chủ đề đời sống nào nổi lên (nghề, tiền, nhà, gắn bó, sức bền…), vùng nào được Hóa phi tinh gọi tên, và bản mệnh gốc khoác vai gì trong giai đoạn. ${kind === "decadal" ? "Đại hạn 10 năm: lớp học chậm, chiều dày." : kind === "yearly" ? "Lưu niên 1 năm: chiều xao động ngắn hạn, nói thành chủ đề nổi lên, KHÔNG phán sự kiện." : kind === "ageYearly" ? "Tiểu hạn theo tuổi: nhanh và nông hơn Lưu niên, nói thành chủ đề nổi lên, KHÔNG phán sự kiện." : "Bản Mệnh: nền gốc cả đời."}`,
+    "Với luận vận hạn, mục 'Xu hướng phía trước' nối giai đoạn đang xem với Đại hạn kế tiếp trong khối VẬN HẠN (chủ đề nào có xu hướng nổi tiếp, nói theo xu hướng và nhiều nhánh).",
+  ]), "");
+  lines.push(
+    ...buildDoiSongFormat({
+      layer,
+      frame,
+      firstHeading: `Chủ đề nổi lên trong ${PERIOD_KIND_LABEL[kind]}`,
+      firstHint: "Mệnh giai đoạn dời về cung nào và vùng đời sống nào nổi lên; Hóa phi tinh làm căn cứ một vế",
+      snagHint: "chỗ dễ vướng của giai đoạn (Hóa Kỵ đáp ở đâu, cung nào bị nén), nói như xu hướng",
+      trendHint: "nhân quả của giai đoạn với ít nhất 2 nhánh, điểm làm nghiêng, và mốc Đại hạn kế tiếp trong khối VẬN HẠN",
+    }),
+  );
   return lines.join("\n");
 }
 
@@ -1228,20 +1036,19 @@ export function buildPeriodSynthesisUserPrompt(
     lines.push("");
   }
 
-  // Citation rules
+  lines.push(...buildVanHanBlock(astrolabe, [pack.periodMingPalaceName ?? "Mệnh"], period));
+
   lines.push(CITATION_RULES);
   lines.push("");
-  lines.push(buildCitationChecklist([
-    `Trích dẫn Mệnh giai đoạn ${pack.periodMingPalaceName ?? "?"}`,
-    `Trích dẫn vị trí Bản Mệnh tại đó (cung gì khoác vai Mệnh giai đoạn)`,
-    `4/4 mũi tên Hóa phi tinh giai đoạn — kèm vị trí đáp + sao mang Hóa`,
-    `Trích dẫn ít nhất 3 cung dịch chuyển quan trọng (Mệnh + 2 cung khác)`,
-    `Trích dẫn các sao chính tinh tại các vùng đáp Hóa giai đoạn`,
+  lines.push(buildAnchorGuide([
+    `Mệnh giai đoạn ${pack.periodMingPalaceName ?? "?"} và cung Bản Mệnh khoác vai đó`,
+    "4 Hóa phi tinh giai đoạn: chọn Hóa nổi nhất làm căn cứ (đáp xuống đâu, sao nào mang)",
+    "vài cung dịch chuyển quan trọng và chính tinh tại các vùng đáp Hóa",
   ]));
   lines.push("");
   lines.push(ANTI_FABRICATION);
   lines.push("");
   lines.push("---");
-  lines.push(`Hãy luận giải ${PERIOD_KIND_LABEL[pack.kind].toLowerCase()} theo ĐỊNH DẠNG ĐẦU RA đã quy định.`);
+  lines.push(`Hãy luận giải ${PERIOD_KIND_LABEL[pack.kind].toLowerCase()} theo ĐỊNH DẠNG ĐẦU RA đã quy định (ba mục, kết bằng Xu hướng phía trước).`);
   return lines.join("\n");
 }

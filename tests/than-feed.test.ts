@@ -74,7 +74,7 @@ beforeAll(async () => {
 
 describe("seed + schema + index", () => {
   it("version k10, dump.thanCu, index.thanCu theo tên cung", () => {
-    expect(KNOWLEDGE_VERSION).toBe("k18");
+    expect(KNOWLEDGE_VERSION).toBe("k21");
     expect(dumpLen).toBe(6);
     expect([...index.thanCu.keys()].sort()).toEqual([...THAN_CU_PALACES].sort());
     expect(index.thanCu.get("Quan Lộc")!.essence).toBe("TESS-Quan Lộc");
@@ -97,7 +97,7 @@ describe("seed + schema + index", () => {
   });
 
   it("PROMPT_VERSION đã bump p6.7", () => {
-    expect(PROMPT_VERSION).toBe("p7.6-bien-cach");
+    expect(PROMPT_VERSION).toBe("p7.9-doi-song");
   });
 });
 
@@ -188,12 +188,12 @@ describe("prompt 3 domain mới", () => {
         expect(s).toContain("NHIỆM VỤ RIÊNG CỦA BÀI NÀY");
         expect(s).toContain(`Khía cạnh: ${DOMAIN_LABELS[d]}`);
         expect((s.match(/^## /gm) ?? []).length).toBe(3);
-        expect(s).toContain("KHÔNG thêm câu hỏi mở");
+        expect(s).toContain("KHÔNG câu hỏi");
         expect(s).not.toContain("Chủ đề khía cạnh");
       }
     }
-    expect(sys("body")).toContain("## Thân cư ở đâu");
-    expect(sys("menh-tai-quan")).toContain("## Ba cung một mạch");
+    expect(sys("body")).toContain("## Sức dồn của lớp Thân");
+    expect(sys("menh-tai-quan")).toContain("## Cách kiếm sống và đứng giữa đời");
     expect(sys("menh-tat-than")).toContain("KHÔNG chẩn đoán bệnh");
     expect(sys("menh-tat-than")).toContain("KHÔNG nói về tuổi thọ");
   });

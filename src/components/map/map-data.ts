@@ -145,11 +145,17 @@ export interface CellCachLine {
   /** Tên nguyên văn (vi_label). */
   name: string;
   type: CachType | null;
-  /** outcomeSummary — hiện ở title. */
+  /** Vì sao thành cách (evidence ngắn của lá số) — hiện ở title; thiếu thì dùng outcomeSummary. */
   tip: string | null;
 }
 
-interface RawSpecial { id: string; name: string; evidence?: string; tier?: string; cachType?: CachType }
+interface RawSpecial { id: string; name: string; evidence?: string; evidenceLines?: string[]; tier?: string; cachType?: CachType }
+
+/** Tooltip của một dòng cách: "Vì sao thành cách: <dữ kiện>"; thiếu dữ kiện thì dùng tóm tắt. */
+function tipOf(evidence: string[] | undefined, fallback: string | null): string | null {
+  const ev = (evidence ?? []).filter(Boolean);
+  return ev.length ? `Vì sao thành cách: ${ev.join("; ")}` : fallback;
+}
 
 /**
  * Các dòng cách cục KINH ĐIỂN tại một cung: cách cục tier "kinh_dien" + special pattern (mặc định kinh điển,
@@ -160,11 +166,11 @@ export function cachLinesOf(row: PalaceCachCuc | undefined): CellCachLine[] {
   const out: CellCachLine[] = [];
   for (const c of row.cachCuc) {
     if (c.tier !== "kinh_dien") continue;
-    out.push({ key: `c:${c.name}`, name: c.label || c.name, type: c.cachType ?? "cach", tip: c.outcomeSummary });
+    out.push({ key: `c:${c.name}`, name: c.label || c.name, type: c.cachType ?? "cach", tip: tipOf(c.evidence, c.outcomeSummary) });
   }
   for (const sp of row.specialPatterns as RawSpecial[]) {
     if (sp.tier && sp.tier !== "kinh_dien") continue;
-    out.push({ key: `s:${sp.id}`, name: sp.name, type: sp.cachType ?? null, tip: sp.evidence || null });
+    out.push({ key: `s:${sp.id}`, name: sp.name, type: sp.cachType ?? null, tip: tipOf(sp.evidenceLines, sp.evidence || null) });
   }
   return out;
 }

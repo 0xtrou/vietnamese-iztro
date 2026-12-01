@@ -1,0 +1,83 @@
+/**
+ * Giải thích khái niệm cho chip loại cách cục (Kỳ cách / Phản vi kỳ cách / Phá cách / Cách).
+ * Trích dẫn lấy nguyên văn từ Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), giữ cả chính tả gốc của bản in.
+ * Khung: phản chiếu, không phải bói — đây là cách cổ thư phân loại, đọc như khuynh hướng.
+ */
+export type CachTypeKey = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach";
+
+export interface CachTypeQuote {
+  text: string;
+  source: string;
+}
+
+export interface CachTypeEntry {
+  title: string;
+  short: string;
+  body: string[];
+  quotes: CachTypeQuote[];
+  /** Câu nhắc khung phản chiếu, cuối mỗi mục. */
+  note: string;
+}
+
+const NOTE = "Đây là cách cổ thư phân loại, đọc như khuynh hướng, không phải lời đoán.";
+
+export const CACH_TYPE_GLOSSARY: Record<CachTypeKey, CachTypeEntry> = {
+  ky_cach: {
+    title: "Kỳ cách",
+    short: "Cách đẹp: các sao hội đủ thế tốt cho nhau.",
+    body: [
+      "Kỳ cách là cách cục mà sao đứng đúng vị trí, đủ độ sáng và được các sao hợp thế hội chiếu, nên cổ thư xếp vào hàng đẹp.",
+      "Ví dụ thường gặp là Tử, Phủ triều viên, hay Mệnh vô Chính diệu mà gặp Tam Không. Điều kiện càng đủ thì cách càng rõ, thiếu một vế thì chỉ còn là nét nhạt.",
+    ],
+    quotes: [
+      { text: "Tử, Phủ triều viên, thực lộc vạn chung", source: "Tân Biên, luận Tử Vi" },
+      { text: "Mệnh vô Chính diệu, hoan ngộ Tam Không, hựu Song Lộc, phú qúy khả kỳ.", source: "Tân Biên, luận Mệnh vô Chính diệu" },
+    ],
+    note: NOTE,
+  },
+  phan_vi_ky_cach: {
+    title: "Phản vi kỳ cách",
+    short: "Sao vốn ở thế xấu, nhờ điều kiện đặc biệt mà đảo thành sáng sủa.",
+    body: [
+      "Phản vi kỳ cách là trường hợp sao vốn đứng ở thế kém (hãm địa, kèm sát tinh hay ám tinh) nhưng gặp một điều kiện riêng nên đảo chiều, cổ thư xếp lại vào hàng đẹp. Chữ \"phản vi\" nghĩa là ngược lại mà thành.",
+      "Tân Biên nêu ba cơ chế. Một là ứng hợp theo tuổi: sao ở thế mờ ám nhưng hợp với thiên can của người sinh, như Cự Môn Hóa Kỵ ở Thìn với tuổi Tân. Hai là Tuần, Triệt đảo sáng: sao hãm địa gặp Tuần, Triệt án ngữ thì lại sáng ra. Ba là sát tinh gặp đúng thế: Tham Lang gặp Hỏa, Linh ở Tứ Mộ, hay Kình Dương ở Ngọ (mã đầu đới kiếm) khi tránh được sát tinh khác và có sao sáng hội hợp.",
+      "Cả ba đều có điều kiện kèm theo. Thiếu điều kiện, thế xấu của sao trở về như cũ.",
+    ],
+    quotes: [
+      {
+        text: "Cung Mệnh an tại Thìn có Cự, Kỵ tọa thủ đồng cung, nên rất mờ ám xấu xa, nhưng riêng đối với tuổi Tân lại thành sáng sủa tốt đẹp, vì có sự ứng hợp.",
+        source: "Tân Biên, luận Cự Môn (Cự Môn, Thìn cung Hóa Kỵ, Tân nhân Mệnh ngộ phản vi giai)",
+      },
+      { text: "Nhật hãm địa gặp Tuần, Triệt án ngữ, lại thành sáng sủa tốt đẹp", source: "Tân Biên, luận Thái Dương tại Mệnh" },
+      { text: "Hãm địa gặp Tuần, Triệt án ngữ thành sáng sủa, tốt đẹp.", source: "Tân Biên, luận Thái Âm" },
+      { text: "Tham Lang ngộ Hỏa, Linh, Tứ Mộ cung hào phú gia tư, hầu bá chi qúy", source: "Tân Biên, luận Tham Lang" },
+    ],
+    note: NOTE,
+  },
+  pha_cach: {
+    title: "Phá cách",
+    short: "Cách vốn đẹp nhưng bị Tuần, Triệt, sát tinh hay Hóa Kỵ làm hao.",
+    body: [
+      "Phá cách là cách cục đủ điều kiện thành nhưng gặp yếu tố phá, thường là Tuần, Triệt án ngữ, sát tinh hội hợp hoặc Hóa Kỵ. Cách vẫn còn đó, chỉ là ánh sáng bị che hoặc bị bẻ.",
+      "Ví dụ: sao miếu vượng gặp Tuần, Triệt thì bị che lấp ánh sáng; Thiên Phủ vốn là sao giữ của, gặp Tuần, Triệt hay Không, Kiếp thì Tân Biên tả nét ương ngạnh, ăn tiêu rộng, ưa phiêu lưu thay cho sự vững nền.",
+      "Có ngoại lệ theo cung. Ở Tật Ách, Tuần Triệt án ngữ lại được xếp vào thế cứu giải, tức làm nhẹ bệnh nạn chứ không phá.",
+    ],
+    quotes: [
+      { text: "Miếu, vượng địa gặp Tuần, Triệt án ngữ bị che lấp ánh sáng, thành mờ ám, xấu xa.", source: "Tân Biên, luận Thái Âm" },
+      { text: "Suốt đời mạnh khỏe, không đáng lo ngại nhiều về bệnh nạn.", source: "Tân Biên, mục 11.1.10 (Tuần, Triệt án ngữ tại Tật Ách)" },
+    ],
+    note: NOTE,
+  },
+  cach: {
+    title: "Cách",
+    short: "Phối hợp mang tính mô tả, không nghiêng đẹp hay xấu.",
+    body: [
+      "Cách ở đây là một tổ hợp sao và vị trí được cổ thư đặt tên để tiện nhận ra. Nhãn này chỉ mô tả cấu hình, không nghiêng về đẹp hay xấu.",
+      "Cùng một cách có thể thành mặt sáng hay mặt khuất tùy các sao hội chiếu và hoàn cảnh sống, nên phần mô tả của cách mới là chỗ đọc.",
+    ],
+    quotes: [],
+    note: NOTE,
+  },
+};
+
+export const CACH_TYPE_KEYS = Object.keys(CACH_TYPE_GLOSSARY) as CachTypeKey[];

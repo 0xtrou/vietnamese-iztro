@@ -37,8 +37,8 @@ const CLUSTERS: ClusterDef[] = [
         body: "Ở mảng này, người có cung Tử Phủ giữ bình tĩnh khá giỏi và tự kiềm chế được mình. Họ hay là người đứng ra thu xếp khi mọi người rối. Mặt khuất là khó cho phép mình yếu, vì sợ mất hình ảnh vững vàng đã quen giữ. Mệt cũng ít nói, lo cũng tự ôm.",
       },
       tamlinh: {
-        title: "Một trục tự chủ mạnh",
-        body: "Tử Phủ có thể đọc như một trục tự chủ mạnh: biết giữ mình, biết gánh việc. Người Chứng Kiến nhìn thấy cả lúc trục ấy che chở người khác lẫn lúc nó thành bức tường ngăn người khác lại gần. Mở lòng không làm trục ấy yếu đi.",
+        title: "Một trục tự chủ vững",
+        body: "Tử Phủ có thể đọc như một cái gốc tự chủ vững: biết giữ mình, biết gánh việc. Gốc ấy che chở được nhiều người, nhưng cũng có lúc thành bức tường ngăn người khác lại gần. Biết mở lòng đúng lúc là một cách tu tâm, và không làm cái gốc ấy yếu đi.",
       },
     },
     questions: [
@@ -63,7 +63,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Giữ nguyên tắc mà không tự giam mình",
-        body: "Cặp sao này có thể đọc như bài tập giữ nguyên tắc mà không tự nhốt mình trong nguyên tắc. Lúc căng, tách được đâu là điều mình muốn, đâu là điều mình đang đè xuống, thì phản ứng sẽ ra từ chỗ tỉnh hơn.",
+        body: "Cặp sao này có thể đọc như bài học giữ nguyên tắc mà không tự nhốt mình trong nguyên tắc. Lúc căng, khi một lời góp ý chạm vào lòng tự ái, phân biệt được điều mình thật sự muốn với điều mình đang đè xuống thì phản ứng ra từ chỗ tỉnh hơn.",
       },
     },
     questions: [
@@ -88,7 +88,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Vua không đi một mình",
-        body: "Tử Tướng có thể đọc như lời gợi rằng đời sống này cần một người giữ phép bên trong: lý trí biết phân định, hoặc một người thầy, người cố vấn đến đúng lúc. Từ chối sự trợ giúp ấy chỉ vì muốn tỏ ra tự lực là tự làm mình nghèo đi.",
+        body: "Tử Tướng có thể đọc như lời gợi rằng đời này cần một người giữ lẽ phải bên cạnh: lý trí biết phân định, hoặc một người thầy, người cố vấn đến đúng lúc. Từ chối sự giúp đỡ ấy chỉ để tỏ ra tự lực là tự làm mình nghèo đi, và bỏ lỡ một mối duyên lành.",
       },
     },
     questions: [
@@ -113,7 +113,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Nhiều lần đổi hướng để làm lại",
-        body: "Bộ sao này có thể đọc như một nếp đời nhiều lần khép cái cũ để mở cái mới. Người Chứng Kiến nhận ra sự khác nhau giữa đổi mới có chủ đích và đập bỏ vì bí bách, dù bề ngoài hai việc trông giống nhau.",
+        body: "Bộ sao này có thể đọc như nếp đời nhiều lần khép cái cũ để mở cái mới. Đổi hướng vì đã hiểu ra khác với đập bỏ vì bí bách, dù bề ngoài hai việc giống nhau. Buông cái cũ cho trọn, không mang giận theo, thì lần làm lại sau nhẹ lòng hơn.",
       },
     },
     questions: [
@@ -138,7 +138,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Sức nâng đỡ lặng lẽ",
-        body: "Bộ sao này nghiêng về quan sát, lắng nghe và đỡ người khác đứng dậy. Có thể đọc nó như lời gợi rằng giá trị của một đời người không chỉ đo bằng thứ làm ra, mà cả bằng việc có mặt đúng lúc cho ai đó.",
+        body: "Bộ sao này nghiêng về quan sát, lắng nghe và đỡ người khác đứng dậy. Có thể đọc nó như lời gợi rằng giá trị của một đời người không chỉ đo bằng thứ làm ra, mà còn bằng việc có mặt đúng lúc cho ai đó. Đó cũng là cách gieo phúc đức lặng lẽ.",
       },
     },
     questions: [
@@ -163,7 +163,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Nhìn lại tiếng phán xét bên trong",
-        body: "Tổ hợp này dễ khiến người có cung này tin tiếng tự phán xét là sự thật. Người Chứng Kiến lùi lại một bước và nhận ra đó chỉ là một giọng nói quen, lặp đi lặp lại. Khi được nhìn thấy, nó bớt quyền ra lệnh.",
+        body: "Tổ hợp này dễ khiến người có cung này tin tiếng tự phán xét là sự thật. Khi lùi một bước, có thể thấy đó chỉ là một giọng quen, lặp đi lặp lại từ lâu. Khi được nhận ra, giọng ấy bớt quyền ra lệnh, và lòng bớt nặng.",
       },
     },
     questions: [
@@ -188,7 +188,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Kết quả nào cũng tạm",
-        body: "Không Kiếp có thể đọc như lời nhắc rằng kế hoạch, tài sản hay quan hệ đều có lúc đổi dạng. Vẫn xây, vẫn gắn bó, nhưng nắm nhẹ tay hơn. Thứ còn lại sau mỗi lần mất là cách mình đứng dậy.",
+        body: "Không Kiếp có thể đọc như lời nhắc rằng kế hoạch, tài sản hay quan hệ đều có lúc đổi dạng. Vẫn xây, vẫn gắn bó, nhưng nắm nhẹ tay hơn. Gieo là phần của mình, còn gặt được bao nhiêu thì không nắm hết trong tay. Thứ còn lại sau mỗi lần mất là cách mình đứng dậy.",
       },
     },
     questions: [
@@ -213,7 +213,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Lời nhắc về vô thường",
-        body: "Khốc Hư có thể đọc như một tiếng chuông nhỏ nhắc rằng trạng thái nào cũng sẽ qua. Nghe được tiếng chuông ấy, người ta bớt say với những gì tạm thời, và trân trọng hơn lúc đang có.",
+        body: "Khốc Hư có thể đọc như một tiếng chuông nhỏ nhắc rằng trạng thái nào rồi cũng qua. Nghe được tiếng chuông ấy, người ta bớt bám vào những gì tạm thời, và trân trọng hơn lúc đang có. Buông được chút nào là nhẹ lòng chút ấy.",
       },
     },
     questions: [
@@ -238,7 +238,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Dấu ấn của sự tu dưỡng",
-        body: "Long Trì và Hoa Cái có thể đọc như dấu ấn của gu riêng và chiều sâu tu dưỡng. Giữa đời sống nhiều tạp âm, việc đáng giữ là sự thanh nhã ấy, mà không để nó thành bức rèm ngăn mình với người khác.",
+        body: "Long Trì và Hoa Cái có thể đọc như dấu ấn của gu riêng và chiều sâu tu dưỡng. Giữa nhiều tạp âm, việc đáng giữ là sự thanh nhã ấy, mà không để nó thành bức rèm ngăn mình với người khác. Tu tâm không cần xa lánh đời.",
       },
     },
     questions: [
@@ -262,8 +262,8 @@ const CLUSTERS: ClusterDef[] = [
         body: "Bên trong có một bộ lọc chạy gần như tự động. Môi trường ồn ào, thô hay thiếu lành mạnh khó giữ người này ở lâu. Họ thường tự rời đi mà không cần cố gắng hay giải thích. Mặt kia là dễ bị cho là khó gần, kén chọn, và đôi khi rời đi trước khi kịp hiểu một nơi.",
       },
       tamlinh: {
-        title: "Điểm tĩnh giữa nhiễu động",
-        body: "Tứ Linh có thể đọc như một lớp giữ cho người có cung này không dễ mất trục giữa môi trường nhiễu. Việc ở đây không phải hơn thua với ai, mà là giữ được một điểm tĩnh bên trong, như mỏ neo cho con thuyền.",
+        title: "Giữ được điểm tĩnh",
+        body: "Tứ Linh có thể đọc như một lớp giữ cho người có cung này không dễ mất trục giữa môi trường nhiễu. Việc ở đây không phải hơn thua với ai, mà là giữ được một điểm tĩnh trong lòng, như mỏ neo cho con thuyền. Giữ được điểm tĩnh ấy cũng là một cách tu tâm.",
       },
     },
     questions: [
@@ -288,7 +288,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Hiểu biết đến qua cái đẹp",
-        body: "Xương Khúc có thể đọc như một lối đến gần sự thật qua cái đẹp. Một câu thơ, một bản nhạc có khi mở ra điều mà lý thuyết khô không chạm tới. Những gì người có cung này viết ra hay tạo ra một cách trong trẻo có thể thành chỗ dựa cho người khác.",
+        body: "Xương Khúc có thể đọc như một lối đến gần điều chân thật qua cái đẹp. Một câu thơ, một bản nhạc có khi chạm tới điều mà lý lẽ khô không chạm được. Những gì người có cung này viết hay làm ra một cách trong trẻo có thể thành chỗ nương cho người khác, như một việc thiện lặng lẽ.",
       },
     },
     questions: [
@@ -313,7 +313,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Duyên gặp người nâng đỡ",
-        body: "Khôi Việt có thể đọc như những lần được người đi trước mở đường. Nhận sự giúp đỡ một cách biết ơn là một nửa. Nửa còn lại là đến lượt mình mở cửa cho người đến sau.",
+        body: "Khôi Việt có thể đọc như duyên gặp người đi trước mở đường. Nhận sự giúp đỡ bằng lòng biết ơn là một nửa. Nửa còn lại là đến lượt mình mở cửa cho người đến sau, vì ơn nhận được cũng cần được trả bằng việc làm.",
       },
     },
     questions: [
@@ -338,7 +338,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Không đi một mình",
-        body: "Tả Hữu có thể đọc như lời gợi rằng con đường này thường có những nhóm người đỡ nhau đi. Biết nhận sự trợ giúp, và cũng biết làm chỗ dựa cho người khác, là hai mặt của cùng một mối liên kết.",
+        body: "Tả Hữu có thể đọc như lời gợi rằng con đường này thường có những người đỡ nhau đi. Biết nhận sự giúp đỡ, và biết làm chỗ dựa cho người khác, là hai mặt của cùng một duyên lành. Cho và nhận ở đây nằm trong cùng một vòng gieo gặt.",
       },
     },
     questions: [
@@ -362,8 +362,8 @@ const CLUSTERS: ClusterDef[] = [
         body: "Bên dưới có một niềm tin rằng rồi mình sẽ ổn. Chính niềm tin ấy là một nguồn lực, giúp người này không hoảng khi gặp khó về vật chất. Mặt khuất là sự yên tâm dễ trượt thành ỷ lại, chờ mọi thứ tự đến thay vì tự tay lo.",
       },
       tamlinh: {
-        title: "Nguồn nuôi dưỡng",
-        body: "Phúc Trù có thể đọc như một nguồn nuôi dưỡng, không chỉ cho mình mà cho cả người quanh mình. Thời gian, không gian và sự có mặt của người có cung này có thể làm ấm những ai đang thiếu chỗ yên.",
+        title: "Nguồn phúc nuôi người quanh mình",
+        body: "Phúc Trù có thể đọc như một nguồn nuôi dưỡng, không chỉ cho mình mà cho cả người quanh mình. Thời gian, không gian và sự có mặt của người có cung này có thể làm ấm những ai đang thiếu chỗ yên. Đó là phúc đức được vun từ những việc nhỏ hằng ngày.",
       },
     },
     questions: [
@@ -388,7 +388,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Lùi lại để nhìn",
-        body: "Triệt có thể đọc như một cánh cửa lùi lại: khi đời sống quá ồn, nó buộc cung này chậm xuống để người trong cuộc rời vai diễn mà nhìn rõ hơn. Chủ động lùi lại thì nhẹ hơn nhiều so với chờ biến cố bắt mình dừng.",
+        body: "Triệt có thể đọc như một cánh cửa lùi lại: khi đời sống quá ồn, nó buộc cung này chậm xuống để người trong cuộc dừng cuộc chạy đua mà nhìn rõ hơn. Chủ động lùi lại, như một lần chọn buông, thì nhẹ hơn nhiều so với chờ biến cố bắt mình dừng.",
       },
     },
     questions: [
@@ -413,7 +413,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Chuyển hoá cơn nóng",
-        body: "Hỏa Linh có thể đọc như một nguồn nhiệt lớn. Có lối ra và hướng đi rõ, nó thành sức đẩy để thay đổi. Không có, nó thành phản ứng bốc đồng hoặc làm cạn sức chính người mang nó. Người Chứng Kiến nhìn thấy ngọn lửa trước khi nó lan.",
+        body: "Hỏa Linh có thể đọc như một nguồn nhiệt lớn. Có lối ra và hướng đi rõ, nó thành sức đẩy để thay đổi. Không có, nó thành phản ứng bốc đồng hoặc làm cạn sức chính người mang nó. Nhận ra cơn nóng đang lên trước khi nói hay làm là một cách tu tâm, và tránh được nhiều lời nói về sau phải hối tiếc.",
       },
     },
     questions: [
@@ -438,7 +438,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Nơi rèn sự rõ ràng bên trong",
-        body: "Kình Đà có thể đọc như nơi rèn sự dứt khoát từ bên trong. Khi chưa rõ với chính mình, quyết định nào đưa ra ngoài cũng mờ. Không cần né, cũng không cần tấn công. Biết rõ mình muốn gì thì đường đi tự hiện ra.",
+        body: "Kình Đà có thể đọc như nơi rèn sự dứt khoát từ bên trong. Khi chưa rõ với chính mình, quyết định nào đưa ra ngoài cũng mờ. Không cần né, cũng không cần tấn công. Biết rõ mình muốn gì thì đường đi dần hiện ra, và sống ngay thẳng với chính mình cũng là một cách tu tâm.",
       },
     },
     questions: [
@@ -463,7 +463,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Hiểu thân và hiểu tâm",
-        body: "Sức căng này có thể đọc như lời mời hiểu cơ thể và tâm trí mình một cách thật thà. Không chối bỏ ham muốn, cũng không chiều nó vô hạn. Người Chứng Kiến nhìn ham muốn đi qua mà không bị nó cuốn đi.",
+        body: "Sức căng này có thể đọc như lời mời hiểu cơ thể và tâm trí mình một cách thật thà. Không chối bỏ ham muốn, cũng không chiều nó vô hạn. Thấy ham muốn đi qua mà không bị nó cuốn đi là một bước tu tâm.",
       },
     },
     questions: [
@@ -488,7 +488,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamlinh: {
         title: "Giữ lấy sự thật của mình",
-        body: "Thái Tuế có thể đọc như bài tập giữ sự thật giữa những hoàn cảnh nhiều mặt nạ. Không cần vạch trần ai. Khi một người giữ được trục thật của mình, người đối diện tự soi lại chỗ thiếu chỗ đủ của họ.",
+        body: "Thái Tuế có thể đọc như bài học giữ sự thật giữa những hoàn cảnh nhiều mặt nạ. Không cần vạch trần ai. Khi một người giữ được lời nói và việc làm ngay thẳng, người đối diện tự soi lại chỗ thiếu chỗ đủ của họ. Sống ngay thẳng như vậy cũng là gieo một nhân lành.",
       },
     },
     questions: [

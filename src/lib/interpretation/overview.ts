@@ -133,7 +133,7 @@ export interface PalaceSnapshot {
 export interface DomainContext {
   domain: OverviewDomain;
   palaces: PalaceSnapshot[];
-  specialPatterns: { name: string; evidence: string; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach" }[];
+  specialPatterns: { name: string; evidence: string; lyDoLoai?: string; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach" }[];
   phiHoaInScope: { key: string; starName: string; palaceName: string | null }[];
 }
 
@@ -145,7 +145,7 @@ export interface ChartHighlights {
   laVongBranches: string[];
   trietBranches: string[];
   tuanBranches: string[];
-  topPatterns: { name: string; evidence: string; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach" }[];
+  topPatterns: { name: string; evidence: string; lyDoLoai?: string; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach" }[];
 }
 
 function findPalaceByName(astrolabe: Astrolabe, period: PeriodInfo, palaceName: string) {
@@ -217,14 +217,14 @@ export function gatherDomainContext(
 
   // Collect special patterns from each palace
   const seenPatternIds = new Set<string>();
-  const specialPatterns: { name: string; evidence: string; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach" }[] = [];
+  const specialPatterns: { name: string; evidence: string; lyDoLoai?: string; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach" }[] = [];
   palaces.forEach((p) => {
     detectSpecialPatterns(astrolabe, p.branch).forEach((pat) => {
       // Cách "biến" (Tuần/Triệt theo độ sáng…) cùng id nhưng khác cung: khoá theo id + dữ kiện
       const key = `${pat.id}|${pat.evidence}`;
       if (!seenPatternIds.has(key)) {
         seenPatternIds.add(key);
-        specialPatterns.push({ name: pat.name, evidence: pat.evidence, tier: pat.tier, cachType: pat.cachType });
+        specialPatterns.push({ name: pat.name, evidence: pat.evidence, lyDoLoai: pat.lyDoLoai, tier: pat.tier, cachType: pat.cachType });
       }
     });
   });
@@ -290,13 +290,13 @@ export function gatherChartHighlights(
 
   // Top patterns: scan all palaces
   const seen = new Set<string>();
-  const topPatterns: { name: string; evidence: string; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach" }[] = [];
+  const topPatterns: { name: string; evidence: string; lyDoLoai?: string; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach" }[] = [];
   astrolabe.palaces.forEach((p) => {
     detectSpecialPatterns(astrolabe, p.earthlyBranch).forEach((pat) => {
       const key = `${pat.id}|${pat.evidence}`;
       if (!seen.has(key)) {
         seen.add(key);
-        topPatterns.push({ name: pat.name, evidence: pat.evidence, tier: pat.tier, cachType: pat.cachType });
+        topPatterns.push({ name: pat.name, evidence: pat.evidence, lyDoLoai: pat.lyDoLoai, tier: pat.tier, cachType: pat.cachType });
       }
     });
   });

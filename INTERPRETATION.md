@@ -14,9 +14,9 @@ Ba tầng đọc — user toggle qua tab:
 |---|---|---|---|
 | **Truyền thống** | Lĩnh vực vật lý | Quan sát đời thường | "Sức khỏe, tai nạn, phản ứng cơ thể" |
 | **Tâm lý** | Vô thức / shadow self | Quan sát hành vi | "Bản năng phòng vệ, vùng tổn thương ẩn, cơ chế dồn nén" |
-| **Tâm linh** | Người Chứng Kiến | Quan sát meta | "Khẩu độ kết nối Tín hiệu với Màn hình 3D" |
+| **Tâm linh** | Nhân quả, nghiệp duyên, phúc đức | Từ tâm linh quen thuộc của người Việt | "Cơ thể buộc dừng lại là dịp ngồi yên và tu tâm" |
 
-**Frame xuyên suốt**: "Phản chiếu, không phải bói." Người dùng là Người Chứng Kiến quan sát lá số, không phải người được lá số phán quyết.
+**Frame xuyên suốt**: "Phản chiếu, không phải bói." Người dùng là người tự quan sát lá số của mình, không phải người được lá số phán quyết.
 
 Tầng tâm linh là **opt-in via toggle** — không default-on để tránh alienate user theo trường phái khác.
 
@@ -140,14 +140,14 @@ Static composer return basic narrative. User bấm "**Đọc sâu hơn (AI)**" �
 Server-side:
 - Read env: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`
 - POST to `${BASE}/chat/completions` với streaming
-- System prompt: nguyên tắc Người Chứng Kiến, 3 tầng, multi-cluster reasoning, kết bằng câu hỏi
+- System prompt: nguyên tắc phản chiếu, 3 tầng, multi-cluster reasoning, kết bằng câu hỏi
 - Stream SSE response back to client
 
 Client streams response into a drawer/modal trên PalaceScreen.
 
 ### System prompt principles (encoded in route)
 
-1. Frame: "Người Chứng Kiến / Tín hiệu vs Màn hình". User là người quan sát, không bị phán quyết.
+1. Frame: "phản chiếu, không phải bói"; tầng Tâm linh dùng từ nhân quả, nghiệp duyên, phúc đức, tu tâm. User là người quan sát, không bị phán quyết.
 2. Multi-cluster reasoning: tham chiếu tổ hợp sao cụ thể, không phán xét sao đơn lẻ.
 3. Brightness-aware: miếu/vượng/đắc/hãm thay đổi sắc thái.
 4. Both light + shadow: mỗi pattern có mặt sáng và bóng tối.

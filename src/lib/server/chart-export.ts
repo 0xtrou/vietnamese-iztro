@@ -42,7 +42,7 @@ import { buildBodyPack, BODY_GUIDE, type BodyPack } from "@/lib/interpretation/t
 import { buildChartTrangSinhTriads, type ChartTrangSinhTriad } from "@/lib/interpretation/trang-sinh-pack";
 import { PALACE_GROUPS, TRANG_SINH_TRIADS, trangSinhAt } from "@/lib/trang-sinh";
 import { loadKnowledgeDump, KNOWLEDGE_VERSION } from "@/lib/server/knowledge-db";
-import { findMatchingCachCucForPalace, type CachCucMatch } from "@/lib/server/cach-cuc-matcher";
+import { findMatchingCachCucForPalace, type CachCucHit } from "@/lib/server/cach-cuc-matcher";
 import { dimensionsOf, originOf } from "@/lib/palace-meanings";
 import { ELEMENT_LABELS, elementOf } from "@/lib/star-elements";
 import { PROMPT_VERSION } from "@/lib/llm-cache";
@@ -67,7 +67,7 @@ export const PERIOD_KIND_LABEL: Record<PeriodKind, string> = {
 };
 
 export const FRAME_STATEMENT =
-  "Khung đọc: phản chiếu, không phải bói. Lá số là bản đồ các khuôn mẫu hành vi để tự quan sát — không dự đoán sự kiện, không khẳng định bản chất con người; mọi nhận định nên kết bằng câu hỏi mở.";
+  "Khung đọc: phản chiếu, không phải bói. Lá số là bản đồ các khuôn mẫu hành vi để tự quan sát — không dự đoán sự kiện, không khẳng định bản chất con người; được nói xu hướng phía trước theo nhân quả và nhiều nhánh khả năng (có mốc vận hạn), không phán sự kiện; kết bằng một quan sát trần thuật, không kết bằng câu hỏi.";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Kiểu dữ liệu xuất
@@ -106,8 +106,8 @@ export interface ExportPalace {
   clusters: { id: string; name: string; stars: string[]; layers: unknown; questions: string[] }[];
   axis: { id: string; name: string; selfPalace: string; oppositePalace: string; layers: unknown; questions: string[] } | null;
   triangle: { id: string; name: string; palaces: string[]; layers: unknown; questions: string[] } | null;
-  specialPatterns: { id: string; name: string; scope: string; evidence: string; layers: unknown; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach" }[];
-  cachCuc: { name: string; label: string; category: string; tier: "kinh_dien" | "phu"; cachType: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach"; description: string; outcomeSummary: string | null; lightSide: string | null; shadowSide: string | null }[];
+  specialPatterns: { id: string; name: string; scope: string; evidence: string; evidenceLines?: string[]; lyDoLoai?: string; layers: unknown; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach" }[];
+  cachCuc: { name: string; label: string; category: string; tier: "kinh_dien" | "phu"; cachType: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach"; /** Dữ kiện cụ thể theo lá số vì sao thành cách (cung, sao tọa thủ / chiếu từ cung nào, độ sáng…). */ evidence: string[]; /** Một câu vì sao thuộc loại này (kỳ cách / phản vi kỳ cách / phá cách / cách). */ lyDoLoai: string | null; description: string; outcomeSummary: string | null; lightSide: string | null; shadowSide: string | null }[];
   questions: string[];
   /** Lưu sao của năm (chỉ khi Lưu Niên). */
   yearly?: { suiqianStar: string | null; jiangqianStar: string | null; yearlyMutagens: { key: string; star: string }[]; extraStars: { name: string; type: string }[] };
@@ -234,7 +234,7 @@ function mutagenLabel(key: string): string {
 
 const CACH_TYPES = ["ky_cach", "phan_vi_ky_cach", "pha_cach", "cach"] as const;
 
-function toCachCuc(m: CachCucMatch): ExportPalace["cachCuc"][number] {
+function toCachCuc(m: CachCucHit): ExportPalace["cachCuc"][number] {
   // tier / cach_type là field tuỳ chọn (kho chưa gắn thì mặc định phu / cach).
   const raw = m as unknown as { tier?: unknown; cach_type?: unknown };
   return {
@@ -243,6 +243,8 @@ function toCachCuc(m: CachCucMatch): ExportPalace["cachCuc"][number] {
     category: m.category,
     tier: raw.tier === "kinh_dien" ? "kinh_dien" : "phu",
     cachType: (CACH_TYPES as readonly unknown[]).includes(raw.cach_type) ? (raw.cach_type as (typeof CACH_TYPES)[number]) : "cach",
+    evidence: m.evidence ?? [],
+    lyDoLoai: m.ly_do_loai ?? null,
     description: m.description,
     outcomeSummary: m.outcome_summary,
     lightSide: m.light_side,
@@ -353,7 +355,7 @@ async function buildPalaces(
       triangle: narrative?.triangleContext
         ? { id: narrative.triangleContext.id, name: narrative.triangleContext.name, palaces: [...narrative.triangleContext.palaces], layers: narrative.triangleContext.layers, questions: narrative.triangleContext.questions }
         : null,
-      specialPatterns: (narrative?.specialPatterns ?? []).map((s) => ({ id: s.id, name: s.name, scope: s.scope, evidence: s.evidence, layers: s.layers, tier: s.tier, cachType: s.cachType })),
+      specialPatterns: (narrative?.specialPatterns ?? []).map((s) => ({ id: s.id, name: s.name, scope: s.scope, evidence: s.evidence, evidenceLines: s.evidenceLines, lyDoLoai: s.lyDoLoai, layers: s.layers, tier: s.tier, cachType: s.cachType })),
       cachCuc: cachCuc.map(toCachCuc),
       questions: narrative?.questions ?? [],
       ...(y
@@ -572,8 +574,8 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
   if (p.clusters.length) L.push(`- Cụm sao: ${p.clusters.map((c) => `${c.name} [${c.stars.join(" + ")}]`).join("; ")}`);
   if (p.axis) L.push(`- Trục đối: ${p.axis.name} (${p.axis.selfPalace} ⇄ ${p.axis.oppositePalace})`);
   if (p.triangle) L.push(`- Vòng tam hợp: ${p.triangle.name} (${p.triangle.palaces.join(" – ")})`);
-  if (p.specialPatterns.length) L.push(`- Cách cục đặc biệt: ${p.specialPatterns.map((s) => `${s.name} — ${s.evidence}`).join("; ")}`);
-  if (p.cachCuc.length) L.push(`- Cách cục khớp: ${p.cachCuc.map((c) => `${c.label || c.name}${c.outcomeSummary ? ` — ${c.outcomeSummary}` : ""}`).join("; ")}`);
+  if (p.specialPatterns.length) L.push(`- Cách cục đặc biệt: ${p.specialPatterns.map((s) => `${s.name} — vì sao thành cách: ${(s.evidenceLines ?? [s.evidence]).join("; ")}${s.lyDoLoai ? `. Lý do xếp loại: ${s.lyDoLoai}` : ""}`).join(" | ")}`);
+  if (p.cachCuc.length) L.push(`- Cách cục khớp: ${p.cachCuc.map((c) => `${c.label || c.name}${c.evidence.length ? ` — vì sao thành cách: ${c.evidence.join("; ")}` : ""}${c.lyDoLoai ? `. Lý do xếp loại: ${c.lyDoLoai}` : ""}${c.outcomeSummary ? `. ${c.outcomeSummary}` : ""}`).join(" | ")}`);
   L.push("");
 
   if (level === "full") {
@@ -641,12 +643,16 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
     if (p.axis && first(`ax:${p.axis.id}`)) L.push(`${h2} Trục đối: ${p.axis.name}`, "", ...layersMd(p.axis.layers, L3, prose.layers));
     if (p.triangle && first(`tr:${p.triangle.id}`)) L.push(`${h2} Vòng tam hợp: ${p.triangle.name}`, "", ...layersMd(p.triangle.layers, L3, prose.layers));
     for (const s of p.specialPatterns) {
-      if (!first(`sp:${s.id}`)) { L.push(`${h2} Cách cục đặc biệt: ${s.name}`, "", `Bằng chứng: ${s.evidence}`, ""); continue; }
-      L.push(`${h2} Cách cục đặc biệt: ${s.name}`, "", `Bằng chứng: ${s.evidence}`, "", ...layersMd(s.layers, L3, prose.layers));
+      const proof = [`Vì sao thành cách: ${(s.evidenceLines ?? [s.evidence]).join("; ")}`, ...(s.lyDoLoai ? [`Lý do xếp loại: ${s.lyDoLoai}`] : [])];
+      if (!first(`sp:${s.id}`)) { L.push(`${h2} Cách cục đặc biệt: ${s.name}`, "", ...proof, ""); continue; }
+      L.push(`${h2} Cách cục đặc biệt: ${s.name}`, "", ...proof, "", ...layersMd(s.layers, L3, prose.layers));
     }
     for (const c of p.cachCuc) {
       if (!first(`cc:${c.name}`)) continue; // đã mô tả ở cung trước; tên vẫn nằm trong danh sách "Cách cục khớp" phía trên
-      L.push(`${h2} Cách cục: ${c.label || c.name}`, "", c.description, "");
+      L.push(`${h2} Cách cục: ${c.label || c.name}`, "");
+      if (c.evidence.length) L.push(`Vì sao thành cách: ${c.evidence.join("; ")}`, "");
+      if (c.lyDoLoai) L.push(`Lý do xếp loại: ${c.lyDoLoai}`, "");
+      L.push(c.description, "");
       if (c.lightSide) L.push(`- Mặt sáng: ${c.lightSide}`);
       if (c.shadowSide) L.push(`- Mặt bóng: ${c.shadowSide}`);
       if (c.lightSide || c.shadowSide) L.push("");

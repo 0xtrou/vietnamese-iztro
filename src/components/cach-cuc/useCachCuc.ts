@@ -9,6 +9,10 @@ export interface CachCucItem {
   category: string;
   tier: "kinh_dien" | "phu";
   cachType: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach";
+  /** Dữ kiện cụ thể theo lá số: vì sao thành cách (cung, sao tọa thủ / chiếu từ cung nào, độ sáng…). */
+  evidence: string[];
+  /** Một câu vì sao thuộc loại này (kỳ cách / phản vi kỳ cách / phá cách / cách). */
+  lyDoLoai: string | null;
   description: string;
   outcomeSummary: string | null;
   lightSide: string | null;
@@ -19,6 +23,10 @@ export interface SpecialPatternItem {
   id: string;
   name: string;
   evidence: string;
+  evidenceLines?: string[];
+  lyDoLoai?: string | null;
+  tier?: "kinh_dien" | "phu";
+  cachType?: CachCucItem["cachType"];
   layers: Partial<Record<string, { title: string; body: string }>> | null;
 }
 

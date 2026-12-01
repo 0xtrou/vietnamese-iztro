@@ -91,13 +91,13 @@ describe("Triệt ở Mệnh / Tật Ách theo Tân Biên", () => {
     expect(vo).toBeGreaterThan(0);
     expect(co).toBeGreaterThan(0);
   }, 60_000);
-  it("Triệt ở Tật Ách: đọc là cứu giải (11.1.10), không còn 'đến và đi đột ngột'", () => {
+  it("Tuần hoặc Triệt ở Tật Ách: đọc là cứu giải (11.1.10), không còn 'đến và đi đột ngột'", () => {
     let found = false;
     for (let y = 1950; y < 2030 && !found; y++) {
       for (let t = 0; t < 12 && !found; t++) {
         const a = chartOf(y, t);
         const tat = a.palaces.find((p) => p.name === "Tật Ách")!;
-        const m = detectSpecialPatterns(a, tat.earthlyBranch).find((x) => x.id === "triet-o-tat");
+        const m = detectSpecialPatterns(a, tat.earthlyBranch).find((x) => x.id === "tuan-triet-o-tat");
         if (!m) continue;
         found = true;
         expect(m.layers.truyenthong!.body).toContain("cứu giải");

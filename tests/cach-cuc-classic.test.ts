@@ -120,7 +120,7 @@ describe("cách cục kinh điển — ca suýt khớp", () => {
     expect(at("Minh Chau Xuat Hai", synth("Hợi", { Hợi: { major: [["Thái Âm", "Miếu"]] } }), "Hợi")).toBe(false); // sai chi
   });
 
-  it("Mã đầu đới tiễn: Kình Dương tọa Mệnh tại Ngọ", () => {
+  it("Mã đầu đới kiếm: Kình Dương tọa Mệnh tại Ngọ", () => {
     const k = { Ngọ: { minor: [["Kình Dương"]] as [string][] } };
     expect(at("Mã đầu đới kiếm", synth("Ngọ", k), "Ngọ")).toBe(true);
     expect(at("Mã đầu đới kiếm", synth("Tý", k), "Ngọ")).toBe(false); // Ngọ không phải Mệnh

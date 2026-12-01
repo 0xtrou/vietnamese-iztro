@@ -80,7 +80,7 @@ const PALACE_MEANINGS: Record<string, PalaceMeaning> = {
     essence: "Lớp học về vai trò công cộng — 'tôi đứng vai gì'.",
     domain: "Bài học qua sự nghiệp, chức vụ, vai trò xã hội. Cách đóng góp + nhận công nhận. Khi học được = vai phù hợp và nhập dòng làm việc; khi chưa học = mệt mỏi đóng vai sai, ganh tị thành tựu người.",
     psychological: "Sân khấu nơi cái tôi phóng chiếu. Ai gắn giá trị bản thân vào chức danh sẽ khủng hoảng khi mất chức danh. Vùng cần nhìn lại: phân biệt 'tôi là gì' với 'tôi làm gì'.",
-    spiritual: "Cách tín hiệu hành động hiện ra trong đời sống chung. Bài học nghiệp duyên ở đây không chỉ là 'phải làm gì', mà là 'đứng vai gì để phần việc đời này được trọn'.",
+    spiritual: "Nơi điều mình tin được đem ra làm việc giữa đời. Bài học nghiệp duyên ở đây không chỉ là 'phải làm gì', mà là 'làm đúng phần việc nào hợp với mình để đời này được trọn'.",
     dimensions: [
       { name: "Sự nghiệp / nghề nghiệp chính", note: "lĩnh vực hành động chính thức kiếm sống + đóng góp" },
       { name: "Vị trí / chức vụ / cấp bậc", note: "tầng nấc trong tổ chức, quyền hạn được giao" },
@@ -169,7 +169,7 @@ const PALACE_MEANINGS: Record<string, PalaceMeaning> = {
   },
   "Phu Thê": {
     origin: "Tân Biên gọi cung này là Thê Thiếp (Phu Quân): xem để biết về vợ chồng, việc lập gia đình và hạnh phúc gia đạo.",
-    essence: "Lớp học về thân mật — 'tôi cộng hưởng thế nào với nhịp của người khác'.",
+    essence: "Lớp học về thân mật — 'tôi hòa nhịp thế nào với người khác'.",
     domain: "Bài học qua vợ/chồng, người yêu, đối tác có cam kết sâu. Khi học được = liên kết bình đẳng; khi chưa học = phụ thuộc, thao túng hoặc tránh né thân mật.",
     psychological: "Quan hệ thân mật = gương 1:1 sắc nhất. Người bạn yêu = mặt khuất của bạn được người khác đóng vai. Vùng cần nhìn lại: ngừng phóng chiếu, thấy người đồng hành như chính họ.",
     spiritual: "Bài học nghiệp duyên của Phu Thê nằm ở cách hai người mài giũa lẫn nhau trong cam kết. Người đồng hành không đến để làm bạn hoàn chỉnh, mà để soi rõ phần bạn cần nhận lại và chịu trách nhiệm.",

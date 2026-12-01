@@ -242,34 +242,25 @@ export function buildCompactPhiHoaIn(
   return lines.join("\n");
 }
 
-/** Citation rules — LLM bắt buộc dùng cú pháp này khi viết. */
+/** Cú pháp chip dẫn — chỉ dùng như điểm neo ngắn (tối đa 1-2 chip mỗi đoạn), không phải bảng kiểm. */
 export const CITATION_RULES = [
-  "═══ QUY TẮC CITATION ═══",
-  "Khi viết, cite cụ thể bằng cú pháp:",
-  "  [Cung]                  → 1 cung           vd: [Mệnh]",
+  "═══ CÚ PHÁP CHIP DẪN (tùy chọn, tối đa 1-2 chip mỗi đoạn) ═══",
+  "Chip chỉ làm điểm neo cho MỘT ý đời sống, không dùng để liệt kê. Cú pháp nếu dùng:",
   "  [Cung×Sao]              → 1 sao tại 1 cung vd: [Mệnh×Thái Dương(H)]",
   "  [Cung→Cung]+Hóa         → 1 phi hóa OUT    vd: [Mệnh→Phu Thê]+Quyền",
   "  [Cung⟵Cung]+Hóa         → 1 phi hóa IN     vd: [Mệnh⟵Phụ Mẫu]+Lộc",
   "  [Cung↔Cung]             → đối/tam hợp      vd: [Mệnh↔Thiên Di]",
   "  [Cung↔Cung]+Triệt/Tuần  → trục Triệt/Tuần  vd: [Mệnh↔Huynh Đệ]+Tuần",
+  "KHÔNG đặt nhãn [Tên cung] đứng riêng làm đầu câu.",
 ].join("\n");
 
 export const ANTI_FABRICATION = [
-  "═══ ANTI-FABRICATION ═══",
+  "═══ CHỐNG BỊA ═══",
   "1. KHÔNG nhắc sao KHÔNG có trong BẢN ĐỒ SAO trên (ngoại lệ: 12 sao vòng Tràng Sinh chỉ nằm trong khối VÒNG TRÀNG SINH nếu có).",
   "2. KHÔNG đặt tên cách cục cổ điển (Tử Phủ Vũ Tướng, ...) trừ khi đủ điều kiện:",
   "   Tử Phủ Vũ Tướng = Tử Vi TỌA THỦ Mệnh + Thiên Phủ, Vũ Khúc, Thiên Tướng trong tam phương tứ chính.",
   "   Sát Phá Liêm Tham chỉ là tên một bộ sao, không phải cách cục cổ điển.",
-  "3. KHÔNG tiên đoán năm/sự kiện cụ thể.",
+  "3. KHÔNG phán sự kiện cụ thể theo năm, KHÔNG nói tuổi thọ, KHÔNG định mệnh. Chỉ nói xu hướng theo nhân quả, nhiều nhánh, có mốc vận hạn lấy từ khối VẬN HẠN.",
   "4. KHÔNG khẳng định bản chất linh hồn (\"bạn LÀ Old Soul\").",
-  "5. Khi không chắc → cite nhiều, KHÔNG bịa thêm.",
+  "5. Khi không chắc → nói chung hơn, KHÔNG bịa thêm.",
 ].join("\n");
-
-/** Required mentions checklist — LLM phải cite ít nhất các điểm này. */
-export function buildCitationChecklist(items: string[]): string {
-  return [
-    "PHẢI cite ít nhất:",
-    ...items.map((i) => `  - ${i}`),
-    "Coverage citation ≥ 80% trong văn bản.",
-  ].join("\n");
-}

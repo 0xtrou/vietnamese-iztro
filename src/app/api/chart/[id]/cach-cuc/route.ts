@@ -25,7 +25,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
       palaceName: p.name,
       cachCuc: p.cachCuc,
       // Mẫu đặc biệt trùng tên với một luật cách cục đã khớp tại cung (vd "Cung vô chính diệu đắc Tam Không") → bỏ để khỏi hiện hai lần.
-      specialPatterns: p.specialPatterns.filter((s) => !p.cachCuc.some((c) => (c.label ?? "").startsWith(s.name))).map((s) => ({ id: s.id, name: s.name, evidence: s.evidence, layers: s.layers, tier: s.tier ?? "kinh_dien", cachType: s.cachType ?? "cach" })),
+      specialPatterns: p.specialPatterns.filter((s) => !p.cachCuc.some((c) => (c.label ?? "").startsWith(s.name))).map((s) => ({ id: s.id, name: s.name, evidence: s.evidence, evidenceLines: s.evidenceLines ?? [s.evidence], lyDoLoai: s.lyDoLoai ?? null, layers: s.layers, tier: s.tier ?? "kinh_dien", cachType: s.cachType ?? "cach" })),
     }));
     return Response.json(
       { palaces },
