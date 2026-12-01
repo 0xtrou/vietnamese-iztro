@@ -150,7 +150,7 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
         </div>
       </header>
 
-      <div style={wide ? { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16, alignItems: "start" } : { display: "contents" }}>
+      <div className={wide ? "eq-row" : undefined} style={wide ? { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 } : { display: "contents" }}>
       <Card title="Tam phương tứ chính">
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <div>

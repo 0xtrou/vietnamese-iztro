@@ -109,6 +109,7 @@ Palace có: `fliesTo`, `fliesOneOfTo`, `notFlyTo`, `selfMutaged`, `mutagedPlaces
 - **Locale string truyền vào iztro**: `"vi-VN"` (mọi chỗ)
 - **Styling**: inline styles với CSS vars (`var(--paper)`, `var(--ink)`, etc.) — không Tailwind classes trừ khi cần utility
 - **Không dùng emoji** trong UI text trừ khi user yêu cầu
+- **Khối ngang hàng cùng chiều cao** (app-wide, chốt 2026-12-01): các thẻ / khối đứng cạnh nhau trên một hàng phải cao bằng nhau. Grid thẻ không đặt `align-items: start`; thẻ lồng trong wrapper thì đặt class `.eq-row` (globals.css) lên hàng.
 
 ## Design tokens (globals.css)
 
