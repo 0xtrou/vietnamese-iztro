@@ -37,7 +37,7 @@ interface CachCucRow {
   shadow_side: string | null; outcome_summary: string | null; archetype: string | null;
   tier: string | null; cach_type: string | null; ly_do_loai: string | null;
 }
-const CACH_TYPE_VI: Record<string, string> = { ky_cach: "Đắc cách", phan_vi_ky_cach: "Phản vi kỳ cách", pha_cach: "Phá cách", dac_cach_bi_pha: "Đắc cách hạn chế", cach: "Cách (mô tả)" };
+const CACH_TYPE_VI: Record<string, string> = { ky_cach: "Đắc cách", phan_vi_ky_cach: "Phản vi kỳ cách", pha_cach: "Phá cách", dac_cach_bi_pha: "Đắc cách hạn chế", dac_biet: "Cách đặc biệt", cach: "Cách (mô tả)" };
 let cachCucCache: { at: number; rows: CachCucRow[] } | null = null;
 async function loadCachCuc(): Promise<CachCucRow[]> {
   if (cachCucCache && Date.now() - cachCucCache.at < 5 * 60_000) return cachCucCache.rows;

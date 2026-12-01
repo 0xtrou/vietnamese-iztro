@@ -14,7 +14,7 @@ export interface CachCucItem {
   label: string;
   category: string;
   tier: "kinh_dien" | "phu";
-  cachType: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "cach";
+  cachType: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "dac_biet" | "cach";
   /** Dữ kiện cụ thể theo lá số: vì sao thành cách (cung, sao tọa thủ / chiếu từ cung nào, độ sáng…). */
   evidence: string[];
   /** Một câu vì sao thuộc loại này (đắc cách / phản vi kỳ cách / phá cách / cách). */
@@ -49,7 +49,7 @@ export interface PalaceCachCuc {
 }
 
 const BRANCHES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
-const CACH_TYPES = ["ky_cach", "phan_vi_ky_cach", "pha_cach", "dac_cach_bi_pha", "cach"] as const;
+const CACH_TYPES = ["ky_cach", "phan_vi_ky_cach", "pha_cach", "dac_cach_bi_pha", "dac_biet", "cach"] as const;
 
 export function toCachCucItem(m: CachCucHit): CachCucItem {
   // tier / cach_type là field tuỳ chọn (kho chưa gắn thì mặc định phu / cach).

@@ -23,7 +23,7 @@ import type { Layer, NarrativeBlock } from "./types";
 import { yearStemOf } from "../viet-than-chu";
 
 export type CachTier = "kinh_dien" | "phu";
-export type CachType = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "cach";
+export type CachType = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "dac_biet" | "cach";
 
 export interface BienCachMatch {
   id: string;

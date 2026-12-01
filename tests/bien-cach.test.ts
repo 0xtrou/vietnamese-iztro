@@ -32,7 +32,7 @@ const NEG: Born = [1978, 4, 18, 11, "female"];
 
 describe("tier / cach_type ở mọi dòng cach_cuc", () => {
   const TIERS = new Set(["kinh_dien", "phu"]);
-  const TYPES = new Set(["ky_cach", "phan_vi_ky_cach", "pha_cach", "cach"]);
+  const TYPES = new Set(["ky_cach", "phan_vi_ky_cach", "pha_cach", "dac_biet", "cach"]);
   it("mọi dòng có tier và cach_type hợp lệ", () => {
     const bad = ROWS.filter((r) => !TIERS.has(r.tier ?? "") || !TYPES.has(r.cach_type ?? "")).map((r) => r.name);
     expect(bad).toEqual([]);

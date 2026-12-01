@@ -84,6 +84,7 @@ const CACH_TYPE_LABELS: Record<string, string> = {
   phan_vi_ky_cach: "phản vi kỳ cách",
   pha_cach: "phá cách",
   dac_cach_bi_pha: "đắc cách hạn chế",
+  dac_biet: "cách đặc biệt",
   cach: "cách mô tả",
 };
 
@@ -146,19 +147,20 @@ function specialsAt(astrolabe: Astrolabe, branch: string, matches: CachCucMatch[
   return dedupPalace(t.rules, t.specials).specials;
 }
 
-type ComboCounts = { dac: number; phanvi: number; pha: number; dacpha: number; cach: number };
+type ComboCounts = { dac: number; phanvi: number; pha: number; dacpha: number; dacbiet: number; cach: number };
 
 /**
  * Đếm số cách theo 5 loại cho prompt, cùng cách đếm với badge trên giao diện (src/components/cach-cuc/combo.ts):
  * mọi tier, mỗi cách một trạng thái cuối (Đắc cách / Phản vi kỳ cách / Phá cách / Đắc cách hạn chế / Cách).
  */
 function comboCounts(astrolabe: Astrolabe, branches: string[], matches: CachCucMatch[]): ComboCounts {
-  const c: ComboCounts = { dac: 0, phanvi: 0, pha: 0, dacpha: 0, cach: 0 };
+  const c: ComboCounts = { dac: 0, phanvi: 0, pha: 0, dacpha: 0, dacbiet: 0, cach: 0 };
   const add = (t: string | null | undefined) => {
     if (t === "ky_cach") c.dac++;
     else if (t === "phan_vi_ky_cach") c.phanvi++;
     else if (t === "pha_cach") c.pha++;
     else if (t === "dac_cach_bi_pha") c.dacpha++;
+    else if (t === "dac_biet") c.dacbiet++;
     else c.cach++;
   };
   const inScope = new Set(branches);
@@ -175,11 +177,11 @@ function comboCounts(astrolabe: Astrolabe, branches: string[], matches: CachCucM
  * `label` là cụm mở đầu ("Tại cung này", "Tại các cung của khía cạnh", "Toàn lá số").
  */
 function buildComboLine(astrolabe: Astrolabe, branches: string[], matches: CachCucMatch[], label: string): string[] {
-  const { dac, phanvi, pha, dacpha, cach } = comboCounts(astrolabe, branches, matches);
+  const { dac, phanvi, pha, dacpha, dacbiet, cach } = comboCounts(astrolabe, branches, matches);
   const out = [
     "═══ TÓM TẮT CÁCH CỤC (phần 1: số cách theo loại; danh sách từng cách nằm ở các khối bên dưới) ═══",
-    `${label}: Đắc cách ×${dac} · Phản vi kỳ cách ×${phanvi} · Phá cách ×${pha} · Đắc cách hạn chế ×${dacpha} · Cách ×${cach}`,
-    "Mỗi cách chỉ có MỘT trạng thái cuối, không đọc trùng: Cách (cách gốc) · Đắc cách · Phản vi kỳ cách (cách gốc đảo chiều thành tốt) · Phá cách (cách gốc bị phá) · Đắc cách hạn chế (đắc cách gặp Tuần/Triệt án ngữ: nền đẹp vẫn còn, ánh sáng bị che bớt nên phần tốt ra chậm hoặc kín hơn; đọc theo chiều tích cực, KHÔNG gọi là phá cách, không nói 'bị phá').",
+    `${label}: Đắc cách ×${dac} · Phản vi kỳ cách ×${phanvi} · Phá cách ×${pha} · Đắc cách hạn chế ×${dacpha} · Cách đặc biệt ×${dacbiet} · Cách ×${cach}`,
+    "Mỗi cách chỉ có MỘT trạng thái cuối, không đọc trùng: Cách (cách gốc) · Đắc cách · Phản vi kỳ cách (cách gốc đảo chiều thành tốt) · Phá cách (cách gốc bị phá) · Đắc cách hạn chế (đắc cách gặp Tuần/Triệt án ngữ: nền đẹp vẫn còn, ánh sáng bị che bớt nên phần tốt ra chậm hoặc kín hơn; đọc theo chiều tích cực, KHÔNG gọi là phá cách, không nói 'bị phá') · Cách đặc biệt (thế riêng theo trường phái ẩn danh, không phải phân loại cổ thư; KHÔNG gọi là đắc cách hay phá cách, đọc theo mô tả của cách).",
   ];
   out.push(
     dac >= 2 || phanvi >= 2
