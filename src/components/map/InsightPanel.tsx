@@ -83,9 +83,11 @@ export interface InsightProps {
   onOverview: () => void;
   /** Gọn hơn cho bottom sheet. */
   sheet?: boolean;
+  /** Khối rộng bên dưới lá số (desktop / tablet): các thẻ xếp lưới, đoạn luận và câu hỏi chia cột, cuộn cả trang. */
+  wide?: boolean;
 }
 
-export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDeepRead, onOverview, sheet }: InsightProps) {
+export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDeepRead, onOverview, sheet, wide }: InsightProps) {
   const { status, index } = useKnowledge();
   const { frame, layer } = useSettings();
   const chartId = /^\/chart\/([^/]+)/.exec(usePathname() ?? "")?.[1] ?? null;
@@ -148,6 +150,7 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
         </div>
       </header>
 
+      <div style={wide ? { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16, alignItems: "start" } : { display: "contents" }}>
       <Card title="Tam phương tứ chính">
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <div>
@@ -200,8 +203,10 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
           </div>
         )}
       </Card>
+      </div>
 
-      <section aria-label="Đoạn luận theo tầng">
+      <div style={wide ? { display: "grid", gridTemplateColumns: "minmax(0, 2fr) minmax(0, 1fr)", gap: 28, alignItems: "start", borderTop: "1px solid var(--rule)", paddingTop: 18 } : { display: "contents" }}>
+      <section aria-label="Đoạn luận theo tầng" style={{ minWidth: 0 }}>
         <div style={eyebrow}>
           Theo tầng {layerLabel}
         </div>
@@ -227,12 +232,14 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
         )}
       </section>
 
-      <section aria-label="Câu hỏi luận cung" style={{ borderTop: "1px solid var(--rule)", paddingTop: 14 }}>
+      <section aria-label="Câu hỏi luận cung" style={wide ? { minWidth: 0 } : { borderTop: "1px solid var(--rule)", paddingTop: 14 }}>
         <div style={eyebrow}>Câu hỏi luận cung</div>
         <ul style={{ margin: "8px 0 0", paddingLeft: 18, fontSize: 14, lineHeight: 1.65, color: "var(--ink)" }}>
           {questions.map((q) => <li key={q}>{q}</li>)}
         </ul>
       </section>
+
+      </div>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
         <button
@@ -240,7 +247,7 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
           onClick={() => onDeepRead(cell.branch)}
           data-cta
           style={{
-            flex: "1 1 160px", minHeight: 46, padding: "0 16px", borderRadius: 8, border: "none", background: "var(--accent)",
+            flex: wide ? "0 0 auto" : "1 1 160px", minHeight: 46, padding: "0 16px", borderRadius: 8, border: "none", background: "var(--accent)",
             color: "#FFF8EE", fontFamily: "var(--sans)", fontSize: 14, fontWeight: 500, cursor: "pointer", whiteSpace: "nowrap",
           }}
         >
@@ -251,7 +258,7 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
           onClick={onOverview}
           data-cta
           style={{
-            flex: "1 1 140px", minHeight: 46, padding: "0 16px", borderRadius: 8, border: "1px solid var(--rule)", background: "transparent",
+            flex: wide ? "0 0 auto" : "1 1 140px", minHeight: 46, padding: "0 16px", borderRadius: 8, border: "1px solid var(--rule)", background: "transparent",
             color: "var(--ink)", fontFamily: "var(--sans)", fontSize: 14, cursor: "pointer", whiteSpace: "nowrap",
           }}
         >
