@@ -84,7 +84,7 @@ const CLUSTERS: ClusterDef[] = [
       },
       tamly: {
         title: "Cái tôi cần một người giữ phép bên trong",
-        body: "Tử Vi trả lời câu mình là ai, Thiên Tướng đưa ra khuôn phép để cư xử. Khi hai bên cân, người này tự tin mà vẫn có chừng mực. Khi lệch, họ dễ dựa quá nhiều vào quy tắc bên ngoài, vào lễ nghĩa và kỳ vọng của người khác, để biết mình có giá trị hay không.",
+        body: "Tử Vi trả lời câu mình là ai, Thiên Tướng đưa ra khuôn phép để cư xử. Khi hai bên cân, người này tự tin mà vẫn có chừng mực. Khi nghịch, họ dễ dựa quá nhiều vào quy tắc bên ngoài, vào lễ nghĩa và kỳ vọng của người khác, để biết mình có giá trị hay không.",
       },
       tamlinh: {
         title: "Vua không đi một mình",

@@ -145,7 +145,7 @@ Use this row as the tone anchor for seed generation and human review.
     "Khi đi đúng nhịp, người này có thể tạo nền vững nhờ kiên trì, học hỏi và giữ chữ tín trong việc dài hơi. Lực không đến từ một lần phát sáng, mà từ khả năng bền bỉ gom từng phần rời thành một thế đứng có thật.",
 
   shadow_side:
-    "Khi lệch nhịp, danh lợi dễ biến thành dây cương. Người này có thể mải chứng minh mình có giá trị, ôm vai trò trụ cột quá lâu, rồi hao sức vì không biết đặt bớt trọng lượng xuống đâu.",
+    "Khi nghịch, danh lợi dễ biến thành dây cương. Người này có thể mải chứng minh mình có giá trị, ôm vai trò trụ cột quá lâu, rồi hao sức vì không biết đặt bớt trọng lượng xuống đâu.",
 
   observation_hint:
     "Điểm đáng quan sát là ranh giới giữa chí tiến thủ và thói quen tự ép mình chạy theo sự công nhận.",

@@ -20,7 +20,7 @@ const TRIANGLES: TriangleDef[] = [
       },
       tamly: {
         title: "Ba mặt của cùng một người",
-        body: "Mệnh cho thấy người này nghĩ mình là ai. Quan Lộc cho thấy họ làm việc ra sao. Tài Bạch cho thấy đời sống trả lại cho họ những gì. Khi ba cung khớp nhau, công việc và thu nhập có cảm giác là của mình. Khi lệch, có thể kiếm đủ tiền, làm đúng việc mà vẫn thấy không phải mình. Đây là chỗ nên nhìn đầu tiên khi cuộc sống có vẻ ổn mà lòng không yên.",
+        body: "Mệnh cho thấy người này nghĩ mình là ai. Quan Lộc cho thấy họ làm việc ra sao. Tài Bạch cho thấy đời sống trả lại cho họ những gì. Khi ba cung khớp nhau, công việc và thu nhập có cảm giác là của mình. Khi nghịch, có thể kiếm đủ tiền, làm đúng việc mà vẫn thấy không phải mình. Đây là chỗ nên nhìn đầu tiên khi cuộc sống có vẻ ổn mà lòng không yên.",
       },
       tamlinh: {
         title: "Từ bên trong ra đời sống",
