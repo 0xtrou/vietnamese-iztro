@@ -158,18 +158,18 @@ function tipOf(evidence: string[] | undefined, fallback: string | null): string 
 }
 
 /**
- * Các dòng cách cục KINH ĐIỂN tại một cung: cách cục tier "kinh_dien" + special pattern (mặc định kinh điển,
- * trừ khi có tier khác). Không cắt, không giới hạn số lượng.
+ * Các dòng cách cục hiện trong ô cung: mọi cách có chiều (đắc / phản vi / phá / đắc cách hạn chế / đặc biệt) ở cả hai tầng,
+ * còn "Cách" mô tả chỉ hiện tầng kinh điển (tầng phụ xem ở trang cung). Không cắt, không giới hạn số lượng.
  */
 export function cachLinesOf(row: PalaceCachCuc | undefined): CellCachLine[] {
   if (!row) return [];
   const out: CellCachLine[] = [];
   for (const c of row.cachCuc) {
-    if (c.tier !== "kinh_dien") continue;
+    if (c.tier !== "kinh_dien" && (c.cachType ?? "cach") === "cach") continue;
     out.push({ key: `c:${c.name}`, name: c.label || c.name, type: c.cachType ?? "cach", tip: tipOf(c.evidence, c.outcomeSummary) });
   }
   for (const sp of row.specialPatterns as RawSpecial[]) {
-    if (sp.tier && sp.tier !== "kinh_dien") continue;
+    if (sp.tier && sp.tier !== "kinh_dien" && (sp.cachType ?? "cach") === "cach") continue;
     out.push({ key: `s:${sp.id}`, name: sp.name, type: sp.cachType ?? null, tip: tipOf(sp.evidenceLines, sp.evidence || null) });
   }
   return out;

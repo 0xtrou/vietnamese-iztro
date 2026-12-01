@@ -31,7 +31,7 @@ describe("Can Xuong seed content", () => {
     const row = CAN_XUONG_APPROVED_INTERPRETATIONS.find((item) => item.total_chi === 55);
     expect(row).toBeDefined();
     expect(row?.weight_label_vi).toBe("5 lượng 5 chỉ");
-    expect(row?.traditional_motif).toContain("走马扬鞭争利名");
+    expect(row?.traditional_motif).toContain("Rong ngựa vung roi tranh danh lợi");
     expect(row?.observation_text).toContain("chí tiến thủ");
     expect(row?.observation_hint).toContain("sự công nhận");
   });

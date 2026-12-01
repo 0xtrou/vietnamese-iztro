@@ -81,6 +81,7 @@ export const SUPERSEDES: Supersede[] = [
   { keep: r("dao_khong_sat_tuan"), drop: [r("dao_khong_sat_hoi_menh"), r("dao_hoa_kiep_sat_giap_menh")], why: "Đào Không Sát có Tuần là dạng cụ thể của Đào Không Sát hội Mệnh" },
   { keep: r("dao_khong_sat_hoi_menh"), drop: [r("dao_hoa_kiep_sat_giap_menh")], why: "Đào Hoa Kiếp Sát là Đào Không Sát thiếu Thiên Không" },
   // Mệnh vô chính diệu có Tuần/Triệt án ngữ ⊃ Tuần/Triệt án ngữ Mệnh ⊃ Đức tinh Tuần Triệt, "Triệt ở cung Mệnh" (detector).
+  { keep: s("tu-phu-vu-tuong"), drop: [r("Tu Phu Vu Tuong")], why: "cùng thế Tử Vi tọa thủ gặp Phủ, Vũ, Tướng; detector xét mọi cung và gọi đủ khi có Liêm Trinh" },
   { keep: r("tue_ho_phu_hoi_menh"), drop: [r("tue_ho_phu_triet")], why: "Tuế Hổ Phù gặp Triệt: thẻ đắc vòng Thái Tuế tự mang phần Tuần/Triệt (đắc cách hạn chế khi án ngữ Mệnh)" },
   // Đắc Tam Không (phản vi kỳ cách) ⊃ vô chính diệu có Tuần/Triệt án ngữ (phản vi kỳ cách): một thẻ (chốt 2026-12-01).
   { keep: (it) => it.kind === "rule" && TAM_KHONG_RULES.has(it.id), drop: VCD_TUAN_TRIET, why: "đắc Tam Không là dạng đủ ba sao Không của vô chính diệu có Tuần/Triệt án ngữ" },
@@ -92,7 +93,9 @@ export const SUPERSEDES: Supersede[] = [
   // Trục La Võng (detector) trùng luật La Võng tại Thìn Tuất.
   { keep: r("La Vong Tai Thin Tuat"), drop: [s("la-vong")], why: "cùng một thế La Võng" },
   // Bộ Sát Phá Tham hội Mệnh (detector) bị luật chi tiết hơn bao trùm.
-  { keep: r("Sat Pha Tham Liem"), drop: [s("sat-pha-tham-hoi-menh")], why: "Sát Phá Tham (Liêm) là Sát Phá Tham có thêm Liêm" },
+  { keep: r("Tu Vu Sat Pha Liem Tham"), drop: [r("Sat Pha Tham Liem"), r("Sat Pha Tham Tam Hop"), r("Tử Vi gặp Sát Phá Lang"), s("sat-pha-tham-hoi-menh")], why: "Tử Vũ Sát Phá Liêm Tham là bộ Sát Phá Tham có đủ Tử, Vũ, Liêm trong cùng vòng tam hợp" },
+  { keep: r("Sat Pha Tham Liem"), drop: [s("sat-pha-tham-hoi-menh"), r("Sat Pha Tham Tam Hop")], why: "Sát Phá Tham Liêm là Sát Phá Tham có thêm Liêm" },
+  { keep: r("Sat Pha Tham Tam Hop"), drop: [s("sat-pha-tham-hoi-menh")], why: "cùng bộ Sát Phá Tham" },
   { keep: r("Tử Vi gặp Sát Phá Lang"), drop: [s("sat-pha-tham-hoi-menh")], why: "Tử Vi gặp Sát Phá Lang bao trùm bộ Sát Phá Tham" },
   // Nhóm Hóa / Kỵ.
   { keep: r("Tam hóa liên châu"), drop: [r("Khoa Quyền Lộc tại Mệnh")], why: "cùng ba Hóa Lộc Quyền Khoa hội tam phương" },
