@@ -84,6 +84,24 @@ describe("gộp trùng ở cung Mệnh lá số 1996-09-21 giờ Tý nam", () =>
   });
 });
 
+describe("vô chính diệu + Tuần/Triệt, đắc Tam Không: phản vi kỳ cách, một thẻ", () => {
+  // 2023-01-23 giờ Dậu nữ (Quý Mão): Triệt án ngữ Tý–Sửu; Tật Ách Tý, Tài Bạch Sửu đều vô chính diệu
+  const res = compute({ name: "x", gender: "female", calendar: "solar", date: "2023-1-23", timeIndex: 9 });
+  it("Tật Ách Tý: đắc Tam Không là phản vi kỳ cách, gộp thẻ Tật Ách vô chính diệu có Tuần Triệt", () => {
+    const p = at(res, "Tý");
+    const cards = p.cachCuc.filter((c) => /vô chính diệu/.test(c.label));
+    expect(cards).toHaveLength(1);
+    expect(cards[0].label).toMatch(/đắc Tam Không/);
+    expect(cards[0].cachType).toBe("phan_vi_ky_cach");
+    expect(cards[0].merged?.join(" ")).toMatch(/Tật Ách vô chính diệu có Tuần, Triệt án ngữ/);
+    expect(p.cachCuc.some((c) => c.cachType === "ky_cach" && /vô chính diệu/.test(c.label))).toBe(false);
+  });
+  it("Tài Bạch Sửu: vô chính diệu có Triệt án ngữ là phản vi kỳ cách kinh điển", () => {
+    const c = at(res, "Sửu").cachCuc.find((x) => x.name === "Quan Tai VCD Tuan Triet")!;
+    expect([c.cachType, c.tier]).toEqual(["phan_vi_ky_cach", "kinh_dien"]);
+  });
+});
+
 describe("cách gốc chỉ hiện một lần theo trạng thái cuối", () => {
   const res = compute(SAMPLE);
   it("Phu Thê Mùi: Đồng Cự đồng cung + Hóa Lộc → một thẻ phản vi kỳ cách", () => {

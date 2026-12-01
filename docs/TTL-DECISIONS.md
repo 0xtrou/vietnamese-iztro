@@ -319,7 +319,7 @@ Hổ hàm kiếm (Mệnh hoặc Thân tại Dần, 1,3%); Lộc Tồn cư Tý Ng
 
 - Ở MỌI cung, cung vô chính diệu có Tuần hoặc Triệt án ngữ là **Phản vi kỳ cách** (kinh điển): cung trống vốn là thế yếu, có Tuần Triệt thì có chỗ tựa, thế đảo lại thành hay (Tân Biên: Mệnh 4.1, Điền Trạch 7.63, Quan Lộc 8.45, Tài Bạch 12.56, Tật Ách 11.1.10).
 - Luật riêng giữ lời Tân Biên từng cung (Mệnh, Mệnh Tứ Mộ, Điền Trạch, Quan Lộc / Tài Bạch, Tật Ách) đổi sang phản vi kỳ cách; các cung còn lại dùng luật chung `Cung VCD Tuan Triet An Ngu`.
-- Đắc Tam Không (đủ Tuần, Triệt, Thiên Không) vẫn là đắc cách riêng, hiện cùng thẻ phản vi kỳ cách khi cung đủ cả hai điều kiện.
+- Đắc Tam Không (đủ Tuần, Triệt, Thiên Không) cũng là phản vi kỳ cách (chủ dự án chốt 2026-12-01); khi cung đủ cả hai thế thì chỉ hiện thẻ Tam Không, thẻ vô chính diệu có Tuần/Triệt gộp vào.
 - Năm can chi và năm vận hạn mặc định theo mùng 1 Tết (Tử Vi phái Việt an sao theo năm âm lịch); Lập Xuân chỉ là tuỳ chọn.
 
 ## K. Tuần Triệt đồng cung là Cách đặc biệt (2026-12-01, chủ dự án chốt)

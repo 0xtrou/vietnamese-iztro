@@ -161,12 +161,12 @@ export function tamKhongEvidenceLines(m: TamKhongMatch, part: "main" | "tanBien"
 export function tamKhongLyDoLoai(m: TamKhongMatch, part: "main" | "tanBien"): string {
   if (part === "tanBien") {
     return m.tanBien?.kind === "phuc_duc"
-      ? "Tân Biên 6.1.61: Phúc Đức vô chính diệu có Tuần, Triệt án ngữ hay có Tam Không hội hợp thì luận là hưởng phúc, sống lâu nên là kỳ cách."
-      : "Tân Biên ghi Mệnh vô chính diệu rất cần Tuần, Triệt án ngữ cùng Thiên Không, Địa Không hội hợp, phú gọi là hoan ngộ Tam Không nên là kỳ cách (Địa Không được tính ở luật này).";
+      ? "Tân Biên 6.1.61: Phúc Đức vô chính diệu có Tuần, Triệt án ngữ hay có Tam Không hội hợp thì luận là hưởng phúc, sống lâu nên là phản vi kỳ cách (cung vô chính diệu vốn là thế yếu, đủ Tam Không thì cái trống được lấp và thế đảo lại thành hay)."
+      : "Tân Biên ghi Mệnh vô chính diệu rất cần Tuần, Triệt án ngữ cùng Thiên Không, Địa Không hội hợp, phú gọi là hoan ngộ Tam Không nên là phản vi kỳ cách (cung vô chính diệu vốn là thế yếu, đủ Tam Không thì cái trống được lấp và thế đảo lại thành hay) (Địa Không được tính ở luật này).";
   }
   if (m.main?.kind === "kien") return "Đủ ba sao Không trong tam phương tứ chính nhưng Không tinh chưa tọa thủ đúng thế (Tuần hoặc Triệt án ngữ, hoặc Thiên Không tọa thủ với Tuần Triệt tam hợp chiếu) nên mới là kiến Không, chưa đắc Tam Không (Sơn Chu); chỉ ghi là cách.";
-  if (m.main?.form === "a") return "Tuần hoặc Triệt án ngữ tại cung vô chính diệu, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính là đắc Tam Không theo Sơn Chu (Tử Vi Chân Truyền) nên là kỳ cách.";
-  return "Một Không tinh tọa thủ, hai Không tinh kia tam hợp chiếu là thế đắc Tam Không theo lyso.vn 2010, bài ấy gọi là thế tốt nhất nên là kỳ cách.";
+  if (m.main?.form === "a") return "Tuần hoặc Triệt án ngữ tại cung vô chính diệu, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính là đắc Tam Không theo Sơn Chu (Tử Vi Chân Truyền) nên là phản vi kỳ cách (cung vô chính diệu vốn là thế yếu, đủ Tam Không thì cái trống được lấp và thế đảo lại thành hay).";
+  return "Một Không tinh tọa thủ, hai Không tinh kia tam hợp chiếu là thế đắc Tam Không theo lyso.vn 2010, bài ấy gọi là thế tốt nhất nên là phản vi kỳ cách (cung vô chính diệu vốn là thế yếu, đủ Tam Không thì cái trống được lấp và thế đảo lại thành hay).";
 }
 
 const placeText = (p: TamKhongPlacement) =>

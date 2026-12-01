@@ -28,11 +28,10 @@ export const CACH_TYPE_GLOSSARY: Record<CachTypeKey, CachTypeEntry> = {
     short: "Cách đẹp kinh điển, thành lập khi đủ điều kiện.",
     body: [
       "Đắc cách là cách đẹp kinh điển, thành lập khi đủ điều kiện: sao đứng đúng vị trí, đủ độ sáng và được các sao hợp thế hội chiếu, nên cổ thư xếp vào hàng đẹp.",
-      "Ví dụ thường gặp là Tử, Phủ triều viên, hay Mệnh vô Chính diệu mà gặp Tam Không. Điều kiện càng đủ thì cách càng rõ, thiếu một vế thì chỉ còn là nét nhạt.",
+      "Ví dụ thường gặp là Tử, Phủ triều viên, hay Nhật, Nguyệt sáng sủa hội chiếu. Điều kiện càng đủ thì cách càng rõ, thiếu một vế thì chỉ còn là nét nhạt.",
     ],
     quotes: [
       { text: "Tử, Phủ triều viên, thực lộc vạn chung", source: "Tân Biên, luận Tử Vi" },
-      { text: "Mệnh vô Chính diệu, hoan ngộ Tam Không, hựu Song Lộc, phú qúy khả kỳ.", source: "Tân Biên, luận Mệnh vô Chính diệu" },
     ],
     note: NOTE,
   },
@@ -42,7 +41,8 @@ export const CACH_TYPE_GLOSSARY: Record<CachTypeKey, CachTypeEntry> = {
     body: [
       "Phản vi kỳ cách là trường hợp sao vốn đứng ở thế kém (hãm địa, kèm sát tinh hay ám tinh) nhưng gặp một điều kiện riêng nên đảo chiều, cổ thư xếp lại vào hàng đẹp. Chữ \"phản vi\" nghĩa là ngược lại mà thành.",
       "Tân Biên nêu ba cơ chế. Một là ứng hợp theo tuổi: sao ở thế mờ ám nhưng hợp với thiên can của người sinh, như Cự Môn Hóa Kỵ ở Thìn với tuổi Tân. Hai là Tuần, Triệt đảo sáng: sao hãm địa gặp Tuần, Triệt án ngữ thì lại sáng ra. Ba là sát tinh gặp đúng thế: Tham Lang gặp Hỏa, Linh ở Tứ Mộ, hay Kình Dương ở Ngọ (mã đầu đới kiếm) khi tránh được sát tinh khác và có sao sáng hội hợp.",
-      "Cả ba đều có điều kiện kèm theo. Thiếu điều kiện, thế xấu của sao trở về như cũ.",
+      "Theo cùng nguyên tắc ấy, lá số này xếp thêm cung vô chính diệu vào phản vi kỳ cách: cung trống vốn là thế yếu, gặp Tuần hoặc Triệt án ngữ, hay đắc Tam Không (đủ Tuần, Triệt, Thiên Không), thì cái trống có chỗ tựa và thế đảo lại thành hay.",
+      "Cả các cơ chế trên đều có điều kiện kèm theo. Thiếu điều kiện, thế xấu trở về như cũ.",
     ],
     quotes: [
       {
@@ -52,6 +52,7 @@ export const CACH_TYPE_GLOSSARY: Record<CachTypeKey, CachTypeEntry> = {
       { text: "Nhật hãm địa gặp Tuần, Triệt án ngữ, lại thành sáng sủa tốt đẹp", source: "Tân Biên, luận Thái Dương tại Mệnh" },
       { text: "Hãm địa gặp Tuần, Triệt án ngữ thành sáng sủa, tốt đẹp.", source: "Tân Biên, luận Thái Âm" },
       { text: "Tham Lang ngộ Hỏa, Linh, Tứ Mộ cung hào phú gia tư, hầu bá chi qúy", source: "Tân Biên, luận Tham Lang" },
+      { text: "Mệnh vô Chính diệu, hoan ngộ Tam Không, hựu Song Lộc, phú qúy khả kỳ.", source: "Tân Biên, luận Mệnh vô Chính diệu" },
     ],
     note: NOTE,
   },
