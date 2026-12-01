@@ -23,7 +23,7 @@ describe("Tử Phủ Vũ Tướng: bốn sao Tử Vi, Thiên Phủ, Vũ Khúc, T
     expect(matchTuPhuVuTuong(new Set(["Tử Vi", "Thiên Phủ", "Vũ Khúc", "Liêm Trinh"]))).toBe(false);
     expect(matchTuPhuVuTuong(new Set(["Tử Vi", "Thiên Phủ", "Thiên Tướng", "Liêm Trinh"]))).toBe(false);
   });
-  it("trên lá số thật, mẫu bắt được luôn có Tử Vi tọa Mệnh và đủ Phủ Vũ Tướng trong tam phương tứ chính", () => {
+  it("trên lá số thật, mẫu bắt được khi đủ Tử Phủ Vũ Tướng trong vòng tam hợp, hoặc Tử Vi tọa Mệnh gặp đủ bộ trong tam phương tứ chính", () => {
     let hits = 0;
     for (let y = 1960; y < 2020; y++) {
       for (const t of [0, 3, 6, 9]) {
@@ -32,8 +32,8 @@ describe("Tử Phủ Vũ Tướng: bốn sao Tử Vi, Thiên Phủ, Vũ Khúc, T
         const m = detectSpecialPatterns(a, menh.earthlyBranch).find((x) => x.id === "tu-phu-vu-tuong");
         if (m) {
           hits++;
-          expect(m.evidence).toContain("Tử Vi tọa thủ cung Mệnh");
-          expect(menh.majorStars.map((st: { name: string }) => st.name)).toContain("Tử Vi");
+          const tuToa = menh.majorStars.some((st: { name: string }) => st.name === "Tử Vi");
+          expect(m.evidence.includes("trong vòng tam hợp") || (tuToa && m.evidence.includes("Tử Vi tọa thủ cung Mệnh"))).toBe(true);
         }
       }
     }

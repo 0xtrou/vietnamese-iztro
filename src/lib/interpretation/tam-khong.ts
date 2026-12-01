@@ -94,6 +94,8 @@ export function detectTamKhong(astrolabe: Astrolabe, palaceBranch: string): TamK
     const tamHop = (ps: TamKhongPlacement[]) => ps.some((p) => p.relation === "tam hợp");
     const thuStars = [...tuan, ...triet, ...thienKhong].filter((p) => p.relation === "tọa thủ").map((p) => p.star);
     let form: "a" | "b" | null = null;
+    // Đắc Tam Không vẫn tính Tuần, Triệt, Thiên Không đến từ xung chiếu (chủ dự án chốt 2026-12-01; ngoại lệ của lệ
+    // "đắc cách mà Tuần Triệt chỉ xung chiếu thì không tính").
     if (anNgu) form = "a";
     else if (thuStars.includes("Thiên Không") && tamHop(tuan) && tamHop(triet)) form = "b";
     main = { kind: form ? "dac" : "kien", form, anNgu, placements: [...tuan, ...triet, ...thienKhong] };

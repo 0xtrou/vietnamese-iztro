@@ -229,7 +229,7 @@ describe("special patterns cũ: evidence cụ thể theo lá số", () => {
     expect(found).toBe(true);
   }, 60_000);
 
-  it("Tử Phủ Vũ Tướng nêu Tử Vi tọa thủ và từng sao Phủ, Vũ, Tướng ở cung nào", () => {
+  it("Tử Phủ Vũ Tướng nêu từng sao Tử, Phủ, Vũ, Tướng ở cung nào", () => {
     let found = false;
     for (let y = 1930; y < 2010 && !found; y++) for (let m = 1; m <= 12 && !found; m++) for (let h = 0; h < 12 && !found; h += 2) {
       const a = chartOf(`${y}-${String(m).padStart(2, "0")}-10`, h);
@@ -238,9 +238,8 @@ describe("special patterns cũ: evidence cụ thể theo lá số", () => {
       if (!sp) continue;
       found = true;
       const ls = sp.evidenceLines!;
-      expect(ls[0]).toBe(`cung Mệnh (${menh.earthlyBranch})`);
+      expect(ls[0].startsWith(`cung Mệnh (${menh.earthlyBranch})`)).toBe(true);
       for (const star of ["Tử Vi", "Thiên Phủ", "Vũ Khúc", "Thiên Tướng"]) expect(ls.some((l) => l.includes(star) && /tọa thủ|chiếu từ/.test(l)), star).toBe(true);
-      expect(ls.some((l) => l.startsWith("Tử Vi") && l.endsWith("tọa thủ"))).toBe(true);
     }
     expect(found).toBe(true);
   }, 120_000);
@@ -275,7 +274,7 @@ describe("matcher D1 + phiên bản", () => {
   });
 
   it("KNOWLEDGE_VERSION và PROMPT_VERSION đã tăng", () => {
-    expect(KNOWLEDGE_VERSION).toBe("k33");
-    expect(PROMPT_VERSION).toBe("p7.23-loi-tu-vi");
+    expect(KNOWLEDGE_VERSION).toBe("k34");
+    expect(PROMPT_VERSION).toBe("p7.24-bo-sao-vong");
   });
 });

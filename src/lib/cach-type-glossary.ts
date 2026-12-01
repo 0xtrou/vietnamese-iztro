@@ -76,7 +76,7 @@ export const CACH_TYPE_GLOSSARY: Record<CachTypeKey, CachTypeEntry> = {
     body: [
       "Đắc cách hạn chế là một đắc cách đủ điều kiện thành lập, nhưng cung ấy có Tuần hoặc Triệt án ngữ. Cách không mất: nền đẹp vẫn còn nguyên, chỉ là ánh sáng bị che bớt nên phần tốt đến chậm hơn, kín hơn, hoặc phải đi đường vòng mới tới nơi.",
       "Lá số chỉ ghi một thẻ cho trường hợp này, không tách thành một thẻ đắc cách và một thẻ phá cách. Phần \"vì sao thành cách\" nêu đủ căn cứ thành đắc cách lẫn sao Tuần, Triệt án ngữ.",
-      "Ngoại lệ: ở Tật Ách, Tuần, Triệt án ngữ được xếp vào thế cứu giải (Tân Biên 11.1.10), nên đắc cách ở cung này vẫn là đắc cách, không bị hạn chế.",
+      "Riêng đắc cách lấy chính Tuần, Triệt làm điều kiện (như Tuần, Triệt án ngữ ở Tật Ách, thế cứu giải theo Tân Biên 11.1.10) thì không bị hạn chế.",
     ],
     quotes: [
       { text: "Miếu, vượng địa gặp Tuần, Triệt án ngữ bị che lấp ánh sáng, thành mờ ám, xấu xa.", source: "Tân Biên, luận Thái Âm" },

@@ -28,6 +28,7 @@ import { Markdown } from "@/components/Markdown";
 import { Skel, SkelRegion } from "@/components/skeleton/Skel";
 import { TrangSinhCompact } from "@/components/trang-sinh";
 import { useCachCuc, CACH_CUC_ANCHOR, ComboBadges, comboOf } from "@/components/cach-cuc";
+import { isChinhTinhSpecial } from "@/lib/cach-cuc-order";
 import { periodQuery } from "@/components/detail/DetailBar";
 import { HoaPill, fadedStarColor, starColor } from "./MapCell";
 import { relationsOf, type CellModel } from "./map-data";
@@ -93,7 +94,14 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
   const chartId = /^\/chart\/([^/]+)/.exec(usePathname() ?? "")?.[1] ?? null;
   const cachCuc = useCachCuc(astrolabe, period);
   const cachCucRow = cachCuc.status === "ready" ? cachCuc.byBranch.get(cell.branch) : undefined;
-  const cachCucNames = cachCucRow ? [...cachCucRow.cachCuc.filter((c) => c.tier === "kinh_dien").map((c) => c.label || c.name), ...cachCucRow.specialPatterns.map((s) => s.name)] : [];
+  // Cách của chính tinh trước (mẫu chính tinh, luật đã sắp chính tinh trước), rồi các mẫu còn lại.
+  const cachCucNames = cachCucRow
+    ? [
+        ...cachCucRow.specialPatterns.filter(isChinhTinhSpecial).map((s) => s.name),
+        ...cachCucRow.cachCuc.filter((c) => c.tier === "kinh_dien").map((c) => c.label || c.name),
+        ...cachCucRow.specialPatterns.filter((s) => !isChinhTinhSpecial(s)).map((s) => s.name),
+      ]
+    : [];
   const cachCucPhu = cachCucRow ? cachCucRow.cachCuc.filter((c) => c.tier !== "kinh_dien").length : 0;
   const cachCucAny = cachCucNames.length + cachCucPhu > 0;
   const cachCombo = comboOf(cachCucRow);

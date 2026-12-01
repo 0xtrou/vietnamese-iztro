@@ -58,10 +58,10 @@ describe("lá số 1996-09-21 Tý sớm nam: Điền Trạch Tý, Tật Ách Th�
     expect(names("Tý")).toContain("Tử Phủ Vũ Tướng Liêm");
     expect(names("Tý")).toContain("Đắc vòng Thái Tuế (Tuế Hổ Phù)");
   });
-  it("Tật Ách Thìn: Tứ Linh chầu (đắc cách)", () => {
+  it("Tật Ách Thìn: Tứ Linh chầu (đắc cách, gặp Triệt án ngữ nên là đắc cách hạn chế)", () => {
     const c = at("Thìn").cachCuc.find((x) => x.name === "Tu Linh Trieu");
     expect(c).toBeTruthy();
-    expect(c!.cachType).toBe("ky_cach");
+    expect(c!.cachType).toBe("dac_cach_bi_pha");
   });
 });
 
@@ -96,4 +96,40 @@ describe("bộ chính tinh xét theo tam hợp ở mọi cung (chốt 2026-12-01
     }
     expect(seen).toBeGreaterThan(0);
   }, 60_000);
+});
+
+describe("mọi cung đều có cách của chính tinh theo vòng tam hợp (8 bộ, chốt 2026-12-01)", async () => {
+  const { readdirSync } = await import("node:fs");
+  const { resolvePeriod } = await import("@/lib/iztro-service");
+  const { computeChartCachCuc } = await import("@/lib/cach-cuc-compute");
+  const { isChinhTinhRule, isChinhTinhSpecial } = await import("@/lib/cach-cuc-order");
+  const f = readdirSync(resolve(__dirname, "../public/data")).find((x) => x.startsWith("cach-cuc."))!;
+  const raw = JSON.parse(readFileSync(resolve(__dirname, "../public/data", f), "utf8"));
+  const rules = Array.isArray(raw) ? raw : raw.rules ?? raw.rows;
+  const rowsOf = (date: string, h: number, g: "male" | "female" = "male") => {
+    const a = computeAstrolabe({ name: "x", gender: g, calendar: "solar", date, timeIndex: h });
+    return computeChartCachCuc(a, resolvePeriod(a, "natal", new Date(2026, 5, 1)), rules);
+  };
+  const names = (r: ReturnType<typeof rowsOf>[number]) => [...r.specialPatterns.map((s) => s.name), ...r.cachCuc.map((c) => c.label)];
+
+  it("1996-09-21: Thân–Tý–Thìn Tử Phủ Vũ Tướng Liêm; Tỵ–Dậu–Sửu Âm Dương Lương; Hợi–Mão–Mùi Cơ Cự Đồng; Dần–Ngọ–Tuất Sát Phá Tham", () => {
+    const rows = rowsOf("1996-9-21", 0);
+    const at = (b: string) => names(rows.find((r) => r.branch === b)!);
+    for (const b of ["Thân", "Tý", "Thìn"]) expect(at(b), b).toContain("Tử Phủ Vũ Tướng Liêm");
+    for (const b of ["Tỵ", "Dậu", "Sửu"]) expect(at(b), b).toContain("Âm Dương Lương");
+    for (const b of ["Hợi", "Mão", "Mùi"]) expect(at(b), b).toContain("Cơ Cự Đồng");
+    for (const b of ["Dần", "Ngọ", "Tuất"]) expect(at(b).some((x) => /^Sát Phá Tham/.test(x)), b).toBe(true);
+    // cách chính tinh đứng đầu danh sách của cung
+    const ty = rows.find((r) => r.branch === "Tý")!;
+    expect(ty.specialPatterns[0]?.id).toBe("tu-phu-vu-tuong");
+  });
+
+  it("quét lá số: cung nào cũng có ít nhất một thẻ cách của chính tinh", () => {
+    for (const y of [1975, 1983, 1991, 1999, 2007]) for (let m = 1; m <= 12; m += 2) for (const h of [0, 5, 9]) {
+      for (const r of rowsOf(`${y}-${m}-12`, h, h % 2 ? "female" : "male")) {
+        const has = r.cachCuc.some(isChinhTinhRule) || r.specialPatterns.some(isChinhTinhSpecial);
+        expect(has, `${y}-${m} ${h} ${r.branch}`).toBe(true);
+      }
+    }
+  });
 });

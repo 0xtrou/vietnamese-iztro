@@ -6,8 +6,8 @@
  *
  * Mỗi cách chỉ hiện MỘT lần theo trạng thái cuối (chủ dự án chốt 2026-12-01): Cách → Đắc cách / Phản vi kỳ cách / Phá cách /
  * Đắc cách hạn chế (Tân Biên 3.1 Tử Vi, 3.7 Thiên Phủ kỵ Tuần, Triệt án ngữ; 3.5, 3.8 sao sáng gặp Tuần, Triệt bị che).
- * Không đổi: cách chính điều kiện đã đòi Tuần/Triệt, cách đòi vô chính diệu (Tuần/Triệt là sao cứu), và cung Tật Ách
- * (Tân Biên 11.1.10: Tuần, Triệt ở Tật Ách là sao cứu giải).
+ * Không đổi: cách chính điều kiện đã đòi Tuần/Triệt (như Tuần, Triệt án ngữ Tật Ách — cứu giải, Tân Biên 11.1.10)
+ * và cách đòi vô chính diệu (Tuần/Triệt là sao cứu).
  */
 import type { Astrolabe } from "./iztro-service";
 import { resolveTrietTuanPairs } from "./iztro-service";
@@ -16,6 +16,7 @@ import {
 } from "./cach-cuc-engine";
 import type { CachCucHit, CachCucMatch } from "./cach-cuc-types";
 import { dedupPalace } from "./cach-cuc-dedup";
+import { isChinhTinhRule, isChinhTinhSpecial, stableFirst } from "./cach-cuc-order";
 import type { SpecialPatternMatch } from "./interpretation/types";
 
 /** Luật khớp tại cung `branch` (đã sắp theo nhóm ưu tiên) kèm dữ kiện "vì sao thành cách". */
@@ -44,6 +45,9 @@ function ruleNeedsTuanTriet(r: CachCucMatch): boolean {
   return false;
 }
 
+/** Đắc cách đòi Tuần/Triệt trong vòng tam hợp mà chủ dự án chốt là đắc cách hạn chế (2026-12-01): Đào Không Sát gặp Tuần / Triệt. */
+const LIMITED_BY_TUAN_TRIET = new Set(["dao_khong_sat_triet", "dao_khong_sat_tuan"]);
+
 /** Mẫu detector đã nói về Tuần/Triệt / Tam Không: không phái sinh. */
 const SPECIAL_EXEMPT = /^(tam-khong|tuan-triet|nhat-nguyet-dac-tuan-triet)/;
 
@@ -66,7 +70,13 @@ export function applyDacCachBiPha(
   specials: SpecialPatternMatch[],
 ): { rules: CachCucHit[]; specials: SpecialPatternMatch[] } {
   const palace = astrolabe.palaces.find((p) => p.earthlyBranch === branch);
-  if (!palace || palace.name === "Tật Ách") return { rules, specials };
+  // Tật Ách không còn miễn (chủ dự án chốt 2026-12-01): đắc cách thường gặp Tuần/Triệt ở Tật Ách cũng thành đắc cách hạn chế;
+  // chỉ đắc cách lấy chính Tuần/Triệt làm điều kiện (Tuần, Triệt án ngữ Tật Ách — cứu giải, Tân Biên 11.1.10) là giữ nguyên.
+  if (!palace) return { rules, specials };
+  // Đắc cách mà Tuần/Triệt nằm trong vòng tam hợp (không phải án ngữ chính cung) vẫn là đắc cách hạn chế — luật khai riêng.
+  rules = rules.map((h): CachCucHit =>
+    LIMITED_BY_TUAN_TRIET.has(h.name) && h.cach_type === "ky_cach" ? { ...h, cach_type: "dac_cach_bi_pha", derived: true } : h,
+  );
   const { tuan, triet } = coverOfBranch(astrolabe, branch);
   if (!tuan && !triet) return { rules, specials };
   const coverName = tuan && triet ? "Tuần, Triệt" : triet ? "Triệt" : "Tuần";
@@ -111,5 +121,7 @@ export function postProcessPalace(
 ): PalaceCachResult {
   // Đổi loại trước (đắc cách hạn chế), rồi mới gộp cách gốc vào biến thể: mỗi cách chỉ còn một thẻ theo trạng thái cuối.
   const t = applyDacCachBiPha(astrolabe, branch, ruleHits, specials);
-  return dedupPalace(t.rules, t.specials);
+  const d = dedupPalace(t.rules, t.specials);
+  // Cách của chính tinh đứng trước (chủ dự án chốt 2026-12-01).
+  return { rules: stableFirst(d.rules, isChinhTinhRule), specials: stableFirst(d.specials, isChinhTinhSpecial) };
 }

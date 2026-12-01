@@ -58,12 +58,18 @@ const tbOf = (a: Chart, name: string) => detectTamKhong(a, palaceOf(a, name).ear
 
 describe("Mệnh vô chính diệu đắc Tam Không (Sơn Chu, lyso.vn)", () => {
   it("Tuần thủ Mệnh, Triệt và Thiên Không trong tam phương tứ chính: khớp đắc, không phải kiến Không", () => {
-    const a = chartOf([1953, 8, 3, 1]);
+    const a = chartOf([1958, 8, 3, 2]);
     expect(palaceOf(a, "Mệnh").majorStars).toHaveLength(0);
     const here = hereStars(a, "Mệnh");
     expect(here.has("Tuần") && !here.has("Triệt")).toBe(true);
     expect(hit(DAC, a, "Mệnh")).toBe(true);
     expect(hit(KIEN, a, "Mệnh")).toBe(false);
+    expect(mainOf(a, "Mệnh")).toMatchObject({ kind: "dac", form: "a" });
+  });
+
+  it("đắc Tam Không vẫn tính Triệt đến từ xung chiếu (chốt 2026-12-01)", () => {
+    const a = chartOf([1953, 8, 3, 1]);
+    expect(hit(DAC, a, "Mệnh")).toBe(true);
     expect(mainOf(a, "Mệnh")).toMatchObject({ kind: "dac", form: "a" });
   });
 
@@ -200,7 +206,7 @@ describe("Cung vô chính diệu đắc Tam Không / kiến Không (mọi cung k
     const major = chartOf([1950, 1, 3, 0]);
     expect(palaceOf(major, "Phúc Đức").majorStars.length).toBeGreaterThan(0);
     for (const r of [CUNG, CUNG_B, CUNG_KIEN]) expect(hit(r, major, "Phúc Đức")).toBe(false);
-    const dac = chartOf([1953, 8, 3, 1]);
+    const dac = chartOf([1958, 8, 3, 2]);
     for (const r of [CUNG, CUNG_B, CUNG_KIEN]) {
       expect(hit(r, dac, "Mệnh")).toBe(false);
       expect(RULE(r).branch_constraints?.palaces).not.toContain("Mệnh");
@@ -287,7 +293,7 @@ describe("đồng nhất giữa luật cách cục và detectTamKhong", () => {
 
 describe("payload LLM", () => {
   it("đắc Tam Không: lệ không lấy chính tinh xung chiếu làm tọa thủ là chính, kèm ghi chú Tân Biên, nạp âm, Hỏa/Kim, lời cổ thư", () => {
-    const a = chartOf([1953, 8, 3, 1]);
+    const a = chartOf([1958, 8, 3, 2]);
     const b = palaceOf(a, "Mệnh").earthlyBranch;
     const sp = detectSpecialPatterns(a, b).find((s) => s.id === "tam-khong-dac")!;
     expect(sp.name).toBe("Mệnh vô chính diệu đắc Tam Không (Tuần hoặc Triệt án ngữ)");
@@ -333,7 +339,7 @@ describe("payload LLM", () => {
   });
 
   it("khung lá số và system prompt có lệ không lấy chính tinh xung chiếu và ghi chú Tân Biên", () => {
-    const a = chartOf([1953, 8, 3, 1]);
+    const a = chartOf([1958, 8, 3, 2]);
     const center = buildChartCenterInfo(a)!;
     const period = { kind: "natal", label: "Bản Mệnh", palaceNamesByBranchIndex: a.palaces.map((p) => p.name) } as never;
     const text = buildChartFrameSynthesisUserPrompt(center, a, period, null);

@@ -102,6 +102,19 @@ describe("vô chính diệu + Tuần/Triệt, đắc Tam Không: phản vi kỳ 
   });
 });
 
+describe("Tật Ách: đắc cách thường gặp Triệt thành đắc cách hạn chế, đắc cách của Tuần Triệt giữ nguyên", () => {
+  // 1996-09-21 Tý sớm nam: Tật Ách Thìn có Triệt án ngữ
+  const p = at(compute(SAMPLE), "Thìn");
+  it("Liêm Phủ sáng, đắc vòng Thái Tuế, Tứ Linh chầu → đắc cách hạn chế", () => {
+    for (const n of ["Liêm Phủ sáng", "Đắc vòng Thái Tuế (Tuế Hổ Phù)", "Tứ Linh chầu (Long, Phượng, Hổ, Cái hội về)"]) {
+      expect(p.cachCuc.find((c) => c.label === n)?.cachType, n).toBe("dac_cach_bi_pha");
+    }
+  });
+  it("Tuần, Triệt án ngữ cung Tật Ách vẫn là đắc cách", () => {
+    expect(p.cachCuc.find((c) => c.label === "Tuần, Triệt án ngữ cung Tật Ách")?.cachType).toBe("ky_cach");
+  });
+});
+
 describe("cách gốc chỉ hiện một lần theo trạng thái cuối", () => {
   const res = compute(SAMPLE);
   it("Phu Thê Mùi: Đồng Cự đồng cung + Hóa Lộc → một thẻ phản vi kỳ cách", () => {
@@ -182,7 +195,7 @@ describe("đắc cách hạn chế (đắc cách gặp Tuần/Triệt án ngữ 
     expect(mui.cachCuc.some((x) => x.cachType === "ky_cach")).toBe(false);
   });
 
-  it("không đổi ở Tật Ách, ở cách đòi Tuần/Triệt hay vô chính diệu (Tam Không)", () => {
+  it("không đổi ở cách đòi Tuần/Triệt hay vô chính diệu (Tam Không)", () => {
     let seen = 0;
     let seed = 4242;
     const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
@@ -192,8 +205,7 @@ describe("đắc cách hạn chế (đắc cách gặp Tuần/Triệt án ngữ 
       for (const p of r) {
         const derived = [...p.cachCuc.filter((c) => c.cachType === "dac_cach_bi_pha").map((c) => c.label), ...p.specialPatterns.filter((s) => s.cachType === "dac_cach_bi_pha").map((s) => s.name)];
         seen += derived.length;
-        if (p.palaceName === "Tật Ách") expect(derived).toHaveLength(0);
-        for (const d of derived) expect(d).not.toMatch(/Tam Không|vô chính diệu|Tật Ách/);
+        for (const d of derived) expect(d).not.toMatch(/Tam Không|vô chính diệu|Tuần, Triệt án ngữ/);
       }
     }
     expect(seen).toBeGreaterThan(0);
