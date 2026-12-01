@@ -74,7 +74,7 @@ beforeAll(async () => {
 
 describe("seed + schema + index", () => {
   it("version k10, dump.thanCu, index.thanCu theo tên cung", () => {
-    expect(KNOWLEDGE_VERSION).toBe("k27");
+    expect(KNOWLEDGE_VERSION).toBe("k28");
     expect(dumpLen).toBe(6);
     expect([...index.thanCu.keys()].sort()).toEqual([...THAN_CU_PALACES].sort());
     expect(index.thanCu.get("Quan Lộc")!.essence).toBe("TESS-Quan Lộc");
@@ -97,7 +97,7 @@ describe("seed + schema + index", () => {
   });
 
   it("PROMPT_VERSION đã bump p6.7", () => {
-    expect(PROMPT_VERSION).toBe("p7.16-nam-am-lich");
+    expect(PROMPT_VERSION).toBe("p7.17-cach-dac-biet");
   });
 });
 
@@ -309,15 +309,15 @@ describe("chart-export + MCP", () => {
     expect(menh.phanViKyCach.length).toBeGreaterThan(0);
     const tat = s.byPalace.find((b) => b.branch === "Thìn")!;
     expect(tat.dacCach.length).toBeGreaterThan(0);
-    const sum = (k: "dacCach" | "phanViKyCach" | "phaCach" | "dacCachBiPha" | "cach") => s.byPalace.reduce((n, b) => n + b[k].length, 0);
-    expect(s.totals).toEqual({ dacCach: sum("dacCach"), phanViKyCach: sum("phanViKyCach"), phaCach: sum("phaCach"), dacCachBiPha: sum("dacCachBiPha"), cach: sum("cach") });
+    const sum = (k: "dacCach" | "phanViKyCach" | "phaCach" | "dacCachBiPha" | "dacBiet" | "cach") => s.byPalace.reduce((n, b) => n + b[k].length, 0);
+    expect(s.totals).toEqual({ dacCach: sum("dacCach"), phanViKyCach: sum("phanViKyCach"), phaCach: sum("phaCach"), dacCachBiPha: sum("dacCachBiPha"), dacBiet: sum("dacBiet"), cach: sum("cach") });
     // Mỗi cung: số tên trong summary = số mẫu đặc biệt + số cách cục.
     for (const p of r.json.palaces) {
       const cs = p.cachSummary;
-      expect(cs.dacCach.length + cs.phanViKyCach.length + cs.phaCach.length + cs.dacCachBiPha.length + cs.cach.length).toBe(p.specialPatterns.length + p.cachCuc.length);
+      expect(cs.dacCach.length + cs.phanViKyCach.length + cs.phaCach.length + cs.dacCachBiPha.length + cs.dacBiet.length + cs.cach.length).toBe(p.specialPatterns.length + p.cachCuc.length);
     }
     expect(r.markdown).toContain("## Cách cục toàn lá số");
-    expect(r.markdown).toMatch(/- Tổng \(đúng số trên các badge ×N của lá số\): Đắc cách \d+ · Phản vi kỳ cách \d+ · Phá cách \d+ · Đắc cách hạn chế \d+ · Cách \d+/);
+    expect(r.markdown).toMatch(/- Tổng \(đúng số trên các badge ×N của lá số\): Đắc cách \d+ · Phản vi kỳ cách \d+ · Phá cách \d+ · Đắc cách hạn chế \d+ · Cách đặc biệt \d+ · Cách \d+/);
     expect(r.markdown).toContain("[Phản vi kỳ cách · kinh điển]");
     expect(r.markdown).toContain("- Tổng hợp cách cục (tóm tắt");
     expect(r.markdown.indexOf("### Tóm tắt")).toBeLessThan(r.markdown.indexOf("### Danh sách theo cung"));
