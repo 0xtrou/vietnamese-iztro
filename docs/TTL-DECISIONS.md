@@ -265,3 +265,45 @@ Gốc: Tân Biên (tb.txt) mục 3.5, 3.8, 3.10, 3.14, 3.26, 3.32, 3.36, 4.1.3, 
 - **Không làm:** "Nhật Nguyệt hãm gặp Hóa Kỵ" và "Cự hãm gặp Lộc Tồn, Thái Tuế" (sách nói bất lợi hoặc chỉ nghiêng sang buôn bán, không đảo chiều); "Tham hãm gặp Hỏa Linh" (sách chỉ viết cho Tham miếu, vượng ở Tứ Mộ, đã có Hỏa Tham, Linh Tham); Sát Kình Ngọ tuổi Giáp Kỷ (4.2.13: Kình chỉ ở Ngọ với tuổi Bính, Mậu nên vế Giáp Kỷ bất khả); Kình Ngọ tuổi Bính Tuất (nhiều điều kiện mờ); Hóa Kỵ hãm Mệnh dương cung năm dương (3.26, "hãm" của Kỵ không có bảng); Thiên Riêu đắc địa "sen mọc trong bùn" (3.32, chỉ là mô tả đặc tính, nhiễu); Cự Cơ, Tham Linh tuổi hợp (đắc cách, thuộc nhóm khác).
 - **Rà nhãn cũ:** "Kình Dương nhập miếu" và "Hỏa Tham" đã là `phan_vi_ky_cach` (Kình đắc địa Tứ Mộ và Hỏa đồng cung Tham là sát tinh đổi chiều theo phú), giữ nguyên. Nâng `kinh_dien` cho Tả Hữu giáp Mệnh (4.2.18), Tả Hữu giáp Tử Vi (phú Phụ Bật giáp Đế), Khôi Việt giáp Mệnh (4.2.16), Xương Khúc giáp Mệnh (4.2.15), kèm `ly_do_loai`.
 - **Payload LLM:** khối cách cục thêm dòng "Tại cung này / Tại các cung của khía cạnh / Toàn lá số: Đắc cách ×N · Phản vi kỳ cách ×M" (chỉ đếm cách kinh điển như giao diện), hướng dẫn nêu combo khi một nhóm từ ×2. Khung lá số nhận thêm tham số cách cục kho (`route.ts` gọi `findMatchingCachCucForOverview` cho cả 12 cung).
+
+---
+
+## H. Mở rộng engine cách cục: cung Thân, can / chi năm sinh, âm dương, giới tính (2026-12-01, chủ dự án chốt)
+
+Gốc: Tân Biên, mục 4.2.1, 4.2.3, 4.2.4, 4.2.5, 4.2.7, 4.2.8, 4.2.10, 4.2.13, 4.2.14, 4.2.15, 4.2.17, 19.1.2 và mục Âm dương nam nữ. Bổ sung phần đã ghi "engine chưa biểu đạt được" ở mục G (đắc cách đợt 2). Test: `tests/engine-ext.test.ts` (luật mới) và `tests/cach-cuc-engine.test.ts` (điều kiện). `authored_by` của luật mới: `engine-ext-2026-12`.
+
+### Thiết kế điều kiện (`branch_constraints`)
+
+- **Cung Thân:** giá trị đặc biệt `"Thân"` trong `palace` hoặc `palaces`, nghĩa là cung an Thân (`palace.isBodyPalace`, dự phòng `astrolabe.earthlyBranchOfBodyPalace`, xem `than-cung.ts`). `palaces: ["Mệnh", "Thân"]` là "Mệnh hoặc Thân"; khi Thân cư Mệnh vẫn là một cung. Không thêm field riêng để nhất quán với `palace` / `palaces`. "Thân" ở đây là cung an Thân, không phải chi Thân (chi đi qua `branches`).
+- **Tuổi:** `year_stems` (thiên can năm sinh), `year_branches` (địa chi năm sinh), `year_yin_yang` (`"duong"` | `"am"`, theo can: Giáp Bính Mậu Canh Nhâm là dương). Các điều kiện AND với nhau. Trụ năm đọc từ `chineseDate` ("Canh Ngọ - …"), dự phòng `rawDates` chữ Hán; helper `yearPillarOf` / `yearStemOf` / `yearBranchOf` ở `viet-than-chu.ts` (`bien-cach.ts` dùng lại, không còn bản riêng).
+- **Giới tính:** `gender: "male" | "female"`; `astrolabe.gender` của iztro vi-VN là "Nam" / "Nữ", chuẩn hoá cả "male" / "female" (`normalizeGender`). Dương nam, âm nữ, âm nam, dương nữ của sách = `gender` + `year_yin_yang` (không thêm field riêng).
+- Thiếu dữ liệu (không đọc được trụ năm, không có giới tính, không có thông tin Thân) thì điều kiện đòi nó KHÔNG thoả.
+- `explainRuleMatch` thêm dòng: "cung X (chi), cũng là cung an Thân" / "Thân cư Mệnh", "tuổi Tân (thiên can năm sinh), thuộc nhóm tuổi cách đòi: …", "tuổi Dần (địa chi năm sinh) …", "Âm nữ: nữ mệnh, can Ất thuộc âm", "nam mệnh (cách đòi nam)", "can năm sinh Canh thuộc dương …". Matcher server và `cach-cuc-check.ts` truyền nguyên astrolabe nên không đổi. `content/_schema.json` không đổi (`branch_constraints` là JSON).
+
+### Luật mới (26)
+
+`kinh_dien` khi sách đặt tên cách / phú; điều kiện sách chỉ viết trong phần đại cương (không đặt tên) là `phu` (cùng quy ước mục G). Tần suất là phần trăm lá số có ít nhất một cung khớp, quét 4.080 lá số của `content:check`.
+
+- **Cung Thân:** Phủ Ấn củng Thân (19.1.2; Phủ và Tướng cùng trong tam hợp của cung an Thân, vì Tướng luôn cách Phủ bốn cung; 24,9%).
+- **Đắc cách theo tuổi / giới (kinh_dien, ky_cach):** Tử Vi nam Hợi tuổi Nhâm Giáp (0,1%) và Tử Vi nữ Dần tuổi Nhâm Giáp (0,1%), 4.2.1; Tử Vi cư Ngọ vô Hình Đà tuổi Giáp Đinh Kỷ (0,2%), 4.2.1 (luật chung đã có, đây là vế tuổi); Tử Phủ đồng cung vô Sát tuổi Giáp (0,1%), 4.2.1; Thiên Phủ cư Tuất vô Sát tuổi Giáp Kỷ (0,1%), 4.2.7; Phủ Vũ cư Tý tuổi Giáp Đinh, Tuần Triệt không án ngữ (0,1%), 4.2.7; Thiên Phủ Ngọ Tuất Tướng chầu tuổi Giáp (0,2%), 4.2.7; Thái Dương cư Ngọ tuổi Canh Tân Đinh Kỷ (0,2%), 4.2.5; Cự Cơ Mão Dậu tuổi Ất Tân Kỷ Bính (0,4%) và âm nữ tuổi Ất Tân (0,1%), 4.2.10; Sát Liêm Sửu Mùi âm nam tuổi Ất Kỷ (0,1%), 4.2.13; Xương Khúc Sửu Mùi hội Hồng Lộc, dương nữ tuổi Giáp (rất hiếm, có lá số chứng), 4.2.15; Lộc thủ Mệnh Tý Ngọ hội Tử Vũ, âm nam tuổi Đinh Kỷ (0,2%), 4.2.17; Thái Dương miếu vượng ứng hợp can dương, Thái Âm miếu vượng ứng hợp can âm (2% mỗi luật, tier phu), 4.2.5 và 4.2.8; Thất Sát miếu Dần Thân tuổi Giáp Canh Đinh Kỷ (0,5%, phu), 4.2.13; Phá Quân miếu địa tuổi Đinh Kỷ Quý (0,5%, phu), 4.2.14; Nữ Mệnh Thái Dương sáng (2,7%), 4.2.5.
+- **Mô tả theo giới (kinh_dien, cach):** Nam Thiên Phủ giao long vãng uyên (4,7%), 4.2.7. Phú chỉ tả khí chất nên xếp `cach`, không phải kỳ cách.
+- **Phản vi kỳ cách (kinh_dien, phan_vi_ky_cach):** Phủ Vũ cư Tý gặp Tuần Triệt tuổi Canh Nhâm (rất hiếm), 4.2.7; Vũ Khúc cư Hợi gặp Hỏa đồng cung tuổi Giáp Kỷ Nhâm (rất hiếm, có lá số chứng), 4.2.4; Đồng Nguyệt Kình cư Ngọ tuổi Bính Mậu (0,1%), 4.2.3.
+- **Phá cách phụ (phu, pha_cach):** Phá Quân miếu địa tuổi Bính Mậu khắc (0,3%) và tuổi Dần Thân khắc (0,4%, dùng `year_branches`; bản in lẫn Can và Chi trong một nhóm nên tách hai luật), 4.2.14; Thiên Đồng sáng Tỵ Hợi tuổi Đinh Canh khắc (0,3%), 4.2.3.
+- **Chứng minh không phải điều kiện bất khả (`RARE_WITNESS` trong `cach-cuc-check.ts`):** Phủ Vũ Tý gặp Tuần Triệt Canh Nhâm [1920-05-21, giờ 5, nam]; Xương Khúc Sửu Mùi dương nữ Giáp [1904-11-03, giờ 3, nữ]; Vũ Hợi Hỏa Giáp Kỷ Nhâm [1902-09-09, giờ 10, nam].
+
+### Luật cũ nay xét cả cung Thân (sửa đúng dòng, giữ name)
+
+Hổ hàm kiếm (Mệnh hoặc Thân tại Dần, 1,3%); Lộc Tồn cư Tý Ngọ (Mệnh, Thân hoặc Thiên Di; nhãn thành "Mệnh, Thân, Thiên Di", 6,1%); Văn Xương Vũ Khúc đồng cung (Mệnh hoặc Thân, 0,5%); Tử Phủ đồng cung gặp Tuần Triệt hoặc Không Kiếp (phá cách, sách viết "Mệnh hay Thân", 1,5%). Không đổi: Nhị Khúc vượng cung (sách chỉ viết "Cung Mệnh"), Tham Vũ đồng hành (cách cũ cho Mệnh; phú "Tiền bần hậu phú" có nói "Mệnh, Thân" nhưng không thuộc đợt này, không đụng).
+
+### Không thêm (có tra, ghi nhận)
+
+- **Đã có detector `TUOI_RULES`** (`bien-cach.ts`), không tạo luật trùng: Đồng hãm Tuất Ngọ tuổi Đinh; Nhật hãm Tý tuổi Bính Đinh; Cự hãm Thìn Tuất tuổi Quý Tân và Sửu Mùi tuổi Ất Bính Tân, Cự hãm Thìn Tuất khắc tuổi Đinh Canh; Sát hãm Mão Dậu tuổi Ất Tân; Phá hãm Mão Dậu và Dần Thân; Tân nhân tối ái Cự Môn. Chuyển các luật này sang kho chưa làm vì detector đã gọn; có thể làm sau nếu muốn mọi cách hiện trong một nơi.
+- **Bất khả:** Thiên Đồng Tuất Hóa Kỵ tuổi Đinh (4.2.3; năm Đinh Hóa Kỵ thuộc Cự Môn, không đồng cung Thiên Đồng ở Tuất); Sát Kình Ngọ tuổi Giáp Kỷ (4.2.13; Kình ở Ngọ chỉ với tuổi Bính, Mậu).
+- **Mô tả nhóm hoặc sự kiện, không lập luật:** "Thiên Tướng Nữ Mệnh triều" và "Tướng Hồng Nữ Mệnh" (4.2.11, nói chuyện lấy chồng); "Sát cư Ly Khảm nam nhân thê hiền" (4.2.13); "Nữ nhân Xương Khúc thông minh ... đa dâm" (4.2.15, nửa khen nửa chê, dễ thành nhãn); các câu Đàn bà / Đàn ông ở phần đại cương (tính cách mỗi sao theo giới, không đặt tên cách); "Sát, Phá, Tham tại Nữ Mệnh nhi ngộ Văn Xương ư Tân Đinh tuế" (4.2.13, nhãn nặng, ngoài phạm vi đắc cách / phản vi kỳ cách); "Cự, Đồng nhập Mộ hội Kình Kỵ, Bính Tân" (4.2.10, nói tai nạn, không đọc được theo khung phản chiếu); Nam, Bắc Đẩu tinh nhập Hạn hợp Dương nam Âm nữ / Âm nam Dương nữ (mục hạn, không phải cách ở Mệnh); Cơ miếu Mão Dậu gặp Song Hao tuổi Ất Tân Kỷ Bính (đại cương; chưa chốt Song Hao ứng với cặp sao nào trong kho); Cơ đắc địa Tý Ngọ gặp nhiều văn tinh tuổi Ất Bính Đinh (sách không nói ngưỡng "nhiều"); Phá hãm Tỵ Hợi tuổi Mậu (sách tự ghi không nhất quán, như mục G).
+- **Phủ Vũ Tý gặp Tuần Triệt (các tuổi khác Canh Nhâm, phá cách):** chưa lập vì cần điều kiện "tuổi không thuộc nhóm" (`not_year_stems`), thêm khi có nhiều luật cùng kiểu.
+- **Tham Đào nhàn cung ngộ Tuần Triệt** (phú nói riêng Nữ Mệnh): giữ luật hiện có không phân giới (đã ghi trong `modifiers.ghi_chu`); nay có thể thêm `gender: "female"` nếu muốn bó đúng sách.
+- **Hai cách đọc "củng Thân"** ở 19.1.2: lấy nghĩa đúng chữ sách "Phủ, Tướng hợp chiếu" (cả hai trong tam hợp của cung Thân, kể cả tọa thủ), không đòi độ sáng vì sách không nêu.
+
+### Phiên bản
+
+`KNOWLEDGE_VERSION` k25, `PROMPT_VERSION` p7.13-ung-hop (dữ kiện "vì sao thành cách" có thêm cung Thân, tuổi, âm dương, giới tính trong payload LLM, export, MCP, UI).

@@ -46,6 +46,10 @@ const RARE_WITNESS: Record<string, [number, number, number, number, "male" | "fe
   "Pha Quan Thin Tuat Khoa Tuan": [1956, 10, 21, 6, "male"],
   "Hoa Linh Suu Mui Tham Vu Viet": [1954, 11, 21, 4, "female"],
   "Loc Phung Luong Sat Tuan Triet": [1956, 11, 8, 6, "male"],
+  // Engine mở rộng (2026-12): tuổi + giới tính + Tuần/Triệt đồng cung nhiều sao
+  "Phu Vu Ty Tuan Triet Canh Nham": [1920, 5, 21, 5, "male"],
+  "Xuong Khuc Suu Mui Giap Duong Nu": [1904, 11, 3, 3, "female"],
+  "Vu Hoi Hoa Giap Ky Nham": [1902, 9, 9, 10, "male"],
 };
 
 const freq = new Map<string, { charts: number; palaces: Record<string, number> }>();
