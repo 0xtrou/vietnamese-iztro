@@ -26,6 +26,7 @@ import { TrangSinhBlock } from "./trang-sinh";
 import { CachCucBlock } from "./cach-cuc";
 import { ThanCuBlock, thanCuLabel } from "./than";
 import { bodyPalaceOf } from "@/lib/than-cung";
+import { BookAppendix, BookAppendixSection, BookReader, BookShell, useReadingTab } from "./book";
 
 interface PalaceProps {
   astrolabe: Astrolabe;
@@ -58,7 +59,8 @@ export function PalaceScreen({
     return buildPalaceKnowledgePack({ astrolabe, palace, period, index });
   }, [astrolabe, palace, period, index]);
 
-  useScrollToHash(knowledgeStatus === "ready" && !!pack);
+  const [tab, setTab] = useReadingTab(isOwner ? "doc" : "du-kien", ["cach-cuc", "trang-sinh", "than-cu"]);
+  useScrollToHash(knowledgeStatus === "ready" && !!pack && tab === "du-kien");
 
   const navChart = chartNavInfo(chartId, input);
   const q = periodQuery(period);
@@ -147,67 +149,86 @@ export function PalaceScreen({
               {palace.decadal?.range ? ` · Đại hạn ${palace.decadal.range[0]}–${palace.decadal.range[1]}` : ""}
             </p>
           </header>
-          {(knowledgeStatus === "loading" || knowledgeStatus === "idle") && <SkeletonCircuit />}
-          {knowledgeStatus === "error" && (
-            <div
-              style={{
-                padding: 16,
-                border: "1px solid var(--crimson)",
-                borderRadius: 8,
-                color: "var(--crimson)",
-                fontSize: 13,
-              }}
-            >
-              {KNOWLEDGE_USER_ERROR}
-            </div>
-          )}
-          {knowledgeStatus === "ready" && pack && (
-            <PalaceCircuitResponsive pack={pack} />
-          )}
-
-          {knowledgeStatus !== "error" && isBodyPalace && (
-            <ThanCuBlock astrolabe={astrolabe} branch={branch} />
-          )}
-
-          <CachCucBlock branch={branch} period={period} chartId={chartId} astrolabe={astrolabe} />
-
-          {knowledgeStatus !== "error" && (
-            <TrangSinhBlock astrolabe={astrolabe} branch={branch} period={period} chartId={chartId} />
-          )}
-
-          {!isOwner && knowledgeStatus === "ready" && (
-            <div
-              id="luan-giai-cung"
-              style={{
-                padding: "12px 16px",
-                border: "1px solid var(--rule-soft)",
-                borderRadius: 14,
-                background: "var(--paper-raised)",
-                fontSize: 13,
-                color: "var(--ink-soft)",
-                textAlign: "center",
-              }}
-            >
-              Luận giải cung chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ cấu trúc bên trên.
-              <SignInHint />
-            </div>
+          <BookShell tab={tab} onTab={setTab}>
+          {tab === "du-kien" && (
+            <>
+              {knowledgeStatus === "error" && (
+                <div
+                  style={{
+                    padding: 16,
+                    border: "1px solid var(--crimson)",
+                    borderRadius: 8,
+                    color: "var(--crimson)",
+                    fontSize: 13,
+                  }}
+                >
+                  {KNOWLEDGE_USER_ERROR}
+                </div>
+              )}
+              <BookAppendix eyebrow={`Phụ lục · ${period.label}`} title={`Dữ kiện cung ${palace.name}`}>
+                <BookAppendixSection id="bo-sao" title="Bộ sao và tam phương tứ chính">
+                  {(knowledgeStatus === "loading" || knowledgeStatus === "idle") && <SkeletonCircuit />}
+                  {knowledgeStatus === "ready" && pack && <PalaceCircuitResponsive pack={pack} />}
+                </BookAppendixSection>
+                {knowledgeStatus !== "error" && isBodyPalace ? (
+                  <BookAppendixSection id="cung-than" title="Cung Thân">
+                    <ThanCuBlock astrolabe={astrolabe} branch={branch} />
+                  </BookAppendixSection>
+                ) : null}
+                <BookAppendixSection id="cach-cuc-phu-luc" title="Cách cục">
+                  <CachCucBlock branch={branch} period={period} chartId={chartId} astrolabe={astrolabe} />
+                </BookAppendixSection>
+                {knowledgeStatus !== "error" ? (
+                  <BookAppendixSection id="trang-sinh-phu-luc" title="Vòng Tràng Sinh">
+                    <TrangSinhBlock astrolabe={astrolabe} branch={branch} period={period} chartId={chartId} />
+                  </BookAppendixSection>
+                ) : null}
+              </BookAppendix>
+            </>
           )}
 
-          {isOwner && !pack && (knowledgeStatus === "loading" || knowledgeStatus === "idle") && (
-            <SkelRegion label="Đang tải khối luận giải cung">
-              <Skel h={170} r={14} />
-            </SkelRegion>
+          {tab === "doc" && (
+            <>
+              {!isOwner && (
+                <div
+                  id="luan-giai-cung"
+                  style={{
+                    padding: "12px 16px",
+                    border: "1px solid var(--rule-soft)",
+                    borderRadius: 14,
+                    background: "var(--paper-raised)",
+                    fontSize: 13,
+                    color: "var(--ink-soft)",
+                    textAlign: "center",
+                  }}
+                >
+                  Luận giải cung chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ dữ kiện ở tab Dữ kiện.
+                  <SignInHint />
+                </div>
+              )}
+              {knowledgeStatus === "error" && isOwner && (
+                <div style={{ padding: 16, border: "1px solid var(--crimson)", borderRadius: 8, color: "var(--crimson)", fontSize: 13 }}>
+                  {KNOWLEDGE_USER_ERROR}
+                </div>
+              )}
+              {isOwner && !pack && (knowledgeStatus === "loading" || knowledgeStatus === "idle") && (
+                <SkelRegion label="Đang tải khối luận giải cung">
+                  <Skel h={170} r={14} />
+                </SkelRegion>
+              )}
+              {isOwner && index && pack && (
+                <SynthesisPanel
+                  pack={pack}
+                  frame={frame}
+                  layer={layer}
+                  chartId={chartId}
+                  period={period}
+                  index={index}
+                />
+              )}
+            </>
           )}
-          {isOwner && index && pack && (
-            <SynthesisPanel
-              pack={pack}
-              frame={frame}
-              layer={layer}
-              chartId={chartId}
-              period={period}
-              index={index}
-            />
-          )}
+          </BookShell>
         </div>
       </main>
     </div>
@@ -357,6 +378,30 @@ function SynthesisPanel({
 
   const started = text.length > 0 || done || error !== null;
 
+  if (started && !error) {
+    return (
+      <div id="luan-giai-cung">
+        <BookReader
+          eyebrow={`Luận giải cung · ${frameRow?.vi_label ?? frame} · ${layerRow?.vi_label ?? layer}${fromCache && done ? " · đã lưu" : ""}`}
+          title={`Cung ${pack.palaceName}`}
+          text={text}
+          done={done}
+          actions={
+            done ? (
+              <button onClick={() => fetchAndStream(true)} className="btn btn-ghost" style={{ padding: "5px 12px", fontSize: 12 }}>
+                Luận lại
+              </button>
+            ) : (
+              <button type="button" disabled className="btn btn-ghost" style={{ padding: "5px 12px", fontSize: 12 }}>
+                <span className="spinner" /> Đang luận…
+              </button>
+            )
+          }
+        />
+      </div>
+    );
+  }
+
   return (
     <div
       id="luan-giai-cung"
@@ -469,23 +514,7 @@ function SynthesisPanel({
         >
           {error}
         </div>
-      ) : (
-        <article
-          className="prose-llm"
-          style={{
-            paddingTop: 4,
-            borderTop: "1px solid var(--rule-soft)",
-          }}
-        >
-          <Markdown text={text} />
-          {!done && text && <span className="streaming-cursor" />}
-          {!done && !text && (
-            <div style={{ color: "var(--ink-faint)", fontSize: 13 }}>
-              Đang luận giải cung…
-            </div>
-          )}
-        </article>
-      )}
+      ) : null}
     </div>
   );
 }

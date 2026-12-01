@@ -9,10 +9,12 @@
  * Mobile: tap toggle popover. Desktop: hover.
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   type Annotation,
   annotationShortLabel,
+  annotationSpeech,
   annotationTitle,
   BRIGHTNESS_FULL,
   MUTAGEN_COLORS,
@@ -25,7 +27,28 @@ const BLOCK_COLORS: Record<string, string> = {
 
 export function AnnotationChip({ ann }: { ann: Annotation }) {
   const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState<{ x: number; y: number; below: boolean } | null>(null);
   const ref = useRef<HTMLSpanElement>(null);
+
+  // Tooltip render qua portal (position: fixed) để không bị cắt bởi khung sách lật trang (overflow: hidden).
+  useLayoutEffect(() => {
+    if (!open || !ref.current) { setPos(null); return; }
+    const r = ref.current.getBoundingClientRect();
+    const below = r.top < 140;
+    const x = Math.min(Math.max(r.left + r.width / 2, 170), window.innerWidth - 170);
+    setPos({ x, y: below ? r.bottom + 6 : r.top - 6, below });
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = () => setOpen(false);
+    window.addEventListener("scroll", close, true);
+    window.addEventListener("resize", close);
+    return () => {
+      window.removeEventListener("scroll", close, true);
+      window.removeEventListener("resize", close);
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -49,6 +72,7 @@ export function AnnotationChip({ ann }: { ann: Annotation }) {
     <span
       ref={ref}
       className="ann-chip"
+      data-say={annotationSpeech(ann)}
       tabIndex={0}
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
@@ -78,37 +102,41 @@ export function AnnotationChip({ ann }: { ann: Annotation }) {
     >
       <span style={{ fontWeight: 500 }}>{annotationShortLabel(ann)}</span>
 
-      {open && (
-        <span
-          role="tooltip"
-          style={{
-            position: "absolute",
-            bottom: "calc(100% + 6px)",
-            left: "50%",
-            transform: "translateX(-50%)",
-            background: "var(--paper)",
-            color: "var(--ink)",
-            border: "1px solid var(--line)",
-            padding: "8px 10px",
-            borderRadius: 6,
-            boxShadow: "0 4px 16px rgba(0,0,0,0.12)",
-            zIndex: 100,
-            fontSize: "12px",
-            fontWeight: 400,
-            lineHeight: 1.5,
-            minWidth: 200,
-            maxWidth: 320,
-            whiteSpace: "normal",
-            textAlign: "left",
-            fontStyle: "normal",
-          }}
-        >
-          <div style={{ fontWeight: 600, marginBottom: 4, fontFamily: "var(--serif)" }}>
-            {annotationTitle(ann)}
-          </div>
-          <Detail ann={ann} />
-        </span>
-      )}
+      {open && pos && typeof document !== "undefined" &&
+        createPortal(
+          <span
+            role="tooltip"
+            style={{
+              position: "fixed",
+              top: pos.y,
+              left: pos.x,
+              transform: pos.below ? "translateX(-50%)" : "translate(-50%, -100%)",
+              background: "var(--paper)",
+              color: "var(--ink)",
+              border: "1px solid var(--line)",
+              padding: "8px 10px",
+              borderRadius: 6,
+              boxShadow: "0 4px 16px rgba(0,0,0,0.12)",
+              zIndex: 1000,
+              fontSize: "12px",
+              fontWeight: 400,
+              lineHeight: 1.5,
+              minWidth: 200,
+              maxWidth: 320,
+              whiteSpace: "normal",
+              textAlign: "left",
+              fontStyle: "normal",
+              fontFamily: "var(--sans)",
+              pointerEvents: "none",
+            }}
+          >
+            <span style={{ display: "block", fontWeight: 600, marginBottom: 4, fontFamily: "var(--serif)" }}>
+              {annotationTitle(ann)}
+            </span>
+            <Detail ann={ann} />
+          </span>,
+          document.body,
+        )}
     </span>
   );
 }
