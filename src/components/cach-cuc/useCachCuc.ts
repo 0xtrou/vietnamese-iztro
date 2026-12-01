@@ -12,6 +12,7 @@ export const CACH_TYPE_LABEL: Record<CachCucItem["cachType"], string> = {
   phan_vi_ky_cach: "Phản vi kỳ cách",
   pha_cach: "Phá cách",
   dac_cach_bi_pha: "Đắc cách hạn chế",
+  dac_biet: "Cách đặc biệt",
   cach: "Cách",
 };
 

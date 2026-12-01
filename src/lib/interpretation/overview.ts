@@ -133,7 +133,7 @@ export interface PalaceSnapshot {
 export interface DomainContext {
   domain: OverviewDomain;
   palaces: PalaceSnapshot[];
-  specialPatterns: { name: string; evidence: string; lyDoLoai?: string; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "cach" }[];
+  specialPatterns: { name: string; evidence: string; lyDoLoai?: string; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "dac_biet" | "cach" }[];
   phiHoaInScope: { key: string; starName: string; palaceName: string | null }[];
 }
 
@@ -145,7 +145,7 @@ export interface ChartHighlights {
   laVongBranches: string[];
   trietBranches: string[];
   tuanBranches: string[];
-  topPatterns: { name: string; evidence: string; lyDoLoai?: string; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "cach" }[];
+  topPatterns: { name: string; evidence: string; lyDoLoai?: string; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "dac_biet" | "cach" }[];
 }
 
 function findPalaceByName(astrolabe: Astrolabe, period: PeriodInfo, palaceName: string) {
@@ -217,7 +217,7 @@ export function gatherDomainContext(
 
   // Collect special patterns from each palace
   const seenPatternIds = new Set<string>();
-  const specialPatterns: { name: string; evidence: string; lyDoLoai?: string; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "cach" }[] = [];
+  const specialPatterns: { name: string; evidence: string; lyDoLoai?: string; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "dac_biet" | "cach" }[] = [];
   palaces.forEach((p) => {
     detectSpecialPatterns(astrolabe, p.branch).forEach((pat) => {
       // Cách "biến" (Tuần/Triệt theo độ sáng…) cùng id nhưng khác cung: khoá theo id + dữ kiện
@@ -290,7 +290,7 @@ export function gatherChartHighlights(
 
   // Top patterns: scan all palaces
   const seen = new Set<string>();
-  const topPatterns: { name: string; evidence: string; lyDoLoai?: string; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "cach" }[] = [];
+  const topPatterns: { name: string; evidence: string; lyDoLoai?: string; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "dac_biet" | "cach" }[] = [];
   astrolabe.palaces.forEach((p) => {
     detectSpecialPatterns(astrolabe, p.earthlyBranch).forEach((pat) => {
       const key = `${pat.id}|${pat.evidence}`;

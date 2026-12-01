@@ -266,11 +266,11 @@ describe("payload LLM: dòng tổng combo ở khối cách cục", () => {
   const fake = (tier: "kinh_dien" | "phu", cach_type: CachCucMatch["cach_type"], name: string): CachCucMatch =>
     ({ name, vi_label: name, category: "brightness_mod", required_stars: ["Thái Dương"], position_type: "toa_thu", tier, cach_type, description: "d", light_side: null, shadow_side: null, outcome_summary: null, ly_do_loai: "l" } as unknown as CachCucMatch);
 
-  it("Toàn lá số: đếm 5 loại, mọi tier (khớp badge), nêu hướng dẫn combo khi Đắc / Phản vi từ ×2", () => {
+  it("Toàn lá số: đếm 6 loại, mọi tier (khớp badge), nêu hướng dẫn combo khi Đắc / Phản vi từ ×2", () => {
     const ast = astroOf([1953, 8, 3, 1, "male"]);
     const center = buildChartCenterInfo(ast as never)!;
     const period = { kind: "natal", label: "Bản Mệnh", palaceNamesByBranchIndex: ast.palaces.map((p) => p.name) } as never;
-    const RE = /Toàn lá số: Đắc cách ×(\d+) · Phản vi kỳ cách ×(\d+) · Phá cách ×(\d+) · Đắc cách hạn chế ×(\d+) · Cách ×(\d+)/;
+    const RE = /Toàn lá số: Đắc cách ×(\d+) · Phản vi kỳ cách ×(\d+) · Phá cách ×(\d+) · Đắc cách hạn chế ×(\d+) · Cách đặc biệt ×(\d+) · Cách ×(\d+)/;
     const base = buildChartFrameSynthesisUserPrompt(center, ast as never, period, null, []);
     const m0 = RE.exec(base)!;
     expect(m0).toBeTruthy();

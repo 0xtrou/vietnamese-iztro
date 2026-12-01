@@ -74,7 +74,7 @@ export interface SpecialPatternMatch {
   /** kinh_dien (mặc định): hiện trên ô cung bản đồ; phu: chỉ hiện ở trang cung. */
   tier?: "kinh_dien" | "phu";
   /** ky_cach | phan_vi_ky_cach | pha_cach | cach (mặc định cach). */
-  cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "cach";
+  cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "dac_biet" | "cach";
   /** Tên các cách trùng đã gộp vào mẫu này (cach-cuc-dedup.ts). */
   merged?: string[];
   /** Chính tinh tọa thủ mà mẫu nói tới (dùng để gộp cách gốc cùng bộ sao — cach-cuc-dedup.ts). */

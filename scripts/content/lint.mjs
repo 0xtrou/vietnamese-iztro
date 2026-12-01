@@ -93,7 +93,7 @@ rows.forEach((r, i) => {
   }
   if (table === "cach_cuc") {
     if (!["kinh_dien", "phu"].includes(r.tier)) { errors++; out.push(`ERROR ${id}: tier "${r.tier}" phải là kinh_dien | phu`); }
-    if (!["ky_cach", "phan_vi_ky_cach", "pha_cach", "cach"].includes(r.cach_type)) { errors++; out.push(`ERROR ${id}: cach_type "${r.cach_type}" phải là ky_cach | phan_vi_ky_cach | pha_cach | cach`); }
+    if (!["ky_cach", "phan_vi_ky_cach", "pha_cach", "dac_biet", "cach"].includes(r.cach_type)) { errors++; out.push(`ERROR ${id}: cach_type "${r.cach_type}" phải là ky_cach | phan_vi_ky_cach | pha_cach | dac_biet | cach`); }
     if (r.tier === "kinh_dien" && !(typeof r.ly_do_loai === "string" && r.ly_do_loai.trim().length >= 20)) { errors++; out.push(`ERROR ${id}: cách kinh điển thiếu ly_do_loai (1 câu vì sao là kỳ cách / phản vi kỳ cách / phá cách / cách)`); }
     if (/\((?:[^()]*)(phản vi kỳ cách|phản cách|phá cách)/.test(r.vi_label ?? "") || /— phản cách$/.test(r.vi_label ?? "")) { warns++; out.push(`WARN  ${id}: vi_label còn hậu tố loại (đã có chip cach_type)`); }
   }

@@ -321,3 +321,12 @@ Hổ hàm kiếm (Mệnh hoặc Thân tại Dần, 1,3%); Lộc Tồn cư Tý Ng
 - Luật riêng giữ lời Tân Biên từng cung (Mệnh, Mệnh Tứ Mộ, Điền Trạch, Quan Lộc / Tài Bạch, Tật Ách) đổi sang phản vi kỳ cách; các cung còn lại dùng luật chung `Cung VCD Tuan Triet An Ngu`.
 - Đắc Tam Không (đủ Tuần, Triệt, Thiên Không) vẫn là đắc cách riêng, hiện cùng thẻ phản vi kỳ cách khi cung đủ cả hai điều kiện.
 - Năm can chi và năm vận hạn mặc định theo mùng 1 Tết (Tử Vi phái Việt an sao theo năm âm lịch); Lập Xuân chỉ là tuỳ chọn.
+
+## K. Tuần Triệt đồng cung là Cách đặc biệt (2026-12-01, chủ dự án chốt)
+
+- Loại mới **Cách đặc biệt** (`dac_biet`), theo **trường phái ẩn danh**, không phải phân loại cổ thư. Tên chip cố ý tránh "Đặc cách" vì chỉ khác "Đắc cách" một dấu.
+- Đối chiếu nguồn trước khi chốt: cổ thư Việt không xếp Tuần Triệt đồng cung vào đắc cách hay phản vi kỳ cách. Sơn Chu ("Tuần - Triệt và những dấu hỏi") ghi hai quan điểm: số đông cho rằng đồng cung cộng hưởng, số ít cho rằng hai sao tháo gỡ nhau. Nguồn Trung Quốc (截空, 旬空) không có cách riêng; chỉ ghi nhiều sao Không cùng cung thì sức tăng, ở lá số gốc ít tác động lên chính tinh.
+- Nội dung: Tuần thu vào, Triệt mở ra → con đường độc đạo; tìm ra lối riêng thì cung về bản thể gốc (đọc như chưa có Tuần Triệt án ngữ). Nhịp theo cả đời, mốc khoảng 30 tuổi: mặt Triệt trội nửa đầu đời rồi kém dần, mặt Tuần nhẹ lúc đầu rồi đậm dần. Đọc như bài học cả đời ở chủ đề cung ấy. Cần nghiệm lý thêm.
+- Luật `Tuan Triet Dong Cung` bỏ `phai_authority: thai_thu_lang` (không có nguồn Tân Biên), bỏ câu "gột sạch hơn" (không có nguồn).
+- Cung vô chính diệu có cả Tuần lẫn Triệt hiện hai thẻ: Phản vi kỳ cách (mục J) và Cách đặc biệt.
+- Badge ×N, payload LLM, export, MCP đếm 6 loại. `KNOWLEDGE_VERSION` k28, `PROMPT_VERSION` p7.17-cach-dac-biet. Test: `tests/tuan-triet-dong-cung.test.ts`.

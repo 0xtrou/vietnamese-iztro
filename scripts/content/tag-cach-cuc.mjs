@@ -81,7 +81,7 @@ const OVERRIDE = {
   // thế Tuần/Triệt đơn thuần: mô tả
   "Tuan An Ngu Menh": [null, "cach"],
   "Triet An Ngu Menh": [null, "cach"],
-  "Tuan Triet Dong Cung": [null, "cach"],
+  "Tuan Triet Dong Cung": [null, "dac_biet"], // Cách đặc biệt (trường phái ẩn danh, 2026-12-01)
   "Tuan Triet Giap Menh": [null, "cach"],
   "La Vong Tai Thin Tuat": [null, "cach"],
   // Sát Phá Tham là bộ sao, không phải cách cổ thư (TTL-DECISIONS A.1)

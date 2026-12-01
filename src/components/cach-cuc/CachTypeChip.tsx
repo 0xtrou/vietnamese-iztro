@@ -16,6 +16,7 @@ const TONE: Record<CachTypeKey, { color: string; border: string; bg: string }> =
   phan_vi_ky_cach: { color: "var(--teal)", border: "var(--teal)", bg: "var(--paper-raised)" },
   pha_cach: { color: "var(--ink-soft)", border: "var(--ink-soft)", bg: "var(--paper-raised)" },
   dac_cach_bi_pha: { color: "var(--gold)", border: "var(--gold)", bg: "var(--paper-raised)" },
+  dac_biet: { color: "var(--indigo)", border: "var(--indigo)", bg: "var(--paper-raised)" },
   cach: { color: "var(--ink-soft)", border: "var(--rule)", bg: "var(--paper-deep)" },
 };
 

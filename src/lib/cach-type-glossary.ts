@@ -1,9 +1,10 @@
 /**
- * Giải thích khái niệm cho chip loại cách cục (Đắc cách / Phản vi kỳ cách / Phá cách / Cách).
+ * Giải thích khái niệm cho chip loại cách cục (Đắc cách / Phản vi kỳ cách / Phá cách / Đắc cách hạn chế / Cách đặc biệt / Cách).
  * Trích dẫn lấy nguyên văn từ Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), giữ cả chính tả gốc của bản in.
+ * Riêng "Cách đặc biệt" (dac_biet) là phân loại theo trường phái ẩn danh, không phải cổ thư (chốt 2026-12-01).
  * Khung: phản chiếu, không phải bói — đây là cách cổ thư phân loại, đọc như khuynh hướng.
  */
-export type CachTypeKey = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "cach";
+export type CachTypeKey = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "dac_biet" | "cach";
 
 export interface CachTypeQuote {
   text: string;
@@ -80,6 +81,22 @@ export const CACH_TYPE_GLOSSARY: Record<CachTypeKey, CachTypeEntry> = {
       { text: "Miếu, vượng địa gặp Tuần, Triệt án ngữ bị che lấp ánh sáng, thành mờ ám, xấu xa.", source: "Tân Biên, luận Thái Âm" },
     ],
     note: NOTE,
+  },
+  dac_biet: {
+    title: "Cách đặc biệt",
+    short: "Thế riêng theo trường phái ẩn danh, không nghiêng đắc hay phá; đọc như một bài học dài theo đời người.",
+    body: [
+      "Cách đặc biệt là loại theo một trường phái ẩn danh, không phải phân loại của cổ thư. Nó dành cho những thế mà sách cổ không xếp thành đắc cách hay phá cách, và cách vận hành của nó cần đọc theo nhịp đời chứ không theo tốt xấu.",
+      "Ví dụ hiện có là Tuần Triệt đồng cung. Tuần thu vào, Triệt mở ra; hai sao cùng một cung tạo thành một lối đi hẹp, giống con đường độc đạo. Khi người ấy tìm ra lối đó, cung trở về bản thể gốc, tức đọc như chưa có Tuần Triệt án ngữ. Nhịp vận hành: mặt Triệt trội ở nửa đầu đời (mạnh rồi kém dần, mốc khoảng 30 tuổi), mặt Tuần yếu lúc đầu rồi đậm dần về sau.",
+      "Đây là quan điểm cần nghiệm lý thêm trên nhiều lá số. Cổ thư Việt còn tranh luận: số đông cho rằng Tuần Triệt đồng cung cộng hưởng chứ không giải nhau, số ít cho rằng hai sao tháo gỡ nhau.",
+    ],
+    quotes: [
+      {
+        text: "Tuần, Triệt đồng cung không tháo gỡ nhau mà cộng hưởng cả mặt tốt, mặt xấu (quan điểm số đông; có quan điểm khác cho rằng Tuần, Triệt tháo gỡ nhau khi đồng cung).",
+        source: "Sơn Chu, Tuần - Triệt và những dấu hỏi (tóm ý)",
+      },
+    ],
+    note: "Đây là cách đọc theo trường phái ẩn danh, đọc như khuynh hướng, không phải lời đoán.",
   },
   cach: {
     title: "Cách",

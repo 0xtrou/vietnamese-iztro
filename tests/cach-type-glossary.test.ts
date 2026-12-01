@@ -7,8 +7,8 @@ const TB = "/tmp/claude-0/-home-user-iztro/ebb2de44-225f-54c5-9dff-2be41698d130/
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
 
 describe("cach-type-glossary", () => {
-  it("đủ 5 mục, khớp nhãn chip", () => {
-    expect(CACH_TYPE_KEYS.sort()).toEqual(["cach", "dac_cach_bi_pha", "ky_cach", "pha_cach", "phan_vi_ky_cach"]);
+  it("đủ 6 mục, khớp nhãn chip", () => {
+    expect(CACH_TYPE_KEYS.sort()).toEqual(["cach", "dac_biet", "dac_cach_bi_pha", "ky_cach", "pha_cach", "phan_vi_ky_cach"]);
     for (const k of CACH_TYPE_KEYS) {
       const e = CACH_TYPE_GLOSSARY[k];
       expect(e.title).toBe(CACH_TYPE_LABEL[k]);
@@ -27,10 +27,10 @@ describe("cach-type-glossary", () => {
     }
   });
 
-  it.skipIf(!existsSync(TB))("trích dẫn có nguyên văn trong tb.txt", () => {
+  it.skipIf(!existsSync(TB))("trích dẫn Tân Biên có nguyên văn trong tb.txt", () => {
     const tb = norm(readFileSync(TB, "utf8"));
     for (const e of Object.values(CACH_TYPE_GLOSSARY)) {
-      for (const q of e.quotes) expect(tb, q.text).toContain(norm(q.text));
+      for (const q of e.quotes.filter((x) => x.source.startsWith("Tân Biên"))) expect(tb, q.text).toContain(norm(q.text));
     }
   });
 });
