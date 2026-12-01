@@ -919,3 +919,9 @@ html, body {
 .book-appendix-section { scroll-margin-top: 16px; }
 .book-data-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 900px) { .book-data-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Sách dùng một font chữ sách (Newsreader, --serif) cho mọi chữ trong trang sách và mục lục, kể cả component cũ
+ * đặt font cứng (chip căn cứ, khối dữ kiện). Nút điều khiển (Aa, Nghe, Luận lại) vẫn là font giao diện. */
+.book-sheet, .book-sheet *:not(svg):not(code):not(pre),
+.book-toc, .book-toc *,
+.book-footer { font-family: var(--serif) !important; }
