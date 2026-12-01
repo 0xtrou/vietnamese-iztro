@@ -10,7 +10,7 @@
  *   phu        phối hợp mô tả: vòng Tràng Sinh + sao, vòng Thái Tuế, độ sáng + sao, đào hoa phối... (chỉ hiện ở trang cung)
  * cach_type:
  *   ky_cach          cách đẹp
- *   phan_vi_ky_cach  sao hãm / sát tinh gặp điều kiện hóa đẹp (hãm gặp Hóa cát, Tuần, Triệt; Hỏa Tham, Mã đầu đới tiễn...)
+ *   phan_vi_ky_cach  sao hãm / sát tinh gặp điều kiện hóa đẹp (hãm gặp Hóa cát, Tuần, Triệt; Hỏa Tham, Mã đầu đới kiếm...)
  *   pha_cach         cách đẹp bị phá (gặp Tuần, Triệt, sát tinh, Kỵ)
  *   cach             trung tính / mô tả
  *
