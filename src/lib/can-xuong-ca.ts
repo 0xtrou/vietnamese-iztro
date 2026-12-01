@@ -39,7 +39,7 @@ export const CAN_XUONG_CA: Record<number, CanXuongCa> = {
   52: { weight: "5 lượng 2 chỉ", band: "Tự lập thành gia", ca: "Nhất thế vinh hoa sự sự năng, tông tộc hân nhiên, gia nghiệp phong hanh." },
   53: { weight: "5 lượng 3 chỉ", band: "Phúc lộc hưng gia", ca: "Khí lượng chân, hưng gia phát đạt, nhân gian phú ông." },
   54: { weight: "5 lượng 4 chỉ", band: "Phúc lộc hưng gia", ca: "Hậu thả thanh, thi thư mãn phúc, phong y túc thực tự nhiên ổn." },
-  55: { weight: "5 lượng 5 chỉ", band: "Phúc lộc hưng gia", ca: "Tẩu mã dương tiên tranh lợi danh, thiếu niên tác sự phí trù luân, nhất triêu phúc lộc nguyên nguyên chí, phú quý vinh hoa hiển lục thân." },
+  55: { weight: "5 lượng 5 chỉ", band: "Phúc lộc hưng gia", ca: "Tẩu mã dương tiên tranh lợi danh, thiếu niên tác sự phí trù luận, nhất triêu phúc lộc nguyên nguyên chí, phú quý vinh hoa hiển lục thân." },
   56: { weight: "5 lượng 6 chỉ", band: "Phúc lộc hưng gia", ca: "Lễ nghĩa thông, phúc lộc vô cùng, toan điềm khổ lạt đều nếm, tài nguyên ổn phong." },
   57: { weight: "5 lượng 7 chỉ", band: "Phúc lộc hưng gia", ca: "Phúc lộc phong doanh, vạn sự toàn, danh dương uy chấn, tiêu dao như tiên." },
   58: { weight: "5 lượng 8 chỉ", band: "Phúc lộc hưng gia", ca: "Phúc lộc tự lai, nhạn tháp đề danh, tử bào kim đới." },
