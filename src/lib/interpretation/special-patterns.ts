@@ -2,7 +2,7 @@ import type { Astrolabe } from "../iztro-service";
 import { resolveTrietTuanPairs } from "../iztro-service";
 import type { Layer, NarrativeBlock, SpecialPatternMatch } from "./types";
 import { buildChartStars, starsAt } from "./chart-stars";
-import { describeTamKhong, detectTamKhong, tamKhongLabel } from "./tam-khong";
+import { describeTamKhong, detectTamKhong, tamKhongMainLabel, tamKhongTanBienLabel } from "./tam-khong";
 
 interface PatternBundle {
   id: string;
@@ -37,35 +37,73 @@ const PATTERNS: Record<string, PatternBundle> = {
     scope: "palace",
     layers: {
       truyenthong: {
-        title: "Vô chính diệu, Tuần hoặc Triệt án ngữ, Thiên Không và Địa Không hội hợp",
-        body: "Mệnh không có chính tinh, có Tuần hoặc Triệt án ngữ tại cung, Thiên Không và Địa Không hội hợp trong tam phương tứ chính. Tân Biên ghi Mệnh vô chính diệu rất cần có Tuần, Triệt án ngữ và Thiên Không, Địa Không hội hợp, và chép phú Mệnh vô chính diệu hoan ngộ Tam Không. Như mọi cung vô chính diệu, chính tinh xung chiếu được coi như chính tinh tọa thủ. Đọc theo hướng phản chiếu, đây là Mệnh trống được các sao Không lấp đầy: sắc sảo, ít bị khuôn cũ giữ chân.",
+        title: "Vô chính diệu, Tuần hoặc Triệt án ngữ, đủ Tam Không",
+        body: "Mệnh không có chính tinh, có Tuần hoặc Triệt án ngữ tại cung, và đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính. Theo Sơn Chu và lyso.vn, Tam Không là Tuần, Triệt, Thiên Không; Địa Không không tính. Đắc Tam Không thì không lấy chính tinh xung chiếu làm tọa thủ, Mệnh được đọc bằng chính nó (Tân Biên thì coi chính tinh xung chiếu như chính tinh tọa thủ cho mọi cung vô chính diệu). Cổ thư nói cách này phát theo giai đoạn, bạo phát bạo tàn, có thay đổi bất ngờ; Mệnh Hỏa hoặc Mệnh Kim được nói là hưởng mạnh, Hỏa đẹp hơn Kim.",
       },
       tamly: {
         title: "Cung trống có Không thủ",
-        body: "Mệnh không chính tinh thường để hoàn cảnh quanh người ấy tô màu lên. Khi Tuần hoặc Triệt án ngữ và các sao Không hội hợp, người mang cách hay nhìn thấu nhanh, dám buông cái đã dựng để dựng cái khác. Mặt khuất là cảm giác nền chưa bao giờ đủ chắc để nghỉ, và chỗ đứng nhiều khi phụ thuộc vào sao ở cung xung chiếu.",
+        body: "Mệnh không chính tinh thường để hoàn cảnh quanh người ấy tô màu lên. Khi Tuần hoặc Triệt án ngữ và hai sao Không còn lại cùng chiếu, người mang cách hay nhìn thấu nhanh, dám buông cái đã dựng để dựng cái khác. Mặt khuất là cảm giác nền chưa bao giờ đủ chắc để nghỉ, đời có những khúc rẽ lớn.",
       },
       tamlinh: {
-        title: "Cái trống được lấp bằng Không",
-        body: "Tuần, Triệt, Thiên Không, Địa Không cùng tụ có thể đọc như nhiều lần buông: buông cái bị che, buông cái bị cắt, buông cái vốn không có chỗ bám. Cung trống ở đây ít bị lấp bằng vai có sẵn, nên có nhiều khoảng để quan sát cái muốn nắm và cái tự rơi đi.",
+        title: "Ba sao Không như ba lần buông",
+        body: "Tuần, Triệt, Thiên Không cùng tụ có thể đọc như ba lần buông: buông cái bị che, buông cái bị cắt, buông cái vốn không có chỗ bám. Cung trống ở đây ít bị lấp bằng vai có sẵn, nên có nhiều khoảng để quan sát cái muốn nắm và cái tự rơi đi.",
       },
     },
   },
-  tamKhongPhucDuc: {
-    id: "tam-khong-phuc-duc",
-    name: "Phúc Đức vô chính diệu có Tam Không hội hợp",
+  tamKhongKien: {
+    id: "tam-khong-kien",
+    name: "Mệnh vô chính diệu kiến Không",
     scope: "palace",
     layers: {
       truyenthong: {
-        title: "Phúc Đức vô chính diệu, Tam Không hội hợp",
-        body: "Phúc Đức không có chính tinh, Tuần hoặc Triệt cùng Thiên Không, Địa Không hội hợp trong tam phương tứ chính. Tân Biên (mục 6.1.61) ghi Phúc Đức vô chính diệu có Tuần, Triệt án ngữ hay có Tam Không hội hợp thì luận là hưởng phúc, sống lâu; không có thì luận là kém phúc dù nhiều sao sáng hội hợp. Chính tinh xung chiếu được coi như chính tinh tọa thủ.",
+        title: "Vô chính diệu, đủ Tam Không nhưng không án ngữ",
+        body: "Mệnh không có chính tinh, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính nhưng Tuần, Triệt không án ngữ tại cung (như Thiên Không thủ, Tuần Triệt chiếu về). Theo Sơn Chu đây là kiến Không, chưa phải đắc Tam Không. Theo lyso.vn 2010, một sao Không thủ Mệnh và hai sao Không khác ở thế tam hợp chiếu là tốt nhất, nên thế này vẫn được coi là dạng đẹp. Bản luận nêu cả hai cách.",
       },
       tamly: {
-        title: "Gốc tinh thần được nhẹ đi",
-        body: "Phúc Đức trống mà có các sao Không hội hợp thường đọc như đời sống tinh thần ít bám, ít gánh nợ nếp cũ của dòng họ. Mặt khuất là chỗ dựa tinh thần không có sẵn một hình dạng rõ, phải tự tìm.",
+        title: "Sức nén chiếu từ xa",
+        body: "Ba sao Không không dồn lên một cung mà chiếu về từ nhiều hướng. Người mang thế này hay thấy mình bị kéo theo những chuyển biến từ ngoài vào hơn là tự mở ra. Khi có một trục riêng, những chuyển biến ấy thành chất liệu; khi chưa có, Mệnh dễ trôi theo hoàn cảnh.",
       },
       tamlinh: {
-        title: "Chỗ trống ở gốc",
-        body: "Phúc Đức là gốc rễ và sự an lòng. Khi gốc trống mà có Không hội hợp, có thể đọc như chỗ cho sự buông được mở sẵn, ít vướng víu bởi điều thừa hưởng.",
+        title: "Ba sao Không chiếu từ ba hướng",
+        body: "Ba sao Không chiếu về từ nhiều hướng có thể đọc như những lời nhắc rằng không điều gì ở đây đứng yên mãi. Mệnh không bị Tuần, Triệt án ngữ nên vẫn để ngỏ: thấy được cái đến và cái đi mà chưa bị chặn bởi một vai nào.",
+      },
+    },
+  },
+  tamKhongCung: {
+    id: "tam-khong-cung",
+    name: "Cung vô chính diệu gặp Tam Không",
+    scope: "palace",
+    layers: {
+      truyenthong: {
+        title: "Cung vô chính diệu, đủ Tuần, Triệt, Thiên Không",
+        body: "Cung không có chính tinh, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính (có án ngữ hay không). Cách vốn viết cho Mệnh; các nguồn có mở rộng sang Phúc Đức, Điền Trạch, Phu Thê, còn các cung khác là cách đọc mở rộng, nhẹ tay hơn.",
+      },
+      tamly: {
+        title: "Lĩnh vực của cung được Không bao quanh",
+        body: "Lĩnh vực của cung ít có khuôn sẵn, đổi theo từng giai đoạn. Ba sao Không tụ về làm cho cái gì ở đây cũng có thể đầy rồi trống, và người mang cung thường học cách không bám.",
+      },
+      tamlinh: {
+        title: "Chỗ trống có Không bao quanh",
+        body: "Cung trống được ba sao Không chiếu có thể đọc như một chỗ để thực hành buông trong đúng lĩnh vực của cung.",
+      },
+    },
+  },
+  tamKhongTanBien: {
+    id: "tam-khong-tan-bien",
+    name: "Đắc Tam Không theo Tân Biên",
+    scope: "palace",
+    layers: {
+      truyenthong: {
+        title: "Tuần, Triệt án ngữ và Thiên Không, Địa Không hội hợp",
+        body: "Tân Biên ghi Mệnh vô chính diệu rất cần có Tuần, Triệt án ngữ và Thiên Không, Địa Không hội hợp, và chép phú Mệnh vô chính diệu hoan ngộ Tam Không, hựu Song Lộc; có Lộc Tồn, Hóa Lộc hội hợp thì hưởng giàu sang nhưng chẳng được lâu bền. Ở Phúc Đức (6.1.61) vô chính diệu có Tam Không hội hợp thì luận là hưởng phúc, sống lâu. Theo cách tính này Địa Không được tính; cách chính của Sơn Chu và lyso.vn thì không.",
+      },
+      tamly: {
+        title: "Trống mà được Không lấp",
+        body: "Theo cách bổ sung của Tân Biên, cung trống có Tuần hoặc Triệt giữ và hai sao Không hội hợp thường sắc sảo, ít bị khuôn cũ giữ chân; mặt khuất là nền chưa bao giờ đủ chắc để nghỉ.",
+      },
+      tamlinh: {
+        title: "Nhiều lần buông",
+        body: "Tuần hoặc Triệt cùng Thiên Không, Địa Không hội hợp có thể đọc như nhiều lần buông, mỗi lần dọn một chỗ để lúc sau nhìn rõ hơn.",
       },
     },
   },
@@ -216,14 +254,17 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
     }
   }
 
-  // ---- Pattern: Vô chính diệu đắc Tam Không / kiến Không (Mệnh; mở rộng Phúc Đức, Điền Trạch, Phu Thê) ----
+  // ---- Pattern: Vô chính diệu đắc Tam Không / kiến Không / gặp Tam Không (Sơn Chu, lyso.vn), bổ sung theo Tân Biên ----
   const tamKhong = detectTamKhong(astrolabe, palaceBranch);
   if (tamKhong) {
-    result.push({
-      ...(tamKhong.kind === "menh" ? PATTERNS.tamKhongDac : PATTERNS.tamKhongPhucDuc),
-      name: tamKhongLabel(tamKhong),
-      evidence: describeTamKhong(tamKhong).join(" "),
-    });
+    const evidenceLines = describeTamKhong(tamKhong);
+    if (tamKhong.main) {
+      const bundle = tamKhong.main.kind === "dac" ? PATTERNS.tamKhongDac : tamKhong.main.kind === "kien" ? PATTERNS.tamKhongKien : PATTERNS.tamKhongCung;
+      result.push({ ...bundle, name: tamKhongMainLabel(tamKhong)!, evidence: evidenceLines.join(" ") });
+    }
+    if (tamKhong.tanBien) {
+      result.push({ ...PATTERNS.tamKhongTanBien, name: tamKhongTanBienLabel(tamKhong)!, evidence: evidenceLines.join(" ") });
+    }
   }
 
   // ---- Pattern: Tử Phủ Vũ Tướng (Tử Vi tọa Mệnh, gặp Phủ Vũ Tướng) + Sát Phá Tham trong tam phương tứ chính Mệnh ----
