@@ -70,7 +70,7 @@ export function TimePath({ astrolabe, input, kind, year, period, onKindChange, o
                 aria-pressed={on}
                 onClick={() => onKindChange(o.kind)}
                 style={{
-                  minHeight: h, padding: "0 14px", borderRadius: 999, whiteSpace: "nowrap", cursor: "pointer",
+                  minHeight: h, padding: "0 14px", borderRadius: on ? 0 : 999, whiteSpace: "nowrap", cursor: "pointer",
                   fontFamily: "var(--sans)", fontSize: 13, fontWeight: on ? 500 : 400,
                   border: `1px solid ${on ? "var(--ink)" : "var(--rule)"}`,
                   background: on ? "var(--ink)" : "transparent",
@@ -134,7 +134,7 @@ export function TimePath({ astrolabe, input, kind, year, period, onKindChange, o
                   position: "relative", minHeight: touch ? 64 : 58, padding: "18px 4px 6px", minWidth: 0, scrollSnapAlign: "center",
                   display: "flex", flexDirection: "column", alignItems: "center", gap: 1, cursor: "pointer",
                   background: active ? "var(--accent-soft)" : "transparent",
-                  border: `1px solid ${active ? "var(--accent)" : "transparent"}`, borderRadius: 8,
+                  border: `1px solid ${active ? "var(--accent)" : "transparent"}`, borderRadius: active ? 0 : 8,
                   fontFamily: "var(--sans)", color: "var(--ink)",
                 }}
               >

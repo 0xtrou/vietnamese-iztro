@@ -99,7 +99,7 @@ export function TokenConsent({ busy, onCancel, onCreate }: { busy: boolean; onCa
   const [write, setWrite] = useState(false);
   const [agree, setAgree] = useState(false);
   const opt = (on: boolean): CSSProperties => ({
-    display: "flex", gap: 10, alignItems: "flex-start", padding: "10px 12px", borderRadius: 10, cursor: "pointer",
+    display: "flex", gap: 10, alignItems: "flex-start", padding: "10px 12px", borderRadius: on ? 0 : 10, cursor: "pointer",
     border: `1px solid ${on ? "var(--accent)" : "var(--rule)"}`, background: on ? "var(--accent-soft)" : "transparent",
   });
   return (

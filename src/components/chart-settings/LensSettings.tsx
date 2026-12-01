@@ -49,7 +49,7 @@ export function LensSettings({ isOwner }: { isOwner: boolean }) {
     width: "100%",
     minHeight: 56,
     padding: "10px 12px",
-    borderRadius: 10,
+    borderRadius: checked ? 0 : 10,
     border: `1px solid ${checked ? "var(--accent)" : "var(--rule)"}`,
     background: checked ? "var(--accent-soft)" : "transparent",
     color: "var(--ink)",
