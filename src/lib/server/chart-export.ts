@@ -820,8 +820,8 @@ function renderChartMarkdown(j: ChartExportJson, level: ExportLevel): string {
   L.push("");
 
   L.push("## Mười hai cung", "");
-  if (level === "full") L.push("Văn xuôi diễn giải chọn tầng Tâm lý; cụm sao / cách cục lặp ở nhiều cung chỉ mô tả ở lần đầu. Dùng tool get_palace (MCP) để lấy đủ ba tầng cho từng cung.", "");
-  const prose: ProseOpts = { layers: ["tamly"], seen: new Set() };
+  if (level === "full") L.push("Văn xuôi diễn giải chọn tầng Truyền thống (mặc định); cụm sao / cách cục lặp ở nhiều cung chỉ mô tả ở lần đầu. Dùng tool get_palace (MCP) để lấy đủ ba tầng cho từng cung.", "");
+  const prose: ProseOpts = { layers: ["truyenthong"], seen: new Set() };
   for (const p of j.palaces) L.push(renderPalace(p, level, 3, prose));
 
   L.push("---", "", "Nguồn: Tử Vi Đẩu Số Việt (iztro + kiến thức biên soạn). Dữ liệu tính tự động; phần diễn giải là gợi ý quan sát, không phải tiên đoán.");

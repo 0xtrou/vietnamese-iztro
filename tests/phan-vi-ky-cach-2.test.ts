@@ -77,7 +77,7 @@ const POS: Record<string, [...Born, string]> = {
   "Kiep Khong Ty Hoi Dong Vi": [1950, 11, 21, 0, "male", "Hợi/Mệnh"],
   "Cu Mon Ham Hoa Khoa": [1951, 3, 8, 6, "male", "Tuất/Phụ Mẫu"],
   "Pha Quan Ham Luong Hy": [1950, 1, 8, 3, "male", "Thân/Huynh Đệ"],
-  "Liem Ham Ty Hoi Hoa Ky": [1953, 2, 8, 2, "male", "Tỵ/Thiên Di"],
+  "Liem Ham Ty Hoi Hoa Ky": [1953, 3, 15, 0, "male", "Tỵ/Phúc Đức"],
   "Nhat Ham Duong Cung Menh": [1950, 1, 21, 1, "male", "Tý/Mệnh"],
   "Nguyet Ham Am Cung Menh": [1950, 2, 21, 9, "male", "Tỵ/Mệnh"],
   "Hoa Ky Dac Dia": [1950, 1, 8, 0, "male", "Thìn/Quan Lộc"],

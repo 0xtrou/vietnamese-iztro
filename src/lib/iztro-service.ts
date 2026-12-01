@@ -58,9 +58,11 @@ export interface ChartOptions {
   fixLeap: boolean;
 }
 
+// Tử Vi phái Việt (Tân Biên) an sao theo năm âm lịch: năm can chi và năm vận hạn đổi từ mùng 1 Tết ("normal").
+// Lập Xuân ("exact") chỉ là tuỳ chọn cho người theo lối tính tiết khí (Bát tự).
 export const DEFAULT_CHART_OPTIONS: ChartOptions = {
-  yearDivide: "exact",
-  horoscopeDivide: "exact",
+  yearDivide: "normal",
+  horoscopeDivide: "normal",
   ageDivide: "normal",
   dayDivide: "forward",
   fixLeap: true,

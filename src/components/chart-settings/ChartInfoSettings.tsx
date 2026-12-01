@@ -25,19 +25,19 @@ const OPTION_DEFS = [
   {
     key: "yearDivide",
     label: "Năm sinh can chi bắt đầu từ",
-    hint: "Ảnh hưởng người sinh giữa Lập Xuân và Tết. Phái Việt thường lấy Lập Xuân.",
+    hint: "Ảnh hưởng người sinh giữa Lập Xuân và Tết. Tử Vi phái Việt (Tân Biên) lấy năm âm lịch, đổi từ mùng 1 Tết.",
     choices: [
-      { value: "exact", label: "Lập Xuân (tiết khí)" },
       { value: "normal", label: "Mùng 1 Tết" },
+      { value: "exact", label: "Lập Xuân (tiết khí)" },
     ],
   },
   {
     key: "horoscopeDivide",
     label: "Đại hạn, lưu niên đổi năm từ",
-    hint: "Mốc chuyển sang năm vận hạn mới khi xem Đại Hạn và Lưu Niên.",
+    hint: "Mốc chuyển sang năm vận hạn mới khi xem Đại Hạn và Lưu Niên. Mặc định theo năm âm lịch (mùng 1 Tết).",
     choices: [
-      { value: "exact", label: "Lập Xuân (tiết khí)" },
       { value: "normal", label: "Mùng 1 Tết" },
+      { value: "exact", label: "Lập Xuân (tiết khí)" },
     ],
   },
   {

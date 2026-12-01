@@ -189,10 +189,10 @@ describe("branch_constraints: can chi năm sinh, âm dương, giới tính", () 
   it("evidence nêu tuổi, địa chi, âm dương nam nữ", () => {
     const a = tuoi("Ất Sửu - x", "Nữ");
     const lines = explainRuleMatch(r({ gender: "female", year_yin_yang: "am", year_stems: ["Ất", "Tân"], year_branches: ["Sửu"] }), a, "Tý").lines;
-    expect(lines).toContain("tuổi Ất (thiên can năm sinh), thuộc nhóm tuổi cách đòi: Ất, Tân");
-    expect(lines).toContain("tuổi Sửu (địa chi năm sinh), thuộc nhóm tuổi cách đòi: Sửu");
+    expect(lines).toContain("tuổi Ất (thiên can năm sinh), là tuổi ứng hợp của cách (Ất, Tân)");
+    expect(lines).toContain("tuổi Sửu (địa chi năm sinh), là tuổi ứng hợp của cách (Sửu)");
     expect(lines).toContain("Âm nữ: nữ mệnh, can Ất thuộc âm");
-    expect(explainRuleMatch(r({ gender: "male" }), tuoi("Canh Ngọ - x", "Nam"), "Tý").lines).toContain("nam mệnh (cách đòi nam)");
-    expect(explainRuleMatch(r({ year_yin_yang: "duong" }), tuoi("Canh Ngọ - x", "Nam"), "Tý").lines).toContain("can năm sinh Canh thuộc dương (cách đòi can dương)");
+    expect(explainRuleMatch(r({ gender: "male" }), tuoi("Canh Ngọ - x", "Nam"), "Tý").lines).toContain("nam mệnh (cách chỉ ứng với nam mệnh)");
+    expect(explainRuleMatch(r({ year_yin_yang: "duong" }), tuoi("Canh Ngọ - x", "Nam"), "Tý").lines).toContain("can năm sinh Canh thuộc dương (cách ứng với tuổi can dương)");
   });
 });

@@ -428,18 +428,18 @@ export function explainRuleMatch(rule: CachCucRule, a: AstrolabeLike, palaceBran
   if (wantsThan && isBodyPalaceOf(a, palace)) head += palace.name === "Mệnh" ? ", Thân cư Mệnh" : ", cũng là cung an Thân";
   if (bc.no_major) head += " vô chính diệu";
   lines.push(head);
-  if (bc.branches?.length && bc.branches.length < 12) lines.push(`chi ${palaceBranch} thuộc nhóm chi cách đòi (${listVi(bc.branches)})`);
+  if (bc.branches?.length && bc.branches.length < 12) lines.push(`an tại ${palaceBranch}, đúng cung cách này thành (${listVi(bc.branches)})`);
 
   // Chủ lá số: can chi năm sinh, giới tính (mỗi điều kiện một dòng, nêu giá trị thật của lá số)
   const pillar = yearPillarOf(a);
   const sex = normalizeGender(a.gender);
   const sexWord = sex === "male" ? "nam" : sex === "female" ? "nữ" : "";
-  if (pillar && bc.year_stems?.length) lines.push(`tuổi ${pillar[0]} (thiên can năm sinh), thuộc nhóm tuổi cách đòi: ${listVi(bc.year_stems)}`);
-  if (pillar && bc.year_branches?.length) lines.push(`tuổi ${pillar[1]} (địa chi năm sinh), thuộc nhóm tuổi cách đòi: ${listVi(bc.year_branches)}`);
+  if (pillar && bc.year_stems?.length) lines.push(`tuổi ${pillar[0]} (thiên can năm sinh), là tuổi ứng hợp của cách (${listVi(bc.year_stems)})`);
+  if (pillar && bc.year_branches?.length) lines.push(`tuổi ${pillar[1]} (địa chi năm sinh), là tuổi ứng hợp của cách (${listVi(bc.year_branches)})`);
   if (pillar && bc.year_yin_yang) {
     const yy = bc.year_yin_yang === "duong" ? "dương" : "âm";
-    lines.push(bc.gender ? `${yy === "dương" ? "Dương" : "Âm"} ${sexWord}: ${sexWord} mệnh, can ${pillar[0]} thuộc ${yy}` : `can năm sinh ${pillar[0]} thuộc ${yy} (cách đòi can ${yy})`);
-  } else if (bc.gender) lines.push(`${sexWord} mệnh (cách đòi ${bc.gender === "male" ? "nam" : "nữ"})`);
+    lines.push(bc.gender ? `${yy === "dương" ? "Dương" : "Âm"} ${sexWord}: ${sexWord} mệnh, can ${pillar[0]} thuộc ${yy}` : `can năm sinh ${pillar[0]} thuộc ${yy} (cách ứng với tuổi can ${yy})`);
+  } else if (bc.gender) lines.push(`${sexWord} mệnh (cách chỉ ứng với ${bc.gender === "male" ? "nam" : "nữ"} mệnh)`);
 
   const where = Object.entries(bc.where ?? {}).map(([n, place]) => [canonicalStarName(n), place] as const);
   const whereMap = new Map<string, RelativePlace>(where);
@@ -481,7 +481,7 @@ export function explainRuleMatch(rule: CachCucRule, a: AstrolabeLike, palaceBran
       const star = br ? `${name} ${BRIGHT_VI[br] ?? br.toLowerCase()}` : name;
       const an = name === "Tuần" || name === "Triệt";
       const how = p === palace ? (an ? "án ngữ cung này" : "tọa thủ") : rel === "giáp" ? `giáp từ ${p.name} (${p.earthlyBranch}, cung kề)` : rel === "nhị hợp" ? `ở ${p.name} (${p.earthlyBranch}, nhị hợp)` : `chiếu từ ${p.name} (${p.earthlyBranch}, ${rel})`;
-      starLines.push({ rank: RELATION_RANK[rel] ?? 9, offset, order, text: `${star} ${how}${branchesOk ? ", đúng chi cách đòi" : ""}` });
+      starLines.push({ rank: RELATION_RANK[rel] ?? 9, offset, order, text: `${star} ${how}${branchesOk ? ", đúng cung cách thành" : ""}` });
     }
   });
   starLines.sort((x, y) => x.rank - y.rank || x.offset - y.offset || x.order - y.order);
@@ -493,9 +493,9 @@ export function explainRuleMatch(rule: CachCucRule, a: AstrolabeLike, palaceBran
     const name = canonicalStarName(rawName);
     const allowed = Array.isArray(required) ? required : [required];
     const actual = scope.map((p) => brightnessOf(p, name, allowed)).find(Boolean);
-    if (actual) brLines.push(`${name} ${BRIGHT_VI[actual] ?? actual.toLowerCase()} (đòi ${allowed.map((x) => x.toLowerCase()).join(" hoặc ")})`);
+    if (actual) brLines.push(`${name} ${BRIGHT_VI[actual] ?? actual.toLowerCase()} (cách lấy ${allowed.map((x) => x.toLowerCase()).join(" hoặc ")} địa)`);
   }
-  if (brLines.length) lines.push(`độ sáng đúng điều kiện của cách: ${brLines.join(", ")}`);
+  if (brLines.length) lines.push(`độ sáng hợp cách: ${brLines.join(", ")}`);
 
   // Sao không được có mặt
   const exc = (rule.excluded_stars ?? []).map(canonicalStarName);
