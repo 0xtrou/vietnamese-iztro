@@ -37,9 +37,9 @@ export async function getCachedText(
   return { hit: true, text: row.text };
 }
 
-export async function saveCachedText(entry: CacheEntryInput): Promise<void> {
+export async function saveCachedText(entry: CacheEntryInput, db: D1Database = getDB()): Promise<void> {
   if (!entry.text || entry.text.length < 50) return; // skip stubs
-  await getDB()
+  await db
     .prepare(
       `insert into llm_cache
          (cache_key, chart_id, scope, layer, frame, branch, domain, period_key, prompt_version, text, token_estimate, created_at)

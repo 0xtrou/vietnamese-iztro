@@ -15,9 +15,9 @@ export interface AuditEntry {
  * Append-only request log. Cheap insurance for detecting abuse patterns.
  * Failure to log should NOT block request — silent error swallow.
  */
-export async function logRequest(entry: AuditEntry): Promise<void> {
+export async function logRequest(entry: AuditEntry, db?: D1Database): Promise<void> {
   try {
-    await getDB()
+    await (db ?? getDB())
       .prepare(
         `insert into llm_requests (id, user_id, chart_id, cache_key, cached, scope, layer, frame, duration_ms)
          values (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)`,

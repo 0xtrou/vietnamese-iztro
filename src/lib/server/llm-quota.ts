@@ -108,9 +108,9 @@ export async function checkAndConsumeQuota(
  * Decrement in_flight counter when stream completes (success or error).
  * Must be called even on abort to avoid leaking concurrency slots.
  */
-export async function releaseInFlight(userId: string): Promise<void> {
+export async function releaseInFlight(userId: string, db?: D1Database): Promise<void> {
   try {
-    await getDB()
+    await (db ?? getDB())
       .prepare("update llm_quota set in_flight = max(in_flight - 1, 0) where user_id = ?1")
       .bind(userId)
       .run();
