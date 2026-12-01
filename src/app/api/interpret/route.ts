@@ -31,7 +31,7 @@ import {
   findMatchingCachCucForOverview,
 } from "@/lib/server/cach-cuc-matcher";
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
-import { getSessionUser } from "@/lib/auth/server";
+import { getSessionUser } from "@/lib/auth/session";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 /** Giữ Worker sống tới khi promise xong (phòng client ngắt kết nối giữa chừng). */

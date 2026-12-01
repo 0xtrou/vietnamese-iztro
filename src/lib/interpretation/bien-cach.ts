@@ -190,7 +190,7 @@ function detectCover(astrolabe: Astrolabe, branch: string): BienCachMatch[] {
         ],
         [
           "Ánh sáng sau tấm chắn",
-          "Tuần, Triệt chắn trước một ngọn đèn sáng không tắt nó, chỉ đổi cách nó đến với người nhìn. Có thể đọc đây là chỗ học cách dùng sức mà không cần được thấy ngay.",
+          "Tuần, Triệt không làm mất sức của sao sáng, chỉ làm sức ấy đến chậm và kín hơn với người xung quanh. Có thể đọc đây là chỗ học cách dùng sức mà không cần được ghi nhận ngay.",
         ],
       ),
     });
@@ -270,7 +270,7 @@ const TUOI_RULES: TuoiRule[] = [
     stems: ["Bính", "Đinh"],
     source: "Tân Biên mục 4.2.5 (Thái Dương thủ Mệnh), phú 'Thái Dương cư Tý, Bính, Đinh phú quý trung lương': Mệnh an tại Tý có Nhật tọa thủ thì kém sáng sủa, riêng tuổi Bính, Đinh được giàu sang và là người trung chính lương thiện; các tuổi khác là người tài giỏi nhưng suốt đời bất đắc chí.",
     title: "Nhật hãm địa Tý, tuổi Bính Đinh ứng hợp",
-    tamly: "Thái Dương hãm ở Tý là thế ánh sáng chìm dưới nước, nhiều tài mà hay thấy mình chưa được dùng đúng chỗ. Tuổi Bính, Đinh ứng hợp nên cùng thế ấy có điểm tựa: người mang cách hay giữ được sự ngay thẳng, làm việc có đạo lý, được tin về nết hơn về tiếng.",
+    tamly: "Thái Dương hãm ở Tý là thế danh tiếng khó lộ ra ngoài, nhiều tài mà hay thấy mình chưa được dùng đúng chỗ. Tuổi Bính, Đinh ứng hợp nên cùng thế ấy có điểm tựa: người mang cách hay giữ được sự ngay thẳng, làm việc có đạo lý, được tin về nết hơn về tiếng.",
     tamlinh: "Ánh sáng không cần ở trên cao mới có giá trị. Có thể đọc đây là thế lấy đức làm gốc: càng giữ lòng ngay, càng thấy cái đáng giữ không nằm ở chỗ được nhiều người nhìn.",
   },
   {
@@ -336,7 +336,7 @@ const TUOI_RULES: TuoiRule[] = [
     source: "Tân Biên mục 4.2.14: Phá hãm địa Dần, Thân ứng hợp với tuổi Giáp, Canh, Đinh, Kỷ. (Cặp Tý Hợi và Tỵ Hợi sách tự ghi không nhất quán nên không đưa vào.)",
     title: "Phá hãm địa Dần Thân, tuổi Giáp Canh Đinh Kỷ ứng hợp",
     tamly: "Phá Quân hãm ở Dần, Thân đòi nhiều bước thử sai. Tuổi ứng hợp làm các lần thử ấy tích được kinh nghiệm thay vì chỉ tiêu hao, người mang cách lớn dần bằng đổi hướng.",
-    tamlinh: "Mỗi lần đổ vỡ ở đây để lại một viên gạch cho lần dựng sau. Đọc như thế là cách học bằng chính những lần vấp, mỗi lần gieo thêm một bài học.",
+    tamlinh: "Mỗi lần đổ vỡ ở đây để lại kinh nghiệm cho lần dựng sau. Đọc như thế là cách học bằng chính những lần vấp, mỗi lần thêm một bài học dùng được.",
   },
   {
     id: "cu-ham-thin-tuat-dinh-canh-khac",
@@ -499,7 +499,7 @@ function detectHamNhieuSaoSang(astrolabe: Astrolabe, branch: string): BienCachMa
             ],
             [
               "Duyên lành đỡ chỗ thiếu",
-              "Nền chưa đầy nhưng có nhiều duyên lành vây quanh, như người đi đường dài gặp nhiều bàn tay chỉ lối. Có thể đọc đây là phúc đức tích từ trước đang đỡ cho phần còn thiếu; càng biết ơn và gieo lại thì chỗ đỡ càng vững.",
+              "Nền chưa đầy nhưng có nhiều người tốt xuất hiện đúng lúc để giúp, chỉ đường. Có thể đọc đây là phúc đức tích từ trước đang đỡ cho phần còn thiếu; càng biết ơn và gieo lại thì chỗ đỡ càng vững.",
             ],
           ),
         },
@@ -547,7 +547,7 @@ function detectPhaHamSatDac(astrolabe: Astrolabe, branch: string): BienCachMatch
           ],
           [
             "Dao sắc cần có vỏ",
-            "Sức mạnh lớn đi cùng việc dễ làm tổn thương. Có thể đọc đây là thế cần nhiều tự chế: việc gì làm cũng nên để lại đường lui, gieo điều thiện song song với điều quyết liệt, như người cầm dao giữ cho vỏ luôn bên mình.",
+            "Sức mạnh lớn đi cùng việc dễ làm tổn thương. Có thể đọc đây là thế cần nhiều tự chế: việc gì làm cũng nên để lại đường lui, làm điều thiện song song với điều quyết liệt, để sức mạnh không biến thành thương tổn cho người gần.",
           ],
         ),
       },

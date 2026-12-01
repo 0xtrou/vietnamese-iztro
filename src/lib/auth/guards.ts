@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { getChart, type ChartRow } from "@/lib/actions/chart";
-import { getSessionUser, type SessionUser } from "./server";
+import { getSessionUser, type SessionUser } from "./session";
 import { signInHref } from "./next-path";
 
 /**

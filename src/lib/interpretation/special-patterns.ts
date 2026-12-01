@@ -163,7 +163,7 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamlinh: {
         title: "Chu kỳ kết thúc và làm lại",
-        body: "Cách cục này có thể đọc như một đời sống nhiều lần đổi mùa: kết thúc, sắp xếp lại, rồi bắt đầu. Điều giữ cho chu kỳ ấy có nghĩa là một trục yên ở bên trong, để không biến mọi khủng hoảng thành lý do đập bỏ. Thay áo nhiều lần mà người mặc vẫn là một, gieo từ cái cũ thì mới gặt được ở cái mới.",
+        body: "Cách cục này có thể đọc như một đời sống nhiều lần đổi hướng: kết thúc, sắp xếp lại, rồi bắt đầu. Điều giữ cho chu kỳ ấy có nghĩa là một trục yên ở bên trong, để không biến mọi khủng hoảng thành lý do đập bỏ. Đổi việc, đổi nơi nhiều lần mà bản thân vẫn là một người; giữ được kinh nghiệm và quan hệ tốt từ cái cũ thì cái mới mới có nền.",
       },
     },
   },

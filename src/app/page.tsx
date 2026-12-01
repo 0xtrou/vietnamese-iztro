@@ -1,4 +1,4 @@
-import { getSessionUser } from "@/lib/auth/server";
+import { getSessionUser } from "@/lib/auth/session";
 import { HomeShell } from "./HomeShellLazy";
 
 export const dynamic = "force-dynamic"; // session-aware

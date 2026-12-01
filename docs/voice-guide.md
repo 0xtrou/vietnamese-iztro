@@ -176,6 +176,18 @@ LLM luận giải được nói **xu hướng phía trước** — nhưng theo n
 - Bố cục luận giải theo đời sống: mục 1 theo chủ đề cung (Quan Lộc: "Cách làm nghề"), mục 2 "Chỗ dễ vướng", mục 3 "Xu hướng phía trước". Dữ kiện lá số chỉ làm điểm neo một vế, không liệt kê lại.
 - Giọng Tân Biên: "an tại", "tọa thủ", "hội hợp", "xung chiếu", "án ngữ", "chủ về"; tên cách Hán-Việt nguyên văn; "phú rằng" chỉ khi có thật trong dữ liệu.
 
+#### 2.1.6c Không dùng ẩn dụ thơ thay cho ý (2026-12-01)
+
+Ẩn dụ thơ (ráng chiều, ngọn đèn, dòng sông, hạt mầm, cơn gió, cánh cửa, con thuyền, người đứng quanh làm sáng…) thay cho ý nói thẳng làm người đọc không biết thực tế nghĩa là gì. Câu kết, câu cuối đoạn và `outcome_summary` là chỗ dễ phạm nhất.
+
+- Mỗi câu nói thẳng: sao nào, ở thế nào, gặp sao nào, kèm hệ quả đời thường cụ thể (làm nghề gì, quan hệ ra sao, dễ gặp điều gì).
+- Câu kết là một quan sát nói thẳng, có hệ quả đời thường cụ thể, không phải một hình ảnh để người đọc tự đoán.
+- Ẩn dụ chỉ giữ khi thật ngắn VÀ có câu giải nghĩa rõ ngay sau; ưu tiên bỏ. Ẩn dụ đã là thuật ngữ Tử Vi ("đế tinh", "Thái Dương ví với mặt trời" kèm nghĩa rõ) thì giữ.
+- Bad: "Đây là phản vi kỳ cách: mặt trời lúc hãm không còn đọc như chìm hẳn, mà như còn ráng chiều có người đứng quanh làm sáng."
+- Good: "Đây là phản vi kỳ cách: Thái Dương hãm vốn kém sáng, nhưng có Đào Hoa, Hồng Loan, Thiên Hỷ hội hợp nên sức sáng được bù lại — người mang cách này dù khởi đầu thiệt thòi vẫn có người giúp, dễ được quý mến và mở được đường."
+- Bad: "Việc lành không cần ai thấy vẫn là việc lành." / "Đường nghề được vẽ ra bằng chính những lần dám làm lại."
+- Good: "Việc tốt làm âm thầm, không cần ai biết, vẫn tích được phúc đức và giữ được lòng tin của người quanh mình."
+
 #### 2.1.7 No open-ended questions at the end of any luận giải block
 
 This is a hard rule that will surprise authors used to "facilitative" writing. **A luận giải block must end on a declarative observation or a contemplative statement, never a question.**
@@ -186,8 +198,8 @@ Why: questions at the end break the user's reading vibe — they shift the user 
 - Bad ending: "Liệu bạn có nhận ra mình trong điều này không?"
 - Bad ending: "Câu hỏi gợi mở: bạn cảm thấy thế nào khi đọc đoạn này?"
 - Good ending (Truyền thống): "Phận Mệnh hoàn toàn dựa vào bản thể tinh diệu của Dương Lương."
-- Good ending (Tâm lý): "Sức tỏa đến từ chiều sâu, từ thời gian, và từ những người tin cậy lâu năm — không phải từ khán đài đông."
-- Good ending (Tâm linh): "Việc lành không cần ai thấy vẫn là việc lành."
+- Good ending (Tâm lý): "Người này được tin nhờ làm việc đều và giữ quan hệ lâu năm, không nhờ gây ấn tượng nhanh trước đám đông; tiếng tăm đến chậm nhưng giữ được lâu."
+- Good ending (Tâm linh): "Việc tốt làm âm thầm, không cần ai biết, vẫn tích được phúc đức và giữ được lòng tin của người quanh mình."
 
 The legacy `palace-questions.ts` (12 cung × 3 câu hỏi) is a separate **journal prompt surface** — not part of luận giải prose. Journal prompts are explicitly questions; that is fine because they live in a different UI region with a different contract.
 
@@ -487,7 +499,7 @@ These three paragraphs are the gold standard. They have been approved by the pro
 >
 > Hàm Trì + Thiên Hỷ đồng cung Mệnh: dễ kết nối, có sức hút mềm — nhưng cũng dễ bị cuốn theo người khác. **Thân cư Mệnh**: không có mặt nạ tách khỏi bản thể — nội tâm và hình tướng đồng quy, mỗi việc làm đều chạm thẳng vào lõi.
 >
-> Đây là kiểu người mà sân khấu không quyết định được sức tỏa. Sức tỏa đến từ chiều sâu, từ thời gian, và từ những người tin cậy lâu năm — không phải từ khán đài đông.
+> Đây là kiểu người không dựa vào sân khấu để được nhìn nhận. Họ được tin nhờ làm việc đều và giữ quan hệ lâu năm, không nhờ gây ấn tượng nhanh trước đám đông; tiếng tăm đến chậm nhưng giữ được lâu.
 
 **What to notice:**
 
@@ -507,7 +519,7 @@ These three paragraphs are the gold standard. They have been approved by the pro
 >
 > Cái tôi muốn có sân khấu, muốn ai đó ghi nhận lòng tốt. Tu tâm ở đây là làm việc tốt mà không đòi được thấy, và để việc ấy tự nói thay mình.
 >
-> Việc lành không cần ai thấy vẫn là việc lành, và điều đã gieo thì có lúc được gặt, dù không đúng nơi mình trông.
+> Việc tốt làm âm thầm, không cần ai biết, vẫn tích được phúc đức; điều đã làm ra thì có lúc được đáp lại, dù không đúng nơi mình trông.
 
 **What to notice:**
 

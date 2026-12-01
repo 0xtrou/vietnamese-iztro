@@ -3,7 +3,6 @@ import { emailOTP } from "better-auth/plugins";
 import { passkey } from "@better-auth/passkey";
 import { dash } from "@better-auth/infra";
 import { nextCookies } from "better-auth/next-js";
-import { headers } from "next/headers";
 import { getDB } from "@/lib/db/d1";
 import { sendOtpEmail } from "./email";
 import { isAllowedAvatarUrl } from "./avatar-url";
@@ -115,24 +114,4 @@ function googleConfig() {
   return clientId && clientSecret ? { clientId, clientSecret } : null;
 }
 
-export function isGoogleEnabled(): boolean {
-  return googleConfig() !== null;
-}
-
-export interface SessionUser {
-  id: string;
-  email: string;
-  name?: string;
-}
-
-/** User hiện tại từ cookie session (Server Components, Route Handlers, Server Actions). */
-export async function getSessionUser(reqHeaders?: Headers): Promise<SessionUser | null> {
-  try {
-    const session = await getAuth().api.getSession({ headers: reqHeaders ?? headers() });
-    if (!session?.user) return null;
-    return { id: session.user.id, email: session.user.email, name: session.user.name || undefined };
-  } catch (error) {
-    console.warn("[auth] getSession failed", error);
-    return null;
-  }
-}
+export { getSessionUser, isGoogleEnabled, type SessionUser } from "./session";

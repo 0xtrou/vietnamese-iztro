@@ -6,7 +6,7 @@
  * Mọi action yêu cầu phiên hợp lệ; chỉ thao tác trên chính tài khoản đang đăng nhập.
  */
 import { getDB, nowIso } from "@/lib/db/d1";
-import { getSessionUser } from "@/lib/auth/server";
+import { getSessionUser } from "@/lib/auth/session";
 import { sendOtpEmail } from "@/lib/auth/email";
 import { sha256Hex, timingSafeEqual } from "@/lib/server/mcp/crypto";
 import { ANTI_PHISHING_RE } from "@/lib/account-rules";
