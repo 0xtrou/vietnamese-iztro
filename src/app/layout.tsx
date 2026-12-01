@@ -14,9 +14,9 @@ import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 
 const SITE_URL = "https://iztro.solo.engineer";
 const SITE_NAME = "Tử Vi Đẩu Số Việt";
-const TAGLINE = "Đọc lá số theo bản chất + bài học";
+const TAGLINE = "Dùng Tử Vi để hiểu vạn vật";
 const DESCRIPTION =
-  "Ứng dụng tra cứu lá số Tử Vi Đẩu Số tiếng Việt — khung Bản chất × Bài học × ba tầng đọc (truyền thống / tâm lý / tâm linh). Gợi ý quan sát, không phải bói.";
+  "Ứng dụng tra cứu lá số Tử Vi Đẩu Số tiếng Việt — khung Bản chất × Bài học × ba tầng đọc (truyền thống / tâm lý / tâm linh). Dùng Tử Vi để hiểu vạn vật.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -73,7 +73,7 @@ export function buildCoverPage(
       margin: [0, 0, 0, 4],
     },
     {
-      text: "Báo cáo luận giải — không phải bói",
+      text: "Dùng Tử Vi để hiểu vạn vật",
       alignment: "center",
       style: "mutedItalic",
       margin: [0, 0, 0, 32],
