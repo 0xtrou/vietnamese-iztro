@@ -8,7 +8,7 @@ import { NavSkeleton } from "./NavSkeleton";
 import { Skel, SkelRegion } from "./Skel";
 
 const CSS = `
-.skm-main { margin: 0 auto; box-sizing: border-box; padding: 20px clamp(28px, 8vw, 48px) 228px; }
+.skm-main { margin: 0 auto; box-sizing: border-box; max-width: 1200px; padding: 20px clamp(28px, 8vw, 48px) 228px; }
 .skm-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
 .skm-h1 { margin: 0; font-family: var(--serif); font-size: 24px; font-weight: 500; white-space: nowrap; }
 .skm-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }

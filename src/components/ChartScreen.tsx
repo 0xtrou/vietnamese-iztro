@@ -158,7 +158,7 @@ export function ChartScreen({
 
       <main
         style={{
-          margin: "0 auto", boxSizing: "border-box",
+          margin: "0 auto", boxSizing: "border-box", maxWidth: 1200,
           padding: `20px clamp(28px, 8vw, 48px) ${stacked ? 56 : SHEET_PEEK_PX + 96}px`,
         }}
       >
