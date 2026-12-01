@@ -35,7 +35,7 @@ describe("tier / cach_type trong D1 và matcher", () => {
     expect([m!.tier, m!.cach_type]).toEqual(["kinh_dien", "ky_cach"]);
     for (const x of got) {
       expect(["kinh_dien", "phu"]).toContain(x.tier);
-      expect(["ky_cach", "phan_vi_ky_cach", "pha_cach", "dac_biet", "cach"]).toContain(x.cach_type);
+      expect(["ky_cach", "phan_vi_ky_cach", "pha_cach", "dac_cach_bi_pha", "dac_biet", "cach"]).toContain(x.cach_type);
     }
   });
 });

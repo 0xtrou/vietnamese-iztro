@@ -234,7 +234,7 @@ const PATTERN_TAGS: Record<string, Pick<SpecialPatternMatch, "tier" | "cachType"
   "tam-khong-kien": { tier: "kinh_dien", cachType: "cach" },
   "tam-khong-cung-kien": { tier: "kinh_dien", cachType: "cach" },
   "tam-khong-tan-bien": { tier: "kinh_dien", cachType: "phan_vi_ky_cach" },
-  "tu-phu-vu-tuong": { tier: "kinh_dien", cachType: "ky_cach" },
+  "tu-phu-vu-tuong": { tier: "kinh_dien", cachType: "cach" }, // cách của chính tinh, không phải đắc cách (chủ dự án chốt 2026-12-01)
   "sat-pha-tham-hoi-menh": { tier: "phu", cachType: "cach" }, // bộ sao, không phải cách cổ thư (TTL-DECISIONS A.1)
   "triet-o-menh": { tier: "phu", cachType: "cach" },
   "tuan-triet-o-tat": { tier: "kinh_dien", cachType: "ky_cach" }, // Tân Biên 11.1.10: Tuần, Triệt án ngữ ở Tật Ách là cứu giải (TTL-DECISIONS E)
@@ -243,7 +243,7 @@ const PATTERN_TAGS: Record<string, Pick<SpecialPatternMatch, "tier" | "cachType"
 /** Vì sao thuộc loại đó — cho các mẫu không tự mang `lyDoLoai` (tam-khong và bien-cach tự trả). */
 const PATTERN_LY_DO: Record<string, string> = {
   "la-vong": "Thìn là Thiên La, Tuất là Địa Võng, hai cung cố định của lưới La Võng; cung nằm trên trục này chịu thế bị giữ lại, chiều thuận nghịch tùy các sao hội chiếu nên chỉ ghi là cách (Tân Biên).",
-  "tu-phu-vu-tuong": "Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng đủ trong một vòng tam hợp (Tân Biên luận cho Mệnh, xét rộng ra mọi cung): đế tinh, kho, tài, ấn đủ vai nên là đắc cách.",
+  "tu-phu-vu-tuong": "Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng đủ trong một vòng tam hợp (Tân Biên luận cho Mệnh, xét rộng ra mọi cung): là cách của chính tinh, chiều thuận nghịch tùy độ sáng và các sao hội hợp nên ghi là cách.",
   "sat-pha-tham-hoi-menh": "Thất Sát, Phá Quân, Tham Lang luôn cùng một vòng tam hợp; hội đủ ba sao ở Mệnh là một bộ sao chứ Tân Biên không đặt tên thành cách cổ nên chỉ ghi là cách.",
   "triet-o-menh": "Triệt án ngữ Mệnh là thế cắt ngang: chính tinh sáng bị che bớt, chính tinh hãm lại sáng lên, nên chiều thuận nghịch tùy chính tinh và chỉ ghi là cách.",
   "tuan-triet-o-tat": "Tân Biên 11.1.10 xếp Tuần, Triệt án ngữ ở Tật Ách vào nhóm sao cứu giải: sao Không ở cung này chặn bớt phần nặng của bệnh nạn nên là kỳ cách; chính tinh sáng gặp Tuần, Triệt ở Tật Ách không bị tính là phá cách.",

@@ -271,6 +271,26 @@ function scopeOf(rule: CachCucRule, a: AstrolabeLike, palace: PalaceLike, palace
 
 /** Cách cục `rule` có thành lập tại cung `palaceBranch` không. */
 export function ruleMatchesPalace(rule: CachCucRule, a: AstrolabeLike, palaceBranch: string): boolean {
+  if (!ruleMatchesPalaceRaw(rule, a, palaceBranch)) return false;
+  return !tuanTrietOnlyXung(rule, a, palaceBranch);
+}
+
+/**
+ * Đắc cách / phản vi kỳ cách / phá cách đòi Tuần hoặc Triệt mà sao ấy chỉ có ở cung xung chiếu (không án ngữ chính cung, không ở cung
+ * tam hợp) thì không tính (chủ dự án chốt 2026-12-01). Riêng đắc Tam Không vẫn tính xung chiếu.
+ */
+function tuanTrietOnlyXung(rule: CachCucRule, a: AstrolabeLike, palaceBranch: string): boolean {
+  const type = (rule as { cach_type?: string }).cach_type;
+  if (type !== "ky_cach" && type !== "phan_vi_ky_cach" && type !== "pha_cach") return false;
+  // Ngoại lệ: đắc Tam Không vẫn tính Tuần, Triệt đến từ xung chiếu (chủ dự án chốt 2026-12-01).
+  if (/Tam Khong/i.test(rule.name ?? "")) return false;
+  const tt = (rule.required_stars ?? []).map(canonicalStarName).filter((n) => n === "Tuần" || n === "Triệt");
+  if (!tt.length) return false;
+  const has = (offset: number, n: string) => { const p = palaceAtOffset(a, palaceBranch, offset); return !!p && palaceStarPool(p).some((s) => s.name === n); };
+  return tt.some((n) => !has(0, n) && !has(4, n) && !has(8, n) && has(6, n));
+}
+
+function ruleMatchesPalaceRaw(rule: CachCucRule, a: AstrolabeLike, palaceBranch: string): boolean {
   const required = (rule.required_stars ?? []).map(canonicalStarName);
   const bc = rule.branch_constraints ?? {};
   if (required.length === 0 && !(bc.branches?.length || bc.palace || bc.palaces?.length)) return false;

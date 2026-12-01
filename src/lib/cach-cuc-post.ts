@@ -45,6 +45,9 @@ function ruleNeedsTuanTriet(r: CachCucMatch): boolean {
   return false;
 }
 
+/** Đắc cách đòi Tuần/Triệt trong vòng tam hợp mà chủ dự án chốt là đắc cách hạn chế (2026-12-01): Đào Không Sát gặp Tuần / Triệt. */
+const LIMITED_BY_TUAN_TRIET = new Set(["dao_khong_sat_triet", "dao_khong_sat_tuan"]);
+
 /** Mẫu detector đã nói về Tuần/Triệt / Tam Không: không phái sinh. */
 const SPECIAL_EXEMPT = /^(tam-khong|tuan-triet|nhat-nguyet-dac-tuan-triet)/;
 
@@ -70,6 +73,10 @@ export function applyDacCachBiPha(
   // Tật Ách không còn miễn (chủ dự án chốt 2026-12-01): đắc cách thường gặp Tuần/Triệt ở Tật Ách cũng thành đắc cách hạn chế;
   // chỉ đắc cách lấy chính Tuần/Triệt làm điều kiện (Tuần, Triệt án ngữ Tật Ách — cứu giải, Tân Biên 11.1.10) là giữ nguyên.
   if (!palace) return { rules, specials };
+  // Đắc cách mà Tuần/Triệt nằm trong vòng tam hợp (không phải án ngữ chính cung) vẫn là đắc cách hạn chế — luật khai riêng.
+  rules = rules.map((h): CachCucHit =>
+    LIMITED_BY_TUAN_TRIET.has(h.name) && h.cach_type === "ky_cach" ? { ...h, cach_type: "dac_cach_bi_pha", derived: true } : h,
+  );
   const { tuan, triet } = coverOfBranch(astrolabe, branch);
   if (!tuan && !triet) return { rules, specials };
   const coverName = tuan && triet ? "Tuần, Triệt" : triet ? "Triệt" : "Tuần";
