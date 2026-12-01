@@ -108,6 +108,8 @@ export interface ExportPalace {
   triangle: { id: string; name: string; palaces: string[]; layers: unknown; questions: string[] } | null;
   specialPatterns: { id: string; name: string; scope: string; evidence: string; evidenceLines?: string[]; lyDoLoai?: string; layers: unknown; tier?: "kinh_dien" | "phu"; cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach"; /** Tên các cách trùng đã gộp vào mẫu này. */ merged?: string[] }[];
   cachCuc: { name: string; label: string; category: string; tier: "kinh_dien" | "phu"; cachType: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach"; /** Dữ kiện cụ thể theo lá số vì sao thành cách (cung, sao tọa thủ / chiếu từ cung nào, độ sáng…). */ evidence: string[]; /** Một câu vì sao thuộc loại này (đắc cách / phản vi kỳ cách / phá cách / cách). */ lyDoLoai: string | null; description: string; outcomeSummary: string | null; lightSide: string | null; shadowSide: string | null; /** Tên các cách trùng đã gộp vào cách này (cach-cuc-dedup.ts). */ merged?: string[]; /** true: mục phái sinh (đắc cách bị Tuần/Triệt án ngữ). */ derived?: boolean }[];
+  /** Tổng hợp cách cục của cung theo loại (gồm cả mẫu đặc biệt) + đếm tổ hợp kinh điển (khớp badge ×N trên lá số). */
+  cachSummary: CachSummary;
   questions: string[];
   /** Lưu sao của năm (chỉ khi Lưu Niên). */
   yearly?: { suiqianStar: string | null; jiangqianStar: string | null; yearlyMutagens: { key: string; star: string }[]; extraStars: { name: string; type: string }[] };
@@ -127,6 +129,83 @@ export interface ExportPeriod {
   /** Hóa giai đoạn (Bản Mệnh = Hóa natal) và nơi đáp. */
   phiHoa: { key: string; star: string; branch: string | null; palace: string | null }[];
   shiftedPalaces: { branch: string; natalName: string; periodName: string; shifted: boolean }[];
+}
+
+export type CachTypeKey = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach";
+
+export const CACH_TYPE_LABEL: Record<CachTypeKey, string> = {
+  ky_cach: "Đắc cách",
+  phan_vi_ky_cach: "Phản vi kỳ cách",
+  pha_cach: "Phá cách",
+  cach: "Cách",
+};
+export const CACH_TIER_LABEL: Record<"kinh_dien" | "phu", string> = { kinh_dien: "kinh điển", phu: "phối hợp phụ" };
+
+export interface CachSummary {
+  /** Tên cách theo loại (mọi tier). */
+  dacCach: string[];
+  phanViKyCach: string[];
+  phaCach: string[];
+  cach: string[];
+  /** Tổ hợp chỉ tính cách kinh điển — cùng cách đếm với badge "Đắc cách ×N · Phản vi kỳ cách ×M" trên lá số. */
+  comboKinhDien: { dacCach: number; phanViKyCach: number };
+}
+
+export interface ChartCachSummary {
+  totals: { dacCach: number; phanViKyCach: number; phaCach: number; cach: number };
+  comboKinhDien: { dacCach: number; phanViKyCach: number };
+  byPalace: ({ branch: string; palace: string } & CachSummary)[];
+}
+
+const SUMMARY_KEY: Record<CachTypeKey, "dacCach" | "phanViKyCach" | "phaCach" | "cach"> = {
+  ky_cach: "dacCach",
+  phan_vi_ky_cach: "phanViKyCach",
+  pha_cach: "phaCach",
+  cach: "cach",
+};
+
+function summarizeCach(specials: ExportPalace["specialPatterns"], rules: ExportPalace["cachCuc"]): CachSummary {
+  const out: CachSummary = { dacCach: [], phanViKyCach: [], phaCach: [], cach: [], comboKinhDien: { dacCach: 0, phanViKyCach: 0 } };
+  const add = (type: CachTypeKey, tier: "kinh_dien" | "phu", name: string) => {
+    out[SUMMARY_KEY[type]].push(name);
+    if (tier !== "kinh_dien") return;
+    if (type === "ky_cach") out.comboKinhDien.dacCach++;
+    if (type === "phan_vi_ky_cach") out.comboKinhDien.phanViKyCach++;
+  };
+  // Mẫu đặc biệt không gắn tier được coi là kinh điển (giống combo.ts trên UI).
+  for (const sp of specials) add(sp.cachType ?? "cach", sp.tier ?? "kinh_dien", sp.name);
+  for (const c of rules) add(c.cachType, c.tier, c.label || c.name);
+  return out;
+}
+
+function summarizeChartCach(palaces: ExportPalace[]): ChartCachSummary {
+  const totals = { dacCach: 0, phanViKyCach: 0, phaCach: 0, cach: 0 };
+  const comboKinhDien = { dacCach: 0, phanViKyCach: 0 };
+  const byPalace = palaces.map((p) => {
+    const s = p.cachSummary;
+    totals.dacCach += s.dacCach.length;
+    totals.phanViKyCach += s.phanViKyCach.length;
+    totals.phaCach += s.phaCach.length;
+    totals.cach += s.cach.length;
+    comboKinhDien.dacCach += s.comboKinhDien.dacCach;
+    comboKinhDien.phanViKyCach += s.comboKinhDien.phanViKyCach;
+    return { branch: p.branch, palace: p.name, ...s };
+  });
+  return { totals, comboKinhDien, byPalace };
+}
+
+/** "[Đắc cách · kinh điển]" (+ ghi chú phái sinh). */
+function cachTag(type: CachTypeKey | undefined, tier: "kinh_dien" | "phu" | undefined, derived?: boolean): string {
+  return `[${CACH_TYPE_LABEL[type ?? "cach"]} · ${CACH_TIER_LABEL[tier ?? "kinh_dien"]}${derived ? " · phái sinh: đắc cách bị Tuần/Triệt án ngữ" : ""}]`;
+}
+
+function comboLine(c: { dacCach: number; phanViKyCach: number }): string | null {
+  const parts = [c.dacCach ? `Đắc cách ×${c.dacCach}` : "", c.phanViKyCach ? `Phản vi kỳ cách ×${c.phanViKyCach}` : ""].filter(Boolean);
+  return parts.length ? parts.join(" · ") : null;
+}
+
+function summaryLine(s: { dacCach: number; phanViKyCach: number; phaCach: number; cach: number }): string {
+  return `Đắc cách ${s.dacCach} · Phản vi kỳ cách ${s.phanViKyCach} · Phá cách ${s.phaCach} · Cách ${s.cach}`;
 }
 
 export interface ChartExportJson {
@@ -154,6 +233,8 @@ export interface ChartExportJson {
   period: ExportPeriod;
   trietTuan: { triet: string[]; tuan: string[] };
   highlights: ReturnType<typeof gatherChartHighlights>;
+  /** Tổng hợp cách cục toàn lá số: đếm theo loại, tổ hợp kinh điển, danh sách theo cung. */
+  cachCucSummary: ChartCachSummary;
   /** 4 bộ tam hợp Tràng Sinh ↔ 4 nhóm cung (reading = văn xuôi theo nhóm cung, chỉ mức full). */
   trangSinhTriads: ChartTrangSinhTriad[];
   /** Cung Thân: Thân cư cung nào, sao tại cung, tam phương tứ chính, Tràng Sinh; reading = văn xuôi than_cu (chỉ mức full). */
@@ -298,6 +379,8 @@ async function buildPalaces(
     const narrative = compose({ astrolabe, palaceBranch: branch, period, phiHoa });
     const cc = await findCachCucAndSpecials(astrolabe, branch, narrative?.specialPatterns);
     const cachCuc = cc.rules;
+    const specialsOut: ExportPalace["specialPatterns"] = cc.specials.map((s) => ({ id: s.id, name: s.name, scope: s.scope, evidence: s.evidence, evidenceLines: s.evidenceLines, lyDoLoai: s.lyDoLoai, layers: s.layers, tier: s.tier, cachType: s.cachType, ...(s.merged?.length ? { merged: s.merged } : {}) }));
+    const cachCucOut = cachCuc.map(toCachCuc);
     const rings = getPalaceRings(palace);
     const ringEntries = (Object.keys(rings) as (keyof typeof rings)[])
       .filter((k) => rings[k])
@@ -358,8 +441,9 @@ async function buildPalaces(
       triangle: narrative?.triangleContext
         ? { id: narrative.triangleContext.id, name: narrative.triangleContext.name, palaces: [...narrative.triangleContext.palaces], layers: narrative.triangleContext.layers, questions: narrative.triangleContext.questions }
         : null,
-      specialPatterns: cc.specials.map((s) => ({ id: s.id, name: s.name, scope: s.scope, evidence: s.evidence, evidenceLines: s.evidenceLines, lyDoLoai: s.lyDoLoai, layers: s.layers, tier: s.tier, cachType: s.cachType, ...(s.merged?.length ? { merged: s.merged } : {}) })),
-      cachCuc: cachCuc.map(toCachCuc),
+      specialPatterns: specialsOut,
+      cachCuc: cachCucOut,
+      cachSummary: summarizeCach(specialsOut, cachCucOut),
       questions: narrative?.questions ?? [],
       ...(y
         ? {
@@ -445,6 +529,7 @@ export function exportChart(chart: ChartRow, opts: ExportOptions): Promise<Chart
       period: buildPeriodExport(astrolabe, period),
       trietTuan: { triet: tt.triet?.branches ?? [], tuan: tt.tuan?.branches ?? [] },
       highlights: gatherChartHighlights(astrolabe, period),
+      cachCucSummary: summarizeChartCach(palaces),
       trangSinhTriads: buildChartTrangSinhTriads(astrolabe, index),
       than: buildBodyPack(astrolabe, index, period),
       domains,
@@ -577,8 +662,10 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
   if (p.clusters.length) L.push(`- Cụm sao: ${p.clusters.map((c) => `${c.name} [${c.stars.join(" + ")}]`).join("; ")}`);
   if (p.axis) L.push(`- Trục đối: ${p.axis.name} (${p.axis.selfPalace} ⇄ ${p.axis.oppositePalace})`);
   if (p.triangle) L.push(`- Vòng tam hợp: ${p.triangle.name} (${p.triangle.palaces.join(" – ")})`);
-  if (p.specialPatterns.length) L.push(`- Cách cục đặc biệt: ${p.specialPatterns.map((s) => `${s.name}${s.merged?.length ? ` (gồm cả: ${s.merged.join("; ")})` : ""} — vì sao thành cách: ${(s.evidenceLines ?? [s.evidence]).join("; ")}${s.lyDoLoai ? `. Lý do xếp loại: ${s.lyDoLoai}` : ""}`).join(" | ")}`);
-  if (p.cachCuc.length) L.push(`- Cách cục khớp: ${p.cachCuc.map((c) => `${c.label || c.name}${c.merged?.length ? ` (gồm cả: ${c.merged.join("; ")})` : ""}${c.evidence.length ? ` — vì sao thành cách: ${c.evidence.join("; ")}` : ""}${c.lyDoLoai ? `. Lý do xếp loại: ${c.lyDoLoai}` : ""}${c.outcomeSummary ? `. ${c.outcomeSummary}` : ""}`).join(" | ")}`);
+  if (p.specialPatterns.length) L.push(`- Cách cục đặc biệt: ${p.specialPatterns.map((s) => `${s.name} ${cachTag(s.cachType, s.tier)}${s.merged?.length ? ` (gồm cả: ${s.merged.join("; ")})` : ""} — vì sao thành cách: ${(s.evidenceLines ?? [s.evidence]).join("; ")}${s.lyDoLoai ? `. Lý do xếp loại: ${s.lyDoLoai}` : ""}`).join(" | ")}`);
+  const pCombo = comboLine(p.cachSummary.comboKinhDien);
+  if (p.specialPatterns.length || p.cachCuc.length) L.push(`- Tổng hợp cách cục: ${summaryLine({ dacCach: p.cachSummary.dacCach.length, phanViKyCach: p.cachSummary.phanViKyCach.length, phaCach: p.cachSummary.phaCach.length, cach: p.cachSummary.cach.length })}${pCombo ? ` · tổ hợp kinh điển: ${pCombo}` : ""}`);
+  if (p.cachCuc.length) L.push(`- Cách cục khớp: ${p.cachCuc.map((c) => `${c.label || c.name} ${cachTag(c.cachType, c.tier, c.derived)}${c.merged?.length ? ` (gồm cả: ${c.merged.join("; ")})` : ""}${c.evidence.length ? ` — vì sao thành cách: ${c.evidence.join("; ")}` : ""}${c.lyDoLoai ? `. Lý do xếp loại: ${c.lyDoLoai}` : ""}${c.outcomeSummary ? `. ${c.outcomeSummary}` : ""}`).join(" | ")}`);
   L.push("");
 
   if (level === "full") {
@@ -647,12 +734,14 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
     if (p.triangle && first(`tr:${p.triangle.id}`)) L.push(`${h2} Vòng tam hợp: ${p.triangle.name}`, "", ...layersMd(p.triangle.layers, L3, prose.layers));
     for (const s of p.specialPatterns) {
       const proof = [`Vì sao thành cách: ${(s.evidenceLines ?? [s.evidence]).join("; ")}`, ...(s.lyDoLoai ? [`Lý do xếp loại: ${s.lyDoLoai}`] : [])];
-      if (!first(`sp:${s.id}`)) { L.push(`${h2} Cách cục đặc biệt: ${s.name}`, "", ...proof, ""); continue; }
-      L.push(`${h2} Cách cục đặc biệt: ${s.name}`, "", ...proof, "", ...layersMd(s.layers, L3, prose.layers));
+      const spHead = `${h2} Cách cục đặc biệt: ${s.name} ${cachTag(s.cachType, s.tier)}`;
+      if (!first(`sp:${s.id}`)) { L.push(spHead, "", ...proof, ""); continue; }
+      L.push(spHead, "", ...proof, "", ...layersMd(s.layers, L3, prose.layers));
     }
     for (const c of p.cachCuc) {
       if (!first(`cc:${c.name}`)) continue; // đã mô tả ở cung trước; tên vẫn nằm trong danh sách "Cách cục khớp" phía trên
-      L.push(`${h2} Cách cục: ${c.label || c.name}`, "");
+      L.push(`${h2} Cách cục: ${c.label || c.name} ${cachTag(c.cachType, c.tier, c.derived)}`, "");
+      if (c.merged?.length) L.push(`Gồm cả: ${c.merged.join("; ")}`, "");
       if (c.evidence.length) L.push(`Vì sao thành cách: ${c.evidence.join("; ")}`, "");
       if (c.lyDoLoai) L.push(`Lý do xếp loại: ${c.lyDoLoai}`, "");
       L.push(c.description, "");
@@ -697,6 +786,26 @@ function renderChartMarkdown(j: ChartExportJson, level: ExportLevel): string {
   L.push("## Điểm nhấn toàn lá số", "");
   L.push(`- Thái Tuế tại: ${hl.thaiTueBranch ?? "—"} · La Võng: ${hl.laVongBranches.join(", ") || "—"} · Triệt: ${hl.trietBranches.join(", ") || "—"} · Tuần: ${hl.tuanBranches.join(", ") || "—"}`);
   if (hl.topPatterns.length) L.push(`- Cách cục nổi bật: ${hl.topPatterns.map((p) => `${p.name} — ${p.evidence}`).join("; ")}`);
+  L.push("");
+
+  const cs = j.cachCucSummary;
+  const chartCombo = comboLine(cs.comboKinhDien);
+  L.push("## Cách cục toàn lá số", "");
+  L.push("Loại: Đắc cách (kỳ cách) · Phản vi kỳ cách (xấu hóa tốt) · Phá cách (tốt bị phá) · Cách (chiều thuận nghịch tùy sao hội). Tier: kinh điển (cổ thư nêu, hiện trên lá số) · phối hợp phụ (chỉ ở trang cung).", "");
+  L.push(`- Tổng: ${summaryLine(cs.totals)}${chartCombo ? ` · tổ hợp kinh điển: ${chartCombo}` : ""}`);
+  for (const b of cs.byPalace) {
+    const groups = (
+      [
+        ["Đắc cách", b.dacCach],
+        ["Phản vi kỳ cách", b.phanViKyCach],
+        ["Phá cách", b.phaCach],
+        ["Cách", b.cach],
+      ] as const
+    ).filter(([, names]) => names.length);
+    if (!groups.length) continue;
+    const combo = comboLine(b.comboKinhDien);
+    L.push(`- ${b.palace} (${b.branch})${combo ? ` [${combo}]` : ""}: ${groups.map(([label, names]) => `${label}: ${names.join(", ")}`).join(" · ")}`);
+  }
   L.push("");
 
   if (j.trangSinhTriads.length) {
