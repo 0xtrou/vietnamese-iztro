@@ -187,6 +187,21 @@ export function annotationShortLabel(ann: Annotation): string {
   }
 }
 
+/** Câu đọc thành tiếng cho chip (TTS): lời thường, không ký hiệu. */
+export function annotationSpeech(ann: Annotation): string {
+  switch (ann.kind) {
+    case "star": {
+      const b = ann.brightness ? (BRIGHTNESS_FULL[ann.brightness] ?? ann.brightness).toLowerCase() : "";
+      return `${ann.star}${b ? ` ${b}` : ""}${ann.mutagen ? ` hóa ${ann.mutagen}` : ""} tại ${ann.palace}`;
+    }
+    case "out":
+    case "in":
+      return `${ann.fromPalace} phi hóa ${ann.mutagen ?? ""} nhập ${ann.toPalace}`.replace(/\s+/g, " ");
+    case "axis":
+      return `trục ${ann.axisA}, ${ann.axisB}${ann.block ? `, ${ann.block} án ngữ` : ""}`;
+  }
+}
+
 /** Tooltip title (1 dòng tiêu đề). */
 export function annotationTitle(ann: Annotation): string {
   switch (ann.kind) {
