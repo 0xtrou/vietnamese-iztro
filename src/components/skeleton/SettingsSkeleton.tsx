@@ -20,7 +20,7 @@ function LensBody() {
       <section style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {eyebrow(70)}
         {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} style={{ display: "flex", gap: 12, minHeight: 72, padding: "10px 12px", borderRadius: 10, border: "1px solid var(--rule)", boxSizing: "border-box" }}>
+          <div key={i} style={{ display: "flex", gap: 12, minHeight: 80, padding: "10px 12px", borderRadius: 10, border: "1px solid var(--rule)", boxSizing: "border-box" }}>
             <Skel w={18} h={18} r={999} style={{ flexShrink: 0, marginTop: 2 }} />
             <div style={{ display: "flex", flexDirection: "column", gap: 6, flexGrow: 1, minWidth: 0 }}>
               <Skel w={i === 0 ? 150 : 90} h={14} r={4} />
@@ -34,7 +34,7 @@ function LensBody() {
         {eyebrow(76)}
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
           {Array.from({ length: 2 }).map((_, i) => (
-            <div key={i} style={{ display: "flex", flexDirection: "column", gap: 6, minHeight: 90, padding: "10px 12px", borderRadius: 10, border: "1px solid var(--rule)", boxSizing: "border-box", minWidth: 0 }}>
+            <div key={i} style={{ display: "flex", flexDirection: "column", gap: 6, minHeight: 82, padding: "10px 12px", borderRadius: 10, border: "1px solid var(--rule)", boxSizing: "border-box", minWidth: 0 }}>
               <Skel w={80} h={14} r={4} />
               <Skel w="100%" h={11} r={4} />
               <Skel w="80%" h={11} r={4} />
@@ -47,6 +47,7 @@ function LensBody() {
         <Skel w={180} h={16} r={4} />
         <Skel w="90%" h={11} r={4} />
         <Skel w="60%" h={11} r={4} />
+        <Skel w="45%" h={11} r={4} />
       </section>
     </div>
   );
