@@ -91,7 +91,9 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
   const chartId = /^\/chart\/([^/]+)/.exec(usePathname() ?? "")?.[1] ?? null;
   const cachCuc = useCachCuc(chartId, period);
   const cachCucRow = cachCuc.status === "ready" ? cachCuc.byBranch.get(cell.branch) : undefined;
-  const cachCucNames = cachCucRow ? [...cachCucRow.cachCuc.map((c) => c.label || c.name), ...cachCucRow.specialPatterns.map((s) => s.name)] : [];
+  const cachCucNames = cachCucRow ? [...cachCucRow.cachCuc.filter((c) => c.tier === "kinh_dien").map((c) => c.label || c.name), ...cachCucRow.specialPatterns.map((s) => s.name)] : [];
+  const cachCucPhu = cachCucRow ? cachCucRow.cachCuc.filter((c) => c.tier !== "kinh_dien").length : 0;
+  const cachCucAny = cachCucNames.length + cachCucPhu > 0;
 
   const pack = useMemo(() => {
     if (!index) return null;
@@ -180,10 +182,12 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
           <span style={{ fontSize: 13, color: "var(--ink-soft)", fontStyle: "italic" }}>Chưa tải được cách cục.</span>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 14, lineHeight: 1.55, minWidth: 0 }}>
-            <div style={{ color: cachCucNames.length ? "var(--ink)" : "var(--ink-soft)", fontStyle: cachCucNames.length ? undefined : "italic", overflowWrap: "anywhere" }}>
-              {cachCucNames.length ? `Cách cục: ${cachCucNames.join(", ")}` : "Cung này chưa khớp cách cục nào trong kho."}
+            <div style={{ color: cachCucAny ? "var(--ink)" : "var(--ink-soft)", fontStyle: cachCucAny ? undefined : "italic", overflowWrap: "anywhere" }}>
+              {cachCucNames.length
+                ? `Cách cục: ${cachCucNames.join(", ")}${cachCucPhu ? ` và ${cachCucPhu} phối hợp phụ` : ""}`
+                : cachCucPhu ? `Cách cục: ${cachCucPhu} phối hợp phụ` : "Cung này chưa khớp cách cục nào trong kho."}
             </div>
-            {chartId && cachCucNames.length > 0 && (
+            {chartId && cachCucAny && (
               <Link
                 href={`/chart/${chartId}/palace/${encodeURIComponent(cell.branch)}${periodQuery(period)}#${CACH_CUC_ANCHOR}`}
                 style={{ color: "var(--accent)", fontSize: 13, minHeight: 32, display: "inline-flex", alignItems: "center" }}

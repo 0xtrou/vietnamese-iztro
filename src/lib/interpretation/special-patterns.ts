@@ -38,7 +38,7 @@ const PATTERNS: Record<string, PatternBundle> = {
     layers: {
       truyenthong: {
         title: "Vô chính diệu, Tuần hoặc Triệt án ngữ, đủ Tam Không",
-        body: "Mệnh không có chính tinh, có Tuần hoặc Triệt án ngữ tại cung, và đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính. Theo Sơn Chu và lyso.vn, Tam Không là Tuần, Triệt, Thiên Không; Địa Không không tính. Đắc Tam Không thì không lấy chính tinh xung chiếu làm tọa thủ, Mệnh được đọc bằng chính nó (Tân Biên thì coi chính tinh xung chiếu như chính tinh tọa thủ cho mọi cung vô chính diệu). Cổ thư nói cách này phát theo giai đoạn, bạo phát bạo tàn, có thay đổi bất ngờ; Mệnh Hỏa hoặc Mệnh Kim được nói là hưởng mạnh, Hỏa đẹp hơn Kim.",
+        body: "Mệnh không có chính tinh, đắc Tam Không theo một trong hai dạng: (a) Tuần hoặc Triệt án ngữ tại cung và đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính (Sơn Chu, Chân Truyền); (b) một sao Không thủ, hai sao Không còn lại chiếu từ hai cung tam hợp, dạng tốt nhất theo lyso.vn 2010. Theo Sơn Chu và lyso.vn, Tam Không là Tuần, Triệt, Thiên Không; Địa Không không tính. Đắc Tam Không thì không lấy chính tinh xung chiếu làm tọa thủ, Mệnh được đọc bằng chính nó (Tân Biên thì coi chính tinh xung chiếu như chính tinh tọa thủ cho mọi cung vô chính diệu). Cổ thư nói cách này phát theo giai đoạn, bạo phát bạo tàn, có thay đổi bất ngờ; Mệnh Hỏa hoặc Mệnh Kim được nói là hưởng mạnh, Hỏa đẹp hơn Kim.",
       },
       tamly: {
         title: "Cung trống có Không thủ",
@@ -57,7 +57,7 @@ const PATTERNS: Record<string, PatternBundle> = {
     layers: {
       truyenthong: {
         title: "Vô chính diệu, đủ Tam Không nhưng không án ngữ",
-        body: "Mệnh không có chính tinh, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính nhưng Tuần, Triệt không án ngữ tại cung (như Thiên Không thủ, Tuần Triệt chiếu về). Theo Sơn Chu đây là kiến Không, chưa phải đắc Tam Không. Theo lyso.vn 2010, một sao Không thủ Mệnh và hai sao Không khác ở thế tam hợp chiếu là tốt nhất, nên thế này vẫn được coi là dạng đẹp. Bản luận nêu cả hai cách.",
+        body: "Mệnh không có chính tinh, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính nhưng không phải Tuần hoặc Triệt thủ, cũng không phải thế một Không thủ, hai Không chiếu từ hai cung tam hợp (vd một sao Không đến từ xung chiếu). Theo Sơn Chu đây là kiến Không, chưa phải đắc Tam Không.",
       },
       tamly: {
         title: "Sức nén chiếu từ xa",

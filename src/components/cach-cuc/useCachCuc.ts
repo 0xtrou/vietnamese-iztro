@@ -7,6 +7,8 @@ export interface CachCucItem {
   name: string;
   label: string;
   category: string;
+  tier: "kinh_dien" | "phu";
+  cachType: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach";
   description: string;
   outcomeSummary: string | null;
   lightSide: string | null;
@@ -26,6 +28,13 @@ export interface PalaceCachCuc {
   cachCuc: CachCucItem[];
   specialPatterns: SpecialPatternItem[];
 }
+
+export const CACH_TYPE_LABEL: Record<CachCucItem["cachType"], string> = {
+  ky_cach: "Kỳ cách",
+  phan_vi_ky_cach: "Phản vi kỳ cách",
+  pha_cach: "Phá cách",
+  cach: "Cách",
+};
 
 export const CACH_CUC_ANCHOR = "cach-cuc";
 

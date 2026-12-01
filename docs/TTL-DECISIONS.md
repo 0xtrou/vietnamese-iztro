@@ -159,10 +159,12 @@ Các dòng trong mục B chỉ ghi nhận quyết định đã chốt, không ki
 Nguồn: Sơn Chu "Đôi điều về 12 cung vô chính diệu" (sonchu.vn); lyso.vn 2019 "Cung Vô Chính Diệu gặp Tuần, Triệt án ngữ"; lyso.vn 2010 "Mẫu người mệnh vô chính diệu"; cohoc.net "Cụ Thiên Lương: Để giải đoán Mệnh vô chính diệu". Tiêu đề và trích dẫn do chủ dự án cung cấp; phiên làm việc không tải lại được trang gốc nên chưa ghi URL đầy đủ.
 
 - **Tam Không = Tuần, Triệt, Thiên Không. KHÔNG tính Địa Không** (Sơn Chu: Mệnh vô chính diệu được Tuần, Triệt và Địa Không hợp chiếu thì không tính là đắc Tam Không; lyso.vn: không tính sao Địa Không).
-- **Đắc Tam Không** (`Menh VCD Dac Tam Khong`): Mệnh vô chính diệu có Tuần hoặc Triệt thủ (án ngữ; cung thứ hai của cặp cũng tính là thủ), đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính.
-- **Kiến Không** (`Menh VCD Kien Khong`, Sơn Chu): đủ ba sao Không trong tam phương tứ chính nhưng Tuần, Triệt không án ngữ tại Mệnh. Ghi kèm lyso.vn 2010: một sao Không thủ, hai sao Không khác ở thế tam hợp chiếu là tốt nhất, không quy định sao nào thủ; thế kiến Không vẫn được coi là dạng đẹp. Luận giải nêu cả hai cách.
-- **Cung vô chính diệu gặp Tam Không** (`Cung VCD Gap Tam Khong`): mọi cung khác Mệnh, vô chính diệu, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính (có án ngữ hay không). Các nguồn viết chủ yếu cho Mệnh, có mở rộng sang Phúc Đức, Điền Trạch, Phu Thê; không nguồn nào nói Quan Lộc hay cung khác, nên các cung ấy là cách đọc mở rộng (nêu rõ trong luật và payload).
-- **Lệ không mượn:** đắc Tam Không thì không lấy chính tinh xung chiếu làm tọa thủ (Sơn Chu, lyso.vn). Payload nêu lệ này làm chính khi có Tuần hoặc Triệt án ngữ tại cung, kèm câu "Tân Biên thì coi chính tinh xung chiếu như chính tinh tọa thủ cho mọi cung vô chính diệu". Kiến Không và cung khác chưa án ngữ: payload ghi lệ này chưa chắc áp, đọc dè dặt, nêu cả hai cách.
+- **Đắc Tam Không** (cung vô chính diệu, Mệnh hoặc cung khác) có hai dạng, chủ dự án chốt thêm sau PR #27 (áp lyso.vn 2010 vào tên gọi "đắc"):
+  - **Dạng (a)** (Sơn Chu, Chân Truyền; lyso.vn 2019): Tuần hoặc Triệt thủ (án ngữ; cung thứ hai của cặp cũng tính là thủ), đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính.
+  - **Dạng (b)** (lyso.vn 2010 "Mẫu người mệnh vô chính diệu": "một sao Không thủ Mệnh, hai sao Không khác ở thế tam hợp chiếu là tốt nhất", không quy định sao nào thủ): một sao Không thủ tại cung, hai sao Không còn lại đều chiếu từ cung tam hợp. Vì (a) đã gồm mọi thế có Tuần hoặc Triệt thủ, luật (b) chỉ còn là thế Thiên Không thủ (loại Tuần, Triệt thủ để hai dạng không trùng).
+- **Kiến Không** (Sơn Chu) chỉ còn là phần còn lại: đủ ba sao Không trong tam phương tứ chính nhưng không thỏa (a) lẫn (b), vd một sao Không đến từ xung chiếu hoặc không sao Không nào thủ. Luật dùng `excluded_stars` [Tuần, Triệt] và ràng buộc mới `not_all_where` của engine (loại thế "Thiên Không thủ, Tuần và Triệt tam hợp").
+- **Cung khác Mệnh:** cùng định nghĩa, một luật cho mỗi trạng thái (đắc dạng a, đắc dạng b, kiến Không) trên 11 cung. Các nguồn viết chủ yếu cho Mệnh, có mở rộng sang Phúc Đức, Điền Trạch, Phu Thê (và vận hạn); cung khác (vd Quan Lộc) là đọc mở rộng, nêu rõ trong luật và payload. Ca kiểm: lá số 1996-09-21 giờ Tý nam, Quan Lộc (Sửu) vô chính diệu có Thiên Không thủ, Triệt tam hợp từ Tỵ, Tuần tam hợp từ Dậu: đắc Tam Không dạng (b).
+- **Lệ không mượn:** đắc Tam Không (cả dạng a và b) thì không lấy chính tinh xung chiếu làm tọa thủ (Sơn Chu, lyso.vn). Payload nêu lệ này làm chính, ghi rõ dạng (a) hay (b), kèm câu "Tân Biên thì coi chính tinh xung chiếu như chính tinh tọa thủ cho mọi cung vô chính diệu". Kiến Không: payload ghi lệ này chưa chắc áp, đọc dè dặt, nêu cả hai cách.
 - **Điều kiện phụ (nêu trong luận giải và payload, không chặn detection):** hành bản mệnh (nạp âm năm sinh) Hỏa hoặc Kim hưởng mạnh, Hỏa đẹp hơn Kim, hành khác không hưởng mấy (lyso.vn); một số nguồn nói hợp Hỏa và Thổ. Phú quý theo giai đoạn, bạo phát bạo tàn, có thay đổi bất ngờ (lời cổ thư), diễn đạt theo khung phản chiếu. Cụ Thiên Lương (cohoc.net) ghi nhận có Mệnh vô chính diệu không đắc Không vẫn khá, có Mệnh đắc Tam Không lại kém.
 
 ### Bổ sung theo Tân Biên (tb.txt, PDF tuvithuchanh.com)
@@ -178,12 +180,13 @@ Nguồn: Sơn Chu "Đôi điều về 12 cung vô chính diệu" (sonchu.vn); ly
 |---|---|---|
 | Tam Không | Tuần, Triệt, Thiên Không | Tân Biên không định nghĩa; giải phú gồm Tuần, Triệt án ngữ và Thiên Không, Địa Không hội hợp |
 | Địa Không | không tính | được tính |
-| Án ngữ | Tuần hoặc Triệt thủ; có thế kiến Không (không án ngữ) | Tuần, Triệt án ngữ; không có thế kiến Không |
+| Đắc Tam Không | dạng (a) Tuần hoặc Triệt thủ, dạng (b) một Không thủ + hai Không tam hợp; kiến Không là phần còn lại | Tuần, Triệt án ngữ; không có thế kiến Không |
 | Chính tinh xung chiếu | không lấy làm tọa thủ khi đắc | coi như tọa thủ cho mọi cung vô chính diệu |
 | Hành bản mệnh | Hỏa, Kim hưởng mạnh | không nói |
 | Cung khác Mệnh | mở rộng Phúc Đức, Điền Trạch, Phu Thê | Phúc Đức (Tam Không), Điền Trạch (Tuần, Triệt) |
 
 ### Triển khai
 
-- `src/lib/interpretation/tam-khong.ts` (phát hiện đắc, kiến, cung khác, kèm cờ khớp thêm theo Tân Biên và Song Lộc), special pattern `tam-khong-dac`, `tam-khong-kien`, `tam-khong-cung`, `tam-khong-tan-bien`, khối "CÁCH VÔ CHÍNH DIỆU ĐẮC TAM KHÔNG" trong prompt cung, luận giải chung, khung lá số (cách chính trước, Tân Biên sau).
-- `KNOWLEDGE_VERSION` k16, `PROMPT_VERSION` p7.4-tam-khong-son-chu. Test: `tests/tam-khong.test.ts` (có ca Quan Lộc: sinh 1996-09-21 giờ Tý, nam, dương lịch; Quan Lộc tại Sửu vô chính diệu, Thiên Không thủ, Triệt chiếu từ Tỵ, Tuần chiếu từ Dậu).
+- `src/lib/interpretation/tam-khong.ts` (phát hiện đắc, kiến, cung khác, kèm cờ khớp thêm theo Tân Biên và Song Lộc), special pattern `tam-khong-dac`, `tam-khong-kien`, `tam-khong-cung-dac`, `tam-khong-cung-kien`, `tam-khong-tan-bien`, khối "CÁCH VÔ CHÍNH DIỆU ĐẮC TAM KHÔNG" trong prompt cung, luận giải chung, khung lá số (cách chính trước, Tân Biên sau).
+- Luật chính: `Menh VCD Dac Tam Khong` (a), `Menh VCD Dac Tam Khong Tam Hop` (b), `Menh VCD Kien Khong`, `Cung VCD Dac Tam Khong` (a), `Cung VCD Dac Tam Khong Tam Hop` (b), `Cung VCD Kien Khong`. Engine thêm `not_all_where`.
+- `KNOWLEDGE_VERSION` k17, `PROMPT_VERSION` p7.5-tam-khong-dac. Test: `tests/tam-khong.test.ts` (có ca Quan Lộc: sinh 1996-09-21 giờ Tý, nam, dương lịch; Quan Lộc tại Sửu vô chính diệu, Thiên Không thủ, Triệt chiếu từ Tỵ, Tuần chiếu từ Dậu).

@@ -8,7 +8,7 @@ import type { PeriodInfo } from "@/lib/iztro-service";
 import { useSettings } from "@/lib/settings-context";
 import { Skel, SkelRegion } from "@/components/skeleton/Skel";
 import { Markdown } from "@/components/Markdown";
-import { CACH_CUC_ANCHOR, useCachCuc, type CachCucItem, type SpecialPatternItem } from "./useCachCuc";
+import { CACH_CUC_ANCHOR, CACH_TYPE_LABEL, useCachCuc, type CachCucItem, type SpecialPatternItem } from "./useCachCuc";
 
 const eyebrow = { fontSize: 11, letterSpacing: 1.3, textTransform: "uppercase" as const, color: "var(--ink-soft)", fontWeight: 600 };
 const card = { border: "1px solid var(--rule)", borderRadius: 10, background: "var(--paper)", minWidth: 0 };
@@ -18,6 +18,9 @@ export function CachCucBlock({ branch, period, chartId }: { branch: string; peri
   const { layer } = useSettings();
   const row = state.status === "ready" ? state.byBranch.get(branch) : undefined;
   const total = row ? row.cachCuc.length + row.specialPatterns.length : 0;
+  const classic = row?.cachCuc.filter((c) => c.tier === "kinh_dien") ?? [];
+  const minor = row?.cachCuc.filter((c) => c.tier !== "kinh_dien") ?? [];
+  const sub = { ...eyebrow, marginTop: 2 };
 
   return (
     <section
@@ -47,8 +50,11 @@ export function CachCucBlock({ branch, period, chartId }: { branch: string; peri
       )}
       {state.status === "ready" && row && total > 0 && (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          {row.cachCuc.map((c) => <CachCucCard key={c.name} item={c} />)}
+          {(classic.length > 0 || row.specialPatterns.length > 0) && <div style={sub}>Cách cục kinh điển</div>}
+          {classic.map((c) => <CachCucCard key={c.name} item={c} />)}
           {row.specialPatterns.map((s) => <SpecialCard key={s.id} item={s} layer={layer} />)}
+          {minor.length > 0 && <div style={sub}>Phối hợp phụ</div>}
+          {minor.map((c) => <CachCucCard key={c.name} item={c} />)}
         </div>
       )}
     </section>
@@ -61,6 +67,7 @@ function CachCucCard({ item }: { item: CachCucItem }) {
     <details style={{ ...card, padding: "10px 12px" }}>
       <summary style={{ cursor: hasMore ? "pointer" : "default", listStyle: hasMore ? undefined : "none", minHeight: 44, display: "flex", flexDirection: "column", justifyContent: "center", gap: 2 }}>
         <span style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, lineHeight: 1.35, overflowWrap: "anywhere" }}>{item.label || item.name}</span>
+        <TypeChip type={item.cachType} />
         {item.outcomeSummary && <span style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.55 }}>{item.outcomeSummary}</span>}
       </summary>
       {hasMore && (
@@ -105,5 +112,14 @@ function SpecialCard({ item, layer }: { item: SpecialPatternItem; layer: string 
         </div>
       )}
     </div>
+  );
+}
+
+/** Chip nhãn loại — vuông góc (không bo). */
+function TypeChip({ type }: { type: CachCucItem["cachType"] }) {
+  return (
+    <span style={{ alignSelf: "flex-start", fontSize: 11, letterSpacing: 0.4, fontWeight: 600, padding: "1px 6px", border: "1px solid var(--rule)", borderRadius: 0, color: "var(--ink-soft)", background: "var(--paper-deep)" }}>
+      {CACH_TYPE_LABEL[type]}
+    </span>
   );
 }

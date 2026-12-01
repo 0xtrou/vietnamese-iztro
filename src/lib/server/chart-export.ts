@@ -107,7 +107,7 @@ export interface ExportPalace {
   axis: { id: string; name: string; selfPalace: string; oppositePalace: string; layers: unknown; questions: string[] } | null;
   triangle: { id: string; name: string; palaces: string[]; layers: unknown; questions: string[] } | null;
   specialPatterns: { id: string; name: string; scope: string; evidence: string; layers: unknown }[];
-  cachCuc: { name: string; label: string; category: string; description: string; outcomeSummary: string | null; lightSide: string | null; shadowSide: string | null }[];
+  cachCuc: { name: string; label: string; category: string; tier: "kinh_dien" | "phu"; cachType: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach"; description: string; outcomeSummary: string | null; lightSide: string | null; shadowSide: string | null }[];
   questions: string[];
   /** Lưu sao của năm (chỉ khi Lưu Niên). */
   yearly?: { suiqianStar: string | null; jiangqianStar: string | null; yearlyMutagens: { key: string; star: string }[]; extraStars: { name: string; type: string }[] };
@@ -232,11 +232,17 @@ function mutagenLabel(key: string): string {
   return MUTAGEN_LABELS[key as MutagenKey] ?? key;
 }
 
+const CACH_TYPES = ["ky_cach", "phan_vi_ky_cach", "pha_cach", "cach"] as const;
+
 function toCachCuc(m: CachCucMatch): ExportPalace["cachCuc"][number] {
+  // tier / cach_type là field tuỳ chọn (kho chưa gắn thì mặc định phu / cach).
+  const raw = m as unknown as { tier?: unknown; cach_type?: unknown };
   return {
     name: m.name,
     label: m.vi_label,
     category: m.category,
+    tier: raw.tier === "kinh_dien" ? "kinh_dien" : "phu",
+    cachType: (CACH_TYPES as readonly unknown[]).includes(raw.cach_type) ? (raw.cach_type as (typeof CACH_TYPES)[number]) : "cach",
     description: m.description,
     outcomeSummary: m.outcome_summary,
     lightSide: m.light_side,
