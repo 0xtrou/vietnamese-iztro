@@ -11,7 +11,8 @@ import { MUTAGEN_LABELS, PHI_HOA_LABELS, type MutagenKey } from "@/lib/iztro-ser
 import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
 import { HOA_VAR, MIEN_VAR } from "@/lib/mien";
 import { useKnowledge } from "@/lib/knowledge-context";
-import type { CellModel, StarLine } from "./map-data";
+import { CACH_TYPE_LABEL } from "@/components/cach-cuc/useCachCuc";
+import type { CellCachLine, CellModel, CachType, StarLine } from "./map-data";
 
 export function starColor(name: string): string {
   const el = elementOf(name);
@@ -74,11 +75,15 @@ export interface MapCellProps {
   onSelect: (branch: string) => void;
   /** Ghim "Đã luận" khi cung này có bản luận giải đã lưu. */
   pin?: boolean;
+  /** Cách cục kinh điển khớp tại cung (đã tải lười; rỗng khi đang tải / không có). */
+  cach?: CellCachLine[];
   setRef: (branch: string, el: HTMLDivElement | null) => void;
 }
 
-export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, pin, setRef }: MapCellProps) {
+export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, pin, cach, setRef }: MapCellProps) {
   const compact = mode === "compact";
+  const cachLines = cach ?? [];
+  const cachAria = cachLines.length > 0 ? ` Cách cục: ${cachLines.map((l) => (l.type ? `${l.name} (${CACH_TYPE_LABEL[l.type]})` : l.name)).join("; ")}.` : "";
   const tint = cell.mien ? MIEN_VAR[cell.mien] : "var(--paper-deep)";
   const differs = cell.natalName !== cell.periodName;
   const pinned = !!pin;
@@ -89,7 +94,7 @@ export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, pin, set
       role="button"
       tabIndex={0}
       aria-pressed={selected}
-      aria-label={`Cung ${cell.periodName}, ${cell.stem} ${cell.branch}${cell.isBody ? (cell.natalName === "Mệnh" ? ". Cung Thân, Thân cư Mệnh" : ". Cung Thân") : ""}. Bấm để xem chi tiết cung.`}
+      aria-label={`Cung ${cell.periodName}, ${cell.stem} ${cell.branch}${cell.isBody ? (cell.natalName === "Mệnh" ? ". Cung Thân, Thân cư Mệnh" : ". Cung Thân") : ""}.${cachAria} Bấm để xem chi tiết cung.`}
       onClick={() => onSelect(cell.branch)}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -164,7 +169,7 @@ export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, pin, set
         </span>
       )}
 
-      {compact ? <CompactBody cell={cell} /> : <FullBody cell={cell} />}
+      {compact ? <CompactBody cell={cell} cach={cachLines} /> : <FullBody cell={cell} cach={cachLines} />}
     </div>
   );
 }
@@ -184,7 +189,7 @@ function StarRow({ s, size, bold }: { s: StarLine; size: number; bold?: boolean 
   );
 }
 
-function FullBody({ cell }: { cell: CellModel }) {
+function FullBody({ cell, cach }: { cell: CellModel; cach: CellCachLine[] }) {
   const { index } = useKnowledge();
   const tsEssence = cell.changsheng ? index?.trangSinhStar.get(cell.changsheng)?.essence : undefined;
   const tsTip = cell.changsheng ? `Vòng Tràng Sinh: ${cell.changsheng}${tsEssence ? ` — ${tsEssence}` : ""}` : undefined;
@@ -250,6 +255,8 @@ function FullBody({ cell }: { cell: CellModel }) {
         </div>
       )}
 
+      <CachList cach={cach} />
+
       <div style={{ marginTop: "auto", paddingTop: 4, display: "flex", flexDirection: "column", gap: 4 }}>
         {(cell.triet || cell.tuan) && (
           <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
@@ -310,7 +317,7 @@ function FullBody({ cell }: { cell: CellModel }) {
   );
 }
 
-function CompactBody({ cell }: { cell: CellModel }) {
+function CompactBody({ cell, cach }: { cell: CellModel; cach: CellCachLine[] }) {
   const stars = cell.major.length > 0 ? cell.major : cell.minor.slice(0, 2);
   const abbr = (b: string | null) => (b ? b.slice(0, 1) : "");
   return (
@@ -324,6 +331,7 @@ function CompactBody({ cell }: { cell: CellModel }) {
           </div>
         ))}
       </div>
+      <CachList cach={cach} compact />
       <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 3, fontSize: 9.5, color: "var(--ink-soft)" }}>
         <span style={{ whiteSpace: "nowrap" }}>{cell.branch}</span>
         <span style={{ display: "flex", gap: 2 }} aria-hidden>
@@ -333,5 +341,49 @@ function CompactBody({ cell }: { cell: CellModel }) {
         </span>
       </div>
     </>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Cách cục kinh điển: chip loại vuông (không bo) + tên nguyên văn, xuống dòng đủ, không cắt.
+
+const CHIP_TONE: Record<CachType, { color: string; border: string; bg: string }> = {
+  ky_cach: { color: "var(--accent)", border: "var(--accent)", bg: "var(--paper-raised)" },
+  phan_vi_ky_cach: { color: "var(--accent)", border: "var(--accent)", bg: "var(--paper-raised)" },
+  pha_cach: { color: "var(--ink-soft)", border: "var(--ink-soft)", bg: "var(--paper-raised)" },
+  cach: { color: "var(--ink-soft)", border: "var(--rule)", bg: "var(--paper-deep)" },
+};
+
+function CachList({ cach, compact }: { cach: CellCachLine[]; compact?: boolean }) {
+  if (cach.length === 0) return null;
+  return (
+    <div
+      data-cach-cuc
+      style={{ borderTop: "1px dashed var(--rule)", paddingTop: compact ? 2 : 4, display: "flex", flexDirection: "column", gap: compact ? 2 : 3, minWidth: 0 }}
+    >
+      {cach.map((l) => {
+        const tone = l.type ? CHIP_TONE[l.type] : null;
+        const typeLabel = l.type ? CACH_TYPE_LABEL[l.type] : null;
+        return (
+          <div
+            key={l.key}
+            title={l.tip ?? undefined}
+            style={{ display: "flex", flexDirection: compact ? "column" : "row", alignItems: "flex-start", flexWrap: "wrap", gap: compact ? 1 : "1px 6px", minWidth: 0, lineHeight: 1.3 }}
+          >
+            {typeLabel && tone && (
+              <span
+                style={{
+                  flexShrink: 0, fontSize: compact ? 8.5 : 9.5, fontWeight: 600, lineHeight: 1.3, letterSpacing: 0.2, padding: compact ? "0 3px" : "0 5px",
+                  border: `1px solid ${tone.border}`, borderRadius: 0, color: tone.color, background: tone.bg, whiteSpace: "nowrap",
+                }}
+              >
+                {typeLabel}
+              </span>
+            )}
+            <span style={{ fontFamily: "var(--serif)", fontSize: compact ? 10 : 12, fontWeight: 500, color: "var(--ink)", ...ellipsis }}>{l.name}</span>
+          </div>
+        );
+      })}
+    </div>
   );
 }
