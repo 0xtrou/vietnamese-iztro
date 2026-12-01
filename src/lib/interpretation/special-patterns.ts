@@ -229,11 +229,11 @@ const PATTERNS: Record<string, PatternBundle> = {
 /** Hạng (tier) và loại (cachType) của từng special pattern; khớp 2 cột content/cach_cuc.jsonl. */
 const PATTERN_TAGS: Record<string, Pick<SpecialPatternMatch, "tier" | "cachType">> = {
   "la-vong": { tier: "kinh_dien", cachType: "cach" },
-  "tam-khong-dac": { tier: "kinh_dien", cachType: "ky_cach" },
-  "tam-khong-cung-dac": { tier: "kinh_dien", cachType: "ky_cach" },
+  "tam-khong-dac": { tier: "kinh_dien", cachType: "phan_vi_ky_cach" },
+  "tam-khong-cung-dac": { tier: "kinh_dien", cachType: "phan_vi_ky_cach" },
   "tam-khong-kien": { tier: "kinh_dien", cachType: "cach" },
   "tam-khong-cung-kien": { tier: "kinh_dien", cachType: "cach" },
-  "tam-khong-tan-bien": { tier: "kinh_dien", cachType: "ky_cach" },
+  "tam-khong-tan-bien": { tier: "kinh_dien", cachType: "phan_vi_ky_cach" },
   "tu-phu-vu-tuong": { tier: "kinh_dien", cachType: "ky_cach" },
   "sat-pha-tham-hoi-menh": { tier: "phu", cachType: "cach" }, // bộ sao, không phải cách cổ thư (TTL-DECISIONS A.1)
   "triet-o-menh": { tier: "phu", cachType: "cach" },

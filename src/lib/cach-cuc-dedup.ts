@@ -50,6 +50,17 @@ const r = (name: string) => `r:${name}`;
 const s = (id: string) => `s:${id}`;
 const starts = (kind: "rule" | "special", prefix: string): Ref => (it) => it.kind === kind && it.name.startsWith(prefix);
 
+/** Luật đắc Tam Không (phản vi kỳ cách). */
+const TAM_KHONG_RULES = new Set([
+  "Menh VCD Dac Tam Khong", "Menh VCD Dac Tam Khong Tam Hop", "Cung VCD Dac Tam Khong", "Cung VCD Dac Tam Khong Tam Hop",
+  "Menh VCD Dac Tam Khong TB", "Menh VCD Dac Tam Khong Song Loc TB", "Phuc Duc VCD Tam Khong TB",
+]);
+/** Luật vô chính diệu có Tuần/Triệt án ngữ — gộp vào đắc Tam Không khi cùng cung. */
+const VCD_TUAN_TRIET: Ref[] = [
+  "Menh VCD Tuan Triet An Ngu", "Menh VCD Tu Mo Tuan Triet", "Dien Trach VCD Tuan Triet An Ngu TB", "Quan Tai VCD Tuan Triet",
+  "Tat Ach VCD Tuan Triet An Ngu", "Cung VCD Tuan Triet An Ngu",
+].map((n) => `r:${n}`);
+
 /**
  * Bảng khai báo tay (cách giữ → các cách bị thay). Tên luật = cột `name` trong content/cach_cuc.jsonl,
  * mẫu detector = `id`. Thêm cặp mới ở đây khi phát hiện hai thẻ cùng nói một chuyện.
@@ -70,6 +81,9 @@ export const SUPERSEDES: Supersede[] = [
   { keep: r("dao_khong_sat_tuan"), drop: [r("dao_khong_sat_hoi_menh"), r("dao_hoa_kiep_sat_giap_menh")], why: "Đào Không Sát có Tuần là dạng cụ thể của Đào Không Sát hội Mệnh" },
   { keep: r("dao_khong_sat_hoi_menh"), drop: [r("dao_hoa_kiep_sat_giap_menh")], why: "Đào Hoa Kiếp Sát là Đào Không Sát thiếu Thiên Không" },
   // Mệnh vô chính diệu có Tuần/Triệt án ngữ ⊃ Tuần/Triệt án ngữ Mệnh ⊃ Đức tinh Tuần Triệt, "Triệt ở cung Mệnh" (detector).
+  // Đắc Tam Không (phản vi kỳ cách) ⊃ vô chính diệu có Tuần/Triệt án ngữ (phản vi kỳ cách): một thẻ (chốt 2026-12-01).
+  { keep: (it) => it.kind === "rule" && TAM_KHONG_RULES.has(it.id), drop: VCD_TUAN_TRIET, why: "đắc Tam Không là dạng đủ ba sao Không của vô chính diệu có Tuần/Triệt án ngữ" },
+  { keep: (it) => it.kind === "special" && /^tam-khong-(dac|cung-dac|tan-bien)$/.test(it.id), drop: VCD_TUAN_TRIET, why: "đắc Tam Không là dạng đủ ba sao Không của vô chính diệu có Tuần/Triệt án ngữ" },
   { keep: r("Menh VCD Tu Mo Tuan Triet"), drop: [r("Menh VCD Tuan Triet An Ngu")], why: "Mệnh vô chính diệu Tứ Mộ có Tuần Triệt là dạng cụ thể của Mệnh vô chính diệu có Tuần Triệt" },
   { keep: r("Menh VCD Tuan Triet An Ngu"), drop: [r("Tuan An Ngu Menh"), r("Triet An Ngu Menh")], why: "Mệnh vô chính diệu có Tuần/Triệt là dạng cụ thể của Tuần/Triệt án ngữ Mệnh" },
   { keep: r("Tuan An Ngu Menh"), drop: [r("duc_tinh_tuan_triet")], why: "Đức tinh Tuần Triệt chỉ là Tuần án ngữ Mệnh nhìn từ sao Đức" },
