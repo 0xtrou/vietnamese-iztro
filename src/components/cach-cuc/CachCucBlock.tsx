@@ -32,7 +32,7 @@ export function CachCucBlock({ branch, period, chartId }: { branch: string; peri
         <div className="label-eyebrow">Cách cục</div>
         <h2 style={{ margin: "6px 0 0", fontFamily: "var(--serif)", fontWeight: 500, fontSize: 24, lineHeight: 1.2, overflowWrap: "anywhere" }}>
           Cách cục tại cung {row?.palaceName ?? ""}
-          {state.status === "ready" && <span style={{ fontSize: 14, color: "var(--ink-soft)", fontWeight: 400 }}> · {total} khớp</span>}
+          {state.status === "ready" && <span style={{ fontSize: 14, color: "var(--ink-soft)", fontWeight: 400 }}> · {total} cách</span>}
         </h2>
       </div>
 
@@ -46,7 +46,7 @@ export function CachCucBlock({ branch, period, chartId }: { branch: string; peri
         <p style={{ margin: 0, fontSize: 13, color: "var(--ink-soft)", fontStyle: "italic" }}>Chưa tải được cách cục. Thử tải lại trang.</p>
       )}
       {state.status === "ready" && total === 0 && (
-        <p style={{ margin: 0, fontSize: 13, color: "var(--ink-soft)", fontStyle: "italic" }}>Cung này chưa khớp cách cục nào trong kho.</p>
+        <p style={{ margin: 0, fontSize: 13, color: "var(--ink-soft)", fontStyle: "italic" }}>Cung này chưa hợp cách nào trong kho.</p>
       )}
       {state.status === "ready" && row && total > 0 && (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>

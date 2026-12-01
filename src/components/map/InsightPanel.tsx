@@ -185,7 +185,7 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
             <div style={{ color: cachCucAny ? "var(--ink)" : "var(--ink-soft)", fontStyle: cachCucAny ? undefined : "italic", overflowWrap: "anywhere" }}>
               {cachCucNames.length
                 ? `Cách cục: ${cachCucNames.join(", ")}${cachCucPhu ? ` và ${cachCucPhu} phối hợp phụ` : ""}`
-                : cachCucPhu ? `Cách cục: ${cachCucPhu} phối hợp phụ` : "Cung này chưa khớp cách cục nào trong kho."}
+                : cachCucPhu ? `Cách cục: ${cachCucPhu} phối hợp phụ` : "Cung này chưa hợp cách nào trong kho."}
             </div>
             {chartId && cachCucAny && (
               <Link
