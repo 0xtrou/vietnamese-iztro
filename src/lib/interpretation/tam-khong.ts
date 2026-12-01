@@ -7,10 +7,12 @@ import { BRANCH_ORDER, buildChartStars, starsAt } from "./chart-stars";
  *
  * Cách chính (Sơn Chu dẫn Tử Vi Chân Truyền; lyso.vn 2019, 2010):
  *  - Tam Không = Tuần, Triệt, Thiên Không. KHÔNG tính Địa Không.
- *  - Đắc Tam Không: cung vô chính diệu có Tuần hoặc Triệt thủ (án ngữ tại cung), đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính.
- *  - Kiến Không (chỉ Mệnh): đủ ba sao Không trong tam phương tứ chính nhưng Tuần, Triệt không án ngữ tại cung.
- *  - Cung khác Mệnh: vô chính diệu đủ ba sao Không trong tam phương tứ chính (có án ngữ hay không), đọc mở rộng.
- *  - Đắc Tam Không thì không lấy chính tinh xung chiếu làm tọa thủ.
+ *  - ĐẮC Tam Không (Mệnh hoặc cung khác, cung vô chính diệu), một trong hai dạng:
+ *      (a) Tuần hoặc Triệt thủ (án ngữ tại cung), đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính (Sơn Chu, Chân Truyền);
+ *      (b) một sao Không thủ tại cung, hai sao Không còn lại đều chiếu từ cung TAM HỢP (lyso.vn 2010: dạng tốt nhất).
+ *  - KIẾN Không: đủ ba sao Không trong tam phương tứ chính mà không thỏa (a) hay (b), vd một sao Không đến từ xung chiếu.
+ *  - Đắc Tam Không (cả a và b) thì không lấy chính tinh xung chiếu làm tọa thủ.
+ *  - Phạm vi: viết chủ yếu cho Mệnh; mở rộng sang Phúc Đức, Điền Trạch, Phu Thê; cung khác (vd Quan Lộc) là đọc mở rộng.
  * Bổ sung theo Tân Biên (docs/TTL-DECISIONS.md mục C): Mệnh vô chính diệu có Tuần hoặc Triệt án ngữ, Thiên Không và Địa Không hội hợp
  * (Địa Không được tính); ngộ Song Lộc (Lộc Tồn + Hóa Lộc); Phúc Đức vô chính diệu có Tam Không hội hợp. Tân Biên coi chính tinh xung chiếu
  * như chính tinh tọa thủ cho mọi cung vô chính diệu.
@@ -18,7 +20,7 @@ import { BRANCH_ORDER, buildChartStars, starsAt } from "./chart-stars";
  * Luật trong content/cach_cuc.jsonl dùng cùng điều kiện; file này thêm chi tiết cho payload LLM.
  */
 
-export type MainKind = "dac" | "kien" | "cung";
+export type MainKind = "dac" | "kien";
 
 export interface TamKhongPlacement {
   star: string;
@@ -29,6 +31,8 @@ export interface TamKhongPlacement {
 
 export interface TamKhongMain {
   kind: MainKind;
+  /** Dạng của đắc Tam Không: a = Tuần/Triệt thủ (Sơn Chu); b = một Không thủ, hai Không tam hợp (lyso.vn 2010). null khi kiến Không. */
+  form: "a" | "b" | null;
   /** Tuần hoặc Triệt án ngữ tại chính cung. */
   anNgu: boolean;
   /** Tuần, Triệt, Thiên Không kèm vị trí. */
@@ -86,8 +90,12 @@ export function detectTamKhong(astrolabe: Astrolabe, palaceBranch: string): TamK
 
   let main: TamKhongMain | null = null;
   if (tuan.length && triet.length && thienKhong.length) {
-    const kind: MainKind = isMenh ? (anNgu ? "dac" : "kien") : "cung";
-    main = { kind, anNgu, placements: [...tuan, ...triet, ...thienKhong] };
+    const tamHop = (ps: TamKhongPlacement[]) => ps.some((p) => p.relation === "tam hợp");
+    const thuStars = [...tuan, ...triet, ...thienKhong].filter((p) => p.relation === "tọa thủ").map((p) => p.star);
+    let form: "a" | "b" | null = null;
+    if (anNgu) form = "a";
+    else if (thuStars.includes("Thiên Không") && tamHop(tuan) && tamHop(triet)) form = "b";
+    main = { kind: form ? "dac" : "kien", form, anNgu, placements: [...tuan, ...triet, ...thienKhong] };
   }
 
   let tanBien: TamKhongTanBien | null = null;
@@ -108,9 +116,8 @@ export function detectTamKhong(astrolabe: Astrolabe, palaceBranch: string): TamK
 
 export function tamKhongMainLabel(m: TamKhongMatch): string | null {
   if (!m.main) return null;
-  if (m.main.kind === "dac") return "Mệnh vô chính diệu đắc Tam Không";
-  if (m.main.kind === "kien") return "Mệnh vô chính diệu kiến Không";
-  return "Cung vô chính diệu gặp Tam Không";
+  const who = m.palaceName === "Mệnh" ? "Mệnh" : "Cung";
+  return m.main.kind === "dac" ? `${who} vô chính diệu đắc Tam Không` : `${who} vô chính diệu kiến Không`;
 }
 
 export function tamKhongTanBienLabel(m: TamKhongMatch): string | null {
@@ -140,16 +147,23 @@ export function describeTamKhong(m: TamKhongMatch): string[] {
   const mn = m.main;
   if (mn) {
     const where = mn.placements.map(placeText).join("; ");
-    if (mn.kind === "dac") {
-      lines.push(`CÁCH CHÍNH (Sơn Chu, lyso.vn): Mệnh tại ${m.branch} vô chính diệu, Tuần hoặc Triệt án ngữ tại cung, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính: đắc Tam Không. Tam Không là Tuần, Triệt, Thiên Không; Địa Không không tính.`);
-    } else if (mn.kind === "kien") {
-      lines.push(`CÁCH CHÍNH (Sơn Chu, lyso.vn): Mệnh tại ${m.branch} vô chính diệu, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính nhưng Tuần, Triệt không án ngữ tại cung: kiến Không, chưa phải đắc Tam Không. Theo lyso.vn 2010, một sao Không thủ Mệnh, hai sao Không khác ở thế tam hợp chiếu là tốt nhất; thế này vẫn được coi là dạng đẹp. Nêu cả hai cách tính.`);
+    const who = m.palaceName === "Mệnh" ? "Mệnh" : `cung ${m.palaceName}`;
+    const scope =
+      m.palaceName === "Mệnh"
+        ? ""
+        : ["Phúc Đức", "Điền Trạch", "Phu Thê"].includes(m.palaceName)
+          ? ` Cách vốn viết cho Mệnh; các nguồn có mở rộng sang ${m.palaceName}.`
+          : ` Cách vốn viết cho Mệnh; các nguồn có mở rộng sang Phúc Đức, Điền Trạch, Phu Thê, còn ${m.palaceName} là cách đọc mở rộng, nhẹ tay hơn.`;
+    if (mn.kind === "dac" && mn.form === "a") {
+      lines.push(`CÁCH CHÍNH (Sơn Chu, Tử Vi Chân Truyền), dạng (a): ${who} tại ${m.branch} vô chính diệu, Tuần hoặc Triệt thủ (án ngữ) tại cung, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính: đắc Tam Không. Tam Không là Tuần, Triệt, Thiên Không; Địa Không không tính.${scope}`);
+    } else if (mn.kind === "dac") {
+      lines.push(`CÁCH CHÍNH (lyso.vn 2010), dạng (b): ${who} tại ${m.branch} vô chính diệu, một sao Không thủ tại cung, hai sao Không còn lại đều chiếu từ cung tam hợp: đắc Tam Không, dạng tốt nhất theo lyso.vn. Tam Không là Tuần, Triệt, Thiên Không; Địa Không không tính.${scope}`);
     } else {
-      lines.push(`CÁCH CHÍNH, đọc mở rộng: cung ${m.palaceName} tại ${m.branch} vô chính diệu, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính${mn.anNgu ? " (Tuần hoặc Triệt án ngữ tại cung)" : " (Tuần, Triệt không án ngữ tại cung)"}. Các nguồn viết chủ yếu cho Mệnh, có mở rộng sang Phúc Đức, Điền Trạch, Phu Thê; ${m.palaceName === "Phúc Đức" || m.palaceName === "Điền Trạch" || m.palaceName === "Phu Thê" ? "cung này nằm trong phần các nguồn có mở rộng" : "cung này là đọc mở rộng, nhẹ tay hơn"}.`);
+      lines.push(`CÁCH CHÍNH (Sơn Chu): ${who} tại ${m.branch} vô chính diệu, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính nhưng không thỏa dạng (a) (Tuần hoặc Triệt thủ) lẫn dạng (b) (một Không thủ, hai Không tam hợp), vd một sao Không đến từ xung chiếu: kiến Không, chưa phải đắc Tam Không.${scope}`);
     }
     lines.push(`Ba sao Không đứng ở: ${where}.`);
-    if (mn.anNgu) lines.push(TAM_KHONG_NO_BORROW_RULE);
-    else lines.push("Chưa có Tuần hoặc Triệt án ngữ tại cung nên chưa chắc áp lệ không lấy chính tinh xung chiếu làm tọa thủ (lệ này nói cho đắc Tam Không); đọc dè dặt và nêu cả hai cách.");
+    if (mn.kind === "dac") lines.push(TAM_KHONG_NO_BORROW_RULE);
+    else lines.push("Chưa phải đắc Tam Không nên chưa chắc áp lệ không lấy chính tinh xung chiếu làm tọa thủ (lệ này nói cho đắc Tam Không); đọc dè dặt và nêu cả hai cách.");
     lines.push(TAM_KHONG_TAN_BIEN_BORROW);
     if (m.palaceName === "Mệnh") {
       const nap = napAmNote(m);
@@ -165,7 +179,7 @@ export function describeTamKhong(m: TamKhongMatch): string[] {
         : `BỔ SUNG THEO TÂN BIÊN (6.1.61): Phúc Đức vô chính diệu có Tuần hoặc Triệt cùng Thiên Không, Địa Không hội hợp; Tân Biên luận Phúc Đức vô chính diệu có Tam Không hội hợp là hưởng phúc, sống lâu. ${placeTextList(tb.placements)}.`,
     );
     if (tb.songLoc) lines.push(`Lộc Tồn và Hóa Lộc cùng hội hợp (${tb.songLocPlacements.map(placeText).join("; ")}): thế Song Lộc của phú Tân Biên; sách ghi hưởng giàu sang nhưng chẳng được lâu bền, diễn đạt thành xu hướng (đến theo giai đoạn, khó giữ nguyên), không tiên đoán.`);
-    if (!mn || !mn.anNgu) lines.push(TAM_KHONG_TAN_BIEN_BORROW);
+    if (!mn) lines.push(TAM_KHONG_TAN_BIEN_BORROW);
   }
   return lines;
 }

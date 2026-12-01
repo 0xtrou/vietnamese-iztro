@@ -23,6 +23,7 @@ import type { Frame, Layer } from "@/lib/interpretation/types";
 import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import { buildCacheKey } from "@/lib/llm-cache";
 import { TrangSinhBlock } from "./trang-sinh";
+import { CachCucBlock } from "./cach-cuc";
 import { ThanCuBlock, thanCuLabel } from "./than";
 import { bodyPalaceOf } from "@/lib/than-cung";
 
@@ -167,6 +168,8 @@ export function PalaceScreen({
           {knowledgeStatus !== "error" && isBodyPalace && (
             <ThanCuBlock astrolabe={astrolabe} branch={branch} />
           )}
+
+          <CachCucBlock branch={branch} period={period} chartId={chartId} />
 
           {knowledgeStatus !== "error" && (
             <TrangSinhBlock astrolabe={astrolabe} branch={branch} period={period} chartId={chartId} />

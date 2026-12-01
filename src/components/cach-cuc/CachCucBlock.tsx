@@ -1,0 +1,109 @@
+"use client";
+
+/**
+ * Khối "Cách cục" trên trang cung (anchor #cach-cuc): cách cục khớp tại cung (nhãn + tóm tắt, mở ra xem mô tả /
+ * mặt sáng / mặt khuất) và mẫu đặc biệt (tên + dẫn chứng + đoạn theo tầng đang chọn). Tải lười từ /api/chart/<id>/cach-cuc.
+ */
+import type { PeriodInfo } from "@/lib/iztro-service";
+import { useSettings } from "@/lib/settings-context";
+import { Skel, SkelRegion } from "@/components/skeleton/Skel";
+import { Markdown } from "@/components/Markdown";
+import { CACH_CUC_ANCHOR, useCachCuc, type CachCucItem, type SpecialPatternItem } from "./useCachCuc";
+
+const eyebrow = { fontSize: 11, letterSpacing: 1.3, textTransform: "uppercase" as const, color: "var(--ink-soft)", fontWeight: 600 };
+const card = { border: "1px solid var(--rule)", borderRadius: 10, background: "var(--paper)", minWidth: 0 };
+
+export function CachCucBlock({ branch, period, chartId }: { branch: string; period: PeriodInfo; chartId: string }) {
+  const state = useCachCuc(chartId, period);
+  const { layer } = useSettings();
+  const row = state.status === "ready" ? state.byBranch.get(branch) : undefined;
+  const total = row ? row.cachCuc.length + row.specialPatterns.length : 0;
+
+  return (
+    <section
+      id={CACH_CUC_ANCHOR}
+      aria-label="Cách cục"
+      style={{ scrollMarginTop: 16, background: "var(--paper-raised)", border: "1px solid var(--rule-soft)", borderRadius: 14, padding: "14px 16px", display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}
+    >
+      <div>
+        <div className="label-eyebrow">Cách cục</div>
+        <h2 style={{ margin: "6px 0 0", fontFamily: "var(--serif)", fontWeight: 500, fontSize: 24, lineHeight: 1.2, overflowWrap: "anywhere" }}>
+          Cách cục tại cung {row?.palaceName ?? ""}
+          {state.status === "ready" && <span style={{ fontSize: 14, color: "var(--ink-soft)", fontWeight: 400 }}> · {total} khớp</span>}
+        </h2>
+      </div>
+
+      {state.status === "loading" && (
+        <SkelRegion label="Đang tải cách cục" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <Skel h={64} r={10} />
+          <Skel h={64} r={10} />
+        </SkelRegion>
+      )}
+      {state.status === "error" && (
+        <p style={{ margin: 0, fontSize: 13, color: "var(--ink-soft)", fontStyle: "italic" }}>Chưa tải được cách cục. Thử tải lại trang.</p>
+      )}
+      {state.status === "ready" && total === 0 && (
+        <p style={{ margin: 0, fontSize: 13, color: "var(--ink-soft)", fontStyle: "italic" }}>Cung này chưa khớp cách cục nào trong kho.</p>
+      )}
+      {state.status === "ready" && row && total > 0 && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {row.cachCuc.map((c) => <CachCucCard key={c.name} item={c} />)}
+          {row.specialPatterns.map((s) => <SpecialCard key={s.id} item={s} layer={layer} />)}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function CachCucCard({ item }: { item: CachCucItem }) {
+  const hasMore = !!(item.description || item.lightSide || item.shadowSide);
+  return (
+    <details style={{ ...card, padding: "10px 12px" }}>
+      <summary style={{ cursor: hasMore ? "pointer" : "default", listStyle: hasMore ? undefined : "none", minHeight: 44, display: "flex", flexDirection: "column", justifyContent: "center", gap: 2 }}>
+        <span style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, lineHeight: 1.35, overflowWrap: "anywhere" }}>{item.label || item.name}</span>
+        {item.outcomeSummary && <span style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.55 }}>{item.outcomeSummary}</span>}
+      </summary>
+      {hasMore && (
+        <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 10 }}>
+          {item.description && (
+            <div style={{ fontFamily: "var(--serif)", fontSize: 16, lineHeight: 1.6 }}>
+              <Markdown text={item.description} />
+            </div>
+          )}
+          {(item.lightSide || item.shadowSide) && (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 10 }}>
+              {item.lightSide && (
+                <div style={{ ...card, padding: "10px 12px" }}>
+                  <div style={{ ...eyebrow, fontSize: 10, marginBottom: 4 }}>Mặt sáng</div>
+                  <div style={{ fontSize: 14, lineHeight: 1.6 }}>{item.lightSide}</div>
+                </div>
+              )}
+              {item.shadowSide && (
+                <div style={{ ...card, padding: "10px 12px", background: "var(--paper-deep)" }}>
+                  <div style={{ ...eyebrow, fontSize: 10, marginBottom: 4 }}>Mặt khuất</div>
+                  <div style={{ fontSize: 14, lineHeight: 1.6 }}>{item.shadowSide}</div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+    </details>
+  );
+}
+
+function SpecialCard({ item, layer }: { item: SpecialPatternItem; layer: string }) {
+  const block = item.layers?.[layer] ?? Object.values(item.layers ?? {})[0];
+  return (
+    <div style={{ ...card, padding: "10px 12px", display: "flex", flexDirection: "column", gap: 6 }}>
+      <div style={{ ...eyebrow, fontSize: 10 }}>Mẫu đặc biệt</div>
+      <div style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, lineHeight: 1.35, overflowWrap: "anywhere" }}>{item.name}</div>
+      {item.evidence && <div style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.55 }}>{item.evidence}</div>}
+      {block?.body && (
+        <div style={{ fontFamily: "var(--serif)", fontSize: 16, lineHeight: 1.6 }}>
+          <Markdown text={block.body} />
+        </div>
+      )}
+    </div>
+  );
+}

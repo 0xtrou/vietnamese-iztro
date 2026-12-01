@@ -74,3 +74,23 @@ describe("cach-cuc-engine", () => {
     expect(ruleMatchesPalace(rule({ required_stars: ["Kình Dương"], excluded_stars: ["Địa Không"] }), a, "Ngọ")).toBe(false);
   });
 });
+
+describe("branch_constraints.not_all_where", () => {
+  // Tý (Mệnh) là cung xét: tam hợp là Thìn, Thân; xung chiếu là Ngọ.
+  const kien = rule({
+    required_stars: ["Tuần", "Triệt", "Thiên Không"], position_type: "tam_phuong_tu_chinh",
+    branch_constraints: { palace: "Mệnh", no_major: true, not_all_where: { "Thiên Không": "self", Tuần: "tam_hop", Triệt: "tam_hop" } },
+  });
+  it("thế một Không thủ, hai Không tam hợp bị loại", () => {
+    const a = chart({ Tý: { adj: ["Thiên Không"] }, Thìn: { adj: ["Tuần"] }, Thân: { adj: ["Triệt"] } });
+    expect(ruleMatchesPalace(kien, a, "Tý")).toBe(false);
+  });
+  it("một sao Không đến từ xung chiếu thì vẫn thành (kiến Không)", () => {
+    const a = chart({ Tý: { adj: ["Thiên Không"] }, Thìn: { adj: ["Tuần"] }, Ngọ: { adj: ["Triệt"] } });
+    expect(ruleMatchesPalace(kien, a, "Tý")).toBe(true);
+  });
+  it("không có Thiên Không thủ thì không bị loại", () => {
+    const a = chart({ Thìn: { adj: ["Thiên Không"] }, Thân: { adj: ["Tuần"] }, Ngọ: { adj: ["Triệt"] } });
+    expect(ruleMatchesPalace(kien, a, "Tý")).toBe(true);
+  });
+});

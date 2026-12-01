@@ -69,14 +69,14 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
     },
   },
-  tamKhongCung: {
-    id: "tam-khong-cung",
-    name: "Cung vô chính diệu gặp Tam Không",
+  tamKhongCungDac: {
+    id: "tam-khong-cung-dac",
+    name: "Cung vô chính diệu đắc Tam Không",
     scope: "palace",
     layers: {
       truyenthong: {
-        title: "Cung vô chính diệu, đủ Tuần, Triệt, Thiên Không",
-        body: "Cung không có chính tinh, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính (có án ngữ hay không). Cách vốn viết cho Mệnh; các nguồn có mở rộng sang Phúc Đức, Điền Trạch, Phu Thê, còn các cung khác là cách đọc mở rộng, nhẹ tay hơn.",
+        title: "Cung vô chính diệu đắc Tam Không",
+        body: "Cung không có chính tinh, đắc Tam Không: Tuần hoặc Triệt thủ và đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính (Sơn Chu, Chân Truyền), hoặc một sao Không thủ và hai sao Không còn lại chiếu từ hai cung tam hợp (lyso.vn 2010, dạng tốt nhất). Cách vốn viết cho Mệnh; các nguồn có mở rộng sang Phúc Đức, Điền Trạch, Phu Thê, còn các cung khác là cách đọc mở rộng, nhẹ tay hơn. Đắc Tam Không thì không lấy chính tinh xung chiếu làm tọa thủ.",
       },
       tamly: {
         title: "Lĩnh vực của cung được Không bao quanh",
@@ -85,6 +85,25 @@ const PATTERNS: Record<string, PatternBundle> = {
       tamlinh: {
         title: "Chỗ trống có Không bao quanh",
         body: "Cung trống được ba sao Không chiếu có thể đọc như một chỗ để thực hành buông trong đúng lĩnh vực của cung.",
+      },
+    },
+  },
+  tamKhongCungKien: {
+    id: "tam-khong-cung-kien",
+    name: "Cung vô chính diệu kiến Không",
+    scope: "palace",
+    layers: {
+      truyenthong: {
+        title: "Cung vô chính diệu kiến Không",
+        body: "Cung không có chính tinh, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính nhưng không thỏa dạng Tuần hoặc Triệt thủ, cũng không phải thế một Không thủ, hai Không tam hợp (vd một sao Không đến từ xung chiếu): kiến Không, chưa phải đắc Tam Không. Cách vốn viết cho Mệnh; cung ngoài Mệnh là cách đọc mở rộng, nhẹ tay hơn.",
+      },
+      tamly: {
+        title: "Không chiếu từ nhiều hướng",
+        body: "Ba sao Không chiếu về từ nhiều hướng nên lĩnh vực của cung hay bị kéo theo chuyển biến từ ngoài vào, ít có chỗ để tự định hình.",
+      },
+      tamlinh: {
+        title: "Không từ nhiều hướng",
+        body: "Cung trống không bị Không giữ chặt tại chỗ nên vẫn để ngỏ, thấy được cái đến và cái đi.",
       },
     },
   },
@@ -259,7 +278,8 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
   if (tamKhong) {
     const evidenceLines = describeTamKhong(tamKhong);
     if (tamKhong.main) {
-      const bundle = tamKhong.main.kind === "dac" ? PATTERNS.tamKhongDac : tamKhong.main.kind === "kien" ? PATTERNS.tamKhongKien : PATTERNS.tamKhongCung;
+      const isMenh = tamKhong.palaceName === "Mệnh";
+      const bundle = tamKhong.main.kind === "dac" ? (isMenh ? PATTERNS.tamKhongDac : PATTERNS.tamKhongCungDac) : isMenh ? PATTERNS.tamKhongKien : PATTERNS.tamKhongCungKien;
       result.push({ ...bundle, name: tamKhongMainLabel(tamKhong)!, evidence: evidenceLines.join(" ") });
     }
     if (tamKhong.tanBien) {
