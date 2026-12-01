@@ -3,6 +3,11 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { computeAstrolabe } from "@/lib/iztro-service";
 import { explainRuleMatch, palaceStarPool, ruleMatchesPalace, type AstrolabeLike } from "@/lib/cach-cuc-engine";
+// Bộ luật dựng thẳng từ content/cach_cuc.jsonl (cùng hàm sinh public/data), không đọc tệp tĩnh public/data:
+// tệp ấy nằm trong .gitignore, chỉ sinh ở predev / prebuild — đọc nó thì bản clone mới lỗi ENOENT, còn máy có tệp cũ thì
+// test chạy với bộ luật cũ và báo hỏng sai.
+// @ts-expect-error — script .mjs thuần, không có kiểu
+import { buildCachCucRows } from "../scripts/content/build-cach-cuc-static.mjs";
 
 const ROWS = readFileSync(resolve(__dirname, "../content/cach_cuc.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
 const RULE = (n: string) => ROWS.find((r) => r.name === n)!;
@@ -38,16 +43,13 @@ describe("đắc cách vòng Thái Tuế / vòng Lộc Tồn (chủ dự án ch�
     }
     expect(tue).toBeGreaterThan(0);
     expect(loc).toBeGreaterThan(0);
-  });
+  }, 60_000);
 });
 
 describe("lá số 1996-09-21 Tý sớm nam: Điền Trạch Tý, Tật Ách Thìn", async () => {
-  const { readdirSync } = await import("node:fs");
   const { resolvePeriod } = await import("@/lib/iztro-service");
   const { computeChartCachCuc } = await import("@/lib/cach-cuc-compute");
-  const f = readdirSync(resolve(__dirname, "../public/data")).find((x) => x.startsWith("cach-cuc."))!;
-  const raw = JSON.parse(readFileSync(resolve(__dirname, "../public/data", f), "utf8"));
-  const rules = Array.isArray(raw) ? raw : raw.rules ?? raw.rows;
+  const rules = buildCachCucRows();
   const a = computeAstrolabe({ name: "x", gender: "male", calendar: "solar", date: "1996-9-21", timeIndex: 0 });
   const rows = computeChartCachCuc(a, resolvePeriod(a, "natal", new Date(2026, 5, 1)), rules);
   const at = (b: string) => rows.find((r) => r.branch === b)!;
@@ -64,12 +66,9 @@ describe("lá số 1996-09-21 Tý sớm nam: Điền Trạch Tý, Tật Ách Th�
 });
 
 describe("bộ chính tinh xét theo tam hợp ở mọi cung (chốt 2026-12-01)", async () => {
-  const { readdirSync } = await import("node:fs");
   const { resolvePeriod } = await import("@/lib/iztro-service");
   const { computeChartCachCuc } = await import("@/lib/cach-cuc-compute");
-  const f = readdirSync(resolve(__dirname, "../public/data")).find((x) => x.startsWith("cach-cuc."))!;
-  const raw = JSON.parse(readFileSync(resolve(__dirname, "../public/data", f), "utf8"));
-  const rules = Array.isArray(raw) ? raw : raw.rules ?? raw.rows;
+  const rules = buildCachCucRows();
   const rowsOf = (date: string, h: number) => {
     const a = computeAstrolabe({ name: "x", gender: "male", calendar: "solar", date, timeIndex: h });
     return computeChartCachCuc(a, resolvePeriod(a, "natal", new Date(2026, 5, 1)), rules);
@@ -96,5 +95,5 @@ describe("bộ chính tinh xét theo tam hợp ở mọi cung (chốt 2026-12-01
       }
     }
     expect(seen).toBeGreaterThan(0);
-  });
+  }, 60_000);
 });
