@@ -1,5 +1,7 @@
 "use client";
 
+import { chartNavInfo } from "@/components/detail/DetailBar";
+
 import Link from "next/link";
 /**
  * Trang lá số chính — "Lá số".
@@ -133,7 +135,6 @@ export function ChartScreen({
   const goOverview = () => onOverview(period, refYear);
   const goPalace = (branch: string) => onPalaceClick(branch, period, refYear);
 
-  const subtitle = `${input.gender === "male" ? "Nam" : "Nữ"} · ${input.calendar === "solar" ? "DL" : "AL"} ${input.date}`;
 
   const insight = cell ? (
     <InsightContent
@@ -153,7 +154,7 @@ export function ChartScreen({
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)", color: "var(--ink)" }}>
-      <AppNav chart={{ id: chartId, name: input.name, subtitle }} active="map" isOwner={isOwner} input={input} />
+      <AppNav chart={chartNavInfo(chartId, input)} active="map" isOwner={isOwner} input={input} />
 
       <main
         style={{

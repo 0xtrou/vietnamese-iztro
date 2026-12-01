@@ -6,7 +6,8 @@
  * Phần chữ tĩnh (logo, nhãn nút Luận giải, tab) hiện thật; phần phụ thuộc dữ liệu/đăng nhập là khối shimmer.
  * Dùng chung class CSS của AppNav (nav-d-only, nav-m-only, nav-hide-md, rb-*) nên đổi breakpoint cùng lúc với bản thật.
  */
-import { useEffect, type CSSProperties, type ReactNode } from "react";
+import { Suspense, useEffect, type CSSProperties, type ReactNode } from "react";
+import { InstantNav } from "../nav/InstantNav";
 import { IconChevronDown, IconList, IconLogo, IconMap, IconScale, IconSliders } from "../nav/icons";
 import { Skel } from "./Skel";
 
@@ -80,8 +81,21 @@ function TabBar({ active }: { active?: Tab }) {
   );
 }
 
-/** withReadings: có ngữ cảnh lá số (đổi lá số + thanh Luận giải + tab bar dưới). Không có = trang chung. */
+/**
+ * withReadings: có ngữ cảnh lá số (đổi lá số + thanh Luận giải + tab bar dưới). Không có = trang chung.
+ * Trang lá số đã xem trong tab: vẽ ngay header + đường dẫn thật (InstantNav) thay cho khối shimmer.
+ */
 export function NavSkeleton({ withReadings = false, active }: { withReadings?: boolean; active?: Tab }) {
+  if (!withReadings) return <NavSkeletonBody withReadings={false} active={active} />;
+  const fallback = <NavSkeletonBody withReadings active={active} />;
+  return (
+    <Suspense fallback={fallback}>
+      <InstantNav fallback={fallback} />
+    </Suspense>
+  );
+}
+
+function NavSkeletonBody({ withReadings = false, active }: { withReadings?: boolean; active?: Tab }) {
   return (
     <>
       <header

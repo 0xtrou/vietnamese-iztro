@@ -1,5 +1,7 @@
 "use client";
 
+import { chartNavInfo } from "@/components/detail/DetailBar";
+
 import Link from "next/link";
 /**
  * Trang "Vận hạn" riêng: chọn Bản mệnh / Đại hạn / Lưu niên / Tiểu hạn + năm, dải Đại hạn,
@@ -49,11 +51,10 @@ export function VanHanScreen({
   }, []);
 
   const q = `periodKind=${periodKind}&refYear=${refYear}`;
-  const subtitle = `${input.gender === "male" ? "Nam" : "Nữ"} · ${input.calendar === "solar" ? "DL" : "AL"} ${input.date}`;
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)", color: "var(--ink)" }}>
-      <AppNav chart={{ id: chartId, name: input.name, subtitle }} active="vanhan" isOwner={isOwner} input={input} />
+      <AppNav chart={chartNavInfo(chartId, input)} active="vanhan" isOwner={isOwner} input={input} />
 
       <main style={{ maxWidth: 1440, margin: "0 auto", boxSizing: "border-box", padding: `20px clamp(16px, 3vw, 32px) 64px` }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "10px 16px", marginBottom: 18 }}>

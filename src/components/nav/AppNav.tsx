@@ -11,7 +11,8 @@ import Link from "next/link";
  * Không còn drawer: Cách luận / Thông tin / Kết nối là trang riêng (/chart/<id>/cach-luan|thong-tin|ket-noi).
  * - subBar: dải phụ dưới thanh trên (đường dẫn + chuyển cung ở trang chi tiết)
  */
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { rememberNav } from "@/lib/nav-cache";
 import type { BirthInput } from "@/lib/iztro-service";
 import { useBindChartLens, useSettings } from "@/lib/settings-context";
 import { AccountMenu } from "./AccountMenu";
@@ -37,6 +38,11 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
   useBindChartLens(chart?.id, !!isOwner);
 
   const canOwner = !!(isOwner && chart && input);
+
+  // Nhớ lá số đang xem để khung chờ của trang kế tiếp vẽ ngay header + đường dẫn thật (InstantNav).
+  useEffect(() => {
+    if (chart && input) rememberNav({ chartId: chart.id, isOwner: !!isOwner, input });
+  }, [chart?.id, isOwner, input]); // eslint-disable-line react-hooks/exhaustive-deps
   const lensLabel = `${LAYER_NAME[layer]} · ${FRAME_NAME[frame]}`;
   const base = chart ? `/chart/${chart.id}` : "";
   const lensHref = `${base}/cach-luan`;

@@ -15,7 +15,8 @@ import { useSettings } from "@/lib/settings-context";
 import { buildPalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
 import PalaceCircuitResponsive from "./PalaceCircuitResponsive";
 import { AppNav } from "./nav/AppNav";
-import { BRANCH_RING, Crumb, DetailBar, StepButton, chartNavInfo, periodQuery } from "./detail/DetailBar";
+import { chartNavInfo } from "./detail/DetailBar";
+import { PalaceDetailBar } from "./detail/PalaceDetailBar";
 import { MIEN_LABEL, MIEN_VAR, mienOf } from "@/lib/mien";
 import { Markdown } from "./Markdown";
 import { useScrollToHash } from "./detail/anchors";
@@ -63,7 +64,6 @@ export function PalaceScreen({
   useScrollToHash(knowledgeStatus === "ready" && !!pack && tab === "du-kien");
 
   const navChart = chartNavInfo(chartId, input);
-  const q = periodQuery(period);
 
   if (!palace) {
     return (
@@ -79,11 +79,6 @@ export function PalaceScreen({
   const mien = mienOf(palace.name);
   const bodyInfo = bodyPalaceOf(astrolabe);
   const isBodyPalace = !!bodyInfo && bodyInfo.branch === branch;
-  const bi = BRANCH_RING.indexOf(branch);
-  const prevBranch = bi >= 0 ? BRANCH_RING[(bi + 11) % 12] : null;
-  const nextBranch = bi >= 0 ? BRANCH_RING[(bi + 1) % 12] : null;
-  const palaceHref = (b: string) => `/chart/${chartId}/palace/${encodeURIComponent(b)}${q}`;
-  const nameAt = (b: string) => astrolabe.palaces.find((p) => p.earthlyBranch === b)?.name ?? b;
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
@@ -92,28 +87,7 @@ export function PalaceScreen({
         active="palace"
         isOwner={isOwner}
         input={input}
-        subBar={
-          <DetailBar
-            backHref={`/chart/${chartId}${q}`}
-            period={period}
-            trail={[
-              mien ? <Crumb key="m">Nhóm {MIEN_LABEL[mien]}</Crumb> : null,
-              <Crumb key="p" strong>
-                {palace.name}
-                {" · "}
-                {palace.heavenlyStem} {palace.earthlyBranch}
-              </Crumb>,
-            ].filter(Boolean)}
-            right={
-              prevBranch && nextBranch ? (
-                <span style={{ display: "inline-flex", gap: 6, flexShrink: 0 }}>
-                  <StepButton dir="prev" href={palaceHref(prevBranch)} label={`Cung trước: ${nameAt(prevBranch)}`} />
-                  <StepButton dir="next" href={palaceHref(nextBranch)} label={`Cung sau: ${nameAt(nextBranch)}`} />
-                </span>
-              ) : undefined
-            }
-          />
-        }
+        subBar={<PalaceDetailBar astrolabe={astrolabe} chartId={chartId} branch={branch} period={period} />}
       />
       <main className="screen-main" style={{ maxWidth: 1120 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>

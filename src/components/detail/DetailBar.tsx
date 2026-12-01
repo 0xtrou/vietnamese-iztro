@@ -14,8 +14,8 @@ export const BRANCH_RING = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "N
 /** Thông tin lá số cho <AppNav chart=…/>. */
 export function chartNavInfo(chartId: string, input: BirthInput) {
   const parts = [
-    `${input.calendar === "solar" ? "DL" : "AL"} ${input.date}`,
     input.gender === "male" ? "Nam" : "Nữ",
+    `${input.calendar === "solar" ? "DL" : "AL"} ${input.date}`,
   ];
   return { id: chartId, name: input.name, subtitle: parts.join(" · ") };
 }
