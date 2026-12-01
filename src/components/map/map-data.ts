@@ -175,6 +175,19 @@ export function cachLinesOf(row: PalaceCachCuc | undefined): CellCachLine[] {
     if (sp.tier && sp.tier !== "kinh_dien" && (sp.cachType ?? "cach") === "cach") continue;
     (isChinhTinhSpecial(sp) ? ct : other).push({ key: `s:${sp.id}`, name: sp.name, type: sp.cachType ?? null, tip: tipOf(sp.evidenceLines, sp.evidence || null) });
   }
-  // Cách của chính tinh trước: mẫu chính tinh, rồi luật (đã sắp chính tinh trước), rồi các mẫu còn lại.
-  return [...ct, ...rules, ...other];
+  // Nhóm theo loại, cùng thứ tự với badge ×N phía trên (COMBO_KINDS); trong mỗi loại giữ thứ tự cũ:
+  // cách của chính tinh trước (mẫu chính tinh, rồi luật đã sắp chính tinh trước), rồi các mẫu còn lại.
+  const lines = [...ct, ...rules, ...other];
+  return lines
+    .map((l, i) => ({ l, i }))
+    .sort((a, b) => typeRank(a.l.type) - typeRank(b.l.type) || a.i - b.i)
+    .map((x) => x.l);
+}
+
+/** Thứ tự loại cách trên ô cung — khớp thứ tự badge (src/components/cach-cuc/combo.ts COMBO_KINDS). */
+export const CACH_TYPE_ORDER: CachType[] = ["ky_cach", "phan_vi_ky_cach", "pha_cach", "dac_cach_bi_pha", "dac_biet", "cach"];
+
+function typeRank(t: CachType | null): number {
+  const i = t ? CACH_TYPE_ORDER.indexOf(t) : -1;
+  return i < 0 ? CACH_TYPE_ORDER.length : i;
 }

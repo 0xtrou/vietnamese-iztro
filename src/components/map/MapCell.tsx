@@ -373,10 +373,21 @@ function CompactBody({ cell, cach, combo, comboHref }: { cell: CellModel; cach: 
 // ---------------------------------------------------------------------------
 // Cách cục: hàng badge số cách theo loại (đủ cả tầng phụ, khớp trang cung) + tên các cách kinh điển (chip loại + tên nguyên văn).
 
+/** Gom các dòng liền nhau cùng loại (danh sách đã sắp theo loại ở cachLinesOf): mỗi nhóm một chip loại. */
+function groupByType(lines: CellCachLine[]): { type: CellCachLine["type"]; lines: CellCachLine[] }[] {
+  const out: { type: CellCachLine["type"]; lines: CellCachLine[] }[] = [];
+  for (const l of lines) {
+    const last = out[out.length - 1];
+    if (last && last.type === l.type) last.lines.push(l);
+    else out.push({ type: l.type, lines: [l] });
+  }
+  return out;
+}
+
 function CachList({ cach, compact, combo, comboHref }: { cach: CellCachLine[]; compact?: boolean; combo?: PalaceCombo; comboHref?: (b: string) => string }) {
   const hasCombo = !!combo && COMBO_KINDS.some((k) => combo[k].length > 0);
   if (cach.length === 0 && !hasCombo) return null;
-  const gap = compact ? 2 : 3;
+  const gap = compact ? 4 : 6;
   return (
     <div data-cach-cuc style={{ borderTop: "1px dashed var(--rule)", paddingTop: compact ? 2 : 4, display: "flex", flexDirection: "column", gap: compact ? 3 : 5, minWidth: 0 }}>
       {/* Phần 1 — tóm tắt: số cách theo loại (đủ cả tầng phụ, khớp trang cung). */}
@@ -391,14 +402,18 @@ function CachList({ cach, compact, combo, comboHref }: { cach: CellCachLine[]; c
           data-cach-items
           style={{ display: "flex", flexDirection: "column", gap, minWidth: 0, padding: compact ? "2px 3px" : "4px 6px", borderRadius: 6, background: "color-mix(in srgb, var(--paper-deep) 55%, transparent)" }}
         >
-          {cach.map((l) => (
-            <div
-              key={l.key}
-              title={l.tip ?? undefined}
-              style={{ display: "flex", flexDirection: compact ? "column" : "row", alignItems: "flex-start", flexWrap: "wrap", gap: compact ? 1 : "1px 6px", minWidth: 0, lineHeight: 1.3 }}
-            >
-              {l.type && <CachTypeChip type={l.type} size={compact ? "tiny" : "small"} />}
-              <span style={{ fontFamily: "var(--serif)", fontSize: compact ? 10 : 12, fontWeight: 500, color: "var(--ink)", ...ellipsis }}>{l.name}</span>
+          {groupByType(cach).map((g) => (
+            <div key={g.type ?? "none"} data-cach-group={g.type ?? "none"} style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: compact ? 1 : 2, minWidth: 0 }}>
+              {g.type && <CachTypeChip type={g.type} size={compact ? "tiny" : "small"} />}
+              {g.lines.map((l) => (
+                <span
+                  key={l.key}
+                  title={l.tip ?? undefined}
+                  style={{ fontFamily: "var(--serif)", fontSize: compact ? 10 : 12, fontWeight: 500, color: "var(--ink)", lineHeight: 1.3, paddingLeft: compact ? 0 : 2, maxWidth: "100%", ...ellipsis }}
+                >
+                  {l.name}
+                </span>
+              ))}
             </div>
           ))}
         </div>
