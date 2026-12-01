@@ -24,7 +24,7 @@ const AXES: AxisDef[] = [
       },
       tamlinh: {
         title: "Một người, nhiều bối cảnh",
-        body: "Trục Mệnh – Thiên Di có thể đọc như một bài tập về sự nhất quán. Mỗi bối cảnh mới làm lộ ra một phiên bản khác của mình. Người Chứng Kiến không đứng về phiên bản nào, chỉ nhận ra phần vẫn còn nguyên khi vai trò và nơi chốn đổi thay. Phần còn nguyên ấy là chỗ để quay về.",
+        body: "Trục Mệnh – Thiên Di có thể đọc như bài học giữ một con người nhất quán. Mỗi nơi mới làm lộ ra một dáng vẻ khác của mình. Điều đáng giữ là phần cốt lõi vẫn nguyên khi vai trò và nơi chốn đổi thay: lòng ngay thẳng, cách đối xử với người. Phần ấy là chỗ để quay về.",
       },
     },
     questions: [
@@ -47,7 +47,7 @@ const AXES: AxisDef[] = [
       },
       tamlinh: {
         title: "Điều được trao và phản ứng bên trong",
-        body: "Phụ Mẫu có thể đọc như bối cảnh được trao từ trước: gia đình, người có quyền, những niềm tin làm nền. Tật Ách là nơi cơ thể và phần vô thức phản ứng với bối cảnh ấy. Bài học của trục này là không oán trách điều được trao, cũng không để phản ứng cũ dẫn đường. Khi nhận ra đâu là nếp cũ, cơ thể có dịp thở theo nhịp của chính nó.",
+        body: "Phụ Mẫu có thể đọc như điều được trao từ trước: gia đình, nếp nhà, những niềm tin làm nền. Tật Ách là nơi cơ thể và phần sâu trong lòng phản ứng với điều ấy. Bài học của trục này là không oán trách điều được trao, cũng không để phản ứng cũ dẫn đường. Khi nhận ra đâu là nếp cũ và nhẹ nhàng đặt xuống, cơ thể có dịp thở theo nhịp của chính nó.",
       },
     },
     questions: [
@@ -70,7 +70,7 @@ const AXES: AxisDef[] = [
       },
       tamlinh: {
         title: "Nền an ổn và dòng tiền",
-        body: "Phúc Đức có thể đọc như mạch nước ngầm, Tài Bạch là dòng chảy trên mặt đất. Chỉ nhìn dòng chảy thì dễ quên mạch ngầm vẫn đang nuôi mình: một gia đình, một niềm tin, một khoảng lặng. Trục này gợi rằng sự đủ đầy có nhiều nguồn, và tiền chỉ là một trong số đó.",
+        body: "Phúc Đức có thể đọc như mạch nước ngầm, Tài Bạch là dòng chảy trên mặt đất. Chỉ nhìn dòng chảy thì dễ quên mạch ngầm vẫn đang nuôi mình: phúc đức tổ tiên, một niềm tin, một khoảng lặng. Trục này gợi rằng sự đủ đầy có nhiều nguồn, và tiền chỉ là một trong số đó.",
       },
     },
     questions: [
@@ -93,7 +93,7 @@ const AXES: AxisDef[] = [
       },
       tamlinh: {
         title: "Điều gây dựng và dấu vết để lại",
-        body: "Điền Trạch có thể đọc như phần người này dựng lên trong đời sống vật chất. Tử Nữ là dấu vết còn lại sau họ, không nhất thiết qua con ruột, mà qua bất cứ ai, bất cứ điều gì họ từng nuôi dưỡng. Hai cung này gợi rằng điều gây dựng chỉ trọn nghĩa khi có người bước vào và đi tiếp.",
+        body: "Điền Trạch có thể đọc như phần người này gây dựng trong đời sống vật chất. Tử Nữ là phần để lại sau mình, không nhất thiết qua con ruột, mà qua bất cứ ai, bất cứ điều gì mình đã gieo và nuôi dưỡng. Hai cung này gợi rằng điều gây dựng chỉ trọn nghĩa khi có người bước vào và đi tiếp.",
       },
     },
     questions: [
@@ -115,8 +115,8 @@ const AXES: AxisDef[] = [
         body: "Có người ở ngoài cứng rắn, về nhà mềm mỏng; có người ở ngoài hiền lành, về nhà lại dễ bùng. Trục Quan Lộc – Phu Thê cho thấy người này chia sức lực giữa hai nơi ra sao. Khi sự phân chia là lựa chọn, nó giúp giữ thăng bằng. Khi nó thành chiếc mặt nạ phải đeo suốt ngày, người ta dễ kiệt sức ở một trong hai nơi.",
       },
       tamlinh: {
-        title: "Hành động ngoài đời và trong gắn bó",
-        body: "Quan Lộc có thể đọc như cách người này để lại dấu trên đời sống chung. Phu Thê là cách chính con người ấy cộng hưởng với một người khác ở khoảng cách gần. Cả hai đều là hành động, chỉ khác người chứng kiến. Khi sự chân thật giống nhau ở cả hai nơi, không còn phải đổi vai mỗi lần bước qua cửa.",
+        title: "Việc làm ngoài đời và trong gắn bó",
+        body: "Quan Lộc có thể đọc như cách người này để lại dấu trên đời sống chung. Phu Thê là cách chính con người ấy cư xử với một người ở khoảng cách gần. Cả hai đều là việc làm thật, chỉ khác người nhìn. Khi sự chân thật giống nhau ở cả hai nơi, không phải đổi vai mỗi lần bước qua cửa nhà.",
       },
     },
     questions: [
@@ -139,7 +139,7 @@ const AXES: AxisDef[] = [
       },
       tamlinh: {
         title: "Vòng thân thuộc và vòng xã hội",
-        body: "Huynh Đệ có thể đọc như vòng gần, bền và nặng tình. Nô Bộc là vòng rộng, nhiều cơ hội mà cũng nhiều đổi thay. Trục này cho thấy người này chọn ai để dựa, ai để cùng làm, và giữ khoảng cách với ai. Vòng gần dạy lòng tin, vòng rộng dạy sự rõ ràng.",
+        body: "Huynh Đệ có thể đọc như vòng gần, bền và nặng tình. Nô Bộc là vòng rộng, nhiều duyên đến rồi đi. Trục này cho thấy người này chọn ai để dựa, ai để cùng làm, và giữ khoảng cách với ai. Vòng gần dạy lòng tin và nghĩa tình, vòng rộng dạy sự rõ ràng và biết buông khi duyên hết.",
       },
     },
     questions: [
