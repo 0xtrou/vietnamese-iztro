@@ -1,7 +1,8 @@
 /**
  * Vô chính diệu đắc Tam Không — Sơn Chu + lyso.vn làm chính, Tân Biên bổ sung (docs/TTL-DECISIONS.md mục C).
- * Chính: Tam Không = Tuần, Triệt, Thiên Không (không tính Địa Không). Đắc: Tuần hoặc Triệt thủ + đủ ba sao trong tam phương tứ chính.
- * Kiến Không: đủ ba sao, Tuần/Triệt không án ngữ. Cung khác Mệnh: đủ ba sao (có án ngữ hay không).
+ * Chính: Tam Không = Tuần, Triệt, Thiên Không (không tính Địa Không). Đắc có hai dạng: (a) Tuần hoặc Triệt thủ + đủ ba sao trong
+ * tam phương tứ chính (Sơn Chu); (b) một sao Không thủ + hai sao Không còn lại chiếu từ hai cung tam hợp (lyso.vn 2010).
+ * Kiến Không: đủ ba sao trong tam phương tứ chính mà không thỏa (a) hay (b). Cung khác Mệnh: cùng định nghĩa.
  * Tân Biên (hậu tố TB): Tuần/Triệt án ngữ + Thiên Không, Địa Không hội hợp (Địa Không được tính).
  * Lá số mẫu tìm bằng quét ngày sinh, qua computeAstrolabe (cùng đường an sao với app).
  */
@@ -25,13 +26,16 @@ const RULE = (name: string): Row => {
 };
 const DAC = "Menh VCD Dac Tam Khong";
 const KIEN = "Menh VCD Kien Khong";
-const CUNG = "Cung VCD Gap Tam Khong";
+const DAC_B = "Menh VCD Dac Tam Khong Tam Hop";
+const CUNG = "Cung VCD Dac Tam Khong";
+const CUNG_B = "Cung VCD Dac Tam Khong Tam Hop";
+const CUNG_KIEN = "Cung VCD Kien Khong";
 const DAC_TB = "Menh VCD Dac Tam Khong TB";
 const LOC_TB = "Menh VCD Dac Tam Khong Song Loc TB";
 const PHUC_TB = "Phuc Duc VCD Tam Khong TB";
 const DIEN_TB = "Dien Trach VCD Tuan Triet An Ngu TB";
 const NEN = "Menh VCD Tuan Triet An Ngu";
-const ALL = [DAC, KIEN, CUNG, DAC_TB, LOC_TB, PHUC_TB, DIEN_TB, NEN];
+const ALL = [DAC, KIEN, DAC_B, CUNG, CUNG_B, CUNG_KIEN, DAC_TB, LOC_TB, PHUC_TB, DIEN_TB, NEN];
 
 type Born = [number, number, number, number];
 const chartOf = ([y, m, d, h]: Born) => {
@@ -60,7 +64,7 @@ describe("Mệnh vô chính diệu đắc Tam Không (Sơn Chu, lyso.vn)", () =>
     expect(here.has("Tuần") && !here.has("Triệt")).toBe(true);
     expect(hit(DAC, a, "Mệnh")).toBe(true);
     expect(hit(KIEN, a, "Mệnh")).toBe(false);
-    expect(mainOf(a, "Mệnh")!.kind).toBe("dac");
+    expect(mainOf(a, "Mệnh")).toMatchObject({ kind: "dac", form: "a" });
   });
 
   it("Triệt thủ Mệnh (không Tuần thủ): khớp đắc", () => {
@@ -103,18 +107,52 @@ describe("Mệnh vô chính diệu đắc Tam Không (Sơn Chu, lyso.vn)", () =>
   });
 });
 
-describe("Mệnh vô chính diệu kiến Không (Sơn Chu)", () => {
-  it("Thiên Không thủ Mệnh, Tuần Triệt chiếu: kiến Không, khác đắc Tam Không", () => {
-    const a = chartOf([1950, 1, 3, 10]);
+describe("Mệnh vô chính diệu đắc Tam Không dạng (b): một Không thủ, hai Không chiếu từ hai cung tam hợp (lyso.vn 2010)", () => {
+  it("Thiên Không thủ Mệnh, Tuần và Triệt ở tam hợp: đắc Tam Không dạng (b), không phải kiến Không", () => {
+    const a = chartOf([1950, 9, 3, 5]);
+    const menh = palaceOf(a, "Mệnh");
     const here = hereStars(a, "Mệnh");
+    expect(menh.majorStars).toHaveLength(0);
     expect(here.has("Thiên Không") && !here.has("Tuần") && !here.has("Triệt")).toBe(true);
+    const m = mainOf(a, "Mệnh")!;
+    expect(m).toMatchObject({ kind: "dac", form: "b" });
+    expect(m.placements.filter((p) => p.star !== "Thiên Không").every((p) => p.relation === "tam hợp")).toBe(true);
+    expect(hit(DAC_B, a, "Mệnh")).toBe(true);
+    expect(hit(DAC, a, "Mệnh")).toBe(false);
+    expect(hit(KIEN, a, "Mệnh")).toBe(false);
+  });
+});
+
+describe("Mệnh vô chính diệu kiến Không (Sơn Chu): đủ ba sao Không nhưng không thỏa (a) hay (b)", () => {
+  it("Thiên Không thủ nhưng Triệt chiếu từ xung chiếu: kiến Không", () => {
+    const a = chartOf([1950, 1, 3, 10]);
+    const m = mainOf(a, "Mệnh")!;
+    expect(m.kind).toBe("kien");
+    expect(m.placements.find((p) => p.star === "Triệt")!.relation).toBe("xung chiếu");
     expect(hit(KIEN, a, "Mệnh")).toBe(true);
     expect(hit(DAC, a, "Mệnh")).toBe(false);
+    expect(hit(DAC_B, a, "Mệnh")).toBe(false);
     expect(hit(NEN, a, "Mệnh")).toBe(false);
-    expect(mainOf(a, "Mệnh")!.kind).toBe("kien");
   });
 
-  it("đủ ba sao Không nhưng không sao nào thủ Mệnh: vẫn là kiến Không", () => {
+  it("Thiên Không thủ nhưng Tuần chiếu từ xung chiếu: kiến Không", () => {
+    const a = chartOf([1957, 3, 17, 5]);
+    const m = mainOf(a, "Mệnh")!;
+    expect(m.kind).toBe("kien");
+    expect(m.placements.find((p) => p.star === "Tuần")!.relation).toBe("xung chiếu");
+    expect(hit(KIEN, a, "Mệnh")).toBe(true);
+    expect(hit(DAC_B, a, "Mệnh")).toBe(false);
+  });
+
+  it("Thiên Không đến từ xung chiếu, không sao Không nào thủ: kiến Không", () => {
+    const a = chartOf([1952, 4, 3, 5]);
+    const m = mainOf(a, "Mệnh")!;
+    expect(m.kind).toBe("kien");
+    expect(m.placements.find((p) => p.star === "Thiên Không")!.relation).toBe("xung chiếu");
+    expect(hit(KIEN, a, "Mệnh")).toBe(true);
+  });
+
+  it("đủ ba sao Không nhưng không sao nào thủ Mệnh: kiến Không", () => {
     const a = chartOf([1950, 8, 17, 9]);
     const here = hereStars(a, "Mệnh");
     expect(here.has("Tuần") || here.has("Triệt") || here.has("Thiên Không")).toBe(false);
@@ -123,48 +161,51 @@ describe("Mệnh vô chính diệu kiến Không (Sơn Chu)", () => {
   });
 });
 
-describe("Cung vô chính diệu gặp Tam Không (mọi cung khác Mệnh)", () => {
-  it("Quan Lộc lá số 1996-09-21 giờ Tý nam: Thiên Không thủ, Triệt chiếu từ Tỵ, Tuần chiếu từ Dậu — khớp, ghi rõ đọc mở rộng", () => {
+describe("Cung vô chính diệu đắc Tam Không / kiến Không (mọi cung khác Mệnh)", () => {
+  it("Quan Lộc lá số 1996-09-21 giờ Tý nam: Thiên Không thủ, Triệt tam hợp từ Tỵ, Tuần tam hợp từ Dậu — ĐẮC Tam Không dạng (b)", () => {
     const a = chartOf([1996, 9, 21, 0]);
     const q = palaceOf(a, "Quan Lộc");
     expect(q.earthlyBranch).toBe("Sửu");
     expect(q.majorStars).toHaveLength(0);
     expect(hereStars(a, "Quan Lộc").has("Thiên Không")).toBe(true);
-    expect(hit(CUNG, a, "Quan Lộc")).toBe(true);
+    expect(hit(CUNG_B, a, "Quan Lộc")).toBe(true);
+    expect(hit(CUNG, a, "Quan Lộc")).toBe(false);
+    expect(hit(CUNG_KIEN, a, "Quan Lộc")).toBe(false);
     const m = detectTamKhong(a, q.earthlyBranch)!.main!;
-    expect(m.kind).toBe("cung");
-    expect(m.anNgu).toBe(false);
-    expect(m.placements.find((p) => p.star === "Triệt")).toMatchObject({ branch: "Tỵ", palaceName: "Tài Bạch" });
-    expect(m.placements.find((p) => p.star === "Tuần")).toMatchObject({ branch: "Dậu", palaceName: "Mệnh" });
-    const sp = detectSpecialPatterns(a, q.earthlyBranch).find((s) => s.id === "tam-khong-cung")!;
-    expect(sp.name).toBe("Cung vô chính diệu gặp Tam Không");
-    expect(sp.evidence).toContain("đọc mở rộng");
-    expect(sp.evidence).toContain("Quan Lộc");
-    expect(sp.evidence).toContain("Thiên Không tọa thủ chính cung");
+    expect(m).toMatchObject({ kind: "dac", form: "b" });
+    expect(m.placements.find((p) => p.star === "Triệt")).toMatchObject({ branch: "Tỵ", palaceName: "Tài Bạch", relation: "tam hợp" });
+    expect(m.placements.find((p) => p.star === "Tuần")).toMatchObject({ branch: "Dậu", palaceName: "Mệnh", relation: "tam hợp" });
+    const sp = detectSpecialPatterns(a, q.earthlyBranch).find((s) => s.id === "tam-khong-cung-dac")!;
+    expect(sp.name).toBe("Cung vô chính diệu đắc Tam Không");
+    expect(sp.evidence).toContain("dạng (b)");
+    expect(sp.evidence).toContain("lyso.vn 2010");
+    expect(sp.evidence).toContain("Quan Lộc là cách đọc mở rộng");
+    expect(sp.evidence).toContain(TAM_KHONG_NO_BORROW_RULE);
   });
 
   it.each([
-    ["Điền Trạch (không án ngữ)", "Điền Trạch", [1950, 1, 3, 1]],
-    ["Quan Lộc (không án ngữ)", "Quan Lộc", [1950, 1, 3, 2]],
-    ["Phúc Đức", "Phúc Đức", [1950, 2, 3, 1]],
-    ["Phu Thê", "Phu Thê", [1950, 3, 3, 1]],
-    ["Nô Bộc (có án ngữ)", "Nô Bộc", [1950, 2, 17, 0]],
-    ["Tài Bạch", "Tài Bạch", [1950, 2, 17, 3]],
-  ] as [string, string, Born][])("%s khớp", (_l, name, born) => {
+    ["Nô Bộc (Tuần/Triệt thủ, dạng a)", "Nô Bộc", [1950, 2, 17, 0], CUNG],
+    ["Tài Bạch (dạng a)", "Tài Bạch", [1950, 2, 17, 3], CUNG],
+    ["Phúc Đức (dạng b)", "Phúc Đức", [1950, 2, 17, 1], CUNG_B],
+    ["Điền Trạch (dạng b)", "Điền Trạch", [1950, 2, 17, 2], CUNG_B],
+    ["Phúc Đức (kiến Không, không sao thủ)", "Phúc Đức", [1950, 2, 17, 5], CUNG_KIEN],
+    ["Quan Lộc (kiến Không, Thiên Không thủ, Triệt xung chiếu)", "Quan Lộc", [1950, 1, 3, 2], CUNG_KIEN],
+  ] as [string, string, Born, string][])("%s khớp đúng luật", (_l, name, born, rule) => {
     const a = chartOf(born);
     expect(palaceOf(a, name).majorStars).toHaveLength(0);
-    expect(hit(CUNG, a, name)).toBe(true);
+    for (const r of [CUNG, CUNG_B, CUNG_KIEN]) expect(hit(r, a, name), `${r}`).toBe(r === rule);
   });
 
-  it("có chính tinh, hoặc thiếu một trong ba sao Không: không khớp; luật không áp cho Mệnh", () => {
+  it("có chính tinh: không khớp; luật không áp cho Mệnh", () => {
     const major = chartOf([1950, 1, 3, 0]);
     expect(palaceOf(major, "Phúc Đức").majorStars.length).toBeGreaterThan(0);
-    expect(hit(CUNG, major, "Phúc Đức")).toBe(false);
+    for (const r of [CUNG, CUNG_B, CUNG_KIEN]) expect(hit(r, major, "Phúc Đức")).toBe(false);
     const dac = chartOf([1953, 8, 3, 1]);
-    expect(hit(DAC, dac, "Mệnh")).toBe(true);
-    expect(hit(CUNG, dac, "Mệnh")).toBe(false);
-    expect(RULE(CUNG).branch_constraints?.palaces).not.toContain("Mệnh");
-    expect(RULE(CUNG).branch_constraints?.palaces).toHaveLength(11);
+    for (const r of [CUNG, CUNG_B, CUNG_KIEN]) {
+      expect(hit(r, dac, "Mệnh")).toBe(false);
+      expect(RULE(r).branch_constraints?.palaces).not.toContain("Mệnh");
+      expect(RULE(r).branch_constraints?.palaces).toHaveLength(11);
+    }
   });
 });
 
@@ -228,9 +269,14 @@ describe("đồng nhất giữa luật cách cục và detectTamKhong", () => {
       for (const p of a.palaces) {
         const d = detectTamKhong(a, p.earthlyBranch);
         const r = (n: string) => ruleMatchesPalace(RULE(n), like(a), p.earthlyBranch);
-        expect(r(DAC)).toBe(d?.main?.kind === "dac");
-        expect(r(KIEN)).toBe(d?.main?.kind === "kien");
-        expect(r(CUNG)).toBe(d?.main?.kind === "cung");
+        const mn = d?.main;
+        const menh = p.name === "Mệnh";
+        expect(r(DAC)).toBe(menh && mn?.form === "a");
+        expect(r(DAC_B)).toBe(menh && mn?.form === "b");
+        expect(r(KIEN)).toBe(menh && mn?.kind === "kien");
+        expect(r(CUNG)).toBe(!menh && mn?.form === "a");
+        expect(r(CUNG_B)).toBe(!menh && mn?.form === "b");
+        expect(r(CUNG_KIEN)).toBe(!menh && mn?.kind === "kien");
         expect(r(DAC_TB)).toBe(d?.tanBien?.kind === "menh");
         expect(r(LOC_TB)).toBe(d?.tanBien?.kind === "menh" && d.tanBien.songLoc);
         expect(r(PHUC_TB)).toBe(d?.tanBien?.kind === "phuc_duc");
@@ -246,6 +292,7 @@ describe("payload LLM", () => {
     const sp = detectSpecialPatterns(a, b).find((s) => s.id === "tam-khong-dac")!;
     expect(sp.name).toBe("Mệnh vô chính diệu đắc Tam Không");
     expect(sp.evidence).toContain("Tuần tọa thủ chính cung");
+    expect(sp.evidence).toContain("dạng (a)");
     expect(sp.evidence).toContain("Địa Không không tính");
     expect(sp.evidence).toContain(TAM_KHONG_NO_BORROW_RULE);
     expect(sp.evidence).toContain("KHÔNG lấy chính tinh xung chiếu làm tọa thủ");
@@ -264,7 +311,7 @@ describe("payload LLM", () => {
     expect(ps.map((s) => s.id)).not.toContain("tam-khong-dac");
     const ev = ps.find((s) => s.id === "tam-khong-kien")!.evidence;
     expect(ev).toContain("chưa phải đắc Tam Không");
-    expect(ev).toContain("lyso.vn 2010");
+    expect(ev).toContain("dạng (b)");
     expect(ev).toContain("chưa chắc áp lệ không lấy chính tinh xung chiếu làm tọa thủ");
   });
 
@@ -307,11 +354,18 @@ describe("nội dung luật", () => {
       expect(r.phai_authority).toBe("thai_thu_lang");
       expect(r.branch_constraints?.no_major).toBe(true);
     }
-    for (const n of [DAC, KIEN, CUNG]) expect(String(RULE(n).viet_source)).toMatch(/Sơn Chu/);
+    for (const n of [DAC, KIEN, DAC_B, CUNG, CUNG_B, CUNG_KIEN]) expect(String(RULE(n).viet_source)).toMatch(/Sơn Chu/);
     expect(RULE(DAC).required_stars).toEqual(["Tuần", "Triệt", "Thiên Không"]);
     expect(RULE(KIEN).required_stars).toEqual(["Tuần", "Triệt", "Thiên Không"]);
-    expect(RULE(KIEN).excluded_stars).toEqual(["Tuần", "Triệt"]);
-    expect(RULE(CUNG).required_stars).toEqual(["Tuần", "Triệt", "Thiên Không"]);
+    for (const n of [KIEN, DAC_B, CUNG, CUNG_B, CUNG_KIEN]) expect(RULE(n).required_stars).toEqual(["Tuần", "Triệt", "Thiên Không"]);
+    for (const n of [KIEN, DAC_B, CUNG_B, CUNG_KIEN]) expect(RULE(n).excluded_stars).toEqual(["Tuần", "Triệt"]);
+    expect(RULE(DAC).branch_constraints?.self_any_of).toEqual(["Tuần", "Triệt"]);
+    expect(RULE(DAC_B).branch_constraints?.where).toEqual({ "Thiên Không": "self", Tuần: "tam_hop", Triệt: "tam_hop" });
+    expect(RULE(KIEN).branch_constraints?.not_all_where).toEqual({ "Thiên Không": "self", Tuần: "tam_hop", Triệt: "tam_hop" });
+    expect(RULE(DAC).vi_label).toBe("Mệnh vô chính diệu đắc Tam Không");
+    expect(RULE(CUNG).vi_label).toBe("Cung vô chính diệu đắc Tam Không");
+    expect(RULE(CUNG_KIEN).vi_label).toBe("Cung vô chính diệu kiến Không");
+    expect(ROWS.some((r) => r.name === "Cung VCD Gap Tam Khong")).toBe(false);
     expect(RULE(DAC_TB).required_stars).toEqual(["Thiên Không", "Địa Không"]);
     for (const n of [DAC_TB, LOC_TB, PHUC_TB, DIEN_TB]) {
       expect(RULE(n).vi_label).toContain("(theo Tân Biên)");
@@ -319,7 +373,10 @@ describe("nội dung luật", () => {
     }
     expect(RULE(DAC).description).toContain("không lấy chính tinh xung chiếu làm tọa thủ");
     expect(RULE(DAC).description).toMatch(/Hỏa hoặc Kim/);
+    for (const n of [CUNG, CUNG_B, CUNG_KIEN]) {
+      expect(RULE(n).description).toContain("mở rộng");
+    }
     expect(RULE(CUNG).description).toContain("Quan Lộc");
-    expect(RULE(CUNG).description).toContain("mở rộng");
+    expect(RULE(DAC_B).description).toContain("lyso.vn 2010");
   });
 });

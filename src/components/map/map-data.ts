@@ -20,6 +20,7 @@ import {
 } from "@/lib/iztro-service";
 import { normalizeBrightness } from "@/lib/interpretation/annotations";
 import { mienOf, type Mien } from "@/lib/mien";
+import type { PalaceCachCuc } from "@/components/cach-cuc/useCachCuc";
 
 export const BRANCH_ORDER = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
 
@@ -132,4 +133,38 @@ export function relationsOf(branch: string): { trine: string[]; opposite: string
     trine: [BRANCH_ORDER[(i + 4) % 12], BRANCH_ORDER[(i + 8) % 12]],
     opposite: BRANCH_ORDER[(i + 6) % 12],
   };
+}
+
+// ---------------------------------------------------------------------------
+// Cách cục kinh điển hiện trên ô cung.
+
+export type CachType = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach";
+
+export interface CellCachLine {
+  key: string;
+  /** Tên nguyên văn (vi_label). */
+  name: string;
+  type: CachType | null;
+  /** outcomeSummary — hiện ở title. */
+  tip: string | null;
+}
+
+interface RawSpecial { id: string; name: string; evidence?: string; tier?: string; cachType?: CachType }
+
+/**
+ * Các dòng cách cục KINH ĐIỂN tại một cung: cách cục tier "kinh_dien" + special pattern (mặc định kinh điển,
+ * trừ khi có tier khác). Không cắt, không giới hạn số lượng.
+ */
+export function cachLinesOf(row: PalaceCachCuc | undefined): CellCachLine[] {
+  if (!row) return [];
+  const out: CellCachLine[] = [];
+  for (const c of row.cachCuc) {
+    if (c.tier !== "kinh_dien") continue;
+    out.push({ key: `c:${c.name}`, name: c.label || c.name, type: c.cachType ?? "cach", tip: c.outcomeSummary });
+  }
+  for (const sp of row.specialPatterns as RawSpecial[]) {
+    if (sp.tier && sp.tier !== "kinh_dien") continue;
+    out.push({ key: `s:${sp.id}`, name: sp.name, type: sp.cachType ?? null, tip: sp.evidence || null });
+  }
+  return out;
 }

@@ -67,6 +67,10 @@ export interface SpecialPatternMatch {
   scope: "chart" | "palace" | "axis" | "triangle";
   layers: Partial<Record<Layer, NarrativeBlock>>;
   evidence: string;
+  /** kinh_dien (mặc định): hiện trên ô cung bản đồ; phu: chỉ hiện ở trang cung. */
+  tier?: "kinh_dien" | "phu";
+  /** ky_cach | phan_vi_ky_cach | pha_cach | cach (mặc định cach). */
+  cachType?: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach";
 }
 
 export interface NarrativeSet {

@@ -3,6 +3,7 @@ import { resolveTrietTuanPairs } from "../iztro-service";
 import type { Layer, NarrativeBlock, SpecialPatternMatch } from "./types";
 import { buildChartStars, starsAt } from "./chart-stars";
 import { describeTamKhong, detectTamKhong, tamKhongMainLabel, tamKhongTanBienLabel } from "./tam-khong";
+import { detectBienCach } from "./bien-cach";
 
 interface PatternBundle {
   id: string;
@@ -38,7 +39,7 @@ const PATTERNS: Record<string, PatternBundle> = {
     layers: {
       truyenthong: {
         title: "Vô chính diệu, Tuần hoặc Triệt án ngữ, đủ Tam Không",
-        body: "Mệnh không có chính tinh, có Tuần hoặc Triệt án ngữ tại cung, và đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính. Theo Sơn Chu và lyso.vn, Tam Không là Tuần, Triệt, Thiên Không; Địa Không không tính. Đắc Tam Không thì không lấy chính tinh xung chiếu làm tọa thủ, Mệnh được đọc bằng chính nó (Tân Biên thì coi chính tinh xung chiếu như chính tinh tọa thủ cho mọi cung vô chính diệu). Cổ thư nói cách này phát theo giai đoạn, bạo phát bạo tàn, có thay đổi bất ngờ; Mệnh Hỏa hoặc Mệnh Kim được nói là hưởng mạnh, Hỏa đẹp hơn Kim.",
+        body: "Mệnh không có chính tinh, đắc Tam Không theo một trong hai dạng: (a) Tuần hoặc Triệt án ngữ tại cung và đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính (Sơn Chu, Chân Truyền); (b) một sao Không thủ, hai sao Không còn lại chiếu từ hai cung tam hợp, dạng tốt nhất theo lyso.vn 2010. Theo Sơn Chu và lyso.vn, Tam Không là Tuần, Triệt, Thiên Không; Địa Không không tính. Đắc Tam Không thì không lấy chính tinh xung chiếu làm tọa thủ, Mệnh được đọc bằng chính nó (Tân Biên thì coi chính tinh xung chiếu như chính tinh tọa thủ cho mọi cung vô chính diệu). Cổ thư nói cách này phát theo giai đoạn, bạo phát bạo tàn, có thay đổi bất ngờ; Mệnh Hỏa hoặc Mệnh Kim được nói là hưởng mạnh, Hỏa đẹp hơn Kim.",
       },
       tamly: {
         title: "Cung trống có Không thủ",
@@ -57,7 +58,7 @@ const PATTERNS: Record<string, PatternBundle> = {
     layers: {
       truyenthong: {
         title: "Vô chính diệu, đủ Tam Không nhưng không án ngữ",
-        body: "Mệnh không có chính tinh, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính nhưng Tuần, Triệt không án ngữ tại cung (như Thiên Không thủ, Tuần Triệt chiếu về). Theo Sơn Chu đây là kiến Không, chưa phải đắc Tam Không. Theo lyso.vn 2010, một sao Không thủ Mệnh và hai sao Không khác ở thế tam hợp chiếu là tốt nhất, nên thế này vẫn được coi là dạng đẹp. Bản luận nêu cả hai cách.",
+        body: "Mệnh không có chính tinh, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính nhưng không phải Tuần hoặc Triệt thủ, cũng không phải thế một Không thủ, hai Không chiếu từ hai cung tam hợp (vd một sao Không đến từ xung chiếu). Theo Sơn Chu đây là kiến Không, chưa phải đắc Tam Không.",
       },
       tamly: {
         title: "Sức nén chiếu từ xa",
@@ -69,14 +70,14 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
     },
   },
-  tamKhongCung: {
-    id: "tam-khong-cung",
-    name: "Cung vô chính diệu gặp Tam Không",
+  tamKhongCungDac: {
+    id: "tam-khong-cung-dac",
+    name: "Cung vô chính diệu đắc Tam Không",
     scope: "palace",
     layers: {
       truyenthong: {
-        title: "Cung vô chính diệu, đủ Tuần, Triệt, Thiên Không",
-        body: "Cung không có chính tinh, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính (có án ngữ hay không). Cách vốn viết cho Mệnh; các nguồn có mở rộng sang Phúc Đức, Điền Trạch, Phu Thê, còn các cung khác là cách đọc mở rộng, nhẹ tay hơn.",
+        title: "Cung vô chính diệu đắc Tam Không",
+        body: "Cung không có chính tinh, đắc Tam Không: Tuần hoặc Triệt thủ và đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính (Sơn Chu, Chân Truyền), hoặc một sao Không thủ và hai sao Không còn lại chiếu từ hai cung tam hợp (lyso.vn 2010, dạng tốt nhất). Cách vốn viết cho Mệnh; các nguồn có mở rộng sang Phúc Đức, Điền Trạch, Phu Thê, còn các cung khác là cách đọc mở rộng, nhẹ tay hơn. Đắc Tam Không thì không lấy chính tinh xung chiếu làm tọa thủ.",
       },
       tamly: {
         title: "Lĩnh vực của cung được Không bao quanh",
@@ -85,6 +86,25 @@ const PATTERNS: Record<string, PatternBundle> = {
       tamlinh: {
         title: "Chỗ trống có Không bao quanh",
         body: "Cung trống được ba sao Không chiếu có thể đọc như một chỗ để thực hành buông trong đúng lĩnh vực của cung.",
+      },
+    },
+  },
+  tamKhongCungKien: {
+    id: "tam-khong-cung-kien",
+    name: "Cung vô chính diệu kiến Không",
+    scope: "palace",
+    layers: {
+      truyenthong: {
+        title: "Cung vô chính diệu kiến Không",
+        body: "Cung không có chính tinh, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính nhưng không thỏa dạng Tuần hoặc Triệt thủ, cũng không phải thế một Không thủ, hai Không tam hợp (vd một sao Không đến từ xung chiếu): kiến Không, chưa phải đắc Tam Không. Cách vốn viết cho Mệnh; cung ngoài Mệnh là cách đọc mở rộng, nhẹ tay hơn.",
+      },
+      tamly: {
+        title: "Không chiếu từ nhiều hướng",
+        body: "Ba sao Không chiếu về từ nhiều hướng nên lĩnh vực của cung hay bị kéo theo chuyển biến từ ngoài vào, ít có chỗ để tự định hình.",
+      },
+      tamlinh: {
+        title: "Không từ nhiều hướng",
+        body: "Cung trống không bị Không giữ chặt tại chỗ nên vẫn để ngỏ, thấy được cái đến và cái đi.",
       },
     },
   },
@@ -204,6 +224,22 @@ const PATTERNS: Record<string, PatternBundle> = {
   },
 };
 
+/** Hạng (tier) và loại (cachType) của từng special pattern; khớp 2 cột content/cach_cuc.jsonl. */
+const PATTERN_TAGS: Record<string, Pick<SpecialPatternMatch, "tier" | "cachType">> = {
+  "la-vong": { tier: "kinh_dien", cachType: "cach" },
+  "tam-khong-dac": { tier: "kinh_dien", cachType: "ky_cach" },
+  "tam-khong-cung-dac": { tier: "kinh_dien", cachType: "ky_cach" },
+  "tam-khong-kien": { tier: "kinh_dien", cachType: "cach" },
+  "tam-khong-cung-kien": { tier: "kinh_dien", cachType: "cach" },
+  "tam-khong-tan-bien": { tier: "kinh_dien", cachType: "ky_cach" },
+  "tu-phu-vu-tuong": { tier: "kinh_dien", cachType: "ky_cach" },
+  "sat-pha-tham-hoi-menh": { tier: "phu", cachType: "cach" }, // bộ sao, không phải cách cổ thư (TTL-DECISIONS A.1)
+  "triet-o-menh": { tier: "phu", cachType: "cach" },
+  "triet-o-tat": { tier: "phu", cachType: "cach" },
+  "phi-hoa-hoi-tu": { tier: "phu", cachType: "cach" },
+};
+const tagged = (p: SpecialPatternMatch): SpecialPatternMatch => (p.tier ? p : { ...p, ...(PATTERN_TAGS[p.id] ?? {}) });
+
 /** Tử Vi, Thiên Phủ, Vũ Khúc, Thiên Tướng cùng nằm trong tam phương tứ chính (không tính Liêm Trinh). */
 export function matchTuPhuVuTuong(starsInTamPhuong: Set<string>): boolean {
   return ["Tử Vi", "Thiên Phủ", "Vũ Khúc", "Thiên Tướng"].every((n) => starsInTamPhuong.has(n));
@@ -259,12 +295,18 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
   if (tamKhong) {
     const evidenceLines = describeTamKhong(tamKhong);
     if (tamKhong.main) {
-      const bundle = tamKhong.main.kind === "dac" ? PATTERNS.tamKhongDac : tamKhong.main.kind === "kien" ? PATTERNS.tamKhongKien : PATTERNS.tamKhongCung;
+      const isMenh = tamKhong.palaceName === "Mệnh";
+      const bundle = tamKhong.main.kind === "dac" ? (isMenh ? PATTERNS.tamKhongDac : PATTERNS.tamKhongCungDac) : isMenh ? PATTERNS.tamKhongKien : PATTERNS.tamKhongCungKien;
       result.push({ ...bundle, name: tamKhongMainLabel(tamKhong)!, evidence: evidenceLines.join(" ") });
     }
     if (tamKhong.tanBien) {
       result.push({ ...PATTERNS.tamKhongTanBien, name: tamKhongTanBienLabel(tamKhong)!, evidence: evidenceLines.join(" ") });
     }
+  }
+
+  // ---- Cách "biến" theo Tân Biên: chính tinh + độ sáng + Tuần/Triệt án ngữ, ứng hợp tuổi (bien-cach.ts) ----
+  for (const m of detectBienCach(astrolabe, palaceBranch)) {
+    result.push({ id: m.id, name: m.name, scope: m.scope, layers: m.layers, evidence: m.evidence.join("; "), tier: m.tier, cachType: m.cachType });
   }
 
   // ---- Pattern: Tử Phủ Vũ Tướng (Tử Vi tọa Mệnh, gặp Phủ Vũ Tướng) + Sát Phá Tham trong tam phương tứ chính Mệnh ----
@@ -299,15 +341,15 @@ export function detectSpecialPatterns(astrolabe: Astrolabe, palaceBranch: string
 
   // ---- Pattern: Phi hóa hội tụ — defer to composer (since it has phiHoa) ----
 
-  return result;
+  return result.map(tagged);
 }
 
 export function detectPhiHoaHoiTu(palaceBranch: string, phiHoaCount: number): SpecialPatternMatch | null {
   if (phiHoaCount >= 2) {
-    return {
+    return tagged({
       ...PATTERNS.phiHoaHoiTu,
       evidence: `Cung này nhận ${phiHoaCount} Hóa trong cùng giai đoạn.`,
-    };
+    });
   }
   return null;
 }

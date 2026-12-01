@@ -4,6 +4,7 @@
  * Panel "Luận cung" — nội dung cho cung đang chọn. Dùng chung cho cột phải (desktop) và bottom sheet (mobile).
  * Đoạn đọc tĩnh lấy từ cùng nguồn trang cung (buildPalaceKnowledgePack → palaceInfo), KHÔNG gọi LLM.
  */
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMemo, type CSSProperties, type ReactNode } from "react";
 import {
@@ -26,6 +27,8 @@ import { promptsFor } from "@/lib/palace-questions";
 import { Markdown } from "@/components/Markdown";
 import { Skel, SkelRegion } from "@/components/skeleton/Skel";
 import { TrangSinhCompact } from "@/components/trang-sinh";
+import { useCachCuc, CACH_CUC_ANCHOR } from "@/components/cach-cuc";
+import { periodQuery } from "@/components/detail/DetailBar";
 import { HoaPill, fadedStarColor, starColor } from "./MapCell";
 import { relationsOf, type CellModel } from "./map-data";
 
@@ -86,6 +89,11 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
   const { status, index } = useKnowledge();
   const { frame, layer } = useSettings();
   const chartId = /^\/chart\/([^/]+)/.exec(usePathname() ?? "")?.[1] ?? null;
+  const cachCuc = useCachCuc(chartId, period);
+  const cachCucRow = cachCuc.status === "ready" ? cachCuc.byBranch.get(cell.branch) : undefined;
+  const cachCucNames = cachCucRow ? [...cachCucRow.cachCuc.filter((c) => c.tier === "kinh_dien").map((c) => c.label || c.name), ...cachCucRow.specialPatterns.map((s) => s.name)] : [];
+  const cachCucPhu = cachCucRow ? cachCucRow.cachCuc.filter((c) => c.tier !== "kinh_dien").length : 0;
+  const cachCucAny = cachCucNames.length + cachCucPhu > 0;
 
   const pack = useMemo(() => {
     if (!index) return null;
@@ -162,6 +170,33 @@ export function InsightContent({ astrolabe, cell, cells, period, onSelect, onDee
 
       <Card title="Vòng Tràng Sinh">
         <TrangSinhCompact astrolabe={astrolabe} branch={cell.branch} period={period} chartId={chartId} />
+      </Card>
+
+      <Card title="Cách cục">
+        {cachCuc.status === "loading" ? (
+          <SkelRegion label="Đang tải cách cục" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <Skel h={16} />
+            <Skel w="60%" h={16} />
+          </SkelRegion>
+        ) : cachCuc.status === "error" ? (
+          <span style={{ fontSize: 13, color: "var(--ink-soft)", fontStyle: "italic" }}>Chưa tải được cách cục.</span>
+        ) : (
+          <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 14, lineHeight: 1.55, minWidth: 0 }}>
+            <div style={{ color: cachCucAny ? "var(--ink)" : "var(--ink-soft)", fontStyle: cachCucAny ? undefined : "italic", overflowWrap: "anywhere" }}>
+              {cachCucNames.length
+                ? `Cách cục: ${cachCucNames.join(", ")}${cachCucPhu ? ` và ${cachCucPhu} phối hợp phụ` : ""}`
+                : cachCucPhu ? `Cách cục: ${cachCucPhu} phối hợp phụ` : "Cung này chưa hợp cách nào trong kho."}
+            </div>
+            {chartId && cachCucAny && (
+              <Link
+                href={`/chart/${chartId}/palace/${encodeURIComponent(cell.branch)}${periodQuery(period)}#${CACH_CUC_ANCHOR}`}
+                style={{ color: "var(--accent)", fontSize: 13, minHeight: 32, display: "inline-flex", alignItems: "center" }}
+              >
+                Xem chi tiết ở trang cung
+              </Link>
+            )}
+          </div>
+        )}
       </Card>
 
       <section aria-label="Đoạn luận theo tầng">

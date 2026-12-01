@@ -16,9 +16,11 @@ import type {
   MutagenKey,
 } from "@/lib/iztro-service";
 import { HOA_VAR, MIEN_LABEL, MIEN_VAR, type Mien } from "@/lib/mien";
+import { usePathname } from "next/navigation";
+import { useCachCuc } from "@/components/cach-cuc/useCachCuc";
 import { MapCell, type CellTag } from "./MapCell";
 import { CompassCell } from "./ChartCompass";
-import { relationsOf, type CellModel } from "./map-data";
+import { cachLinesOf, relationsOf, type CellModel } from "./map-data";
 
 export const PERIOD_KIND_LABEL: Record<string, string> = {
   decadal: "Đại hạn",
@@ -59,6 +61,13 @@ export interface LifeMapProps {
 }
 
 export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, selected, onSelect, onOverview, compact, pinned }: LifeMapProps) {
+  const chartId = /^\/chart\/([^/]+)/.exec(usePathname() ?? "")?.[1] ?? null;
+  const cachState = useCachCuc(chartId, period);
+  const cachByBranch = useMemo(() => {
+    const m = new Map<string, ReturnType<typeof cachLinesOf>>();
+    if (cachState.status === "ready") cachState.byBranch.forEach((row, b) => m.set(b, cachLinesOf(row)));
+    return m;
+  }, [cachState]);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const refs = useRef<Record<string, HTMLDivElement | null>>({});
   const [boxes, setBoxes] = useState<Record<string, Box>>({});
@@ -168,6 +177,7 @@ export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, s
               tags={tagsFor(c)}
               onSelect={onSelect}
               pin={pinned?.has(c.branch)}
+              cach={cachByBranch.get(c.branch)}
               setRef={setRef}
             />
           ))}

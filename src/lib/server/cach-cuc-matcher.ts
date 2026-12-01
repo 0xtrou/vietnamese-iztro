@@ -27,6 +27,10 @@ export interface CachCucMatch {
   shadow_side: string | null;
   outcome_summary: string | null;
   archetype: string | null;
+  /** kinh_dien: cách có tên truyền thống (hiện trên ô cung); phu: phối hợp mô tả (chỉ ở trang cung). */
+  tier: "kinh_dien" | "phu";
+  /** ky_cach (đẹp) | phan_vi_ky_cach (hãm/sát gặp điều kiện hóa đẹp) | pha_cach (cách đẹp bị phá) | cach (mô tả). */
+  cach_type: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach";
 }
 
 interface CacheEntry {
@@ -45,7 +49,7 @@ async function loadAllCachCuc(): Promise<CachCucMatch[]> {
   try {
     const { results } = await getDB()
       .prepare(
-        "select name, vi_label, category, subcategory, required_stars, brightness_conditions, excluded_stars, position_type, branch_constraints, modifiers, description, light_side, shadow_side, outcome_summary, archetype from tuvi_cach_cuc order by name",
+        "select name, vi_label, category, subcategory, required_stars, brightness_conditions, excluded_stars, position_type, branch_constraints, modifiers, description, light_side, shadow_side, outcome_summary, archetype, tier, cach_type from tuvi_cach_cuc order by name",
       )
       .all<Record<string, unknown>>();
     rows = results.map((r) => parseJsonColumns<CachCucMatch>(r, KNOWLEDGE_JSON_COLUMNS.tuvi_cach_cuc));

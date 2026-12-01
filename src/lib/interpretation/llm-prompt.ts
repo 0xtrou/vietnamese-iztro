@@ -7,6 +7,19 @@ import { originOf, type PalaceDimension } from "@/lib/palace-meanings";
 import type { MutagenKey } from "@/lib/iztro-service";
 import { MUTAGEN_LABELS, TU_HOA_LABELS, TU_HOA_MEANINGS } from "@/lib/iztro-service";
 
+const CACH_TYPE_TAG: Record<string, string> = {
+  ky_cach: "kỳ cách",
+  phan_vi_ky_cach: "phản vi kỳ cách",
+  pha_cach: "phá cách",
+  cach: "",
+};
+/** Hạng + loại của một cách (kinh điển / phụ; kỳ cách, phản vi kỳ cách, phá cách) cho payload LLM. */
+function patternTag(p: { tier?: string; cachType?: string }): string {
+  if (!p.tier && !p.cachType) return "";
+  const parts = [p.tier === "phu" ? "phối hợp phụ" : "cách kinh điển", CACH_TYPE_TAG[p.cachType ?? "cach"]].filter(Boolean);
+  return ` [${parts.join(" · ")}]`;
+}
+
 export interface PartnerRelation {
   partner: string;
   partnerPalace: string;
@@ -68,7 +81,7 @@ export interface LLMRequestPayload {
     opposition: TptcPalaceInfo;
   };
   selfMutagens?: MutagenKey[];
-  detectedPatterns: { name: string; stars?: string[]; evidence?: string }[];
+  detectedPatterns: { name: string; stars?: string[]; evidence?: string; tier?: "kinh_dien" | "phu"; cachType?: string }[];
   axisName?: string | null;
   triangleName?: string | null;
   periodLabel: string;
@@ -632,7 +645,7 @@ export function buildUserPrompt(payload: LLMRequestPayload): string {
     lines.push("");
     lines.push("## Các tổ hợp đã nhận diện");
     payload.detectedPatterns.forEach((p) => {
-      const parts = [`- **${p.name}**`];
+      const parts = [`- **${p.name}**${patternTag(p)}`];
       if (p.stars && p.stars.length) parts.push(`(${p.stars.join(", ")})`);
       if (p.evidence) parts.push(`— ${p.evidence}`);
       lines.push(parts.join(" "));
@@ -876,7 +889,7 @@ export function buildOverviewUserPrompt(payload: OverviewLLMPayload): string {
   if (payload.context.specialPatterns.length) {
     lines.push("## Cách cục đặc biệt liên quan");
     payload.context.specialPatterns.forEach((p) => {
-      lines.push(`- **${p.name}** — ${p.evidence}`);
+      lines.push(`- **${p.name}**${patternTag(p)} — ${p.evidence}`);
     });
     lines.push("");
   }
@@ -898,7 +911,7 @@ export function buildOverviewUserPrompt(payload: OverviewLLMPayload): string {
   if (payload.highlights.tuanBranches.length) lines.push(`- Tuần: ${payload.highlights.tuanBranches.join(", ")}`);
   if (payload.highlights.topPatterns.length) {
     lines.push("- Cách cục toàn lá số:");
-    payload.highlights.topPatterns.forEach((p) => lines.push(`  - **${p.name}** — ${p.evidence}`));
+    payload.highlights.topPatterns.forEach((p) => lines.push(`  - **${p.name}**${patternTag(p)} — ${p.evidence}`));
   }
   if (payload.trangSinhTriads?.length) {
     lines.push("- Vòng Tràng Sinh — 4 bộ tam hợp của lá số:");

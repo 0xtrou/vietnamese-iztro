@@ -34,6 +34,8 @@
  *   where: {sao: vị trí}      sao phải đứng đúng vị trí tương đối so với cung đang xét:
  *                             "self" | "opposite" (xung chiếu) | "tam_hop" (2 cung tam hợp) | "giap" (2 cung kề) | "nhi_hop" (cung nhị hợp)
  *                             — cho phép mô tả "X tọa, Y Z hội" (X ở self, Y Z trong phạm vi tam phương tứ chính)
+ *   not_all_where: {sao: vị trí}  loại trừ: nếu TẤT CẢ sao trong bảng cùng đứng đúng vị trí (cùng cú pháp `where`) thì cách KHÔNG thành lập
+ *                             (vd kiến Không = đủ ba sao Không nhưng không phải thế "một Không thủ, hai Không tam hợp")
  *   star_branches: {sao: chi[]}  sao phải đứng trong phạm vi, tại cung có chi thuộc danh sách
  *                                (vd Minh Châu xuất hải: Thái Dương ở Mão, Thái Âm ở Hợi)
  * required_stars rỗng chỉ hợp lệ khi branch_constraints có branches / palace / palaces (vd La Võng = Mệnh ở Thìn/Tuất).
@@ -66,6 +68,7 @@ export interface BranchConstraints {
   self_any_of_brightness?: string[];
   excluded_scope?: string[];
   where?: Record<string, RelativePlace>;
+  not_all_where?: Record<string, RelativePlace>;
   star_branches?: Record<string, string[]>;
 }
 
@@ -248,6 +251,16 @@ export function ruleMatchesPalace(rule: CachCucRule, a: AstrolabeLike, palaceBra
       return !!p && (p === palace ? selfNames : new Set(palaceStarPool(p).map((s) => s.name))).has(name);
     });
     if (!ok) return false;
+  }
+  const notAll = Object.entries(bc.not_all_where ?? {}).map(([n, place]) => [canonicalStarName(n), place] as const);
+  if (notAll.length) {
+    const allThere = notAll.every(([name, place]) =>
+      offsetsOf(place, palaceBranch).some((off) => {
+        const p = at(off);
+        return !!p && (p === palace ? selfNames : new Set(palaceStarPool(p).map((s) => s.name))).has(name);
+      }),
+    );
+    if (allThere) return false;
   }
   if (bc.self_stars?.length && !bc.self_stars.map(canonicalStarName).every((n) => selfNames.has(n))) return false;
   if (bc.self_any_of?.length) {
