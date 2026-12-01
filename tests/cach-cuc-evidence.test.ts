@@ -275,7 +275,7 @@ describe("matcher D1 + phiên bản", () => {
   });
 
   it("KNOWLEDGE_VERSION và PROMPT_VERSION đã tăng", () => {
-    expect(KNOWLEDGE_VERSION).toBe("k32");
+    expect(KNOWLEDGE_VERSION).toBe("k33");
     expect(PROMPT_VERSION).toBe("p7.22-tieu-de-co");
   });
 });
