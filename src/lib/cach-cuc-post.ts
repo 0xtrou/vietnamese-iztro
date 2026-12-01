@@ -1,11 +1,11 @@
 /**
  * Hậu xử lý cách cục cho MỘT cung — hàm THUẦN dùng chung client (useCachCuc) + server (matcher, chart-export).
  *
- *   luật khớp + detector  →  applyDacCachBiPha (đắc cách gặp Tuần/Triệt án ngữ → "Đắc cách bị phá", một thẻ)
+ *   luật khớp + detector  →  applyDacCachBiPha (đắc cách gặp Tuần/Triệt án ngữ → "Đắc cách hạn chế", một thẻ)
  *                         →  dedupPalace (cách trùng + cách gốc gộp vào biến thể đắc / phản vi / phá)
  *
  * Mỗi cách chỉ hiện MỘT lần theo trạng thái cuối (chủ dự án chốt 2026-12-01): Cách → Đắc cách / Phản vi kỳ cách / Phá cách /
- * Đắc cách bị phá. Đắc cách bị phá (Tân Biên 3.1 Tử Vi, 3.7 Thiên Phủ kỵ Tuần, Triệt án ngữ; 3.5, 3.8 sao sáng gặp Tuần, Triệt bị che).
+ * Đắc cách hạn chế (Tân Biên 3.1 Tử Vi, 3.7 Thiên Phủ kỵ Tuần, Triệt án ngữ; 3.5, 3.8 sao sáng gặp Tuần, Triệt bị che).
  * Không đổi: cách chính điều kiện đã đòi Tuần/Triệt, cách đòi vô chính diệu (Tuần/Triệt là sao cứu), và cung Tật Ách
  * (Tân Biên 11.1.10: Tuần, Triệt ở Tật Ách là sao cứu giải).
  */
@@ -56,7 +56,7 @@ function coverOfBranch(astrolabe: Astrolabe, branch: string) {
 }
 
 /**
- * Đắc cách tại cung có Tuần / Triệt án ngữ → đổi NGAY thẻ đó thành "Đắc cách bị phá" (cach_type dac_cach_bi_pha):
+ * Đắc cách tại cung có Tuần / Triệt án ngữ → đổi NGAY thẻ đó thành "Đắc cách hạn chế" (cach_type dac_cach_bi_pha):
  * một thẻ duy nhất, giữ tên + nội dung của đắc cách, dữ kiện thêm dòng Tuần/Triệt án ngữ. Không sinh thẻ phá cách riêng.
  */
 export function applyDacCachBiPha(
@@ -75,7 +75,7 @@ export function applyDacCachBiPha(
     ...(triet ? [`Triệt án ngữ cung này (đóng cặp ${triet.branches.join("–")})`] : []),
   ];
   const lyDo = (own: string | null | undefined) =>
-    `${own ? `${own.replace(/[.\s]+$/, "")}. ` : ""}Đắc cách này lại gặp ${coverName} án ngữ: phần tốt bị chặn bớt nên là đắc cách bị phá (${PHA_NGUON}).`;
+    `${own ? `${own.replace(/[.\s]+$/, "")}. ` : ""}Đắc cách này lại gặp ${coverName} án ngữ: nền đẹp vẫn còn, phần tốt bị hạn chế bớt nên là đắc cách hạn chế (${PHA_NGUON}).`;
   const withCover = (lines: string[]) => [...lines, ...coverLines.filter((l) => !lines.includes(l))];
 
   const outRules = rules.map((h): CachCucHit => {
@@ -85,7 +85,7 @@ export function applyDacCachBiPha(
       cach_type: "dac_cach_bi_pha",
       ly_do_loai: lyDo(h.ly_do_loai),
       evidence: withCover(h.evidence),
-      outcome_summary: h.outcome_summary ? `${h.outcome_summary.replace(/[.\s]+$/, "")}; nhưng ${coverName} án ngữ chặn bớt, phần tốt ra không trọn.` : h.outcome_summary,
+      outcome_summary: h.outcome_summary ? `${h.outcome_summary.replace(/[.\s]+$/, "")}; ${coverName} án ngữ hạn chế bớt nên phần tốt ra chậm hoặc kín hơn, nền đẹp vẫn còn.` : h.outcome_summary,
       derived: true,
     };
   });
@@ -109,7 +109,7 @@ export function postProcessPalace(
   ruleHits: CachCucHit[],
   specials: SpecialPatternMatch[],
 ): PalaceCachResult {
-  // Đổi loại trước (đắc cách bị phá), rồi mới gộp cách gốc vào biến thể: mỗi cách chỉ còn một thẻ theo trạng thái cuối.
+  // Đổi loại trước (đắc cách hạn chế), rồi mới gộp cách gốc vào biến thể: mỗi cách chỉ còn một thẻ theo trạng thái cuối.
   const t = applyDacCachBiPha(astrolabe, branch, ruleHits, specials);
   return dedupPalace(t.rules, t.specials);
 }

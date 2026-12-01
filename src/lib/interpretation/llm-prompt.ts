@@ -12,7 +12,7 @@ const CACH_TYPE_TAG: Record<string, string> = {
   ky_cach: "kỳ cách",
   phan_vi_ky_cach: "phản vi kỳ cách",
   pha_cach: "phá cách",
-  dac_cach_bi_pha: "đắc cách bị phá",
+  dac_cach_bi_pha: "đắc cách hạn chế",
   cach: "",
 };
 /** Hạng + loại của một cách (kinh điển / phụ; kỳ cách, phản vi kỳ cách, phá cách) cho payload LLM. */

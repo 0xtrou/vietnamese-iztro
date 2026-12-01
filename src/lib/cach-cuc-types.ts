@@ -25,7 +25,7 @@ export interface CachCucMatch {
   archetype?: string | null;
   /** kinh_dien: cách có tên truyền thống (hiện trên ô cung); phu: phối hợp mô tả (chỉ ở trang cung). */
   tier: CachTier;
-  /** ky_cach (đẹp) | phan_vi_ky_cach (hãm/sát gặp điều kiện hóa đẹp) | pha_cach (cách đẹp bị phá) | cach (mô tả). */
+  /** ky_cach (đẹp) | phan_vi_ky_cach (hãm/sát gặp điều kiện hóa đẹp) | pha_cach (cách bị phá) | dac_cach_bi_pha (đắc cách hạn chế: gặp Tuần/Triệt án ngữ) | cach (mô tả). */
   cach_type: CachTypeKey;
   /** Một câu vì sao cách này thuộc loại đó, kèm nguồn ngắn; bắt buộc ở tier kinh_dien. */
   ly_do_loai: string | null;

@@ -310,7 +310,7 @@ Hổ hàm kiếm (Mệnh hoặc Thân tại Dần, 1,3%); Lộc Tồn cư Tý Ng
 
 ## I. Mỗi cách một trạng thái cuối (2026-12-01, chủ dự án chốt)
 
-- **Cách là gốc.** Mỗi cách chỉ hiện MỘT lần, theo trạng thái cuối: Cách (chỉ có cách gốc) · Đắc cách · Phản vi kỳ cách (cách gốc đảo chiều thành tốt) · Phá cách (cách gốc bị phá) · Đắc cách bị phá (đắc cách gặp Tuần/Triệt án ngữ). Không ghi trùng vừa cách gốc vừa biến thể, không ghi vừa đắc cách vừa phá cách.
-- **Đắc cách bị phá** là một loại riêng (`dac_cach_bi_pha`): giữ tên và nội dung đắc cách, dữ kiện thêm dòng Tuần/Triệt án ngữ (`applyDacCachBiPha` ở `src/lib/cach-cuc-post.ts`). Tật Ách không tính (Tân Biên 11.1.10, mục E).
+- **Cách là gốc.** Mỗi cách chỉ hiện MỘT lần, theo trạng thái cuối: Cách (chỉ có cách gốc) · Đắc cách · Phản vi kỳ cách (cách gốc đảo chiều thành tốt) · Phá cách (cách gốc bị phá) · Đắc cách hạn chế (đắc cách gặp Tuần/Triệt án ngữ). Không ghi trùng vừa cách gốc vừa biến thể, không ghi vừa đắc cách vừa phá cách.
+- **Đắc cách hạn chế** là một loại riêng (`dac_cach_bi_pha`): giữ tên và nội dung đắc cách, dữ kiện thêm dòng Tuần/Triệt án ngữ (`applyDacCachBiPha` ở `src/lib/cach-cuc-post.ts`). Tật Ách không tính (Tân Biên 11.1.10, mục E).
 - **Cách gốc gộp vào biến thể** khi bộ sao bắt buộc của cách gốc nằm trọn trong biến thể, cùng phạm vi; ca không suy được theo sao khai tay trong `SUPERSEDES` (`src/lib/cach-cuc-dedup.ts`). Cách giữ lại nhận tier cao nhất của các cách nó gộp.
 - **Badge ×N** trên lá số cho cả 5 loại, đếm mọi tier, khớp đúng số ở trang cung; MCP và prompt LLM dùng cùng cách đếm.

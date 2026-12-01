@@ -69,12 +69,12 @@ export const CACH_TYPE_GLOSSARY: Record<CachTypeKey, CachTypeEntry> = {
     note: NOTE,
   },
   dac_cach_bi_pha: {
-    title: "Đắc cách bị phá",
-    short: "Đắc cách đã thành nhưng bị Tuần, Triệt án ngữ chắn ngang, phần tốt ra không trọn.",
+    title: "Đắc cách hạn chế",
+    short: "Đắc cách đã thành, nền đẹp vẫn còn, chỉ bị Tuần, Triệt án ngữ hạn chế bớt nên phần tốt ra chậm hoặc kín hơn.",
     body: [
-      "Đắc cách bị phá là một đắc cách đủ điều kiện thành lập, nhưng cung ấy lại có Tuần hoặc Triệt án ngữ. Nền đẹp của cách vẫn còn, chỉ là phần tốt bị chặn bớt: đến chậm hơn, thiếu hơn, hoặc phải đi đường vòng mới tới nơi.",
-      "Lá số chỉ ghi một thẻ cho trường hợp này, không ghi tách thành một thẻ đắc cách và một thẻ phá cách. Phần \"vì sao thành cách\" nêu đủ cả căn cứ thành đắc cách lẫn căn cứ bị phá.",
-      "Ngoại lệ: ở Tật Ách, Tuần, Triệt án ngữ được xếp vào thế cứu giải (Tân Biên 11.1.10), nên đắc cách ở cung này không bị tính là bị phá.",
+      "Đắc cách hạn chế là một đắc cách đủ điều kiện thành lập, nhưng cung ấy có Tuần hoặc Triệt án ngữ. Cách không mất: nền đẹp vẫn còn nguyên, chỉ là ánh sáng bị che bớt nên phần tốt đến chậm hơn, kín hơn, hoặc phải đi đường vòng mới tới nơi.",
+      "Lá số chỉ ghi một thẻ cho trường hợp này, không tách thành một thẻ đắc cách và một thẻ phá cách. Phần \"vì sao thành cách\" nêu đủ căn cứ thành đắc cách lẫn sao Tuần, Triệt án ngữ.",
+      "Ngoại lệ: ở Tật Ách, Tuần, Triệt án ngữ được xếp vào thế cứu giải (Tân Biên 11.1.10), nên đắc cách ở cung này vẫn là đắc cách, không bị hạn chế.",
     ],
     quotes: [
       { text: "Miếu, vượng địa gặp Tuần, Triệt án ngữ bị che lấp ánh sáng, thành mờ ám, xấu xa.", source: "Tân Biên, luận Thái Âm" },
