@@ -20,6 +20,7 @@ import { palaceStarPool, type PalaceLike } from "../cach-cuc-engine";
 import { buildChartCenterInfo } from "../chart-center-info";
 import { normalizeBrightness } from "./annotations";
 import type { Layer, NarrativeBlock } from "./types";
+import { yearStemOf } from "../viet-than-chu";
 
 export type CachTier = "kinh_dien" | "phu";
 export type CachType = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach";
@@ -46,17 +47,8 @@ const CHINH_TINH = new Set([
   "Thái Âm", "Tham Lang", "Cự Môn", "Thiên Tướng", "Thiên Lương", "Thất Sát", "Phá Quân",
 ]);
 
-const STEMS = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
-
-/** Thiên can năm sinh (vd "Đinh") từ chineseDate "Đinh Mão - Nhâm Dần - ..." hoặc rawDates. */
-export function yearStemOf(astrolabe: Astrolabe): string | null {
-  const first = String(astrolabe.chineseDate ?? "").trim().split(/\s+/)[0];
-  if (STEMS.includes(first)) return first;
-  const raw = (astrolabe as unknown as { rawDates?: { chineseDate?: { yearly?: string[] } } }).rawDates?.chineseDate?.yearly?.[0];
-  const zh = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
-  const i = raw ? zh.indexOf(raw) : -1;
-  return i >= 0 ? STEMS[i] : null;
-}
+/** Thiên can năm sinh: dùng chung với engine cách cục (viet-than-chu.ts). */
+export { yearStemOf };
 
 interface MajorAt {
   name: string;

@@ -23,7 +23,10 @@
  * branch_constraints (đều tuỳ chọn, AND với nhau):
  *   branches: string[]        chi của cung đang xét phải thuộc danh sách
  *   palace: string            tên cung đang xét (vd "Mệnh")
- *   palaces: string[]         tên cung đang xét thuộc danh sách (vd ["Mệnh", "Quan Lộc"])
+ *   palaces: string[]         tên cung đang xét thuộc danh sách (vd ["Mệnh", "Quan Lộc"]).
+                            Giá trị đặc biệt "Thân" = cung AN THÂN (palace.isBodyPalace / earthlyBranchOfBodyPalace, xem than-cung.ts),
+                            cung nào cũng được miễn đó là nơi an Thân: ["Mệnh", "Thân"] = "Mệnh hoặc Thân" (Mệnh Thân đồng cung vẫn tính một cung).
+  palace: string            cũng chấp nhận "Thân" (chỉ cung an Thân)
  *   no_major: true            cung đang xét không có chính tinh (vô chính diệu)
  *   any_of: string[]          ít nhất một sao trong danh sách có mặt trong phạm vi position_type
  *   any_of_min: number        (mặc định 1) cần ít nhất ngần ấy sao khác nhau trong any_of — cho các cách đòi "phần lớn bộ"
@@ -43,6 +46,7 @@
 
 import { normalizeBrightness } from "@/lib/interpretation/annotations";
 import { VIET_STAR_NAME } from "./viet-names";
+import { THIEN_CAN, yearPillarOf } from "./viet-than-chu";
 
 export interface CachCucRule {
   name: string;
@@ -70,6 +74,10 @@ export interface BranchConstraints {
   where?: Record<string, RelativePlace>;
   not_all_where?: Record<string, RelativePlace>;
   star_branches?: Record<string, string[]>;
+  year_stems?: string[];
+  year_branches?: string[];
+  year_yin_yang?: "duong" | "am";
+  gender?: "male" | "female";
 }
 
 interface StarLike {
@@ -88,10 +96,18 @@ export interface PalaceLike {
   boshi12?: string;
   jiangqian12?: string;
   suiqian12?: string;
+  /** iztro đánh dấu cung an Thân. */
+  isBodyPalace?: boolean;
 }
 
 export interface AstrolabeLike {
   palaces: PalaceLike[];
+  /** Chi của cung an Thân (dự phòng khi palace.isBodyPalace vắng). */
+  earthlyBranchOfBodyPalace?: string;
+  /** Trụ năm sinh, dạng "Canh Ngọ - Nhâm Ngọ - …" (cho year_stems / year_branches / year_yin_yang). */
+  chineseDate?: unknown;
+  /** "Nam" / "Nữ" (iztro vi-VN) hoặc "male" / "female". */
+  gender?: string;
 }
 
 /**
@@ -179,6 +195,48 @@ function nhiHopOffset(branch: string): number {
 }
 const offsetsOf = (place: RelativePlace, branch: string): number[] => (place === "nhi_hop" ? [nhiHopOffset(branch)] : PLACE_OFFSETS[place]);
 
+
+/** Giá trị đặc biệt trong palace / palaces: cung an Thân. */
+export const THAN_TOKEN = "Thân";
+
+/** Cung `palace` có phải cung an Thân không. */
+function isBodyPalaceOf(a: AstrolabeLike, palace: PalaceLike): boolean {
+  return palace.isBodyPalace === true || (!!a.earthlyBranchOfBodyPalace && a.earthlyBranchOfBodyPalace === palace.earthlyBranch);
+}
+
+/** Cung đang xét có thuộc danh sách tên cung (kể cả giá trị đặc biệt "Thân" = cung an Thân). */
+function palaceNameOk(a: AstrolabeLike, palace: PalaceLike, names: string[]): boolean {
+  return names.some((n) => (n === THAN_TOKEN ? isBodyPalaceOf(a, palace) : palace.name === n));
+}
+
+/** "Nam" / "Nữ" / "male" / "female" (hoa thường, có dấu hay không) → "male" | "female". */
+export function normalizeGender(g: unknown): "male" | "female" | null {
+  const v = String(g ?? "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  if (v === "male" || v === "nam" || v === "man") return "male";
+  if (v === "female" || v === "nu" || v === "woman") return "female";
+  return null;
+}
+
+/** Can dương: Giáp, Bính, Mậu, Canh, Nhâm (chỉ số chẵn trong THIEN_CAN). */
+export function stemYinYang(stem: string): "duong" | "am" | null {
+  const i = THIEN_CAN.indexOf(stem);
+  return i < 0 ? null : i % 2 === 0 ? "duong" : "am";
+}
+
+/** Các điều kiện theo chủ lá số (can chi năm sinh, giới tính). Không có dữ liệu thì điều kiện đòi nó không thoả. */
+function personOk(bc: BranchConstraints, a: AstrolabeLike): boolean {
+  if (!(bc.year_stems?.length || bc.year_branches?.length || bc.year_yin_yang || bc.gender)) return true;
+  if (bc.gender && normalizeGender(a.gender) !== bc.gender) return false;
+  if (bc.year_stems?.length || bc.year_branches?.length || bc.year_yin_yang) {
+    const pillar = yearPillarOf(a);
+    if (!pillar) return false;
+    if (bc.year_stems?.length && !bc.year_stems.includes(pillar[0])) return false;
+    if (bc.year_branches?.length && !bc.year_branches.includes(pillar[1])) return false;
+    if (bc.year_yin_yang && stemYinYang(pillar[0]) !== bc.year_yin_yang) return false;
+  }
+  return true;
+}
+
 function brightnessOk(pool: StarSnapshot[], conds: CachCucRule["brightness_conditions"]): boolean {
   if (!conds) return true;
   for (const [rawName, required] of Object.entries(conds)) {
@@ -220,9 +278,10 @@ export function ruleMatchesPalace(rule: CachCucRule, a: AstrolabeLike, palaceBra
   if (!palace) return false;
 
   const mustBe = REQUIRED_PALACE[rule.position_type] ?? (rule.position_type === "dac_palace" ? bc.palace : undefined);
-  if (mustBe && palace.name !== mustBe) return false;
-  if (bc.palace && palace.name !== bc.palace) return false;
-  if (bc.palaces?.length && !bc.palaces.includes(palace.name)) return false;
+  if (mustBe && !palaceNameOk(a, palace, [mustBe])) return false;
+  if (bc.palace && !palaceNameOk(a, palace, [bc.palace])) return false;
+  if (bc.palaces?.length && !palaceNameOk(a, palace, bc.palaces)) return false;
+  if (!personOk(bc, a)) return false;
   if (bc.branches?.length && !bc.branches.includes(palaceBranch)) return false;
   if (bc.no_major && palace.majorStars.length > 0) return false;
 
@@ -363,10 +422,24 @@ export function explainRuleMatch(rule: CachCucRule, a: AstrolabeLike, palaceBran
   const lines: string[] = [];
 
   // Điều kiện cung
+  const wantsThan = bc.palace === THAN_TOKEN || !!bc.palaces?.includes(THAN_TOKEN);
+  // Luôn mở đầu bằng "cung <tên> (<chi>)"; cung Thân thì nói thêm cung này là nơi an Thân.
   let head = `cung ${palace.name} (${palaceBranch})`;
+  if (wantsThan && isBodyPalaceOf(a, palace)) head += palace.name === "Mệnh" ? ", Thân cư Mệnh" : ", cũng là cung an Thân";
   if (bc.no_major) head += " vô chính diệu";
   lines.push(head);
   if (bc.branches?.length && bc.branches.length < 12) lines.push(`chi ${palaceBranch} thuộc nhóm chi cách đòi (${listVi(bc.branches)})`);
+
+  // Chủ lá số: can chi năm sinh, giới tính (mỗi điều kiện một dòng, nêu giá trị thật của lá số)
+  const pillar = yearPillarOf(a);
+  const sex = normalizeGender(a.gender);
+  const sexWord = sex === "male" ? "nam" : sex === "female" ? "nữ" : "";
+  if (pillar && bc.year_stems?.length) lines.push(`tuổi ${pillar[0]} (thiên can năm sinh), thuộc nhóm tuổi cách đòi: ${listVi(bc.year_stems)}`);
+  if (pillar && bc.year_branches?.length) lines.push(`tuổi ${pillar[1]} (địa chi năm sinh), thuộc nhóm tuổi cách đòi: ${listVi(bc.year_branches)}`);
+  if (pillar && bc.year_yin_yang) {
+    const yy = bc.year_yin_yang === "duong" ? "dương" : "âm";
+    lines.push(bc.gender ? `${yy === "dương" ? "Dương" : "Âm"} ${sexWord}: ${sexWord} mệnh, can ${pillar[0]} thuộc ${yy}` : `can năm sinh ${pillar[0]} thuộc ${yy} (cách đòi can ${yy})`);
+  } else if (bc.gender) lines.push(`${sexWord} mệnh (cách đòi ${bc.gender === "male" ? "nam" : "nữ"})`);
 
   const where = Object.entries(bc.where ?? {}).map(([n, place]) => [canonicalStarName(n), place] as const);
   const whereMap = new Map<string, RelativePlace>(where);
