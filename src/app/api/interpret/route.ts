@@ -7,6 +7,7 @@ import {
   buildStarSystemPrompt,
   buildStarUserPrompt,
 } from "@/lib/interpretation/llm-prompt";
+import { buildVanHanBlock } from "@/lib/server/doi-song-prompt";
 import {
   buildPalaceSynthesisSystemPrompt,
   buildPalaceSynthesisUserPrompt,
@@ -331,13 +332,13 @@ export async function POST(req: NextRequest) {
       const payload = buildOverviewPayload(chart, params, astrolabe, period);
       if (!payload) throw new Error("Không xây dựng được dữ liệu khía cạnh");
       systemPrompt = buildOverviewSystemPrompt(params.layer, params.domain!, params.frame);
-      userPrompt = buildOverviewUserPrompt(payload);
+      userPrompt = buildOverviewUserPrompt(payload) + "\n\n" + buildVanHanBlock(astrolabe, [], period).join("\n");
       payloadForCache = { domain: params.domain, periodKey: `${params.periodKind}:${period.label}` };
     } else if (params.scope === "star") {
       const payload = buildStarPayload(chart, params, astrolabe, period);
       if (!payload) throw new Error("Sao không tồn tại tại cung này");
       systemPrompt = buildStarSystemPrompt(payload);
-      userPrompt = buildStarUserPrompt(payload);
+      userPrompt = buildStarUserPrompt(payload) + "\n\n" + buildVanHanBlock(astrolabe, [payload.palace.name], period).join("\n");
       payloadForCache = { branch: params.branch, domain: params.starName, periodKey: `${params.periodKind}:${period.label}` };
     } else if (params.scope === "palace-synthesis") {
       // Phase 2 synthesis: server-side build full KnowledgePack từ Supabase + iztro
@@ -349,7 +350,7 @@ export async function POST(req: NextRequest) {
       const pack = buildPalaceKnowledgePack({ astrolabe, palace, period, index });
       const labels = resolveFrameLayerLabels(index, params.frame, params.layer);
       const cachCuc = await findMatchingCachCucForPalace(astrolabe, params.branch);
-      systemPrompt = buildPalaceSynthesisSystemPrompt(params.layer, params.frame, labels);
+      systemPrompt = buildPalaceSynthesisSystemPrompt(params.layer, params.frame, labels, pack.palaceName);
       userPrompt = buildPalaceSynthesisUserPrompt(pack, astrolabe, period, cachCuc);
       payloadForCache = { branch: params.branch, periodKey: `${params.periodKind}:${period.label}` };
     } else if (params.scope === "period-synthesis") {
@@ -385,8 +386,8 @@ export async function POST(req: NextRequest) {
     } else {
       const payload = buildPalacePayload(chart, params, astrolabe, period);
       if (!payload) throw new Error("Không xây dựng được dữ liệu cung");
-      systemPrompt = buildSystemPrompt(params.layer, params.frame);
-      userPrompt = buildUserPrompt(payload);
+      systemPrompt = buildSystemPrompt(params.layer, params.frame, payload.palaceName);
+      userPrompt = buildUserPrompt(payload) + "\n\n" + buildVanHanBlock(astrolabe, [payload.palaceName], period).join("\n");
       payloadForCache = { branch: params.branch, periodKey: `${params.periodKind}:${period.label}` };
     }
   } catch (e) {

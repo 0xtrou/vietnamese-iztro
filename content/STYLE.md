@@ -73,6 +73,10 @@ Viết lại **không chỉ là sửa câu chữ**. Mỗi dòng phải đúng v�
   Nếu tên/mô tả nói "tại Mệnh" thì điều kiện phải giới hạn ở Mệnh, và ngược lại.
 - Gặp một khẳng định không chắc đúng → bỏ hoặc nói chung hơn. **Không bịa trích dẫn cổ thư** ("phú rằng ..."). "Cổ thư luận là ..." chỉ dùng khi đó là luận điểm phổ biến thật.
 
+### 1.1 Xu hướng phía trước (chốt 2026-12-01)
+
+Ngoài bảng content, các luận giải do LLM sinh có mục "Xu hướng phía trước": nói theo nhân quả và nhiều nhánh ("nếu cứ … thì dễ …; nếu … thì …"), mức "dễ / có xu hướng / có khả năng cao", mốc lấy từ vận hạn. Vẫn không "sẽ", không phán sự kiện cụ thể, không tuổi thọ, không định mệnh. Nội dung tĩnh trong `content/*.jsonl` vẫn theo §1: không dự đoán.
+
 ## 4. Quy cách theo bảng
 
 Giữ nguyên mọi khoá JSON, primary key, các trường cấu trúc (trừ khi đang sửa logic có chủ đích), và kiểu dữ liệu.

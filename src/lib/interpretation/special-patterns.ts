@@ -30,7 +30,7 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamlinh: {
         title: "Vùng ràng buộc khó gỡ",
-        body: "Trục La Võng có thể đọc như một bài học về sức lực. Có những nút thắt không mở bằng lực, chỉ mở khi đủ chậm để thấy nó được thắt thế nào. Người Chứng Kiến nơi đây có dịp quan sát cái tôi muốn vùng thoát, và phần lặng hơn biết chờ. Lưới chỉ chặt với người đang giằng co.",
+        body: "Trục La Võng có thể đọc như một bài học về sức lực. Có những nút thắt không mở bằng lực, chỉ mở khi đủ chậm để thấy nó được thắt thế nào. Tu tâm ở đây là bớt giằng co, kiên nhẫn chờ duyên đến lúc nút tự lỏng. Lưới chỉ chặt với người đang giằng co.",
       },
     },
   },
@@ -49,7 +49,7 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamlinh: {
         title: "Ba sao Không như ba lần buông",
-        body: "Tuần, Triệt, Thiên Không cùng tụ có thể đọc như ba lần buông: buông cái bị che, buông cái bị cắt, buông cái vốn không có chỗ bám. Cung trống ở đây ít bị lấp bằng vai có sẵn, nên có nhiều khoảng để quan sát cái muốn nắm và cái tự rơi đi.",
+        body: "Tuần, Triệt, Thiên Không cùng tụ có thể đọc như ba lần buông: buông cái bị che, buông cái bị cắt, buông cái vốn không có chỗ bám. Cung trống ở đây ít bị lấp bằng vai có sẵn, nên có nhiều chỗ để thấy cái mình muốn nắm và cái tự rơi đi.",
       },
     },
   },
@@ -68,7 +68,7 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamlinh: {
         title: "Ba sao Không chiếu từ ba hướng",
-        body: "Ba sao Không chiếu về từ nhiều hướng có thể đọc như những lời nhắc rằng không điều gì ở đây đứng yên mãi. Mệnh không bị Tuần, Triệt án ngữ nên vẫn để ngỏ: thấy được cái đến và cái đi mà chưa bị chặn bởi một vai nào.",
+        body: "Ba sao Không chiếu về từ nhiều hướng có thể đọc như những lời nhắc rằng không điều gì ở đây đứng yên mãi, nên bớt bám vào cái đang có. Mệnh không bị Tuần, Triệt án ngữ nên vẫn để ngỏ: thấy được cái đến và cái đi mà chưa bị chặn bởi một vai nào.",
       },
     },
   },
@@ -163,7 +163,7 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamlinh: {
         title: "Chu kỳ kết thúc và làm lại",
-        body: "Cách cục này có thể đọc như một đời sống nhiều lần đổi mùa: kết thúc, sắp xếp lại, rồi bắt đầu. Điều giữ cho chu kỳ ấy có nghĩa là một trục yên ở bên trong, để không biến mọi khủng hoảng thành lý do đập bỏ. Thay áo nhiều lần mà người mặc vẫn là một.",
+        body: "Cách cục này có thể đọc như một đời sống nhiều lần đổi mùa: kết thúc, sắp xếp lại, rồi bắt đầu. Điều giữ cho chu kỳ ấy có nghĩa là một trục yên ở bên trong, để không biến mọi khủng hoảng thành lý do đập bỏ. Thay áo nhiều lần mà người mặc vẫn là một, gieo từ cái cũ thì mới gặt được ở cái mới.",
       },
     },
   },
@@ -182,7 +182,7 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamlinh: {
         title: "Khoảng lùi trong cách tự nhận diện",
-        body: "Triệt tại Mệnh có thể đọc như những lần ngắt nhịp trong câu hỏi mình là ai. Nếu dùng đúng, đó là khả năng lùi lại trước khi bám quá chặt vào một vai diễn. Khoảng trống sau mỗi lần ngắt không phải mất mát, mà là chỗ để nhìn rõ hơn.",
+        body: "Triệt tại Mệnh có thể đọc như những lần ngắt nhịp trong câu hỏi mình là ai. Nếu dùng đúng, đó là khả năng lùi lại trước khi bám quá chặt vào một vai diễn. Khoảng trống sau mỗi lần ngắt không phải mất mát, mà là chỗ để nhìn lại mình rõ hơn.",
       },
     },
   },
@@ -201,7 +201,7 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamlinh: {
         title: "Chiếc phanh ở cửa ngõ vô thức",
-        body: "Tuần hoặc Triệt tại Tật Ách có thể đọc như một chiếc phanh ở cửa ngõ vô thức. Khi sự việc quá nhiễu, nó giúp tách khỏi cơn cuốn và trở về chỗ đứng của người quan sát. Sự lùi lại ấy đến tự nhiên, không cần gắng sức.",
+        body: "Tuần hoặc Triệt tại Tật Ách có thể đọc như một chiếc phanh ở cửa ngõ vô thức. Khi sự việc quá nhiễu, nó giúp tách khỏi cơn cuốn và giữ được lòng bình thản. Sự lùi lại ấy đến tự nhiên, không cần gắng sức, và là một dịp tu tâm.",
       },
     },
   },
@@ -220,7 +220,7 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamlinh: {
         title: "Điểm tập trung của giai đoạn",
-        body: "Nhiều Hóa cùng nhập một cung có thể đọc như một lời gọi chú tâm. Mỗi Hóa mang một sắc riêng: Lộc là dòng chảy, Quyền là muốn nắm, Khoa là được nhìn thấy, Kỵ là chỗ vướng. Đọc riêng từng Hóa giúp thấy đâu là cơ hội, đâu là sức ép, đâu là điều đang chờ được buông.",
+        body: "Nhiều Hóa cùng nhập một cung có thể đọc như một lời gọi chú tâm. Mỗi Hóa mang một sắc riêng: Lộc là dòng chảy, Quyền là muốn nắm, Khoa là được nhìn thấy, Kỵ là chỗ vướng. Đọc riêng từng Hóa giúp thấy đâu là cơ hội, đâu là sức ép, đâu là điều đang chờ được buông bỏ.",
       },
     },
   },

@@ -165,6 +165,17 @@ Replace with reflective framing:
 - "dấu hiệu này gợi mở rằng..."
 - "có thể đọc như bài học của đời này..."
 
+#### 2.1.6b Xu hướng phía trước (2026-12-01)
+
+LLM luận giải được nói **xu hướng phía trước** — nhưng theo nhân quả và nhiều nhánh, có mốc vận hạn, không phán sự kiện.
+
+- Cấu trúc: "nếu cứ … thì dễ …; nếu … thì …", kèm điểm làm nghiêng (thói quen, lựa chọn, môi trường).
+- Mức độ: "dễ", "có xu hướng", "có khả năng cao". Cấm "sẽ", "chắc chắn", "tất", "nhất định", "số đã vậy".
+- Mốc: Đại hạn đến cung nào, tuổi bao nhiêu; Lưu niên, Tiểu hạn khi luận vận hạn. Nói chủ đề nào nổi lên, không nói sự kiện.
+- Vẫn cấm: sự kiện chắc theo năm, tuổi thọ, chết, bệnh nặng, định mệnh.
+- Bố cục luận giải theo đời sống: mục 1 theo chủ đề cung (Quan Lộc: "Cách làm nghề"), mục 2 "Chỗ dễ vướng", mục 3 "Xu hướng phía trước". Dữ kiện lá số chỉ làm điểm neo một vế, không liệt kê lại.
+- Giọng Tân Biên: "an tại", "tọa thủ", "hội hợp", "xung chiếu", "án ngữ", "chủ về"; tên cách Hán-Việt nguyên văn; "phú rằng" chỉ khi có thật trong dữ liệu.
+
 #### 2.1.7 No open-ended questions at the end of any luận giải block
 
 This is a hard rule that will surprise authors used to "facilitative" writing. **A luận giải block must end on a declarative observation or a contemplative statement, never a question.**

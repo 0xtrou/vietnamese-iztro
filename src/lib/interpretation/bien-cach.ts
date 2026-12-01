@@ -261,7 +261,7 @@ const TUOI_RULES: TuoiRule[] = [
     source: "Tân Biên mục 4.2.3 (Thiên Đồng thủ Mệnh): Đồng hãm địa Tuất, Ngọ ứng hợp với tuổi Đinh; phú Thiên Đồng, Tuất cung vi phản bội.",
     title: "Đồng hãm địa, tuổi Đinh ứng hợp",
     tamly: "Thiên Đồng hãm thường là chỗ dễ đổi ý, đổi việc, đổi nơi ở. Tuổi Đinh ứng hợp nên thế bấp bênh ấy có chỗ tựa: người mang cách hay lung lay ở bước đầu nhưng giữ được một mạch cần cù phía sau.",
-    tamlinh: "Cái tưởng như thiếu nền lại hợp với thời điểm sinh, giống chiếc thuyền nhỏ gặp đúng dòng nước. Có thể đọc đây là chỗ nên tin vào nhịp riêng hơn là so với người khác.",
+    tamlinh: "Cái tưởng như thiếu nền lại hợp với thời điểm sinh, giống chiếc thuyền nhỏ gặp đúng dòng nước. Có thể đọc đây là duyên riêng: nên tin vào nhịp của mình hơn là so với người khác.",
   },
   {
     id: "cu-ham-thin-tuat-quy-tan",
@@ -274,7 +274,7 @@ const TUOI_RULES: TuoiRule[] = [
     source: "Tân Biên mục 4.2.10 (Cự Môn thủ Mệnh): Cự hãm địa Thìn, Tuất rất mờ ám nhưng đối với tuổi Quý, Tân lại thành sáng sủa vì ứng hợp; phú Cự Môn Thìn Tuất vi hãm địa, Tân nhân hóa cát.",
     title: "Cự hãm địa Thìn Tuất, tuổi Quý Tân ứng hợp",
     tamly: "Cự Môn hãm là thế lời nói và sự nghi ngờ dễ gây va chạm. Tuổi Quý, Tân ứng hợp nên cùng thế ấy chuyển hướng: lời nói thành công cụ sắc, óc phân tích dùng được vào việc cần soi kỹ thay vì chỉ sinh thị phi.",
-    tamlinh: "Cái dễ gây ồn ào ở đây được đặt vào đúng chỗ nên thành sự tinh tế. Có thể đọc là bài học dùng lời nói như dao mổ, ít như dao găm.",
+    tamlinh: "Cái dễ gây ồn ào ở đây được đặt vào đúng chỗ nên thành sự tinh tế. Có thể đọc là bài học tu khẩu: dùng lời nói như dao mổ để chữa, ít như dao găm để làm đau.",
   },
   {
     id: "cu-ham-suu-mui-at-binh-tan",
@@ -287,7 +287,7 @@ const TUOI_RULES: TuoiRule[] = [
     source: "Tân Biên mục 4.2.10: Cự hãm địa Sửu, Mùi rất mờ ám nhưng đối với tuổi Ất, Bính, Tân lại thành sáng sủa vì ứng hợp.",
     title: "Cự hãm địa Sửu Mùi, tuổi Ất Bính Tân ứng hợp",
     tamly: "Cự Môn hãm ở Sửu, Mùi mang nhiều ngờ vực và chuyện thị phi quanh người. Tuổi hợp làm phần ấy thành chiều sâu: học rộng, kỹ tính, biết đặt câu hỏi đúng chỗ.",
-    tamlinh: "Điều thường làm người ta xa lánh lại là thứ giữ cho tầm nhìn không bị dễ dãi. Đọc như một thế cần nhiều năm để thấy hết giá trị.",
+    tamlinh: "Điều thường làm người ta xa lánh lại là thứ giữ cho tầm nhìn không bị dễ dãi. Đọc như một thế cần nhiều năm gieo mới thấy hết giá trị.",
   },
   {
     id: "sat-ham-mao-dau-at-tan",
@@ -300,7 +300,7 @@ const TUOI_RULES: TuoiRule[] = [
     source: "Tân Biên mục 4.2.13 (Thất Sát thủ Mệnh): Sát hãm địa Mão, Dậu tuy mờ ám xấu xa nhưng ứng hợp với tuổi Ất, Tân.",
     title: "Sát hãm địa Mão Dậu, tuổi Ất Tân ứng hợp",
     tamly: "Thất Sát hãm là thế quyết liệt mà thiếu điểm tựa. Tuổi Ất, Tân ứng hợp nên sự quyết liệt có hướng đi, ít bốc đồng hơn và bền hơn thế hãm thường.",
-    tamlinh: "Cái cứng vốn dễ gãy ở đây có một mạch mềm phía dưới. Có thể đọc là chỗ học dùng sức đúng lúc.",
+    tamlinh: "Cái cứng vốn dễ gãy ở đây có một mạch mềm phía dưới. Có thể đọc là chỗ học dùng sức đúng lúc, biết cương biết nhu.",
   },
   {
     id: "pha-ham-mao-dau-at-tan-quy",
@@ -313,7 +313,7 @@ const TUOI_RULES: TuoiRule[] = [
     source: "Tân Biên mục 4.2.14 (Phá Quân thủ Mệnh): Phá hãm địa Mão, Dậu ứng hợp với tuổi Ất, Tân, Quý.",
     title: "Phá hãm địa Mão Dậu, tuổi Ất Tân Quý ứng hợp",
     tamly: "Phá Quân hãm hay phá trước khi dựng. Tuổi ứng hợp cho phần phá ấy một mục đích: bỏ cái cũ để làm cái đáng làm, cuộc sống vẫn nhiều đổi thay nhưng có chỗ đứng.",
-    tamlinh: "Sức phá ở đây không còn là sức tự làm khó mà là sức dọn đường. Có thể đọc như chu kỳ buông và dựng lại.",
+    tamlinh: "Sức phá ở đây không còn là sức tự làm khó mà là sức dọn đường. Có thể đọc như chu kỳ buông cái cũ và dựng lại cái mới.",
   },
   {
     id: "pha-ham-dan-than-giap-canh-dinh-ky",
@@ -326,7 +326,7 @@ const TUOI_RULES: TuoiRule[] = [
     source: "Tân Biên mục 4.2.14: Phá hãm địa Dần, Thân ứng hợp với tuổi Giáp, Canh, Đinh, Kỷ. (Cặp Tý Hợi và Tỵ Hợi sách tự ghi không nhất quán nên không đưa vào.)",
     title: "Phá hãm địa Dần Thân, tuổi Giáp Canh Đinh Kỷ ứng hợp",
     tamly: "Phá Quân hãm ở Dần, Thân đòi nhiều bước thử sai. Tuổi ứng hợp làm các lần thử ấy tích được kinh nghiệm thay vì chỉ tiêu hao, người mang cách lớn dần bằng đổi hướng.",
-    tamlinh: "Mỗi lần đổ vỡ ở đây để lại một viên gạch cho lần dựng sau. Đọc như thế cách học bằng trải nghiệm.",
+    tamlinh: "Mỗi lần đổ vỡ ở đây để lại một viên gạch cho lần dựng sau. Đọc như thế là cách học bằng chính những lần vấp, mỗi lần gieo thêm một bài học.",
   },
   {
     id: "cu-ham-thin-tuat-dinh-canh-khac",

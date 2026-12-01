@@ -6,7 +6,7 @@ Hướng dẫn cho Claude Code khi làm việc trong project này.
 
 **tuvi** — ứng dụng web Next.js 14 hiển thị lá số Tử Vi Đẩu Số tiếng Việt với khung **phản chiếu, không phải bói**.
 
-Triết lý cốt lõi: tách rigorous calendar math (iztro library) khỏi diễn giải hành vi (archetypes như MBTI, không phải tiên đoán). Frame là "phản chiếu, không phải bói" — không bao giờ predict; gợi mở bằng quan sát trần thuật, không đặt câu hỏi cuối bài.
+Triết lý cốt lõi: tách rigorous calendar math (iztro library) khỏi diễn giải hành vi (archetypes như MBTI, không phải tiên đoán). Frame là "phản chiếu, không phải bói" — không phán sự kiện, không tuổi thọ, không định mệnh; được nói XU HƯỚNG phía trước theo nhân quả và nhiều nhánh khả năng, có mốc vận hạn; gợi mở bằng quan sát trần thuật, không đặt câu hỏi cuối bài.
 
 ## Stack
 
@@ -67,11 +67,11 @@ src/
 1. **Phi hóa hiển thị**: chỉ giai đoạn đang xem (active period only), KHÔNG overlay nhiều giai đoạn. Lý do: dễ học, tránh nhầm hóa natal vs hóa phi tinh.
 2. **Periods support**: Bản Mệnh / Đại Hạn / Lưu Niên / Tiểu Hạn. Cố tình SKIP lưu nguyệt/lưu nhật để tránh daily-horoscope thinking.
 3. **Interpretation depth**: visual markers + plain-language reading. Không full natal-vs-period interaction (đó là v2).
-4. **Reading style**: archetype patterns viết như behavioral observations, có cả mặt sáng và shadow side. KHÔNG predictive language.
+4. **Reading style**: bố cục theo ĐỜI SỐNG của chủ đề (vd Quan Lộc: "Cách làm nghề" · "Chỗ dễ vướng" · "Xu hướng phía trước"), dữ kiện lá số chỉ làm điểm neo ngắn, mỗi ý đi từ căn cứ sang cảnh đời thường, có cả mặt sáng và mặt khuất. Giọng Tử Vi / Thái Thứ Lang (Tân Biên) đậm hơn. Mục "Xu hướng phía trước" theo nhân quả, ít nhất 2 nhánh ("nếu cứ … thì dễ …; nếu … thì …"), mốc lấy từ vận hạn trong payload; KHÔNG "sẽ / chắc chắn / tất", KHÔNG phán sự kiện cụ thể (cưới, giàu, phá sản, ốm), KHÔNG tuổi thọ, KHÔNG định mệnh (chốt 2026-12-01, xem docs/TTL-DECISIONS.md).
 5. **Storage + privacy**: charts + journal + prefs vẫn 100% localStorage. Khi user bấm "Đọc sâu hơn" trong PalaceScreen, app gửi cấu trúc lá số (palace + sao + brightness + period + detected patterns + birth info) lên `/api/interpret`, từ đó proxy lên LLM endpoint trong `.env.local`. **KHÔNG gửi journal entries**. Đây là update so với v1 ban đầu (vốn 100% offline) — boundary mới được document trong `INTERPRETATION.md`.
 6. **Theme**: light/dark/auto cycle, persisted in localStorage. Cách luận thì theo từng lá số (xem trên).
 7. **Interpretation tiers**: 3 tầng đọc — Truyền thống / Tâm lý / Tâm linh — toggle qua tab. Default là Tâm lý. Tầng Tâm linh dùng ngôn ngữ tâm linh Việt quen thuộc, gần Tử Vi (nhân quả, nghiệp duyên, phúc đức, tu tâm, gieo trồng, buông bỏ, duyên lành), mỗi đoạn một ý cụ thể, dễ hiểu — opt-in, không default. Đã bỏ hẳn khung cũ "Người Chứng Kiến / Tín hiệu vs Màn hình 3D" (test `tests/no-legacy-spiritual-terms.test.ts` giữ).
-8. **LLM frame**: system prompt encode nguyên tắc "phản chiếu, không phải bói" — KHÔNG predictive ("sẽ giàu/ốm/cưới"), KHÔNG khẳng định bản chất linh hồn ("bạn LÀ Old Soul"). Kết bằng MỘT QUAN SÁT TRẦN THUẬT — KHÔNG kết bằng câu hỏi mở (chốt lại 2026-11; câu hỏi cuối phá nhịp đọc).
+8. **LLM frame**: system prompt encode nguyên tắc "phản chiếu, không phải bói" — KHÔNG phán sự kiện ("sẽ giàu/ốm/cưới năm X"), được nói xu hướng theo nhân quả + nhiều nhánh + mốc vận hạn; KHÔNG khẳng định bản chất linh hồn ("bạn LÀ Old Soul"). Kết bằng MỘT QUAN SÁT TRẦN THUẬT — KHÔNG kết bằng câu hỏi mở (chốt lại 2026-11; câu hỏi cuối phá nhịp đọc).
 9. **Luận giải chung**: 4 khía cạnh — Tâm linh (Mệnh+Phúc+Tật) / Xã hội (Mệnh+Di+Quan+Nô) / Sự nghiệp-Gia đình (tam hợp Bản thể + trục Phu-Thê + Phụ + Huynh + Tử + Điền) / Di sản (vòng Phụ-Tử-Nô + Điền). Mỗi domain stream LLM song song, share 1 layer toggle. Truy cập qua nút "Luận giải chung" trên ChartScreen header.
 
 ## iztro API — findings quan trọng
