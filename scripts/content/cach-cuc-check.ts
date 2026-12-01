@@ -42,6 +42,10 @@ for (const a of charts.slice(0, 400)) for (const p of a.palaces) {
 // Cách có điều kiện cực hiếm (<0.1% lá số): mẫu quét không chắc gặp. Mỗi cách ghi 1 lá số THẬT khớp (tìm bằng quét ngày sinh) để chứng minh không phải điều kiện bất khả.
 const RARE_WITNESS: Record<string, [number, number, number, number, "male" | "female"]> = {
   "Thach Trung An Ngoc": [1911, 2, 28, 2, "male"],
+  // Phản vi kỳ cách đợt 2 (2026-12): điều kiện đồng cung nhiều sao + Tuần/Triệt, quét ngày sinh tìm được lá số thật
+  "Pha Quan Thin Tuat Khoa Tuan": [1956, 10, 21, 6, "male"],
+  "Hoa Linh Suu Mui Tham Vu Viet": [1954, 11, 21, 4, "female"],
+  "Loc Phung Luong Sat Tuan Triet": [1956, 11, 8, 6, "male"],
 };
 
 const freq = new Map<string, { charts: number; palaces: Record<string, number> }>();

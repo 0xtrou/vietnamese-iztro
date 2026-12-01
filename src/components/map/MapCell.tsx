@@ -13,6 +13,8 @@ import { HOA_VAR, MIEN_VAR } from "@/lib/mien";
 import { useKnowledge } from "@/lib/knowledge-context";
 import { CACH_TYPE_LABEL } from "@/components/cach-cuc/useCachCuc";
 import { CachTypeChip } from "@/components/cach-cuc/CachTypeChip";
+import { ComboBadges } from "@/components/cach-cuc/ComboBadge";
+import type { PalaceCombo } from "@/components/cach-cuc/combo";
 import type { CellCachLine, CellModel, StarLine } from "./map-data";
 
 export function starColor(name: string): string {
@@ -78,10 +80,13 @@ export interface MapCellProps {
   pin?: boolean;
   /** Cách cục kinh điển khớp tại cung (đã tải lười; rỗng khi đang tải / không có). */
   cach?: CellCachLine[];
+  /** Đếm combo Đắc cách / Phản vi kỳ cách của cung. */
+  combo?: PalaceCombo;
+  comboHref?: (branch: string) => string;
   setRef: (branch: string, el: HTMLDivElement | null) => void;
 }
 
-export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, pin, cach, setRef }: MapCellProps) {
+export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, pin, cach, combo, comboHref, setRef }: MapCellProps) {
   const compact = mode === "compact";
   const cachLines = cach ?? [];
   const cachAria = cachLines.length > 0 ? ` Cách cục: ${cachLines.map((l) => (l.type ? `${l.name} (${CACH_TYPE_LABEL[l.type]})` : l.name)).join("; ")}.` : "";
@@ -170,7 +175,7 @@ export function MapCell({ cell, mode, selected, dimmed, tags, onSelect, pin, cac
         </span>
       )}
 
-      {compact ? <CompactBody cell={cell} cach={cachLines} /> : <FullBody cell={cell} cach={cachLines} />}
+      {compact ? <CompactBody cell={cell} cach={cachLines} combo={combo} comboHref={comboHref} /> : <FullBody cell={cell} cach={cachLines} combo={combo} comboHref={comboHref} />}
     </div>
   );
 }
@@ -190,7 +195,7 @@ function StarRow({ s, size, bold }: { s: StarLine; size: number; bold?: boolean 
   );
 }
 
-function FullBody({ cell, cach }: { cell: CellModel; cach: CellCachLine[] }) {
+function FullBody({ cell, cach, combo, comboHref }: { cell: CellModel; cach: CellCachLine[]; combo?: PalaceCombo; comboHref?: (b: string) => string }) {
   const { index } = useKnowledge();
   const tsEssence = cell.changsheng ? index?.trangSinhStar.get(cell.changsheng)?.essence : undefined;
   const tsTip = cell.changsheng ? `Vòng Tràng Sinh: ${cell.changsheng}${tsEssence ? ` — ${tsEssence}` : ""}` : undefined;
@@ -256,7 +261,7 @@ function FullBody({ cell, cach }: { cell: CellModel; cach: CellCachLine[] }) {
         </div>
       )}
 
-      <CachList cach={cach} />
+      <CachList cach={cach} combo={combo} comboHref={comboHref} />
 
       <div style={{ marginTop: "auto", paddingTop: 4, display: "flex", flexDirection: "column", gap: 4 }}>
         {(cell.triet || cell.tuan) && (
@@ -318,7 +323,7 @@ function FullBody({ cell, cach }: { cell: CellModel; cach: CellCachLine[] }) {
   );
 }
 
-function CompactBody({ cell, cach }: { cell: CellModel; cach: CellCachLine[] }) {
+function CompactBody({ cell, cach, combo, comboHref }: { cell: CellModel; cach: CellCachLine[]; combo?: PalaceCombo; comboHref?: (b: string) => string }) {
   const stars = cell.major.length > 0 ? cell.major : cell.minor.slice(0, 2);
   const abbr = (b: string | null) => (b ? b.slice(0, 1) : "");
   return (
@@ -332,7 +337,7 @@ function CompactBody({ cell, cach }: { cell: CellModel; cach: CellCachLine[] }) 
           </div>
         ))}
       </div>
-      <CachList cach={cach} compact />
+      <CachList cach={cach} compact combo={combo} comboHref={comboHref} />
       <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 3, fontSize: 9.5, color: "var(--ink-soft)" }}>
         <span style={{ whiteSpace: "nowrap" }}>{cell.branch}</span>
         <span style={{ display: "flex", gap: 2 }} aria-hidden>
@@ -348,13 +353,14 @@ function CompactBody({ cell, cach }: { cell: CellModel; cach: CellCachLine[] }) 
 // ---------------------------------------------------------------------------
 // Cách cục kinh điển: chip loại vuông (không bo) + tên nguyên văn, xuống dòng đủ, không cắt.
 
-function CachList({ cach, compact }: { cach: CellCachLine[]; compact?: boolean }) {
+function CachList({ cach, compact, combo, comboHref }: { cach: CellCachLine[]; compact?: boolean; combo?: PalaceCombo; comboHref?: (b: string) => string }) {
   if (cach.length === 0) return null;
   return (
     <div
       data-cach-cuc
       style={{ borderTop: "1px dashed var(--rule)", paddingTop: compact ? 2 : 4, display: "flex", flexDirection: "column", gap: compact ? 2 : 3, minWidth: 0 }}
     >
+      {combo && <ComboBadges dac={combo.dac} phanvi={combo.phanvi} hrefOf={comboHref} size={compact ? "tiny" : "small"} />}
       {cach.map((l) => {
         return (
           <div

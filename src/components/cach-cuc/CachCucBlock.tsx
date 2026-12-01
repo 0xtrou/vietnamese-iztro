@@ -8,7 +8,10 @@ import type { PeriodInfo } from "@/lib/iztro-service";
 import { useSettings } from "@/lib/settings-context";
 import { Skel, SkelRegion } from "@/components/skeleton/Skel";
 import { Markdown } from "@/components/Markdown";
+import { periodQuery } from "@/components/detail/DetailBar";
 import { CachTypeChip } from "./CachTypeChip";
+import { ComboBadges } from "./ComboBadge";
+import { comboOf } from "./combo";
 import { CACH_CUC_ANCHOR, useCachCuc, type CachCucItem, type SpecialPatternItem } from "./useCachCuc";
 
 const eyebrow = { fontSize: 11, letterSpacing: 1.3, textTransform: "uppercase" as const, color: "var(--ink-soft)", fontWeight: 600 };
@@ -22,6 +25,8 @@ export function CachCucBlock({ branch, period, chartId }: { branch: string; peri
   const classic = row?.cachCuc.filter((c) => c.tier === "kinh_dien") ?? [];
   const minor = row?.cachCuc.filter((c) => c.tier !== "kinh_dien") ?? [];
   const sub = { ...eyebrow, marginTop: 2 };
+  const combo = comboOf(row);
+  const q = periodQuery(period);
 
   return (
     <section
@@ -35,6 +40,11 @@ export function CachCucBlock({ branch, period, chartId }: { branch: string; peri
           Cách cục tại cung {row?.palaceName ?? ""}
           {state.status === "ready" && <span style={{ fontSize: 14, color: "var(--ink-soft)", fontWeight: 400 }}> · {total} cách</span>}
         </h2>
+        {state.status === "ready" && (
+          <div style={{ marginTop: 8 }}>
+            <ComboBadges dac={combo.dac} phanvi={combo.phanvi} size="normal" minCount={1} hrefOf={(b) => `/chart/${chartId}/palace/${encodeURIComponent(b)}${q}`} />
+          </div>
+        )}
       </div>
 
       {state.status === "loading" && (

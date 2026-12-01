@@ -1,5 +1,5 @@
 /**
- * Giải thích khái niệm cho chip loại cách cục (Kỳ cách / Phản vi kỳ cách / Phá cách / Cách).
+ * Giải thích khái niệm cho chip loại cách cục (Đắc cách / Phản vi kỳ cách / Phá cách / Cách).
  * Trích dẫn lấy nguyên văn từ Tử Vi Đẩu Số Tân Biên (Thái Thứ Lang), giữ cả chính tả gốc của bản in.
  * Khung: phản chiếu, không phải bói — đây là cách cổ thư phân loại, đọc như khuynh hướng.
  */
@@ -23,10 +23,10 @@ const NOTE = "Đây là cách cổ thư phân loại, đọc như khuynh hướn
 
 export const CACH_TYPE_GLOSSARY: Record<CachTypeKey, CachTypeEntry> = {
   ky_cach: {
-    title: "Kỳ cách",
-    short: "Cách đẹp: các sao hội đủ thế tốt cho nhau.",
+    title: "Đắc cách",
+    short: "Cách đẹp kinh điển, thành lập khi đủ điều kiện.",
     body: [
-      "Kỳ cách là cách cục mà sao đứng đúng vị trí, đủ độ sáng và được các sao hợp thế hội chiếu, nên cổ thư xếp vào hàng đẹp.",
+      "Đắc cách là cách đẹp kinh điển, thành lập khi đủ điều kiện: sao đứng đúng vị trí, đủ độ sáng và được các sao hợp thế hội chiếu, nên cổ thư xếp vào hàng đẹp.",
       "Ví dụ thường gặp là Tử, Phủ triều viên, hay Mệnh vô Chính diệu mà gặp Tam Không. Điều kiện càng đủ thì cách càng rõ, thiếu một vế thì chỉ còn là nét nhạt.",
     ],
     quotes: [

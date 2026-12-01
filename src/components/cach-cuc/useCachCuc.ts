@@ -11,7 +11,7 @@ export interface CachCucItem {
   cachType: "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "cach";
   /** Dữ kiện cụ thể theo lá số: vì sao thành cách (cung, sao tọa thủ / chiếu từ cung nào, độ sáng…). */
   evidence: string[];
-  /** Một câu vì sao thuộc loại này (kỳ cách / phản vi kỳ cách / phá cách / cách). */
+  /** Một câu vì sao thuộc loại này (đắc cách / phản vi kỳ cách / phá cách / cách). */
   lyDoLoai: string | null;
   description: string;
   outcomeSummary: string | null;
@@ -38,7 +38,7 @@ export interface PalaceCachCuc {
 }
 
 export const CACH_TYPE_LABEL: Record<CachCucItem["cachType"], string> = {
-  ky_cach: "Kỳ cách",
+  ky_cach: "Đắc cách",
   phan_vi_ky_cach: "Phản vi kỳ cách",
   pha_cach: "Phá cách",
   cach: "Cách",

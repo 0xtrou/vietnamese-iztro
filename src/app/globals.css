@@ -44,6 +44,7 @@
   --hoa-quyen: #185FA5;
   --hoa-khoa: #8A560F;       /* đậm hơn #BA7517 để chữ đạt tương phản */
   --hoa-ki: #A32D2D;
+  --on-solid: #FFF8EE;       /* chữ trên nền đặc của badge combo */
 }
 
 .theme-dark {
@@ -78,6 +79,7 @@
   --hoa-quyen: #6BA4DD;
   --hoa-khoa: #E0A04A;
   --hoa-ki: #E07070;
+  --on-solid: #1A1714;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -113,6 +115,7 @@
     --hoa-quyen: #6BA4DD;
     --hoa-khoa: #E0A04A;
     --hoa-ki: #E07070;
+    --on-solid: #1A1714;
   }
 }
 
@@ -682,3 +685,21 @@ html, body {
   border: 2px solid currentColor; border-right-color: transparent; border-radius: 999px;
   animation: spin 0.7s linear infinite; vertical-align: -2px;
 }
+
+/* ---- Badge combo cách cục: Đắc cách (tông accent) / Phản vi kỳ cách (tông teal). Góc vuông. ---- */
+.cb { --cc: var(--accent); position: relative; display: inline-block; overflow: hidden; border-radius: 0; border: 1px solid var(--cc); color: var(--cc);
+  background: color-mix(in srgb, var(--cc) 8%, var(--paper-raised)); font-family: inherit; font-weight: 600; letter-spacing: 0.3px; cursor: pointer; --cb-glow: 0px; }
+.cb-pv { --cc: var(--teal); }
+.cb-l2 { background: color-mix(in srgb, var(--cc) 22%, var(--paper-raised)); box-shadow: 0 0 0 1px var(--cc); animation: cb-pulse 3.6s ease-in-out infinite; }
+.cb-l3 { background: var(--cc); color: var(--on-solid); box-shadow: 0 0 0 1px var(--cc); animation: cb-pulse 2.4s ease-in-out infinite; }
+.cb-l4 { background: linear-gradient(90deg, var(--cc), color-mix(in srgb, var(--cc) 60%, var(--gold))); color: var(--on-solid); box-shadow: 0 0 0 1px var(--cc), 0 0 0 3px var(--paper-raised), 0 0 0 4px var(--cc); animation: cb-pulse 1.5s ease-in-out infinite; }
+.cb-l3::after, .cb-l4::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; pointer-events: none;
+  background: linear-gradient(100deg, transparent 0, rgba(255,255,255,0.55) 50%, transparent 100%); transform: translateX(-130%); animation: cb-shine 2.8s ease-in-out infinite; }
+.cb-l4::after { animation-duration: 1.7s; background: linear-gradient(100deg, transparent 0, rgba(255,255,255,0.75) 50%, transparent 100%); }
+@keyframes cb-pulse { 0%, 100% { filter: brightness(1); box-shadow: 0 0 0 1px var(--cc), 0 0 0 0 color-mix(in srgb, var(--cc) 0%, transparent); }
+  50% { filter: brightness(1.12); box-shadow: 0 0 0 1px var(--cc), 0 0 9px 2px color-mix(in srgb, var(--cc) 65%, transparent); } }
+.cb-l4 { animation-name: cb-pulse4; }
+@keyframes cb-pulse4 { 0%, 100% { filter: brightness(1); box-shadow: 0 0 0 1px var(--cc), 0 0 0 3px var(--paper-raised), 0 0 0 4px var(--cc), 0 0 0 0 transparent; }
+  50% { filter: brightness(1.18); box-shadow: 0 0 0 1px var(--cc), 0 0 0 3px var(--paper-raised), 0 0 0 4px var(--cc), 0 0 14px 4px color-mix(in srgb, var(--cc) 75%, transparent); } }
+@keyframes cb-shine { 0% { transform: translateX(-130%); } 55%, 100% { transform: translateX(330%); } }
+@media (prefers-reduced-motion: reduce) { .cb, .cb::after { animation: none !important; } }
