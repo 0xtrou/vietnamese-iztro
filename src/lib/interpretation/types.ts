@@ -4,7 +4,7 @@ export type Layer = "truyenthong" | "tamly" | "tamlinh";
 
 /**
  * Frame = lăng kính diễn giải. User xoay được để chuyển góc nhìn:
- * - "lesson"  : Karmic curriculum — linh hồn đến học bài cụ thể
+ * - "lesson"  : Bài học nghiệp duyên — nhân quả, phúc đức, bài học của đời này
  * - "nature"  : Bản chất sẵn có — phát triển trong môi trường + hướng phù hợp
  *
  * Frame ảnh hưởng: system prompt LLM, label tầng, banner UI, layer description.
@@ -27,7 +27,7 @@ export const LAYER_LABELS_BY_FRAME: Record<Frame, Record<Layer, string>> = {
   nature: {
     truyenthong: "Truyền thống",
     tamly: "Cấu trúc tâm lý",
-    tamlinh: "Cấu trúc tinh thần",
+    tamlinh: "Phúc đức và gốc tâm",
   },
 };
 

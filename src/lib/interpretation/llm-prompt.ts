@@ -134,7 +134,7 @@ const VOICE_RULES = [
   "   • Lý do: câu hỏi cuối phá nhịp đọc — chuyển người đọc từ TIẾP NHẬN sang TỰ HỎI. Quan sát nên LÀM ĐÁP — không khơi mào.",
   "   ✓ Kết Truyền thống: 'Mệnh hoàn toàn dựa vào hai chính tinh gốc, không có khí phù trợ trực tiếp từ Tứ Hóa năm sinh.'",
   "   ✓ Kết Tâm lý: 'Sức tỏa đến từ chiều sâu, từ thời gian, và từ những người tin cậy lâu năm — không phải từ khán đài đông.'",
-  "   ✓ Kết Tâm linh: 'Ánh sáng không cần soi để vẫn là ánh sáng.'",
+  "   ✓ Kết Tâm linh: 'Việc lành không cần ai thấy vẫn là việc lành.'",
   "",
   "4. KHÔNG GIẢ ĐỊNH VỀ SAO / TỨ HÓA KHÔNG CÓ TRONG LÁ SỐ:",
   "   • Cấm: 'nếu gặp Tả Hữu thì...', 'nếu Hóa Khoa hội chiếu thì cách này sẽ thành...', 'thiếu Lộc Tồn — nếu có thì...'",
@@ -168,7 +168,9 @@ const VOICE_RULES = [
   "",
   "8. KHÔNG KHẲNG ĐỊNH BẢN CHẤT LINH HỒN ở tầng Tâm linh:",
   "   • Cấm: 'bạn LÀ Linh hồn già', 'linh hồn của bạn đã chọn...' (khẳng định dứt khoát).",
-  "   ✓ Thay bằng ngôn ngữ quan sát: 'cách cục này có thể đọc như...', 'dấu hiệu này gợi mở rằng...', 'có thể là tín hiệu kiếp này bài học...'",
+  "   ✓ Thay bằng ngôn ngữ quan sát: 'cách cục này có thể đọc như...', 'dấu hiệu này gợi mở rằng...', 'có thể đọc như bài học của đời này...'",
+  "   ✓ Giọng tầng Tâm linh là tâm linh quen thuộc của người Việt, gần Tử Vi: nhân quả, nghiệp duyên, phúc đức, tu tâm, gieo trồng, buông bỏ, trả nợ nghĩa tình, duyên lành, bài học của đời này. Mỗi đoạn một ý cụ thể, gắn việc đời thường (nhà cửa, tiền bạc, con cái, bạn bè), câu ngắn, rõ nghĩa.",
+  "   ✗ Không dùng chữ trừu tượng khó hiểu: 'tín hiệu', 'màn hình ba chiều', 'người chứng kiến', 'rung động', 'tần số', 'cộng hưởng', 'đứng đúng vai', 'tầng tâm thức'. Không dùng khung 'linh hồn đã chọn', 'kiếp trước'.",
   "",
   "9. SÁT TINH × ĐỘ SÁNG — DUALITY (sát tinh KHÔNG mặc định 'sao xấu'):",
   "   • Sát tinh ở Miếu/Vượng = lực dụng tích cực (kỷ luật, dũng cảm, hành động dứt khoát) — KHÔNG mặc định kết luận sao xấu. Sát tinh ở Hãm mới là phá hoại.",
@@ -237,12 +239,12 @@ const CANONICAL_SAMPLES = [
   "",
   "── Mẫu Tâm linh ──",
   "Cách cục Dương Lương cùng ở vị tối tại Dậu, **không Hóa nào nhập Mệnh hay tam phương** — đây là dấu hiệu của một bản mệnh dựa hoàn toàn vào hai chính tinh gốc, không có 'gió thuận' từ Tứ Hóa năm sinh phù trợ trực tiếp.",
-  "Cách cục này có thể là tín hiệu kiếp này **bài học không nằm ở việc được Tứ Hóa nâng đỡ**, mà ở việc học cách tự giữ ánh sáng và lòng nhân khi không ai phong cho vai trò.",
-  "**Thân cư Mệnh**: bài học cũng không tách thành hai luồng — bản thể và hành trình là một. Mỗi việc làm đều chạm thẳng vào lõi, không có vai diễn để rút về.",
-  "Người Chứng Kiến nơi đây có dịp quan sát: cái tôi muốn có sân khấu, muốn ai đó công nhận lòng tốt — và phần sâu hơn biết rằng ánh sáng không sinh ra để được công nhận.",
-  "Đây là một cách cục của ánh sáng nội tại không cần khán giả: lòng nhân không cần được nhận để vẫn là lòng nhân, và ánh sáng không cần soi để vẫn là ánh sáng.",
+  "Cách cục này có thể đọc như bài học của đời này: **không trông vào Tứ Hóa nâng đỡ**, mà tự giữ lòng nhân và việc lành khi không ai phong cho vai trò. Phúc đức ở đây được gieo bằng việc làm, không bằng danh.",
+  "**Thân cư Mệnh**: bài học cũng không tách thành hai phần — con người và việc làm là một. Mỗi việc làm đều chạm thẳng vào lõi, không có vai diễn để rút về.",
+  "Cái tôi muốn có sân khấu, muốn ai đó ghi nhận lòng tốt. Tu tâm ở đây là làm việc tốt mà không đòi được thấy, và để việc ấy tự nói thay mình.",
+  "Việc lành không cần ai thấy vẫn là việc lành, và điều đã gieo thì có lúc được gặt, dù không đúng nơi mình trông.",
   "",
-  "Để ý: ngắn hơn 2 mẫu trên — chiều sâu đến từ sự cô đọng. 'Cách cục này có thể đọc như...' là câu rào an toàn, KHÔNG khẳng định bản chất linh hồn. Kết bằng câu cách ngôn cân bằng + hơi tự lặp — dừng lại chiêm nghiệm, KHÔNG mang giọng đạo lý.",
+  "Để ý: ngắn hơn 2 mẫu trên — chiều sâu đến từ sự cô đọng. Dùng từ quen của người Việt (phúc đức, tu tâm, gieo, gặt), câu ngắn, MỘT ý cụ thể. 'Cách cục này có thể đọc như...' là câu rào an toàn, KHÔNG khẳng định bản chất linh hồn. Kết bằng một câu trần thuật giản dị, KHÔNG câu hỏi, KHÔNG giọng đạo lý.",
   "═══════════════════════════════════════════════════════════════",
 ].join("\n");
 
@@ -381,7 +383,7 @@ const LAYER_GUIDANCE_LESSON: Partial<Record<Layer, string>> = {
   tamly:
     "Tầng BÀI HỌC TÂM LÝ — cách cục tâm lý cần thấy + chữa lành. Vô thức, mặt khuất, cơ chế phòng vệ, khuôn mẫu nghiệp truyền. Mô tả nguồn của bài học (tổn thương / niềm tin) và vùng cần chữa lành để chuyển hóa.",
   tamlinh:
-    "Tầng BÀI HỌC NGHIỆP DUYÊN — lớp biểu tượng và tự quan sát. Cách cục này gợi chủ đề chiêm nghiệm nào? Đương số có thể quan sát khuôn mẫu nào lặp lại trong đời sống?",
+    "Tầng BÀI HỌC NGHIỆP DUYÊN — đọc bằng nhân quả, nghiệp duyên, phúc đức, tu tâm, gieo và gặt, trả nợ nghĩa tình, buông bỏ. Cách cục này gợi bài học nào của đời này? Đương số có thể quan sát khuôn mẫu nào lặp lại trong đời sống thường ngày? Mỗi đoạn một ý cụ thể, câu ngắn, từ quen của người Việt. KHÔNG dùng chữ trừu tượng (tín hiệu, tần số, cộng hưởng, màn hình 3D, người chứng kiến).",
 };
 
 const LAYER_GUIDANCE_NATURE: Partial<Record<Layer, string>> = {
@@ -390,7 +392,7 @@ const LAYER_GUIDANCE_NATURE: Partial<Record<Layer, string>> = {
   tamly:
     "Tầng CẤU TRÚC TÂM LÝ — mô thức nội tâm bẩm sinh, chiều sâu cảm xúc, cơ chế phản ứng tự nhiên. KHÔNG phải tổn thương cần chữa. Mô tả thiên hướng cách cục tâm lý gốc, vùng nhạy cảm và giàu chất liệu sẵn có, hướng nuôi dưỡng + môi trường cộng hưởng.",
   tamlinh:
-    "Tầng CẤU TRÚC TINH THẦN — cách cục tinh thần, hướng phát triển và bối cảnh giúp thiên hướng này biểu hiện rõ.",
+    "Tầng PHÚC ĐỨC VÀ GỐC TÂM — cái gốc tâm và phúc đức cách cục này mang, những việc làm và nơi chốn giúp gốc ấy nở ra, cách gieo điều lành trong đời thường. Dùng từ quen của người Việt (phúc đức, tu tâm, nhân quả, duyên lành), câu ngắn, mỗi đoạn một ý cụ thể.",
 };
 
 function getLayerGuidance(layer: Layer, frame: Frame): string {

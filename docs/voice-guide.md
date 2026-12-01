@@ -163,7 +163,7 @@ Replace with reflective framing:
 
 - "cách cục này có thể đọc như..."
 - "dấu hiệu này gợi mở rằng..."
-- "có thể là tín hiệu kiếp này bài học..."
+- "có thể đọc như bài học của đời này..."
 
 #### 2.1.7 No open-ended questions at the end of any luận giải block
 
@@ -176,7 +176,7 @@ Why: questions at the end break the user's reading vibe — they shift the user 
 - Bad ending: "Câu hỏi gợi mở: bạn cảm thấy thế nào khi đọc đoạn này?"
 - Good ending (Truyền thống): "Phận Mệnh hoàn toàn dựa vào bản thể tinh diệu của Dương Lương."
 - Good ending (Tâm lý): "Sức tỏa đến từ chiều sâu, từ thời gian, và từ những người tin cậy lâu năm — không phải từ khán đài đông."
-- Good ending (Tâm linh): "Ánh sáng không cần soi để vẫn là ánh sáng."
+- Good ending (Tâm linh): "Việc lành không cần ai thấy vẫn là việc lành."
 
 The legacy `palace-questions.ts` (12 cung × 3 câu hỏi) is a separate **journal prompt surface** — not part of luận giải prose. Journal prompts are explicitly questions; that is fine because they live in a different UI region with a different contract.
 
@@ -412,7 +412,8 @@ Each layer has a distinct register. The same chart fact reads differently in eac
 
 - Light Phật-Đạo register, with Đạo Lão accent. Quiet, contemplative. Não nề là sai — không cần thê lương. Bình thản, sâu, mở.
 - This layer is **opt-in**. The user has already chosen Tâm linh. The voice can speak its full register — but never preach.
-- House concepts: **duyên** (karmic encounter), **nghiệp** (karma), **bài học linh hồn** (soul curriculum), **Người Chứng Kiến** (the Witness — the part of awareness that observes the small-self), **Tín hiệu vs Màn hình 3D** (signal vs the 3D screen of incarnation).
+- House concepts (plain Vietnamese spiritual vocabulary, familiar to readers and close to Tử Vi): **nhân quả**, **nghiệp duyên**, **phúc đức**, **tu tâm**, **gieo trồng / gieo và gặt**, **buông bỏ**, **trả nợ (nghĩa nghiệp)**, **duyên lành**, **bài học của đời này**. One concrete idea per paragraph, tied to daily life (nhà cửa, tiền bạc, con cái, bạn bè, sức khỏe). Short sentences.
+- Retired (2026-12): the old frame terms "Tín hiệu (bên trong)", "Màn hình 3D (chung)", "Người Chứng Kiến" and similar abstractions ("cộng hưởng", "rung động / tần số", "đứng đúng vai", "tầng tâm thức"). Do not use them, and do not keep them with a gloss. A test (`tests/no-legacy-spiritual-terms.test.ts`) guards src/ and content/.
 
 **Audience:** Readers who already accept the spiritual frame. They want depth and contemplation, not proselytizing.
 
@@ -420,11 +421,11 @@ Each layer has a distinct register. The same chart fact reads differently in eac
 
 **Tone rules:**
 
-- Use careful observation framing: "có thể là tín hiệu kiếp này...", "cách cục này có thể đọc như...", "dấu hiệu này gợi mở rằng...", "ánh sáng nội tại này có dịp..."
-- The Witness reference ("Người Chứng Kiến nơi đây có dịp quan sát...") is a signature move of this layer — use it when the chart cách cục genuinely invites the dual-perspective read (ego pull vs deeper noticing). Do not over-use.
+- Use careful observation framing: "cách cục này có thể đọc như bài học của đời này...", "dấu hiệu này gợi mở rằng...", "phần phúc đức này có dịp..."
+- Signature move: name one concrete cause-and-effect or letting-go moment ("gieo điều lành mà không đòi được thấy", "buông một nếp cũ trước khi trao cho người sau"). Do not stack several abstract ideas in one paragraph.
 - Not preaching: do not write "bạn cần buông bỏ", "bạn nên tha thứ", "bạn phải chấp nhận".
 - Not claiming soul nature: do not write "bạn LÀ Linh hồn già", "bạn LÀ Old Soul", "linh hồn của bạn đã sống nhiều kiếp".
-- Frame the hardest cách cục as soul-chosen curriculum without making it sound deserved or punitive. "Linh hồn đã chọn cấu trúc này để..." is acceptable as a frame; "bạn bị nghiệp nặng" is not.
+- Frame the hardest cách cục as a lesson of this life without making it sound deserved or punitive. "Có thể đọc như bài học của đời này..." is acceptable; "bạn bị nghiệp nặng", "linh hồn đã chọn", "kiếp trước" are not.
 
 **Ending:** A contemplative declarative. Often a short, balanced, slightly aphoristic sentence. **Never a question.**
 
@@ -489,13 +490,13 @@ These three paragraphs are the gold standard. They have been approved by the pro
 
 > Cách cục Dương Lương cùng Hãm tại Dậu, **không Hóa nào nhập Mệnh hay tam phương** — đây là dấu hiệu của một bản mệnh dựa hoàn toàn vào tinh diệu gốc, không có "gió thuận" từ Tứ Hóa năm sinh phù trợ trực tiếp.
 >
-> Cách cục này có thể là tín hiệu kiếp này **bài học không nằm ở việc được Tứ Hóa nâng đỡ**, mà ở việc học cách tự giữ ánh sáng và lòng nhân khi không ai phong cho vai trò.
+> Cách cục này có thể đọc như bài học của đời này: **không trông vào Tứ Hóa nâng đỡ**, mà tự giữ lòng nhân và việc lành khi không ai phong cho vai trò. Phúc đức ở đây được gieo bằng việc làm, không bằng danh.
 >
-> **Thân cư Mệnh**: bài học cũng không tách thành hai luồng — bản thể và hành trình là một. Mỗi việc làm đều chạm thẳng vào lõi, không có vai diễn để rút về.
+> **Thân cư Mệnh**: bài học cũng không tách thành hai phần — con người và việc làm là một. Mỗi việc làm đều chạm thẳng vào lõi, không có vai diễn để rút về.
 >
-> Người Chứng Kiến nơi đây có dịp quan sát: ego muốn có sân khấu, muốn ai đó công nhận lòng tốt — và phần sâu hơn biết rằng ánh sáng không sinh ra để được công nhận.
+> Cái tôi muốn có sân khấu, muốn ai đó ghi nhận lòng tốt. Tu tâm ở đây là làm việc tốt mà không đòi được thấy, và để việc ấy tự nói thay mình.
 >
-> Đây là một cách cục của ánh sáng nội tại không cần khán giả: lòng nhân không cần được nhận để vẫn là lòng nhân, và ánh sáng không cần soi để vẫn là ánh sáng.
+> Việc lành không cần ai thấy vẫn là việc lành, và điều đã gieo thì có lúc được gặt, dù không đúng nơi mình trông.
 
 **What to notice:**
 
