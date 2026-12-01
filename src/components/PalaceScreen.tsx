@@ -13,7 +13,8 @@ import { Skel, SkelRegion } from "@/components/skeleton/Skel";
 import { LlmBlockSkeleton } from "@/components/skeleton/LlmBlockSkeleton";
 import { useSettings } from "@/lib/settings-context";
 import { buildPalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
-import PalaceCircuitResponsive from "./PalaceCircuitResponsive";
+import { palaceDataSections } from "./PalaceCircuit";
+import { Markdown as InlineMd } from "./Markdown";
 import { AppNav } from "./nav/AppNav";
 import { chartNavInfo } from "./detail/DetailBar";
 import { PalaceDetailBar } from "./detail/PalaceDetailBar";
@@ -139,11 +140,26 @@ export function PalaceScreen({
                   {KNOWLEDGE_USER_ERROR}
                 </div>
               )}
-              <BookAppendix eyebrow={`Phụ lục · ${period.label}`} title={`Dữ kiện cung ${palace.name}`}>
-                <BookAppendixSection id="bo-sao" title="Bộ sao và tam phương tứ chính">
-                  {(knowledgeStatus === "loading" || knowledgeStatus === "idle") && <SkeletonCircuit />}
-                  {knowledgeStatus === "ready" && pack && <PalaceCircuitResponsive pack={pack} />}
-                </BookAppendixSection>
+              {(knowledgeStatus === "loading" || knowledgeStatus === "idle") && <SkeletonCircuit />}
+              <BookAppendix
+                eyebrow={`Phụ lục · ${period.label}`}
+                title={`Dữ kiện cung ${palace.name}`}
+                intro={
+                  pack && (pack.palaceInfo || pack.natalPalaceName !== pack.palaceName) ? (
+                    <>
+                      {pack.natalPalaceName !== pack.palaceName ? <p style={{ margin: "0 0 6px", color: "var(--ink-faint)" }}>(bản mệnh: {pack.natalPalaceName})</p> : null}
+                      {pack.palaceInfo ? <p style={{ margin: 0 }} className="md-inline"><InlineMd text={pack.palaceInfo.essence} inline /></p> : null}
+                    </>
+                  ) : undefined
+                }
+              >
+                {knowledgeStatus === "ready" && pack
+                  ? palaceDataSections(pack).map((sec) => (
+                      <BookAppendixSection key={sec.id} id={sec.id} title={sec.title} items={sec.items}>
+                        {sec.node}
+                      </BookAppendixSection>
+                    ))
+                  : null}
                 {knowledgeStatus !== "error" && isBodyPalace ? (
                   <BookAppendixSection id="cung-than" title="Cung Thân">
                     <ThanCuBlock astrolabe={astrolabe} branch={branch} />

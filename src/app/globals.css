@@ -897,3 +897,11 @@ html, body {
   .book-toc-title { display: none; }
   .book-pop { left: auto; right: auto; }
 }
+
+/* Phụ lục dữ kiện dạng sách: rộng hết cột nội dung, chữ đọc như sách */
+.book-main .book-appendix .book-sheet { max-width: none; }
+.book-appendix-intro { font-family: var(--serif); font-size: 17px; line-height: 1.7; color: var(--ink-soft); font-style: italic; text-align: center; max-width: 720px; margin: -0.6em auto 2.2em; }
+.book-appendix-body { font-size: 15px; line-height: 1.7; color: var(--ink-soft); zoom: 1.12; }
+.book-appendix-section { scroll-margin-top: 16px; }
+.book-data-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 900px) { .book-data-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
