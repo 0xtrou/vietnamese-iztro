@@ -136,9 +136,9 @@ describe("Tuần, Triệt tại Tật Ách (Tân Biên 11.1.10: nhóm cứu gi�
     expect(hit(TAT, TAT_CO_CHINH_TINH_KHONG_COVER, "Tật Ách")).toBe(false);
     // chỉ xét ở Tật Ách: Triệt ở Quan Lộc... (A1996 Tài Bạch có Triệt) không kích hoạt
     expect(hit(TAT, A1996, "Tài Bạch")).toBe(false);
-    for (const r of [RULE(TAT), RULE(TAT_VCD)]) {
-      expect([r.tier, r.cach_type]).toEqual(["kinh_dien", "ky_cach"]);
-    }
+    // Tuần/Triệt án ngữ Tật Ách: kỳ cách (cứu giải); Tật Ách vô chính diệu có Tuần/Triệt: phản vi kỳ cách (cung trống gặp Tuần Triệt, chốt 2026-12-01)
+    expect([RULE(TAT).tier, RULE(TAT).cach_type]).toEqual(["kinh_dien", "ky_cach"]);
+    expect([RULE(TAT_VCD).tier, RULE(TAT_VCD).cach_type]).toEqual(["kinh_dien", "phan_vi_ky_cach"]);
   });
 
   it("luật Tật Ách vô chính diệu: chỉ khớp khi cung trống VÀ có Tuần hoặc Triệt", () => {
@@ -275,7 +275,7 @@ describe("matcher D1 + phiên bản", () => {
   });
 
   it("KNOWLEDGE_VERSION và PROMPT_VERSION đã tăng", () => {
-    expect(KNOWLEDGE_VERSION).toBe("k26");
+    expect(KNOWLEDGE_VERSION).toBe("k27");
     expect(PROMPT_VERSION).toBe("p7.16-nam-am-lich");
   });
 });

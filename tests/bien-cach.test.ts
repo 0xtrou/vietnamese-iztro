@@ -193,7 +193,7 @@ const NEW_RULES: Record<string, { pos: [...Born, string]; tier: string; type: st
   "Nhat Nguyet Suu Mui Tuan Triet": { pos: [1931, 1, 15, 5, "male", "Mùi/Mệnh"], tier: "kinh_dien", type: "phan_vi_ky_cach" },
   "Nhat Nguyet Thin Tuat Khong Dieu": { pos: [1928, 11, 5, 0, "female", "Tuất/Mệnh"], tier: "kinh_dien", type: "phan_vi_ky_cach" },
   "Menh VCD Tu Mo Tuan Triet": { pos: [1926, 1, 14, 6, "female", "Mùi/Mệnh"], tier: "kinh_dien", type: "phan_vi_ky_cach" },
-  "Quan Tai VCD Tuan Triet": { pos: [1925, 1, 1, 0, "female", "Dậu/Tài Bạch"], tier: "phu", type: "cach" },
+  "Quan Tai VCD Tuan Triet": { pos: [1925, 1, 1, 0, "female", "Dậu/Tài Bạch"], tier: "kinh_dien", type: "phan_vi_ky_cach" },
   "Cu Mon Ty Ngo Ngoc Lo": { pos: [1933, 6, 6, 6, "female", "Tý/Mệnh"], tier: "kinh_dien", type: "ky_cach" },
   "Cu Mon Ty Ngo Ngoc Chim": { pos: [1925, 6, 12, 6, "female", "Tý/Mệnh"], tier: "kinh_dien", type: "pha_cach" },
   "Cu Mon Loc Ton Ngoc Chim": { pos: [1932, 3, 4, 3, "male", "Hợi/Mệnh"], tier: "kinh_dien", type: "pha_cach" },

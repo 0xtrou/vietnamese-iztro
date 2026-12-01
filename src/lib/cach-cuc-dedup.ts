@@ -70,6 +70,7 @@ export const SUPERSEDES: Supersede[] = [
   { keep: r("dao_khong_sat_tuan"), drop: [r("dao_khong_sat_hoi_menh"), r("dao_hoa_kiep_sat_giap_menh")], why: "Đào Không Sát có Tuần là dạng cụ thể của Đào Không Sát hội Mệnh" },
   { keep: r("dao_khong_sat_hoi_menh"), drop: [r("dao_hoa_kiep_sat_giap_menh")], why: "Đào Hoa Kiếp Sát là Đào Không Sát thiếu Thiên Không" },
   // Mệnh vô chính diệu có Tuần/Triệt án ngữ ⊃ Tuần/Triệt án ngữ Mệnh ⊃ Đức tinh Tuần Triệt, "Triệt ở cung Mệnh" (detector).
+  { keep: r("Menh VCD Tu Mo Tuan Triet"), drop: [r("Menh VCD Tuan Triet An Ngu")], why: "Mệnh vô chính diệu Tứ Mộ có Tuần Triệt là dạng cụ thể của Mệnh vô chính diệu có Tuần Triệt" },
   { keep: r("Menh VCD Tuan Triet An Ngu"), drop: [r("Tuan An Ngu Menh"), r("Triet An Ngu Menh")], why: "Mệnh vô chính diệu có Tuần/Triệt là dạng cụ thể của Tuần/Triệt án ngữ Mệnh" },
   { keep: r("Tuan An Ngu Menh"), drop: [r("duc_tinh_tuan_triet")], why: "Đức tinh Tuần Triệt chỉ là Tuần án ngữ Mệnh nhìn từ sao Đức" },
   { keep: r("Triet An Ngu Menh"), drop: [r("duc_tinh_tuan_triet"), s("triet-o-menh")], why: "Triệt ở cung Mệnh và Triệt án ngữ Mệnh là một thế" },
