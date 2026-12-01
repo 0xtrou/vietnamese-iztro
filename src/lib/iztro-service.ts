@@ -222,7 +222,7 @@ export const MUTAGEN_COLORS: Record<MutagenKey, string> = {
 };
 
 export const MUTAGEN_MEANINGS: Record<MutagenKey, string> = {
-  loc: "Vùng có dòng chảy — cho và nhận diễn ra mượt, ít kháng cự",
+  loc: "Vùng thông — cho và nhận dễ dàng, ít vướng",
   quyen: "Vùng có chủ động và áp lực kiểm soát — muốn nắm, muốn dẫn",
   khoa: "Vùng có danh, hiển lộ, được nhìn thấy và phải giữ thể diện",
   ki: "Vùng có bám dính, nén, không buông được — nơi học cách buông",
@@ -581,10 +581,10 @@ export const TU_HOA_LABELS: Record<MutagenKey, string> = {
 };
 
 export const TU_HOA_MEANINGS: Record<MutagenKey, string> = {
-  loc: "Năng lượng Lộc tự toả trong cung — dòng chảy phát ra rồi quay về, dễ phân tán nếu không neo lại",
-  quyen: "Năng lượng Quyền tự tích trong cung — chủ động mạnh nội tại, dễ áp đặt lên chính lĩnh vực cung",
-  khoa: "Năng lượng Khoa tự hiện trong cung — sự công nhận và thể diện tự bộc lộ trong địa hạt cung",
-  ki: "Năng lượng Kỵ tự nén trong cung — bám dính, nặng lòng ngầm trong chính lĩnh vực cung phụ trách",
+  loc: "Lộc tự hóa trong cung — có được rồi lại tán ra ngay trong cung ấy, khó tụ nếu không giữ",
+  quyen: "Quyền tự hóa trong cung — muốn tự nắm lấy việc của cung, dễ ôm đồm và áp đặt trong chính việc ấy",
+  khoa: "Khoa tự hóa trong cung — tiếng tốt và thể diện tự hiện ra trong việc của cung",
+  ki: "Kỵ tự hóa trong cung — vướng mắc, nặng lòng ngầm ngay trong việc của cung",
 };
 
 // ---------------------------------------------------------------------------

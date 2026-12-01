@@ -100,13 +100,13 @@ function jiaziLabel(index: number): string {
 
 function reflectiveSummary(totalChi: number): string {
   if (totalChi <= 32) {
-    return "Cân lượng này có thể được đọc như một biểu tượng về cảm giác phải tự nâng đỡ mình sớm. Điểm đáng quan sát không phải là nặng hay nhẹ, mà là cách bạn xin hỗ trợ, giữ nhịp và không biến mọi việc thành gánh riêng.";
+    return "Cân lượng này có thể được đọc như một biểu tượng về cảm giác phải tự nâng đỡ mình sớm. Điểm đáng quan sát không phải là nặng hay nhẹ, mà là cách bạn nhờ người giúp, giữ sức bền và không biến mọi việc thành gánh riêng.";
   }
   if (totalChi <= 42) {
-    return "Cân lượng này gợi một nhịp sống cần tích lũy đều: từng bước xây điểm tựa, từng bước hiểu mình đang dùng sức vào đâu. Đây là lời mời quan sát cách bạn cân bằng nỗ lực, an toàn và kỳ vọng.";
+    return "Cân lượng này gợi một đời cần tích lũy đều: từng bước gây dựng chỗ dựa, từng bước biết mình đang dùng sức vào đâu. Điều đáng quan sát là cách bạn giữ cân giữa nỗ lực, sự an toàn và điều mình mong.";
   }
   if (totalChi <= 52) {
-    return "Cân lượng này có thể xem như biểu tượng của khả năng gom nguồn lực và tạo thế ổn định. Mặt cần quan sát là đừng để cảm giác kiểm soát khiến bạn khó mềm lại khi đời sống đổi nhịp.";
+    return "Cân lượng này có thể xem như biểu tượng của khả năng gom nguồn lực và tạo thế ổn định. Mặt cần quan sát là đừng để cảm giác kiểm soát khiến bạn khó mềm lại khi hoàn cảnh đổi thay.";
   }
     return "Cân lượng này thường được dân gian xem như một hình ảnh nhiều lực nâng. Khi xem như gợi ý quan sát, điều quan trọng là cách bạn dùng thuận lợi, quan hệ và tài nguyên để sống có trách nhiệm hơn, không phải để tự xếp hạng mình.";
 }

@@ -177,12 +177,12 @@ const PATTERNS: Record<string, PatternBundle> = {
         body: "Triệt án ngữ Mệnh. Theo Tân Biên, Triệt chỉ có ảnh hưởng mạnh từ lúc sinh đến khoảng 30 tuổi, sau đó kém dần. Cách luận của sách còn tuỳ chính tinh: sao sáng gặp Triệt thì ánh sáng bị che bớt, sao mờ (hãm) gặp Triệt lại thành sáng, còn Mệnh vô chính diệu thì sách coi Tuần, Triệt là cần có. Vì thế Triệt ở Mệnh không đọc một chiều tốt hay xấu; phải xem Mệnh có chính tinh nào, sáng hay mờ. Những quãng chững ở nửa đầu đời cũng là lúc người này dần định ra hướng riêng của mình.",
       },
       tamly: {
-        title: "Một cơ chế tự ngắt",
+        title: "Hay bị ngắt giữa chừng",
         body: "Mỗi khi người này sắp nhập vai quá sâu vào một hình ảnh về mình, thường có điều gì đó cắt ngang. Những lúc ấy dễ hoang mang, không rõ mình là ai. Nhưng cũng chính những lần ngắt ấy cho họ cơ hội lùi lại nhìn, thay vì đồng nhất hẳn với một vai.",
       },
       tamlinh: {
         title: "Khoảng lùi trong cách tự nhận diện",
-        body: "Triệt tại Mệnh có thể đọc như những lần ngắt nhịp trong câu hỏi mình là ai. Nếu dùng đúng, đó là khả năng lùi lại trước khi bám quá chặt vào một vai diễn. Khoảng trống sau mỗi lần ngắt không phải mất mát, mà là chỗ để nhìn lại mình rõ hơn.",
+        body: "Triệt tại Mệnh có thể đọc như những lần bị chặn ngang khi đang định hình mình là ai. Biết nhìn ra, đó là dịp lùi lại trước khi bám quá chặt vào một vai diễn. Mỗi lần bị ngắt là một lần buông bớt chấp vào hình ảnh của mình, không phải mất mát, mà là chỗ để tu tâm và nhìn mình rõ hơn.",
       },
     },
   },
@@ -197,11 +197,11 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamly: {
         title: "Cắt ngang vòng xoáy bên trong",
-        body: "Khi lo âu hay những suy nghĩ nặng nề bắt đầu cuốn đi, người có Tuần hoặc Triệt ở Tật Ách thường dừng lại được khá nhanh, như thoát ra giữa cơn bão. Đây là một cơ chế tự bảo vệ có ích khi được nhận ra. Khi nghịch, đôi khi họ dừng quá sớm, cắt ngang cảm xúc trước khi kịp hiểu nó.",
+        body: "Khi lo âu hay những suy nghĩ nặng nề bắt đầu cuốn đi, người có Tuần hoặc Triệt ở Tật Ách thường dừng lại được khá nhanh, như thoát ra giữa cơn bão. Đó là một lối tự giữ mình có ích khi được nhận ra. Khi nghịch, đôi khi họ dừng quá sớm, cắt ngang cảm xúc trước khi kịp hiểu nó.",
       },
       tamlinh: {
-        title: "Chiếc phanh ở cửa ngõ vô thức",
-        body: "Tuần hoặc Triệt tại Tật Ách có thể đọc như một chiếc phanh ở cửa ngõ vô thức. Khi sự việc quá nhiễu, nó giúp tách khỏi cơn cuốn và giữ được lòng bình thản. Sự lùi lại ấy đến tự nhiên, không cần gắng sức, và là một dịp tu tâm.",
+        title: "Biết dừng trước cơn cuốn",
+        body: "Tuần hoặc Triệt tại Tật Ách có thể đọc như phúc đức che chở thân tâm: khi sự việc quá rối, người này dễ tách ra khỏi cơn cuốn và giữ được lòng bình thản. Sự lùi lại ấy đến tự nhiên, không cần gắng sức, và là một dịp tu tâm.",
       },
     },
   },
@@ -220,7 +220,7 @@ const PATTERNS: Record<string, PatternBundle> = {
       },
       tamlinh: {
         title: "Điểm tập trung của giai đoạn",
-        body: "Nhiều Hóa cùng nhập một cung có thể đọc như một lời gọi chú tâm. Mỗi Hóa mang một sắc riêng: Lộc là dòng chảy, Quyền là muốn nắm, Khoa là được nhìn thấy, Kỵ là chỗ vướng. Đọc riêng từng Hóa giúp thấy đâu là cơ hội, đâu là sức ép, đâu là điều đang chờ được buông bỏ.",
+        body: "Nhiều Hóa cùng nhập một cung có thể đọc như một lời gọi chú tâm. Mỗi Hóa mang một sắc riêng: Lộc là được và cho dễ dàng, Quyền là muốn nắm, Khoa là được nhìn thấy, Kỵ là chỗ vướng. Đọc riêng từng Hóa giúp thấy đâu là cơ hội, đâu là sức ép, đâu là điều đang chờ được buông bỏ.",
       },
     },
   },

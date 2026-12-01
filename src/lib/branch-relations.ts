@@ -44,7 +44,7 @@ const BRANCH_CHARACTERS: Record<string, BranchCharacter> = {
     hourRange: "1h-3h",
     dayPhase: "đêm",
     archetype: "Thổ âm — đất ẩm cuối đông",
-    tendencies: "Cung tại Sửu thiên về bền bỉ, tích lũy và chịu khó. Nhịp phát triển chậm nhưng chắc. Thường giữ gìn và xây nền trước khi mở rộng.",
+    tendencies: "Cung tại Sửu thiên về bền bỉ, tích lũy và chịu khó. Đi chậm nhưng chắc. Thường giữ gìn và xây nền trước khi mở rộng.",
   },
   "Dần": {
     branch: "Dần",
@@ -180,7 +180,7 @@ const LUC_XUNG_PAIRS: Array<[string, string, string]> = [
 
 // 6 cặp Lục Hại (六害) — gây trở ngại tinh tế, không xung
 const LUC_HAI_PAIRS: Array<[string, string, string]> = [
-  ["Tý", "Mùi", "ngầm ngại — nước đêm gặp đất cuối hạ, dễ khó hòa nhịp"],
+  ["Tý", "Mùi", "ngầm ngại — nước đêm gặp đất cuối hạ, dễ khó hòa hợp"],
   ["Sửu", "Ngọ", "ngầm ngại — đất đêm gặp lửa đỉnh, dễ sinh căng thẳng kín"],
   ["Dần", "Tỵ", "ngầm ngại — Mộc mới gặp Hỏa kín, dễ hao lực trước khi kịp lớn"],
   ["Mão", "Thìn", "ngầm ngại — Mộc mềm gặp đất ẩm, dễ bị giữ lại hoặc chậm phát"],

@@ -129,7 +129,7 @@ export function buildPeriodBodyLink(astrolabe: Astrolabe, period: PeriodInfo): P
 
 /** 1–2 dòng cho model biết khối này nghĩa là gì. */
 export const BODY_GUIDE =
-  "Thân = nơi đời người dồn sức khi trưởng thành (thường đậm dần từ khoảng 30 tuổi), chỉ cư 6 cung: Mệnh, Phúc Đức, Quan Lộc, Thiên Di, Tài Bạch, Phu Thê. Đọc Mệnh và Thân như HAI LỚP: Mệnh là gốc khí chất bẩm sinh, Thân là nơi sức sống dồn về khi lớn lên; Thân cư Mệnh thì hai lớp đồng quy. Theo khung phản chiếu — KHÔNG phải tiên đoán, cát/hung hay tuổi thọ.";
+  "Thân = nơi đời người dồn sức khi trưởng thành (thường đậm dần từ khoảng 30 tuổi), chỉ cư 6 cung: Mệnh, Phúc Đức, Quan Lộc, Thiên Di, Tài Bạch, Phu Thê. Đọc Mệnh và Thân như HAI LỚP: Mệnh là gốc khí chất bẩm sinh, Thân là nơi sức sống dồn về khi lớn lên; Thân cư Mệnh thì Mệnh Thân đồng cung, đọc chung một gốc. Theo khung phản chiếu — KHÔNG phải tiên đoán, cát/hung hay tuổi thọ.";
 
 const starStr = (s: BodyStar) => `${s.name}${s.brightness ? `(${s.brightness})` : ""}${s.mutagen ? `[Hóa ${s.mutagen}]` : ""}`;
 const starsStr = (a: BodyStar[]) => (a.length ? a.map(starStr).join(", ") : "không có chính tinh");
@@ -144,7 +144,7 @@ function formatReading(r: ThanText): string[] {
 /** Khối đầy đủ cho bài "Cung Thân" (domain body). */
 export function formatBodyFull(b: BodyPack): string[] {
   const L: string[] = ["═══ CUNG THÂN ═══", `(${BODY_GUIDE})`];
-  L.push(b.thanCuMenh ? "Thân cư Mệnh — bản thể và hành trình đồng quy." : `Thân cư ${b.palaceName} (chi ${b.branch}) — gốc khí chất (Mệnh) và nơi dồn sức (Thân) tách thành hai vùng.`);
+  L.push(b.thanCuMenh ? "Thân cư Mệnh — Mệnh Thân đồng cung, tiền vận và hậu vận cùng một gốc." : `Thân cư ${b.palaceName} (chi ${b.branch}) — gốc khí chất (Mệnh) và nơi dồn sức (Thân) tách thành hai vùng.`);
   if (b.periodPalaceName && b.periodPalaceName !== b.palaceName) L.push(`Trong giai đoạn đang xem, cung Thân gốc mang tên ${b.periodPalaceName}.`);
   L.push(`Sao tại cung Thân: ${starsStr(b.major)}${b.minor.length ? ` · phụ tinh: ${b.minor.join(", ")}` : ""}`);
   for (const r of b.related) L.push(`Tam phương tứ chính — ${r.role} [${r.palaceName}|${r.branch}]: ${starsStr(r.major)}`);
@@ -158,7 +158,7 @@ export function formatBodyFull(b: BodyPack): string[] {
 /** Khối ngắn (4 khía cạnh cũ, khung lá số, cung có Thân). */
 export function formatBodyBrief(b: BodyPack): string[] {
   const L: string[] = ["═══ CUNG THÂN ═══", `(${BODY_GUIDE})`];
-  L.push(b.thanCuMenh ? "Thân cư Mệnh — bản thể và hành trình đồng quy." : `Thân cư ${b.palaceName} (chi ${b.branch}).`);
+  L.push(b.thanCuMenh ? "Thân cư Mệnh — Mệnh Thân đồng cung, tiền vận và hậu vận cùng một gốc." : `Thân cư ${b.palaceName} (chi ${b.branch}).`);
   L.push(`Sao tại cung Thân: ${starsStr(b.major)}`);
   if (b.reading) L.push(`Thân cư ${b.palaceName} — ${b.reading.title}: ${b.reading.essence}`, `Mô tả: ${b.reading.description}`);
   L.push("");
@@ -168,7 +168,7 @@ export function formatBodyBrief(b: BodyPack): string[] {
 /** Cung đang xem LÀ cung Thân (palace-synthesis). */
 export function formatBodyForPalace(b: BodyPack): string[] {
   const L = ["═══ CUNG NÀY CHỨA THÂN ═══", `(${BODY_GUIDE})`];
-  L.push(b.thanCuMenh ? "Thân cư Mệnh — đọc thêm lớp Thân: bản thể và hành trình đồng quy." : `Thân cư ${b.palaceName} — đọc cung này thêm một lớp: nơi đời người dồn sức khi trưởng thành, bên cạnh vai trò vốn có của cung.`);
+  L.push(b.thanCuMenh ? "Thân cư Mệnh — xét thêm phần Thân: Mệnh Thân đồng cung, tiền vận và hậu vận cùng một gốc." : `Thân cư ${b.palaceName} — đọc cung này thêm một lớp: nơi đời người dồn sức khi trưởng thành, bên cạnh vai trò vốn có của cung.`);
   if (b.reading) L.push(...formatReading(b.reading));
   L.push("");
   return L;
@@ -180,6 +180,6 @@ export function formatPeriodBody(link: PeriodBodyLink): string[] {
   L.push(`Cung Thân gốc (Thân cư ${link.natalPalaceName}, chi ${link.branch}) rơi vào cung ${link.periodPalaceName} của giai đoạn.`);
   if (link.touches.length === 0) L.push("Tứ Hóa giai đoạn không chạm cung Thân hay tam phương tứ chính của nó.");
   else for (const t of link.touches) L.push(`Hóa ${t.key} (${t.starName}) chạm ${t.where} [${t.palaceName}].`);
-  L.push("(Đọc như bối cảnh: giai đoạn này đặt ánh sáng lên vùng nào của lớp Thân — không tiên đoán.)", "");
+  L.push("(Đọc như bối cảnh: giai đoạn này chạm vào phần nào của cung Thân — không tiên đoán.)", "");
   return L;
 }

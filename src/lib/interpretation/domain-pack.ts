@@ -31,17 +31,17 @@ export const DOMAIN_DESCRIPTIONS: Record<OverviewDomain, string> = {
   spiritual:
     "Vùng nội tâm: Mệnh, Phúc Đức và Tật Ách. Cách một người tự hiểu mình, giữ sự an ổn và xử lý những áp lực khó nói bên trong.",
   social:
-    "Vùng vận hành trong cộng đồng: Mệnh, Thiên Di, Quan Lộc và Nô Bộc. Cách người ngoài đón nhận, vai trò nơi công cộng, mạng lưới hợp tác và hỗ trợ ngoài gia đình.",
+    "Con người giữa cộng đồng: Mệnh, Thiên Di, Quan Lộc và Nô Bộc. Cách người ngoài đón nhận, vai trò nơi công cộng, mạng lưới hợp tác và hỗ trợ ngoài gia đình.",
   "career-family":
     "Vùng cân bằng giữa sự nghiệp và đời sống thân mật: tam hợp Bản thể (Mệnh, Tài Bạch, Quan Lộc) cùng Phu Thê, Phụ Mẫu, Huynh Đệ, Tử Nữ và Điền Trạch.",
   legacy:
     "Vùng truyền thừa: Phụ Mẫu (nhận từ ai), Tử Nữ (truyền lại cho ai), Nô Bộc (đi cùng ai) và Điền Trạch (giữ lại những gì).",
   body:
-    "Cung chứa Thân cùng cung xung chiếu và hai cung tam hợp: nơi đời người dồn sức khi trưởng thành, đặt cạnh Mệnh là gốc khí chất bẩm sinh. Thân cư Mệnh thì bản thể và hành trình đồng quy.",
+    "Cung chứa Thân cùng cung xung chiếu và hai cung tam hợp: nơi đời người dồn sức khi trưởng thành, đặt cạnh Mệnh là gốc khí chất bẩm sinh. Thân cư Mệnh thì Mệnh Thân đồng cung, tiền vận và hậu vận cùng một gốc.",
   "menh-tai-quan":
     "Mệnh, Tài Bạch, Quan Lộc (cùng Thiên Di xung chiếu Mệnh làm bối cảnh): khí chất gốc đi vào chuyện kiếm sống, giữ của và vai trò làm việc.",
   "menh-tat-than":
-    "Mệnh, Tật Ách và cung chứa Thân (Thân cư Mệnh thì chỉ Mệnh và Tật Ách): thể chất, tinh thần và sức bền như một nhịp sống. Không chẩn đoán bệnh, không nói về tuổi thọ.",
+    "Mệnh, Tật Ách và cung chứa Thân (Thân cư Mệnh thì chỉ Mệnh và Tật Ách): thể chất, tinh thần và sức bền trong sinh hoạt thường ngày. Không chẩn đoán bệnh, không nói về tuổi thọ.",
 };
 
 export interface DomainKnowledgePack {

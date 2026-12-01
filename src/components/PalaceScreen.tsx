@@ -489,7 +489,7 @@ function SynthesisPanel({
           >
             {frame === "nature"
               ? "Luận giải cung theo bản chất sẵn có — bộ sao, môi trường phù hợp và hướng phát triển. Đây là gợi ý quan sát, không phải tiên đoán."
-              : "Luận giải cung theo khung bài học nghiệp — nhận diện bài học, nhịp lệch và hướng tự quan sát. Đây là gợi ý quan sát, không phải tiên đoán."}
+              : "Luận giải cung theo khung bài học nghiệp — nhận diện bài học, chỗ lệch và hướng tự quan sát. Đây là gợi ý quan sát, không phải tiên đoán."}
           </div>
         </>
       ) : error ? (

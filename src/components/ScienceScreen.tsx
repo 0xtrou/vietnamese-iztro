@@ -37,7 +37,7 @@ export function ScienceScreen({ onBack }: ScienceProps) {
           body="Một mô tả càng rộng càng dễ khiến ta thấy 'đúng với mình'. Khi đọc cung Mệnh, Quan Lộc hay Tài Bạch, hãy hỏi: chi tiết này có thật sự cụ thể với trải nghiệm của tôi không, hay chỉ là một câu đúng với rất nhiều người? Chỉ giữ lại phần có bằng chứng trong đời sống." />
 
         <Principle number="03" title="Đặt câu hỏi, không nhận đáp án sẵn"
-          body="Mỗi cung trong ứng dụng này đi kèm các câu hỏi quan sát thay vì lời đoán định. Lá số giúp chỉ ra vùng đời sống đáng nhìn lại — cách ra quyết định, nhịp quan hệ, thói quen dùng nguồn lực — còn câu trả lời phải đến từ kinh nghiệm thực tế của chính bạn." />
+          body="Mỗi cung trong ứng dụng này đi kèm các câu hỏi quan sát thay vì lời đoán định. Lá số giúp chỉ ra vùng đời sống đáng nhìn lại — cách ra quyết định, cách cư xử trong quan hệ, thói quen dùng tiền và sức — còn câu trả lời phải đến từ kinh nghiệm thực tế của chính bạn." />
 
         <Principle number="04" title="Tránh tự ứng nghiệm"
           body="Khi tin quá mạnh vào một lời phán, ta dễ vô thức hành động theo nó. Vì vậy, mọi diễn giải trong ứng dụng nên được đọc như biển báo để quan sát và điều chỉnh, không phải bản đồ định mệnh hay lý do để thu hẹp lựa chọn của mình." />
