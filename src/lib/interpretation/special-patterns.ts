@@ -38,15 +38,15 @@ const PATTERNS: Record<string, PatternBundle> = {
     layers: {
       truyenthong: {
         title: "Vô chính diệu, Tuần hoặc Triệt án ngữ, đủ Tam Không",
-        body: "Cung không có chính tinh, có Tuần hoặc Triệt án ngữ tại cung, và đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính. Tam Không ở đây là Tuần, Triệt, Thiên Không; Địa Không không tính. Cổ thư coi cung trống gặp thế này là cung trống được lấp bằng chính các sao Không, nên không mượn chính tinh của cung đối làm tọa thủ. Cổ thư nói cách này phát mạnh theo từng đợt rồi thu lại; người mang cách hay trải qua những khúc rẽ lớn. Hành bản mệnh Hỏa hoặc Kim được nói là hưởng mạnh hơn.",
+        body: "Cung vô chính diệu có Tuần hoặc Triệt án ngữ tại cung, hội chiếu đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính. Tam Không là Tuần, Triệt, Thiên Không; Địa Không không tính. Lệ thường của Mệnh vô chính diệu là coi chính tinh xung chiếu như chính tinh tọa thủ (Tân Biên), nhưng khi đắc Tam Không thì không mượn chính tinh xung chiếu an vào cung, đọc cung bằng chính nó. Cổ thư ghi cách này hay theo giai đoạn, phát mạnh rồi thu lại, có những khúc rẽ bất ngờ. Hành bản mệnh Hỏa hoặc Kim được nói là hưởng mạnh, Hỏa đẹp hơn Kim.",
       },
       tamly: {
-        title: "Trống mà có trục",
-        body: "Cung trống thường để môi trường tô màu lên. Khi ba sao Không cùng tụ về, lĩnh vực của cung có xu hướng đi theo nhịp riêng: lúc dồn lực mở rộng, lúc buông sạch để làm lại. Người mang cách này hay quen với việc bỏ cái đã dựng để dựng cái khác. Sức mạnh nằm ở chỗ không bám khuôn; chỗ dễ hụt là cảm giác nền chưa bao giờ đủ chắc để nghỉ.",
+        title: "Cung trống có Không thủ",
+        body: "Cung không chính tinh thường để hoàn cảnh quanh người ấy tô màu lên. Khi Tuần hoặc Triệt án ngữ và hai sao Không còn lại hội chiếu, lĩnh vực của cung có xu hướng đi theo từng đợt: có lúc dồn sức mở ra, có lúc buông sạch để làm lại. Người mang cách này quen với việc bỏ cái đã dựng để dựng cái khác. Chỗ mạnh là không bám khuôn; chỗ dễ hụt là cảm giác nền chưa bao giờ đủ chắc để nghỉ.",
       },
       tamlinh: {
-        title: "Cái trống được nhìn thấy",
-        body: "Ba sao Không có thể đọc như ba lần buông: buông lớp che, buông điều đã cắt, buông điều không còn chỗ bám. Cung trống ở đây ít bị lấp bằng vai trò có sẵn, nên có nhiều chỗ để quan sát cái muốn nắm và cái tự rơi đi. Cổ thư cũng ghi nhận có người đắc Tam Không mà đời vẫn bình thường, nên cách này là một hình dạng của cung, không phải lời hứa.",
+        title: "Ba sao Không như ba lần buông",
+        body: "Tuần, Triệt, Thiên Không có thể đọc như ba lần buông: buông cái bị che, buông cái bị cắt, buông cái vốn không có chỗ bám. Cung trống ở đây ít bị lấp bằng vai có sẵn, nên có nhiều khoảng để quan sát cái muốn nắm và cái tự rơi đi. Cụ Thiên Lương ghi nhận có Mệnh đắc Tam Không mà đời vẫn bình thường, nên đây là hình dạng của cung, không phải lời hứa.",
       },
     },
   },
@@ -57,15 +57,15 @@ const PATTERNS: Record<string, PatternBundle> = {
     layers: {
       truyenthong: {
         title: "Vô chính diệu, đủ Tam Không nhưng không án ngữ",
-        body: "Mệnh không có chính tinh, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính, nhưng Tuần và Triệt không án ngữ tại cung (thường là Thiên Không thủ, Tuần Triệt chiếu về). Theo cách tính chặt của Sơn Chu, đây là kiến Không, chưa phải đắc Tam Không. Theo cách đọc khác trên lyso.vn, một sao Không thủ và hai sao Không chiếu tam hợp lại là thế đẹp nhất. Bản luận nêu cả hai cách, không chọn một bên.",
+        body: "Mệnh vô chính diệu, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính nhưng Tuần và Triệt không án ngữ tại cung (như Thiên Không thủ, Tuần Triệt chiếu về). Theo cách tính chặt của Sơn Chu đây là kiến Không, chưa phải đắc Tam Không. Theo cách đọc khác trên lyso.vn, một sao Không thủ Mệnh và hai sao Không còn lại chiếu tam hợp là thế tốt nhất. Bản luận nêu cả hai cách. Cũng như đắc Tam Không, không mượn chính tinh xung chiếu an vào Mệnh.",
       },
       tamly: {
-        title: "Sức nén đến từ xa",
-        body: "Ba sao Không không nằm cùng chỗ nên sức nén không dồn lên cung mà chiếu từ các hướng. Người mang thế này thường thấy mình bị kéo theo những chuyển biến từ ngoài vào hơn là tự mở ra. Khi có một trục riêng, những chuyển biến ấy thành chất liệu; khi chưa có, Mệnh dễ trôi theo.",
+        title: "Sức nén chiếu từ xa",
+        body: "Ba sao Không không dồn lên một cung mà chiếu về từ nhiều hướng. Người mang thế này hay thấy mình bị kéo theo những chuyển biến từ ngoài vào hơn là tự mở ra. Khi có một trục riêng, những chuyển biến ấy thành chất liệu; khi chưa có, Mệnh dễ trôi theo hoàn cảnh.",
       },
       tamlinh: {
-        title: "Ba nguồn Không từ xa",
-        body: "Ba sao Không chiếu về từ ba hướng có thể đọc như ba lời nhắc rằng không điều gì ở đây đứng yên mãi. Cung trống không bị án ngữ nên vẫn mở: nhìn thấy cái đến và cái đi mà chưa bị chặn bởi một vai nào.",
+        title: "Ba sao Không chiếu từ ba hướng",
+        body: "Ba sao Không chiếu về từ ba hướng có thể đọc như ba lời nhắc rằng không điều gì ở đây đứng yên mãi. Mệnh không bị Tuần Triệt án ngữ nên vẫn để ngỏ: thấy được cái đến và cái đi mà chưa bị chặn bởi một vai nào.",
       },
     },
   },

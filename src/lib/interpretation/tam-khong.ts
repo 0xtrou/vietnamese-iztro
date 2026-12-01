@@ -43,13 +43,13 @@ export interface TamKhongMatch {
 
 /** Hướng dẫn đọc đi kèm — đưa nguyên văn vào payload LLM. */
 export const TAM_KHONG_READING_RULE =
-  "Cung này đã đắc Tam Không (hoặc kiến Không): KHÔNG mượn chính tinh của cung xung chiếu làm tọa thủ. Đọc cung bằng chính nó: cung trống mà có ba sao Không tụ về, sao ở cung đối chỉ là bối cảnh hội chiếu như mọi sao khác trong tam phương tứ chính.";
+  "Cung này đã đắc Tam Không (hoặc kiến Không): KHÔNG mượn chính tinh xung chiếu an vào cung làm thủ (khác lệ thường của Mệnh vô chính diệu, nơi Tân Biên coi chính tinh xung chiếu như chính tinh tọa thủ). Đọc cung bằng chính nó: các sao ở cung xung chiếu chỉ là sao hội chiếu như mọi sao khác trong tam phương tứ chính.";
 
 const BALANCE_NOTE =
-  "Lời cân bằng của cụ Thiên Lương: có người vô chính diệu không đắc Không vẫn khá, có người đắc Tam Không lại kém; cách này không phải điều kiện đủ.";
+  "Lời cân bằng của cụ Thiên Lương (cohoc.net): thực tế có Mệnh vô chính diệu không đắc Không vẫn khá, có Mệnh đắc Tam Không lại kém; đắc Tam Không không phải điều kiện đủ.";
 
 const PATTERN_NOTE =
-  "Cổ thư nói cách này phát mạnh theo từng đợt rồi thu lại, người mang cách hay trải qua những khúc rẽ lớn. Chỉ diễn đạt như một xu hướng quan sát được, không nói trước chuyện sẽ xảy ra.";
+  "Lời cổ thư về cách này: phú quý khả kỳ nhưng thường theo giai đoạn, bạo phát bạo tàn, có sự thay đổi bất ngờ (Tân Biên chép \"phú qúy khả kỳ\", và khi lại có Lộc Tồn, Hóa Lộc hội hợp thì \"hưởng giàu sang, nhưng chẳng được lâu bền\"). Chỉ dẫn như lời cổ thư và diễn đạt thành xu hướng: phát mạnh từng đợt rồi thu lại, hay trải qua những khúc rẽ lớn; không nói trước chuyện sẽ xảy ra.";
 
 function palaceOf(astrolabe: Astrolabe, branch: string) {
   return astrolabe.palaces.find((p) => p.earthlyBranch === branch);
@@ -103,10 +103,10 @@ export function tamKhongLabel(m: TamKhongMatch): string {
 function napAmNote(m: TamKhongMatch): string | null {
   if (!m.napAm || !m.napAmElement) return null;
   const base = `Hành bản mệnh (nạp âm năm sinh): ${m.napAm} (${m.napAmElement}).`;
-  if (m.napAmElement === "Hỏa") return `${base} Theo lyso.vn, mệnh Hỏa hưởng cách này mạnh nhất, đẹp hơn mệnh Kim; một số nguồn nói thêm hợp Thổ.`;
-  if (m.napAmElement === "Kim") return `${base} Theo lyso.vn, mệnh Kim hưởng mạnh, kém mệnh Hỏa một bậc.`;
-  if (m.napAmElement === "Thổ") return `${base} Một số nguồn nói cách này hợp Hỏa và Thổ; lyso.vn xếp Hỏa, Kim hưởng mạnh hơn.`;
-  return `${base} Theo lyso.vn, mệnh ngoài Hỏa và Kim không hưởng cách này mấy; chỉ ghi nhận như điều kiện phụ, không phải lý do để bỏ cách.`;
+  if (m.napAmElement === "Hỏa") return `${base} Theo lyso.vn, Mệnh Hỏa hưởng cách này mạnh nhất, đẹp hơn Mệnh Kim; một số nguồn nói thêm hợp Hỏa và Thổ.`;
+  if (m.napAmElement === "Kim") return `${base} Theo lyso.vn, Mệnh Kim hưởng mạnh, kém Mệnh Hỏa một bậc.`;
+  if (m.napAmElement === "Thổ") return `${base} Một số nguồn nói cách này hợp Hỏa và Thổ; lyso.vn xếp Mệnh Hỏa, Mệnh Kim hưởng mạnh hơn.`;
+  return `${base} Theo lyso.vn, hành bản mệnh ngoài Hỏa và Kim không hưởng cách này mấy; chỉ ghi như điều kiện phụ, không phải lý do bỏ cách.`;
 }
 
 /** Các dòng chi tiết đưa vào payload (evidence của special pattern và khối riêng trong prompt synthesis). */
@@ -119,12 +119,12 @@ export function describeTamKhong(m: TamKhongMatch): string[] {
       ? `Cung ${m.palaceName} tại ${m.branch} vô chính diệu, ${m.thu.filter((s) => s !== "Thiên Không").join(" và ")} án ngữ tại cung, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính: đắc Tam Không.`
       : `Cung Mệnh tại ${m.branch} vô chính diệu, đủ Tuần, Triệt, Thiên Không trong tam phương tứ chính nhưng Tuần và Triệt không án ngữ tại cung${m.thu.length ? ` (${m.thu.join(", ")} tọa thủ)` : ""}: kiến Không, không phải đắc Tam Không.`,
   );
-  lines.push(`Vị trí ba sao Không: ${m.placements.map(place).join("; ")}.`);
+  lines.push(`Ba sao Không đứng ở: ${m.placements.map(place).join("; ")}.`);
   lines.push("Tam Không tính Tuần, Triệt, Thiên Không; Địa Không không tính (Sơn Chu, Tử Vi Chân Truyền).");
   const nap = napAmNote(m);
   if (nap) lines.push(nap);
-  if (m.palaceName !== "Mệnh") lines.push(`Cách này vốn được viết cho cung Mệnh; các nguồn mở rộng sang Phúc Đức, Điền Trạch, Phu Thê, đọc ${m.palaceName} theo cùng tinh thần nhưng nhẹ tay hơn.`);
-  if (m.kind === "kien") lines.push("Một cách đọc khác (lyso.vn): một sao Không thủ Mệnh, hai sao Không còn lại chiếu tam hợp là thế đẹp nhất; theo cách này kiến Không vẫn có thể được coi là dạng đẹp.");
+  if (m.palaceName !== "Mệnh") lines.push(`Cách này vốn được viết cho cung Mệnh; các nguồn mở rộng sang Phúc Đức, Điền Trạch, Phu Thê, luận ${m.palaceName} theo cùng lệ nhưng nhẹ tay hơn.`);
+  if (m.kind === "kien") lines.push("Một cách đọc khác (lyso.vn): Mệnh vô chính diệu có một sao Không thủ, hai sao Không khác ở thế tam hợp chiếu là tốt nhất (không quy định sao nào thủ); theo cách này thế kiến Không vẫn được coi là dạng đẹp. Nêu cả hai cách tính.");
   lines.push(TAM_KHONG_READING_RULE);
   lines.push(PATTERN_NOTE);
   lines.push(BALANCE_NOTE);
