@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/content/build-cach-cuc-static.mjs",
+    "predev": "node scripts/content/build-cach-cuc-static.mjs && node scripts/content/build-knowledge-static.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/content/build-cach-cuc-static.mjs",
+    "prebuild": "node scripts/content/build-cach-cuc-static.mjs && node scripts/content/build-knowledge-static.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -19,7 +19,7 @@
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "db:migrate:local": "wrangler d1 migrations apply tuvi --local",
     "db:migrate:remote": "wrangler d1 migrations apply tuvi --remote",
-    "content:build": "node scripts/d1-seedgen/generate-seed.mjs && node scripts/content/build-cach-cuc-static.mjs",
+    "content:build": "node scripts/d1-seedgen/generate-seed.mjs && node scripts/content/build-cach-cuc-static.mjs && node scripts/content/build-knowledge-static.mjs",
     "content:check": "npx tsx scripts/content/cach-cuc-check.ts"
   },
   "dependencies": {
