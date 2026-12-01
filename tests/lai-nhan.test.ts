@@ -20,7 +20,10 @@ describe("Lai Nhân cung + câu ca cân xương ở ô trung tâm", () => {
     }
   });
   it("mọi số chỉ trong bảng cân xương (21–71) đều có câu ca", () => {
-    for (let c = 21; c <= 71; c++) expect(CAN_XUONG_CA[c]?.ca.length, String(c)).toBeGreaterThan(10);
+    for (let c = 21; c <= 71; c++) {
+      expect(CAN_XUONG_CA[c]?.ca.length, String(c)).toBeGreaterThan(10);
+      expect(CAN_XUONG_CA[c].ca, `${c}: lời ca phải là tiếng Việt / Hán-Việt, không chữ Hán`).not.toMatch(/[\u4e00-\u9fff]/);
+    }
     const r = calculateCanXuongFromBirthInput({ name: "x", gender: "male", calendar: "solar", date: "1996-9-21", timeIndex: 0 });
     expect(CAN_XUONG_CA[r.totalChi]).toBeTruthy();
   });
