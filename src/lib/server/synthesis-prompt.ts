@@ -35,6 +35,7 @@ import {
   formatPeriodBody,
 } from "@/lib/interpretation/than-pack";
 import type { CachCucMatch } from "./cach-cuc-matcher";
+import { buildTamKhongBlock } from "@/lib/interpretation/tam-khong";
 import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import {
   buildChartTrangSinhTriads,
@@ -336,7 +337,7 @@ const TRUYENTHONG_CLASSICAL_STYLE = [
   "",
   "5. TRIỆT/TUẦN phái Việt:",
   "   • Tuần và Triệt mỗi sao án ngữ 2 cung kề (dữ liệu ghi ở cả 2 cung).",
-  "   • Theo Tân Biên: sao sáng gặp Tuần/Triệt bị che bớt sức, sao hãm gặp Tuần/Triệt trở nên sáng hơn; Mệnh vô chính diệu rất cần Tuần, Triệt.",
+  "   • Theo Tân Biên: sao sáng gặp Tuần/Triệt bị che bớt sức, sao hãm gặp Tuần/Triệt trở nên sáng hơn; Mệnh vô chính diệu rất cần Tuần, Triệt. Cung vô chính diệu mà có khối CÁCH TAM KHÔNG trong dữ liệu (đắc Tam Không hoặc kiến Không) thì KHÔNG mượn chính tinh xung chiếu an vào cung làm thủ: đọc cung bằng chính nó, sao cung xung chiếu chỉ là hội chiếu. Tam Không = Tuần, Triệt, Thiên Không (không tính Địa Không). Nói cổ thư ghi nhận cách phát theo từng đợt, hay có khúc rẽ lớn, như xu hướng quan sát; không tiên đoán.",
   "   • Triệt mạnh từ lúc sinh đến khoảng 30 tuổi rồi kém dần; Tuần ảnh hưởng suốt đời.",
   "",
   "6. SÁCH PHÚ — KHÔNG trích câu phú nguyên văn và KHÔNG tự bịa câu phú hay tên sách:",
@@ -515,6 +516,7 @@ export function buildPalaceSynthesisUserPrompt(
   // Cách cục matched từ kho dữ liệu — chèn TRƯỚC citation rules để
   // LLM thấy sớm và refer theo tên trong luận giải.
   lines.push(buildCachCucBlock(cachCucMatches, `tại cung ${pack.palaceName}`));
+  lines.push(...buildTamKhongBlock(astrolabe, [pack.branch]));
 
   // Citation rules
   lines.push(CITATION_RULES);
@@ -868,6 +870,8 @@ export function buildOverviewSynthesisUserPrompt(
     ),
   );
 
+  lines.push(...buildTamKhongBlock(astrolabe, pack.palaces.map((p) => p.branch)));
+
   // Citation rules
   lines.push(CITATION_RULES);
   lines.push("");
@@ -977,6 +981,8 @@ export function buildChartFrameSynthesisSystemPrompt(
   return lines.join("\n");
 }
 
+const BRANCH_ORDER_ALL = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+
 export function buildChartFrameSynthesisUserPrompt(
   centerInfo: ChartCenterInfo,
   astrolabe: Astrolabe,
@@ -1018,6 +1024,8 @@ export function buildChartFrameSynthesisUserPrompt(
   // Cung Thân: vị trí + văn xuôi Thân cư (essence)
   const bodyPack = buildBodyPack(astrolabe, index, period);
   if (bodyPack) lines.push(...formatBodyBrief(bodyPack));
+
+  lines.push(...buildTamKhongBlock(astrolabe, BRANCH_ORDER_ALL));
 
   // Citation rules — chart-frame ít data hơn nhưng vẫn cần discipline
   lines.push(CITATION_RULES);
