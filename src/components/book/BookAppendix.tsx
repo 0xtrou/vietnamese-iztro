@@ -5,9 +5,10 @@
  * mỗi khối dữ kiện là một mục đánh số (I, II, III…). Mục lục phụ lục và chọn nền nằm ở sidebar.
  * Nội dung khối giữ nguyên component cũ.
  */
-import { Children, isValidElement, useEffect, useState, type ReactElement, type ReactNode } from "react";
+import { Children, isValidElement, useEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useBookPrefs } from "./useBookPrefs";
+import { useBookFullscreen } from "./useBookFullscreen";
 import { BookShell, BookTocItem, useBookSlot } from "./BookShell";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"];
@@ -43,6 +44,9 @@ export function BookAppendix(props: AppendixProps) {
 function AppendixInner({ eyebrow, title, intro, children }: AppendixProps) {
   const [prefs] = useBookPrefs();
   const slot = useBookSlot()!;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const { full, enter, exit } = useBookFullscreen(rootRef, slot.active);
   const sections = Children.toArray(children).filter(
     (c): c is SectionEl => isValidElement(c) && c.type === BookAppendixSection,
   );
@@ -65,8 +69,13 @@ function AppendixInner({ eyebrow, title, intro, children }: AppendixProps) {
       setActive(cur);
     };
     onScroll();
+    const sheet = sheetRef.current;
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    sheet?.addEventListener("scroll", onScroll, { passive: true }); // toàn màn hình: cuộn trong trang sách
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      sheet?.removeEventListener("scroll", onScroll);
+    };
   }, [ids]);
 
   const sidebar = (
@@ -94,8 +103,22 @@ function AppendixInner({ eyebrow, title, intro, children }: AppendixProps) {
   return (
     <>
       {slot.active && slot.el ? createPortal(sidebar, slot.el) : null}
-      <div className="book book-appendix" data-theme={prefs.theme}>
-        <div className="book-sheet">
+      <div
+        ref={rootRef}
+        className={full ? "book book-appendix book-full" : "book book-appendix"}
+        data-theme={prefs.theme}
+        role={full ? "dialog" : undefined}
+        aria-modal={full ? true : undefined}
+        aria-label={full ? `Đọc toàn màn hình: ${title}` : undefined}
+      >
+        <div className="book-bar">
+          <div className="book-bar-actions">
+            <button type="button" className="book-bar-btn" onClick={full ? exit : enter} aria-pressed={full}>
+              {full ? "Thoát" : "Toàn màn hình"}
+            </button>
+          </div>
+        </div>
+        <div className="book-sheet" ref={sheetRef}>
           <header className="book-chapter">
             {eyebrow ? <div className="book-eyebrow">{eyebrow}</div> : null}
             <h1 className="book-title">{title}</h1>

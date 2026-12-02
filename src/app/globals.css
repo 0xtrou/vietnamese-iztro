@@ -913,7 +913,7 @@ html, body {
 }
 
 /* Phụ lục dữ kiện dạng sách: rộng hết cột nội dung, chữ đọc như sách */
-.book-main .book-appendix .book-sheet { max-width: none; }
+.book-main .book-appendix .book-sheet, .book-main .book-appendix .book-bar { max-width: none; }
 .book-appendix-intro { font-family: var(--serif); font-size: 17px; line-height: 1.7; color: var(--ink-soft); font-style: italic; text-align: center; max-width: 720px; margin: -0.6em auto 2.2em; }
 .book-appendix-body { font-size: 15px; line-height: 1.7; color: var(--ink-soft); zoom: 1.12; }
 .book-appendix-section { scroll-margin-top: 16px; }
@@ -942,4 +942,12 @@ html, body {
 .book-full .book-viewport-paged { height: auto; flex: 1; min-height: 0; }
 .book-full .book-viewport:not(.book-viewport-paged) { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 @media (max-width: 640px) { .book-full .book-sheet { padding: 12px 18px 6px; } }
+/* Phụ lục dữ kiện toàn màn hình: cuộn trong trang sách (mục cao, không lật trang). */
+.book-full.book-appendix .book-sheet {
+  display: block; overflow-y: auto; -webkit-overflow-scrolling: touch; max-width: none;
+  /* Khung cuộn rộng hết màn hình (cuộn ở đâu cũng được), nội dung giữ khổ phụ lục 1040px (bảng, lưới dữ kiện). */
+  padding: 18px max(28px, calc((100% - 1040px) / 2)) 28px;
+}
+.book-full.book-appendix .book-bar { max-width: 1040px; }
+@media (max-width: 640px) { .book-full.book-appendix .book-sheet { padding: 12px 18px 20px; } }
 .book-full:fullscreen { padding-top: max(10px, env(safe-area-inset-top)); }

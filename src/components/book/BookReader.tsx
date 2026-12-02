@@ -13,6 +13,7 @@ import { Markdown } from "@/components/Markdown";
 import { BookShell, BookTocItem, useBookSlot } from "./BookShell";
 import { BOOK_FONT_SIZES, useBookPrefs, type BookTheme } from "./useBookPrefs";
 import { useSpeech } from "./useSpeech";
+import { useBookFullscreen } from "./useBookFullscreen";
 
 const GAP = 56;
 const SEG_SELECTOR = "h1, h2, h3, h4, p, li, blockquote";
@@ -66,47 +67,7 @@ function BookReaderInner({ eyebrow, title, text, done, actions }: BookReaderProp
   const [currentSeg, setCurrentSeg] = useState(0);
   const slot = useBookSlot()!;
   const rootRef = useRef<HTMLDivElement>(null);
-  const [full, setFull] = useState(false);
-
-  // Toàn màn hình: phủ kín màn hình bằng CSS (chạy cả iPhone, nơi Safari không cho Fullscreen API với phần tử thường),
-  // kèm Fullscreen API khi trình duyệt hỗ trợ (Android, máy tính) để ẩn cả thanh địa chỉ. Khoá cuộn trang phía sau.
-  const enterFull = () => {
-    setFull(true);
-    const el = rootRef.current as (HTMLElement & { webkitRequestFullscreen?: () => void }) | null;
-    try {
-      if (el?.requestFullscreen) void el.requestFullscreen().catch(() => {});
-      else el?.webkitRequestFullscreen?.();
-    } catch {
-      /* không hỗ trợ: giữ chế độ phủ bằng CSS */
-    }
-  };
-  const exitFull = useCallback(() => {
-    setFull(false);
-    if (typeof document !== "undefined" && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
-  }, []);
-  useEffect(() => {
-    if (!full) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") exitFull(); };
-    // Thoát Fullscreen API bằng nút back / Esc của trình duyệt → thoát luôn chế độ phủ.
-    let wasNative = !!document.fullscreenElement;
-    const onFs = () => {
-      if (document.fullscreenElement) wasNative = true;
-      else if (wasNative) setFull(false);
-    };
-    window.addEventListener("keydown", onKey);
-    document.addEventListener("fullscreenchange", onFs);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-      document.removeEventListener("fullscreenchange", onFs);
-    };
-  }, [full, exitFull]);
-  // Đổi bài / chương bị ẩn thì thoát toàn màn hình.
-  useEffect(() => {
-    if (!slot.active && full) exitFull();
-  }, [slot.active, full, exitFull]);
+  const { full, enter: enterFull, exit: exitFull } = useBookFullscreen(rootRef, slot.active);
 
   // Đo khung nhìn (bề rộng một trang).
   useLayoutEffect(() => {
