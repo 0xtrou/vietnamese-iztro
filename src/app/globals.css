@@ -925,3 +925,21 @@ html, body {
 .book-sheet, .book-sheet *:not(svg):not(code):not(pre),
 .book-toc, .book-toc *,
 .book-footer { font-family: var(--serif) !important; }
+
+/* Đọc toàn màn hình (BookReader): phủ kín màn hình, nền theo màu sách, trang sách chiếm hết chiều cao còn lại.
+ * 100dvh để không bị thanh địa chỉ trình duyệt di động che; chừa safe-area (tai thỏ, thanh home). */
+.book-full {
+  position: fixed; inset: 0; z-index: 1000; background: var(--book-bg);
+  display: flex; flex-direction: column; box-sizing: border-box; height: 100dvh;
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+.book-full .book-bar, .book-full .book-footer { max-width: 820px; width: 100%; margin-left: auto; margin-right: auto; flex-shrink: 0; }
+.book-full .book-sheet {
+  flex: 1; min-height: 0; width: 100%; max-width: 820px; margin: 0 auto; box-sizing: border-box;
+  border: none; box-shadow: none; border-radius: 0; background: transparent; padding: 18px 28px 8px;
+  display: flex; flex-direction: column;
+}
+.book-full .book-viewport-paged { height: auto; flex: 1; min-height: 0; }
+.book-full .book-viewport:not(.book-viewport-paged) { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 640px) { .book-full .book-sheet { padding: 12px 18px 6px; } }
+.book-full:fullscreen { padding-top: max(10px, env(safe-area-inset-top)); }
