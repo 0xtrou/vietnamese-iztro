@@ -145,7 +145,7 @@ export function ChartScreen({
       <main
         style={{
           margin: "0 auto", boxSizing: "border-box", maxWidth: 1200,
-          padding: `20px clamp(28px, 8vw, 48px) ${stacked ? 56 : PALACE_BAR_PX + 96}px`,
+          padding: `20px clamp(12px, calc(6vw - 12px), 48px) ${stacked ? 56 : PALACE_BAR_PX + 96}px`,
         }}
       >
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "10px 16px", marginBottom: 14 }}>
