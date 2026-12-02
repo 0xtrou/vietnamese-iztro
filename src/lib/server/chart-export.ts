@@ -191,6 +191,41 @@ function summarizeChartCach(palaces: ExportPalace[]): ChartCachSummary {
   return { totals, byPalace };
 }
 
+export interface DomainCach {
+  name: string;
+  type: string;
+  /** Các cung (trong khía cạnh) có cách này. */
+  palaces: string[];
+}
+
+const SUMMARY_ORDER: { key: keyof CachSummary; label: string }[] = [
+  { key: "dacCach", label: CACH_TYPE_LABEL.ky_cach },
+  { key: "phanViKyCach", label: CACH_TYPE_LABEL.phan_vi_ky_cach },
+  { key: "phaCach", label: CACH_TYPE_LABEL.pha_cach },
+  { key: "dacCachBiPha", label: CACH_TYPE_LABEL.dac_cach_bi_pha },
+  { key: "dacBiet", label: CACH_TYPE_LABEL.dac_biet },
+  { key: "cach", label: CACH_TYPE_LABEL.cach },
+];
+
+/** Cách cục của một khía cạnh luận giải chung: lấy từ cachSummary từng cung (đã gộp trùng, nhãn cuối), mỗi cách một dòng kèm các cung có nó. */
+function domainCach(palaceNames: string[], palaces: ExportPalace[]): DomainCach[] {
+  const out = new Map<string, DomainCach>();
+  for (const name of palaceNames) {
+    const p = palaces.find((x) => x.name === name);
+    if (!p) continue;
+    for (const { key, label } of SUMMARY_ORDER) {
+      for (const cn of p.cachSummary[key]) {
+        const k = `${label}|${cn}`;
+        const e = out.get(k) ?? { name: cn, type: label, palaces: [] };
+        if (!e.palaces.includes(name)) e.palaces.push(name);
+        out.set(k, e);
+      }
+    }
+  }
+  const rank = new Map(SUMMARY_ORDER.map((o, i) => [o.label, i]));
+  return [...out.values()].sort((a, b) => (rank.get(a.type) ?? 9) - (rank.get(b.type) ?? 9));
+}
+
 /** "[Đắc cách · kinh điển]". */
 function cachTag(type: CachTypeKey | undefined, tier: "kinh_dien" | "phu" | undefined): string {
   return `[${CACH_TYPE_LABEL[type ?? "cach"]} · ${CACH_TIER_LABEL[tier ?? "kinh_dien"]}]`;
@@ -232,7 +267,8 @@ export interface ChartExportJson {
   /** Cung Thân: Thân cư cung nào, sao tại cung, tam phương tứ chính, Tràng Sinh; reading = văn xuôi than_cu (chỉ mức full). */
   than: BodyPack | null;
   /** 7 mục luận giải chung: 4 khía cạnh + 3 bài (Cung Thân, Mệnh–Tài–Quan, Mệnh–Tật Ách–Thân). */
-  domains: { key: OverviewDomain; label: string; palaces: string[]; specialPatterns: { name: string; evidence: string }[]; phiHoaInScope: { key: string; star: string; palace: string | null }[] }[];
+  /** cachCuc: cách cục ĐÃ xử lý (gộp trùng, Tuần/Triệt, nhãn trạng thái cuối) của các cung trong khía cạnh — khớp "Danh sách theo cung". */
+  domains: { key: OverviewDomain; label: string; palaces: string[]; cachCuc: DomainCach[]; phiHoaInScope: { key: string; star: string; palace: string | null }[] }[];
   palaces: ExportPalace[];
 }
 
@@ -507,7 +543,7 @@ export function exportChart(chart: ChartRow, opts: ExportOptions): Promise<Chart
         key,
         label: DOMAIN_LABELS[key],
         palaces: ctx.palaces.map((p) => p.name),
-        specialPatterns: ctx.specialPatterns,
+        cachCuc: domainCach(ctx.palaces.map((p) => p.name), palaces),
         phiHoaInScope: ctx.phiHoaInScope.map((p) => ({ key: mutagenLabel(p.key), star: p.starName, palace: p.palaceName })),
       };
     });
@@ -649,14 +685,23 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
   }
   L.push(`- Tam phương tứ chính: ${p.tamPhuongTuChinh.map((t) => `${t.role} ${t.palace} (${t.branch})`).join("; ")}`);
   const origin = originOf(p.name);
-  if (origin) L.push(`- Nghĩa gốc: ${origin}`);
-  if (p.dimensions.length) L.push(`- Chiều đời sống (mục [cách đọc hiện đại] là phần mở rộng ngoài nghĩa gốc): ${p.dimensions.map((d) => `${d.name}${d.modern ? " [cách đọc hiện đại]" : ""}${d.note ? ` (${d.note})` : ""}`).join("; ")}`);
+  // Nghĩa gốc + chiều đời sống là kiến thức chung của cung (như nhau ở mọi lá số): chỉ in ở mức full (get_palace, llm.md).
+  if (level === "full" && origin) L.push(`- Nghĩa gốc: ${origin}`);
+  if (level === "full" && p.dimensions.length) L.push(`- Chiều đời sống (mục [cách đọc hiện đại] là phần mở rộng ngoài nghĩa gốc): ${p.dimensions.map((d) => `${d.name}${d.modern ? " [cách đọc hiện đại]" : ""}${d.note ? ` (${d.note})` : ""}`).join("; ")}`);
   if (p.clusters.length) L.push(`- Cụm sao: ${p.clusters.map((c) => `${c.name} [${c.stars.join(" + ")}]`).join("; ")}`);
   if (p.axis) L.push(`- Trục đối: ${p.axis.name} (${p.axis.selfPalace} ⇄ ${p.axis.oppositePalace})`);
   if (p.triangle) L.push(`- Vòng tam hợp: ${p.triangle.name} (${p.triangle.palaces.join(" – ")})`);
   if (p.specialPatterns.length || p.cachCuc.length) L.push(`- Tổng hợp cách cục (tóm tắt, mỗi cách một trạng thái cuối): ${summaryLine({ dacCach: p.cachSummary.dacCach.length, phanViKyCach: p.cachSummary.phanViKyCach.length, phaCach: p.cachSummary.phaCach.length, dacCachBiPha: p.cachSummary.dacCachBiPha.length, dacBiet: p.cachSummary.dacBiet.length, cach: p.cachSummary.cach.length })}`);
-  if (p.specialPatterns.length) L.push(`- Cách cục đặc biệt: ${p.specialPatterns.map((s) => `${s.name} ${cachTag(s.cachType, s.tier)}${s.merged?.length ? ` (gồm cả: ${s.merged.join("; ")})` : ""} — vì sao thành cách: ${(s.evidenceLines ?? [s.evidence]).join("; ")}${s.lyDoLoai ? `. Lý do xếp loại: ${s.lyDoLoai}` : ""}`).join(" | ")}`);
-  if (p.cachCuc.length) L.push(`- Cách cục khớp: ${p.cachCuc.map((c) => `${c.label || c.name} ${cachTag(c.cachType, c.tier)}${c.merged?.length ? ` (gồm cả: ${c.merged.join("; ")})` : ""}${c.evidence.length ? ` — vì sao thành cách: ${c.evidence.join("; ")}` : ""}${c.lyDoLoai ? `. Lý do xếp loại: ${c.lyDoLoai}` : ""}${c.outcomeSummary ? `. ${c.outcomeSummary}` : ""}`).join(" | ")}`);
+  if (level !== "full" && (p.specialPatterns.length || p.cachCuc.length)) {
+    // get_chart: chỉ tên + loại (đủ 12 cung không vượt giới hạn của agent); căn cứ "vì sao thành cách" + lý do xếp loại ở get_palace.
+    const all = [
+      ...p.specialPatterns.map((s) => `${s.name} ${cachTag(s.cachType, s.tier)}${s.merged?.length ? ` (gồm cả: ${s.merged.join("; ")})` : ""}`),
+      ...p.cachCuc.map((c) => `${c.label || c.name} ${cachTag(c.cachType, c.tier)}${c.merged?.length ? ` (gồm cả: ${c.merged.join("; ")})` : ""}`),
+    ];
+    L.push(`- Cách cục (căn cứ chi tiết: get_palace): ${all.join("; ")}`);
+  }
+  if (level === "full" && p.specialPatterns.length) L.push(`- Cách cục đặc biệt: ${p.specialPatterns.map((s) => `${s.name} ${cachTag(s.cachType, s.tier)}${s.merged?.length ? ` (gồm cả: ${s.merged.join("; ")})` : ""} — vì sao thành cách: ${(s.evidenceLines ?? [s.evidence]).join("; ")}${s.lyDoLoai ? `. Lý do xếp loại: ${s.lyDoLoai}` : ""}`).join(" | ")}`);
+  if (level === "full" && p.cachCuc.length) L.push(`- Cách cục khớp: ${p.cachCuc.map((c) => `${c.label || c.name} ${cachTag(c.cachType, c.tier)}${c.merged?.length ? ` (gồm cả: ${c.merged.join("; ")})` : ""}${c.evidence.length ? ` — vì sao thành cách: ${c.evidence.join("; ")}` : ""}${c.lyDoLoai ? `. Lý do xếp loại: ${c.lyDoLoai}` : ""}${c.outcomeSummary ? `. ${c.outcomeSummary}` : ""}`).join(" | ")}`);
   L.push("");
 
   if (level === "full") {
@@ -821,7 +866,12 @@ function renderChartMarkdown(j: ChartExportJson, level: ExportLevel): string {
 
   L.push("## Luận giải chung — 4 khía cạnh và 3 bài (Cung Thân, Mệnh – Tài – Quan, Mệnh – Tật Ách – Thân)", "");
   for (const d of j.domains) {
-    L.push(`- ${d.label}: cung ${d.palaces.join(" · ")}${d.specialPatterns.length ? ` · cách cục: ${d.specialPatterns.map((p) => p.name).join(", ")}` : ""}${d.phiHoaInScope.length ? ` · Hóa rơi vào: ${d.phiHoaInScope.map((p) => `Hóa ${p.key} ${p.star}→${p.palace ?? "?"}`).join(", ")}` : ""}`);
+    L.push(`- ${d.label}: cung ${d.palaces.join(" · ")}${d.phiHoaInScope.length ? ` · Hóa rơi vào: ${d.phiHoaInScope.map((p) => `Hóa ${p.key} ${p.star}→${p.palace ?? "?"}`).join(", ")}` : ""}`);
+    if (d.cachCuc.length) {
+      // Gọn: các loại có chiều (đắc / phản vi / phá / hạn chế / đặc biệt) ghi tên + cung; "Cách" trung tính chỉ ghi tên (cung xem Danh sách theo cung).
+      const byType = SUMMARY_ORDER.map((o) => ({ label: o.label, items: d.cachCuc.filter((c) => c.type === o.label) })).filter((g) => g.items.length);
+      L.push(`  - Cách cục: ${byType.map((g) => `${g.label}: ${g.items.map((c) => (g.label === CACH_TYPE_LABEL.cach ? c.name : `${c.name} (${c.palaces.join(", ")})`)).join("; ")}`).join(" · ")}`);
+    }
   }
   L.push("");
 
