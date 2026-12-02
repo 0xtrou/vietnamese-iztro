@@ -65,6 +65,48 @@ function BookReaderInner({ eyebrow, title, text, done, actions }: BookReaderProp
   const [toc, setToc] = useState<{ label: string; index: number }[]>([]);
   const [currentSeg, setCurrentSeg] = useState(0);
   const slot = useBookSlot()!;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [full, setFull] = useState(false);
+
+  // Toàn màn hình: phủ kín màn hình bằng CSS (chạy cả iPhone, nơi Safari không cho Fullscreen API với phần tử thường),
+  // kèm Fullscreen API khi trình duyệt hỗ trợ (Android, máy tính) để ẩn cả thanh địa chỉ. Khoá cuộn trang phía sau.
+  const enterFull = () => {
+    setFull(true);
+    const el = rootRef.current as (HTMLElement & { webkitRequestFullscreen?: () => void }) | null;
+    try {
+      if (el?.requestFullscreen) void el.requestFullscreen().catch(() => {});
+      else el?.webkitRequestFullscreen?.();
+    } catch {
+      /* không hỗ trợ: giữ chế độ phủ bằng CSS */
+    }
+  };
+  const exitFull = useCallback(() => {
+    setFull(false);
+    if (typeof document !== "undefined" && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+  }, []);
+  useEffect(() => {
+    if (!full) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") exitFull(); };
+    // Thoát Fullscreen API bằng nút back / Esc của trình duyệt → thoát luôn chế độ phủ.
+    let wasNative = !!document.fullscreenElement;
+    const onFs = () => {
+      if (document.fullscreenElement) wasNative = true;
+      else if (wasNative) setFull(false);
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("fullscreenchange", onFs);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("fullscreenchange", onFs);
+    };
+  }, [full, exitFull]);
+  // Đổi bài / chương bị ẩn thì thoát toàn màn hình.
+  useEffect(() => {
+    if (!slot.active && full) exitFull();
+  }, [slot.active, full, exitFull]);
 
   // Đo khung nhìn (bề rộng một trang).
   useLayoutEffect(() => {
@@ -118,8 +160,13 @@ function BookReaderInner({ eyebrow, title, text, done, actions }: BookReaderProp
       setScrollPct(total <= 0 ? 100 : Math.min(100, Math.max(0, Math.round((-r.top + window.innerHeight * 0.2) / total * 100))));
     };
     onScroll();
+    const vp = viewportRef.current;
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    vp?.addEventListener("scroll", onScroll, { passive: true }); // toàn màn hình: cuộn trong khung sách
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      vp?.removeEventListener("scroll", onScroll);
+    };
   }, [paged, text]);
 
   const segments = useCallback(() => Array.from(contentRef.current?.querySelectorAll(SEG_SELECTOR) ?? []), []);
@@ -273,12 +320,25 @@ function BookReaderInner({ eyebrow, title, text, done, actions }: BookReaderProp
         </BookPopover>
       </div>
 
-      {actions ? <div className="book-bar-actions">{actions}</div> : null}
+      <div className="book-bar-actions">
+        {full ? null : actions}
+        <button type="button" className="book-bar-btn" onClick={full ? exitFull : enterFull} aria-pressed={full}>
+          {full ? "Thoát" : "Toàn màn hình"}
+        </button>
+      </div>
     </div>
   );
 
   const reader = (
-    <div className="book" data-theme={prefs.theme} style={{ ["--book-size" as string]: `${fontSize}px` }}>
+    <div
+      ref={rootRef}
+      className={full ? "book book-full" : "book"}
+      data-theme={prefs.theme}
+      style={{ ["--book-size" as string]: `${fontSize}px` }}
+      role={full ? "dialog" : undefined}
+      aria-modal={full ? true : undefined}
+      aria-label={full ? `Đọc toàn màn hình: ${title ?? "bài luận"}` : undefined}
+    >
       {topbar}
       <div className="book-sheet">
         <div
