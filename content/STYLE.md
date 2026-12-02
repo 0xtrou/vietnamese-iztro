@@ -109,10 +109,44 @@ key dùng 5 cấp Miếu/Vượng/Đắc/Bình/Hãm). Kiểm tra `ngu_hanh`, `ca
   Tử Nữ = con cái, người nhỏ tuổi, sự sáng tạo, đời sống ái ân; Phu Thê = bạn đời, quan hệ gắn bó; Huynh Đệ = anh chị em, người ngang hàng thân thiết.
 - 48 dòng cùng một cung nguồn phải **khác nhau thật**: mỗi dòng nói điều riêng của cặp (nguồn, đích, Hóa), không thay tên cung vào cùng một khung.
 
-### 4.3 cach_cuc
-`vi_label` (tên tiếng Việt chuẩn của cách cục, có dấu), `description` (cách cục gồm gì, thành lập thế nào, ý nghĩa — 90–150 từ),
-`light_side`, `shadow_side` (35–70 từ), `outcome_summary` (1 câu, không dự đoán), `archetype` (cụm ngắn).
+### 4.3 cach_cuc — giọng cổ thư / Thái Thứ Lang (chốt 2026-12-02, thay tỷ lệ 30/70 ở §2 cho riêng bảng này)
+
+`vi_label` (tên tiếng Việt chuẩn của cách cục, có dấu), `description` (cách cục gồm gì, thành lập thế nào, ý nghĩa — 80–140 từ),
+`light_side`, `shadow_side` (30–60 từ), `outcome_summary` (1 câu, không dự đoán), `archetype` (cụm ngắn), `ly_do_loai` (1 câu).
 Chữ phải khớp điều kiện có cấu trúc (xem §3).
+
+Cách cục viết bằng **lời Tử Vi như Tân Biên**: được dùng thuật ngữ và lối nói cổ thư (tọa thủ, hội chiếu, giáp, đắc địa, miếu vượng,
+hãm địa, chủ về, gặp ... thì ..., cách này ..., đắc dụng, phá cách, văn tinh, quyền tinh, sát tinh, phù tinh, Lục Sát, Tứ Sát, Không Kiếp,
+công danh, quyền chức, khoa giáp, tài lộc, hiển đạt, uy nghi, bôn ba, lao tâm, gian truân, tiền trở hậu thành ...).
+Không dùng lối nói nửa hiện đại gượng gạo — đây là lỗi chính của bản cũ:
+
+| Sai (bản cũ) | Đúng |
+|---|---|
+| "việc của cung ấy có thể diện" | "sự việc thuộc cung ấy được hiển hách, có danh phận" |
+| "ở cung khác đọc cho việc của cung ấy" | "chầu cung khác thì luận theo sự việc của cung ấy" |
+| "giữ được dáng vững, ít để bệnh nạn làm mất thể diện" | bỏ, hoặc nói thẳng điều sách nói |
+| "Cách luận vẫn tùy chính tinh và sát tinh hội hợp" | "Tuy vậy, vẫn phải xét chính tinh miếu hãm và sát tinh hội hợp mới định được cách cao hay thấp." |
+| "Bạch Hổ trong bộ đôi khi làm lời nói sắc quá tay" | "Bạch Hổ gặp sát tinh thì tính cương, lời nói sắc, dễ va chạm với người trên." |
+| "khí của cách này là khí của ...", "pha vận", "vai trí", "kênh chính thức" | nói thẳng: "cách này chủ về ..." |
+
+Bố cục `description`: (1) cách gồm sao nào, đứng thế nào (tọa thủ / giáp / hội chiếu / xung chiếu, miếu hay hãm, cung nào);
+(2) cổ thư hoặc Tân Biên luận ra sao — chỉ dẫn câu phú / Tân Biên khi đã có sẵn trong dòng cũ, `citation`, `modifiers.ghi_chu`
+hoặc `ly_do_loai`, **không bịa câu phú mới**; (3) ý nghĩa từng sao trong cách góp vào; (4) cách đóng ở Mệnh, Thân thì thế nào,
+ở cung khác luận theo cung ấy (chỉ khi điều kiện cho phép mọi cung); (5) câu kết nêu điều kiện thành / phá (chính tinh, sát tinh, Tuần Triệt).
+
+`light_side` (nhãn THUẬN) mở bằng điều kiện thuận rồi hệ quả: "Gặp chính tinh miếu vượng, không bị sát tinh phá thì ...".
+`shadow_side` (nhãn NGHỊCH) mở bằng điều kiện nghịch rồi hệ quả: "Chính tinh hãm, hoặc gặp Kình Đà Không Kiếp thì ...".
+Hệ quả nói bằng tính cách, cách hành xử, đường công danh / tài lộc / gia đạo theo xu hướng ("dễ", "thường", "hay") — vẫn giữ §1:
+không "sẽ", không "chắc chắn", không "bạn", không phán sự kiện (giàu, nghèo, cưới, chết, tù), không tuổi thọ, không "phú quý / bần tiện /
+đại cát / tai họa / may mắn" (lint chặn) — thay bằng "giàu có / sung túc", "túng thiếu", "trắc trở", "tai ách" khi cần.
+
+Mẫu (Tứ Linh chầu):
+
+- description: "Tứ Linh gồm Long Trì, Phượng Các, Bạch Hổ, Hoa Cái. Bốn sao hội đủ trong tam phương tứ chính của một cung, tọa thủ, tam hợp chiếu hay xung chiếu, gọi là Tứ Linh chầu. Tân Biên luận: Hoa Cái gặp Hổ, Long, Phượng thì kết thành bộ Tứ Linh, chủ công danh, chức vị, uy quyền. Long Trì, Phượng Các là văn tinh, chủ tài hoa, thanh nhã, có tiếng; Hoa Cái chủ dáng trang trọng, bệ vệ; Bạch Hổ là uy tinh, chủ uy dũng, dám đảm đương. Tứ Linh chầu Mệnh, Thân, Quan Lộc thì đắc dụng hơn cả: người có uy nghi, dễ có danh phận, được người kính nể. Chầu cung khác thì luận theo sự việc của cung ấy, sự việc ấy dễ hiển hách, có danh. Tuy vậy, Tứ Linh là phụ tinh, phải xét chính tinh miếu hãm và sát tinh hội hợp mới định được cách cao hay thấp."
+- light_side: "Chính tinh miếu vượng, không bị sát tinh phá thì Tứ Linh đắc dụng: người có dáng uy nghi, nói năng đĩnh đạc, trên tin dưới nể, đường công danh dễ hiển đạt, sự việc của cung này có danh có phận."
+- shadow_side: "Chính tinh hãm, hoặc gặp Kình Đà Không Kiếp phá thì Tứ Linh chỉ còn cái vỏ: người trọng hình thức, sĩ diện, kén việc, ngại việc thấy là thấp; Bạch Hổ gặp sát tinh thì tính cương, lời nói sắc, dễ va chạm với người trên."
+- outcome_summary: "Long, Phượng, Hổ, Cái chầu về: chủ công danh, chức vị, uy quyền, sự việc của cung có danh có phận."
+- archetype: "Tứ Linh chầu — bộ uy nghi, công danh."
 
 ### 4.4 palaces
 `essence` (1 câu), `domain`, `psychological`, `spiritual` (mỗi trường 40–80 từ), `dimensions` (giữ cấu trúc [{name, note}]).
