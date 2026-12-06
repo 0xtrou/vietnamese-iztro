@@ -200,3 +200,14 @@ This project is indexed by GitNexus as **iztro** (3534 symbols, 5111 relationshi
 | Index, status, clean, wiki CLI commands | `.claude/skills/gitnexus/gitnexus-cli/SKILL.md` |
 
 <!-- gitnexus:end -->
+
+## Merge vào main
+
+Không push merge từ máy lên `main`. Mở pull request rồi merge qua GitHub API:
+
+```bash
+gh api repos/0xtrou/vietnamese-iztro/pulls -f base=main -f head=<branch> -f title="<tóm tắt>" -f body="..."
+gh api -X PUT repos/0xtrou/vietnamese-iztro/pulls/<number>/merge -f merge_method=merge
+```
+
+GitHub ký commit merge cho tài khoản 0xtrou, nên commit hiện Verified dưới tên chủ repo.
