@@ -23,6 +23,8 @@ export function Footer() {
       <Link href="/terms" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Điều khoản sử dụng</Link>
       <span style={{ opacity: 0.4 }}>·</span>
       <Link href="/science" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Khung luận tỉnh táo</Link>
+      <span style={{ opacity: 0.4 }}>·</span>
+      <a href="https://x.com/_solo_engineer" target="_blank" rel="noopener noreferrer" style={{ color: "var(--ink-3)", textDecoration: "none" }}>X @_solo_engineer</a>
     </footer>
   );
 }

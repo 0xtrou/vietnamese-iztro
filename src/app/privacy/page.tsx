@@ -105,7 +105,8 @@ export default function PrivacyPage() {
 
           <Section title="9. Liên hệ">
             <p>
-              Bất cứ thắc mắc về dữ liệu cá nhân: <strong>khangtran.btc@gmail.com</strong>.
+              Bất cứ thắc mắc về dữ liệu cá nhân: <strong>khangtran.btc@gmail.com</strong>, hoặc nhắn qua X{" "}
+              <a href="https://x.com/_solo_engineer" target="_blank" rel="noopener noreferrer">@_solo_engineer</a>.
             </p>
           </Section>
         </article>
