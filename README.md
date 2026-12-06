@@ -87,3 +87,7 @@ src/
 - iztro library — Trần Đoàn lineage, dependency duy nhất cho calendar math
 - Forer, B. R. (1949). "The fallacy of personal validation: A classroom demonstration of gullibility"
 - Mỗi archetype dịch sang ngôn ngữ hành vi quan sát được, không từ văn dịch lý cổ điển
+
+## Giấy phép
+
+Mã nguồn mở theo [MIT](LICENSE). Phần tính lá số dùng thư viện [iztro](https://github.com/SylarLong/iztro) (MIT).
