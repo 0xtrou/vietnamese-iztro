@@ -57,7 +57,7 @@ export default function TermsPage() {
             <ul>
               <li><strong>Lá số</strong> bạn tạo: thuộc về bạn. Có thể xoá bất cứ lúc nào.</li>
               <li><strong>Luận giải sâu</strong>: nội dung được tạo dành riêng cho bạn nhưng có thể được lưu lại để dùng lại nhanh trên nhiều thiết bị.</li>
-              <li><strong>Mã nguồn</strong>: nguồn mở tại github.com/0xtrou/iztro (giấy phép sử dụng có trong kho mã).</li>
+              <li><strong>Mã nguồn</strong>: nguồn mở tại github.com/0xtrou/vietnamese-iztro (giấy phép sử dụng có trong kho mã).</li>
               <li><strong>Biểu trưng và nhận diện thương hiệu</strong>: thuộc về tác giả — không được dùng lại cho mục đích thương mại nếu chưa được phép.</li>
             </ul>
           </Section>
@@ -116,7 +116,8 @@ export default function TermsPage() {
 
           <Section title="11. Liên hệ">
             <p>
-              Mọi câu hỏi về điều khoản: <strong>khangtran.btc@gmail.com</strong>.
+              Mọi câu hỏi về điều khoản: <strong>khangtran.btc@gmail.com</strong>, hoặc nhắn qua X{" "}
+              <a href="https://x.com/_solo_engineer" target="_blank" rel="noopener noreferrer">@_solo_engineer</a>.
             </p>
           </Section>
         </article>

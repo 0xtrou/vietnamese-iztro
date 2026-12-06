@@ -68,6 +68,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@_solo_engineer",
+    creator: "@_trou3",
     title: `${SITE_NAME} — ${TAGLINE}`,
     description: DESCRIPTION,
     images: ["/og.png"],
@@ -123,6 +125,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     inLanguage: "vi-VN",
     image: `${SITE_URL}/og.png`,
     author: { "@type": "Person", name: "0xtrou", url: "https://github.com/0xtrou" },
+    publisher: {
+      "@type": "Organization",
+      name: "solo.engineer",
+      url: "https://solo.engineer",
+      sameAs: ["https://x.com/_solo_engineer"],
+    },
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   };
 

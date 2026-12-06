@@ -7,7 +7,7 @@
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20D1-f38020?style=flat-square)](https://developers.cloudflare.com/workers/)
 [![Next.js 14](https://img.shields.io/badge/Next.js-14-000?style=flat-square)](https://nextjs.org)
 
-Dùng thử: **<https://iztro.solo.engineer>**
+Dùng thử: **<https://iztro.solo.engineer>** · X: [@_solo_engineer](https://x.com/_solo_engineer)
 
 ## Ý tưởng
 
