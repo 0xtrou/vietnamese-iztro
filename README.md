@@ -1,93 +1,127 @@
-# Tử Vi Đẩu Số · gợi ý quan sát, không phải bói
+# Vietnamese iztro · Tử Vi Đẩu Số
 
-Ứng dụng web bằng tiếng Việt để lập lá số Tử Vi Đẩu Số và đọc nó như một **hệ gợi ý quan sát**, không phải tiên đoán.
+**Lập lá số Tử Vi Đẩu Số bằng tiếng Việt, và đọc nó như một khung để tự quan sát, không phải để bói.**
 
-Triết lý: tách rigorous calendar math (do thư viện [iztro](https://github.com/SylarLong/iztro) xử lý) khỏi diễn giải hành vi (được trình bày như khung quan sát có thể kiểm chứng, kèm chú giải về hiệu ứng Barnum, tự ứng nghiệm, và ba lăng kính đọc văn hoá / tâm lý / tổ chức).
+[![Live](https://img.shields.io/badge/live-iztro.solo.engineer-3b2618?style=flat-square)](https://iztro.solo.engineer)
+[![License: MIT](https://img.shields.io/badge/license-MIT-4f7330?style=flat-square)](LICENSE)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20D1-f38020?style=flat-square)](https://developers.cloudflare.com/workers/)
+[![Next.js 14](https://img.shields.io/badge/Next.js-14-000?style=flat-square)](https://nextjs.org)
+
+Dùng thử: **<https://iztro.solo.engineer>**
+
+## Ý tưởng
+
+App tách hai việc khác nhau:
+
+1. **Phép tính lịch pháp**: an sao, cung, đại hạn, lưu niên, tứ hóa. Phần này phải chính xác.
+   - Lõi tính toán là thư viện [iztro](https://github.com/SylarLong/iztro) (MIT).
+   - Tên sao, độ sáng và Thân chủ được chuyển sang cách dùng của Tử Vi Việt Nam, theo bảng Tân Biên (`src/lib/viet-*.ts`).
+   - Lỗi khách quan của iztro được sửa riêng trong `src/lib/iztro-corrections.ts`, mỗi lỗi kèm link issue upstream.
+2. **Diễn giải**: lời đọc mô tả khuynh hướng hành vi để người đọc tự đối chiếu với đời mình.
+   - Không phán sự kiện, không nói tuổi thọ, không bán giải hạn.
+   - App nói rõ các bẫy như hiệu ứng Barnum và lời tiên tri tự ứng nghiệm.
 
 ## Tính năng
 
-**Lập lá số:**
-- Dương lịch & Âm lịch (có hỗ trợ tháng nhuận)
-- 12 giờ địa chi với khung giờ rõ ràng
-- Validation đầu vào (năm, tháng, ngày, giới tính, giờ sinh)
-- Lưu nhiều lá số trên thiết bị (localStorage), không gửi server
-- Tự khôi phục lá số đang xem khi mở lại
+**Lá số**
+- Lập lá số theo dương lịch hoặc âm lịch (có tháng nhuận), 12 giờ địa chi, kiểm tra đầu vào.
+- Lá số 12 cung kiểu cổ điển: sao chính kèm độ sáng, phụ tinh, can chi, tuổi đại hạn từng cung.
+- Tứ Hóa phi tinh theo 4 phạm vi: Bản Mệnh, Đại Hạn, Lưu Niên, Tiểu Hạn. Mỗi lần chỉ hiện một giai đoạn cho dễ học.
+- Tổng quan, vận hạn theo dòng thời gian, tam phương tứ chính, Tràng Sinh, Thân cư, cân xương.
+- Cách cục: tìm và giải thích các cách cục có trong lá số.
 
-**Lá số 12 cung:**
-- Bố cục SVG vuông kinh điển 4×4 với center 2×2 thông tin
-- Hiển thị sao chính (kèm độ sáng), phụ tinh, phụ tinh nhỏ
-- Can chi và độ tuổi đại hạn cho mỗi cung
-- Mệnh natal: viền nét đứt indigo · Mệnh giai đoạn: viền liền cam
+**Đọc lá số**
+- Kho tri thức có cấu trúc trong `content/*.jsonl` (sao, cung, độ sáng, tứ hóa, phi hóa, cách cục…), viết theo chuẩn `content/STYLE.md`.
+- Luận giải bằng LLM theo từng cung, chạy nền trong một Durable Object: tải lại trang không mất bài, không gọi LLM lần hai.
+- "Cách luận" riêng cho từng lá số: chọn khung và lăng kính đọc (truyền thống, tâm lý, tâm linh).
+- Xuất PDF và ảnh.
 
-**Tứ Hóa Phi Tinh:**
-- Hỗ trợ 4 phạm vi: Bản Mệnh / Đại Hạn / Lưu Niên / Tiểu Hạn
-- Hiển thị **chỉ giai đoạn đang xem** (không overlay) để dễ học
-- Pill màu trên cung đáp + bảng đầy đủ ở center card
-- Mỗi giai đoạn hiển thị thiên can để giải thích nguồn gốc 4 hóa
+**Tài khoản và agent**
+- Đăng nhập không mật khẩu: passkey, mã OTP qua email, hoặc Google. Mỗi email đều in mã chống lừa đảo ở đầu thư.
+- Lá số lưu trên Cloudflare D1, có lịch sử phiên bản và khôi phục được.
+- Máy chủ **MCP** ở `/mcp`, xác thực bằng OAuth 2.1, cho Claude hay agent khác đọc và sửa lá số của bạn.
+  - Quyền `charts:read` và `charts:write`. Không có quyền xoá.
+  - Bật hoặc tắt riêng từng lá số trong Tài khoản → Kết nối agent.
+- `llms.txt` và `/chart/<id>/llm.md` cho agent đọc lá số dạng văn bản.
 
-**Đại Hạn timeline:** ribbon liệt kê 12 vận mỗi 10 năm — bấm để chuyển nhanh.
+## Công nghệ
 
-**Đọc cung:**
-- 14 archetype sao chính, mỗi sao có:
-  - Equivalent hiện đại (sovereign / steward / strategist / ...)
-  - 3 khuôn mẫu hành vi quan sát được, có cả mặt sáng và mặt tối
-- 12 bộ câu hỏi quan sát riêng cho từng cung (Mệnh, Phụ Mẫu, Quan Lộc, ...)
-- Tam phương tứ chính: cung đối + 2 cung tam hợp
-- **Nhật ký quan sát** với tự lưu sau 1 giây gõ phím (debounced)
-- Lịch sử ghi chú đầy đủ theo cung × lá số
-
-**Khung khoa học:**
-- 4 nguyên tắc đọc (tách phép tính/diễn giải, hiệu ứng Barnum-Forer 1949, đặt câu hỏi, tránh tự ứng nghiệm)
-- 3 lăng kính (văn hoá / tâm lý / tổ chức)
-- Cam kết không bán may rủi, không giải hạn
-
-**UI:**
-- Thẩm mỹ "paper-and-ink" với phông serif
-- Light / Dark / Auto theme, lưu preference
-- Hoàn toàn responsive
+- Next.js 14 (App Router), TypeScript, React 18
+- [iztro](https://github.com/SylarLong/iztro) 2.5 với locale `vi-VN`
+- Cloudflare Workers qua [`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare), D1 (binding `DB`), Durable Object `LlmJob`
+- Better Auth (passkey, OTP email qua Resend, Google)
+- Vitest
 
 ## Chạy local
 
+Cần Node 20 trở lên.
+
 ```bash
 npm install
-npm run dev   # http://localhost:3000
-npm run build # production build
+cp .env.example .dev.vars        # điền LLM_API_KEY, BETTER_AUTH_SECRET…
+npm run db:migrate:local         # tạo schema D1 local + nạp kho tri thức
+npm run dev                      # http://localhost:3000
 ```
+
+- Thiếu `RESEND_API_KEY` thì link đăng nhập được in ra console.
+- Thiếu `GOOGLE_CLIENT_ID` thì nút Google bị ẩn.
+- Khi chạy `next dev` không có binding `LLM_JOB`, nên luận giải gọi LLM trực tiếp.
+
+```bash
+npm test                         # unit test
+npm run build                    # build production
+npm run preview                  # chạy thử trên runtime Workers
+```
+
+## Deploy lên Cloudflare
+
+Trước khi deploy, sửa `wrangler.jsonc` cho đúng tài khoản của bạn: `database_id` của D1, `LLM_BASE_URL` và `LLM_MODEL`.
+
+```bash
+npm run db:migrate:remote
+npx wrangler secret put LLM_API_KEY
+npx wrangler secret put BETTER_AUTH_SECRET    # openssl rand -base64 32
+npx wrangler secret put BETTER_AUTH_URL       # https://<domain của bạn>
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put EMAIL_FROM
+npm run deploy
+```
+
+Chi tiết ở [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Cấu trúc
 
 ```
 src/
-  app/
-    layout.tsx          # Root layout với theme-auto class
-    page.tsx            # State machine 4 màn hình
-    globals.css         # Design tokens (light + dark)
-  components/
-    AppHeader.tsx       # Header + theme cycle button
-    OnboardScreen.tsx   # Form lập lá số + saved charts picker
-    ChartScreen.tsx     # 12-palace grid + period selector + phi hóa
-    PalaceScreen.tsx    # Archetype + tam phương tứ chính + journal
-    ScienceScreen.tsx   # Khung khoa học + 3 lăng kính
+  app/            trang và route: /chart/[id]/…, /tai-khoan/…, /api/…, /mcp, /oauth/…
+  components/     màn hình lá số, cung, vận hạn, cách cục, sách, PDF, tài khoản
   lib/
-    iztro-service.ts    # Façade: validate, compute, periods, phi hóa, persistence
-    archetypes.ts       # 14 sao chính với 3 khuôn mẫu/sao
-    palace-questions.ts # 12 cung × 3 câu hỏi quan sát
+    iztro-service.ts      façade: kiểm tra đầu vào, tính lá số, giai đoạn, phi hóa
+    viet-*.ts             tên sao, độ sáng, Thân chủ theo Tử Vi Việt Nam
+    iztro-corrections.ts  sửa lỗi khách quan của iztro
+    cach-cuc-*.ts         tìm cách cục
+    interpretation/       dựng ngữ cảnh và prompt luận giải
+    server/               chart-store, MCP, OAuth, LLM job
+    auth/                 Better Auth, email, guard
+content/          kho tri thức (.jsonl) và chuẩn viết STYLE.md
+migrations/       schema D1; 0002_knowledge.sql được sinh từ kho tri thức
+tests/            Vitest
+worker.ts         entry của Worker (bọc OpenNext, export LlmJob)
 ```
 
-## Các quyết định thiết kế
+## Đóng góp
 
-**Tại sao Tứ Hóa chỉ hiện giai đoạn đang xem (không overlay)?** Khi học, dễ nhầm hóa natal với hóa phi tinh. Hiển thị riêng từng giai đoạn buộc người đọc nhận biết "hiện tôi đang xem hóa của thiên can nào".
-
-**Tại sao có 12 bộ câu hỏi riêng cho từng cung?** Cung Tài Bạch và Cung Phu Thê có nội dung quan sát khác hẳn. Câu hỏi chung chung dễ rơi vào hiệu ứng Barnum.
-
-**Tại sao không có "tự hóa" và đọc tương tác giữa các cung?** Đó là phạm vi giai đoạn 2. v1 ưu tiên: rigorous calculation, archetype rõ ràng, journal hoạt động được, framing trung thực.
-
-## Nguồn
-
-- iztro library — Trần Đoàn lineage, dependency duy nhất cho calendar math
-- Forer, B. R. (1949). "The fallacy of personal validation: A classroom demonstration of gullibility"
-- Mỗi archetype dịch sang ngôn ngữ hành vi quan sát được, không từ văn dịch lý cổ điển
+Issue và pull request đều được chào đón.
+- **Sửa nội dung luận giải:** đọc `content/STYLE.md` trước, rồi chạy `npm run content:check`.
+- **Sửa logic:** thêm test trong `tests/` và chạy `npm test` trước khi gửi.
 
 ## Giấy phép
 
-Mã nguồn mở theo [MIT](LICENSE). Phần tính lá số dùng thư viện [iztro](https://github.com/SylarLong/iztro) (MIT).
+[MIT](LICENSE) © 2026 0xtrou and iztro contributors.
+
+Phép tính lá số dùng thư viện [iztro](https://github.com/SylarLong/iztro) của SylarLong, cũng theo giấy phép MIT.
+
+## Tham khảo
+
+- [iztro](https://github.com/SylarLong/iztro): thư viện an sao Tử Vi Đẩu Số
+- Forer, B. R. (1949). *The fallacy of personal validation: A classroom demonstration of gullibility*
