@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import type { ChartRow } from "@/lib/actions/chart";
 import type { PeriodKind } from "@/lib/iztro-service";
+import { SITE_URL } from "@/lib/base-path";
 
 /**
  * GEO cho trang lá số PUBLIC: link rel=alternate markdown, JSON-LD và bản văn bản render server
  * (các Shell render phía client nên crawler không thấy dữ liệu). Lá số riêng tư: không thêm gì.
  */
-
-const SITE_URL = "https://iztro.solo.engineer";
 
 export function chartLlmPath(id: string): string {
   return `/chart/${id}/llm.md`;

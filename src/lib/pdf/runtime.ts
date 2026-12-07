@@ -24,6 +24,7 @@ import type {
 } from "pdfmake/interfaces";
 
 import STYLES_DICT from "./styles";
+import { withBase } from "@/lib/base-path";
 export { default as STYLES } from "./styles";
 export { PALETTE } from "./styles";
 
@@ -78,7 +79,7 @@ async function loadFontVFS(pdfMake: PdfMakeModule): Promise<void> {
   await Promise.all(
     FONT_VARIANTS.map(async (variant) => {
       const fileName = `BeVietnamPro-${variant}.ttf`;
-      const res = await fetch(`/fonts/${fileName}`);
+      const res = await fetch(withBase(`/fonts/${fileName}`));
       if (!res.ok) {
         throw new Error(
           `[pdf/runtime] Failed to load font ${fileName} (HTTP ${res.status})`,

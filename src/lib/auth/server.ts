@@ -6,6 +6,7 @@ import { nextCookies } from "better-auth/next-js";
 import { getDB } from "@/lib/db/d1";
 import { sendOtpEmail } from "./email";
 import { isAllowedAvatarUrl } from "./avatar-url";
+import { BASE_PATH } from "@/lib/base-path";
 
 /**
  * Better Auth trên D1. SERVER ONLY.
@@ -15,7 +16,7 @@ import { isAllowedAvatarUrl } from "./avatar-url";
  *
  * Env (wrangler secrets / .dev.vars):
  *   BETTER_AUTH_SECRET    — bắt buộc
- *   BETTER_AUTH_URL       — origin public, vd https://tuvi.<subdomain>.workers.dev
+ *   BETTER_AUTH_URL       — URL public của app (gồm basePath), vd https://opensource.solo.engineer/iztro
  *   GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET — tuỳ chọn; thiếu thì ẩn nút Google
  *   RESEND_API_KEY / EMAIL_FROM — gửi mã OTP đăng nhập (thiếu ở dev → in ra console)
  *   BETTER_AUTH_API_KEY  — Better Auth Dash (xác minh ownership + analytics)
@@ -23,16 +24,23 @@ import { isAllowedAvatarUrl } from "./avatar-url";
 /** Đăng nhập không mật khẩu: passkey, mã OTP qua email, Google (tuỳ chọn). */
 function createAuth(db: D1Database) {
   const google = googleConfig();
-  const baseURL = process.env.BETTER_AUTH_URL;
+  // BETTER_AUTH_URL có thể mang path (app ở /iztro): Better Auth nhận origin trần + basePath riêng
+  // (/iztro/api/auth); passkey rpID = hostname, origin = origin trần.
+  let origin: string | undefined;
   let rpID = "localhost";
   try {
-    if (baseURL) rpID = new URL(baseURL).hostname;
+    if (process.env.BETTER_AUTH_URL) {
+      const u = new URL(process.env.BETTER_AUTH_URL);
+      origin = u.origin;
+      rpID = u.hostname;
+    }
   } catch { /* giữ localhost */ }
   return betterAuth({
     database: db,
     secret: process.env.BETTER_AUTH_SECRET,
-    baseURL,
-    trustedOrigins: baseURL ? [baseURL] : undefined,
+    baseURL: origin,
+    basePath: `${BASE_PATH}/api/auth`,
+    trustedOrigins: origin ? [origin] : undefined,
     socialProviders: google ? { google } : undefined,
     session: {
       expiresIn: 60 * 60 * 24 * 30, // 30 ngày
@@ -42,6 +50,8 @@ function createAuth(db: D1Database) {
     advanced: {
       // Sau Cloudflare: IP thật nằm ở cf-connecting-ip (rate limit theo IP).
       ipAddress: { ipAddressHeaders: ["cf-connecting-ip", "x-forwarded-for"] },
+      // Host opensource.solo.engineer dùng chung cho nhiều app → cookie chỉ gửi cho /iztro.
+      defaultCookieAttributes: { path: BASE_PATH || "/" },
     },
     // Lưu D1: bộ nhớ isolate của Worker không dùng chung giữa các instance.
     rateLimit: {
@@ -86,7 +96,7 @@ function createAuth(db: D1Database) {
       passkey({
         rpID,
         rpName: "Tử Vi Đẩu Số",
-        origin: baseURL ? new URL(baseURL).origin : undefined,
+        origin,
         authenticatorSelection: { residentKey: "preferred", userVerification: "preferred" },
       }),
       nextCookies(), // phải đứng cuối — cho phép server actions set cookie

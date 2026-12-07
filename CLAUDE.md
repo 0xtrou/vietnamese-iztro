@@ -14,6 +14,7 @@ Triết lý cốt lõi: tách rigorous calendar math (iztro library) khỏi di�
 - iztro 2.5.4 với locale `vi-VN`
 - Tailwind CSS (config có nhưng dùng inline styles + CSS vars chính)
 - localStorage persistence cho journal + prefs (charts của user đăng nhập lưu D1)
+- **Base path**: app ở https://opensource.solo.engineer/iztro — `basePath: "/iztro"` trong `next.config.js`. `<Link>` / `router.push` / `redirect()` tự thêm; còn `fetch("/api/…")`, `<a>`/`<img>`/`<form action>` thô, callbackURL của Better Auth, icon/manifest metadata thì bọc `withBase()` (`src/lib/base-path.ts`). URL tuyệt đối (canonical, JSON-LD, sitemap) dùng `SITE_URL` ở đó.
 - **Hosting**: Cloudflare Workers qua `@opennextjs/cloudflare` (1.15.x — bản cuối hỗ trợ Next 14). Config: `wrangler.jsonc`, `open-next.config.ts`.
 - **DB**: Cloudflare D1 (binding `DB`, truy cập qua `getDB()` ở `src/lib/db/d1.ts`). Schema `migrations/0001_init.sql`; knowledge seed `migrations/0002_knowledge.sql` là GENERATED (`npm run db:seedgen`, xem `scripts/d1-seedgen/`). Không còn Supabase runtime.
 - **Auth**: Better Auth (`src/lib/auth/`) — passkey + OTP email (Resend) + Google (tuỳ chọn), rate limit lưu D1.
@@ -129,7 +130,7 @@ Phi hóa colors: Lộc xanh lá (`#3B6D11`), Quyền xanh dương (`#185FA5`), K
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # http://localhost:3000/iztro (basePath /iztro — xem DEPLOYMENT.md)
 npm run build    # production build
 npx tsc --noEmit # type check
 npm run db:migrate:local   # apply D1 migrations local (trước npm run dev)

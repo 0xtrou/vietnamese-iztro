@@ -7,21 +7,25 @@
  * SSE streams, or PDF/report outputs.
  */
 
-const CACHE_NAME = "tvai-shell-v1";
+const CACHE_NAME = "tvai-shell-v2";
+
+/** App sống dưới https://opensource.solo.engineer/iztro (scope của SW là /iztro/). */
+const BASE = "/iztro";
 
 /** Static assets safe to pre-cache (offline shell + harmless icons). */
 const SHELL_ASSETS = [
-  "/offline.html",
-  "/favicon.ico",
-  "/favicon-32.png",
-  "/logo.svg",
+  `${BASE}/offline.html`,
+  `${BASE}/favicon.ico`,
+  `${BASE}/favicon-32.png`,
+  `${BASE}/logo.svg`,
 ];
 
 /** Routes that must ALWAYS bypass the cache (network-only). */
 const NETWORK_ONLY_PATTERNS = [
-  /^\/api\//,           // LLM, knowledge, interpret endpoints
-  /^\/auth\//,          // Supabase auth callback
-  /^\/chart\//,         // Private chart pages (contain birth data)
+  /^\/iztro\/api\//,     // LLM, knowledge, interpret endpoints
+  /^\/iztro\/auth\//,    // auth routes
+  /^\/iztro\/chart\//,   // Private chart pages (contain birth data)
+  /^\/iztro\/(mcp|oauth)(\/|$)/, // MCP + OAuth
 ];
 
 /** File extensions / paths that are private outputs — never cache. */
@@ -81,7 +85,7 @@ self.addEventListener("fetch", (event) => {
   // --- Navigation requests: network-first, fall back to offline.html ---
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request).catch(() => caches.match("/offline.html"))
+      fetch(request).catch(() => caches.match(`${BASE}/offline.html`))
     );
     return;
   }

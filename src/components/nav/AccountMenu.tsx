@@ -6,6 +6,7 @@ import { authClient } from "@/lib/auth/client";
 import { useSignOut } from "@/lib/auth/use-sign-out";
 import { MenuDivider, MenuPanel, menuItemStyle, useDismiss } from "./popover";
 import { ThemeIcon, themeLabel, useTheme } from "./ThemeButton";
+import { withBase } from "@/lib/base-path";
 
 /** infoHref: có khi đang ở lá số của chính mình (lối tắt tới Thông tin lá số). Kết nối agent luôn trỏ về tab tài khoản. */
 export function AccountMenu({ infoHref, compact }: { infoHref?: string; compact?: boolean }) {
@@ -74,7 +75,7 @@ export function AccountMenu({ infoHref, compact }: { infoHref?: string; compact?
       >
         {user.image && !imgFailed ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={user.image} alt="" width={size} height={size} referrerPolicy="no-referrer" onError={() => setImgFailed(true)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+          <img src={withBase(user.image)} alt="" width={size} height={size} referrerPolicy="no-referrer" onError={() => setImgFailed(true)} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
         ) : (
           initial
         )}

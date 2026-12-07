@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
 import { AppNav } from "@/components/nav/AppNav";
+import { withBase } from "@/lib/base-path";
 
 type Step = "start" | "code";
 
@@ -76,8 +77,9 @@ export function SignInForm({ googleEnabled, next = "/", notice }: { googleEnable
     setError(null);
     const { error: e } = await authClient.signIn.social({
       provider: "google",
-      callbackURL: next,
-      errorCallbackURL: `/auth/signin?error=callback&next=${encodeURIComponent(next)}`,
+      // Better Auth chuyển hướng thẳng tới URL này (không qua router của Next) → cần basePath.
+      callbackURL: withBase(next),
+      errorCallbackURL: withBase(`/auth/signin?error=callback&next=${encodeURIComponent(next)}`),
     });
     if (e) {
       setError(messageOf(e, "Không đăng nhập được bằng Google."));

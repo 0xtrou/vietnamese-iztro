@@ -29,6 +29,7 @@ import { CachCucBlock } from "./cach-cuc";
 import { ThanCuBlock, thanCuLabel } from "./than";
 import { bodyPalaceOf } from "@/lib/than-cung";
 import { BookAppendix, BookAppendixSection, BookReader, BookShell, useReadingTab } from "./book";
+import { withBase } from "@/lib/base-path";
 
 interface PalaceProps {
   astrolabe: Astrolabe;
@@ -289,7 +290,7 @@ function SynthesisPanel({
       let acc = "";
       let firstDelta = true;
       try {
-        const res = await fetch("/api/interpret", {
+        const res = await fetch(withBase("/api/interpret"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

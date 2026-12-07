@@ -12,23 +12,23 @@ const BODY = `# Tử Vi Đẩu Số Việt
 
 ## Lấy dữ liệu lá số công khai
 
-- Bản markdown đầy đủ của lá số công khai: \`https://iztro.solo.engineer/chart/<id>/llm.md\`
+- Bản markdown đầy đủ của lá số công khai: \`https://opensource.solo.engineer/iztro/chart/<id>/llm.md\`
   - Tuỳ chọn vận hạn: \`?periodKind=natal|decadal|yearly|ageYearly&refYear=2026\`
   - Gồm: thông tin sinh, khung lá số, 12 cung (mọi sao, độ sáng, ngũ hành, Hóa natal, tự hóa, bốn vòng, Tuần/Triệt, tuổi Đại hạn), cụm sao, trục đối, tam hợp, cách cục, phi hóa giai đoạn. Không kèm luận giải AI đã lưu.
   - Lá số riêng tư trả 404.
-- Trang lá số công khai: \`https://iztro.solo.engineer/chart/<id>\` (có thẻ link rel=alternate type=text/markdown trỏ tới bản trên).
+- Trang lá số công khai: \`https://opensource.solo.engineer/iztro/chart/<id>\` (có thẻ link rel=alternate type=text/markdown trỏ tới bản trên).
 
 ## Kết nối MCP
 
-- Một endpoint cho cả tài khoản: \`https://iztro.solo.engineer/mcp\` (Streamable HTTP, JSON-RPC 2.0, giao thức 2025-11-25 / 2025-06-18).
-- Luôn cần Bearer token: OAuth 2.1 (đăng ký client động hoặc Client ID Metadata Document, PKCE S256; metadata ở \`/.well-known/oauth-protected-resource/mcp\`) hoặc token thủ công chủ tài khoản tạo ở Tài khoản → Kết nối agent (\`/tai-khoan/ket-noi\`).
+- Một endpoint cho cả tài khoản: \`https://opensource.solo.engineer/iztro/mcp\` (Streamable HTTP, JSON-RPC 2.0, giao thức 2025-11-25 / 2025-06-18).
+- Luôn cần Bearer token: OAuth 2.1 (đăng ký client động hoặc Client ID Metadata Document, PKCE S256; metadata ở \`/iztro/.well-known/oauth-protected-resource/mcp\`) hoặc token thủ công chủ tài khoản tạo ở Tài khoản → Kết nối agent (\`/iztro/tai-khoan/ket-noi\`).
 - Scope: \`charts:read\` (list_charts, get_chart, get_palace, get_period, list_chart_history, list_saved_readings, get_saved_reading, lookup_knowledge) và \`charts:write\` (create_chart, update_chart). Không có thao tác xoá.
 - Mỗi lần sửa tạo một phiên bản lá số; chủ khôi phục được. Chủ có thể ẩn từng lá số khỏi agent.
 
 ## Khác
 
-- Cách tính và nguyên tắc: https://iztro.solo.engineer/science
-- Quyền riêng tư: https://iztro.solo.engineer/privacy
+- Cách tính và nguyên tắc: https://opensource.solo.engineer/iztro/science
+- Quyền riêng tư: https://opensource.solo.engineer/iztro/privacy
 `;
 
 export function GET() {

@@ -59,15 +59,15 @@ Plus RLS policies + trigger touch updated_at.
 
 **Dashboard → Authentication → URL Configuration**:
 
-- **Site URL**: `https://iztro.solo.engineer`
+- **Site URL**: `https://opensource.solo.engineer/iztro`
   (KHÔNG để `localhost` — đây là fallback redirect khi `redirect_to` bị reject)
 - **Redirect URLs** (allow list):
-  - `https://iztro.solo.engineer/auth/callback`
-  - `https://iztro.solo.engineer/**` (wildcard cho mọi subpath nếu muốn)
+  - `https://opensource.solo.engineer/iztro/auth/callback`
+  - `https://opensource.solo.engineer/iztro/**` (wildcard cho mọi subpath nếu muốn)
   - `http://localhost:3000/auth/callback` (dev)
 
 **Symptom của misconfig**: sau khi click Google → redirect về `localhost:3000/?code=...`
-thay vì `iztro.solo.engineer/auth/callback?code=...`. Code exchange fail, user không signin được.
+thay vì `opensource.solo.engineer/iztro/auth/callback?code=...`. Code exchange fail, user không signin được.
 
 **Fix tạm thời (đã có trong code)**: home page (`app/page.tsx`) auto-forward stray
 `?code=` xuống `/auth/callback` để session vẫn set được. Nhưng vẫn nên fix Site URL

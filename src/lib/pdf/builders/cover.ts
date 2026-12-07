@@ -84,7 +84,7 @@ export function buildCoverPage(
       margin: [0, 0, 0, 0],
     },
     {
-      text: "iztro.solo.engineer",
+      text: "opensource.solo.engineer/iztro",
       alignment: "center",
       style: "footer",
       margin: [0, 80, 0, 0],

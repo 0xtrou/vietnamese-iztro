@@ -12,6 +12,7 @@ import { BookReader } from "@/components/book";
 import { useSettings } from "@/lib/settings-context";
 import { Skel } from "@/components/skeleton/Skel";
 import { LlmBlockSkeleton } from "@/components/skeleton/LlmBlockSkeleton";
+import { withBase } from "@/lib/base-path";
 
 // ---------------------------------------------------------------------------
 // Overview link card — navigate sang /chart/[id]/overview
@@ -176,7 +177,7 @@ export function PeriodSynthesisCard({
       let acc = "";
       let firstDelta = true;
       try {
-        const res = await fetch("/api/interpret", {
+        const res = await fetch(withBase("/api/interpret"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

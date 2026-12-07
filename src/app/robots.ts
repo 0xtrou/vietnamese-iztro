@@ -1,21 +1,24 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = "https://iztro.solo.engineer";
+import { SITE_URL } from "@/lib/base-path";
+
+// Phục vụ ở /iztro/robots.txt (robots.txt gốc của host do worker index quản lý) — đường dẫn đều có tiền tố /iztro.
+const P = "/iztro";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/llms.txt", "/chart/*/llm.md"],
+        allow: [`${P}/`, `${P}/llms.txt`, `${P}/chart/*/llm.md`],
         // MCP + OAuth là giao thức máy; /api là endpoint nội bộ; còn lại là trang cần đăng nhập / cá nhân.
         disallow: [
-          "/api/", "/mcp", "/oauth/", "/auth/", "/tai-khoan",
-          "/chart/*/thong-tin", "/chart/*/ket-noi", "/chart/*/cach-luan",
+          `${P}/api/`, `${P}/mcp`, `${P}/oauth/`, `${P}/auth/`, `${P}/tai-khoan`,
+          `${P}/chart/*/thong-tin`, `${P}/chart/*/ket-noi`, `${P}/chart/*/cach-luan`,
         ],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
+    host: new URL(SITE_URL).origin,
   };
 }

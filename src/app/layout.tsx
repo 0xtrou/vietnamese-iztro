@@ -11,14 +11,16 @@ import { SettingsProvider } from "@/lib/settings-context";
 import { AppSplashScreen } from "@/components/AppSplashScreen";
 import { NavPending } from "@/components/nav/NavPending";
 import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
+import { Analytics } from "@/components/Analytics";
+import { SITE_URL, withBase } from "@/lib/base-path";
 
-const SITE_URL = "https://iztro.solo.engineer";
 const SITE_NAME = "Tử Vi Đẩu Số Việt";
 const TAGLINE = "Dùng Tử Vi để hiểu vạn vật";
 const DESCRIPTION =
   "Ứng dụng tra cứu lá số Tử Vi Đẩu Số tiếng Việt — khung Bản chất × Bài học × ba tầng đọc (truyền thống / tâm lý / tâm linh). Dùng Tử Vi để hiểu vạn vật.";
 
 export const metadata: Metadata = {
+  // metadataBase có path /iztro: Next nối path này vào canonical / OG / twitter image tương đối.
   metadataBase: new URL(SITE_URL),
   title: {
     default: `${SITE_NAME} — ${TAGLINE}`,
@@ -76,20 +78,21 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/logo.svg", type: "image/svg+xml" },
+      // icon / manifest KHÔNG đi qua metadataBase → tự thêm basePath.
+      { url: withBase("/favicon.ico"), sizes: "any" },
+      { url: withBase("/favicon-16.png"), sizes: "16x16", type: "image/png" },
+      { url: withBase("/favicon-32.png"), sizes: "32x32", type: "image/png" },
+      { url: withBase("/logo.svg"), type: "image/svg+xml" },
     ],
-    shortcut: "/favicon.ico",
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: withBase("/favicon.ico"),
+    apple: [{ url: withBase("/apple-touch-icon.png"), sizes: "180x180", type: "image/png" }],
   },
-  manifest: "/manifest.webmanifest",
+  manifest: withBase("/manifest.webmanifest"),
   appleWebApp: {
     capable: true,
     title: SITE_NAME,
     statusBarStyle: "default",
-    startupImage: ["/apple-touch-icon.png"],
+    startupImage: [withBase("/apple-touch-icon.png")],
   },
   category: "lifestyle",
   formatDetection: {
@@ -145,6 +148,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <AppSplashScreen />
         <ServiceWorkerRegistrar />
+        <Analytics />
         <NavPending />
         <KnowledgeProvider>
           <SettingsProvider>

@@ -1,5 +1,6 @@
 "use server";
 
+import { BASE_PATH, SITE_URL } from "@/lib/base-path";
 import { headers } from "next/headers";
 import { getDB, nowIso } from "@/lib/db/d1";
 import { getSessionUser } from "@/lib/auth/session";
@@ -30,7 +31,7 @@ export interface AgentChartInfo {
 
 /** Kết nối agent cấp TÀI KHOẢN (tab Tài khoản → Kết nối agent). */
 export interface AccountMcp {
-  /** URL đầy đủ, vd https://iztro.solo.engineer/mcp — chung cho cả tài khoản. */
+  /** URL đầy đủ, vd https://opensource.solo.engineer/iztro/mcp — chung cho cả tài khoản. */
   endpoint: string;
   tokens: McpGrantInfo[];
   clients: McpGrantInfo[];
@@ -58,10 +59,10 @@ function siteOrigin(): string {
     const host = h.get("x-forwarded-host") ?? h.get("host");
     if (host) {
       const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") || host.startsWith("127.") ? "http" : "https");
-      return `${proto}://${host}`;
+      return `${proto}://${host}${BASE_PATH}`;
     }
   } catch { /* ngoài request */ }
-  return process.env.BETTER_AUTH_URL ?? "https://iztro.solo.engineer";
+  return process.env.BETTER_AUTH_URL ?? SITE_URL;
 }
 
 const canWrite = (scope: unknown) => String(scope ?? "").split(" ").includes(SCOPE_WRITE);

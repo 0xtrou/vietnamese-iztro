@@ -408,7 +408,7 @@ Production is deployed from this desktop to server alias `omniroute`.
 
 Current production facts, verified 2026-05-07:
 
-- Public URL: `https://iztro.solo.engineer`
+- Public URL: `https://opensource.solo.engineer/iztro`
 - PM2 process: `tuvi-app`
 - PM2 deploy config: `ecosystem.config.js`
 - PM2 deploy environment: `production`
@@ -466,9 +466,9 @@ curl -s -o /dev/null -w "manifest HTTP %{http_code}\n" http://127.0.0.1:3000/man
 curl -s -o /dev/null -w "sw HTTP %{http_code}\n" http://127.0.0.1:3000/sw.js
 '
 
-curl -s -o /dev/null -w "public HTTP %{http_code}\n" https://iztro.solo.engineer/
-curl -s -o /dev/null -w "public manifest HTTP %{http_code}\n" https://iztro.solo.engineer/manifest.webmanifest
-curl -s -o /dev/null -w "public sw HTTP %{http_code}\n" https://iztro.solo.engineer/sw.js
+curl -s -o /dev/null -w "public HTTP %{http_code}\n" https://opensource.solo.engineer/iztro/
+curl -s -o /dev/null -w "public manifest HTTP %{http_code}\n" https://opensource.solo.engineer/iztro/manifest.webmanifest
+curl -s -o /dev/null -w "public sw HTTP %{http_code}\n" https://opensource.solo.engineer/iztro/sw.js
 ```
 
 Staging deploy was tested with:

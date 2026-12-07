@@ -4,6 +4,17 @@
   "main": "worker.ts",
   "compatibility_date": "2025-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "keep_names": false,
+  // App ở https://opensource.solo.engineer/iztro (next.config.js basePath). Worker index của host giữ
+  // opensource.solo.engineer/*; route cụ thể hơn dưới đây thắng (dùng `iztro*`: route không có `*` không khớp `/iztro?query`). Ba route .well-known cuối cho client OAuth/MCP
+  // tìm metadata theo kiểu chèn path (RFC 8414 / 9728) — worker.ts viết lại về /iztro/.well-known/….
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "opensource.solo.engineer/iztro*", "zone_name": "solo.engineer" },
+    { "pattern": "opensource.solo.engineer/.well-known/oauth-authorization-server/iztro*", "zone_name": "solo.engineer" },
+    { "pattern": "opensource.solo.engineer/.well-known/openid-configuration/iztro*", "zone_name": "solo.engineer" },
+    { "pattern": "opensource.solo.engineer/.well-known/oauth-protected-resource/iztro*", "zone_name": "solo.engineer" }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
