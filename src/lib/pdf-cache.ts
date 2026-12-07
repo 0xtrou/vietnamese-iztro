@@ -6,6 +6,7 @@
  * trước khi build doc — không trigger generation mới, chỉ đọc cache hit.
  */
 import type { PeriodKind } from "@/lib/iztro-service";
+import { withBase } from "@/lib/base-path";
 
 export interface CacheProbePayload {
   scope: string;
@@ -22,7 +23,7 @@ export async function probeCacheText(
   payload: CacheProbePayload
 ): Promise<string | null> {
   try {
-    const res = await fetch("/api/interpret", {
+    const res = await fetch(withBase("/api/interpret"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chartId, ...payload, probe: true }),

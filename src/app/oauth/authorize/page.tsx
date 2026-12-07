@@ -7,6 +7,7 @@ import { pathWithQuery, signInHref } from "@/lib/auth/next-path";
 import { getDB } from "@/lib/db/d1";
 import { describeRedirect, redirectWith, validateAuthorize } from "@/lib/server/mcp/authorize";
 import { SCOPE_WRITE, scopeString } from "@/lib/server/mcp/oauth";
+import { BASE_PATH, withBase } from "@/lib/base-path";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Cho phép kết nối", robots: { index: false, follow: false } };
@@ -32,9 +33,9 @@ function Shell({ children }: { children: ReactNode }) {
       >
         {children}
       </div>
-      <a href="/" style={{ marginTop: 18, display: "inline-flex", alignItems: "center", gap: 8, color: "var(--ink-faint)", fontSize: 12, textDecoration: "none" }}>
+      <a href={withBase("/")} style={{ marginTop: 18, display: "inline-flex", alignItems: "center", gap: 8, color: "var(--ink-faint)", fontSize: 12, textDecoration: "none" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo.svg" alt="" width={16} height={16} />
+        <img src={withBase("/logo.svg")} alt="" width={16} height={16} />
         Tử Vi Đẩu Số
       </a>
     </main>
@@ -98,7 +99,7 @@ export default async function AuthorizePage({ searchParams }: { searchParams: SP
   const h = headers();
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "";
   const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") || host.startsWith("127.") ? "http" : "https");
-  const origin = `${proto}://${host}`;
+  const origin = `${proto}://${host}${BASE_PATH}`; // gốc app (gồm basePath)
 
   const v = await validateAuthorize((k) => first(searchParams[k]), origin);
   if (!v.ok) {
@@ -150,7 +151,7 @@ export default async function AuthorizePage({ searchParams }: { searchParams: SP
         </span>
         <Tile label="Tử Vi Đẩu Số">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.svg" alt="" width={32} height={32} />
+          <img src={withBase("/logo.svg")} alt="" width={32} height={32} />
         </Tile>
       </div>
 
@@ -182,14 +183,14 @@ export default async function AuthorizePage({ searchParams }: { searchParams: SP
           {who && <span style={{ fontSize: 14, fontWeight: 500, overflowWrap: "anywhere" }}>{who}</span>}
           <span style={{ fontSize: who ? 12.5 : 14, color: who ? "var(--ink-faint)" : "var(--ink)", overflowWrap: "anywhere" }}>{user.email}</span>
         </span>
-        <form method="POST" action={`/auth/signout?next=${encodeURIComponent(signInHref(here))}`} style={{ flexShrink: 0 }}>
+        <form method="POST" action={withBase(`/auth/signout?next=${encodeURIComponent(signInHref(here))}`)} style={{ flexShrink: 0 }}>
           <button type="submit" style={{ minHeight: 44, padding: "0 10px", border: "none", background: "transparent", color: "var(--accent)", fontFamily: "var(--sans)", fontSize: 13, fontWeight: 500, cursor: "pointer", whiteSpace: "nowrap" }}>
             Đổi tài khoản
           </button>
         </form>
       </div>
 
-      <form method="POST" action="/oauth/consent">
+      <form method="POST" action={withBase("/oauth/consent")}>
         <input type="hidden" name="client_id" value={params.clientId} />
         <input type="hidden" name="redirect_uri" value={params.redirectUri} />
         <input type="hidden" name="state" value={params.state ?? ""} />
@@ -241,7 +242,7 @@ export default async function AuthorizePage({ searchParams }: { searchParams: SP
 
         <p style={{ color: "var(--ink-faint)", fontSize: 12, lineHeight: 1.5, margin: "14px 0 0", textAlign: "center" }}>
           Sau khi chọn, bạn sẽ được chuyển về <span style={{ color: "var(--ink-soft)" }}>{dest.display}</span>. Thu hồi bất cứ lúc nào ở Tài khoản → Kết nối agent.
-          {" "}<a href="/privacy" style={{ color: "var(--ink-soft)" }}>Quyền riêng tư</a>
+          {" "}<a href={withBase("/privacy")} style={{ color: "var(--ink-soft)" }}>Quyền riêng tư</a>
         </p>
       </form>
     </Shell>

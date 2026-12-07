@@ -21,6 +21,7 @@ import {
   type KnowledgeDump,
   type KnowledgeIndex,
 } from "@/lib/interpretation/knowledge-types";
+import { withBase } from "@/lib/base-path";
 
 type Status = "idle" | "loading" | "ready" | "error";
 
@@ -42,7 +43,7 @@ async function fetchKnowledge(): Promise<KnowledgeDump> {
   if (inFlight) return inFlight;
 
   inFlight = (async () => {
-    const res = await fetch("/api/knowledge", { credentials: "same-origin" });
+    const res = await fetch(withBase("/api/knowledge"), { credentials: "same-origin" });
     if (!res.ok) {
       const body = await res.text().catch(() => "");
       throw new Error(`fetch /api/knowledge ${res.status}: ${body}`);

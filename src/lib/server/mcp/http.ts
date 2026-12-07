@@ -1,3 +1,5 @@
+import { BASE_PATH } from "@/lib/base-path";
+
 export const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
@@ -13,8 +15,12 @@ export function json(body: unknown, status = 200, extra: Record<string, string> 
   });
 }
 
+/**
+ * Gốc public của app (origin + basePath, vd https://opensource.solo.engineer/iztro): issuer OAuth, resource MCP
+ * (<gốc>/mcp), endpoint /oauth/* và metadata .well-known đều dựng từ đây.
+ */
 export function originOf(req: Request): string {
-  return new URL(req.url).origin;
+  return `${new URL(req.url).origin}${BASE_PATH}`;
 }
 
 export function preflight(): Response {

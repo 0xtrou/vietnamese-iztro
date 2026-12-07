@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { withBase } from "@/lib/base-path";
 
 interface P { size?: number; style?: CSSProperties }
 const base = (size: number) => ({
@@ -38,5 +39,5 @@ export const IconUser = ({ size = 18 }: P) => <svg {...base(size)}><circle cx="1
 /** Logo chính thức của app (public/logo.svg — cùng bộ với favicon, icon PWA). */
 export const IconLogo = ({ size = 32 }: P) => (
   // eslint-disable-next-line @next/next/no-img-element
-  <img src="/logo.svg" width={size} height={size} alt="" aria-hidden="true" style={{ flexShrink: 0, borderRadius: Math.round(size * 0.22), display: "block" }} />
+  <img src={withBase("/logo.svg")} width={size} height={size} alt="" aria-hidden="true" style={{ flexShrink: 0, borderRadius: Math.round(size * 0.22), display: "block" }} />
 );

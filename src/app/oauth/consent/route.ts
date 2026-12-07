@@ -1,4 +1,5 @@
 import { getSessionUser } from "@/lib/auth/session";
+import { originOf } from "@/lib/server/mcp/http";
 import { CHALLENGE_RE, redirectWith } from "@/lib/server/mcp/authorize";
 import { getClient, isValidResource, issueCode, parseScope, redirectMatches, scopeString, SCOPE_READ, SCOPE_WRITE } from "@/lib/server/mcp/oauth";
 
@@ -14,10 +15,10 @@ function plain(status: number, msg: string) {
 /** Người dùng bấm Cho phép / Từ chối trên màn hình đồng ý (/oauth/authorize). */
 export async function POST(req: Request) {
   // Chặn CSRF: form phải gửi từ chính site này (cookie session thêm SameSite=Lax).
-  const origin = new URL(req.url).origin;
   const o = req.headers.get("origin");
-  if ((o && o !== origin) || req.headers.get("sec-fetch-site") === "cross-site") return plain(403, "Forbidden");
+  if ((o && o !== new URL(req.url).origin) || req.headers.get("sec-fetch-site") === "cross-site") return plain(403, "Forbidden");
 
+  const origin = originOf(req); // gốc app (gồm basePath): issuer + resource
   const form = await req.formData();
   const redirectUri = String(form.get("redirect_uri") ?? "");
   const state = (form.get("state") as string) || null;

@@ -2,9 +2,9 @@
   "name": "Tử Vi Đẩu Số Việt — Đọc lá số theo bản chất + bài học",
   "short_name": "Tử Vi Việt",
   "description": "Tra cứu lá số Tử Vi Đẩu Số tiếng Việt — khung Bản chất × Bài học. Gợi ý quan sát, không phải bói.",
-  "id": "/",
-  "start_url": "/",
-  "scope": "/",
+  "id": "/iztro/",
+  "start_url": "/iztro/",
+  "scope": "/iztro/",
   "display": "standalone",
   "orientation": "portrait",
   "lang": "vi-VN",
@@ -13,79 +13,79 @@
   "categories": ["lifestyle", "education"],
   "icons": [
     {
-      "src": "/icon-72.png",
+      "src": "/iztro/icon-72.png",
       "sizes": "72x72",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-96.png",
+      "src": "/iztro/icon-96.png",
       "sizes": "96x96",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-128.png",
+      "src": "/iztro/icon-128.png",
       "sizes": "128x128",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-144.png",
+      "src": "/iztro/icon-144.png",
       "sizes": "144x144",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-152.png",
+      "src": "/iztro/icon-152.png",
       "sizes": "152x152",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-180.png",
+      "src": "/iztro/icon-180.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/apple-touch-icon.png",
+      "src": "/iztro/apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-192.png",
+      "src": "/iztro/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-384.png",
+      "src": "/iztro/icon-384.png",
       "sizes": "384x384",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/iztro/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-192-maskable.png",
+      "src": "/iztro/icon-192-maskable.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icon-512-maskable.png",
+      "src": "/iztro/icon-512-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/logo.svg",
+      "src": "/iztro/logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

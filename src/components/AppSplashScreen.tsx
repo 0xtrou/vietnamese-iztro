@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { withBase } from "@/lib/base-path";
 
 const SPLASH_DURATION_MS = 2000;
 const SPLASH_EXIT_MS = 360;
@@ -41,7 +42,7 @@ export function AppSplashScreen() {
     >
       <div className="app-splash__card">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="app-splash__logo" src="/logo.svg" alt="" width={86} height={86} />
+        <img className="app-splash__logo" src={withBase("/logo.svg")} alt="" width={86} height={86} />
         <div className="app-splash__rule" />
         <div className="app-splash__title">Tử Vi Đẩu Số Việt</div>
         <div className="app-splash__caption">Dùng Tử Vi để hiểu vạn vật</div>

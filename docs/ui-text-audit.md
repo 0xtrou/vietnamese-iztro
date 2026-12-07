@@ -192,7 +192,7 @@
 | cover.ts:52 | "Cục: {value} · {relation}" | none |
 | cover.ts:70 | "Lá số Tử Vi Đẩu Số" | none |
 | cover.ts:76 | "Báo cáo phản chiếu — không phải bói" | none |
-| cover.ts:87 | "iztro.solo.engineer · Báo cáo phản chiếu, không phải bói" | code-switch (domain + "Báo cáo" terminology) |
+| cover.ts:87 | "opensource.solo.engineer/iztro · Báo cáo phản chiếu, không phải bói" | code-switch (domain + "Báo cáo" terminology) |
 | glossary.ts:30 | "Phụ lục — thuật ngữ" | none |
 | glossary.ts:38 | "14 chính tinh" | none |
 
@@ -224,7 +224,7 @@ English words or mixed phrasing that breaks "thuần Việt" commitment:
 | 3 | SignInPage.tsx:105 | "email@example.com" (placeholder) | "ví dụ@gmail.com" or "thưname@email.com" |
 | 4 | SignInPage.tsx:117 | "Đang gửi..." (button state) | Clearer: "Đang gửi liên kết..." |
 | 5 | OnboardScreen.tsx:93 | Reference to library "iztro" (code context) | Keep as technical reference, wrap in markdown code block |
-| 6 | cover.ts:87 | "iztro.solo.engineer" (domain/footer) | Keep (branding); consider adding Vietnamese tagline |
+| 6 | cover.ts:87 | "opensource.solo.engineer/iztro" (domain/footer) | Keep (branding); consider adding Vietnamese tagline |
 | 7 | PdfExportOverlay.tsx (title context) | "PDF preview" (aria-label) | "Xem trước PDF" |
 | 8 | ExportMenu.tsx (implicit) | Mode names "full", "chart-only" (internal keys) | Keep keys; user-facing strings are fully Vietnamese |
 

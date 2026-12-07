@@ -26,7 +26,7 @@
   - "chính diệu" → **"chính tinh"** (modern, đã rõ + ngắn)
   - "thất thời" → "ở vị tối" / "không đắc thời"
 - **3 layer chính**: `truyenthong` / `tamly` / `tamlinh`. Layer key `tuvi` (Tử Vi cổ điển Hán-Việt) đã merge vào `truyenthong` — bỏ khỏi codebase + DB.
-- **PDF cover footer**: giữ domain `iztro.solo.engineer`, **bỏ** "· Báo cáo phản chiếu, không phải bói" (philosophy đã có trong foreword, không cần lặp).
+- **PDF cover footer**: giữ domain `opensource.solo.engineer/iztro`, **bỏ** "· Báo cáo phản chiếu, không phải bói" (philosophy đã có trong foreword, không cần lặp).
 - **Auth flow**: passive voice ("Đường dẫn xác thực đã được gửi tới…") thay first-person "Em đã gửi…".
 - **Helper text**: bỏ "LLM"/"AI" mention user-facing, dùng "luận giải sâu" / "phân tích".
 - **Cổ phú citation**: defer Sprint 1 — sẽ thêm citation appendix với vetted sources (Cốt Tủy Phú, Thái Vi Phú, Đẩu Số Toàn Thư).
@@ -102,10 +102,10 @@ App **thuần Việt 100%**. Banned trong **mọi** user-facing string + **mọi
 Exceptions (whitelisted):
 
 - **Brand names**: Google, Apple, GitHub — khi đề cập brand thật
-- **Domain names / URLs**: `iztro.solo.engineer` (technical reference)
+- **Domain names / URLs**: `opensource.solo.engineer/iztro` (technical reference)
 - **File format names** trong context kỹ thuật: PDF, JSON, CSV — preferred form là "tệp PDF" / "tệp JSON"
 - **Library / API references** trong tech doc / code comment: `iztro` library, `Supabase` — không xuất hiện trong luận giải LLM
-- **Library/domain references in technical context**: `iztro` library, domain `iztro.solo.engineer` — keep as proper nouns; do not invent Vietnamese names for them.
+- **Library/domain references in technical context**: `iztro` library, domain `opensource.solo.engineer/iztro` — keep as proper nouns; do not invent Vietnamese names for them.
 - **Code-context strings** (placeholders, environment variables, internal keys) — not user-facing, not in scope.
 
 When a tech word leaks into user copy, replace with thuần Việt — see Section 2.3 mapping table.

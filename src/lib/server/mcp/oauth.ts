@@ -198,7 +198,7 @@ type Fetcher = (url: string) => Promise<unknown>;
 async function defaultFetcher(url: string): Promise<unknown> {
   const res = await fetch(url, {
     redirect: "manual",
-    headers: { Accept: "application/json", "User-Agent": "tuvi-oauth/1.0 (+https://iztro.solo.engineer)" },
+    headers: { Accept: "application/json", "User-Agent": "tuvi-oauth/1.0 (+https://opensource.solo.engineer/iztro)" },
     signal: AbortSignal.timeout(5000),
   });
   if (res.status !== 200) throw new Error(`HTTP ${res.status}`);

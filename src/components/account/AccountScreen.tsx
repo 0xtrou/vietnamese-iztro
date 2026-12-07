@@ -20,6 +20,7 @@ import {
 import { ANTI_PHISHING_RE, DISPLAY_NAME_MAX } from "@/lib/account-rules";
 import { AppNav } from "@/components/nav/AppNav";
 import { AccountAgentConnect } from "@/components/agent/AccountAgentConnect";
+import { withBase } from "@/lib/base-path";
 
 // ---------------------------------------------------------------- style
 
@@ -186,7 +187,7 @@ function Profile({ data, onChange }: { data: AccountOverview; onChange: () => vo
         >
           {image ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={image} alt="" width={72} height={72} referrerPolicy="no-referrer" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <img src={withBase(image)} alt="" width={72} height={72} referrerPolicy="no-referrer" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
           ) : (
             initial
           )}

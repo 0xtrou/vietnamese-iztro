@@ -14,6 +14,7 @@ import { AppNav } from "./nav/AppNav";
 import { TimePath } from "./map/TimePath";
 import { PeriodSynthesisCard } from "./map/PeriodCards";
 import { useLayoutMode } from "./map/use-layout-mode";
+import { withBase } from "@/lib/base-path";
 
 export function VanHanScreen({
   astrolabe, input, chartId, isOwner, initialKind, initialYear, canXuongPreview,
@@ -39,7 +40,7 @@ export function VanHanScreen({
   // Đồng bộ kỳ lên URL (không thêm lịch sử).
   useEffect(() => {
     const url = `/chart/${chartId}/van-han?periodKind=${periodKind}&refYear=${refYear}${window.location.hash}`;
-    window.history.replaceState(null, "", url);
+    window.history.replaceState(null, "", withBase(url));
   }, [chartId, periodKind, refYear]);
 
   // URL có hash (#van-han) → cuộn tới sau khi render.

@@ -2,12 +2,12 @@
 
 **Lập lá số Tử Vi Đẩu Số bằng tiếng Việt, và đọc nó như một khung để tự quan sát, không phải để bói.**
 
-[![Live](https://img.shields.io/badge/live-iztro.solo.engineer-3b2618?style=flat-square)](https://iztro.solo.engineer)
+[![Live](https://img.shields.io/badge/live-opensource.solo.engineer/iztro-3b2618?style=flat-square)](https://opensource.solo.engineer/iztro)
 [![License: MIT](https://img.shields.io/badge/license-MIT-4f7330?style=flat-square)](LICENSE)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20D1-f38020?style=flat-square)](https://developers.cloudflare.com/workers/)
 [![Next.js 14](https://img.shields.io/badge/Next.js-14-000?style=flat-square)](https://nextjs.org)
 
-Dùng thử: **<https://iztro.solo.engineer>** · X: [@_solo_engineer](https://x.com/_solo_engineer)
+Dùng thử: **<https://opensource.solo.engineer/iztro>** · X: [@_solo_engineer](https://x.com/_solo_engineer)
 
 ## Ý tưởng
 
@@ -60,7 +60,7 @@ Cần Node 20 trở lên.
 npm install
 cp .env.example .dev.vars        # điền LLM_API_KEY, BETTER_AUTH_SECRET…
 npm run db:migrate:local         # tạo schema D1 local + nạp kho tri thức
-npm run dev                      # http://localhost:3000
+npm run dev                      # http://localhost:3000/iztro
 ```
 
 - Thiếu `RESEND_API_KEY` thì link đăng nhập được in ra console.
@@ -81,7 +81,7 @@ Trước khi deploy, sửa `wrangler.jsonc` cho đúng tài khoản của bạn:
 npm run db:migrate:remote
 npx wrangler secret put LLM_API_KEY
 npx wrangler secret put BETTER_AUTH_SECRET    # openssl rand -base64 32
-npx wrangler secret put BETTER_AUTH_URL       # https://<domain của bạn>
+npx wrangler secret put BETTER_AUTH_URL       # https://<domain của bạn>/iztro (gồm basePath)
 npx wrangler secret put RESEND_API_KEY
 npx wrangler secret put EMAIL_FROM
 npm run deploy

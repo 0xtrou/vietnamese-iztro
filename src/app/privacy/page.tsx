@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         <article style={{ fontSize: 15, lineHeight: 1.7, color: "var(--ink-2)", display: "grid", gap: 24 }}>
           <Section title="1. Phạm vi">
             <p>
-              Chính sách này áp dụng cho trang web <strong>iztro.solo.engineer</strong> và các dịch vụ liên quan
+              Chính sách này áp dụng cho trang web <strong>opensource.solo.engineer/iztro</strong> và các dịch vụ liên quan
               (gọi chung là “Dịch vụ”). Truy cập Dịch vụ đồng nghĩa với việc bạn chấp nhận các điều khoản dưới đây.
             </p>
           </Section>
@@ -35,6 +35,12 @@ export default function PrivacyPage() {
               <li><strong>Luận giải sâu</strong>: nội dung đã tạo, thời điểm tạo và định danh lá số được lưu để bạn mở lại nhanh.</li>
               <li><strong>Nhật ký kiểm tra</strong>: thời điểm + phạm vi của mỗi yêu cầu luận giải sâu (giúp phát hiện lạm dụng).</li>
               <li><strong>Cookie</strong>: cookie phiên đăng nhập (Better Auth), được cấu hình để mã trên trang không đọc được trực tiếp.</li>
+              <li>
+                <strong>Đo lường sản phẩm và ghi lại phiên (PostHog)</strong>: trang đã xem, thao tác bấm, thông tin thiết bị/trình duyệt
+                và bản ghi lại phiên dùng (session replay) — mọi ô nhập liệu đều bị che, không ghi nội dung bạn gõ. Bản ghi có thể chứa
+                nội dung hiển thị trên màn hình (vd lá số đang xem). Khi bạn đăng nhập, dữ liệu này gắn với mã định danh nội bộ của tài khoản
+                (không phải địa chỉ thư).
+              </li>
             </ul>
             <p style={{ marginTop: 12 }}>
               <strong>Không lưu trong hồ sơ tài khoản</strong>: địa chỉ mạng cá nhân (IP), ngoài nhật ký kỹ thuật tạm thời của máy chủ;
@@ -53,6 +59,9 @@ export default function PrivacyPage() {
                 Tên đầy đủ và ngày sinh không được gửi đi, trừ khi thật sự cần cho ngữ cảnh bạn yêu cầu.
               </li>
               <li>
+                <strong>PostHog</strong> (máy chủ tại Mỹ, gửi qua solo.engineer/ingest): đo lường sản phẩm và ghi lại phiên như mục 2.
+              </li>
+              <li>
                 <strong>Resend</strong>: gửi thư đăng nhập (chỉ địa chỉ thư điện tử). <strong>Google</strong>: nếu bạn đăng nhập bằng Google.
               </li>
               <li>
@@ -69,7 +78,7 @@ export default function PrivacyPage() {
           <Section title="4. Quyền của bạn">
             <ul>
               <li><strong>Xem và xoá lá số</strong>: thực hiện bất cứ lúc nào từ trang chính sau khi đăng nhập.</li>
-              <li><strong>Xoá tài khoản</strong>: liên hệ qua thư điện tử bên dưới; chúng tôi xoá địa chỉ thư, lá số, luận giải đã lưu và nhật ký kiểm tra liên quan trong 7 ngày.</li>
+              <li><strong>Xoá tài khoản</strong>: liên hệ qua thư điện tử bên dưới; chúng tôi xoá địa chỉ thư, lá số, luận giải đã lưu, nhật ký kiểm tra và dữ liệu đo lường PostHog (hồ sơ người dùng, sự kiện, bản ghi phiên) gắn với tài khoản trong 7 ngày.</li>
               <li><strong>Xuất dữ liệu</strong>: yêu cầu xuất dữ liệu các lá số bạn sở hữu; chúng tôi phản hồi trong 7 ngày.</li>
               <li><strong>Ngưng nhận thư</strong>: hệ thống chỉ gửi thư đăng nhập, không gửi thư quảng cáo.</li>
             </ul>
@@ -88,7 +97,8 @@ export default function PrivacyPage() {
             <ul>
               <li>Một cookie phiên (Better Auth), cần thiết để đăng nhập.</li>
               <li>Bộ nhớ cục bộ trên trình duyệt để lưu lại nội dung luận giải sâu và tuỳ chỉnh hiển thị (giao diện, tầng đọc, khung diễn giải).</li>
-              <li>Không dùng công cụ đo lường hoặc theo dõi quảng cáo của bên thứ ba.</li>
+              <li>PostHog lưu một cookie / mục bộ nhớ cục bộ (<code>ph_…_posthog</code>) để nhận biết lượt truy cập và phiên dùng — chỉ phục vụ đo lường sản phẩm.</li>
+              <li>Không dùng công cụ theo dõi quảng cáo.</li>
             </ul>
           </Section>
 

@@ -36,6 +36,7 @@ import { TrangSinhChart } from "./trang-sinh";
 import { ThanCuSummary } from "./than";
 import { MIEN_VAR, type Mien } from "@/lib/mien";
 import { KNOWLEDGE_USER_ERROR, SYNTHESIS_USER_ERROR } from "@/lib/user-facing-errors";
+import { withBase } from "@/lib/base-path";
 
 const DOMAIN_ORDER: OverviewDomain[] = [
   "spiritual",
@@ -638,7 +639,7 @@ function DomainPhase2({
       let acc = "";
       let firstDelta = true;
       try {
-        const res = await fetch("/api/interpret", {
+        const res = await fetch(withBase("/api/interpret"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -993,7 +994,7 @@ function ChartFrameSynthesis({
       let acc = "";
       let firstDelta = true;
       try {
-        const res = await fetch("/api/interpret", {
+        const res = await fetch(withBase("/api/interpret"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

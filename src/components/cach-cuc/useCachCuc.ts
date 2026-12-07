@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Astrolabe, PeriodInfo } from "@/lib/iztro-service";
 import type { CachCucItem, PalaceCachCuc } from "@/lib/cach-cuc-compute";
 import type { CachCucMatch } from "@/lib/cach-cuc-types";
+import { withBase } from "@/lib/base-path";
 
 export type { CachCucItem, SpecialPatternItem, PalaceCachCuc } from "@/lib/cach-cuc-compute";
 
@@ -28,7 +29,7 @@ let rulesPromise: Promise<CachCucMatch[]> | null = null;
 function loadRules(): Promise<CachCucMatch[]> {
   if (!rulesPromise) {
     const ver = process.env.NEXT_PUBLIC_KNOWLEDGE_VERSION ?? "";
-    rulesPromise = fetch(`/data/cach-cuc.${ver}.json`)
+    rulesPromise = fetch(withBase(`/data/cach-cuc.${ver}.json`))
       .then((r) => (r.ok ? (r.json() as Promise<CachCucMatch[]>) : Promise.reject(new Error(String(r.status)))))
       .catch((e) => { rulesPromise = null; throw e; });
   }

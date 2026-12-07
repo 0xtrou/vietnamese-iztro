@@ -103,7 +103,7 @@ pm2 list
 echo ""
 echo "=== health ==="
 curl -s -o /dev/null -w "127.0.0.1:3000 -> HTTP %{http_code}\n" http://127.0.0.1:3000/
-curl -s -o /dev/null -w "https://iztro.solo.engineer -> HTTP %{http_code} time=%{time_total}s\n" https://iztro.solo.engineer/'
+curl -s -o /dev/null -w "https://opensource.solo.engineer/iztro -> HTTP %{http_code} time=%{time_total}s\n" https://opensource.solo.engineer/iztro/'
 else
   REMOTE_CMD='set -e
 cd /opt/tuvi-app
@@ -113,11 +113,11 @@ echo ""
 echo "[2/2] '"$RELOAD_CMD"'"
 '"$RELOAD_CMD"' 2>&1 | tail -3
 sleep 2
-curl -s -o /dev/null -w "https://iztro.solo.engineer -> HTTP %{http_code}\n" https://iztro.solo.engineer/'
+curl -s -o /dev/null -w "https://opensource.solo.engineer/iztro -> HTTP %{http_code}\n" https://opensource.solo.engineer/iztro/'
 fi
 
 echo "▶ remote: pull + build + reload"
 run_remote "$REMOTE_CMD"
 
 echo ""
-echo "✓ deployed → https://iztro.solo.engineer"
+echo "✓ deployed → https://opensource.solo.engineer/iztro"
