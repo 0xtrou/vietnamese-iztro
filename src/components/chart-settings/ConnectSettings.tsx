@@ -27,6 +27,8 @@ function actionLabel(v: ChartVersion): string {
     case "update": return "Sửa thông tin";
     case "visibility": return v.isPublic ? "Bật công khai" : "Chuyển riêng tư";
     case "restore": return `Khôi phục bản ${v.restoredFrom ?? "?"}`;
+    case "hide": return "Ẩn lá số";
+    case "unhide": return "Mở lại lá số";
     default: return "Thay đổi";
   }
 }

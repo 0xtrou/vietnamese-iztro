@@ -90,7 +90,7 @@ export async function getAccountMcp(): Promise<AccountMcp | { error: string }> {
         .prepare(
           `select c.id, c.name, coalesce(s.enabled, 1) as enabled
              from charts c left join mcp_settings s on s.chart_id = c.id
-            where c.user_id = ?1 order by c.created_at desc limit 200`,
+            where c.user_id = ?1 and c.hidden_at is null order by c.created_at desc limit 200`,
         )
         .bind(u.userId),
     ]);

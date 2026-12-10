@@ -8,7 +8,7 @@ export const SERVER_INFO = { name: "tuvi", title: "Tử Vi Đẩu Số", version
 export const INSTRUCTIONS =
   "Máy chủ lá số Tử Vi Đẩu Số của MỘT tài khoản. Bắt đầu bằng list_charts để lấy chart_id; get_chart / get_palace / get_period để đào sâu, get_timeline cho dòng Đại hạn / Lưu niên / Tiểu hạn nhiều năm, get_can_xuong cho Cân xương (lăng kính dân gian), lookup_knowledge để tra khái niệm theo tên, search_knowledge để tìm theo nội dung. get_lens cho biết cách luận (khung + tầng) chủ đang chọn cho lá số; đọc theo cách luận đó (get_palace layer=lens). " +
   "Khung đọc: phản chiếu, không phải bói — mô tả khuôn mẫu hành vi để tự quan sát, không dự đoán sự kiện, không khẳng định bản chất con người, kết bằng một quan sát trần thuật (không kết bằng câu hỏi). " +
-  "Nếu kết nối có quyền ghi: create_chart / update_chart tạo hoặc sửa lá số (mỗi lần sửa là một phiên bản, chủ khôi phục được); set_lens đổi cách luận. Không có thao tác xoá, không gọi LLM. Xác nhận với người dùng trước khi sửa lá số sẵn có.";
+  "Nếu kết nối có quyền ghi: create_chart / update_chart tạo hoặc sửa lá số (mỗi lần sửa là một phiên bản, chủ khôi phục được); set_lens đổi cách luận; hide_chart ẩn lá số (khỏi web và list_charts, không xoá), list_hidden_charts / unhide_chart xem và mở lại lá số đã ẩn. Không có thao tác xoá, không gọi LLM. Xác nhận với người dùng trước khi sửa, ẩn hoặc mở lại lá số.";
 
 export interface JsonRpcResponse {
   jsonrpc: "2.0";

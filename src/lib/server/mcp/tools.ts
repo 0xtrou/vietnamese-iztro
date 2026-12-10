@@ -12,7 +12,7 @@ import { exportChart, exportPalace, exportPeriod, PERIOD_KINDS, BRANCHES, type L
 import { FRAMES, LAYERS, getLensFor, lensLine, lensOptions, setLensFor } from "@/lib/server/chart-lens-store";
 import type { Frame, Layer } from "@/lib/interpretation/types";
 import { TIME_BRANCHES, type PeriodKind } from "@/lib/iztro-service";
-import { createChartFor, listVersions, sanitizeBirthInput, updateChartFor, type Actor } from "@/lib/server/chart-store";
+import { type Actor, createChartFor, listHiddenChartsFor, listVersions, sanitizeBirthInput, setChartHiddenFor, updateChartFor } from "@/lib/server/chart-store";
 import { listAgentCharts, loadAgentChart, type AgentChart, type Principal } from "./access";
 import { calculateCanXuongFromBirthInput } from "@/lib/can-xuong";
 import { CAN_XUONG_CA } from "@/lib/can-xuong-ca";
@@ -244,10 +244,34 @@ export const TOOLS = [
     },
     annotations: { ...WRITE, idempotentHint: true },
   },
+  {
+    name: "list_hidden_charts",
+    title: "Lá số đã ẩn",
+    description:
+      "Các lá số chủ đã ẩn (khỏi web và khỏi list_charts / get_*): id, tên, thông tin sinh, lúc ẩn. Lá số ẩn không đọc được cho đến khi unhide_chart. Chỉ gọi khi người dùng hỏi tới lá số đã ẩn.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: READ_ONLY,
+  },
+  {
+    name: "hide_chart",
+    title: "Ẩn lá số",
+    description:
+      "Ẩn một lá số: biến mất khỏi web (danh sách, trang lá số, link công khai) và khỏi list_charts / get_*. Không xoá dữ liệu, lịch sử hay luận giải đã lưu; ghi một phiên bản. Mở lại bằng unhide_chart. Cần quyền ghi. Hỏi người dùng trước khi ẩn.",
+    inputSchema: { type: "object", properties: { ...chartIdProp }, required: ["chart_id"], additionalProperties: false },
+    annotations: { ...WRITE, idempotentHint: true },
+  },
+  {
+    name: "unhide_chart",
+    title: "Mở lại lá số",
+    description:
+      "Mở lại một lá số đã ẩn (chart_id lấy từ list_hidden_charts): hiện lại trên web và với agent. Ghi một phiên bản. Cần quyền ghi. Hỏi người dùng trước khi mở lại.",
+    inputSchema: { type: "object", properties: { ...chartIdProp }, required: ["chart_id"], additionalProperties: false },
+    annotations: { ...WRITE, idempotentHint: true },
+  },
 ] as const;
 
 type ToolName = (typeof TOOLS)[number]["name"];
-const WRITE_TOOLS: ToolName[] = ["create_chart", "update_chart", "set_lens"];
+const WRITE_TOOLS: ToolName[] = ["create_chart", "update_chart", "set_lens", "hide_chart", "unhide_chart"];
 
 export class ToolArgError extends Error {}
 
@@ -524,6 +548,27 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
         if ("error" in r) return fail(r.error);
         const after = await loadAgentChart(principal.userId, c.chart.id);
         return text(`Đã sửa ${changed.join(", ")} → phiên bản ${r.version}. Chủ có thể khôi phục bản trước ở trang Kết nối của lá số.\n${pretty(after ? birthSummary(after) : { id: c.chart.id })}`);
+      }
+      case "list_hidden_charts": {
+        const hidden = await listHiddenChartsFor(principal.userId, { agentOnly: true });
+        if (!hidden.length) return text("Không có lá số nào đang ẩn.");
+        return text(pretty(hidden.map((h) => ({
+          id: h.id, name: h.name, version: h.version, hiddenAt: h.hiddenAt,
+          gender: h.input.gender, calendar: h.input.calendar, date: h.input.date, timeIndex: h.input.timeIndex,
+        }))));
+      }
+      case "hide_chart": {
+        const c = await requireChart(ctx, args);
+        const r = await setChartHiddenFor(principal.userId, c.chart.id, true, actor, { agentOnly: true });
+        if ("error" in r) return fail(NOT_FOUND);
+        return text(`Đã ẩn lá số "${c.chart.name}" (${c.chart.id}). Lá số không còn hiện trên web và trong list_charts; dữ liệu và lịch sử giữ nguyên. Mở lại bằng unhide_chart.`);
+      }
+      case "unhide_chart": {
+        if (typeof args.chart_id !== "string" || !args.chart_id) throw new ToolArgError("Thiếu chart_id. Gọi list_hidden_charts để lấy.");
+        const r = await setChartHiddenFor(principal.userId, args.chart_id, false, actor, { agentOnly: true });
+        if ("error" in r) return fail("Không tìm thấy lá số này. Gọi list_hidden_charts để xem các lá số đang ẩn.");
+        const c = await loadAgentChart(principal.userId, args.chart_id);
+        return text(`${r.changed ? "Đã mở lại" : "Lá số đang hiện sẵn, không cần mở lại"}: ${pretty(c ? birthSummary(c) : { id: args.chart_id })}`);
       }
       default:
         return fail("Tool không tồn tại");

@@ -117,7 +117,7 @@ export default async function AuthorizePage({ searchParams }: { searchParams: SP
   const counts = await getDB()
     .prepare(
       `select count(*) as total, coalesce(sum(case when coalesce(s.enabled, 1) = 0 then 1 else 0 end), 0) as hidden
-         from charts c left join mcp_settings s on s.chart_id = c.id where c.user_id = ?1`,
+         from charts c left join mcp_settings s on s.chart_id = c.id where c.user_id = ?1 and c.hidden_at is null`,
     )
     .bind(user.id)
     .first<{ total: number; hidden: number }>();

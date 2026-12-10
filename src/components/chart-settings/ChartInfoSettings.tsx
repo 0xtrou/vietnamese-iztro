@@ -12,7 +12,7 @@ import {
   type ChartOptions,
   type Gender,
 } from "@/lib/iztro-service";
-import { deleteChart, setChartPublic, updateChart } from "@/lib/actions/chart";
+import { deleteChart, hideChart, setChartPublic, updateChart } from "@/lib/actions/chart";
 
 interface OptionDef {
   key: keyof ChartOptions;
@@ -230,6 +230,17 @@ export function ChartInfoSettings({
     });
   }
 
+  function handleHide() {
+    if (!confirm(`Ẩn lá số "${input.name}"? Lá số biến mất khỏi danh sách, trang lá số và link chia sẻ. Dữ liệu, lịch sử và luận giải vẫn giữ.`)) return;
+    setServerError(null);
+    startTransition(async () => {
+      const res = await hideChart(chartId);
+      if ("error" in res) { setServerError(res.error); return; }
+      router.push("/");
+      router.refresh();
+    });
+  }
+
   // Thanh lưu dính đáy trang (trên tab bar mobile).
   const saveBar = (
     <div className="settings-savebar">
@@ -348,6 +359,21 @@ export function ChartInfoSettings({
           {pubError && <div style={{ fontSize: 13, color: "var(--crimson)" }}>{pubError}</div>}
         </Section>
       )}
+
+      <Section title="Ẩn lá số">
+        <div style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.5, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+          Ẩn khỏi danh sách, trang lá số, link chia sẻ và agent. Không xoá dữ liệu.
+        </div>
+        <button
+          type="button"
+          className="btn"
+          disabled={pending}
+          onClick={handleHide}
+          style={{ border: "1px solid var(--rule)", justifyContent: "center", minHeight: 44, whiteSpace: "nowrap" }}
+        >
+          Ẩn lá số
+        </button>
+      </Section>
 
       <Section title="Xoá lá số">
         <div style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.5, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>

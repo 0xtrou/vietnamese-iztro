@@ -4,6 +4,8 @@
  *
  * Mỗi thay đổi ghi một dòng chart_versions (chụp trạng thái SAU thay đổi) trong CÙNG batch (D1 batch = transaction).
  * Không có hàm xoá ở đây: agent không được xoá. Xoá lá số chỉ ở server action deleteChart (web).
+ * Ẩn lá số (setChartHiddenFor) không xoá gì: lá số ẩn coi như không có ở web và ở tool đọc / ghi của agent,
+ * chỉ API /api/chart/hidden và tool MCP list_hidden_charts / unhide_chart thấy được.
  */
 
 import { getDB, nowIso } from "@/lib/db/d1";
@@ -11,7 +13,7 @@ import type { BirthInput, ChartOptions } from "@/lib/iztro-service";
 import { validateBirthInput } from "@/lib/birth-validate";
 
 export type Actor = { kind: "web" } | { kind: "token" | "oauth"; name: string };
-export type VersionAction = "create" | "update" | "visibility" | "restore" | "import";
+export type VersionAction = "create" | "update" | "visibility" | "restore" | "import" | "hide" | "unhide";
 
 export interface ChartVersion {
   version: number;
@@ -178,6 +180,83 @@ export async function setChartPublicFor(userId: string, chartId: string, isPubli
     if (!owned) return { error: "Bạn không có quyền sửa lá số này" };
   }
   return { ok: true };
+}
+
+/** Lá số agent được thấy: chủ không tắt ở trang Kết nối (mcp_settings.enabled = 0). `c` là alias của charts. */
+export const AGENT_ENABLED_SQL = "not exists (select 1 from mcp_settings s where s.chart_id = c.id and s.enabled = 0)";
+
+export interface HiddenChart {
+  id: string;
+  name: string;
+  input: BirthInput;
+  isPublic: boolean;
+  hiddenAt: string;
+  version: number | null;
+}
+
+/**
+ * Ẩn / mở lại một lá số. Ghi phiên bản `hide` / `unhide` trong cùng batch, chỉ khi trạng thái thật sự đổi.
+ * `agentOnly`: chỉ cho lá số mà agent được thấy (MCP) — lá số chủ đã tắt với agent coi như không tồn tại.
+ */
+export async function setChartHiddenFor(
+  userId: string,
+  chartId: string,
+  hidden: boolean,
+  actor: Actor,
+  opts: { agentOnly?: boolean } = {},
+): Promise<{ ok: true; changed: boolean } | { error: string }> {
+  if (typeof chartId !== "string" || !UUID_RE.test(chartId)) return { error: "Lá số không tồn tại" };
+  const id = chartId.toLowerCase();
+  const db = getDB();
+  const at = nowIso();
+  const agentCond = opts.agentOnly ? ` and ${AGENT_ENABLED_SQL}` : "";
+  // Chỉ ghi phiên bản khi trạng thái khác lần ẩn / mở gần nhất trong lịch sử (tức là thật sự đổi), như setChartPublicFor.
+  const [res] = await db.batch([
+    db
+      .prepare(
+        `update charts set hidden_at = ?1, updated_at = ?2
+          where id = ?3 and user_id = ?4 and hidden_at is ${hidden ? "null" : "not null"}
+            and exists (select 1 from charts c where c.id = charts.id${agentCond})`,
+      )
+      .bind(hidden ? at : null, at, id, userId),
+    db
+      .prepare(
+        `insert into chart_versions (id, chart_id, user_id, version, action, name, input, is_public, actor_kind, actor_name, created_at)
+         select ?1, c.id, c.user_id, coalesce((select max(v.version) from chart_versions v where v.chart_id = c.id), 0) + 1,
+                ?4, c.name, c.input, c.is_public, ?5, ?6, ?7
+           from charts c where c.id = ?2 and c.user_id = ?3 and c.hidden_at is ${hidden ? "not null" : "null"}
+            and coalesce((select v.action from chart_versions v where v.chart_id = c.id and v.action in ('hide', 'unhide')
+                          order by v.version desc limit 1), 'unhide') <> ?4`,
+      )
+      .bind(crypto.randomUUID(), id, userId, hidden ? "hide" : "unhide", actor.kind, actor.kind === "web" ? null : actor.name.slice(0, 100), at),
+  ]);
+  if (res.meta?.changes) return { ok: true, changed: true };
+  const row = await db
+    .prepare(`select c.hidden_at from charts c where c.id = ?1 and c.user_id = ?2${agentCond}`)
+    .bind(id, userId)
+    .first<{ hidden_at: string | null }>();
+  if (!row) return { error: "Lá số không tồn tại" };
+  return { ok: true, changed: false };
+}
+
+/** Lá số đã ẩn của user (mới ẩn trước). `agentOnly`: bỏ lá số chủ đã tắt với agent. */
+export async function listHiddenChartsFor(userId: string, opts: { agentOnly?: boolean } = {}): Promise<HiddenChart[]> {
+  const { results } = await getDB()
+    .prepare(
+      `select c.id, c.name, c.input, c.is_public, c.hidden_at,
+              (select max(v.version) from chart_versions v where v.chart_id = c.id) as version
+         from charts c where c.user_id = ?1 and c.hidden_at is not null${opts.agentOnly ? ` and ${AGENT_ENABLED_SQL}` : ""}
+        order by c.hidden_at desc limit 200`,
+    )
+    .bind(userId)
+    .all<{ id: string; name: string; input: string; is_public: number; hidden_at: string; version: number | null }>();
+  return results.flatMap((r) => {
+    try {
+      return [{ id: r.id, name: r.name, input: JSON.parse(r.input) as BirthInput, isPublic: !!r.is_public, hiddenAt: r.hidden_at, version: r.version }];
+    } catch {
+      return [];
+    }
+  });
 }
 
 export async function currentVersion(chartId: string): Promise<number | null> {

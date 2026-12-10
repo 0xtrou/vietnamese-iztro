@@ -12,7 +12,7 @@ import {
   deleteChart,
   SavedChart,
 } from "@/lib/iztro-service";
-import { deleteChart as deleteDbChart, type ChartRow } from "@/lib/actions/chart";
+import { deleteChart as deleteDbChart, hideChart as hideDbChart, type ChartRow } from "@/lib/actions/chart";
 import { AppNav } from "./nav/AppNav";
 import { Skel, SkelRegion } from "./skeleton/Skel";
 
@@ -181,6 +181,26 @@ export function OnboardScreen({ onSubmit, dbCharts, onDbDeleted, onPickDb, signe
                         {" · "}{c.input.gender === "male" ? "Nam" : "Nữ"}
                       </div>
                     </div>
+                    <div style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
+                    <button
+                      type="button"
+                      aria-label={`Ẩn lá số ${c.name || c.input.name}`}
+                      title="Ẩn khỏi danh sách (không xoá)"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (deletingId) return;
+                        if (!confirm(`Ẩn lá số "${c.name || c.input.name}"? Lá số biến mất khỏi danh sách và link chia sẻ, dữ liệu vẫn giữ.`)) return;
+                        setDeletingId(c.id);
+                        hideDbChart(c.id)
+                          .then((r) => { if ("ok" in r) onDbDeleted?.(c.id); else alert(r.error); })
+                          .catch(() => {})
+                          .finally(() => setDeletingId(null));
+                      }}
+                      disabled={deletingId === c.id}
+                      style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, padding: "4px 6px", flexShrink: 0, minHeight: 44, minWidth: 44, whiteSpace: "nowrap" }}
+                    >
+                      Ẩn
+                    </button>
                     <button
                       type="button"
                       aria-label={`Xoá lá số ${c.name || c.input.name}`}
@@ -197,8 +217,9 @@ export function OnboardScreen({ onSubmit, dbCharts, onDbDeleted, onPickDb, signe
                       disabled={deletingId === c.id}
                       style={{ background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 13, padding: "4px 6px", flexShrink: 0, minHeight: 44, minWidth: 44, whiteSpace: "nowrap" }}
                     >
-                      {deletingId === c.id ? <span className="spinner" aria-label="Đang xoá" /> : "Xoá"}
+                      {deletingId === c.id ? <span className="spinner" aria-label="Đang xử lý" /> : "Xoá"}
                     </button>
+                    </div>
                   </div>
                 </div>
               ))}
