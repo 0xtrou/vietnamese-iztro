@@ -336,7 +336,9 @@ function canXuongMarkdown(
   } else {
     md.push("", "## Tóm tắt", "", r.summary);
   }
-  md.push("", "## Lưu ý", "", ...r.caveats.map((c) => `- ${c}`), ...(it?.safety_note ? [`- ${it.safety_note}`] : []));
+  // Ghi chú an toàn của luận giải trùng ý lưu ý cuối của phép tính ("không phải kết luận số phận") → chỉ thêm khi chưa có.
+  const saysNotFate = r.caveats.some((c) => /không phải kết luận/i.test(c));
+  md.push("", "## Lưu ý", "", ...r.caveats.map((c) => `- ${c}`), ...(it?.safety_note && !saysNotFate ? [`- ${it.safety_note}`] : []));
   return md.join("\n");
 }
 

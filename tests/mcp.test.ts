@@ -188,6 +188,8 @@ describe("tool vận hạn + cân xương", () => {
     expect(md).toContain("**Tổng: 4 lượng 4 chỉ**");
     expect(md).toContain("## Bài ca");
     expect(md).toContain("**Khi thuận.**");
+    // Lưu ý không lặp ý "không phải kết luận ... số phận"
+    expect(md.split("## Lưu ý")[1].match(/không phải kết luận/g)).toHaveLength(1);
   });
   it("get_can_xuong không có bảng luận giải → vẫn trả kết quả tính + tóm tắt", async () => {
     const r = await call(await principal(), "get_can_xuong", { chart_id: A });
