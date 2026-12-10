@@ -19,6 +19,8 @@ import {
 import { validateAuthorize } from "@/lib/server/mcp/authorize";
 import { clearChartExportCache } from "@/lib/server/chart-export";
 import { clearKnowledgeSearchCache, searchDocs } from "@/lib/server/mcp/knowledge-lookup";
+import { laiNhanCung } from "@/lib/lai-nhan";
+import { computeAstrolabe } from "@/lib/iztro-service";
 import { listVersions, restoreVersion, setChartPublicFor, updateChartFor, sanitizeBirthInput } from "@/lib/server/chart-store";
 
 const A = "11111111-1111-4111-8111-111111111111";
@@ -254,6 +256,21 @@ describe("search_knowledge (toàn văn)", () => {
     seedKnowledge();
     const r = (await call(await principal(), "lookup_knowledge", { kind: "cach_cuc", name: "triều viên phủ tướng" })).content[0].text;
     expect(r).not.toContain("Không tìm thấy");
+  });
+});
+
+describe("Lai Nhân cung", () => {
+  it("get_chart ghi Lai Nhân cung ở Khung lá số (JSON + markdown); get_palace đánh dấu đúng cung", async () => {
+    const lai = laiNhanCung(computeAstrolabe(JSON.parse(INPUT)))!;
+    const p = await principal();
+    const j = JSON.parse((await call(p, "get_chart", { chart_id: A, format: "json" })).content[0].text);
+    expect(j.frame.laiNhan).toEqual(lai);
+    expect(j.palaces.filter((x: { isLaiNhan?: boolean }) => x.isLaiNhan).map((x: { branch: string }) => x.branch)).toEqual([lai.branch]);
+    const md = (await call(p, "get_chart", { chart_id: A })).content[0].text;
+    expect(md).toContain(`- Lai Nhân cung: ${lai.name} (${lai.branch}) — can ${lai.stem} trùng can năm sinh`);
+    expect((await call(p, "get_palace", { chart_id: A, branch: lai.branch })).content[0].text.split("\n").slice(0, 6).join("\n")).toContain("· Lai Nhân cung");
+    const other = ["Tý", "Sửu"].includes(lai.branch) ? "Dần" : "Tý";
+    expect((await call(p, "get_palace", { chart_id: A, branch: other })).content[0].text).not.toContain("· Lai Nhân cung");
   });
 });
 

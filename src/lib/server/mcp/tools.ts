@@ -82,7 +82,7 @@ export const TOOLS = [
     name: "get_chart",
     title: "Tổng quan lá số",
     description:
-      "Toàn bộ dữ liệu cấu trúc của một lá số: thông tin sinh, khung lá số, 12 cung (mọi sao, độ sáng, ngũ hành, Hóa natal, tự hóa, 4 vòng, vòng Tràng Sinh + bốn bộ tam hợp ↔ nhóm cung, Tuần/Triệt, tuổi Đại hạn, cụm sao, trục, tam hợp, cách cục), khối Cung Thân (Thân cư cung nào, sao tại cung, văn xuôi Thân cư), bảy mục luận giải chung (bốn khía cạnh + Cung Thân, Mệnh – Tài – Quan, Mệnh – Tật Ách – Thân) và giai đoạn đang xem. Khung đọc: phản chiếu, không phải bói.",
+      "Toàn bộ dữ liệu cấu trúc của một lá số: thông tin sinh, khung lá số, 12 cung (mọi sao, độ sáng, ngũ hành, Hóa natal, tự hóa, 4 vòng, vòng Tràng Sinh + bốn bộ tam hợp ↔ nhóm cung, Tuần/Triệt, tuổi Đại hạn, cụm sao, trục, tam hợp, cách cục), khối Cung Thân (Thân cư cung nào, sao tại cung, văn xuôi Thân cư), Lai Nhân cung (cung có can trùng can năm sinh; cũng đánh dấu ở tiêu đề cung), bảy mục luận giải chung (bốn khía cạnh + Cung Thân, Mệnh – Tài – Quan, Mệnh – Tật Ách – Thân) và giai đoạn đang xem. Khung đọc: phản chiếu, không phải bói.",
     inputSchema: { type: "object", properties: { ...chartIdProp, ...periodProps }, required: ["chart_id"], additionalProperties: false },
     annotations: READ_ONLY,
   },
