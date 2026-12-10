@@ -6,7 +6,7 @@ export const SUPPORTED_PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2
 export const SERVER_INFO = { name: "tuvi", title: "Tử Vi Đẩu Số", version: "2.0.0" };
 
 export const INSTRUCTIONS =
-  "Máy chủ lá số Tử Vi Đẩu Số của MỘT tài khoản. Bắt đầu bằng list_charts để lấy chart_id; get_chart / get_palace / get_period để đào sâu, lookup_knowledge để tra khái niệm. " +
+  "Máy chủ lá số Tử Vi Đẩu Số của MỘT tài khoản. Bắt đầu bằng list_charts để lấy chart_id; get_chart / get_palace / get_period để đào sâu, get_timeline cho dòng Đại hạn / Lưu niên / Tiểu hạn nhiều năm, get_can_xuong cho Cân xương (lăng kính dân gian), lookup_knowledge để tra khái niệm theo tên, search_knowledge để tìm theo nội dung. " +
   "Khung đọc: phản chiếu, không phải bói — mô tả khuôn mẫu hành vi để tự quan sát, không dự đoán sự kiện, không khẳng định bản chất con người, kết bằng một quan sát trần thuật (không kết bằng câu hỏi). " +
   "Nếu kết nối có quyền ghi: create_chart / update_chart tạo hoặc sửa lá số (mỗi lần sửa là một phiên bản, chủ khôi phục được). Không có thao tác xoá. Xác nhận với người dùng trước khi sửa lá số sẵn có.";
 

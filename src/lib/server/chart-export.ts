@@ -47,6 +47,7 @@ import { dimensionsOf, originOf } from "@/lib/palace-meanings";
 import { ELEMENT_LABELS, elementOf } from "@/lib/star-elements";
 import { PROMPT_VERSION } from "@/lib/llm-cache";
 import type { ChartRow } from "@/lib/actions/chart";
+import { decadeOfAge, timelineAge } from "@/lib/server/timeline-export";
 
 export type ExportLevel = "overview" | "full";
 
@@ -123,6 +124,10 @@ export interface ExportPeriod {
   label: string;
   refYear: number;
   ageRange: [number, number] | null;
+  /** Tuổi âm trong năm tham chiếu (Lưu niên / Tiểu hạn). */
+  age?: number;
+  /** Đại hạn chứa năm tham chiếu (Lưu niên / Tiểu hạn). */
+  decade?: { branch: string; natalPalace: string; ageRange: [number, number] } | null;
   stem: string | null;
   startBranch: string | null;
   soulPalaceName: string | null;
@@ -366,12 +371,15 @@ function toCachCuc(m: CachCucHit): ExportPalace["cachCuc"][number] {
 function buildPeriodExport(astrolabe: Astrolabe, period: PeriodInfo): ExportPeriod {
   const pk = buildPeriodKnowledgePack({ astrolabe, period });
   const phi = resolvePhiHoa(astrolabe, period);
+  const yearScoped = period.kind === "yearly" || period.kind === "ageYearly";
+  const age = yearScoped ? timelineAge(astrolabe, period.refYear) : undefined;
   return {
     kind: period.kind,
     kindLabel: PERIOD_KIND_LABEL[period.kind],
     label: period.label,
     refYear: period.refYear,
     ageRange: period.ageRange ?? null,
+    ...(age !== undefined ? { age, decade: decadeOfAge(astrolabe, age) } : {}),
     stem: period.heavenlyStem,
     startBranch: period.startBranch,
     soulPalaceName: pk.periodMingPalaceName,
@@ -636,6 +644,8 @@ function renderPeriod(p: ExportPeriod): string {
   const lines = [
     `- Giai đoạn: ${p.label.includes(p.kindLabel) ? p.label : `${p.kindLabel} — ${p.label}`} (năm tham chiếu ${p.refYear})`,
     ...(p.ageRange ? [`- Tuổi: ${p.ageRange[0]}–${p.ageRange[1]}`] : []),
+    ...(p.age !== undefined ? [`- Tuổi âm: ${p.age}`] : []),
+    ...(p.decade ? [`- Thuộc Đại hạn: ${p.decade.ageRange[0]}–${p.decade.ageRange[1]} tuổi, cung ${p.decade.natalPalace} (${p.decade.branch})`] : []),
     ...(p.stem ? [`- Thiên can giai đoạn: ${p.stem}`] : []),
     ...(p.soulPalaceName && p.startBranch ? [`- Mệnh giai đoạn: ${p.soulPalaceName} tại ${p.startBranch}`] : []),
   ];

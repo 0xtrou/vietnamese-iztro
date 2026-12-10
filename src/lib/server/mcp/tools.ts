@@ -1,7 +1,7 @@
 /**
  * Định nghĩa + thực thi tool MCP cấp tài khoản.
- *  - Đọc (scope charts:read): list_charts, get_chart, get_palace, get_period, list_chart_history,
- *    list_saved_readings, get_saved_reading, lookup_knowledge.
+ *  - Đọc (scope charts:read): list_charts, get_chart, get_palace, get_period, get_timeline, get_can_xuong,
+ *    list_chart_history, list_saved_readings, get_saved_reading, lookup_knowledge, search_knowledge.
  *  - Ghi (scope charts:write): create_chart, update_chart. Mọi lần ghi tạo một phiên bản trong lịch sử,
  *    chủ khôi phục được ở trang Kết nối của lá số. KHÔNG có tool xoá, không đổi chế độ công khai, không gọi LLM.
  */
@@ -11,7 +11,11 @@ import { exportChart, exportPalace, exportPeriod, PERIOD_KINDS, BRANCHES } from 
 import { TIME_BRANCHES, type PeriodKind } from "@/lib/iztro-service";
 import { createChartFor, listVersions, sanitizeBirthInput, updateChartFor, type Actor } from "@/lib/server/chart-store";
 import { listAgentCharts, loadAgentChart, type AgentChart, type Principal } from "./access";
-import { KNOWLEDGE_KINDS, lookupKnowledge, type KnowledgeKind } from "./knowledge-lookup";
+import { calculateCanXuongFromBirthInput } from "@/lib/can-xuong";
+import { CAN_XUONG_CA } from "@/lib/can-xuong-ca";
+import { loadCanXuongInterpretation } from "@/lib/server/can-xuong-db";
+import { exportTimeline, TIMELINE_MAX_SPAN } from "@/lib/server/timeline-export";
+import { KNOWLEDGE_KINDS, lookupKnowledge, renderSearch, searchKnowledge, type KnowledgeKind, type SearchDoc } from "./knowledge-lookup";
 import { SCOPE_READ, SCOPE_WRITE } from "./oauth";
 
 export interface ToolContext {
@@ -93,8 +97,33 @@ export const TOOLS = [
   {
     name: "get_period",
     title: "Vận hạn",
-    description: "Giai đoạn đang chọn của một lá số: tuổi, can giai đoạn, Mệnh giai đoạn, phi hóa giai đoạn và nơi đáp, cung đổi tên, lưu sao của năm.",
+    description: "Giai đoạn đang chọn của một lá số: tuổi (Đại hạn: khoảng tuổi; Lưu niên / Tiểu hạn: tuổi âm + Đại hạn đang chứa năm đó), can giai đoạn, Mệnh giai đoạn, phi hóa giai đoạn và nơi đáp, cung đổi tên, lưu sao của năm. Xem cả đời / nhiều năm một lượt: get_timeline.",
     inputSchema: { type: "object", properties: { ...chartIdProp, ...periodProps }, required: ["chart_id"], additionalProperties: false },
+    annotations: READ_ONLY,
+  },
+  {
+    name: "get_timeline",
+    title: "Dòng vận hạn",
+    description:
+      "Dòng thời gian vận hạn của một lá số: đủ 12 Đại hạn (khoảng tuổi, khoảng năm, cung, can, phi hóa Đại hạn, Đại hạn đang chạy) và từng năm trong khoảng from_year–to_year (can chi, tuổi âm, Đại hạn chứa năm đó, Mệnh + phi hóa Lưu niên, Mệnh Tiểu hạn). Mặc định: năm nay tới 9 năm sau. Không có lưu nguyệt / lưu nhật (cố ý). Mốc để đọc xu hướng, không phải lịch sự kiện.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        ...chartIdProp,
+        from_year: { type: "integer", minimum: 1900, maximum: 2200, description: "Năm đầu (mặc định năm nay)." },
+        to_year: { type: "integer", minimum: 1900, maximum: 2200, description: `Năm cuối (mặc định from_year + 9; tối đa ${TIMELINE_MAX_SPAN} năm một lần).` },
+        format: periodProps.format,
+      },
+      required: ["chart_id"], additionalProperties: false,
+    },
+    annotations: READ_ONLY,
+  },
+  {
+    name: "get_can_xuong",
+    title: "Cân xương",
+    description:
+      "Cân xương (Viên Thiên Cương) của một lá số: quy ngày giờ sinh ra âm lịch, trọng lượng năm / tháng / ngày / giờ, tổng lượng chỉ, bài ca cổ, và luận giải đã duyệt (nhóm, chủ đề, quan sát, khi thuận, khi nghịch, gợi ý quan sát). Lăng kính dân gian, không phải kết luận số phận.",
+    inputSchema: { type: "object", properties: { ...chartIdProp, format: periodProps.format }, required: ["chart_id"], additionalProperties: false },
     annotations: READ_ONLY,
   },
   {
@@ -129,6 +158,23 @@ export const TOOLS = [
         name: { type: "string", description: "Tên cần tra (không phân biệt dấu/hoa thường)." },
       },
       required: ["kind"], additionalProperties: false,
+    },
+    annotations: READ_ONLY,
+  },
+  {
+    name: "search_knowledge",
+    title: "Tìm toàn văn",
+    description:
+      "Tìm theo NỘI DUNG trong kho kiến thức (sao, cung, Tứ Hóa, độ sáng, chi, cách cục, Tràng Sinh, Thân cư) — không cần biết tên mục. Không phân biệt hoa thường; từ gõ có dấu so đúng dấu, không dấu so bỏ dấu; nhiều từ (mọi từ phải có), xếp hạng: khớp tên > nguyên cụm > rải rác; trả trích đoạn + cách đọc đủ (lookup_knowledge). Truyền chart_id để tìm thêm trong luận giải AI đã lưu của lá số đó. Vd: \"cô độc\", \"bạo phát bạo tàn\", \"tu tâm buông bỏ\".",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string", minLength: 1, maxLength: 120, description: "Từ / cụm từ cần tìm (có dấu hay không đều được)." },
+        kinds: { type: "array", items: { type: "string", enum: KNOWLEDGE_KINDS }, description: "Chỉ tìm trong các loại này (bỏ trống = tất cả)." },
+        chart_id: { type: "string", description: "Tuỳ chọn: tìm thêm trong luận giải đã lưu của lá số này." },
+        limit: { type: "integer", minimum: 1, maximum: 30, default: 10, description: "Số kết quả tối đa." },
+      },
+      required: ["query"], additionalProperties: false,
     },
     annotations: READ_ONLY,
   },
@@ -218,6 +264,39 @@ function birthSummary(c: AgentChart) {
   };
 }
 
+function canXuongMarkdown(
+  name: string,
+  r: ReturnType<typeof calculateCanXuongFromBirthInput>,
+  ca: (typeof CAN_XUONG_CA)[number] | null,
+  it: Awaited<ReturnType<typeof loadCanXuongInterpretation>>,
+): string {
+  const l = r.lunar;
+  const md = [
+    `# ${name} — Cân xương`,
+    "",
+    "> Lăng kính dân gian (Viên Thiên Cương), không phải kết luận số phận.",
+    "",
+    `- Âm lịch: ngày ${l.day} tháng ${l.month}${l.isLeapMonth ? " nhuận" : ""} năm ${l.yearLabel} (${l.year}), giờ ${l.hourBranch}`,
+    ...r.parts.map((p) => `- ${p.label}: ${p.value} = ${p.weight}`),
+    `- **Tổng: ${r.totalWeight}**${it ? ` · nhóm: ${it.band_label_vi}` : ca ? ` · nhóm: ${ca.band}` : ""}`,
+  ];
+  if (ca) md.push("", "## Bài ca", "", `> ${ca.ca}`);
+  if (it) {
+    md.push(
+      "", "## Luận giải", "",
+      ...(it.themes.length ? [`- Chủ đề: ${it.themes.join(", ")}`, ""] : []),
+      it.observation_text, "",
+      `**Khi thuận.** ${it.light_side}`, "",
+      `**Khi nghịch.** ${it.shadow_side}`, "",
+      `**Gợi ý quan sát.** ${it.observation_hint}`,
+    );
+  } else {
+    md.push("", "## Tóm tắt", "", r.summary);
+  }
+  md.push("", "## Lưu ý", "", ...r.caveats.map((c) => `- ${c}`), ...(it?.safety_note ? [`- ${it.safety_note}`] : []));
+  return md.join("\n");
+}
+
 const BIRTH_KEYS = ["name", "gender", "calendar", "date", "timeIndex", "isLeapMonth", "birthPlace", "options"] as const;
 
 export async function callTool(name: string, args: Record<string, unknown>, ctx: ToolContext): Promise<ToolResult> {
@@ -253,6 +332,27 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
         const c = await requireChart(ctx, args);
         const r = await exportPeriod(c.chart, opts);
         return text(format === "json" ? pretty(r.json) : r.markdown);
+      }
+      case "get_timeline": {
+        const { format } = periodArgs({ format: args.format });
+        const thisYear = new Date().getFullYear();
+        const from = args.from_year === undefined ? thisYear : args.from_year;
+        if (typeof from !== "number" || !Number.isInteger(from) || from < 1900 || from > 2200) throw new ToolArgError("from_year không hợp lệ");
+        const to = args.to_year === undefined ? Math.min(from + 9, 2200) : args.to_year;
+        if (typeof to !== "number" || !Number.isInteger(to) || to < from || to > 2200) throw new ToolArgError("to_year không hợp lệ (phải ≥ from_year)");
+        if (to - from + 1 > TIMELINE_MAX_SPAN) throw new ToolArgError(`Tối đa ${TIMELINE_MAX_SPAN} năm một lần.`);
+        const c = await requireChart(ctx, args);
+        const r = exportTimeline(c.chart, { fromYear: from, toYear: to, thisYear });
+        return text(format === "json" ? pretty(r.json) : r.markdown);
+      }
+      case "get_can_xuong": {
+        const { format } = periodArgs({ format: args.format });
+        const c = await requireChart(ctx, args);
+        const result = calculateCanXuongFromBirthInput(c.chart.input);
+        const ca = CAN_XUONG_CA[result.totalChi] ?? null;
+        const interpretation = await loadCanXuongInterpretation(result.totalChi, result.version);
+        if (format === "json") return text(pretty({ result, ca, interpretation }));
+        return text(canXuongMarkdown(c.chart.name, result, ca, interpretation));
       }
       case "list_chart_history": {
         const c = await requireChart(ctx, args);
@@ -292,6 +392,30 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
         const n = args.name === undefined ? "" : args.name;
         if (typeof n !== "string" || n.length > 80) throw new ToolArgError("name không hợp lệ");
         return text(await lookupKnowledge(kind, n));
+      }
+      case "search_knowledge": {
+        const q = args.query;
+        if (typeof q !== "string" || !q.trim() || q.length > 120) throw new ToolArgError("Thiếu query (tối đa 120 ký tự).");
+        const kinds = args.kinds === undefined ? [...KNOWLEDGE_KINDS] : args.kinds;
+        if (!Array.isArray(kinds) || !kinds.every((k) => KNOWLEDGE_KINDS.includes(k as KnowledgeKind))) throw new ToolArgError("kinds không hợp lệ");
+        const limit = args.limit === undefined ? 10 : args.limit;
+        if (typeof limit !== "number" || !Number.isInteger(limit) || limit < 1 || limit > 30) throw new ToolArgError("limit không hợp lệ (1–30)");
+        const docs: SearchDoc[] = [];
+        let note = `kho kiến thức${args.kinds === undefined ? "" : `: ${kinds.join(", ")}`}`;
+        if (args.chart_id !== undefined) {
+          const c = await requireChart(ctx, args);
+          const { results } = await getDB()
+            .prepare("select cache_key, scope, layer, branch, domain, period_key, text from llm_cache where chart_id = ?1 order by created_at desc limit 300")
+            .bind(c.chart.id)
+            .all<Record<string, string | null>>();
+          for (const r of results) {
+            const where = [r.scope, r.branch, r.domain, r.period_key, r.layer].filter(Boolean).join(" · ");
+            docs.push({ kind: "luận giải đã lưu", title: `${c.chart.name} — ${where}`, ref: `get_saved_reading chart_id=${c.chart.id} id="${r.cache_key}"`, keys: [], fields: { "Nội dung": String(r.text ?? "") } });
+          }
+          note += ` + ${results.length} luận giải đã lưu của ${c.chart.name}`;
+        }
+        const hits = await searchKnowledge(q, { kinds: kinds as KnowledgeKind[], extra: docs, limit });
+        return text(renderSearch(q.trim(), hits, note));
       }
       case "create_chart": {
         const s = sanitizeBirthInput(args);
