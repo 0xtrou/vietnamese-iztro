@@ -1,4 +1,8 @@
-/** lookup_knowledge — tra cứu kiến thức tĩnh (sao / cung / Tứ Hóa / độ sáng / chi / cách cục / vòng Tràng Sinh / Thân cư) từ D1. Chỉ đọc. */
+/**
+ * lookup_knowledge — tra cứu kiến thức tĩnh (sao / cung / Tứ Hóa / độ sáng / chi / cách cục / vòng Tràng Sinh / Thân cư) từ D1.
+ * search_knowledge — tìm toàn văn (không dấu, nhiều từ, xếp hạng, trích đoạn) trên cùng các mục đó. Chỉ đọc.
+ * Kho nhỏ (vài trăm mục) và đã cache trong isolate → tìm trong bộ nhớ, không cần bảng FTS.
+ */
 
 import { getDB, parseJsonColumns } from "@/lib/db/d1";
 import { KNOWLEDGE_JSON_COLUMNS } from "@/lib/db/knowledge-json-columns";
@@ -12,11 +16,21 @@ export function fold(s: string): string {
   return s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "d").toLowerCase().trim();
 }
 
+/** Tách từ sau khi bỏ dấu; "_" "|" "–" … đều là ranh giới. */
+export function tokens(s: string): string[] {
+  return fold(s).split(/[^a-z0-9]+/).filter(Boolean);
+}
+
 function pick<T>(rows: T[], name: string, keys: (r: T) => string[]): T[] {
   const q = fold(name);
   const exact = rows.filter((r) => keys(r).some((k) => fold(k) === q));
   if (exact.length) return exact;
-  return rows.filter((r) => keys(r).some((k) => fold(k).includes(q))).slice(0, 5);
+  const sub = rows.filter((r) => keys(r).some((k) => fold(k).includes(q)));
+  if (sub.length) return sub.slice(0, 5);
+  // Dự phòng: mọi từ của truy vấn đều có trong tên (không cần đúng thứ tự / liền nhau), vd "phu tuong" → "Phủ Tướng triều viên".
+  const qt = tokens(name);
+  if (!qt.length) return [];
+  return rows.filter((r) => keys(r).some((k) => { const kt = tokens(k); return qt.every((t) => kt.includes(t)); })).slice(0, 5);
 }
 
 function md(title: string, fields: Record<string, unknown>): string {
@@ -52,82 +66,310 @@ async function loadCachCuc(): Promise<CachCucRow[]> {
   return rows;
 }
 
-/** Trả markdown. `name` rỗng → liệt kê tên các mục của loại đó. */
-export async function lookupKnowledge(kind: KnowledgeKind, name: string): Promise<string> {
-  const dump = kind === "cach_cuc" ? null : await loadKnowledgeDump();
-  const q = name.trim();
-  let out: string[] = [];
-  let names: string[] = [];
+interface Entry {
+  kind: KnowledgeKind;
+  /** Tiêu đề khi in ra. */
+  title: string;
+  /** Tên dùng để so khớp (lookup) và chấm điểm tên (search). */
+  keys: string[];
+  /** Dòng trong danh sách khi name rỗng. */
+  listName: string;
+  /** Tên đưa vào gợi ý lookup_knowledge (mặc định keys[0]). */
+  refName?: string;
+  fields: Record<string, unknown>;
+}
 
+async function entriesOf(kind: KnowledgeKind): Promise<Entry[]> {
+  if (kind === "cach_cuc") {
+    return (await loadCachCuc()).map((r) => ({
+      kind, title: r.vi_label || r.name, keys: [r.name, r.vi_label], listName: r.vi_label || r.name, refName: r.vi_label || r.name,
+      fields: { "Nhóm": [r.category, r.subcategory].filter(Boolean).join(" / "), "Hạng": r.tier === "kinh_dien" ? "Cách kinh điển" : "Phối hợp phụ", "Loại": CACH_TYPE_VI[r.cach_type ?? "cach"] ?? null, "Lý do xếp loại": r.ly_do_loai, "Sao cần có": r.required_stars, "Hình mẫu": r.archetype, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side, "Tóm tắt": r.outcome_summary },
+    }));
+  }
+  const dump = await loadKnowledgeDump();
   switch (kind) {
-    case "star": {
-      const rows = dump!.stars;
-      names = rows.map((r) => r.name);
-      out = (q ? pick(rows, q, (r) => [r.name]) : []).map((r) =>
-        md(`${r.name} (${r.category})`, { "Ngũ hành": r.ngu_hanh, "Hình mẫu": r.archetype, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side, "Theo độ sáng": r.brightness_notes, "Hay đi cùng": r.partners }));
-      break;
-    }
-    case "palace": {
-      const rows = dump!.palaces;
-      names = rows.map((r) => r.name);
-      out = (q ? pick(rows, q, (r) => [r.name]) : []).map((r) =>
-        md(`Cung ${r.name}`, { "Bản chất": r.essence, "Đời thường": r.domain, "Tâm lý": r.psychological, "Nghiệp duyên": r.spiritual, "Chiều đời sống": (r.dimensions ?? []).map((d) => `${d.name}: ${d.note}`) }));
-      break;
-    }
-    case "mutagen": {
-      const rows = dump!.mutagens;
-      names = rows.map((r) => r.vi_label);
-      out = (q ? pick(rows, q, (r) => [r.key, r.vi_label]) : []).map((r) =>
-        md(`Hóa ${r.vi_label}`, { "Mô tả": r.description, "Phi hóa đi ra": r.outgoing_meaning, "Tự hóa": r.self_meaning, "Đáp vào": r.landing_meaning, "Thuận": r.light_side, "Nghịch": r.shadow_side }));
-      break;
-    }
-    case "brightness": {
-      const rows = dump!.brightness;
-      names = rows.map((r) => r.vi_label);
-      out = (q ? pick(rows, q, (r) => [r.key, r.vi_label]) : []).map((r) =>
-        md(`Độ sáng ${r.vi_label}`, { "Sức phát": r.energy_level, "Mô tả": r.description, "Ý nghĩa": r.meaning }));
-      break;
-    }
-    case "branch": {
-      const rows = dump!.branchRelations;
-      names = rows.map((r) => r.branch);
-      out = (q ? pick(rows, q, (r) => [r.branch]) : []).map((r) =>
-        md(`Chi ${r.branch}`, { "Hình mẫu": r.archetype, "Khuynh hướng": r.tendencies, "Ngũ hành": r.ngu_hanh, "Âm dương": r.yang_yin, "Mùa": r.season, [`Nhị hợp ${r.nhi_hop_partner ?? ""}`]: r.nhi_hop_meaning, [`Lục xung ${r.luc_xung_partner ?? ""}`]: r.luc_xung_meaning, [`Lục hại ${r.luc_hai_partner ?? ""}`]: r.luc_hai_meaning }));
-      break;
-    }
+    case "star":
+      return dump.stars.map((r) => ({
+        kind, title: `${r.name} (${r.category})`, keys: [r.name], listName: r.name,
+        fields: { "Ngũ hành": r.ngu_hanh, "Hình mẫu": r.archetype, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side, "Theo độ sáng": r.brightness_notes, "Hay đi cùng": r.partners },
+      }));
+    case "palace":
+      return dump.palaces.map((r) => ({
+        kind, title: `Cung ${r.name}`, keys: [r.name], listName: r.name,
+        fields: { "Bản chất": r.essence, "Đời thường": r.domain, "Tâm lý": r.psychological, "Nghiệp duyên": r.spiritual, "Chiều đời sống": (r.dimensions ?? []).map((d) => `${d.name}: ${d.note}`) },
+      }));
+    case "mutagen":
+      return dump.mutagens.map((r) => ({
+        kind, title: `Hóa ${r.vi_label}`, keys: [r.key, r.vi_label], listName: r.vi_label, refName: r.vi_label,
+        fields: { "Mô tả": r.description, "Phi hóa đi ra": r.outgoing_meaning, "Tự hóa": r.self_meaning, "Đáp vào": r.landing_meaning, "Thuận": r.light_side, "Nghịch": r.shadow_side },
+      }));
+    case "brightness":
+      return dump.brightness.map((r) => ({
+        kind, title: `Độ sáng ${r.vi_label}`, keys: [r.key, r.vi_label], listName: r.vi_label, refName: r.vi_label,
+        fields: { "Sức phát": r.energy_level, "Mô tả": r.description, "Ý nghĩa": r.meaning },
+      }));
+    case "branch":
+      return dump.branchRelations.map((r) => ({
+        kind, title: `Chi ${r.branch}`, keys: [r.branch], listName: r.branch,
+        fields: { "Hình mẫu": r.archetype, "Khuynh hướng": r.tendencies, "Ngũ hành": r.ngu_hanh, "Âm dương": r.yang_yin, "Mùa": r.season, [`Nhị hợp ${r.nhi_hop_partner ?? ""}`]: r.nhi_hop_meaning, [`Lục xung ${r.luc_xung_partner ?? ""}`]: r.luc_xung_meaning, [`Lục hại ${r.luc_hai_partner ?? ""}`]: r.luc_hai_meaning },
+      }));
     case "trang_sinh": {
       // Tra sao (vd "Lâm Quan") hoặc bộ tam hợp (vd "quan_tu_duong", "Lâm Quan – Tử – Dưỡng", "quan_tu_duong|menh_tai_quan").
-      const rows = dump!.trangSinh ?? [];
       const triadOf = (r: { key: string }) => r.key.split("|")[0] as TrangSinhTriadKey;
       const groupLabel = (r: { key: string }) => {
         const g = r.key.split("|")[1] as PalaceGroupKey;
         return g === "chung" ? "chung" : PALACE_GROUPS[g]?.label ?? g;
       };
-      names = rows.map((r) => (r.kind === "star" ? r.key : `${r.key} — ${r.title}`));
-      out = (q ? pick(rows, q, (r) => (r.kind === "star" ? [r.key, r.title] : [r.key, r.title, triadOf(r), TRANG_SINH_TRIADS[triadOf(r)]?.label ?? ""])) : []).map((r) =>
+      return (dump.trangSinh ?? []).map((r) =>
         r.kind === "star"
-          ? md(`Sao Tràng Sinh: ${r.key} — ${r.title}`, { "Bản chất": r.essence, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side, "Khi ở cung": r.palace_notes })
-          : md(`Bộ tam hợp ${TRANG_SINH_TRIADS[triadOf(r)]?.label ?? r.key} · ${groupLabel(r) === "chung" ? "bản chung" : `nhóm cung ${groupLabel(r)}`} — ${r.title}`, { "Ba sao": r.stars, "Bản chất": r.essence, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side }));
-      break;
+          ? {
+              kind, title: `Sao Tràng Sinh: ${r.key} — ${r.title}`, keys: [r.key, r.title], listName: r.key,
+              fields: { "Bản chất": r.essence, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side, "Khi ở cung": r.palace_notes },
+            }
+          : {
+              kind,
+              title: `Bộ tam hợp ${TRANG_SINH_TRIADS[triadOf(r)]?.label ?? r.key} · ${groupLabel(r) === "chung" ? "bản chung" : `nhóm cung ${groupLabel(r)}`} — ${r.title}`,
+              keys: [r.key, r.title, triadOf(r), TRANG_SINH_TRIADS[triadOf(r)]?.label ?? ""], listName: `${r.key} — ${r.title}`,
+              fields: { "Ba sao": r.stars, "Bản chất": r.essence, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side },
+            },
+      );
     }
-    case "than_cu": {
-      // Thân cư 6 cung (Mệnh, Phúc Đức, Quan Lộc, Thiên Di, Tài Bạch, Phu Thê). Tra "Quan Lộc" hoặc "Thân cư Quan Lộc".
-      const rows = dump!.thanCu ?? [];
-      names = rows.map((r) => `${r.key} — ${r.title}`);
-      const qq = q.replace(/^\s*thân\s*cư\s*/i, "");
-      out = (q ? pick(rows, qq, (r) => [r.key, r.title]) : []).map((r) =>
-        md(`Thân cư ${r.key} — ${r.title}`, { "Bản chất": r.essence, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side }));
-      break;
-    }
-    case "cach_cuc": {
-      const rows = await loadCachCuc();
-      names = rows.map((r) => r.vi_label || r.name);
-      out = (q ? pick(rows, q, (r) => [r.name, r.vi_label]) : []).map((r) =>
-        md(r.vi_label || r.name, { "Nhóm": [r.category, r.subcategory].filter(Boolean).join(" / "), "Hạng": r.tier === "kinh_dien" ? "Cách kinh điển" : "Phối hợp phụ", "Loại": CACH_TYPE_VI[r.cach_type ?? "cach"] ?? null, "Lý do xếp loại": r.ly_do_loai, "Sao cần có": r.required_stars, "Hình mẫu": r.archetype, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side, "Tóm tắt": r.outcome_summary }));
-      break;
+    case "than_cu":
+      // Thân cư 6 cung (Mệnh, Phúc Đức, Quan Lộc, Thiên Di, Tài Bạch, Phu Thê).
+      return (dump.thanCu ?? []).map((r) => ({
+        kind, title: `Thân cư ${r.key} — ${r.title}`, keys: [r.key, r.title], listName: `${r.key} — ${r.title}`,
+        fields: { "Bản chất": r.essence, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side },
+      }));
+  }
+  return [];
+}
+
+/** Trả markdown. `name` rỗng → liệt kê tên các mục của loại đó. */
+export async function lookupKnowledge(kind: KnowledgeKind, name: string): Promise<string> {
+  const entries = await entriesOf(kind);
+  const q = name.trim();
+  if (!q) return `Các mục "${kind}" có trong kho kiến thức (${entries.length}):\n${entries.map((e) => `- ${e.listName}`).join("\n")}`;
+  // Thân cư: chấp nhận "Thân cư Quan Lộc".
+  const qq = kind === "than_cu" ? q.replace(/^\s*thân\s*cư\s*/i, "") : q;
+  const out = pick(entries, qq, (e) => e.keys).map((e) => md(e.title, e.fields));
+  if (!out.length) return `Không tìm thấy "${q}" trong "${kind}". Gọi lại với name rỗng để xem danh sách, hoặc dùng search_knowledge để tìm theo nội dung.`;
+  return out.join("\n\n");
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Tìm toàn văn
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Văn bản phẳng của một giá trị field (mảng / object lồng → nối lại). */
+function flat(v: unknown): string {
+  if (v === null || v === undefined) return "";
+  if (Array.isArray(v)) return v.map(flat).filter(Boolean).join("; ");
+  if (typeof v === "object") return Object.entries(v as Record<string, unknown>).map(([k, x]) => `${k}: ${flat(x)}`).join("; ");
+  return String(v);
+}
+
+export interface SearchDoc {
+  kind: string;
+  title: string;
+  /** Gợi ý cách lấy đủ nội dung. */
+  ref: string;
+  keys: string[];
+  fields: Record<string, string>;
+}
+
+export interface SearchHit {
+  kind: string;
+  title: string;
+  ref: string;
+  score: number;
+  field: string;
+  snippet: string;
+}
+
+/**
+ * Hai bản chuẩn hoá GIỮ VỊ TRÍ (cùng độ dài UTF-16 với văn bản NFC gốc), để cắt trích đoạn từ văn bản gốc:
+ *  - fold: bỏ dấu + thường ("Tử" → "tu") — cho từ khoá gõ không dấu;
+ *  - lower: giữ dấu + thường ("Tử" → "tử") — cho từ khoá gõ có dấu (tránh "tu" khớp cả Tử / Tứ / Tư).
+ * Chữ Việt dựng sẵn (NFC) → NFD = 1 chữ gốc + dấu, bỏ dấu là còn đúng 1 ký tự, nên làm cả chuỗi bằng hàm native
+ * (nhanh). Văn bản lạ làm lệch độ dài → làm từng ký tự.
+ */
+interface Aligned { text: string; fold: string; lower: string }
+function align(s: string): Aligned {
+  const text = s.normalize("NFC");
+  const lower = text.toLowerCase();
+  const folded = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase();
+  if (folded.length === text.length && lower.length === text.length) return { text, fold: folded, lower };
+  let fs = "";
+  let ls = "";
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const a = fold(ch);
+    const b = ch.toLowerCase();
+    fs += a.length === 1 ? a : a.length === 0 ? " " : a[0];
+    ls += b.length === 1 ? b : b.length === 0 ? " " : b[0];
+  }
+  return { text, fold: fs, lower: ls };
+}
+
+const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+interface Term { text: string; accented: boolean; re: RegExp }
+function parseTerms(query: string): Term[] {
+  const seen = new Set<string>();
+  const out: Term[] = [];
+  for (const raw of query.normalize("NFC").toLowerCase().split(/[^\p{L}\p{N}]+/u)) {
+    if (!raw) continue;
+    const f = fold(raw);
+    const accented = f !== raw;
+    const text = accented ? raw : f;
+    if (!text || seen.has(text)) continue;
+    seen.add(text);
+    out.push({ text, accented, re: new RegExp(`(^|[^\\p{L}\\p{N}])${esc(text)}(?=$|[^\\p{L}\\p{N}])`, "gu") });
+  }
+  return out;
+}
+const view = (a: Aligned, t: Term) => (t.accented ? a.lower : a.fold);
+function countWord(a: Aligned, t: Term): number {
+  const s = view(a, t);
+  if (!s.includes(t.text)) return 0; // lọc nhanh bằng indexOf trước khi chạy regex
+  t.re.lastIndex = 0;
+  let n = 0;
+  while (t.re.exec(s) && n < 5) n++;
+  return n || 0.5; // 0.5 = chỉ khớp một phần từ (vd "phat" trong "phatthanh")
+}
+
+interface Prepared {
+  doc: SearchDoc;
+  key: Aligned;
+  keyFoldWords: Set<string>;
+  keyLowerWords: Set<string>;
+  keyFoldExact: Set<string>;
+  fields: { k: string; a: Aligned }[];
+  /** Toàn bộ tên + nội dung nối lại, để loại sớm mục thiếu từ. */
+  allFold: string;
+  allLower: string;
+}
+function prepare(doc: SearchDoc): Prepared {
+  const key = align(doc.keys.join(" | "));
+  const fields = Object.entries(doc.fields).map(([k, v]) => ({ k, a: align(v) }));
+  return {
+    doc, key, fields,
+    keyFoldWords: new Set(key.fold.split(/[^\p{L}\p{N}]+/u).filter(Boolean)),
+    keyLowerWords: new Set(key.lower.split(/[^\p{L}\p{N}]+/u).filter(Boolean)),
+    keyFoldExact: new Set(doc.keys.map(fold)),
+    allFold: [key.fold, ...fields.map((f) => f.a.fold)].join("\n"),
+    allLower: [key.lower, ...fields.map((f) => f.a.lower)].join("\n"),
+  };
+}
+
+function snippet(a: Aligned, terms: Term[], phraseAt: number): string {
+  let at = phraseAt;
+  if (at < 0) {
+    for (const t of terms) {
+      t.re.lastIndex = 0;
+      const m = t.re.exec(view(a, t));
+      if (m) { at = m.index + m[1].length; break; }
     }
   }
-  if (!q) return `Các mục "${kind}" có trong kho kiến thức (${names.length}):\n${names.map((n) => `- ${n}`).join("\n")}`;
-  if (!out.length) return `Không tìm thấy "${q}" trong "${kind}". Gọi lại với name rỗng để xem danh sách.`;
-  return out.join("\n\n");
+  if (at < 0) at = 0;
+  const from = Math.max(0, at - 70);
+  const to = Math.min(a.text.length, at + 150);
+  return `${from > 0 ? "…" : ""}${a.text.slice(from, to).replace(/\s+/g, " ").trim()}${to < a.text.length ? "…" : ""}`;
+}
+
+/**
+ * Chấm điểm: mọi từ phải xuất hiện (AND) ở tên hoặc nội dung. Từ gõ có dấu so đúng dấu, không dấu so bỏ dấu.
+ * Tên: trùng từ +6, tiền tố +3. Nội dung: mỗi lần trùng nguyên từ +1 (tối đa 5 / field), khớp một phần +0.5.
+ * Nguyên cụm (nhiều từ liền nhau): +20 ở tên, +8 mỗi field. Tên trùng hẳn truy vấn: +200.
+ */
+function rank(items: Prepared[], query: string, limit: number): SearchHit[] {
+  const terms = parseTerms(query);
+  if (!terms.length) return [];
+  const phraseF = terms.length > 1 ? terms.map((t) => fold(t.text)).join(" ") : "";
+  const phraseL = terms.length > 1 && terms.some((t) => t.accented) ? terms.map((t) => t.text).join(" ") : "";
+  const qFold = fold(query);
+  const phraseRe = phraseF
+    ? new RegExp((phraseL ? terms.map((t) => t.text) : terms.map((t) => fold(t.text))).map(esc).join("[^\\p{L}\\p{N}]+"), "gu")
+    : null;
+  const hits: SearchHit[] = [];
+  for (const it of items) {
+    if (!terms.every((t) => (t.accented ? it.allLower : it.allFold).includes(t.text))) continue;
+    let score = 0;
+    let ok = true;
+    const perField = it.fields.map(() => 0);
+    for (const t of terms) {
+      const words = t.accented ? it.keyLowerWords : it.keyFoldWords;
+      let inKey = words.has(t.text) ? 6 : 0;
+      if (!inKey) for (const w of words) if (w.startsWith(t.text)) { inKey = 3; break; }
+      let inBody = 0;
+      it.fields.forEach((f, i) => { const n = countWord(f.a, t); if (n >= 1) perField[i]++; inBody += n; });
+      if (!inKey && !inBody) { ok = false; break; }
+      score += inKey + inBody;
+    }
+    if (!ok) continue;
+    let bestI = -1;
+    let bestN = 0;
+    let bestPhraseAt = -1;
+    if (phraseRe) {
+      const hasPhrase = (a: Aligned) => { phraseRe.lastIndex = 0; return phraseRe.test(phraseL ? a.lower : a.fold); };
+      if (hasPhrase(it.key)) score += 20;
+      it.fields.forEach((f, i) => { if (hasPhrase(f.a)) { score += 8; perField[i] += terms.length; } });
+    }
+    if (it.keyFoldExact.has(qFold)) score += 200; // gõ đúng tên → luôn đứng đầu
+    perField.forEach((n, i) => { if (n > bestN) { bestN = n; bestI = i; } });
+    if (bestI >= 0 && phraseRe) {
+      const f = it.fields[bestI];
+      phraseRe.lastIndex = 0;
+      const m = phraseRe.exec(phraseL ? f.a.lower : f.a.fold); // tìm trên bản chưa gộp → vị trí khớp văn bản gốc
+      if (m) bestPhraseAt = m.index;
+    }
+    const best = bestI >= 0 ? it.fields[bestI] : null;
+    hits.push({
+      kind: it.doc.kind, title: it.doc.title, ref: it.doc.ref, score: Math.round(score * 10) / 10,
+      field: best ? best.k : "Tên",
+      snippet: best ? snippet(best.a, terms, bestPhraseAt) : it.doc.keys.filter(Boolean).join(" · "),
+    });
+  }
+  return hits.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title)).slice(0, limit);
+}
+
+export function searchDocs(docs: SearchDoc[], query: string, limit: number): SearchHit[] {
+  return rank(docs.map(prepare), query, limit);
+}
+
+// Chỉ mục kho kiến thức: dựng một lần / loại, giữ 5 phút (cùng nhịp cache kiến thức).
+const INDEX_TTL_MS = 5 * 60_000;
+const indexCache = new Map<KnowledgeKind, { at: number; items: Prepared[] }>();
+
+async function knowledgeIndex(kind: KnowledgeKind): Promise<Prepared[]> {
+  const hit = indexCache.get(kind);
+  if (hit && Date.now() - hit.at < INDEX_TTL_MS) return hit.items;
+  const items = (await entriesOf(kind)).map((e) => {
+    const fields: Record<string, string> = {};
+    for (const [k, v] of Object.entries(e.fields)) { const t = flat(v); if (t) fields[k] = t; }
+    return prepare({ kind, title: e.title, ref: `lookup_knowledge kind=${kind} name="${e.refName ?? e.keys.find(Boolean) ?? e.title}"`, keys: e.keys.filter(Boolean), fields });
+  });
+  indexCache.set(kind, { at: Date.now(), items });
+  return items;
+}
+
+export function clearKnowledgeSearchCache() {
+  indexCache.clear();
+}
+
+/** Tìm toàn văn trong kho kiến thức (lọc theo loại) + tài liệu thêm (vd luận giải đã lưu của một lá số). */
+export async function searchKnowledge(query: string, opts: { kinds?: readonly KnowledgeKind[]; extra?: SearchDoc[]; limit: number }): Promise<SearchHit[]> {
+  const items: Prepared[] = [];
+  for (const k of opts.kinds ?? KNOWLEDGE_KINDS) items.push(...(await knowledgeIndex(k)));
+  for (const d of opts.extra ?? []) items.push(prepare(d));
+  return rank(items, query, opts.limit);
+}
+
+export function renderSearch(query: string, hits: SearchHit[], scopeNote: string): string {
+  if (!hits.length) return `Không có kết quả cho "${query}" (${scopeNote}). Thử ít từ hơn, bỏ dấu, hoặc từ đồng nghĩa.`;
+  const lines = [`# Kết quả tìm "${query}" (${hits.length}, ${scopeNote})`, ""];
+  hits.forEach((h, i) => {
+    lines.push(`${i + 1}. **${h.title}** · ${h.kind} · điểm ${h.score}`, `   - ${h.field}: ${h.snippet}`, `   - Đọc đủ: ${h.ref}`);
+  });
+  return lines.join("\n");
 }

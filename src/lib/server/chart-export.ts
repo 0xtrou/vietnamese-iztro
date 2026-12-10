@@ -47,6 +47,7 @@ import { dimensionsOf, originOf } from "@/lib/palace-meanings";
 import { ELEMENT_LABELS, elementOf } from "@/lib/star-elements";
 import { PROMPT_VERSION } from "@/lib/llm-cache";
 import type { ChartRow } from "@/lib/actions/chart";
+import { decadeOfAge, timelineAge } from "@/lib/server/timeline-export";
 
 export type ExportLevel = "overview" | "full";
 
@@ -123,6 +124,10 @@ export interface ExportPeriod {
   label: string;
   refYear: number;
   ageRange: [number, number] | null;
+  /** Tuổi âm trong năm tham chiếu (Lưu niên / Tiểu hạn). */
+  age?: number;
+  /** Đại hạn chứa năm tham chiếu (Lưu niên / Tiểu hạn). */
+  decade?: { branch: string; natalPalace: string; ageRange: [number, number] } | null;
   stem: string | null;
   startBranch: string | null;
   soulPalaceName: string | null;
@@ -366,12 +371,15 @@ function toCachCuc(m: CachCucHit): ExportPalace["cachCuc"][number] {
 function buildPeriodExport(astrolabe: Astrolabe, period: PeriodInfo): ExportPeriod {
   const pk = buildPeriodKnowledgePack({ astrolabe, period });
   const phi = resolvePhiHoa(astrolabe, period);
+  const yearScoped = period.kind === "yearly" || period.kind === "ageYearly";
+  const age = yearScoped ? timelineAge(astrolabe, period.refYear) : undefined;
   return {
     kind: period.kind,
     kindLabel: PERIOD_KIND_LABEL[period.kind],
     label: period.label,
     refYear: period.refYear,
     ageRange: period.ageRange ?? null,
+    ...(age !== undefined ? { age, decade: decadeOfAge(astrolabe, age) } : {}),
     stem: period.heavenlyStem,
     startBranch: period.startBranch,
     soulPalaceName: pk.periodMingPalaceName,
@@ -568,7 +576,8 @@ export function exportChart(chart: ChartRow, opts: ExportOptions): Promise<Chart
 }
 
 /** `branchOrName`: chi ("Dần") hoặc tên cung theo giai đoạn ("Tài Bạch"). null nếu không khớp. */
-export async function exportPalace(chart: ChartRow, branchOrName: string, opts: ExportOptions): Promise<PalaceExport | null> {
+/** `layers`: tầng văn xuôi in ra markdown (mặc định cả ba). JSON luôn giữ đủ. */
+export async function exportPalace(chart: ChartRow, branchOrName: string, opts: ExportOptions, layers: LayerKey[] = ALL_LAYERS): Promise<PalaceExport | null> {
   // Dùng lại bản full của cả lá số (đã cache) để hỏi từng cung không phải tính lại.
   const full = (await exportChart(chart, { ...opts, level: "full" })).json;
   const q = branchOrName.trim().toLowerCase();
@@ -579,7 +588,7 @@ export async function exportPalace(chart: ChartRow, branchOrName: string, opts: 
   if (!palace) return null;
   return {
     json: { ...palace, chart: { name: chart.name }, period: full.period },
-    markdown: [`# ${chart.name} — cung ${palace.name} (${palace.branch})`, `Giai đoạn: ${full.period.label}`, "", renderPalace(palace, "full", 2)].join("\n"),
+    markdown: [`# ${chart.name} — cung ${palace.name} (${palace.branch})`, `Giai đoạn: ${full.period.label}`, "", renderPalace(palace, "full", 2, { layers })].join("\n"),
   };
 }
 
@@ -612,7 +621,7 @@ function fmtStar(s: ExportStar): string {
   return `${s.name}${bits ? ` (${bits})` : ""}${s.mutagen ? ` [${s.mutagen}]` : ""}`;
 }
 
-type LayerKey = "truyenthong" | "tamly" | "tamlinh";
+export type LayerKey = "truyenthong" | "tamly" | "tamlinh";
 const ALL_LAYERS: LayerKey[] = ["truyenthong", "tamly", "tamlinh"];
 
 interface ProseOpts {
@@ -636,6 +645,8 @@ function renderPeriod(p: ExportPeriod): string {
   const lines = [
     `- Giai đoạn: ${p.label.includes(p.kindLabel) ? p.label : `${p.kindLabel} — ${p.label}`} (năm tham chiếu ${p.refYear})`,
     ...(p.ageRange ? [`- Tuổi: ${p.ageRange[0]}–${p.ageRange[1]}`] : []),
+    ...(p.age !== undefined ? [`- Tuổi âm: ${p.age}`] : []),
+    ...(p.decade ? [`- Thuộc Đại hạn: ${p.decade.ageRange[0]}–${p.decade.ageRange[1]} tuổi, cung ${p.decade.natalPalace} (${p.decade.branch})`] : []),
     ...(p.stem ? [`- Thiên can giai đoạn: ${p.stem}`] : []),
     ...(p.soulPalaceName && p.startBranch ? [`- Mệnh giai đoạn: ${p.soulPalaceName} tại ${p.startBranch}`] : []),
   ];

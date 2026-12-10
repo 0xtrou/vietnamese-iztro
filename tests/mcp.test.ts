@@ -1,4 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { FakeD1 } from "./_d1";
 
 let db: FakeD1;
@@ -16,6 +18,7 @@ import {
 } from "@/lib/server/mcp/oauth";
 import { validateAuthorize } from "@/lib/server/mcp/authorize";
 import { clearChartExportCache } from "@/lib/server/chart-export";
+import { clearKnowledgeSearchCache, searchDocs } from "@/lib/server/mcp/knowledge-lookup";
 import { listVersions, restoreVersion, setChartPublicFor, updateChartFor, sanitizeBirthInput } from "@/lib/server/chart-store";
 
 const A = "11111111-1111-4111-8111-111111111111";
@@ -47,6 +50,7 @@ async function call(p: Principal, name: string, args: Record<string, unknown> = 
 beforeEach(() => {
   db = new FakeD1();
   clearChartExportCache();
+  clearKnowledgeSearchCache();
   db.seedUser("owner");
   db.seedUser("other");
   for (const [id, user] of [[A, "owner"], [B, "owner"], [HIDDEN, "owner"], [OTHERS, "other"]] as const) {
@@ -128,6 +132,184 @@ describe("tool đọc", () => {
     expect((await call(p, "get_saved_reading", { chart_id: A, id: "k1" })).content[0].text).toContain("noi dung");
     expect((await call(p, "get_saved_reading", { chart_id: A, id: "k2" })).isError).toBe(true);
     expect((await call(p, "list_saved_readings", { chart_id: OTHERS })).isError).toBe(true);
+  });
+});
+
+describe("tool vận hạn + cân xương", () => {
+  it("tools/list có get_timeline và get_can_xuong (chỉ đọc)", async () => {
+    const r = await handleMessage({ jsonrpc: "2.0", id: 5, method: "tools/list" }, { principal: await principal() });
+    const names = (r!.result as { tools: { name: string }[] }).tools.map((t) => t.name);
+    expect(names).toEqual(expect.arrayContaining(["get_timeline", "get_can_xuong"]));
+  });
+  it("get_timeline: 12 Đại hạn liền mạch, từng năm có tuổi âm + Đại hạn + Lưu niên + Tiểu hạn", async () => {
+    const p = await principal();
+    const r = await call(p, "get_timeline", { chart_id: A, from_year: 2020, to_year: 2024, format: "json" });
+    expect(r.isError).toBeUndefined();
+    const j = JSON.parse(r.content[0].text);
+    expect(j.decades).toHaveLength(12);
+    for (let i = 1; i < 12; i++) expect(j.decades[i].ageRange[0]).toBe(j.decades[i - 1].ageRange[1] + 1);
+    expect(j.decades[0].phiHoa).toHaveLength(4);
+    expect(j.years.map((y: { year: number }) => y.year)).toEqual([2020, 2021, 2022, 2023, 2024]);
+    // Sinh 15/5/1990 (Canh Ngọ) → năm 2020 tuổi âm 31.
+    expect(j.years[0]).toMatchObject({ year: 2020, canChi: "Canh Tý", age: 31 });
+    for (const y of j.years) {
+      expect(y.age).toBeGreaterThanOrEqual(y.decade.ageRange[0]);
+      expect(y.age).toBeLessThanOrEqual(y.decade.ageRange[1]);
+      expect(y.yearly.phiHoa).toHaveLength(4);
+      expect(y.ageYearly.menhBranch).toBeTruthy();
+    }
+    const md = (await call(p, "get_timeline", { chart_id: A })).content[0].text;
+    expect(md).toContain("## 12 Đại hạn");
+    expect(md).toContain("NĂM NAY");
+  });
+  it("get_timeline từ chối khoảng ngược / quá dài; lá số ẩn → lỗi", async () => {
+    const p = await principal();
+    expect((await call(p, "get_timeline", { chart_id: A, from_year: 2030, to_year: 2020 })).isError).toBe(true);
+    expect((await call(p, "get_timeline", { chart_id: A, from_year: 2000, to_year: 2060 })).isError).toBe(true);
+    expect((await call(p, "get_timeline", { chart_id: HIDDEN })).isError).toBe(true);
+  });
+  it("get_period Lưu niên có tuổi âm và Đại hạn chứa năm đó", async () => {
+    const r = await call(await principal(), "get_period", { chart_id: A, periodKind: "yearly", refYear: 2020 });
+    expect(r.content[0].text).toContain("- Tuổi âm: 31");
+    expect(r.content[0].text).toContain("- Thuộc Đại hạn:");
+  });
+  it("get_can_xuong: trọng lượng 4 phần + tổng, bài ca, luận giải đã duyệt", async () => {
+    const sql = readFileSync(resolve(__dirname, "../migrations/0002_knowledge.sql"), "utf8");
+    const start = sql.indexOf("DROP TABLE IF EXISTS tuvi_can_xuong_interpretations;");
+    db.db.exec(sql.slice(start, sql.indexOf("DROP TABLE IF EXISTS", start + 10)));
+    const p = await principal();
+    const j = JSON.parse((await call(p, "get_can_xuong", { chart_id: A, format: "json" })).content[0].text);
+    // 21/4 Canh Ngọ, giờ Tỵ: 9 + 9 + 10 + 16 = 44 chỉ.
+    expect(j.result.parts.map((x: { weightChi: number }) => x.weightChi)).toEqual([9, 9, 10, 16]);
+    expect(j.result.totalWeight).toBe("4 lượng 4 chỉ");
+    expect(j.ca.ca).toBeTruthy();
+    expect(j.interpretation.total_chi).toBe(44);
+    const md = (await call(p, "get_can_xuong", { chart_id: A })).content[0].text;
+    expect(md).toContain("**Tổng: 4 lượng 4 chỉ**");
+    expect(md).toContain("## Bài ca");
+    expect(md).toContain("**Khi thuận.**");
+  });
+  it("get_can_xuong không có bảng luận giải → vẫn trả kết quả tính + tóm tắt", async () => {
+    const r = await call(await principal(), "get_can_xuong", { chart_id: A });
+    expect(r.isError).toBeUndefined();
+    expect(r.content[0].text).toContain("## Tóm tắt");
+  });
+});
+
+describe("search_knowledge (toàn văn)", () => {
+  const seedKnowledge = () => db.db.exec(readFileSync(resolve(__dirname, "../migrations/0002_knowledge.sql"), "utf8"));
+  const search = async (args: Record<string, unknown>) => (await call(await principal(), "search_knowledge", args)).content[0].text;
+
+  it("tìm theo nội dung, có trích đoạn + cách đọc đủ bằng tên tiếng Việt", async () => {
+    seedKnowledge();
+    const a = await search({ query: "cô độc" });
+    expect(a).toContain("# Kết quả tìm");
+    expect(a).toMatch(/Đọc đủ: lookup_knowledge kind=\w+ name="/);
+    expect(a.toLowerCase()).toContain("cô độc");
+    expect(a).toContain("Cô Quả");
+    // không dấu khớp lỏng hơn → ít nhất cũng nhiều kết quả như có dấu
+    const count = (t: string) => (t.match(/^\d+\. /gm) ?? []).length;
+    expect(count(await search({ query: "co doc", limit: 30 }))).toBeGreaterThanOrEqual(count(await search({ query: "cô độc", limit: 30 })));
+  });
+  it("từ có dấu so đúng dấu, không dấu so bỏ dấu; trích đoạn đúng vị trí cụm", () => {
+    const docs = [
+      { kind: "x", title: "A", ref: "a", keys: ["A"], fields: { "Mô tả": "Người này hay tu tâm, sống chậm." } },
+      { kind: "x", title: "B", ref: "b", keys: ["B"], fields: { "Mô tả": "Tử Vi là đế tinh, giữ tâm vững." } },
+      { kind: "x", title: "C", ref: "c", keys: ["C"], fields: { "Mô tả": "Suy tư nhiều,   rồi tu    tâm lại." } },
+    ];
+    expect(searchDocs(docs, "tử", 10).map((h) => h.title)).toEqual(["B"]);
+    expect(searchDocs(docs, "tu", 10).map((h) => h.title).sort()).toEqual(["A", "B", "C"]);
+    const phrase = searchDocs(docs, "tu tâm", 10);
+    // B có "Tử" (khớp "tu" không dấu) + "tâm" nhưng không liền cụm → xếp sau A, C
+    expect(phrase.slice(0, 2).map((h) => h.title).sort()).toEqual(["A", "C"]);
+    expect(phrase[2].title).toBe("B");
+    expect(phrase.find((h) => h.title === "C")!.snippet).toContain("rồi tu tâm lại");
+  });
+  it("khớp tên xếp trên khớp nội dung; nhiều từ là AND", async () => {
+    seedKnowledge();
+    const r = await search({ query: "Thiên Cơ", kinds: ["star"], limit: 3 });
+    expect(r).toMatch(/1\. \*\*Thiên Cơ/);
+    expect(await search({ query: "thiên cơ zzzkhongco" })).toContain("Không có kết quả");
+  });
+  it("lọc theo kinds; tham số sai → lỗi", async () => {
+    seedKnowledge();
+    const r = await search({ query: "bạo phát", kinds: ["cach_cuc"] });
+    expect(r).not.toMatch(/· star ·/);
+    const p = await principal();
+    expect((await call(p, "search_knowledge", { query: "" })).isError).toBe(true);
+    expect((await call(p, "search_knowledge", { query: "x", kinds: ["abc"] })).isError).toBe(true);
+    expect((await call(p, "search_knowledge", { query: "x", limit: 99 })).isError).toBe(true);
+  });
+  it("chart_id: tìm thêm trong luận giải đã lưu của đúng lá số đó", async () => {
+    db.db.prepare("insert into llm_cache (cache_key, chart_id, scope, prompt_version, text) values ('k1', ?, 'palace', 'v1', 'Người này giữ nhịp làm việc rất đều đặn')").run(A);
+    db.db.prepare("insert into llm_cache (cache_key, chart_id, scope, prompt_version, text) values ('k2', ?, 'palace', 'v1', 'nhịp làm việc của người khác')").run(OTHERS);
+    const r = await search({ query: "nhip lam viec", chart_id: A, kinds: [] });
+    expect(r).toContain('get_saved_reading chart_id=' + A + ' id="k1"');
+    expect(r).not.toContain("k2");
+    expect((await call(await principal(), "search_knowledge", { query: "x", chart_id: OTHERS })).isError).toBe(true);
+  });
+  it("lookup_knowledge: tên không liền nhau vẫn tìm được (dự phòng theo từ)", async () => {
+    seedKnowledge();
+    const r = (await call(await principal(), "lookup_knowledge", { kind: "cach_cuc", name: "triều viên phủ tướng" })).content[0].text;
+    expect(r).not.toContain("Không tìm thấy");
+  });
+});
+
+describe("cách luận (get_lens / set_lens)", () => {
+  const rw = () => principal("charts:read charts:write");
+  it("get_lens: chưa chọn → mặc định Bản chất / Truyền thống, đủ 6 lựa chọn", async () => {
+    const j = JSON.parse((await call(await principal(), "get_lens", { chart_id: A })).content[0].text);
+    expect(j.current).toMatchObject({ frame: "nature", layer: "truyenthong", saved: false });
+    expect(j.options).toHaveLength(6);
+    expect(j.options.filter((o: { current: boolean }) => o.current)).toHaveLength(1);
+  });
+  it("set_lens: cần quyền ghi, chỉ lá số của chủ, giá trị hợp lệ; đổi một phần giữ phần còn lại", async () => {
+    expect((await call(await principal(), "set_lens", { chart_id: A, layer: "tamly" })).isError).toBe(true);
+    const p = await rw();
+    for (const args of [{ chart_id: A }, { chart_id: A, layer: "x" }, { chart_id: A, frame: "y" }, { chart_id: OTHERS, layer: "tamly" }, { chart_id: HIDDEN, layer: "tamly" }]) {
+      expect((await call(p, "set_lens", args)).isError).toBe(true);
+    }
+    expect((await call(p, "set_lens", { chart_id: A, layer: "tamlinh" })).content[0].text).toContain("Đã chọn cách luận");
+    expect((await call(p, "set_lens", { chart_id: A, frame: "lesson" })).isError).toBeUndefined();
+    const j = JSON.parse((await call(p, "get_lens", { chart_id: A })).content[0].text);
+    expect(j.current).toMatchObject({ frame: "lesson", layer: "tamlinh", saved: true });
+    // cùng bảng với web
+    expect(db.db.prepare("select frame, layer from chart_lens where chart_id = ?").get(A)).toMatchObject({ frame: "lesson", layer: "tamlinh" });
+    // không tạo phiên bản lá số
+    expect(db.db.prepare("select count(*) as n from chart_versions where chart_id = ?").get(A)).toMatchObject({ n: 1 });
+  });
+  it("set_lens ẩn với token chỉ đọc", async () => {
+    const r = await handleMessage({ jsonrpc: "2.0", id: 5, method: "tools/list" }, { principal: await principal() });
+    const names = (r!.result as { tools: { name: string }[] }).tools.map((t) => t.name);
+    expect(names).toContain("get_lens");
+    expect(names).not.toContain("set_lens");
+  });
+  it("get_palace layer: lens / một tầng chỉ in tầng đó; mặc định đủ ba", async () => {
+    const p = await rw();
+    const all = (await call(p, "get_palace", { chart_id: A, branch: "Mệnh" })).content[0].text;
+    expect(all).toMatch(/ Truyền thống — /);
+    expect(all).toMatch(/ Tâm linh — /);
+    await call(p, "set_lens", { chart_id: A, layer: "tamlinh" });
+    const lens = (await call(p, "get_palace", { chart_id: A, branch: "Mệnh", layer: "lens" })).content[0].text;
+    expect(lens).toMatch(/^> Cách luận: Khung /);
+    expect(lens).toMatch(/ Tâm linh — /);
+    expect(lens).not.toMatch(/ Truyền thống — /);
+    const one = (await call(p, "get_palace", { chart_id: A, branch: "Mệnh", layer: "tamly" })).content[0].text;
+    expect(one).toMatch(/ Tâm lý — /);
+    expect(one).not.toMatch(/ Tâm linh — /);
+    expect((await call(p, "get_palace", { chart_id: A, branch: "Mệnh", layer: "zz" })).isError).toBe(true);
+  });
+  it("list_saved_readings lọc theo khung / tầng, kể cả theo cách luận đang chọn", async () => {
+    const ins = db.db.prepare("insert into llm_cache (cache_key, chart_id, scope, prompt_version, frame, layer, text) values (?, ?, 'palace', 'v1', ?, ?, 'x')");
+    ins.run("n-t", A, "nature", "truyenthong");
+    ins.run("l-l", A, "lesson", "tamlinh");
+    const p = await rw();
+    const ids = async (args: Record<string, unknown>) => JSON.parse((await call(p, "list_saved_readings", { chart_id: A, ...args })).content[0].text).map((r: { id: string }) => r.id).sort();
+    expect(await ids({})).toEqual(["l-l", "n-t"]);
+    expect(await ids({ layer: "tamlinh" })).toEqual(["l-l"]);
+    expect(await ids({ frame: "lens", layer: "lens" })).toEqual(["n-t"]);
+    await call(p, "set_lens", { chart_id: A, frame: "lesson", layer: "tamlinh" });
+    expect(await ids({ frame: "lens", layer: "lens" })).toEqual(["l-l"]);
   });
 });
 
