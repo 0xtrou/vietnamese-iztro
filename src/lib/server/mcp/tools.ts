@@ -1,13 +1,16 @@
 /**
  * Định nghĩa + thực thi tool MCP cấp tài khoản.
  *  - Đọc (scope charts:read): list_charts, get_chart, get_palace, get_period, get_timeline, get_can_xuong,
- *    list_chart_history, list_saved_readings, get_saved_reading, lookup_knowledge, search_knowledge.
- *  - Ghi (scope charts:write): create_chart, update_chart. Mọi lần ghi tạo một phiên bản trong lịch sử,
- *    chủ khôi phục được ở trang Kết nối của lá số. KHÔNG có tool xoá, không đổi chế độ công khai, không gọi LLM.
+ *    get_lens, list_chart_history, list_saved_readings, get_saved_reading, lookup_knowledge, search_knowledge.
+ *  - Ghi (scope charts:write): create_chart, update_chart (mỗi lần ghi tạo một phiên bản trong lịch sử, chủ khôi phục
+ *    được ở trang Kết nối của lá số), set_lens (cách luận — tùy chọn đọc, không phải dữ liệu lá số, không tạo phiên bản).
+ *    KHÔNG có tool xoá, không đổi chế độ công khai, KHÔNG gọi LLM.
  */
 
 import { getDB } from "@/lib/db/d1";
-import { exportChart, exportPalace, exportPeriod, PERIOD_KINDS, BRANCHES } from "@/lib/server/chart-export";
+import { exportChart, exportPalace, exportPeriod, PERIOD_KINDS, BRANCHES, type LayerKey } from "@/lib/server/chart-export";
+import { FRAMES, LAYERS, getLensFor, lensLine, lensOptions, setLensFor } from "@/lib/server/chart-lens-store";
+import type { Frame, Layer } from "@/lib/interpretation/types";
 import { TIME_BRANCHES, type PeriodKind } from "@/lib/iztro-service";
 import { createChartFor, listVersions, sanitizeBirthInput, updateChartFor, type Actor } from "@/lib/server/chart-store";
 import { listAgentCharts, loadAgentChart, type AgentChart, type Principal } from "./access";
@@ -86,10 +89,18 @@ export const TOOLS = [
   {
     name: "get_palace",
     title: "Một cung",
-    description: "Chi tiết một cung kèm văn xuôi kiến thức (bản chất cung, mô tả sao, sao Tràng Sinh + bộ tam hợp, ý nghĩa phi hóa, cụm sao, cách cục). `branch` là chi (Tý…Hợi) hoặc tên cung theo giai đoạn (vd Tài Bạch).",
+    description: "Chi tiết một cung kèm văn xuôi kiến thức (bản chất cung, mô tả sao, sao Tràng Sinh + bộ tam hợp, ý nghĩa phi hóa, cụm sao, cách cục). `branch` là chi (Tý…Hợi) hoặc tên cung theo giai đoạn (vd Tài Bạch). `layer` chọn tầng đọc (lens = theo cách luận của lá số).",
     inputSchema: {
       type: "object",
-      properties: { ...chartIdProp, branch: { type: "string", description: `Chi cung (${BRANCHES.join(", ")}) hoặc tên cung.` }, ...periodProps },
+      properties: {
+        ...chartIdProp,
+        branch: { type: "string", description: `Chi cung (${BRANCHES.join(", ")}) hoặc tên cung.` },
+        ...periodProps,
+        layer: {
+          type: "string", enum: ["all", "lens", ...LAYERS], default: "all",
+          description: "Tầng văn xuôi in ra (markdown): all = cả ba; lens = theo cách luận đã chọn của lá số (get_lens); hoặc truyenthong / tamly / tamlinh. JSON luôn đủ ba tầng.",
+        },
+      },
       required: ["chart_id", "branch"], additionalProperties: false,
     },
     annotations: READ_ONLY,
@@ -127,6 +138,14 @@ export const TOOLS = [
     annotations: READ_ONLY,
   },
   {
+    name: "get_lens",
+    title: "Cách luận của lá số",
+    description:
+      "Cách luận đang chọn của lá số (khung: nature = Bản chất / lesson = Bài học; tầng: truyenthong / tamly / tamlinh) và đủ 6 lựa chọn kèm nhãn + mô tả. Đọc lá số theo khung + tầng này để khớp cách chủ đang xem trên web; get_palace layer=lens lấy văn xuôi đúng tầng.",
+    inputSchema: { type: "object", properties: chartIdProp, required: ["chart_id"], additionalProperties: false },
+    annotations: READ_ONLY,
+  },
+  {
     name: "list_chart_history",
     title: "Lịch sử thay đổi",
     description: "Các phiên bản của một lá số (mới nhất trước): ai sửa (web / token / ứng dụng), lúc nào, thông tin sinh ở mỗi phiên bản.",
@@ -136,8 +155,16 @@ export const TOOLS = [
   {
     name: "list_saved_readings",
     title: "Luận giải đã lưu",
-    description: "Danh sách luận giải AI đã lưu của một lá số.",
-    inputSchema: { type: "object", properties: chartIdProp, required: ["chart_id"], additionalProperties: false },
+    description: "Danh sách luận giải AI đã lưu của một lá số. Lọc được theo khung / tầng (truyền \"lens\" để lấy đúng cách luận đang chọn).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        ...chartIdProp,
+        frame: { type: "string", enum: ["lens", ...FRAMES], description: "Chỉ bài thuộc khung này (lens = khung đang chọn)." },
+        layer: { type: "string", enum: ["lens", ...LAYERS], description: "Chỉ bài thuộc tầng này (lens = tầng đang chọn)." },
+      },
+      required: ["chart_id"], additionalProperties: false,
+    },
     annotations: READ_ONLY,
   },
   {
@@ -201,10 +228,26 @@ export const TOOLS = [
     },
     annotations: WRITE,
   },
+  {
+    name: "set_lens",
+    title: "Chọn cách luận",
+    description:
+      "Đổi cách luận của lá số: khung (nature = Bản chất, lesson = Bài học) và / hoặc tầng (truyenthong = Truyền thống, tamly = Tâm lý, tamlinh = Tâm linh). Cần quyền ghi. Chỉ là tùy chọn đọc: không đổi dữ liệu lá số, không tạo phiên bản, không gọi LLM. Web của chủ lá số đổi theo (dùng chung chỗ lưu), nên hỏi người dùng trước khi đổi.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        ...chartIdProp,
+        frame: { type: "string", enum: FRAMES, description: "Khung luận." },
+        layer: { type: "string", enum: LAYERS, description: "Tầng luận." },
+      },
+      required: ["chart_id"], additionalProperties: false,
+    },
+    annotations: { ...WRITE, idempotentHint: true },
+  },
 ] as const;
 
 type ToolName = (typeof TOOLS)[number]["name"];
-const WRITE_TOOLS: ToolName[] = ["create_chart", "update_chart"];
+const WRITE_TOOLS: ToolName[] = ["create_chart", "update_chart", "set_lens"];
 
 export class ToolArgError extends Error {}
 
@@ -323,9 +366,19 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
         const { opts, format } = periodArgs(args);
         if (typeof args.branch !== "string" || !args.branch.trim() || args.branch.length > 40) throw new ToolArgError("Thiếu branch");
         const c = await requireChart(ctx, args);
-        const r = await exportPalace(c.chart, args.branch, opts);
+        const layerArg = args.layer === undefined ? "all" : args.layer;
+        if (layerArg !== "all" && layerArg !== "lens" && !LAYERS.includes(layerArg as Layer)) throw new ToolArgError("layer không hợp lệ");
+        let layers: LayerKey[] = ["truyenthong", "tamly", "tamlinh"];
+        let lensHead = "";
+        if (layerArg === "lens") {
+          const lens = await getLensFor(principal.userId, c.chart.id);
+          layers = [lens.layer];
+          const opt = (await lensOptions()).find((o) => o.frame === lens.frame && o.layer === lens.layer);
+          lensHead = `> Cách luận${lens.saved ? "" : " (mặc định, chưa chọn)"}: ${lensLine(opt, lens)}.${opt?.layerDescription ? ` ${opt.layerDescription}` : ""}\n\n`;
+        } else if (layerArg !== "all") layers = [layerArg as LayerKey];
+        const r = await exportPalace(c.chart, args.branch, opts, layers);
         if (!r) return fail(`Không có cung "${args.branch}". Dùng chi (${BRANCHES.join(", ")}) hoặc tên cung.`);
-        return text(format === "json" ? pretty(r.json) : r.markdown);
+        return text(format === "json" ? pretty(r.json) : lensHead + r.markdown);
       }
       case "get_period": {
         const { opts, format } = periodArgs(args);
@@ -366,14 +419,41 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
       }
       case "list_saved_readings": {
         const c = await requireChart(ctx, args);
+        if (args.frame !== undefined && args.frame !== "lens" && !FRAMES.includes(args.frame as Frame)) throw new ToolArgError("frame không hợp lệ");
+        if (args.layer !== undefined && args.layer !== "lens" && !LAYERS.includes(args.layer as Layer)) throw new ToolArgError("layer không hợp lệ");
+        const lens = args.frame === "lens" || args.layer === "lens" ? await getLensFor(principal.userId, c.chart.id) : null;
+        const frame = args.frame === "lens" ? lens!.frame : (args.frame as string | undefined);
+        const layer = args.layer === "lens" ? lens!.layer : (args.layer as string | undefined);
         const { results } = await getDB()
           .prepare(
             `select cache_key, scope, layer, frame, branch, domain, period_key, prompt_version, created_at, length(text) as chars
-               from llm_cache where chart_id = ?1 order by created_at desc limit 300`,
+               from llm_cache where chart_id = ?1 and (?2 is null or frame = ?2) and (?3 is null or layer = ?3)
+              order by created_at desc limit 300`,
           )
-          .bind(c.chart.id)
+          .bind(c.chart.id, frame ?? null, layer ?? null)
           .all<Record<string, unknown>>();
         return text(pretty(results.map(({ cache_key, ...rest }) => ({ id: cache_key, ...rest }))));
+      }
+      case "get_lens": {
+        const c = await requireChart(ctx, args);
+        const lens = await getLensFor(principal.userId, c.chart.id);
+        const options = await lensOptions();
+        const cur = options.find((o) => o.frame === lens.frame && o.layer === lens.layer);
+        return text(pretty({
+          current: { frame: lens.frame, layer: lens.layer, saved: lens.saved, updatedAt: lens.updatedAt, label: lensLine(cur, lens) },
+          options: options.map((o) => ({ ...o, current: o.frame === lens.frame && o.layer === lens.layer })),
+        }));
+      }
+      case "set_lens": {
+        const c = await requireChart(ctx, args);
+        if (args.frame === undefined && args.layer === undefined) throw new ToolArgError("Truyền frame và / hoặc layer.");
+        if (args.frame !== undefined && !FRAMES.includes(args.frame as Frame)) throw new ToolArgError(`frame phải là ${FRAMES.join(" / ")}`);
+        if (args.layer !== undefined && !LAYERS.includes(args.layer as Layer)) throw new ToolArgError(`layer phải là ${LAYERS.join(" / ")}`);
+        const before = await getLensFor(principal.userId, c.chart.id);
+        const next = { frame: (args.frame as Frame | undefined) ?? before.frame, layer: (args.layer as Layer | undefined) ?? before.layer };
+        if (!(await setLensFor(principal.userId, c.chart.id, next.frame, next.layer))) return fail("Không lưu được cách luận cho lá số này.");
+        const opt = (await lensOptions()).find((o) => o.frame === next.frame && o.layer === next.layer);
+        return text(`Đã chọn cách luận: ${lensLine(opt, next)} (trước: ${before.frame} / ${before.layer}${before.saved ? "" : ", mặc định"}). Web của chủ lá số dùng cách luận này từ lần mở sau.${opt?.layerDescription ? `\n${opt.layerDescription}` : ""}`);
       }
       case "get_saved_reading": {
         if (typeof args.id !== "string" || !args.id || args.id.length > 300) throw new ToolArgError("Thiếu id");

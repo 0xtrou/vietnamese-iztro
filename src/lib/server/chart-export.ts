@@ -576,7 +576,8 @@ export function exportChart(chart: ChartRow, opts: ExportOptions): Promise<Chart
 }
 
 /** `branchOrName`: chi ("Dần") hoặc tên cung theo giai đoạn ("Tài Bạch"). null nếu không khớp. */
-export async function exportPalace(chart: ChartRow, branchOrName: string, opts: ExportOptions): Promise<PalaceExport | null> {
+/** `layers`: tầng văn xuôi in ra markdown (mặc định cả ba). JSON luôn giữ đủ. */
+export async function exportPalace(chart: ChartRow, branchOrName: string, opts: ExportOptions, layers: LayerKey[] = ALL_LAYERS): Promise<PalaceExport | null> {
   // Dùng lại bản full của cả lá số (đã cache) để hỏi từng cung không phải tính lại.
   const full = (await exportChart(chart, { ...opts, level: "full" })).json;
   const q = branchOrName.trim().toLowerCase();
@@ -587,7 +588,7 @@ export async function exportPalace(chart: ChartRow, branchOrName: string, opts: 
   if (!palace) return null;
   return {
     json: { ...palace, chart: { name: chart.name }, period: full.period },
-    markdown: [`# ${chart.name} — cung ${palace.name} (${palace.branch})`, `Giai đoạn: ${full.period.label}`, "", renderPalace(palace, "full", 2)].join("\n"),
+    markdown: [`# ${chart.name} — cung ${palace.name} (${palace.branch})`, `Giai đoạn: ${full.period.label}`, "", renderPalace(palace, "full", 2, { layers })].join("\n"),
   };
 }
 
@@ -620,7 +621,7 @@ function fmtStar(s: ExportStar): string {
   return `${s.name}${bits ? ` (${bits})` : ""}${s.mutagen ? ` [${s.mutagen}]` : ""}`;
 }
 
-type LayerKey = "truyenthong" | "tamly" | "tamlinh";
+export type LayerKey = "truyenthong" | "tamly" | "tamlinh";
 const ALL_LAYERS: LayerKey[] = ["truyenthong", "tamly", "tamlinh"];
 
 interface ProseOpts {

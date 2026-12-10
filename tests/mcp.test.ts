@@ -255,6 +255,64 @@ describe("search_knowledge (toàn văn)", () => {
   });
 });
 
+describe("cách luận (get_lens / set_lens)", () => {
+  const rw = () => principal("charts:read charts:write");
+  it("get_lens: chưa chọn → mặc định Bản chất / Truyền thống, đủ 6 lựa chọn", async () => {
+    const j = JSON.parse((await call(await principal(), "get_lens", { chart_id: A })).content[0].text);
+    expect(j.current).toMatchObject({ frame: "nature", layer: "truyenthong", saved: false });
+    expect(j.options).toHaveLength(6);
+    expect(j.options.filter((o: { current: boolean }) => o.current)).toHaveLength(1);
+  });
+  it("set_lens: cần quyền ghi, chỉ lá số của chủ, giá trị hợp lệ; đổi một phần giữ phần còn lại", async () => {
+    expect((await call(await principal(), "set_lens", { chart_id: A, layer: "tamly" })).isError).toBe(true);
+    const p = await rw();
+    for (const args of [{ chart_id: A }, { chart_id: A, layer: "x" }, { chart_id: A, frame: "y" }, { chart_id: OTHERS, layer: "tamly" }, { chart_id: HIDDEN, layer: "tamly" }]) {
+      expect((await call(p, "set_lens", args)).isError).toBe(true);
+    }
+    expect((await call(p, "set_lens", { chart_id: A, layer: "tamlinh" })).content[0].text).toContain("Đã chọn cách luận");
+    expect((await call(p, "set_lens", { chart_id: A, frame: "lesson" })).isError).toBeUndefined();
+    const j = JSON.parse((await call(p, "get_lens", { chart_id: A })).content[0].text);
+    expect(j.current).toMatchObject({ frame: "lesson", layer: "tamlinh", saved: true });
+    // cùng bảng với web
+    expect(db.db.prepare("select frame, layer from chart_lens where chart_id = ?").get(A)).toMatchObject({ frame: "lesson", layer: "tamlinh" });
+    // không tạo phiên bản lá số
+    expect(db.db.prepare("select count(*) as n from chart_versions where chart_id = ?").get(A)).toMatchObject({ n: 1 });
+  });
+  it("set_lens ẩn với token chỉ đọc", async () => {
+    const r = await handleMessage({ jsonrpc: "2.0", id: 5, method: "tools/list" }, { principal: await principal() });
+    const names = (r!.result as { tools: { name: string }[] }).tools.map((t) => t.name);
+    expect(names).toContain("get_lens");
+    expect(names).not.toContain("set_lens");
+  });
+  it("get_palace layer: lens / một tầng chỉ in tầng đó; mặc định đủ ba", async () => {
+    const p = await rw();
+    const all = (await call(p, "get_palace", { chart_id: A, branch: "Mệnh" })).content[0].text;
+    expect(all).toMatch(/ Truyền thống — /);
+    expect(all).toMatch(/ Tâm linh — /);
+    await call(p, "set_lens", { chart_id: A, layer: "tamlinh" });
+    const lens = (await call(p, "get_palace", { chart_id: A, branch: "Mệnh", layer: "lens" })).content[0].text;
+    expect(lens).toMatch(/^> Cách luận: Khung /);
+    expect(lens).toMatch(/ Tâm linh — /);
+    expect(lens).not.toMatch(/ Truyền thống — /);
+    const one = (await call(p, "get_palace", { chart_id: A, branch: "Mệnh", layer: "tamly" })).content[0].text;
+    expect(one).toMatch(/ Tâm lý — /);
+    expect(one).not.toMatch(/ Tâm linh — /);
+    expect((await call(p, "get_palace", { chart_id: A, branch: "Mệnh", layer: "zz" })).isError).toBe(true);
+  });
+  it("list_saved_readings lọc theo khung / tầng, kể cả theo cách luận đang chọn", async () => {
+    const ins = db.db.prepare("insert into llm_cache (cache_key, chart_id, scope, prompt_version, frame, layer, text) values (?, ?, 'palace', 'v1', ?, ?, 'x')");
+    ins.run("n-t", A, "nature", "truyenthong");
+    ins.run("l-l", A, "lesson", "tamlinh");
+    const p = await rw();
+    const ids = async (args: Record<string, unknown>) => JSON.parse((await call(p, "list_saved_readings", { chart_id: A, ...args })).content[0].text).map((r: { id: string }) => r.id).sort();
+    expect(await ids({})).toEqual(["l-l", "n-t"]);
+    expect(await ids({ layer: "tamlinh" })).toEqual(["l-l"]);
+    expect(await ids({ frame: "lens", layer: "lens" })).toEqual(["n-t"]);
+    await call(p, "set_lens", { chart_id: A, frame: "lesson", layer: "tamlinh" });
+    expect(await ids({ frame: "lens", layer: "lens" })).toEqual(["l-l"]);
+  });
+});
+
 describe("tool ghi + phiên bản", () => {
   const NEW = { name: "Mới", gender: "female", calendar: "solar", date: "1995-3-2", timeIndex: 7 };
 
