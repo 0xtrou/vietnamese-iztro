@@ -2,8 +2,9 @@
  * Quyền truy cập MCP cấp TÀI KHOẢN: một endpoint /mcp, Bearer token (thủ công hoặc OAuth) xác định user + scope.
  *
  *  - Thiếu / sai / hết hạn / đã thu hồi Bearer → 401 kèm WWW-Authenticate trỏ resource metadata (để client chạy OAuth).
- *  - Agent chỉ thấy lá số của chính user VÀ chưa bị chủ ẩn (mcp_settings.enabled = 0). Lá số ẩn / của người khác
- *    đều trả "không tìm thấy" (không lộ lá số có tồn tại hay không).
+ *  - Agent chỉ thấy lá số của chính user, chủ không tắt với agent (mcp_settings.enabled = 0) VÀ chưa ẩn (charts.hidden_at).
+ *    Lá số tắt / ẩn / của người khác đều trả "không tìm thấy" (không lộ lá số có tồn tại hay không).
+ *    Lá số ẩn chỉ hiện qua tool list_hidden_charts / unhide_chart.
  */
 
 import { getDB, nowIso } from "@/lib/db/d1";
@@ -125,7 +126,7 @@ function toAgentChart(row: ChartRawRow): AgentChart | null {
 const VISIBLE_SQL = `select c.id, c.user_id, c.name, c.input, c.is_public, c.created_at, c.updated_at,
         (select max(v.version) from chart_versions v where v.chart_id = c.id) as version
    from charts c left join mcp_settings s on s.chart_id = c.id
-  where c.user_id = ?1 and coalesce(s.enabled, 1) = 1`;
+  where c.user_id = ?1 and coalesce(s.enabled, 1) = 1 and c.hidden_at is null`;
 
 /** Một lá số của user mà agent được thấy, hoặc null. */
 export async function loadAgentChart(userId: string, chartId: string): Promise<AgentChart | null> {
@@ -139,11 +140,11 @@ export async function listAgentCharts(userId: string): Promise<AgentChart[]> {
   return results.map(toAgentChart).filter((c): c is AgentChart => c !== null);
 }
 
-/** Lá số công khai theo id (cho /chart/<id>/llm.md) — không cần đăng nhập, riêng tư trả null. */
+/** Lá số công khai theo id (cho /chart/<id>/llm.md) — không cần đăng nhập, riêng tư hoặc đã ẩn trả null. */
 export async function loadPublicChart(chartId: string): Promise<ChartRow | null> {
   if (typeof chartId !== "string" || !UUID_RE.test(chartId)) return null;
   const row = await getDB()
-    .prepare("select c.id, c.user_id, c.name, c.input, c.is_public, c.created_at, c.updated_at, null as version from charts c where c.id = ?1 and c.is_public = 1")
+    .prepare("select c.id, c.user_id, c.name, c.input, c.is_public, c.created_at, c.updated_at, null as version from charts c where c.id = ?1 and c.is_public = 1 and c.hidden_at is null")
     .bind(chartId.toLowerCase())
     .first<ChartRawRow>();
   return row ? toAgentChart(row)?.chart ?? null : null;

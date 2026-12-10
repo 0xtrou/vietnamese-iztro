@@ -7,7 +7,7 @@ import { getSessionUser } from "@/lib/auth/session";
 import type { BirthInput } from "@/lib/iztro-service";
 import { validateBirthInput } from "@/lib/birth-validate";
 import {
-  createChartFor, listVersions, restoreVersion, setChartPublicFor, updateChartFor, type ChartVersion,
+  createChartFor, listVersions, restoreVersion, setChartHiddenFor, setChartPublicFor, updateChartFor, type ChartVersion,
 } from "@/lib/server/chart-store";
 
 export interface ChartRow {
@@ -66,7 +66,7 @@ export async function listMyCharts(): Promise<ChartRow[]> {
   if (!user) return [];
   try {
     const { results } = await getDB()
-      .prepare("select * from charts where user_id = ?1 order by created_at desc")
+      .prepare("select * from charts where user_id = ?1 and hidden_at is null order by created_at desc")
       .bind(user.id)
       .all<ChartDbRow>();
     return results.map(toChartRow);
@@ -77,11 +77,12 @@ export async function listMyCharts(): Promise<ChartRow[]> {
 
 /**
  * Get chart by id — anyone if is_public, else owner-only (thay RLS policy charts_select_public).
+ * Lá số đã ẩn trả null với mọi người, kể cả chủ: trang lá số, link công khai, luận giải đều coi như không có.
  */
 export async function getChart(id: string): Promise<ChartRow | null> {
   if (!UUID_RE.test(id)) return null;
   try {
-    const row = await getDB().prepare("select * from charts where id = ?1").bind(id).first<ChartDbRow>();
+    const row = await getDB().prepare("select * from charts where id = ?1 and hidden_at is null").bind(id).first<ChartDbRow>();
     if (!row) return null;
     if (!row.is_public) {
       const user = await getSessionUser();
@@ -132,6 +133,25 @@ export async function setChartPublic(id: string, isPublic: boolean): Promise<{ o
     console.warn("[chart/public] update failed", error);
     return { error: "Chưa đổi được chế độ chia sẻ. Bạn có thể thử lại sau ít phút." };
   }
+  revalidatePath(`/chart/${id}`, "layout");
+  return { ok: true };
+}
+
+/**
+ * Ẩn lá số (không xoá). Owner-only. Web chỉ có chiều ẩn: mở lại qua API /api/chart/<id>/unhide hoặc tool MCP.
+ */
+export async function hideChart(id: string): Promise<{ ok: true } | { error: string }> {
+  const user = await getSessionUser();
+  if (!user) return { error: "Bạn cần đăng nhập" };
+  if (!UUID_RE.test(id)) return { error: "Lá số không tồn tại" };
+  try {
+    const r = await setChartHiddenFor(user.id, id, true, { kind: "web" });
+    if ("error" in r) return r;
+  } catch (error) {
+    console.warn("[chart/hide] failed", error);
+    return { error: "Chưa ẩn được lá số. Bạn có thể thử lại sau ít phút." };
+  }
+  revalidatePath("/");
   revalidatePath(`/chart/${id}`, "layout");
   return { ok: true };
 }
