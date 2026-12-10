@@ -48,6 +48,7 @@ import { ELEMENT_LABELS, elementOf } from "@/lib/star-elements";
 import { PROMPT_VERSION } from "@/lib/llm-cache";
 import type { ChartRow } from "@/lib/actions/chart";
 import { decadeOfAge, timelineAge } from "@/lib/server/timeline-export";
+import { laiNhanCung } from "@/lib/lai-nhan";
 
 export type ExportLevel = "overview" | "full";
 
@@ -89,6 +90,8 @@ export interface ExportPalace {
   natalName: string;
   isBody: boolean;
   isSoul: boolean;
+  /** Lai Nhân cung: can cung trùng can năm sinh (src/lib/lai-nhan.ts). */
+  isLaiNhan?: boolean;
   decadal: { range: [number, number]; stem: string; branch: string } | null;
   /** Các tuổi tiểu hạn rơi vào cung này. */
   tieuHanAges: number[];
@@ -261,7 +264,11 @@ export interface ChartExportJson {
     sign: string;
     nonDefaultOptions: string[];
   };
-  frame: (ChartCenterInfo & { fiveElementsClass: string; soulStar: string; bodyStar: string }) | null;
+  frame: (ChartCenterInfo & {
+    fiveElementsClass: string; soulStar: string; bodyStar: string;
+    /** Lai Nhân cung (tên cung natal, chi, can năm sinh) — cùng ô trung tâm với cân xương trên web. */
+    laiNhan: { name: string; branch: string; stem: string } | null;
+  }) | null;
   period: ExportPeriod;
   trietTuan: { triet: string[]; tuan: string[] };
   highlights: ReturnType<typeof gatherChartHighlights>;
@@ -400,6 +407,7 @@ async function buildPalaces(
   const tuanSet = new Set(tt.tuan?.branches ?? []);
   const yearly = period.kind === "yearly" ? resolveYearlyExtras(astrolabe, refDate) : null;
   const soulBranch = astrolabe.earthlyBranchOfSoulPalace;
+  const laiNhan = laiNhanCung(astrolabe);
 
   const palaceNameAt = (branch: string) =>
     period.palaceNamesByBranchIndex[branchIndex(branch)] ||
@@ -437,6 +445,7 @@ async function buildPalaces(
       natalName: palace.name,
       isBody: palace.isBodyPalace ?? false,
       isSoul: branch === soulBranch,
+      ...(laiNhan?.branch === branch ? { isLaiNhan: true } : {}),
       decadal: dec ? { range: dec.range, stem: dec.heavenlyStem, branch: dec.earthlyBranch } : null,
       tieuHanAges: ages,
       dimensions: dimensionsOf(name),
@@ -530,7 +539,7 @@ function buildFrame(astrolabe: Astrolabe): ChartExportJson["frame"] {
   const info = buildChartCenterInfo(astrolabe);
   if (!info) return null;
   const a = astrolabe as unknown as { fiveElementsClass?: string; soul?: string; body?: string };
-  return { ...info, fiveElementsClass: String(a.fiveElementsClass ?? ""), soulStar: String(a.soul ?? ""), bodyStar: String(a.body ?? "") };
+  return { ...info, fiveElementsClass: String(a.fiveElementsClass ?? ""), soulStar: String(a.soul ?? ""), bodyStar: String(a.body ?? ""), laiNhan: laiNhanCung(astrolabe) };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -675,7 +684,7 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
   const h2 = "#".repeat(depth + 1);
   const L: string[] = [];
   L.push(
-    `${h} ${p.name} — ${p.branch} (can ${p.stem})${p.name !== p.natalName ? ` · cung gốc: ${p.natalName}` : ""}${p.isSoul ? " · cung Mệnh gốc" : ""}${p.isBody ? " · cung Thân" : ""}`,
+    `${h} ${p.name} — ${p.branch} (can ${p.stem})${p.name !== p.natalName ? ` · cung gốc: ${p.natalName}` : ""}${p.isSoul ? " · cung Mệnh gốc" : ""}${p.isBody ? " · cung Thân" : ""}${p.isLaiNhan ? " · Lai Nhân cung" : ""}`,
     "",
   );
   if (p.decadal) L.push(`- Đại hạn: ${p.decadal.range[0]}–${p.decadal.range[1]} tuổi (can ${p.decadal.stem})`);
@@ -821,7 +830,9 @@ function renderChartMarkdown(j: ChartExportJson, level: ExportLevel): string {
     L.push(`- Mệnh nạp âm: ${f.menhNapAm} (hành ${f.menhNapAmElement}) · Cục: ${f.cuc} · ${f.menhCucRelation}`);
     L.push(`- Cung Mệnh: ${f.soulBranch} · cung Thân: ${f.bodyBranch} (${f.thanCuMenh ? "Thân cư Mệnh" : `Thân cư ${f.thanPalaceName ?? "?"}`})`);
     L.push(`- Mệnh chủ: ${f.menhChu} · Thân chủ: ${f.thanChu}`);
-    L.push(`- Sao Mệnh: ${f.soulStar} · Sao Thân: ${f.bodyStar}`, "");
+    L.push(`- Sao Mệnh: ${f.soulStar} · Sao Thân: ${f.bodyStar}`);
+    if (f.laiNhan) L.push(`- Lai Nhân cung: ${f.laiNhan.name} (${f.laiNhan.branch}) — can ${f.laiNhan.stem} trùng can năm sinh. Phái Phi tinh đọc đây là \"vì đâu mà đến\": chủ đề đời này hay xoay quanh (tham chiếu, không phải lời phán)`);
+    L.push("");
   }
   if (j.trietTuan.triet.length || j.trietTuan.tuan.length) {
     L.push(`- Triệt án ngữ: ${j.trietTuan.triet.join(" + ") || "không"} · Tuần án ngữ: ${j.trietTuan.tuan.join(" + ") || "không"}`, "");
