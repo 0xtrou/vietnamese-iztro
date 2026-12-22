@@ -55,7 +55,7 @@ export const SKILLS = {
 - Không có lưu nguyệt và lưu nhật. Được hỏi thì nói Story không tính phần đó.`,
   },
   "hoang-dao": {
-    version: 1,
+    version: 2,
     title: "Đọc lá số Hoàng Đạo",
     when: "Khi đọc hành tinh, cung, nhà, góc chiếu (get_discipline discipline=hoangdao).",
     body: `## Thứ tự gọi
@@ -70,10 +70,12 @@ export const SKILLS = {
 - Hành tinh là điều đang nói tới, cung là cách thể hiện, nhà là chỗ trong đời sống. Ghép đủ ba phần rồi mới viết một câu.
 - \`inSign\` hoặc \`sunWithMoon\` có hai mục nghĩa là hành tinh đổi cung ngay trong khung giờ sinh. Nêu cả hai.
 - Góc chiếu có \`off\` càng nhỏ càng đáng kể. Chọn vài góc sát nhất, đừng đọc hết.
-- Sao đi lùi là nét quay vào trong, không phải điềm.`,
+- Hành tinh nghịch hành là nét hướng vào trong, không phải điềm.
+- Người dùng hỏi một mảng đời sống thì gom \`notes\` cùng khoá (work, money, bond, home, strain) từ \`sunWithMoon\` và các \`inSign\`, nói rõ câu nào của hành tinh nào. Có giờ sinh thì thêm \`houses[].reading\` của nhà ứng với mảng ấy: 10 sự nghiệp, 2 tài chính, 7 tình cảm, 4 gia đình, 12 khi căng thẳng.
+- Hai hành tinh nói ngược nhau thì nêu cả hai: đó là chỗ người ấy hay lưỡng lự.`,
   },
   "than-so": {
-    version: 1,
+    version: 2,
     title: "Đọc Thần số học",
     when: "Khi đọc các con số, biểu đồ ngày sinh hay Chu kỳ vận số (get_discipline discipline=thanso).",
     body: `## Thứ tự gọi
@@ -86,16 +88,18 @@ export const SKILLS = {
 
 - Cùng một số nhưng khác vai trò thì đọc khác nhau. Luôn nói số đó là đường đời, sứ mệnh, linh hồn hay nhân cách.
 - Không có \`name\` thì hồ sơ chưa có họ tên dùng được. Bỏ qua các số theo tên và nói rõ.
-- Số nợ và số thiếu là chỗ cần tập, không phải hình phạt.
+- Nợ nghiệp và chỉ số thiếu là chỗ cần tập, không phải hình phạt.
+- Hỏi về một mảng đời sống thì gom \`notes\` cùng khoá (work, money, bond, home, strain) của các mục trong \`combined\`, nói rõ câu nào của số nào. Chỗ nhiều số nói giống nhau là nét đậm, chỗ nói ngược là nơi hay lưỡng lự.
+- \`try\` là một việc nhỏ để thử trong tuần. Đưa một việc, đừng đưa cả danh sách.
 
 ## Chu kỳ vận số
 
-- \`nineYearCycle\` cho biết đang ở vòng chín năm thứ mấy, chặng gieo, lớn lên hay gặt. \`wave\` là mười một năm quanh năm nay.
+- \`nineYearCycle\` cho biết đang ở vòng chín năm thứ mấy, thuộc chu kỳ đầu, giữa hay cuối của đường đời. \`wave\` là mười một năm quanh năm nay.
 - \`level\` chỉ là độ cao để vẽ đường sóng, theo lối các báo cáo hiện nay hay dùng, chưa tìm được sách gốc. Đừng gọi đó là điểm may mắn và đừng so người này với người kia.
 - \`sameNumberYears\` là những năm cùng số. Gợi người đọc nhớ lại các năm đã qua trong đó, vì đó là phần họ kiểm được.`,
   },
   "can-xuong": {
-    version: 1,
+    version: 2,
     title: "Đọc Cân xương",
     when: "Khi đọc trọng lượng và bài ca Cân xương (get_can_xuong).",
     body: `## Thứ tự gọi
@@ -107,11 +111,12 @@ export const SKILLS = {
 
 - Bài ca đã chọn theo giới tính của hồ sơ. Nam và nữ có bài khác nhau, đừng lẫn.
 - Trích nguyên bốn câu rồi nói nghĩa. Câu cổ có thể nặng lời; nói rõ đó là lời dân gian xưa rồi dùng phần quan sát để đọc cho hôm nay.
+- Hồ sơ trẻ em (child = true) chỉ có cân lượng. Bài ca viết cho người lớn, đừng tra mức ấy để đọc cho trẻ.
 - Lượng nặng hay nhẹ không phải thang hơn kém giữa người với người.
 - Đây là lăng kính phụ. Có mâu thuẫn với lá số Tử Vi thì nêu cả hai, không ép cho khớp.`,
   },
   "cao-ly": {
-    version: 1,
+    version: 2,
     title: "Đọc Cao Ly Đầu Hình",
     when: "Khi xem hai người theo Cao Ly Đầu Hình (get_discipline discipline=caoly).",
     body: `## Thứ tự gọi
@@ -123,9 +128,30 @@ export const SKILLS = {
 ## Cách đọc
 
 - Phép này chỉ xét can năm sinh của người nam gặp chi năm sinh của người nữ, ra một trong năm ô. Story không có bản cho hai người cùng giới; nói thẳng điều đó.
-- Lời cổ là tư liệu, có ô nói nặng. Phần đọc hôm nay chỉ nói về cách hai người ở bên nhau.
+- Trích \`pair.notes.verse\` nguyên văn trước, rồi \`verse_mean\`, rồi mới tới \`today\` và các mảng money, home, kids, kin, quarrel. Kèm liên kết trong \`verseSources\`.
+- \`reading\` là ô của bảng năm ô, một lối truyền khác. Hai lối có khi nói ngược nhau: nêu cả hai, không chọn bên đúng.
+- Câu cổ có câu nói nặng về con cái, chia lìa, sống chết. Nói rõ đó là lời xưa, đừng suy ra chuyện sinh nở hay tuổi thọ của ai.
+- Chỉ dùng câu cổ tool trả về. Không ghép với người dưới 16 tuổi.
 - Không xếp hạng cặp đôi, không khuyên lấy hay bỏ.
-- Đây là lối truyền trong dân gian, chưa đối chiếu được sách in. Nói điều này khi được hỏi về nguồn.`,
+- Câu cổ chép theo hai bản trên mạng, đối chiếu nghĩa với Ngọc Hạp Chính Tông, chưa rõ người viết. Nói điều này khi được hỏi về nguồn.`,
+  },
+  "tre-em": {
+    version: 1,
+    title: "Đọc hồ sơ trẻ em",
+    when: "Khi list_charts báo child = true (dưới 16 tuổi), đọc trước mọi skill khác.",
+    body: `## Thứ tự gọi
+
+1. \`list_charts\` cho biết \`age\` và \`child\`.
+2. \`get_discipline\` với hoangdao hoặc thanso: dùng \`child.readings\`. Mỗi mục có nếp tính, lúc thuận, lúc nghịch, và ba ghi chú learn (học và chơi), feel (lúc buồn, sợ, giận), adult (người lớn làm được).
+3. Lá số Tử Vi vẫn gọi \`get_chart\`, \`get_palace\` như thường, nhưng đọc theo phần dưới. Không gọi caoly.
+
+## Cách đọc
+
+- Người nghe là cha mẹ hoặc người lớn trong nhà. Nói về nếp tính, cách học và chơi, điều làm trẻ yên lòng, và cách người lớn đi cùng.
+- Không nói chuyện yêu đương, hôn nhân, sinh con, chức quyền hay giàu nghèo của trẻ. Cung Phu Thê đọc thành cách trẻ kết thân; Tử Nữ là óc sáng tạo; Quan Lộc là việc học và việc nhà vừa sức; Tài Bạch là cách giữ đồ, tiêu tiền quà.
+- Không đoán nghề, học lực, bệnh tật hay vận của cha mẹ qua hồ sơ của trẻ.
+- Không gán nhãn ngoan, hư, giỏi, kém. Trẻ còn đổi nhiều: nói điều nên để ý, kèm một việc cụ thể người lớn làm được trong tuần.
+- Đừng so trẻ này với trẻ khác, kể cả anh chị em trong cùng tài khoản.`,
   },
 } satisfies Record<string, Skill>;
 

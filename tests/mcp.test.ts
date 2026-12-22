@@ -51,6 +51,7 @@ async function call(p: Principal, name: string, args: Record<string, unknown> = 
 }
 
 /** Khối `story` cuối phản hồi. */
+const seedKnowledge = () => db.db.exec(readFileSync(resolve(__dirname, "../migrations/0002_knowledge.sql"), "utf8"));
 const story = (r: { content: { text: string }[] }) => JSON.parse(r.content[r.content.length - 1].text).story;
 
 beforeEach(() => {
@@ -222,7 +223,7 @@ describe("tool vận hạn + cân xương", () => {
     expect(bare.nineYearCycle.sameNumberYears.every((yy: number) => (yy - bare.personalYear.year) % 9 === 0)).toBe(true);
     const sql = readFileSync(resolve(__dirname, "../migrations/0002_knowledge.sql"), "utf8");
     db.exec(sql.slice(sql.indexOf("DROP TABLE IF EXISTS tuvi_bo_mon;")).split("DROP TABLE IF EXISTS").slice(0, 2).join("DROP TABLE IF EXISTS"));
-    expect(db.get("select count(*) as n from tuvi_bo_mon")?.n).toBe(1233);
+    expect(db.get("select count(*) as n from tuvi_bo_mon")?.n).toBe(1412);
     const sky = JSON.parse((await get({ discipline: "hoangdao" })).content[0].text);
     expect(sky.planets).toHaveLength(10);
     expect(sky.houses).toBeNull();
@@ -231,6 +232,54 @@ describe("tool vận hạn + cân xương", () => {
     expect((await get({ discipline: "caoly" })).isError).toBe(true);
     expect((await call(p, "lookup_knowledge", { kind: "hoang_dao", name: "bo cap" })).content[0].text).toContain("Bọ Cạp");
     expect((await call(p, "lookup_knowledge", { kind: "than_so", name: "Số 11" })).content[0].text).toContain("giữ đền");
+  });
+
+  it("Cao Ly đưa câu cổ kèm nguồn; hồ sơ trẻ em có lời đọc riêng và không ghép cặp", async () => {
+    db.db.exec(readFileSync(resolve(__dirname, "../migrations/0002_knowledge.sql"), "utf8"));
+    const p = await principal();
+    const get = async (args: Record<string, unknown>) => call(p, "get_discipline", { chart_id: A, ...args });
+    const pair = JSON.parse((await get({ discipline: "caoly", partner_year: 1990 })).content[0].text);
+    expect(pair.pair.notes.verse).toMatch(/^\p{Lu}[^,]+, [^,]+$/u);
+    expect(pair.verseSources.every((s: { url: string }) => s.url.startsWith("http"))).toBe(true);
+    expect((await get({ discipline: "caoly", partner_year: new Date().getFullYear() - 10 })).isError).toBe(true);
+
+    const born = new Date().getFullYear() - 8;
+    db.db.prepare("update charts set input = ? where id = ?").run(JSON.stringify({ ...JSON.parse(INPUT), calendar: "solar", date: `${born}-1-1` }), A);
+    const row = JSON.parse((await call(p, "list_charts")).content[0].text).find((c: { id: string }) => c.id === A);
+    expect(row).toMatchObject({ child: true, age: 8 });
+    for (const discipline of ["hoangdao", "thanso"]) {
+      const r = await get({ discipline });
+      const text = r.content[0].text;
+      const body = JSON.parse(text);
+      expect(body.child.readings.every((x: { notes: { adult: string } }) => x.notes.adult), discipline).toBe(true);
+      // Ngoài child chỉ có dữ kiện: danh sách khoá cho phép, thêm khoá mới phải sửa ở đây.
+      expect(Object.keys(body).sort()).toEqual((discipline === "thanso" ? ["child", "numbers", "solarDate", "steps"] : ["child", "note", "planets", "precise"]));
+      expect(story(r).skills[0].id).toBe("tre-em");
+    }
+    expect((await get({ discipline: "caoly", partner_year: 1990 })).isError).toBe(true);
+    const weigh = (await call(p, "get_can_xuong", { chart_id: A, format: "json" })).content[0].text;
+    expect(Object.keys(JSON.parse(weigh)).sort()).toEqual(["note", "result"]);
+    expect(weigh).not.toContain('"summary"');
+  });
+
+  it("bài đã lưu: hồ sơ trẻ không thấy bài người lớn, hồ sơ người lớn không thấy bài của trẻ", async () => {
+    seedKnowledge();
+    const p = await principal();
+    for (const [k, text] of [["k1", "bài người lớn hoa sen"], ["k2|tre-em-1|8", "bài cho trẻ hoa sen"]]) {
+      db.db.prepare("insert into llm_cache (cache_key, chart_id, scope, prompt_version, text) values (?, ?, 'palace', 'v1', ?)").run(k, A, text);
+    }
+    const seen = async () => {
+      const list = JSON.parse((await call(p, "list_saved_readings", { chart_id: A })).content[0].text).map((r: { id: string }) => r.id);
+      const open = await Promise.all(["k1", "k2|tre-em-1|8"].map(async (id) => !(await call(p, "get_saved_reading", { chart_id: A, id })).isError));
+      const text = (await call(p, "search_knowledge", { query: "hoa sen", chart_id: A })).content[0].text;
+      const found = ["bài người lớn hoa sen", "bài cho trẻ hoa sen"].filter((x) => text.includes(x));
+      const { getCachedTextByParams } = await import("@/lib/server/llm-cache-db");
+      const back = await Promise.all([true, false].map(async (child) => (await getCachedTextByParams({ chartId: A, child, scope: "palace" })).text));
+      return { list, open, found, back };
+    };
+    expect(await seen()).toMatchObject({ list: ["k1"], open: [true, false], found: ["bài người lớn hoa sen"], back: ["bài cho trẻ hoa sen", "bài người lớn hoa sen"] });
+    db.db.prepare("update charts set input = ? where id = ?").run(JSON.stringify({ ...JSON.parse(INPUT), date: `${new Date().getFullYear() - 8}-1-1` }), A);
+    expect(await seen()).toMatchObject({ list: ["k2|tre-em-1|8"], open: [false, true], found: ["bài cho trẻ hoa sen"] });
   });
 
   it("giờ và nơi sinh: agent sửa hồ sơ không làm mất, lưu giờ không xoá luận giải", async () => {
@@ -271,7 +320,6 @@ describe("tool vận hạn + cân xương", () => {
 });
 
 describe("phiên bản, skill, phân trang (ADR 0018)", () => {
-  const seedKnowledge = () => db.db.exec(readFileSync(resolve(__dirname, "../migrations/0002_knowledge.sql"), "utf8"));
   const addCharts = (n: number) => {
     for (let i = 0; i < n; i++) db.db.prepare("insert into charts (id, user_id, name, input, is_public) values (?, 'owner', 'Thêm', ?, 0)").run(crypto.randomUUID(), INPUT);
   };
@@ -306,10 +354,10 @@ describe("phiên bản, skill, phân trang (ADR 0018)", () => {
     expect(story(await call(p, "get_chart", { chart_id: OTHERS })).chart).toBeUndefined();
   });
 
-  it("skill: đủ sáu bài, theo đúng phần đang đọc, không kết bằng câu hỏi", async () => {
+  it("skill: đủ bảy bài, theo đúng phần đang đọc, không kết bằng câu hỏi", async () => {
     const p = await principal();
     const list = (await call(p, "get_skill")).content[0].text;
-    for (const id of ["tu-vi", "van-han", "hoang-dao", "than-so", "can-xuong", "cao-ly"]) {
+    for (const id of ["tu-vi", "van-han", "hoang-dao", "than-so", "can-xuong", "cao-ly", "tre-em"]) {
       expect(list).toContain(`**${id}**`);
       const body = (await call(p, "get_skill", { id })).content[0].text;
       expect(body).toContain("không phải bói");
@@ -367,8 +415,8 @@ describe("phiên bản, skill, phân trang (ADR 0018)", () => {
     expect(JSON.parse((await call(p, "list_saved_readings", { chart_id: A, limit: 2, offset: 2 })).content[0].text)).toHaveLength(1);
     for (const id of [A, B]) await call(p, "hide_chart", { chart_id: id });
     expect(story(await call(p, "list_hidden_charts", { limit: 1 })).page.nextOffset).toBe(1);
-    const names = await call(p, "lookup_knowledge", { kind: "hoang_dao", offset: 500 });
-    expect(names.content[0].text.match(/^- /gm)).toHaveLength(76);
+    const names = await call(p, "lookup_knowledge", { kind: "hoang_dao", offset: 700 });
+    expect(names.content[0].text.match(/^- /gm)).toHaveLength(44);
     expect(story(names).page.hasMore).toBe(false);
     expect(story(await call(p, "lookup_knowledge", { kind: "hoang_dao", name: "sao kim ở" })).page.hasMore).toBe(true);
     const one = (await call(p, "search_knowledge", { query: "bọ cạp", limit: 2 }));
@@ -378,12 +426,12 @@ describe("phiên bản, skill, phân trang (ADR 0018)", () => {
     expect(two.content[0].text).not.toContain(one.content[0].text.match(/^1\. .*$/m)![0].slice(3));
   });
 
-  it("đủ 40 nhóm của ba bộ môn mới: tra được theo tên, kèm nguồn, và tìm được theo nội dung", async () => {
+  it("đủ 43 nhóm của ba bộ môn mới: tra được theo tên, kèm nguồn, và tìm được theo nội dung", async () => {
     seedKnowledge();
     const p = await principal();
     const kindOf: Record<string, string> = { hoangdao: "hoang_dao", thanso: "than_so", caoly: "cao_ly" };
     const groups = db.db.prepare("select discipline, kind, min(title) as title from tuvi_bo_mon group by discipline, kind").all() as { discipline: string; kind: string; title: string }[];
-    expect(groups).toHaveLength(40);
+    expect(groups).toHaveLength(43);
     for (const g of groups) {
       const r = (await call(p, "lookup_knowledge", { kind: kindOf[g.discipline], name: g.title })).content[0].text;
       expect(r, `${g.discipline}/${g.kind}`).toContain(`## ${g.title}`);
@@ -405,7 +453,6 @@ describe("phiên bản, skill, phân trang (ADR 0018)", () => {
 });
 
 describe("search_knowledge (toàn văn)", () => {
-  const seedKnowledge = () => db.db.exec(readFileSync(resolve(__dirname, "../migrations/0002_knowledge.sql"), "utf8"));
   const search = async (args: Record<string, unknown>) => (await call(await principal(), "search_knowledge", args)).content[0].text;
 
   it("tìm theo nội dung, có trích đoạn + cách đọc đủ bằng tên tiếng Việt", async () => {
@@ -566,6 +613,13 @@ describe("tool ghi + phiên bản", () => {
     expect(row.is_public).toBe(0);
     const v = db.get("select version, action, actor_kind, actor_name from chart_versions where chart_id = ?", row.id);
     expect(v).toMatchObject({ version: 1, action: "create", actor_kind: "token", actor_name: "CLI" });
+  });
+  it("tạo hoặc sửa thành hồ sơ trẻ: phản hồi chỉ ngay skill tre-em", async () => {
+    const p = await principal("charts:read charts:write");
+    const date = `${new Date().getFullYear() - 8}-1-1`;
+    const first = async (tool: string, args: Record<string, unknown>) => story(await call(p, tool, args)).skills[0].id;
+    expect(await first("create_chart", { ...NEW, date })).toBe("tre-em");
+    expect(await first("update_chart", { chart_id: A, date })).toBe("tre-em");
   });
   it("create_chart từ chối input sai", async () => {
     const p = await principal("charts:read charts:write");

@@ -50,6 +50,13 @@ describe("listSavedReadings", () => {
     sessionUser = { id: "owner" };
     expect(await listSavedReadings("không-phải-uuid")).toBeNull();
   });
+  it("hồ sơ trẻ chỉ thấy bài viết cho trẻ", async () => {
+    const C = "44444444-4444-4444-8444-444444444444";
+    db.seedChart(C, "owner", `${new Date().getFullYear() - 8}-1-1`);
+    seedCache("k4", C, "star");
+    seedCache("k5|tre-em-1|8", C, "palace-synthesis");
+    expect((await listSavedReadings(C))!.map((x) => x.scope)).toEqual(["palace-synthesis"]);
+  });
   it("lá số chưa có bản nào → mảng rỗng", async () => {
     const C = "33333333-3333-4333-8333-333333333333";
     db.seedChart(C, "owner");

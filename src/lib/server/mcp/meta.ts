@@ -3,7 +3,7 @@ import { getDB } from "@/lib/db/d1";
 import type { KnowledgeKind } from "./knowledge-lookup";
 import { SKILLS, type SkillId } from "./skills";
 
-export const SERVER_INFO = { name: "tuvi", title: "Story", version: "2.1.0" };
+export const SERVER_INFO = { name: "tuvi", title: "Story", version: "2.2.0" };
 
 let library: { at: number; version: string } | null = null;
 /** Phiên bản thư viện nằm cùng dữ liệu trong D1 (content:build ghi), không nằm trong code. null = chưa đọc được. */
@@ -25,6 +25,8 @@ export interface Page { offset: number; limit: number; hasMore: boolean; nextOff
 /** Điều một lần gọi tool để lại cho phần `story` ở cuối phản hồi. */
 export interface Trace {
   chart?: { id: string; version: number | null };
+  /** Hồ sơ đang đọc là của trẻ em: đưa skill tre-em lên đầu. */
+  child?: boolean;
   page?: Page;
   skills?: SkillId[];
 }
@@ -53,6 +55,6 @@ export async function storyMeta(tool: string, args: Record<string, unknown>, tra
     library: await libraryVersion(),
     ...(trace.chart && { chart: trace.chart }),
     ...(trace.page && { page: trace.page }),
-    skills: (trace.skills ?? skillsFor(tool, args)).map((id) => ({ id, version: SKILLS[id].version, title: SKILLS[id].title, read: `get_skill id=${id}` })),
+    skills: [...new Set<SkillId>([...(trace.child ? ["tre-em" as const] : []), ...(trace.skills ?? skillsFor(tool, args))])].map((id) => ({ id, version: SKILLS[id].version, title: SKILLS[id].title, read: `get_skill id=${id}` })),
   };
 }

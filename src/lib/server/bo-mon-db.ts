@@ -22,15 +22,15 @@ export interface BoMonEntry {
 export type BoMonLibrary = Record<string, BoMonEntry>;
 
 /**
- * `combos`: khoá ngắn của các mục ghép cần lấy (bo-mon-keys.ts); các mục chung luôn có. Bỏ trống là lấy cả bộ môn.
+ * `combos`: khoá ngắn của các mục ghép cần lấy (bo-mon-keys.ts); các mục chung luôn có, trừ khi `only` (hồ sơ trẻ em). Bỏ trống là lấy cả bộ môn.
  * Lỗi D1 → thư viện rỗng: trang vẫn có phần tính.
  */
-export async function loadBoMon(discipline: Discipline, combos?: string[]): Promise<BoMonLibrary> {
+export async function loadBoMon(discipline: Discipline, combos?: string[], only = false): Promise<BoMonLibrary> {
   try {
     const { results } = await getDB()
       .prepare(`select key, discipline, kind, title, essence, description, light_side, shadow_side, notes${combos ? "" : ", citations"} from tuvi_bo_mon where discipline = ?1
-        and (?2 is null or kind not in (select value from json_each(?3)) or key in (select value from json_each(?2))) order by rowid`)
-      .bind(discipline, combos ? JSON.stringify(combos.map((k) => `${discipline}/${k}`)) : null, JSON.stringify(COMBO_KINDS))
+        and (?2 is null or key in (select value from json_each(?2)) or (?4 = 0 and kind not in (select value from json_each(?3)))) order by rowid`)
+      .bind(discipline, combos ? JSON.stringify(combos.map((k) => `${discipline}/${k}`)) : null, JSON.stringify(COMBO_KINDS), only ? 1 : 0)
       .all<Record<string, unknown>>();
     return Object.fromEntries(results.map((r) => {
       const row = parseJsonColumns<BoMonEntry>(r, KNOWLEDGE_JSON_COLUMNS.tuvi_bo_mon);

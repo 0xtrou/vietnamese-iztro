@@ -2,6 +2,8 @@
 
 import { getDB } from "@/lib/db/d1";
 import { getSessionUser } from "@/lib/auth/session";
+import { readableBy } from "@/lib/server/llm-cache-db";
+import { isChild } from "@/lib/tre-em";
 import { UUID_RE } from "@/lib/server/mcp/access";
 
 /**
@@ -28,12 +30,12 @@ export async function listSavedReadings(chartId: string): Promise<SavedReadingRe
   if (typeof chartId !== "string" || !UUID_RE.test(chartId)) return null;
   const db = getDB();
   const owned = await db
-    .prepare("select id from charts where id = ?1 and user_id = ?2")
+    .prepare("select input from charts where id = ?1 and user_id = ?2")
     .bind(chartId, user.id)
-    .first<{ id: string }>();
+    .first<{ input: string }>();
   if (!owned) return null;
   const { results } = await db
-    .prepare("select scope, layer, frame, branch, domain, period_key, created_at from llm_cache where chart_id = ?1")
+    .prepare(`select scope, layer, frame, branch, domain, period_key, created_at from llm_cache where chart_id = ?1 and ${readableBy(isChild(JSON.parse(owned.input)))}`)
     .bind(chartId)
     .all<{
       scope: string;

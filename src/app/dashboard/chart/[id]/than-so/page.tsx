@@ -8,6 +8,7 @@ import { numberKeys } from "@/lib/bo-mon-keys";
 import { computeAstrolabe } from "@/lib/iztro-service";
 import { storyFacts } from "@/lib/story-facts";
 import { thanSo } from "@/lib/than-so";
+import { isChild } from "@/lib/tre-em";
 import { ThanSoScreen } from "@/components/bo-mon/ThanSoScreen";
 
 /** Năm và tháng hiện tại ở Việt Nam, tính ở server để trang dựng ra giống nhau hai phía. */
@@ -29,12 +30,13 @@ export default async function ThanSoPage({ params }: { params: { id: string } })
   const [d] = solar;
   const profile = thanSo(solar, chart.name);
   const today = vietnamToday();
+  const child = isChild(chart.input);
   // Trang cho chọn mọi năm trong đời nên cần đủ chín số năm.
-  const library = await loadBoMon("thanso", numberKeys(d, number, steps, profile, [1, 2, 3, 4, 5, 6, 7, 8, 9]));
+  const library = await loadBoMon("thanso", child ? [`tre_em/${number}`] : numberKeys(d, number, steps, profile, [1, 2, 3, 4, 5, 6, 7, 8, 9]), child);
 
   return (
     <>
-      <ThanSoScreen key={chart.id} chartId={chart.id} input={chart.input} isOwner={isOwner} library={library} facts={{ solar, number, steps }} profile={profile} today={today} />
+      <ThanSoScreen key={chart.id} chartId={chart.id} input={chart.input} isOwner={isOwner} child={child} library={library} facts={{ solar, number, steps }} profile={profile} today={today} />
       <Suspense fallback={null}>
         <ChartGeoBlock chart={chart} path={`/dashboard/chart/${chart.id}/than-so`} />
       </Suspense>

@@ -81,6 +81,9 @@ export async function deleteCachedText(
     .run();
 }
 
+/** Điều kiện SQL: bài đã lưu hợp với hồ sơ này. Bài viết cho trẻ có đuôi `|tre-em-…` trong cache_key (tre-em.ts), hai loại không dùng lẫn (ADR 0019). */
+export const readableBy = (child: boolean) => `cache_key ${child ? "" : "not "}like '%|tre-em-%'`;
+
 /**
  * Fallback cache lookup — match by params (any prompt_version). Latest entry.
  * Dùng khi rate-limit/budget fail + cache hit cho current prompt_version miss
@@ -88,6 +91,7 @@ export async function deleteCachedText(
  */
 export async function getCachedTextByParams(opts: {
   chartId: string;
+  child: boolean;
   scope: string;
   frame?: string;
   layer?: string;
@@ -95,7 +99,7 @@ export async function getCachedTextByParams(opts: {
   domain?: string;
   periodKey?: string;
 }): Promise<CacheLookupResult & { promptVersion?: string }> {
-  const where = ["chart_id = ?", "scope = ?"];
+  const where = ["chart_id = ?", "scope = ?", readableBy(opts.child)];
   const params: unknown[] = [opts.chartId, opts.scope];
   const optional: [string, string | undefined][] = [
     ["frame", opts.frame],

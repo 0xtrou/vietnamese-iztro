@@ -8,6 +8,7 @@
  *  - Mọi phản hồi có khối cuối `{"story": …}`: phiên bản, trang (với danh sách) và skill nên đọc (meta.ts, ADR 0018).
  */
 
+import { ageOf, isChild, latestAdultYear } from "@/lib/tre-em";
 import { PROVINCES } from "@/lib/birth-moment";
 import { birthTimeIndex } from "@/lib/birth-validate";
 import { getDB } from "@/lib/db/d1";
@@ -21,6 +22,7 @@ import type { CanXuongResult } from "@/lib/can-xuong";
 import type { CanXuongReading } from "@/lib/can-xuong-interpretation";
 import { CAN_XUONG_CA } from "@/lib/can-xuong-ca";
 import { loadCanXuongReading } from "@/lib/server/can-xuong-db";
+import { readableBy } from "@/lib/server/llm-cache-db";
 import { DISCIPLINES, exportDiscipline } from "@/lib/server/bo-mon-export";
 import type { Discipline } from "@/lib/server/bo-mon-db";
 import { exportTimeline, TIMELINE_MAX_SPAN } from "@/lib/server/timeline-export";
@@ -98,7 +100,7 @@ export const TOOLS = [
   {
     name: "list_charts",
     title: "Danh sách lá số",
-    description: "Các lá số trong tài khoản mà chủ cho agent thấy: id, tên, thông tin sinh, phiên bản hiện tại. Gọi đầu tiên để lấy chart_id. Có phân trang.",
+    description: "Các lá số trong tài khoản mà chủ cho agent thấy: id, tên, thông tin sinh, tuổi, child = true nếu dưới 16 tuổi, phiên bản hiện tại. Gọi đầu tiên để lấy chart_id. Có phân trang.",
     inputSchema: { type: "object", properties: pageProps(50), additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -165,7 +167,7 @@ export const TOOLS = [
     name: "get_discipline",
     title: "Hoàng Đạo, Thần số học, Cao Ly",
     description:
-      "Kết quả và phần đọc của một bộ môn khác cho cùng hồ sơ (JSON). hoangdao: mười hành tinh ở cung nào, tư thế, đi lùi, giao điểm Bắc, góc chiếu và hình ghép, và nếu chủ đã nhập giờ đồng hồ cùng nơi sinh thì cả cung Mọc, mười hai nhà. thanso: đường đời, sứ mệnh, linh hồn, nhân cách, trưởng thành, năm và tháng cá nhân, chu kỳ, kim tự tháp, biểu đồ ngày sinh, số thiếu, số nợ, và Chu kỳ vận số (nineYearCycle: vòng, chặng, lời đọc năm nay, wave là đường sóng mười một năm). caoly: can năm sinh của nam gặp chi năm sinh của nữ, cần partner_year là năm sinh ÂM LỊCH của người kia. Lăng kính để tự quan sát, không phải lời đoán.",
+      "Kết quả và phần đọc của một bộ môn khác cho cùng hồ sơ (JSON). hoangdao: mười hành tinh ở cung nào, mức chủ quản, vượng, tù, suy, nghịch hành, La Hầu (Nút Bắc), góc chiếu và hình ghép, và nếu chủ đã nhập giờ đồng hồ cùng nơi sinh thì cả cung Mọc, mười hai nhà. thanso: đường đời, sứ mệnh, linh hồn, nhân cách, trưởng thành, năm và tháng cá nhân, chu kỳ, bốn đỉnh cao, biểu đồ ngày sinh, chỉ số thiếu, nợ nghiệp, và Chu kỳ vận số (nineYearCycle: vòng, chặng, lời đọc năm nay, wave là đường sóng mười một năm). caoly: can năm sinh của nam gặp chi năm sinh của nữ, có câu cổ nguyên văn của từng cặp, cần partner_year là năm sinh ÂM LỊCH của người kia; không dùng cho người dưới 16 tuổi. Phần đọc có lời theo từng mảng đời sống (sự nghiệp, tài chính, tình cảm, gia đình, lúc căng thẳng). Hồ sơ trẻ em trả lời đọc riêng ở child. Lăng kính để tự quan sát, không phải lời đoán.",
     inputSchema: {
       type: "object",
       properties: {
@@ -389,6 +391,7 @@ async function requireChart(ctx: RunContext, args: Record<string, unknown>): Pro
   const c = await loadAgentChart(ctx.principal.userId, args.chart_id);
   if (!c) throw new ToolArgError(NOT_FOUND);
   ctx.trace.chart = { id: c.chart.id, version: c.version };
+  ctx.trace.child = isChild(c.chart.input);
   return c;
 }
 
@@ -398,6 +401,8 @@ function birthSummary(c: AgentChart) {
     id: c.chart.id,
     name: c.chart.name,
     version: c.version,
+    age: ageOf(i),
+    ...(isChild(i) ? { child: true } : {}),
     gender: i.gender,
     calendar: i.calendar,
     date: i.date,
@@ -527,6 +532,10 @@ async function runTool(name: string, args: Record<string, unknown>, ctx: RunCont
         const { format } = periodArgs({ format: args.format });
         const c = await requireChart(ctx, args);
         const { result, poem, interpretation } = await loadCanXuongReading(c.chart.input);
+        if (trace.child) {
+          const { summary: _, ...facts } = result;
+          return text(pretty({ result: facts, note: "Hồ sơ của trẻ dưới 16 tuổi: chỉ có cân lượng. Bài ca và lời đọc viết cho người lớn nên không được đưa ra." }));
+        }
         const row = CAN_XUONG_CA[result.totalChi];
         const ca = c.chart.input.gender === "female" ? row?.caNu : row?.ca;
         if (format === "json") return text(pretty({ result, ca: row ? { weight: row.weight, band: row.band, ca } : null, poem, interpretation }));
@@ -539,6 +548,7 @@ async function runTool(name: string, args: Record<string, unknown>, ctx: RunCont
         if (year !== undefined && (typeof year !== "number" || !Number.isInteger(year) || year < 1900 || year > 2100)) throw new ToolArgError("partner_year phải là năm từ 1900 đến 2100");
         if (discipline === "caoly" && year === undefined) throw new ToolArgError("caoly cần partner_year: năm sinh âm lịch của người kia");
         const c = await requireChart(ctx, args);
+        if (discipline === "caoly" && (isChild(c.chart.input) || (year as number) > latestAdultYear())) throw new ToolArgError("Cao Ly Đầu Hình nói chuyện vợ chồng nên không ghép với người dưới 16 tuổi. Với hồ sơ trẻ em, dùng hoangdao hoặc thanso và đọc theo skill tre-em.");
         return text(pretty(await exportDiscipline(c.chart.input, c.chart.name, discipline, year as number | undefined)));
       }
       case "list_chart_history": {
@@ -563,7 +573,7 @@ async function runTool(name: string, args: Record<string, unknown>, ctx: RunCont
         const { results } = await getDB()
           .prepare(
             `select cache_key, scope, layer, frame, branch, domain, period_key, prompt_version, created_at, length(text) as chars
-               from llm_cache where chart_id = ?1 and (?2 is null or frame = ?2) and (?3 is null or layer = ?3)
+               from llm_cache where chart_id = ?1 and ${readableBy(!!trace.child)} and (?2 is null or frame = ?2) and (?3 is null or layer = ?3)
               order by created_at desc, cache_key limit ?4 offset ?5`,
           )
           .bind(c.chart.id, frame ?? null, layer ?? null, p.limit + 1, p.offset)
@@ -595,7 +605,7 @@ async function runTool(name: string, args: Record<string, unknown>, ctx: RunCont
         if (typeof args.id !== "string" || !args.id || args.id.length > 300) throw new ToolArgError("Thiếu id");
         const c = await requireChart(ctx, args);
         const row = await getDB()
-          .prepare("select scope, layer, frame, branch, domain, period_key, prompt_version, created_at, text from llm_cache where cache_key = ?1 and chart_id = ?2")
+          .prepare(`select scope, layer, frame, branch, domain, period_key, prompt_version, created_at, text from llm_cache where cache_key = ?1 and chart_id = ?2 and ${readableBy(!!trace.child)}`)
           .bind(args.id, c.chart.id)
           .first<Record<string, unknown>>();
         if (!row) return fail("Không tìm thấy luận giải này.");
@@ -629,7 +639,7 @@ async function runTool(name: string, args: Record<string, unknown>, ctx: RunCont
         if (args.chart_id !== undefined) {
           const c = await requireChart(ctx, args);
           const { results } = await getDB()
-            .prepare("select cache_key, scope, layer, branch, domain, period_key, text from llm_cache where chart_id = ?1 order by created_at desc limit 300")
+            .prepare(`select cache_key, scope, layer, branch, domain, period_key, text from llm_cache where chart_id = ?1 and ${readableBy(!!trace.child)} order by created_at desc limit 300`)
             .bind(c.chart.id)
             .all<Record<string, string | null>>();
           for (const r of results) {
@@ -650,6 +660,7 @@ async function runTool(name: string, args: Record<string, unknown>, ctx: RunCont
         if ("error" in r) return fail(r.error);
         const c = await loadAgentChart(principal.userId, r.id);
         trace.chart = { id: r.id, version: c?.version ?? 1 };
+        trace.child = isChild(s.input);
         return text(`Đã tạo lá số (riêng tư, phiên bản 1).\n${pretty(c ? birthSummary(c) : { id: r.id })}`);
       }
       case "update_chart": {
@@ -668,6 +679,7 @@ async function runTool(name: string, args: Record<string, unknown>, ctx: RunCont
         const r = await updateChartFor(principal.userId, c.chart.id, s.input, actor, { expectedVersion: expected as number | undefined, keepReadings: changed.every((k) => k === "moment") });
         if ("error" in r) return fail(r.error);
         trace.chart = { id: c.chart.id, version: r.version };
+        trace.child = isChild(s.input);
         const after = await loadAgentChart(principal.userId, c.chart.id);
         return text(`Đã sửa ${changed.join(", ")} → phiên bản ${r.version}. Chủ có thể khôi phục bản trước ở trang Kết nối của lá số.\n${pretty(after ? birthSummary(after) : { id: c.chart.id })}`);
       }
