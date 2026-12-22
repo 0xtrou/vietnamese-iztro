@@ -22,7 +22,11 @@ const BODY = `# Story
 
 - Một endpoint cho cả tài khoản: \`https://opensource.solo.engineer/story/mcp\` (Streamable HTTP, JSON-RPC 2.0, giao thức 2025-11-25 / 2025-06-18).
 - Luôn cần Bearer token: OAuth 2.1 (đăng ký client động hoặc Client ID Metadata Document, PKCE S256; metadata ở \`/story/.well-known/oauth-protected-resource/mcp\`) hoặc token thủ công chủ tài khoản tạo ở Tài khoản → Kết nối agent (\`/story/dashboard/tai-khoan/ket-noi\`).
-- Scope: \`charts:read\` (list_charts, get_chart, get_palace, get_period, get_timeline, get_can_xuong, get_discipline, get_lens, list_chart_history, list_saved_readings, get_saved_reading, lookup_knowledge, search_knowledge, list_hidden_charts) và \`charts:write\` (create_chart, update_chart, set_lens, hide_chart, unhide_chart). Lá số đã ẩn không hiện ở list_charts / get_*; mở lại bằng unhide_chart. Không có thao tác xoá.
+- Scope: \`charts:read\` (list_charts, get_chart, get_palace, get_period, get_timeline, get_can_xuong, get_discipline, get_lens, list_chart_history, list_saved_readings, get_saved_reading, lookup_knowledge, search_knowledge, get_skill, list_hidden_charts) và \`charts:write\` (create_chart, update_chart, set_lens, hide_chart, unhide_chart). Lá số đã ẩn không hiện ở list_charts / get_*; mở lại bằng unhide_chart. Không có thao tác xoá.
+- Mọi phản hồi của tool có khối cuối \`{"story": …}\`: \`server\` và \`library\` là phiên bản máy chủ và thư viện, \`chart\` là phiên bản hồ sơ, \`skills\` là bài hướng dẫn cách đọc liên quan.
+- Skill (get_skill): tu-vi, van-han, hoang-dao, than-so, can-xuong, cao-ly. Đọc bài tương ứng trước khi luận.
+- Danh sách có phân trang bằng \`limit\` và \`offset\`: \`story.page.hasMore\` cho biết còn trang sau, \`story.page.nextOffset\` là vị trí tiếp theo.
+- Thư viện tra cứu có Tử Vi, Cân xương, Hoàng Đạo, Thần số học và Cao Ly. Mục của ba bộ môn sau ghi rõ sách nguồn, hoặc ghi là Story viết.
 - Mỗi lần sửa tạo một phiên bản lá số; chủ khôi phục được. Chủ có thể ẩn từng lá số khỏi agent.
 
 ## Khác

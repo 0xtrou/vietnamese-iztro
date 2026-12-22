@@ -4,7 +4,7 @@ import { calculateCanXuongFromBirthInput } from "@/lib/can-xuong";
 import { RULERS, figures, hoangDao } from "@/lib/hoang-dao";
 import { computeAstrolabe, type BirthInput } from "@/lib/iztro-service";
 import { BRANCHES, SIGNS, STEMS, storyFacts } from "@/lib/story-facts";
-import { LINES, lineState, nineYearRounds, peakAt, personalMonth, personalYear, thanSo } from "@/lib/than-so";
+import { LINES, lineState, nineYearRounds, peakAt, personalMonth, personalYear, thanSo, waveLevel } from "@/lib/than-so";
 import { loadBoMon, type BoMonLibrary, type Discipline } from "./bo-mon-db";
 
 export const DISCIPLINES: readonly Discipline[] = ["hoangdao", "thanso", "caoly"];
@@ -56,6 +56,7 @@ export async function exportDiscipline(input: BirthInput, name: string, discipli
         round: rounds.findIndex((r) => r.includes(year)) + 1, stage: ["gieo", "lớn lên", "gặt"][stage], peak: peakAt(birth.peaks, Math.max(0, year - y)) + 1,
         reading: pick(library, `nam_chang/${thisYear}-${stage + 1}`),
         rounds: rounds.map((r) => ({ from: r[0], to: r[r.length - 1] })), sameNumberYears: rounds.flat().filter((yy) => yy !== year && personalYear(d, m, yy) === thisYear),
+        wave: rounds.flatMap((r, i) => r.map((yy) => ({ year: yy, number: personalYear(d, m, yy), round: i + 1, level: round(waveLevel(personalYear(d, m, yy), i)) }))).filter((w) => Math.abs(w.year - year) <= 5),
       },
       birthChart: { counts: birthTally, lines: Object.fromEntries(LINES.map((l) => [l, lineState(birthTally, l)])) },
       name: words && names && { words: words.words.map((w) => `${w.word}: ${w.number}`), alsoRead: words.masters, challenges: names.challenges, bridges: names.bridges, missing: names.missing, passion: names.passion },
@@ -63,7 +64,7 @@ export async function exportDiscipline(input: BirthInput, name: string, discipli
       combined: combos.flatMap((k) => pick(library, k) ?? []),
       readings: Object.fromEntries([...new Set(used)].map((n) => [n, pick(library, `so/${n}`)])),
       how: Object.fromEntries(Object.entries(library).filter(([k]) => k.startsWith("chi_so/")).map(([k, r]) => [k.slice(7), `${r.title}: ${r.description}`])),
-      more: "combined là lời đọc riêng của từng chỉ số, của cặp đường đời và sứ mệnh, và của tháng này. nineYearCycle là chu kỳ chín năm: vòng, chặng, lời đọc năm nay ở chặng ấy và những năm cùng số để nhìn lại. Trong readings, notes có lời đọc theo từng vai trò của con số (birth = đường đời, name = sứ mệnh, vowel = linh hồn…). Tra thử thách, trục, năm, số nợ bằng lookup_knowledge kind=than_so.",
+      more: "combined là lời đọc riêng của từng chỉ số, của cặp đường đời và sứ mệnh, và của tháng này. nineYearCycle là chu kỳ chín năm: vòng, chặng, lời đọc năm nay ở chặng ấy và những năm cùng số để nhìn lại; wave là đường sóng mười một năm quanh năm nay, level chỉ là độ cao để vẽ, không phải điểm số. Trong readings, notes có lời đọc theo từng vai trò của con số (birth = đường đời, name = sứ mệnh, vowel = linh hồn…). Tra thử thách, trục, năm, số nợ bằng lookup_knowledge kind=than_so.",
     };
   }
   const sky = hoangDao(String(astrolabe.solarDate), input);

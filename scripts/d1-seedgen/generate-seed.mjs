@@ -7,6 +7,7 @@
  * content/_schema.json khai báo primary key + kiểu cột cho từng bảng.
  * (Lần đầu content/ được export từ Supabase migrations bằng scripts/d1-seedgen/runner.mjs — legacy.)
  */
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -55,6 +56,12 @@ for (const [table, { primaryKey, columns }] of Object.entries(schema)) {
   out.push("");
   console.log(table, rows.length);
 }
+// Phiên bản thư viện: ngày soạn mới nhất + mã của toàn bộ nội dung. Máy chủ MCP báo số này trong mọi phản hồi.
+const all = Object.values(rowsOf).flat();
+const day = all.map((r) => r.last_authored_at ?? r.updated_at ?? "").sort().at(-1).slice(0, 10);
+const version = `${day}.${createHash("sha256").update(JSON.stringify(rowsOf)).digest("hex").slice(0, 8)}`;
+out.push("DROP TABLE IF EXISTS tuvi_library;", "CREATE TABLE tuvi_library (version TEXT PRIMARY KEY, entries INTEGER NOT NULL);", `INSERT INTO tuvi_library (version, entries) VALUES ('${version}', ${all.length});`, "");
+console.log("library", version, all.length);
 fs.writeFileSync(path.join(REPO, "migrations/0002_knowledge.sql"), out.join("\n"));
 fs.writeFileSync(
   path.join(REPO, "src/lib/db/knowledge-json-columns.ts"),
