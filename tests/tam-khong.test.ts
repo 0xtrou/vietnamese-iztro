@@ -115,7 +115,7 @@ describe("Mệnh vô chính diệu đắc Tam Không (Sơn Chu, lyso.vn)", () =>
 
 describe("Mệnh vô chính diệu đắc Tam Không thế một Không tọa thủ, hai Không chiếu từ hai cung tam hợp (lyso.vn 2010)", () => {
   it("Thiên Không thủ Mệnh, Tuần và Triệt ở tam hợp: đắc Tam Không (Thiên Không tọa thủ), không phải kiến Không", () => {
-    const a = chartOf([1950, 9, 3, 5]);
+    const a = chartOf([1950, 9, 2, 5]);
     const menh = palaceOf(a, "Mệnh");
     const here = hereStars(a, "Mệnh");
     expect(menh.majorStars).toHaveLength(0);
@@ -142,7 +142,7 @@ describe("Mệnh vô chính diệu kiến Không (Sơn Chu): đủ ba sao Không
   });
 
   it("Thiên Không thủ nhưng Tuần chiếu từ xung chiếu: kiến Không", () => {
-    const a = chartOf([1957, 3, 17, 5]);
+    const a = chartOf([1957, 3, 16, 5]);
     const m = mainOf(a, "Mệnh")!;
     expect(m.kind).toBe("kien");
     expect(m.placements.find((p) => p.star === "Tuần")!.relation).toBe("xung chiếu");
@@ -159,7 +159,7 @@ describe("Mệnh vô chính diệu kiến Không (Sơn Chu): đủ ba sao Không
   });
 
   it("đủ ba sao Không nhưng không sao nào thủ Mệnh: kiến Không", () => {
-    const a = chartOf([1950, 8, 17, 9]);
+    const a = chartOf([1950, 8, 16, 9]);
     const here = hereStars(a, "Mệnh");
     expect(here.has("Tuần") || here.has("Triệt") || here.has("Thiên Không")).toBe(false);
     expect(hit(KIEN, a, "Mệnh")).toBe(true);

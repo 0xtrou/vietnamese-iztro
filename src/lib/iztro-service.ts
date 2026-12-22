@@ -2,19 +2,13 @@
  * iztro service — façade over the iztro library + period helpers + persistence.
  */
 
+import "./viet-calendar";
 import { astro } from "iztro";
 import type { IFunctionalAstrolabe } from "iztro/lib/astro/FunctionalAstrolabe";
 import type { IFunctionalPalace } from "iztro/lib/astro/FunctionalPalace";
 import { applyKnownCorrections } from "./iztro-corrections";
 import { addVietStars, vietnamize } from "./viet-stars";
 import { applyVietThanChu } from "./viet-than-chu";
-
-// Năm Tử Vi theo trường phái Việt (cụ Thiên Lương, Vũ Tài Lục) bắt đầu từ Lập Xuân
-// (tiết khí, ~Feb 4-5), KHÔNG phải mồng 1 âm lịch.
-// iztro default 'normal' = mồng 1 âm — sai cho Việt tradition.
-// 'exact' = Lập Xuân — match Việt.
-// Tác động: ai sinh giữa Lập Xuân và Tết Nguyên Đán sẽ có năm sinh can-chi đúng.
-// Mặc định giữ đúng hành vi cũ; mỗi lá số có thể đổi qua BirthInput.options (xem ChartOptions).
 
 export type Astrolabe = IFunctionalAstrolabe;
 export type Palace = IFunctionalPalace;

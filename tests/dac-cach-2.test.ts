@@ -34,7 +34,7 @@ const CASES: [string, Born, string, Born][] = [
   ["Van Tinh Am Cung Khuc Toa", [1960, 4, 8, 0, "male"], "Thìn/Mệnh", [1960, 1, 8, 3, "male"]], // ~2.74%
   ["Quyen Loc Sinh Phung", [1971, 10, 8, 5, "male"], "Thân/Quan Lộc", [1960, 1, 8, 3, "male"]], // ~0.04%
   ["Khoa Minh Loc Am", [1961, 9, 8, 8, "male"], "Tý/Mệnh", [1960, 1, 8, 3, "male"]], // ~1.02%
-  ["Loc Minh Khoa Am", [1961, 6, 8, 2, "male"], "Mùi/Quan Lộc", [1960, 1, 8, 3, "male"]], // ~1.12%
+  ["Loc Minh Khoa Am", [1961, 6, 7, 2, "male"], "Mùi/Quan Lộc", [1960, 1, 8, 3, "male"]], // ~1.12%
   ["Tai An Giap Loc", [1960, 2, 21, 6, "male"], "Thân/Mệnh", [1960, 1, 8, 3, "male"]], // ~1.74%
   ["Quyen Loc Trung Phung", [1960, 1, 21, 9, "male"], "Thìn/Mệnh", [1960, 1, 8, 3, "male"]], // ~6.68%
   ["Khoa Loc Tuan Phung", [1960, 2, 8, 4, "male"], "Tuất/Mệnh", [1960, 1, 8, 3, "male"]], // ~5.71%

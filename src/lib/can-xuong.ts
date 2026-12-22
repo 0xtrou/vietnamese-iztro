@@ -1,4 +1,4 @@
-import { solar2lunar } from "iztro/lib/calendar/convertor";
+import { solar2lunar } from "./viet-calendar";
 import type { BirthInput } from "./iztro-service";
 
 export type CanXuongTableVersion = "yuan-tiangang-common-cn-v1";

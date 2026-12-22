@@ -9,6 +9,14 @@ npm test                # one-shot
 npm run test:watch      # watch mode
 ```
 
+### Kiểm tra trước khi nâng iztro
+
+```bash
+npm test -- tests/ttl- tests/viet- tests/chart-options.test.ts
+```
+
+Bộ `ttl-*` đối chiếu bảng và lá số mẫu Tân Biên. `viet-calendar` kiểm tra thêm lịch GMT+7 và quy ước riêng của app. Không đổi ngày âm của mẫu cách cục khi cập nhật lịch. Giữ một bản CommonJS duy nhất của `lunar-typescript` cho cả `iztro` và `lunar-lite` (kiểm tra bằng `npm ls lunar-typescript`).
+
 **Coverage**:
 - `tests/config.test.ts` — config TTL cache, default merge, invalidation, DB error fallback
 - `tests/llm-cache-db.test.ts` — get hit/miss, save guard (skip <50 chars), upsert correctness

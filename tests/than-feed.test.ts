@@ -97,7 +97,7 @@ describe("seed + schema + index", () => {
   });
 
   it("PROMPT_VERSION đã bump p6.7", () => {
-    expect(PROMPT_VERSION).toBe("p7.25-phan-biet-bo-sao");
+    expect(PROMPT_VERSION).toBe("p7.26-lich-viet");
   });
 });
 

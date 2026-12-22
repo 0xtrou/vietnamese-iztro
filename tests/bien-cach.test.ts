@@ -129,7 +129,7 @@ describe("detector Tuần/Triệt + độ sáng (bien-cach.ts)", () => {
 
 describe("detector ứng hợp tuổi (Thiên can năm sinh)", () => {
   const POS: Record<string, [...Born, string, string]> = {
-    "dong-ham-tuat-ngo-dinh": [1957, 12, 12, 5, "male", "Ngọ/Mệnh", "Đinh"],
+    "dong-ham-tuat-ngo-dinh": [1957, 12, 11, 5, "male", "Ngọ/Mệnh", "Đinh"],
     "cu-ham-thin-tuat-quy-tan": [1941, 6, 18, 8, "female", "Tuất/Mệnh", "Tân"],
     "cu-ham-suu-mui-at-binh-tan": [1935, 7, 2, 6, "female", "Sửu/Mệnh", "Ất"],
     "cu-ham-thin-tuat-dinh-canh-khac": [1930, 9, 29, 5, "male", "Thìn/Mệnh", "Canh"],
@@ -171,7 +171,7 @@ describe("detector ứng hợp tuổi (Thiên can năm sinh)", () => {
   }, 240000);
 
   it("chỉ xét cung Mệnh", () => {
-    const a = astroOf([1957, 12, 12, 5, "male"]) as never;
+    const a = astroOf([1957, 12, 11, 5, "male"]) as never;
     for (const m of detectBienCachChart(a)) if (m.id.endsWith("-dinh") || m.id.includes("-at-") || m.id.includes("quy-tan")) expect(m.palaceName).toBe("Mệnh");
   });
 

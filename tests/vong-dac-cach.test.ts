@@ -99,13 +99,10 @@ describe("bộ chính tinh xét theo tam hợp ở mọi cung (chốt 2026-12-01
 });
 
 describe("mọi cung đều có cách của chính tinh theo vòng tam hợp (8 bộ, chốt 2026-12-01)", async () => {
-  const { readdirSync } = await import("node:fs");
   const { resolvePeriod } = await import("@/lib/iztro-service");
   const { computeChartCachCuc } = await import("@/lib/cach-cuc-compute");
   const { isChinhTinhRule, isChinhTinhSpecial } = await import("@/lib/cach-cuc-order");
-  const f = readdirSync(resolve(__dirname, "../public/data")).find((x) => x.startsWith("cach-cuc."))!;
-  const raw = JSON.parse(readFileSync(resolve(__dirname, "../public/data", f), "utf8"));
-  const rules = Array.isArray(raw) ? raw : raw.rules ?? raw.rows;
+  const rules = buildCachCucRows();
   const rowsOf = (date: string, h: number, g: "male" | "female" = "male") => {
     const a = computeAstrolabe({ name: "x", gender: g, calendar: "solar", date, timeIndex: h });
     return computeChartCachCuc(a, resolvePeriod(a, "natal", new Date(2026, 5, 1)), rules);
@@ -135,12 +132,9 @@ describe("mọi cung đều có cách của chính tinh theo vòng tam hợp (8 
 });
 
 describe("phân biệt Tử Vũ Phủ Tướng Liêm / Phủ Tướng / Tử Vũ Liêm Sát Phá Tham / Sát Phá Tham (chốt 2026-12-01)", async () => {
-  const { readdirSync } = await import("node:fs");
   const { resolvePeriod } = await import("@/lib/iztro-service");
   const { computeChartCachCuc } = await import("@/lib/cach-cuc-compute");
-  const f = readdirSync(resolve(__dirname, "../public/data")).find((x) => x.startsWith("cach-cuc."))!;
-  const raw = JSON.parse(readFileSync(resolve(__dirname, "../public/data", f), "utf8"));
-  const rules = Array.isArray(raw) ? raw : raw.rules ?? raw.rows;
+  const rules = buildCachCucRows();
   const BO = ["Tử Vũ Phủ Tướng Liêm", "Phủ Tướng", "Phủ Tướng triều viên", "Tử Phủ triều viên", "Tử Phủ Vũ Tướng sáng", "Tử Vũ Liêm Sát Phá Tham", "Sát Phá Tham", "Sát Phá Tham Liêm", "Sát Phá Tham Liêm sáng"];
   it("mỗi vòng chỉ một thẻ bộ: TVPTL không kèm Phủ Tướng; TVLSPT không kèm Sát Phá Tham; Phủ Tướng / Sát Phá Tham thuần khi không có Tử Vũ Liêm", () => {
     for (const y of [1980, 1984, 1988, 1992, 1996, 2000]) for (let m = 1; m <= 12; m += 2) for (const h of [0, 4, 8]) {
