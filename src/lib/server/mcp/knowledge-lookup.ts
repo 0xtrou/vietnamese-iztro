@@ -105,10 +105,12 @@ const DISCIPLINE: Partial<Record<KnowledgeKind, Discipline>> = { hoang_dao: "hoa
 const NOTE_VI: Record<string, string> = {
   sun: "Mặt Trời ở cung này", moon: "Mặt Trăng ở cung này", asc: "Cung Mọc là cung này",
   color: "Màu", tone: "Nốt nhạc", birth: "Là số đường đời", name: "Là số sứ mệnh", vowel: "Là số linh hồn", old: "Nghĩa lời cổ",
-  person: "Là số nhân cách", mature: "Là số trưởng thành", attitude: "Là số thái độ", day: "Là số năng lực tự nhiên", mind: "Là số tư duy", balance: "Là số cân bằng",
-  approach: "Trong số tên gọi", cycle: "Trong chu kỳ đường đời", peak: "Ở đỉnh kim tự tháp", missing: "Khi thiếu trong họ tên", passion: "Khi trội trong họ tên",
+  person: "Là số nhân cách", mature: "Là số trưởng thành", attitude: "Là số thái độ", day: "Là số năng lực tự nhiên", mind: "Là số tư duy lý trí", balance: "Là số cân bằng",
+  approach: "Trong số tên gọi", cycle: "Trong chu kỳ đường đời", peak: "Ở đỉnh cao", missing: "Là chỉ số thiếu", passion: "Là chỉ số đam mê",
   one: "Có một lần trong ngày sinh", two: "Có hai lần", many: "Từ ba lần",
-  work: "Công việc", bond: "Tình cảm", money: "Tiền bạc", month: "Là tháng cá nhân", node: "Giao điểm Bắc ở cung này"
+  verse: "Lời cổ", verse_mean: "Nghĩa lời cổ của cặp", today: "Đọc cho hôm nay", kids: "Con cái", kin: "Nội ngoại", quarrel: "Khi bất hoà",
+  home: "Gia đình", strain: "Khi căng thẳng", try: "Thử trong tuần", learn: "Trẻ học và chơi", feel: "Lúc trẻ buồn, sợ, giận", adult: "Người lớn làm được",
+  work: "Sự nghiệp", bond: "Tình cảm", money: "Tài chính", month: "Là tháng cá nhân", node: "La Hầu (Nút Bắc) ở cung này"
 };
 async function boMonEntries(kind: KnowledgeKind, discipline: Discipline): Promise<Entry[]> {
   return Object.values(await loadBoMon(discipline)).map((r) => ({

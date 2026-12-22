@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { TIME_BRANCHES, type BirthInput } from "@/lib/iztro-service";
+import { isChild } from "@/lib/tre-em";
 import { loadJournal } from "@/lib/local-store";
 import type { StoryFacts } from "@/lib/story-facts";
 import { chartNavInfo, viDate } from "./detail/DetailBar";
@@ -56,7 +57,7 @@ export function ProfileScreen({ chartId, input, isOwner, facts, decades }: Props
           tuvi: <><Link href={base}>Xem lá số</Link><Link href={`${base}/overview?periodKind=natal`}>Đọc luận giải</Link></>,
           hoangdao: <Link href={`${base}/hoang-dao`}>Xem bản đồ sao</Link>,
           thanso: <Link href={`${base}/than-so`}>Đọc các con số</Link>,
-          canxuong: <Link href={`${base}/can-xuong`}>Đọc bài ca</Link>,
+          canxuong: <Link href={`${base}/can-xuong`}>{isChild(input) ? "Xem cân lượng" : "Đọc bài ca"}</Link>,
           caoly: <Link href={`${base}/cao-ly`}>Ghép tuổi hai người</Link>,
         }} />
 

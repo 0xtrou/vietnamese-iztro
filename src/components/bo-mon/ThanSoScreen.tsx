@@ -6,13 +6,14 @@ import { LINES, addTally, lineState, nineYearRounds, peakAt, waveLevel, personal
 import type { StoryFacts } from "@/lib/story-facts";
 import { NumberArt } from "@/components/story/Volumes";
 import { compoundOf } from "@/lib/bo-mon-keys";
-import { BoMonPage, Method, Reading, Sides, type BoMonProps } from "./BoMonPage";
+import { BoMonPage, ChildReading, LifeAreas, Method, Reading, Sides, type BoMonProps } from "./BoMonPage";
 
 const upper = (s: string) => s[0].toUpperCase() + s.slice(1);
-const STAGES = ["Gieo", "Lớn lên", "Gặt"];
+const STAGES = ["Chu kỳ đầu", "Chu kỳ giữa", "Chu kỳ cuối"];
+const AREAS = [["Sự nghiệp", "work"], ["Tài chính", "money"], ["Tình cảm", "bond"], ["Gia đình", "home"]];
 const ages = ({ from, to }: Peak) => (to === null ? `Từ ${from} tuổi` : from === 0 ? `Tới ${to} tuổi` : `${from} đến ${to} tuổi`);
 
-export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonProps & {
+export function ThanSoScreen({ facts, profile, today, library, child, ...page }: BoMonProps & {
   facts: Pick<StoryFacts, "solar" | "number" | "steps">;
   profile: ThanSo;
   today: { year: number; month: number };
@@ -84,13 +85,22 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
     ...(names ? [["vuot_kho", "so-vuot-kho", names.balance], ["tu_duy", "so-tu-duy", names.mind]] as [string, string, ReactNode][] : []),
   ];
 
+  const roles: [string, BoMonLibrary[string] | undefined][] = [
+    [`Đường đời ${facts.number}`, road],
+    ...(name && names ? [[`Sứ mệnh ${name.number}`, library[`su_menh/${name.number}`]], [`Linh hồn ${name.vowel}`, library[`linh_hon/${name.vowel}`]], [`Nhân cách ${names.personality}`, library[`nhan_cach/${names.personality}`]]] as [string, BoMonLibrary[string] | undefined][] : []),
+    [`Thái độ ${birth.attitude}`, library[`thai_do/${birth.attitude}`]],
+    [`Sinh ngày ${d}`, library[`ngay/${d}`]],
+  ];
+  const said = (key: string) => roles.map(([who, r]) => ({ who, text: r?.notes?.[key] }));
+
   return (
     <BoMonPage {...page} volume="thanso" openId="so-ngay-sinh"
       title={`Số đường đời ${facts.number}`}
       art={<NumberArt facts={facts} />}
-      lead={life && `Số ${facts.number}: ${life.essence}.`}>
+      lead={child ? "Cộng các chữ số của ngày sinh rồi rút gọn. Họ tên và từng năm chưa đọc cho trẻ." : life && `Số ${facts.number}: ${life.essence}.`}>
+      {child ? <ChildReading entries={[library[`tre_em/${facts.number}`]]} /> : <>
       <section id="tong-hop" className="cx-section">
-        <h2>Các con số của hồ sơ</h2>
+        <h2>Các chỉ số của hồ sơ</h2>
         <ul className="ts-tiles">
           {tiles.map(([id, href, n]) => (
             <li key={id}><a className="ts-tile" href={`#${href}`}><strong>{n}</strong><b>{id === "nam" ? `Năm ${today.year}` : chiSo(id)?.title}</b><span>{chiSo(id)?.essence}</span></a></li>
@@ -98,6 +108,22 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
         </ul>
         {!name && <p className="bm-gap">Tên trong hồ sơ không có chữ cái Latinh nào, nên các số tính từ họ tên chưa có.</p>}
       </section>
+
+        <section id="doi-song" className="cx-section">
+          <h2>Trong đời sống</h2>
+          <p className="bm-gap">Cùng một mặt của đời sống, mỗi con số nói một phần. Chỗ hai số nói giống nhau là nét đậm, chỗ nói ngược là nơi người này hay lưỡng lự. Các cảnh kể ra là ví dụ để soi, không phải chuyện chắc đã xảy ra.</p>
+          {both && (
+            <div className="bm-blend">
+              <div className="cx-read">
+                <div><h3>{upper(both.essence)}</h3><p className="cx-dim">Đường đời {facts.number} đi cùng sứ mệnh {name.number}.</p></div>
+                <p className="cx-lead">{both.description}</p>
+              </div>
+              <Sides light={both.light_side!} shadow={both.shadow_side!} />
+            </div>
+          )}
+          <LifeAreas areas={[...AREAS, ["Khi căng thẳng", "strain"]].map(([title, key]) => ({ title, items: said(key) }))} />
+          {road?.notes?.try && <p className="bm-try"><b>Thử trong tuần.</b> {road.notes.try}</p>}
+        </section>
 
       <section id="duong-doi" className="cx-section">
         <h2>Đường đời</h2>
@@ -151,9 +177,9 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
             <ul className="ts-key"><li data-now>Năm nay</li><li><i />Năm sang đỉnh mới</li></ul>
           </div>
           <div className="ts-when" aria-live="polite">
-            <p className="cx-dim">Vòng thứ {round + 1}, chặng {STAGES[stage].toLowerCase()}</p>
+            <p className="cx-dim">Vòng thứ {round + 1}, {STAGES[stage].toLowerCase()}</p>
             <h3>{year}, {year === y ? "năm sinh" : `${year - y} tuổi`}: năm số {yearNumber}</h3>
-            {inStage && <><p className="cx-lead">{upper(inStage.essence)}.</p><Reading key={inStage.key} entry={inStage} /></>}
+            {inStage && <><p className="cx-lead">{upper(inStage.essence)}.</p><Reading key={inStage.key} entry={inStage} />{AREAS.map(([title, key]) => inStage.notes?.[key] && <p key={key}><b>{title}.</b> {inStage.notes[key]}</p>)}</>}
             <p>Đang ở đỉnh {peak + 1}, số {birth.peaks[peak].number}, cùng thử thách {birth.challenges[peak]}.</p>
             {sameYears.length > 0 && (
               <div>
@@ -178,11 +204,9 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
               <div><h3>{year}: năm số {yearNumber}</h3><p className="cx-dim">{upper(nam.essence)}</p></div>
               <div className="bm-text"><p className="cx-lead">{nam.description}</p></div>
             </div>
-            <div className="ts-three">
-              <div><h3>Công việc</h3><p>{nam.notes?.work}</p></div>
-              <div><h3>Tình cảm</h3><p>{nam.notes?.bond}</p></div>
-              <div><h3>Tiền bạc</h3><p>{nam.notes?.money}</p></div>
-            </div>
+              <div className="ts-three">
+                {[...AREAS, ["Khi căng thẳng", "strain"], ["Thử trong tuần", "try"]].map(([title, key]) => nam.notes?.[key] && <div key={key}><h3>{title}</h3><p>{nam.notes[key]}</p></div>)}
+              </div>
             <Sides light={nam.light_side!} shadow={nam.shadow_side!} />
           </div>
         )}
@@ -198,7 +222,7 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
       </section>
 
       <section id="kim-tu-thap" className="cx-section">
-        <h2>Ba chặng và kim tự tháp</h2>
+        <h2>Ba chu kỳ và bốn đỉnh cao</h2>
         <div className="ts-intro">{head("chu_ky")}</div>
         <ol className="ts-three">
           {birth.cycles.map((c, i) => (
@@ -218,7 +242,7 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
             const t = library[`thu_thach/${birth.challenges[i]}`];
             return (
               <li key={i} data-on={isNow(p) || undefined}>
-                <div><h3>Đỉnh {i + 1}</h3><p className="cx-dim ts-flush">{ages(p)}{isNow(p) && ", đang ở đây"}</p></div>
+                <div><h3>Đỉnh cao {i + 1}</h3><p className="cx-dim ts-flush">{ages(p)}{isNow(p) && ", đang ở đây"}</p></div>
                 <p><b>Số {p.number}.</b> {note(p.number, "peak")}</p>
                 {t && <p><b>Thử thách {birth.challenges[i]}, {t.essence}.</b> {birth.challenges.indexOf(birth.challenges[i]) === i ? t.description : "Vẫn là bài học đã gặp ở đỉnh trước."}</p>}
               </li>
@@ -240,15 +264,6 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
               ))}
             </div>
             <p className="cx-dim">Ô đậm là nguyên âm.</p>
-            {both && (
-              <div className="bm-blend">
-                <div className="cx-read">
-                  <div><h3>{upper(both.essence)}</h3><p className="cx-dim">Đường đời {facts.number} đi cùng sứ mệnh {name.number}.</p></div>
-                  <p className="cx-lead">{both.description}</p>
-                </div>
-                <Sides light={both.light_side!} shadow={both.shadow_side!} />
-              </div>
-            )}
             <ul className="ts-rows">
               {row("su_menh", name.number, <>{read(name.number, "name", "su_menh")}{name.masters.map((n) => <p key={n}>Trong tên có chữ tự ra số {n}, nên đọc thêm số {n}: {so(n)?.essence}.</p>)}</>)}
               {row("linh_hon", name.vowel, read(name.vowel, "vowel", "linh_hon"))}
@@ -284,19 +299,21 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
         </ul>
         <ul className="ts-rows">
           {row("thai_do", birth.attitude, read(birth.attitude, "attitude", "thai_do"))}
-          {row("nang_luc", birth.day, library[`ngay/${d}`] ? <><p className="cx-lead">Sinh ngày {d}: {library[`ngay/${d}`].essence}.</p><Reading entry={library[`ngay/${d}`]} /></> : read(birth.day, "day", "ngay"))}
+          {row("nang_luc", birth.day, library[`ngay/${d}`] ? <><p className="cx-lead">Sinh ngày {d}: {library[`ngay/${d}`].essence}.</p><Reading entry={library[`ngay/${d}`]} />{[0, 3, 4].includes(d % 9) && <p className="cx-dim">Phần này theo sách của Cheiro. Ông gắn số 3 với kỷ luật, số 4 với phản biện, số 9 với tinh thần chiến đấu, khác nghĩa của các số này ở các chỉ số khác.</p>}</> : read(birth.day, "day", "ngay"))}
           {names && row("vuot_kho", names.balance, read(names.balance, "balance", "can_bang"))}
           {names && row("tu_duy", names.mind, read(names.mind, "mind", "tu_duy"))}
           {names && row("tiep_can", `${names.given.vowel} · ${names.given.name} · ${names.given.consonant}`, ([["Động lực", names.given.vowel], ["Năng lực", names.given.name], ["Thái độ", names.given.consonant]] as const).map(([k, n]) => note(n, "approach") && <p key={k}><b>{k}, số {n}:</b> {note(n, "approach")}.</p>))}
         </ul>
       </section>
 
+      </>}
+
       <Method>
-        <p>Phép tính theo cách Hans Decoz công bố ở <a href="https://www.worldnumerology.com/">World Numerology</a>. Số đường đời, tuổi của các đỉnh, biểu đồ ngày sinh và các trục theo lối thường gắn với tên David A. Phillips. Story chưa đọc trực tiếp sách của ông, phép tính được kiểm bằng một báo cáo mẫu. Bảng chữ cái và nghĩa gốc của các con số theo L. Dow Balliett, <cite>The Philosophy of Numbers</cite> (1908), <a href="https://archive.org/details/philosophyofnumb00ball">bản số hoá ở Internet Archive</a>. Ngày sinh và số trước khi rút gọn đọc theo Cheiro, <cite>Cheiro's Book of Numbers</cite>, <a href="https://archive.org/details/in.ernet.dli.2015.70770">cùng thư viện</a>.</p>
+        <p>Phép tính theo cách Hans Decoz công bố ở <a href="https://www.worldnumerology.com/">World Numerology</a>. Số đường đời, tuổi của các đỉnh, biểu đồ ngày sinh và các trục theo lối thường gắn với tên David A. Phillips. Story chưa đọc trực tiếp sách của ông, phép tính được kiểm bằng một báo cáo mẫu. Bảng chữ cái và nghĩa gốc của các con số theo L. Dow Balliett, <cite>The Philosophy of Numbers</cite> (1908), <a href="https://archive.org/details/philosophyofnumb00ball">bản số hoá ở Internet Archive</a>. Ngày sinh và số trước khi rút gọn đọc theo Cheiro, <cite>Cheiro's Book of Numbers</cite>, <a href="https://archive.org/details/in.ernet.dli.2015.70770">cùng thư viện</a>. Lời theo từng mặt đời sống lấy thêm ý từ Clifford W. Cheasley, <cite>What&apos;s in Your Name</cite> (1916), <a href="https://archive.org/details/whatsinyourname00cheaiala">bản số hoá</a>, và Ariel Yvon Taylor, <cite>Numerology Made Plain</cite> (1926), <a href="https://archive.org/details/numerologymadepl00tayl_0">bản số hoá</a>.</p>
         <p>Các sách này nói về từng con số. Chỗ ghép hai số, ghép năm với tháng và đọc một số ở nhiều vai trò phần lớn do Story viết, dựa trên nghĩa của từng số.</p>
         <p>Chữ cái mang số theo thứ tự: A đến I là 1 đến 9, J đến R là 1 đến 9, S đến Z là 1 đến 8. Tên Việt bỏ dấu trước khi tính, Đ tính như D. Y được tính là nguyên âm vì trong tiếng Việt Y luôn đọc như I.</p>
-        <p>Người Việt viết tên gọi ở cuối, nên số tư duy và số của tên gọi lấy chữ cuối cùng. Trang nào lấy chữ đầu tiên thì cho kết quả khác.</p>
-        <p>Các sách không thống nhất về chỗ dừng khi rút gọn. Ở đây số đường đời giữ 10, 11 và 22; các số khác giữ 11 và 22; năm, tháng, thử thách, số trưởng thành, số cân bằng và số của tên gọi rút về một chữ số. Thử thách của họ tên và cách tách ba số của tên gọi là lối dùng phổ biến hiện nay, Story chưa tìm được sách gốc.</p>
+        <p>Người Việt viết tên gọi ở cuối, nên tư duy lý trí và chỉ số tiếp cận lấy chữ cuối cùng. Trang nào lấy chữ đầu tiên thì cho kết quả khác.</p>
+        <p>Các sách không thống nhất về chỗ dừng khi rút gọn. Ở đây số đường đời giữ 10, 11 và 22; các số khác giữ 11 và 22; năm, tháng, thử thách, số trưởng thành, chỉ số cân bằng và chỉ số tiếp cận rút về một chữ số. Thử thách của họ tên và cách tách ba phần của chỉ số tiếp cận là lối dùng phổ biến hiện nay, Story chưa tìm được sách gốc.</p>
         <p>Dáng lên xuống của chu kỳ vận số theo cách các báo cáo thần số học hiện nay hay vẽ. Story chưa tìm được sách gốc cho dáng này, nên nó là hình gợi ý, không phải phép đo năm tốt hay năm xấu.</p>
         <p>Đây là một cách nhìn lại mình, không phải phép đo tính cách.</p>
       </Method>

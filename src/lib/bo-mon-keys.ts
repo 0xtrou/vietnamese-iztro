@@ -8,10 +8,16 @@ import { personalMonth, type ThanSo } from "@/lib/than-so";
 
 /** Các kind chỉ tải theo khoá. Kind ngoài danh sách này luôn được tải đủ. */
 export const COMBO_KINDS = [
-  "sao_cung", "sao_nha", "cap_sao", "nhat_nguyet",
+  "sao_cung", "sao_nha", "nha_cung", "cap_sao", "nhat_nguyet",
   "duong_doi", "su_menh", "linh_hon", "nhan_cach", "truong_thanh", "thai_do", "tu_duy", "can_bang", "so_thieu", "dam_me", "ngay", "so_ghep", "ghep", "nam_thang", "nam_chang", "chu_ky",
   "can", "chi", "cap",
+  "tre_em",
 ] as const;
+
+export const PLANET_NAME: Record<Planet, string> = {
+  sun: "Mặt Trời", moon: "Mặt Trăng", mercury: "Sao Thủy", venus: "Sao Kim", mars: "Sao Hỏa",
+  jupiter: "Sao Mộc", saturn: "Sao Thổ", uranus: "Sao Thiên Vương", neptune: "Sao Hải Vương", pluto: "Sao Diêm Vương",
+};
 
 /** Cung của một hành tinh. Chỉ biết khung giờ thì hành tinh sát ranh giới có thể thuộc một trong hai cung. */
 export function signsOf(sky: HoangDao, key: Planet, lon: number): number[] {
@@ -27,10 +33,18 @@ export function sunMoonKeys(sky: HoangDao): string[] {
   return sun.flatMap((s) => moon.map((m) => `nhat_nguyet/${s}-${m}`));
 }
 
+/** Đỉnh của nhà nào rơi vào cung nào; rỗng khi chưa có giờ và nơi sinh. */
+export const houseSignKeys = (sky: HoangDao) => (sky.cusps ?? []).map((lon, i) => `nha_cung/${i + 1}-${Math.floor(lon / 30)}`);
+
+/** Hồ sơ trẻ chỉ tải lời đọc cho trẻ (tre-em.ts), mọi mục khác viết cho người lớn. */
+export const childSkyKeys = (sky: HoangDao) =>
+  (["sun", "moon"] as const).flatMap((k) => signsOf(sky, k, sky.planets.find((p) => p.key === k)!.lon).map((s) => `tre_em/${k}-${s}`));
+
 export function skyKeys(sky: HoangDao): string[] {
   return [
     ...sunMoonKeys(sky),
     ...sky.planets.flatMap((p) => [...signsOf(sky, p.key, p.lon).map((s) => `sao_cung/${p.key}/${s}`), ...(p.house ? [`sao_nha/${p.key}/${p.house}`] : [])]),
+    ...houseSignKeys(sky),
     ...sky.aspects.map((x) => pairKey(x.a, x.b, x.angle)),
   ];
 }

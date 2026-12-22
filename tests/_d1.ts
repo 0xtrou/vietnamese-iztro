@@ -77,7 +77,8 @@ export class FakeD1 {
       `insert into "user" (id, name, email, "emailVerified", "createdAt", "updatedAt") values (?, ?, ?, 1, 0, 0)`,
     ).run(id, id, `${id}@test.local`);
   }
-  seedChart(id: string, userId: string) {
-    this.db.prepare(`insert into charts (id, user_id, name, input) values (?, ?, 'x', '{}')`).run(id, userId);
+  seedChart(id: string, userId: string, date = "1990-5-15") {
+    const input = { name: "x", gender: "male", calendar: "solar", date, timeIndex: 4 };
+    this.db.prepare("insert into charts (id, user_id, name, input) values (?, ?, 'x', ?)").run(id, userId, JSON.stringify(input));
   }
 }

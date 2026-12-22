@@ -7,6 +7,7 @@ import {
   buildStarSystemPrompt,
   buildStarUserPrompt,
 } from "@/lib/interpretation/llm-prompt";
+import { CHILD_PROMPT_VERSION, CHILD_UNDER, ageOf, childPrompt } from "@/lib/tre-em";
 import { buildVanHanBlock, buildSaoLeBlock } from "@/lib/server/doi-song-prompt";
 import { CITATION_RULES } from "@/lib/server/compact-format";
 import {
@@ -196,7 +197,10 @@ export async function POST(req: NextRequest) {
   }
 
   // ── 4. Build cacheKey deterministically (server-side, never trust client)
-  const cacheKey = buildCacheKey(params, chartId, period.label);
+  // Hồ sơ trẻ em có luật đọc riêng nên khoá riêng; bài của người lớn giữ khoá cũ.
+  const age = ageOf(chart.input);
+  const child = age < CHILD_UNDER;
+  const cacheKey = buildCacheKey(params, chartId, period.label) + (child ? `|${CHILD_PROMPT_VERSION}|${age}` : "");
 
   // ── 5. Load runtime config
   const config = await loadConfig();
@@ -285,6 +289,7 @@ export async function POST(req: NextRequest) {
       // bất kỳ prompt_version nào (entry mới nhất). Tránh 429 khi user vừa bump version.
       const fallback = await getCachedTextByParams({
         chartId,
+        child,
         scope: params.scope,
         frame: params.frame,
         layer: params.layer,
@@ -332,6 +337,7 @@ export async function POST(req: NextRequest) {
     }
     const fallback = await getCachedTextByParams({
       chartId,
+      child,
       scope: params.scope,
       frame: params.frame,
       layer: params.layer,
@@ -436,6 +442,8 @@ export async function POST(req: NextRequest) {
     console.warn("[api/interpret] build synthesis payload failed", e);
     return jsonError(400, SYNTHESIS_DATA_USER_ERROR);
   }
+
+  if (child) systemPrompt += childPrompt(age);
 
   // ── 10a. Giao job cho Durable Object: chạy ở nền tới khi xong, tải lại trang vẫn nối lại được.
   const jobNs = llmJobNamespace();

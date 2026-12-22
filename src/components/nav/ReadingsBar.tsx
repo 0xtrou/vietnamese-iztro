@@ -12,9 +12,10 @@ import type { AppNavTab } from "./AppNav";
 import { computeAstrolabe, resolvePeriod, type BirthInput } from "@/lib/iztro-service";
 import { DOMAIN_LABELS, type OverviewDomain } from "@/lib/interpretation/overview";
 import { listSavedReadings, type SavedReadingRef } from "@/lib/actions/readings";
+import { isChild } from "@/lib/tre-em";
 import { useSettings } from "@/lib/settings-context";
 import { starAnchorId } from "@/components/detail/anchors";
-import { FEATURES, type FeatureKey } from "./features";
+import { FEATURES, itemsFor, type FeatureKey } from "./features";
 import { IconBack, IconBook, IconChevronDown, IconClock, IconClose, IconFrame, IconHome, IconLens, IconMap, IconPen, IconPlug, IconShare, IconSliders, IconStar, IconTuVi, IconUser } from "./icons";
 import { FRAME_NAME, LAYER_NAME } from "./lens-labels";
 import { Skel } from "@/components/skeleton/Skel";
@@ -242,7 +243,7 @@ export function ReadingsBar({
               {!drawer && <div className="rb-cover">{feature.icon}<b>{feature.label}</b><p>{feature.desc}</p></div>}
               {feature.items && (
                 <div className="rb-menu rb-menu-row">
-                  {group(`Trên trang ${feature.label}`, feature.items.map(([hash, icon, label]) => link(null, `${base}/${feature.path}#${hash}`, icon, label)))}
+                  {group(`Trên trang ${feature.label}`, itemsFor(feature, !!input && isChild(input)).map(([hash, icon, label]) => link(null, `${base}/${feature.path}#${hash}`, icon, label)))}
                 </div>
               )}
 

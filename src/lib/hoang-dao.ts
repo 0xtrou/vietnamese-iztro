@@ -16,7 +16,7 @@ const BODY: Record<Planet, Body> = {
 /** Góc chiếu của sách gốc và độ lệch cho phép. Sách không ghi độ lệch, các số này là lựa chọn của Story. */
 const ASPECTS: [angle: number, orb: number][] = [[0, 6], [45, 2], [60, 4], [90, 6], [120, 6], [135, 2], [180, 6]];
 
-/** Tư thế của hành tinh theo cung: ở nhà mình, được nâng, ở nhà đối diện, bị hạ. Bảng của Ptolemy, chỉ có bảy hành tinh cổ. */
+/** Tư thế của hành tinh theo cung: chủ quản, vượng, tù, suy. Bảng của Ptolemy, chỉ có bảy hành tinh cổ. */
 export type Dignity = "home" | "exalted" | "detriment" | "fall";
 /** Hành tinh chủ của mười hai cung, từ Bạch Dương (Ptolemy, Tetrabiblos I). */
 export const RULERS: Planet[] = ["mars", "venus", "mercury", "moon", "sun", "mercury", "venus", "mars", "jupiter", "saturn", "saturn", "jupiter"];
@@ -30,7 +30,7 @@ export function dignity(planet: Planet, sign: number): Dignity | null {
   return EXALTED[planet] === across ? "fall" : null;
 }
 
-/** Hình do nhiều góc ghép lại: tam giác lớn (ba góc 120), chữ T (một góc 180 và hai góc 90), cụm (từ ba hành tinh cùng cung). */
+/** Hình do nhiều góc ghép lại: Đại Tam Hợp (ba góc 120), chữ T (một góc 180 và hai góc 90), cụm (từ ba hành tinh cùng cung). */
 export interface Figure { kind: "trine" | "tsquare" | "cluster"; planets: Planet[] }
 
 export function figures(sky: Pick<HoangDao, "planets" | "aspects">): Figure[] {
@@ -51,7 +51,7 @@ export function figures(sky: Pick<HoangDao, "planets" | "aspects">): Figure[] {
 export interface HoangDao {
   /** Hoàng kinh, độ, theo thứ tự PLANETS. `house` chỉ có khi biết giờ và nơi sinh. */
   planets: { key: Planet; lon: number; house?: number; retrograde: boolean; dignity: Dignity | null }[];
-  /** Giao điểm Bắc trung bình của quỹ đạo Mặt Trăng; giao điểm Nam ở phía đối diện. */
+  /** La Hầu (Nút Bắc) trung bình; Kế Đô (Nút Nam) ở phía đối diện. */
   node: { lon: number; house?: number };
   /** Mười hai đỉnh nhà, bắt đầu từ cung Mọc. Đỉnh thứ mười là Thiên Đỉnh. */
   cusps: number[] | null;
@@ -95,7 +95,7 @@ export function skyAt(utc: Date, place?: { lat: number; lon: number }): Omit<Hoa
   const planets = PLANETS.map((key) => {
     const lonAt = (t: Date) => Ecliptic(GeoVector(BODY[key], t, true)).elon;
     const lon = lonAt(utc);
-    // Đi lùi: một giờ sau hoàng kinh nhỏ hơn.
+    // Nghịch hành: một giờ sau hoàng kinh nhỏ hơn.
     const retrograde = norm(lonAt(new Date(utc.getTime() + 3_600_000)) - lon) > 180;
     return { key, lon, retrograde, dignity: dignity(key, Math.floor(lon / 30)), ...(cusps && { house: houseOf(lon, cusps) }) };
   });

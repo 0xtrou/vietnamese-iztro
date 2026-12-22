@@ -5,6 +5,7 @@ import { BRANCH_GRID } from "@/components/map/map-data";
 import { FEATURES, type FeatureKey } from "@/components/nav/features";
 import { BRANCHES, SIGNS, STEMS, moonSign, noBreak, sunSign, type StoryFacts } from "@/lib/story-facts";
 import { yearBranch, yearStem } from "@/lib/cao-ly";
+import { CHILD_UNDER, ageOn, latestAdultYear } from "@/lib/tre-em";
 import { withBase } from "@/lib/base-path";
 import "./volumes.css";
 
@@ -35,7 +36,9 @@ export function Volumes({ facts, open, onOpen, actions }: {
   actions?: Partial<Record<FeatureKey, ReactNode>>;
 }) {
   const [chosenYear, setOtherYear] = useState<number | null>(null);
-  const otherYear = chosenYear ?? facts.solar[2] + (facts.gender === "male" ? 2 : -2);
+  const child = ageOn(facts.solar) < CHILD_UNDER;
+  const maxYear = latestAdultYear();
+  const otherYear = chosenYear ?? clampYear(facts.solar[2] + (facts.gender === "male" ? 2 : -2), maxYear);
   const other = [yearStem(otherYear), yearBranch(otherYear)];
   const [stem, branch] = facts.gender === "male" ? [facts.stem, other[1]] : [other[0], facts.branch];
 
@@ -51,10 +54,10 @@ export function Volumes({ facts, open, onOpen, actions }: {
       art: <ScaleArt facts={facts} />,
       more: <dl className="vol-parts">{facts.weight.parts.map((p) => <div key={p.label}><dt>{p.value}</dt><dd>{p.chi} chỉ</dd></div>)}</dl>,
     },
-    caoly: {
+    caoly: child ? { fact: "Phép ghép tuổi vợ chồng, không ghép cho trẻ dưới 16 tuổi.", art: null } : {
       fact: `Can ${STEMS[stem]} gặp chi ${BRANCHES[branch]}.`,
       art: <PairArt stem={stem} branch={branch} />,
-      more: <YearStep year={otherYear} onChange={setOtherYear} label="Năm sinh âm lịch của người kia" />,
+      more: <YearStep year={otherYear} onChange={setOtherYear} max={maxYear} label="Năm sinh âm lịch của người kia" />,
     },
   };
 
@@ -78,10 +81,10 @@ export function Volumes({ facts, open, onOpen, actions }: {
                 <div className="vol-inner">
                   <div className="vol-title"><p>{fact}</p><VolumeArt name={key} /></div>
                   <div className="vol-side">
-                    <div className="vol-art">{art}</div>
+                    {art && <div className="vol-art">{art}</div>}
                     <p>{desc}</p>
                     {more}
-                    {actions?.[key] && <div className="vol-actions">{actions[key]}</div>}
+                    {actions?.[key] && !(child && key === "caoly") && <div className="vol-actions">{actions[key]}</div>}
                   </div>
                 </div>
               </div>
@@ -93,13 +96,15 @@ export function Volumes({ facts, open, onOpen, actions }: {
   );
 }
 
-export function YearStep({ year, onChange, label }: { year: number; onChange: (year: number) => void; label: string }) {
+export const clampYear = (year: number, max: number) => Math.max(1900, Math.min(max, year));
+
+export function YearStep({ year, onChange, label, max }: { year: number; onChange: (year: number) => void; label: string; max: number }) {
   return (
     <div className="vol-step" role="group" aria-label={label}>
       <span>Người kia sinh năm</span>
-      <button type="button" aria-label="Lùi một năm" onClick={() => onChange(Math.max(1900, year - 1))}>−</button>
+      <button type="button" aria-label="Lùi một năm" disabled={year <= 1900} onClick={() => onChange(year - 1)}>−</button>
       <output>{year}</output>
-      <button type="button" aria-label="Tiến một năm" onClick={() => onChange(Math.min(2100, year + 1))}>+</button>
+      <button type="button" aria-label="Tiến một năm" disabled={year >= max} onClick={() => onChange(year + 1)}>+</button>
     </div>
   );
 }

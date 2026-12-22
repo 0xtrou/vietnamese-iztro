@@ -23,3 +23,4 @@ Quyết định về nội dung Tử Vi (đối chiếu Thái Thứ Lang) nằm 
 | [0016](0016-ba-bo-mon-moi.md) | Hoàng Đạo, Thần số học, Cao Ly Đầu Hình: nguồn và các chỗ tự chọn | Phát hành 2026-12-22 |
 | [0017](0017-dashboard.md) | Trang giới thiệu ở /story, ứng dụng ở /story/dashboard | Phát hành 2026-12-22 |
 | [0018](0018-mcp-phien-ban-skill-phan-trang.md) | MCP: phiên bản, skill và phân trang trong mọi phản hồi | Phát hành 2026-12-22 |
+| [0019](0019-doi-song-loi-co-tre-em.md) | Đọc theo đời sống, lời cổ Cao Ly, hồ sơ trẻ em | Phát hành 2026-12-22 |

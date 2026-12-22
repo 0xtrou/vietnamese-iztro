@@ -9,9 +9,11 @@ interface CanXuongScreenProps extends CanXuongReading {
   chartId: string;
   input: BirthInput;
   isOwner?: boolean;
+  /** Hồ sơ của trẻ dưới 16 tuổi (tre-em.ts). */
+  child: boolean;
 }
 
-export function CanXuongScreen({ chartId, input, isOwner = false, result, poem, interpretation }: CanXuongScreenProps) {
+export function CanXuongScreen({ chartId, input, isOwner = false, child, result, poem, interpretation }: CanXuongScreenProps) {
   const female = input.gender === "female";
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
@@ -28,7 +30,8 @@ export function CanXuongScreen({ chartId, input, isOwner = false, result, poem, 
           <div className="cx-open">
             <h1>Cân xương được <span>{result.totalWeight}</span></h1>
             <p>
-              Người xưa quy năm, tháng, ngày và giờ sinh âm lịch thành cân lượng rồi cộng lại, mỗi mức ứng với một bài ca bốn câu. Đọc để nhìn lại mình, không để xếp hạng hay đoán trước.
+              Người xưa quy năm, tháng, ngày và giờ sinh âm lịch thành cân lượng rồi cộng lại, mỗi mức ứng với một bài ca bốn câu.{" "}
+              {child ? "Hồ sơ này của trẻ dưới 16 tuổi. Bài ca viết cho người đã lớn nên trang chỉ hiện cân lượng." : "Đọc để nhìn lại mình, không để xếp hạng hay đoán trước."}
             </p>
           </div>
           <div className="cx-bar" aria-hidden="true">
@@ -69,7 +72,7 @@ export function CanXuongScreen({ chartId, input, isOwner = false, result, poem, 
           </section>
         )}
 
-        <section id="doc-hom-nay" className="cx-section">
+        {!child && <section id="doc-hom-nay" className="cx-section">
           <div className="cx-read">
             <div>
               <h2>Đọc cho hôm nay</h2>
@@ -90,7 +93,7 @@ export function CanXuongScreen({ chartId, input, isOwner = false, result, poem, 
               <p className="cx-hint">{interpretation.observation_hint}</p>
             </>
           )}
-        </section>
+        </section>}
 
         <section id="cach-tinh" className="cx-section cx-method">
           <h2>Cách tính</h2>

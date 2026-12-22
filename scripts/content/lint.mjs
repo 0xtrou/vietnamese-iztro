@@ -45,6 +45,8 @@ const ERRORS = [
   [/kiếp trước|linh hồn đã chọn|phái Bắc|phái Trung|iztro/i, "khẳng định linh hồn / lộ so sánh phái"],
   [/khí tô danh|vay tiếng|pha vực|tinh diệu|phận Mệnh/i, "cụm dịch máy đã biết"],
 ];
+// Ba bộ môn có bảng từ riêng: content/TU-VUNG.md
+if (table === "bo_mon") ERRORS.push([/đi lùi|giao điểm (bắc|nam)|ở nhà mình|tam giác lớn|số trội|số nợ|sao chủ/i, "từ ngoài bảng TU-VUNG.md"]);
 const WARNS = [
   [/bản thể/g, 2, "lạm dụng \"bản thể\""],
   [/(^|[^\p{L}])khí([^\p{L}]|$)/gu, 3, "lạm dụng \"khí\""],
@@ -62,7 +64,7 @@ rows.forEach((r, i) => {
   const texts = table === "bo_mon" ? { ...r, ...r.notes } : r;
   for (const f of [...TEXT_FIELDS, ...(table === "bo_mon" ? Object.keys(r.notes ?? {}) : [])]) {
     const v = texts[f];
-    if (typeof v !== "string" || !v) continue;
+    if (typeof v !== "string" || !v || f === "verse") continue; // verse: câu cổ chép nguyên văn
     for (const [re, msg] of ERRORS) if (re.test(v)) { errors++; out.push(`ERROR ${id}.${f}: ${msg} — "${v.match(re)?.[0]}"`); }
     for (const [re, limit, msg] of WARNS) { const n = (v.match(re) || []).length; if (n > limit) { warns++; out.push(`WARN  ${id}.${f}: ${msg} (${n})`); } }
   }

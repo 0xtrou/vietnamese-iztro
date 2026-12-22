@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { birthInstant, parseBirthMoment, vietnamOffset } from "@/lib/birth-moment";
-import { COMBO_KINDS, numberKeys, pairOfYears, skyKeys } from "@/lib/bo-mon-keys";
+import { COMBO_KINDS, childSkyKeys, numberKeys, pairOfYears, skyKeys } from "@/lib/bo-mon-keys";
 import { caoLyScene, yearBranch, yearStem } from "@/lib/cao-ly";
 import { dignity, figures, hoangDao, placidusCusps, skyAt, type HoangDao } from "@/lib/hoang-dao";
 import { addTally, birthNumbers, birthTally, karmicDebts, LINES, lifePath, lineState, nameNumber, nameNumbers, nineYearRounds, peakAt, waveLevel, personalMonth, personalYear, reduceNumber, thanSo } from "@/lib/than-so";
@@ -200,7 +200,7 @@ describe("giờ và nơi sinh", () => {
 });
 
 describe("thư viện: mọi tổ hợp đều có bài đọc", () => {
-  const rows = readFileSync("content/bo_mon.jsonl", "utf8").trim().split("\n").map((l) => JSON.parse(l) as { key: string; kind: string });
+  const rows = readFileSync("content/bo_mon.jsonl", "utf8").trim().split("\n").map((l) => JSON.parse(l) as { key: string; kind: string; notes: Record<string, string> | null });
   const have = new Set(rows.map((r) => r.key));
   const lacking = (volume: string, keys: Iterable<string>) => [...new Set(keys)].filter((k) => !have.has(`${volume}/${k}`));
 
@@ -209,7 +209,22 @@ describe("thư viện: mọi tổ hợp đều có bài đọc", () => {
     expect(COMBO_KINDS.filter((k) => !rows.some((r) => r.kind === k))).toEqual([]);
   });
 
-  it("cao ly: 120 cặp", () => {
+  it("mảng đời sống: mục nào cũng đủ, không mảng nào chép lại của mục khác", () => {
+    const NEED: Record<string, string[]> = {
+      duong_doi: ["work", "money", "bond", "home", "strain", "try"], su_menh: ["work", "money", "try"], linh_hon: ["bond", "home", "strain", "try"], nhan_cach: ["work", "bond", "try"], thai_do: ["home", "strain", "try"],
+      ngay: ["work", "money", "bond", "try"], nam: ["work", "money", "bond", "home", "strain", "try"], nam_chang: ["work", "money", "bond", "home"], nam_thang: ["try"], nhat_nguyet: ["work", "bond", "home", "strain"], sao_cung: ["try"],
+      cap: ["verse", "verse_mean", "today", "money", "home", "kids", "kin", "quarrel", "try"], canh: ["money", "home", "kids", "kin", "quarrel", "try"], tre_em: ["learn", "feel", "adult"],
+    };
+    expect(rows.flatMap((r) => (NEED[r.kind] ?? []).filter((k) => !r.notes?.[k]).map((k) => `${r.key}.${k}`))).toEqual([]);
+    // Vài cặp chi liền nhau dùng chung một câu cổ nên chung cả nghĩa.
+    const texts = rows.flatMap((r) => (NEED[r.kind] ?? []).filter((k) => !k.startsWith("verse")).map((k) => r.notes![k]));
+    expect(new Set(texts).size).toBe(texts.length);
+  });
+
+  it("cao ly: 120 cặp, câu cổ đủ hai vế", () => {
+    const pairs = rows.filter((r) => r.key.startsWith("caoly/cap/"));
+    expect(pairs).toHaveLength(120);
+    expect(pairs.filter((r) => !/^\p{Lu}[^,]+, [^,]+$/u.test(r.notes!.verse)).map((r) => r.key)).toEqual([]);
     expect(lacking("caoly", Array.from({ length: 120 }, (_, i) => pairOfYears(i % 10, Math.floor(i / 10))))).toEqual([]);
   });
 
@@ -224,16 +239,21 @@ describe("thư viện: mọi tổ hợp đều có bài đọc", () => {
       for (const k of numberKeys(solar[0], number, steps, thanSo(solar, names[i++ % names.length]), [1, 2, 3, 4, 5, 6, 7, 8, 9])) keys.add(k);
     }
     expect(lacking("thanso", keys)).toEqual([]);
+    expect(lacking("thanso", [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 22].map((n) => `tre_em/${n}`))).toEqual([]);
   });
 
   it("hoàng đạo: 600 bầu trời, có và không có giờ sinh", () => {
     const keys = new Set<string>();
     for (let i = 0; i < 600; i++) {
       const at = new Date(Date.UTC(1930, 0, 1) + i * 61.37 * 86_400_000);
-      for (const place of [undefined, { lat: 21.02, lon: 105.84 }]) for (const k of skyKeys({ ...skyAt(at, place), offset: 420 })) keys.add(k);
+      for (const place of [undefined, { lat: 21.02, lon: 105.84 }]) {
+        const sky = { ...skyAt(at, place), offset: 420 };
+        for (const k of [...skyKeys(sky), ...childSkyKeys(sky)]) keys.add(k);
+      }
     }
     expect(lacking("hoangdao", keys)).toEqual([]);
     const grid = [...Array(144)].map((_, i) => `nhat_nguyet/${i % 12}-${Math.floor(i / 12)}`);
     expect(lacking("hoangdao", grid)).toEqual([]);
+    expect(lacking("hoangdao", [...Array(144)].map((_, i) => `nha_cung/${(i % 12) + 1}-${Math.floor(i / 12)}`))).toEqual([]);
   });
 });

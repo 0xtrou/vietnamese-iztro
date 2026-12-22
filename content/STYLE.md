@@ -159,6 +159,9 @@ Các trường mô tả ngắn: viết thành câu tiếng Việt hoàn chỉnh,
 Đã có voice riêng (`docs/can-xuong-voice-and-pipeline.md`) và chất lượng khá. Chỉ sửa câu gượng, lặp khung giữa các dòng,
 và giữ nguyên `traditional_motif`, `citations`, `weight_label_*`, `table_version`, `approved_*`.
 
+### 4.7 bo_mon (Hoàng Đạo, Thần số học, Cao Ly)
+Tên gọi và từ tả tính cách theo `content/TU-VUNG.md`: câu đầu nêu nét tính bằng từ chuẩn, câu sau mới tới một biểu hiện đời thường.
+
 ## 5. Tự kiểm trước khi nộp
 
 1. Có câu dự đoán / nhãn tốt–xấu / tiếng Anh / "bạn" / câu hỏi cuối? → sửa.
