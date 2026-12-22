@@ -211,6 +211,38 @@ describe("tool vận hạn + cân xương", () => {
     db.db.exec("DROP TABLE tuvi_can_xuong_nu");
     expect((await loadCanXuongReading(nu)).interpretation).toBeNull();
   });
+  it("get_discipline: ba bộ môn, có và không có thư viện", async () => {
+    const p = await principal();
+    const get = async (args: Record<string, unknown>) => call(p, "get_discipline", { chart_id: A, ...args });
+    const bare = JSON.parse((await get({ discipline: "thanso" })).content[0].text);
+    expect(bare.numbers.duong_doi).toBeGreaterThan(1);
+    const sql = readFileSync(resolve(__dirname, "../migrations/0002_knowledge.sql"), "utf8");
+    db.exec(sql.slice(sql.indexOf("DROP TABLE IF EXISTS tuvi_bo_mon;")).split("DROP TABLE IF EXISTS").slice(0, 2).join("DROP TABLE IF EXISTS"));
+    expect(db.get("select count(*) as n from tuvi_bo_mon")?.n).toBe(137);
+    const sky = JSON.parse((await get({ discipline: "hoangdao" })).content[0].text);
+    expect(sky.planets).toHaveLength(10);
+    expect(sky.houses).toBeNull();
+    expect(sky.readings.sun).toBeTruthy();
+    expect(JSON.parse((await get({ discipline: "caoly", partner_year: 1990 })).content[0].text).reading.title).toBeTruthy();
+    expect((await get({ discipline: "caoly" })).isError).toBe(true);
+    expect((await call(p, "lookup_knowledge", { kind: "hoang_dao", name: "bo cap" })).content[0].text).toContain("Bọ Cạp");
+    expect((await call(p, "lookup_knowledge", { kind: "than_so", name: "Số 11" })).content[0].text).toContain("giữ đền");
+  });
+
+  it("giờ và nơi sinh: agent sửa hồ sơ không làm mất, lưu giờ không xoá luận giải", async () => {
+    const moment = { clock: "09:20", place: "Hà Nội", lat: 21.02, lon: 105.84 };
+    const input = { ...JSON.parse(INPUT), moment };
+    db.db.prepare("insert into llm_cache (cache_key, chart_id, scope, prompt_version, text) values ('k1', ?, 'palace', 'v1', 'x')").run(A);
+    expect(await updateChartFor("owner", A, input, { kind: "web" }, { keepReadings: true })).toMatchObject({ ok: true });
+    expect(db.get("select count(*) as n from llm_cache where chart_id = ?", A)?.n).toBe(1);
+    const sky = JSON.parse((await call(await principal(), "get_discipline", { chart_id: A, discipline: "hoangdao" })).content[0].text);
+    expect(sky.houses).toHaveLength(12);
+    await call(await principal("charts:read charts:write"), "update_chart", { chart_id: A, name: "Tên mới" });
+    expect(JSON.parse(String(db.get("select input from charts where id = ?", A)?.input)).moment).toEqual(moment);
+    expect(db.get("select count(*) as n from llm_cache where chart_id = ?", A)?.n).toBe(0);
+    expect(sanitizeBirthInput({ ...input, moment: { ...moment, lat: 89 } }).ok).toBe(false);
+  });
+
   it("get_can_xuong không có bảng luận giải → vẫn trả kết quả tính + tóm tắt", async () => {
     const r = await call(await principal(), "get_can_xuong", { chart_id: A });
     expect(r.isError).toBeUndefined();

@@ -1,36 +1,46 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type ReactNode } from "react";
-import { IconChevronDown, IconLock, IconUser } from "@/components/nav/icons";
+import { useMemo, useState, type MouseEvent, type ReactNode } from "react";
+import { FEATURES as SUBJECTS, type FeatureKey } from "@/components/nav/features";
+import { IconChevronDown } from "@/components/nav/icons";
 import { LAYER_NAME } from "@/components/nav/lens-labels";
 import { Skel } from "@/components/skeleton/Skel";
-import { DEFAULT_CHART_OPTIONS, resolvePeriod, type Astrolabe } from "@/lib/iztro-service";
+import { VOLUME_ORDER, VolumeArt } from "@/components/story/Volumes";
+import { BRANCHES, STEMS, moonSign, noBreak, sunSign, type StoryFacts } from "@/lib/story-facts";
+import { DEFAULT_CHART_OPTIONS, TIME_BRANCHES, resolvePeriod, type Astrolabe, type BirthInput } from "@/lib/iztro-service";
 import { useKnowledge } from "@/lib/knowledge-context";
 import { OPTION_DEFS } from "@/components/chart-settings/ChartInfoSettings";
-import { ChartGrid } from "./LiveChart";
+import { ChartGrid, MienLegend, PalaceReading } from "./LiveChart";
 import { Reveal, SlidingTabs } from "./motion";
 
 interface Props {
+  birth: BirthInput;
   astrolabe: Astrolabe;
+  facts: StoryFacts;
   chartKey: string;
   example: boolean;
   picked: string;
   onPick: (palace: string) => void;
   onStart: () => void;
+  /** Mở một tập trên kệ ở đầu trang. */
+  onVolume: (key: FeatureKey) => void;
+  name: string;
+  onName: (name: string) => void;
+  onSave: () => void;
+  submitting?: boolean;
 }
 
 export function LandingSections(props: Props) {
   return (
     <>
-      <Facts />
-      <BookSample {...props} />
+      <Passage {...props} />
+      <TuVi {...props} />
       <Decades key={props.chartKey} {...props} />
-      <Features />
+      <Reader {...props} />
+      <Telling />
+      <Inside />
       <Schools />
-      <Conventions />
-      <TwoWays />
-      <Forer />
       <YourData />
       <Questions />
       <Closing {...props} />
@@ -38,61 +48,205 @@ export function LandingSections(props: Props) {
   );
 }
 
-const FACTS = [
-  ["Tính trong trình duyệt", "Ngày sinh chỉ lên máy chủ khi bạn lưu"],
-  ["Lịch âm Việt Nam", "Theo múi giờ GMT+7"],
-  ["Mã nguồn mở", "Giấy phép MIT, ai cũng đọc được cách tính"],
-  ["Chưa thu phí", "Bài luận giải sâu có giới hạn số lần"],
-];
-
-function Facts() {
+/** Năm tập nối thành một đoạn kể. Mỗi cụm tô màu là kết quả thật của tập cùng màu, bấm vào thì mở tập ấy. */
+function Passage({ birth, facts, astrolabe, example, onVolume, onStart, name, onName, onSave, submitting }: Props) {
+  const { index } = useKnowledge();
+  const [missing, setMissing] = useState(false);
+  const stars = astrolabe.palaces.find((p) => p.name === "Mệnh")!.majorStars.map((s) => s.name);
+  const about = index && stars.length === 1 ? index.starByName.get(stars[0])?.archetype : undefined;
+  const [d, m, y] = facts.solar;
+  const from = (key: FeatureKey, text: string) => (
+    <a href="#ke-sach" data-vol={key} onClick={(e: MouseEvent) => { e.preventDefault(); onVolume(key); }}>{text}</a>
+  );
   return (
-    <dl className="home-section home-facts">{FACTS.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    <section id="cau-chuyen" className="home-section land-story ph-no-capture">
+      <div className="land-passage">
+        <p>
+          {example ? `Một người ${facts.gender === "male" ? "nam" : "nữ"} sinh` : "Bạn sinh"} ngày {d} tháng {m} năm {y}, giờ {TIME_BRANCHES[birth.timeIndex].label.split(" ")[0]}.
+          {" "}Khi ấy {from("hoangdao", `Mặt Trời ở ${sunSign(facts)}, Mặt Trăng ở ${moonSign(facts)}`)}.
+        </p>
+        <p>
+          Trên lá số Tử Vi, {from("tuvi", stars.length ? `cung Mệnh có ${stars.map(noBreak).join(", ")}` : "cung Mệnh không có chính tinh")}.{about && ` ${about.replace(" — ", ": ")}`}
+        </p>
+        <p>
+          Các chữ số của ngày sinh cộng lại {from("thanso", `còn số ${facts.number}`)}. Đặt lên cân của người xưa, ngày giờ ấy {from("canxuong", `nặng ${facts.weight.total}`)}.
+          {" "}Khi ghép tuổi với một người khác, câu chuyện bắt đầu từ {from("caoly", `can ${STEMS[facts.stem]}, chi ${BRANCHES[facts.branch]}`)}.
+        </p>
+      </div>
+      {example ? (
+        <div className="land-save">
+          <p>Đây là câu chuyện mở đầu của một ngày sinh ví dụ. Nhập ngày sinh của bạn, cả đoạn này sẽ đổi theo.</p>
+          <button type="button" className="home-cta t-press" onClick={onStart}>Nhập ngày sinh</button>
+        </div>
+      ) : (
+        <form className="land-save" noValidate onSubmit={(e) => { e.preventDefault(); if (name.trim()) onSave(); else setMissing(true); }}>
+          <p>Lưu thành hồ sơ để đọc tiếp từng tập. Bước này cần đăng nhập, những gì bạn vừa nhập được giữ sẵn.</p>
+          <div className="home-field">
+            <label htmlFor="story-name">Họ và tên</label>
+            <input id="story-name" className="input" autoComplete="name" value={name} aria-invalid={missing || undefined} aria-describedby={missing ? "story-name-error" : undefined}
+              onChange={(e) => { setMissing(false); onName(e.target.value); }} />
+            {missing && <p id="story-name-error" className="home-error" role="alert">Cần nhập họ và tên</p>}
+          </div>
+          <button type="submit" className="home-cta t-press" disabled={submitting}>{submitting ? "Đang lưu" : "Lưu hồ sơ"}</button>
+        </form>
+      )}
+    </section>
   );
 }
 
-const FEATURES: [string, [string, string][]][] = [
-  ["Lập lá số", [
-    ["Dương lịch và âm lịch", "Có tháng nhuận, tính theo múi giờ Việt Nam"],
-    ["13 khung giờ sinh", "Tách riêng Tý sớm và Tý muộn"],
-    ["Nhiều lá số", "Lưu chung một tài khoản, ẩn bớt khi cần gọn"],
-  ]],
-  ["Trên lá số", [
+function TuVi(props: Props) {
+  return (
+    <section id="tu-vi" className="home-section land-tuvi">
+      <div className="land-lead">
+        <h2>Mở tập Tử Vi, chọn một cung để đọc</h2>
+        <MienLegend />
+      </div>
+      <ChartGrid {...props} />
+      <div className="home-reading ph-no-capture" aria-live="polite">
+        <PalaceReading key={props.picked} astrolabe={props.astrolabe} palaceName={props.picked} />
+      </div>
+    </section>
+  );
+}
+
+const LAYERS = { truyenthong: "domain", tamly: "psychological", tamlinh: "spiritual" } as const;
+type Layer = keyof typeof LAYERS;
+const GROUNDS = [["giay", "Giấy"], ["sepia", "Sepia"], ["toi", "Tối"]] as const;
+
+/** Cả dải nền là trang sách: đổi màu nền, cỡ chữ, cách đọc ngay trên trang. Cung đang đọc là cung vừa chọn ở lá số phía trên. */
+function Reader({ picked }: Props) {
+  const { index, status } = useKnowledge();
+  const [layer, setLayer] = useState<Layer>("tamly");
+  const [ground, setGround] = useState<(typeof GROUNDS)[number][0]>("sepia");
+  const [size, setSize] = useState(2);
+  const text = index?.palaceByName.get(picked)?.[LAYERS[layer]];
+  return (
+    <section id="cach-doc" className="land-band land-reader" data-ground={ground}>
+      <div className="land-in">
+        <div className="land-reader-side">
+          <h2>Đọc như một cuốn sách</h2>
+          <p>Cùng một cung có ba cách đọc. Trong ứng dụng bạn còn lật trang, nghe đọc và mang về bản PDF.</p>
+          <div className="land-tools">
+            <div role="group" aria-label="Màu nền">
+              {GROUNDS.map(([k, label]) => <button key={k} type="button" data-ground={k} aria-pressed={ground === k} onClick={() => setGround(k)}>{label}</button>)}
+            </div>
+            <div role="group" aria-label="Cỡ chữ">
+              <button type="button" aria-label="Chữ nhỏ hơn" disabled={size === 0} onClick={() => setSize(size - 1)}>A−</button>
+              <button type="button" aria-label="Chữ lớn hơn" disabled={size === 4} onClick={() => setSize(size + 1)}>A+</button>
+            </div>
+          </div>
+        </div>
+        <div className="land-page">
+          <SlidingTabs
+            id="layer"
+            label="Cách đọc"
+            items={(Object.keys(LAYERS) as Layer[]).map((l) => ({ value: l, label: LAYER_NAME[l] }))}
+            value={layer}
+            onChange={setLayer}
+          />
+          <div id="layer-panel" role="tabpanel" aria-label={LAYER_NAME[layer]} tabIndex={0}>
+            <h3>Cung {picked}</h3>
+            <Reveal key={`${picked}${layer}`}>
+              <p className="t-stagger-line" style={{ fontSize: `${17 + size * 2}px` }}>
+                {text ?? (status === "error" ? "Chưa tải được đoạn đọc này. Bạn có thể tải lại trang." : <Skel w="100%" h={120} />)}
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const PAIRS = [
+  ["Cung này tốt cho sự nghiệp.", "Cung Quan Lộc cho thấy một người làm việc ra sao và đứng vai gì giữa xã hội."],
+  ["Sao này gặp Hóa Kỵ là xấu.", "Hóa Kỵ làm chủ đề của sao bị nén lại. Người ta thường bám chặt hoặc sợ mất đúng ở chỗ đó."],
+  ["Bạn là người đa cảm.", "Người mang cấu trúc này thường nhạy với cảm xúc của người khác."],
+];
+
+function Telling() {
+  return (
+    <section className="land-band land-telling">
+      <div className="land-in">
+        <h2>Kể, không phán</h2>
+        <ul>{PAIRS.map(([verdict, ours]) => <li key={verdict}><s>{verdict}</s><p>{ours}</p></li>)}</ul>
+        <aside>
+          <p>“Bạn cần được người khác quý mến, nhưng lại hay tự trách mình.”</p>
+          <p>
+            Năm 1948, nhà tâm lý Bertram Forer đưa cho cả lớp cùng một bản mô tả gồm những câu như vậy. Sinh viên chấm độ đúng trung bình 4,26 trên 5.
+            Khi đọc, chỉ nên giữ lại câu nào bạn tìm được bằng chứng trong đời mình. <Link href="/science">Bốn nguyên tắc đọc tỉnh táo</Link>
+          </p>
+        </aside>
+      </div>
+    </section>
+  );
+}
+
+const INSIDE: Record<FeatureKey, [source: string, items: [string, string][]]> = {
+  tuvi: ["Theo Vân Đằng Thái Thứ Lang, Tử Vi Đẩu Số Tân Biên, 1956", [
     ["Sao và độ sáng", "14 chính tinh, phụ tinh, sao lẻ; năm bậc từ Miếu đến Hãm"],
     ["444 cách cục", "Tự nhận ra cách có trong lá số và nói vì sao thành cách"],
     ["Tam phương tứ chính", "Cung đang xem nối với cung đối và hai cung tam hợp"],
     ["Tứ Hóa, phi hóa, tự hóa", "Hóa nào đi từ cung nào, đáp vào đâu"],
-    ["Tuần, Triệt và vòng Tràng Sinh", "Kèm các vòng Thái Tuế, Bác Sĩ, Tướng Tinh"],
+    ["Tuần, Triệt, vòng Tràng Sinh", "Kèm các vòng Thái Tuế, Bác Sĩ, Tướng Tinh"],
     ["Cung Thân, Lai Nhân", "Cùng Mệnh chủ, Thân chủ và mệnh cục"],
-  ]],
-  ["Luận giải", [
     ["Bảy bài về cả lá số", "Từ nội tâm, xã hội, sự nghiệp đến trục Mệnh, Tài, Quan"],
     ["Từng cung, từng sao", "Mỗi bài viết cho đúng lá số của bạn"],
-    ["Vận hạn", "Đại hạn, Lưu niên, Tiểu hạn; chỉ ra chỗ các lớp vận gặp nhau và chín sao lưu của năm"],
-    ["Ba tầng, hai khung", "Truyền thống, Tâm lý, Tâm linh; đọc theo Bản chất hoặc Bài học"],
-    ["Cân xương", "Cân lượng và lời ca theo ngày sinh âm lịch"],
+    ["Vận hạn", "Đại hạn, Lưu niên, Tiểu hạn và chỗ các lớp vận gặp nhau"],
   ]],
-  ["Đọc và mang theo", [
-    ["Đọc như sách", "Lật trang hoặc cuộn, năm cỡ chữ, ba màu nền"],
-    ["Nghe đọc", "Dùng giọng tiếng Việt có sẵn trên máy bạn"],
-    ["Tệp PDF", "Một trang lá số, hoặc bản luận giải đầy đủ nhiều trang"],
-    ["Nhật ký quan sát", "Ghi theo từng cung hoặc từng vận, chỉ nằm trên thiết bị của bạn"],
-    ["Nối với Claude, ChatGPT", "Trợ lý đọc lá số trong phạm vi bạn cho phép"],
+  hoangdao: ["Theo Sepharial, Astrology: How to Make and Read Your Own Horoscope, 1920", [
+    ["Mặt Trời, Mặt Trăng, cung Mọc", "Ba điểm mở đầu của một bản đồ sao, kèm sao chủ lá số"],
+    ["Mười hành tinh", "Ở cung nào, nhà nào, đang mạnh, yếu hay đi lùi"],
+    ["Mười hai nhà", "Mỗi nhà là một lĩnh vực của đời sống, có hành tinh làm chủ"],
+    ["Góc chiếu và hình ghép", "Hai hành tinh nâng đỡ hay kéo căng nhau, tam giác lớn, chữ T"],
+    ["Bốn mặt đời sống", "Tình cảm, công việc, tiền bạc, gia đình"],
+    ["Hai giao điểm của Mặt Trăng", "Phía đã quen và phía nên tập"],
   ]],
+  thanso: ["Phép tính của Hans Decoz và David A. Phillips, nghĩa số của L. Dow Balliett", [
+    ["Đường đời", "Con số chính, cộng từ ngày, tháng, năm dương lịch"],
+    ["Năm và tháng cá nhân", "Chín năm và mười hai tháng, bấm vào để đọc"],
+    ["Kim tự tháp và ba chu kỳ", "Bốn đỉnh, bốn thử thách theo tuổi"],
+    ["Sứ mệnh, linh hồn, nhân cách", "Ba con số tính từ họ tên khai sinh"],
+    ["Số thiếu, số trội, số nợ", "Những bài tập nằm trong cái tên"],
+    ["Biểu đồ ngày sinh", "Chín ô, tám trục, thêm phần tên gọi bù vào"],
+  ]],
+  canxuong: ["Theo phép cân của Viên Thiên Cương, lưu truyền trong dân gian", [
+    ["Cân lượng", "Bốn phần năm, tháng, ngày, giờ âm lịch"],
+    ["Bài ca", "Đủ bài cho nam và cho nữ"],
+    ["Đọc cho hôm nay", "Lời cổ được viết lại bằng tiếng Việt bây giờ"],
+  ]],
+  caoly: ["Theo lối ghép can và chi của hai năm sinh", [
+    ["Ghép tuổi hai người", "Can của người nam, chi của người nữ"],
+    ["Lời cổ và cách đọc hôm nay", "Nói về cách hai người ở bên nhau, không xếp hạng"],
+    ["Bảng can chi đầy đủ", "10 can, 12 chi, xem được mọi ô"],
+  ]],
+};
+const SHARED: [string, string][] = [
+  ["Một hồ sơ cho mỗi người", "Dương lịch, âm lịch, tháng nhuận và 13 khung giờ sinh"],
+  ["Ba tầng, hai khung", "Truyền thống, Tâm lý, Tâm linh; theo Bản chất hoặc Bài học"],
+  ["Đọc như sách", "Lật trang hoặc cuộn, năm cỡ chữ, ba màu nền"],
+  ["Nghe đọc", "Dùng giọng tiếng Việt có sẵn trên máy bạn"],
+  ["Tệp PDF", "Một trang lá số, hoặc bản luận giải đầy đủ nhiều trang"],
+  ["Nhật ký quan sát", "Chỉ nằm trên thiết bị của bạn"],
 ];
 
-/** Danh mục tính năng. Mỗi dòng ứng với một màn hình có thật; thêm bớt tính năng thì sửa ở đây. */
-function Features() {
+/** Danh mục tính năng theo từng tập. Thêm bớt tính năng thì sửa ở đây. */
+function Inside() {
+  const row = (key: string, cover: ReactNode, label: string, source: string, items: [string, string][]) => (
+    <div key={key} data-vol={key}>
+      <header><h3>{label}</h3><p>{source}</p>{cover}</header>
+      <dl>{items.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    </div>
+  );
   return (
     <section id="tinh-nang" className="home-section">
-      <div className="home-head"><h2>Trong ứng dụng có gì</h2></div>
-      <div className="home-features">
-        {FEATURES.map(([group, items]) => (
-          <div key={group}>
-            <h3>{group}</h3>
-            <dl>{items.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
-          </div>
-        ))}
+      <h2>Trong mỗi tập có gì</h2>
+      <div className="land-inside">
+        {VOLUME_ORDER.map((key) => {
+          const { label } = SUBJECTS.find((x) => x.key === key)!;
+          return row(key, <VolumeArt name={key} />, label, ...INSIDE[key]);
+        })}
+        {row("chung", null, "Dùng chung cho cả năm tập", "Nhập một lần, đọc ở mọi nơi", SHARED)}
       </div>
     </section>
   );
@@ -109,85 +263,31 @@ const SOURCES = [
 
 function Schools() {
   return (
-    <section id="truong-phai" className="home-section">
-      <div className="home-head">
-        <h2>Lá số này theo trường phái nào</h2>
-        <p>Mỗi phần của lá số đều có gốc. Đây là gốc của từng phần.</p>
-      </div>
-      <div className="home-schools">
-        <div className="home-school-main">
-          <p>Nền chính</p>
-          <h3>Nam phái, <span>Tử Vi Việt Nam</span></h3>
-          <p>Theo Vân Đằng Thái Thứ Lang, sách Tử Vi Đẩu Số Tân Biên (Sài Gòn, 1956). Tên sao, độ sáng, cách cục, Tuần Triệt án hai cung kề và năm đổi từ mùng 1 Tết đều theo dòng này.</p>
-          <dl>
-            <div><dd>117</dd><dt>sao có lời đọc</dt></div>
-            <div><dd>443</dd><dt>cách cục</dt></div>
-            <div><dd>12</dd><dt>cung, mỗi cung ba tầng</dt></div>
-          </dl>
-        </div>
-        <dl className="home-rows">
-          {SOURCES.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+    <section id="truong-phai" className="home-section land-schools">
+      <div>
+        <h2>Lá số Tử Vi ở đây theo Nam phái</h2>
+        <p>Nền chính là dòng Tử Vi Việt Nam của Vân Đằng Thái Thứ Lang, sách Tử Vi Đẩu Số Tân Biên (Sài Gòn, 1956). Tên sao, độ sáng, cách cục, Tuần Triệt án hai cung kề và năm đổi từ mùng 1 Tết đều theo dòng này.</p>
+        <dl className="land-figures">
+          <div><dd>117</dd><dt>sao có lời đọc</dt></div>
+          <div><dd>443</dd><dt>cách cục theo nguồn trên</dt></div>
+          <div><dd>36</dd><dt>lời đọc cung, ba tầng cho 12 cung</dt></div>
         </dl>
+        <p className="home-note">Cách cục thứ 444 đến từ một nguồn ẩn danh. Trong ứng dụng, cách này được ghi rõ là Cách đặc biệt.</p>
       </div>
-      <p className="home-schools-note">Cách cục thứ 444 đến từ một nguồn ẩn danh. Trong ứng dụng, cách này được ghi rõ là Cách đặc biệt.</p>
-    </section>
-  );
-}
-
-const PAIRS = [
-  ["Cung này tốt cho sự nghiệp.", "Cung Quan Lộc cho thấy một người làm việc ra sao và đứng vai gì giữa xã hội."],
-  ["Sao này gặp Hóa Kỵ là xấu.", "Hóa Kỵ làm chủ đề của sao bị nén lại. Người ta thường bám chặt hoặc sợ mất đúng ở chỗ đó."],
-  ["Bạn là người đa cảm.", "Người mang cấu trúc này thường nhạy với cảm xúc của người khác."],
-];
-
-function TwoWays() {
-  return (
-    <section className="home-section home-ways">
-      <div className="home-head"><h2>Cùng một ô trên lá số, hai cách nói</h2></div>
-      <table>
-        <thead><tr><th scope="col">Lời phán thường gặp</th><th scope="col">Cách viết ở đây</th></tr></thead>
-        <tbody>{PAIRS.map(([verdict, ours]) => <tr key={verdict}><td>{verdict}</td><td>{ours}</td></tr>)}</tbody>
-      </table>
-    </section>
-  );
-}
-
-const LAYERS = { truyenthong: "domain", tamly: "psychological", tamlinh: "spiritual" } as const;
-type Layer = keyof typeof LAYERS;
-
-function BookSample(props: Props) {
-  const { picked } = props;
-  const { index, status } = useKnowledge();
-  const [layer, setLayer] = useState<Layer>("tamly");
-  const text = index?.palaceByName.get(picked)?.[LAYERS[layer]];
-  return (
-    <section id="luan-giai" className="home-section">
-      <div className="home-head">
-        <h2>Một cung, ba cách đọc</h2>
-        <p>Đoạn chữ dưới đây có sẵn trong kho tri thức của ứng dụng. Khi đã lưu lá số, bạn có thể mở bài luận giải sâu cho từng cung và đọc như một cuốn sách.</p>
-      </div>
-      <div className="home-book ph-no-capture">
-        <div className="home-page">
-          <ChartGrid {...props} mini />
-          <p className="home-page-hint">Chọn một cung để lật sang phần của cung ấy.</p>
-        </div>
-        <div className="home-page">
-          <h3>Cung {picked}</h3>
-          <SlidingTabs
-            id="layer"
-            label="Cách đọc"
-            items={(Object.keys(LAYERS) as Layer[]).map((l) => ({ value: l, label: LAYER_NAME[l] }))}
-            value={layer}
-            onChange={setLayer}
-          />
-          <div id="layer-panel" role="tabpanel" aria-label={LAYER_NAME[layer]} tabIndex={0}>
-            <Reveal key={`${picked}${layer}`}>
-              <p className="t-stagger-line home-passage">
-                {text ?? (status === "error" ? "Chưa tải được đoạn đọc này. Bạn có thể tải lại trang." : <Skel w="100%" h={120} />)}
-              </p>
-            </Reveal>
-          </div>
-        </div>
+      <div className="land-ledger">
+        <h3>Gốc của từng phần</h3>
+        <dl>{SOURCES.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        <h3>Quy ước tính, đổi được ở từng hồ sơ</h3>
+        <dl>
+          {OPTION_DEFS.map((o) => {
+            const preset = o.choices.find((c) => c.value === DEFAULT_CHART_OPTIONS[o.key]);
+            return <div key={o.key}><dt>{o.label}</dt><dd><b>{preset?.label}</b>, hoặc {o.choices.filter((c) => c !== preset).map((c) => c.label).join(", ")}</dd></div>;
+          })}
+        </dl>
+        <p>
+          Lõi tính là thư viện mở <a href="https://github.com/SylarLong/iztro" target="_blank" rel="noopener noreferrer">iztro</a>.{" "}
+          <a href="https://github.com/0xtrou/vietnamese-iztro" target="_blank" rel="noopener noreferrer">Mã nguồn của ứng dụng</a> cũng mở, theo giấy phép MIT.
+        </p>
       </div>
     </section>
   );
@@ -211,11 +311,11 @@ function Decades({ astrolabe, example }: Props) {
   const { range } = decades.find((d) => d.name === picked)!;
   return (
     // theme-dark: dải này luôn tối, ở cả hai giao diện.
-    <section id="dai-han" className="home-section">
-      <div className="home-panel home-band theme-dark ph-no-capture">
+    <section id="dai-han" className="land-band land-night theme-dark ph-no-capture">
+      <div className="land-in">
         <div className="home-head home-head-split">
-          <h2>Mười năm một chặng</h2>
-          <p>Mỗi Đại hạn dài mười năm và đóng ở một cung. Lĩnh vực của cung ấy là chủ đề nổi lên trong chặng đó.</p>
+          <h2>Mười năm một chương đời</h2>
+          <p>Mỗi Đại hạn dài mười năm và đóng ở một cung. Lĩnh vực của cung ấy là chủ đề nổi lên trong chương đó.</p>
         </div>
         <div className="home-decades">
           <SlidingTabs
@@ -233,7 +333,7 @@ function Decades({ astrolabe, example }: Props) {
             </p>
             <p className="t-stagger-line t-stagger-line--2">
               {index?.palaceByName.get(picked)?.essence}
-              {picked === current && (example ? " Lá số ví dụ đang ở chặng này." : " Lá số bạn nhập đang ở chặng này.")}
+              {picked === current && (example ? " Lá số ví dụ đang ở chương này." : " Lá số bạn nhập đang ở chương này.")}
             </p>
           </Reveal>
         </div>
@@ -242,120 +342,48 @@ function Decades({ astrolabe, example }: Props) {
   );
 }
 
-function Conventions() {
+/** Bảng quyền của một hồ sơ: công tắc chạy thật, các dòng khác lấy chữ từ đúng màn hình tương ứng. */
+function YourData() {
+  const [shared, setShared] = useState<boolean | null>(null);
   return (
-    <section id="quy-uoc" className="home-section home-split">
-      <div className="home-head">
-        <h2>Bạn chọn được quy ước tính</h2>
-        <p>Cách tính lá số có năm chỗ phải chọn quy ước. Ứng dụng đặt sẵn một cách, và bạn đổi được ở từng lá số.</p>
-        <p>
-          Lõi tính là thư viện mở <a href="https://github.com/SylarLong/iztro" target="_blank" rel="noopener noreferrer">iztro</a>.{" "}
-          <a href="https://github.com/0xtrou/vietnamese-iztro" target="_blank" rel="noopener noreferrer">Mã nguồn của ứng dụng</a> cũng mở, theo giấy phép MIT.
-        </p>
+    <section id="quyen-rieng-tu" className="home-section land-data">
+      <div>
+        <h2>Câu chuyện này là của bạn</h2>
+        <p>Ai xem được, sửa lại ra sao, công cụ nào được đọc: bạn quyết định ở từng hồ sơ. Gạt thử công tắc để xem điều gì đổi.</p>
       </div>
-      <dl className="home-rows">
-        {OPTION_DEFS.map((o) => {
-          const preset = o.choices.find((c) => c.value === DEFAULT_CHART_OPTIONS[o.key]);
-          return (
-            <div key={o.key}>
-              <dt>{o.label}</dt>
-              <dd>{preset?.label}<span>Cách khác: {o.choices.filter((c) => c !== preset).map((c) => c.label).join(", ")}</span></dd>
-            </div>
-          );
-        })}
+      <dl>
+        <div className="land-share">
+          <dt>{shared ? "Công khai" : "Riêng tư"}</dt>
+          <dd aria-live="polite">{shared ? "Ai có đường dẫn đều xem được hồ sơ. Bài luận giải vẫn chỉ bạn đọc." : "Hồ sơ mới chỉ mình bạn xem được."}</dd>
+          <dd>
+            <button
+              type="button" role="switch" aria-checked={!!shared} aria-label="Công khai hồ sơ (bản thử)"
+              className={`t-toggle${shared === null ? "" : " is-init"}`} data-on={!!shared} onClick={() => setShared(!shared)}
+            ><span className="t-toggle-thumb" /></button>
+          </dd>
+        </div>
+        <div><dt>Sửa nhầm</dt><dd>Mỗi lần sửa là một phiên bản. Bạn mở lại được bản cũ.</dd></div>
+        <div><dt>Đăng nhập</dt><dd>Passkey, mã 6 số qua email hoặc Google. Không có mật khẩu để quên.</dd></div>
+        <div><dt>Claude, ChatGPT</dt><dd>Trợ lý bạn nối vào đọc hồ sơ theo quyền bạn cho. Trợ lý không xoá được hồ sơ và không đọc được nhật ký.</dd></div>
       </dl>
     </section>
   );
 }
 
-function Forer() {
-  return (
-    <section className="home-section">
-      <div className="home-panel home-forer">
-        <div>
-          <h2>Một câu gần như ai cũng thấy đúng</h2>
-          <blockquote>Bạn cần được người khác quý mến, nhưng lại hay tự trách mình.</blockquote>
-        </div>
-        <div>
-        <p>
-          Năm 1948, nhà tâm lý Bertram Forer đưa cho cả lớp cùng một bản mô tả gồm những câu như vậy. Sinh viên chấm độ đúng trung bình 4,26 trên 5.
-          Khi đọc lá số, chỉ nên giữ lại câu nào bạn tìm được bằng chứng trong đời mình.
-        </p>
-        <Link href="/science">Bốn nguyên tắc đọc tỉnh táo</Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/** Bốn mẩu giao diện thật của ứng dụng, chữ lấy từ đúng màn hình tương ứng. */
-function YourData() {
-  const [shared, setShared] = useState<boolean | null>(null);
-  return (
-    <section id="quyen-rieng-tu" className="home-section">
-      <div className="home-head">
-        <h2>Lá số là của bạn</h2>
-        <p>Ai xem được, sửa lại ra sao, công cụ nào được đọc: bạn quyết định ở từng lá số.</p>
-      </div>
-      <div className="home-bento">
-        <article>
-          <h3>Riêng tư từ đầu</h3>
-          <p>Lá số mới chỉ mình bạn xem được. Gạt thử công tắc để xem điều gì đổi.</p>
-          <div className="home-demo home-share">
-            <span aria-live="polite">
-              <b>{shared ? "Công khai" : "Riêng tư"}</b>
-              {shared ? "Ai có đường dẫn đều xem được lá số. Bài luận giải vẫn chỉ bạn đọc." : "Chỉ bạn xem được lá số."}
-            </span>
-            <button
-              type="button" role="switch" aria-checked={!!shared} aria-label="Công khai lá số (bản thử)"
-              className={`t-toggle${shared === null ? "" : " is-init"}`} data-on={!!shared} onClick={() => setShared(!shared)}
-            ><span className="t-toggle-thumb" /></button>
-          </div>
-        </article>
-        <article>
-          <h3>Sửa nhầm vẫn lấy lại được</h3>
-          <p>Mỗi lần sửa là một phiên bản trong lịch sử.</p>
-          <ol className="home-demo" aria-label="Ví dụ lịch sử phiên bản">
-            <li><b>Sửa thông tin</b><span>Giờ sinh: Dần thành Mão</span><em>Hiện tại</em></li>
-            <li><b>Bật công khai</b><span>Bạn trên web</span></li>
-            <li><b>Tạo lá số</b><span>Bạn trên web</span></li>
-          </ol>
-        </article>
-        <article>
-          <h3>Không có mật khẩu</h3>
-          <p>Đăng nhập bằng thứ bạn đang có sẵn.</p>
-          <ul className="home-demo" aria-label="Các cách đăng nhập">
-            <li><IconLock size={18} /><b>Passkey</b></li>
-            <li><IconUser size={18} /><b>Mã 6 số qua email, hoặc Google</b></li>
-          </ul>
-        </article>
-        <article>
-          <h3>Nối với Claude</h3>
-          <p>Trợ lý bạn nối vào đọc được lá số theo đúng quyền bạn cho, bật hoặc tắt riêng từng lá số.</p>
-          <ul className="home-demo home-perms" aria-label="Quyền của trợ lý">
-            <li><b>Xem lá số trong tài khoản</b><span>Có</span></li>
-            <li><b>Tạo lá số mới và sửa thông tin sinh</b><span>Tuỳ bạn</span></li>
-            <li><b>Xoá lá số, đọc nhật ký</b><span>Không bao giờ</span></li>
-          </ul>
-        </article>
-      </div>
-    </section>
-  );
-}
-
 const QUESTIONS: [string, ReactNode][] = [
-  ["Tôi không nhớ rõ giờ sinh", "Ứng dụng cần giờ sinh để an sao. Nếu chỉ nhớ khoảng, bạn có thể đổi qua lại hai giờ kề nhau ở lá số đầu trang và xem cung nào thay đổi."],
+  ["Có phải nhập lại cho từng bộ môn không", "Không. Mỗi người một hồ sơ, cả năm bộ môn đọc chung ngày sinh, giờ sinh và giới tính trong hồ sơ ấy."],
+  ["Tôi không nhớ rõ giờ sinh", "Lá số Tử Vi và Cân xương cần giờ sinh. Nếu chỉ nhớ khoảng, bạn có thể đổi qua lại hai giờ kề nhau ở đầu trang và xem tập nào thay đổi."],
   ["Tôi chỉ biết ngày âm lịch", "Ô Loại lịch có mục Âm lịch. Người sinh tháng nhuận đánh dấu thêm ở ô hiện ra bên dưới."],
-  ["Ngày sinh của tôi đi đâu", <>Lá số ở trang này được tính ngay trong trình duyệt. Thông tin sinh chỉ lên máy chủ khi bạn đăng nhập và lưu. <Link href="/privacy">Chính sách bảo mật</Link></>],
-  ["Lá số có nói trước tương lai không", "Không. Bài đọc nói về khuynh hướng, thói quen và lựa chọn. Ứng dụng không đoán sự kiện, tuổi thọ hay bệnh tật."],
+  ["Ngày sinh của tôi đi đâu", <>Mọi thứ ở trang này được tính ngay trong trình duyệt. Thông tin sinh chỉ lên máy chủ khi bạn đăng nhập và lưu. <Link href="/privacy">Chính sách bảo mật</Link></>],
+  ["Story có nói trước tương lai không", "Không. Bài đọc nói về khuynh hướng, thói quen và lựa chọn. Ứng dụng không đoán sự kiện, tuổi thọ hay bệnh tật."],
   ["Có mất tiền không", "Hiện ứng dụng chưa có phần thanh toán. Bài luận giải sâu có giới hạn số lần tạo mới theo giờ và theo ngày."],
 ];
 
 function Questions() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="cau-hoi" className="home-section home-faq">
-      <div className="home-head"><h2>Trước khi nhập ngày sinh</h2></div>
+    <section id="cau-hoi" className="home-section land-faq">
+      <h2>Trước khi nhập ngày sinh</h2>
       <div className="home-questions">
         {QUESTIONS.map(([q, a], i) => (
           <div key={q} className="t-acc" data-open={open === i}>
@@ -375,18 +403,17 @@ function Questions() {
   );
 }
 
-/** Mang lá số và cung đang chọn xuống cuối trang, cạnh bước tiếp theo. */
-function Closing({ onStart, onPick, ...chart }: Props) {
-  void onPick;
+/** Khép lại bằng chính năm tập, lần này xếp kín thành chân trang. */
+function Closing({ example, onStart, onVolume }: Props) {
   return (
-    <section className="home-section">
-      <div className="home-panel home-closing">
-        <div className="home-head">
-          <h2>{chart.example ? "Còn lá số của bạn thì sao" : "Giữ lại lá số vừa hiện ra"}</h2>
-          <p>{chart.example ? "Cần ngày, giờ sinh và giới tính. Xem xong mới phải quyết định có lưu hay không." : "Lưu vào tài khoản để đọc bài luận giải sâu của từng cung."}</p>
-          <button type="button" className="home-cta t-press" onClick={onStart}>{chart.example ? "Nhập ngày giờ sinh" : "Lưu lá số"}</button>
-        </div>
-        <ChartGrid {...chart} mini />
+    <section className="land-closing">
+      <h2>{example ? "Đến lượt câu chuyện của bạn" : "Giữ lại câu chuyện vừa mở ra"}</h2>
+      <button type="button" className="home-cta t-press" onClick={example ? onStart : () => document.getElementById("story-name")?.focus()}>{example ? "Nhập ngày sinh" : "Lưu hồ sơ"}</button>
+      <div className="land-spines">
+        {VOLUME_ORDER.map((key) => {
+          const { label } = SUBJECTS.find((x) => x.key === key)!;
+          return <button key={key} type="button" data-vol={key} aria-label={`Mở tập ${label}`} onClick={() => onVolume(key)}><b>{label}</b><VolumeArt name={key} /></button>;
+        })}
       </div>
     </section>
   );

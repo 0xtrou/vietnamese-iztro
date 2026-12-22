@@ -10,6 +10,7 @@
  */
 
 import { getDB, nowIso } from "@/lib/db/d1";
+import { LEGACY_BASE } from "@/lib/legacy-base";
 import { randomToken, sha256Hex, timingSafeEqual, TOKEN_PREFIX, verifyPkceS256 } from "./crypto";
 
 export const SCOPE_READ = "charts:read";
@@ -95,9 +96,16 @@ export function redirectMatches(registered: string[], uri: string): boolean {
 
 export const mcpResource = (origin: string) => `${origin}/mcp`;
 
+/** Gốc cũ (/iztro) nếu resource trỏ tới đó, ngược lại null. Màn đồng ý luôn chạy ở /story nên phải nhận ra client cũ. */
+export function legacyOrigin(resource: string | null | undefined, origin: string): string | null {
+  const old = `${new URL(origin).origin}${LEGACY_BASE}`;
+  return resource && [mcpResource(old), `${old}/mcp/`, old, `${old}/`].includes(resource) ? old : null;
+}
+
 /** RFC 8707: resource (nếu có) phải là endpoint MCP của chính site. Chấp nhận cả origin trần (một số client gửi vậy). */
 export function isValidResource(resource: string | null | undefined, origin: string): boolean {
   if (!resource) return true;
+  if (legacyOrigin(resource, origin)) return true;
   return [mcpResource(origin), `${origin}/mcp/`, origin, `${origin}/`].includes(resource);
 }
 
@@ -198,7 +206,7 @@ type Fetcher = (url: string) => Promise<unknown>;
 async function defaultFetcher(url: string): Promise<unknown> {
   const res = await fetch(url, {
     redirect: "manual",
-    headers: { Accept: "application/json", "User-Agent": "tuvi-oauth/1.0 (+https://opensource.solo.engineer/iztro)" },
+    headers: { Accept: "application/json", "User-Agent": "story-oauth/1.0 (+https://opensource.solo.engineer/story)" },
     signal: AbortSignal.timeout(5000),
   });
   if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
@@ -449,7 +457,7 @@ export function protectedResourceMetadata(origin: string) {
     authorization_servers: [origin],
     scopes_supported: [...ALL_SCOPES],
     bearer_methods_supported: ["header"],
-    resource_name: "Tử Vi Đẩu Số",
+    resource_name: "Story",
     resource_documentation: `${origin}/llms.txt`,
   };
 }

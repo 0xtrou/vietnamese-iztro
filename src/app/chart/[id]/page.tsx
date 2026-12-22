@@ -8,7 +8,7 @@ import { ChartShell } from "./ChartShellLazy";
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
   const chart = await getChart(params.id);
-  if (!chart) return { title: "Lá số không tồn tại" };
+  if (!chart) return { title: "Hồ sơ không tồn tại" };
   return withChartGeoMetadata(chart, `/chart/${chart.id}`, {
     title: chart.name,
     description: `Lá số Tử Vi của ${chart.name}`,

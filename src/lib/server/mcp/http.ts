@@ -1,4 +1,5 @@
 import { BASE_PATH } from "@/lib/base-path";
+import { LEGACY_BASE, LEGACY_HEADER } from "@/lib/legacy-base";
 
 export const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -16,11 +17,12 @@ export function json(body: unknown, status = 200, extra: Record<string, string> 
 }
 
 /**
- * Gốc public của app (origin + basePath, vd https://opensource.solo.engineer/iztro): issuer OAuth, resource MCP
+ * Gốc public của app (origin + basePath, vd https://opensource.solo.engineer/story): issuer OAuth, resource MCP
  * (<gốc>/mcp), endpoint /oauth/* và metadata .well-known đều dựng từ đây.
+ * Agent nối từ trước khi đổi địa chỉ (worker.ts đánh dấu bằng LEGACY_HEADER) nhận lại đúng gốc cũ.
  */
 export function originOf(req: Request): string {
-  return `${new URL(req.url).origin}${BASE_PATH}`;
+  return `${new URL(req.url).origin}${req.headers.get(LEGACY_HEADER) ? LEGACY_BASE : BASE_PATH}`;
 }
 
 export function preflight(): Response {

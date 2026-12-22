@@ -104,7 +104,7 @@ export function AccountAgentConnect() {
     <>
       {actionError && <p role="alert" className="pg-err" style={{ marginBottom: 20 }}>{actionError}</p>}
 
-      <Section title="Địa chỉ MCP" desc="Một địa chỉ cho mọi lá số trong tài khoản. Dán vào connector của Claude, ChatGPT… rồi đăng nhập để đồng ý.">
+      <Section title="Địa chỉ MCP" desc="Một địa chỉ cho mọi hồ sơ trong tài khoản. Dán vào connector của Claude, ChatGPT… rồi đăng nhập để đồng ý.">
         <div className="pg-list">
           <div className="pg-item">
             <span className="pg-mono">{endpointShown}</span>
@@ -118,7 +118,7 @@ export function AccountAgentConnect() {
         </div>
       </Section>
 
-      <Section title="Ứng dụng đã kết nối" desc="Những ứng dụng bạn đã đồng ý cho truy cập lá số.">
+      <Section title="Ứng dụng đã kết nối" desc="Những ứng dụng bạn đã đồng ý cho truy cập hồ sơ.">
         {data.clients.length === 0 ? <p className="pg-dim">Chưa có ứng dụng nào.</p> : (
           <div className="pg-list">
             {data.clients.map((c) => (
@@ -154,8 +154,8 @@ export function AccountAgentConnect() {
         )}
       </Section>
 
-      <Section title="Lá số agent thấy" desc={`Đang bật ${visible} trên ${data.charts.length} lá số. Lá số tắt sẽ ẩn khỏi mọi ứng dụng và token (agent nhận "không tìm thấy").`}>
-        {data.charts.length === 0 ? <p className="pg-dim">Tài khoản chưa có lá số nào.</p> : (
+      <Section title="Hồ sơ agent thấy" desc={`Đang bật ${visible} trên ${data.charts.length} hồ sơ. Hồ sơ tắt sẽ ẩn khỏi mọi ứng dụng và token (agent nhận "không tìm thấy").`}>
+        {data.charts.length === 0 ? <p className="pg-dim">Tài khoản chưa có hồ sơ nào.</p> : (
           <div className="pg-list">
             {data.charts.map((c) => (
               <div key={c.id} className="pg-item">
@@ -167,7 +167,7 @@ export function AccountAgentConnect() {
                   on={c.enabled}
                   loading={pending === `chart:${c.id}`}
                   disabled={busy}
-                  label={`Cho agent thấy lá số ${c.name}`}
+                  label={`Cho agent thấy hồ sơ ${c.name}`}
                   onToggle={() => run(`chart:${c.id}`, () => setMcpEnabled(c.id, !c.enabled))}
                 />
               </div>

@@ -13,15 +13,20 @@ import { computeAstrolabe, resolvePeriod, type PeriodKind } from "@/lib/iztro-se
 import { PERIOD_KINDS } from "@/lib/period-kinds";
 import { recallNav } from "@/lib/nav-cache";
 import { AppNav, type AppNavTab } from "./AppNav";
+import { FEATURES } from "./features";
 import { Crumb, DetailBar, chartNavInfo, periodQuery } from "../detail/DetailBar";
 import { PalaceDetailBar } from "../detail/PalaceDetailBar";
 
 const SECTION_TAB: Record<string, AppNavTab> = {
   "": "map",
+  "tong-quan": "home",
   palace: "palace",
   overview: "overview",
   "van-han": "vanhan",
   "can-xuong": "canxuong",
+  "hoang-dao": "hoangdao",
+  "than-so": "thanso",
+  "cao-ly": "caoly",
   "cach-luan": "lens",
   "thong-tin": "info",
   "ket-noi": "connect",
@@ -62,6 +67,7 @@ export function InstantNav({ fallback = null }: { fallback?: React.ReactNode }) 
   if (!route || !memo || !astrolabe || !period || !(route.section in SECTION_TAB)) return <>{fallback}</>;
 
   const { chartId, section, branch } = route;
+  const feature = FEATURES.find((f) => f.path === section);
   let subBar: React.ReactNode = undefined;
   if (section === "palace" && branch) {
     subBar = <PalaceDetailBar astrolabe={astrolabe} chartId={chartId} branch={branch} period={period} />;
@@ -69,8 +75,8 @@ export function InstantNav({ fallback = null }: { fallback?: React.ReactNode }) 
     subBar = (
       <DetailBar backHref={`/chart/${chartId}${periodQuery(period)}`} period={period} trail={[<Crumb key="o" strong>Luận giải chung</Crumb>]} />
     );
-  } else if (section === "can-xuong") {
-    subBar = <DetailBar backHref={`/chart/${chartId}`} trail={[<Crumb key="c" strong>Cân xương</Crumb>]} />;
+  } else if (feature) {
+    subBar = <DetailBar backHref={`/chart/${chartId}/tong-quan`} backLabel="Tổng quan" trail={[<Crumb key="c" strong>{feature.label}</Crumb>]} />;
   }
 
   return (

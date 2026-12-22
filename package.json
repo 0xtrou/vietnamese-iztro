@@ -26,6 +26,7 @@
     "@better-auth/infra": "^0.4.31",
     "@better-auth/passkey": "^1.7.28",
     "@types/pdfmake": "^0.3.2",
+    "astronomy-engine": "^2.1.19",
     "better-auth": "^1.7.28",
     "html2canvas": "^1.4.1",
     "iztro": "2.7.1",

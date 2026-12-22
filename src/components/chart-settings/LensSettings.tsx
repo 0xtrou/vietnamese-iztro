@@ -43,8 +43,8 @@ export function LensSettings({ isOwner }: { isOwner: boolean }) {
 
       <Section title="Đang chọn">
         <h3>{index?.layerFrameByCombo.get(`${frame}|${layer}`)?.vi_label ?? `${LAYER_NAME[layer]} · ${FRAME_NAME[frame]}`}</h3>
-        <p>Mọi luận giải mới của lá số này sẽ luận theo {LAYER_NAME[layer].toLowerCase()} · {FRAME_NAME[frame].toLowerCase()}.</p>
-        <p className="pg-dim">{isOwner ? "Đã lưu cho lá số này, đồng bộ trên mọi thiết bị bạn đăng nhập." : "Chỉ lưu trên máy này, không ảnh hưởng chủ lá số."}</p>
+        <p>Mọi luận giải mới của hồ sơ này sẽ luận theo {LAYER_NAME[layer].toLowerCase()} · {FRAME_NAME[frame].toLowerCase()}.</p>
+        <p className="pg-dim">{isOwner ? "Đã lưu cho hồ sơ này, đồng bộ trên mọi thiết bị bạn đăng nhập." : "Chỉ lưu trên máy này, không ảnh hưởng chủ hồ sơ."}</p>
       </Section>
     </>
   );

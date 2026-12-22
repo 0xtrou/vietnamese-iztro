@@ -1,16 +1,16 @@
 /// <reference lib="webworker" />
 /**
- * Service Worker for Tử Vi Đẩu Số Việt
+ * Service Worker for Story
  *
  * Privacy-safe, dependency-free. Caches ONLY the offline shell and public
  * icons. Never caches personal chart data, API responses, auth requests,
  * SSE streams, or PDF/report outputs.
  */
 
-const CACHE_NAME = "tvai-shell-v2";
+const CACHE_NAME = "story-shell-v1";
 
-/** App sống dưới https://opensource.solo.engineer/iztro (scope của SW là /iztro/). */
-const BASE = "/iztro";
+/** App sống dưới https://opensource.solo.engineer/story (scope của SW là /story/). */
+const BASE = "/story";
 
 /** Static assets safe to pre-cache (offline shell + harmless icons). */
 const SHELL_ASSETS = [
@@ -22,10 +22,10 @@ const SHELL_ASSETS = [
 
 /** Routes that must ALWAYS bypass the cache (network-only). */
 const NETWORK_ONLY_PATTERNS = [
-  /^\/iztro\/api\//,     // LLM, knowledge, interpret endpoints
-  /^\/iztro\/auth\//,    // auth routes
-  /^\/iztro\/chart\//,   // Private chart pages (contain birth data)
-  /^\/iztro\/(mcp|oauth)(\/|$)/, // MCP + OAuth
+  /^\/story\/api\//,     // LLM, knowledge, interpret endpoints
+  /^\/story\/auth\//,    // auth routes
+  /^\/story\/chart\//,   // Private chart pages (contain birth data)
+  /^\/story\/(mcp|oauth)(\/|$)/, // MCP + OAuth
 ];
 
 /** File extensions / paths that are private outputs — never cache. */

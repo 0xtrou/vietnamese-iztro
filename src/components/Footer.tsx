@@ -16,7 +16,7 @@ export function Footer() {
         alignItems: "center",
       }}
     >
-      <span>© {new Date().getFullYear()} Tử Vi Đẩu Số Việt</span>
+      <span>© {new Date().getFullYear()} Story</span>
       <Link href="/privacy" style={{ color: "var(--ink-2)", textDecoration: "none", padding: "12px 0" }}>Chính sách bảo mật</Link>
       <Link href="/terms" style={{ color: "var(--ink-2)", textDecoration: "none", padding: "12px 0" }}>Điều khoản sử dụng</Link>
       <Link href="/science" style={{ color: "var(--ink-2)", textDecoration: "none", padding: "12px 0" }}>Khung luận tỉnh táo</Link>

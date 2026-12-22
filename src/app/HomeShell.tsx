@@ -47,7 +47,7 @@ export function HomeShell({ userEmail, userId }: Props) {
         local.forEach((c) => deleteLocalChart(c.id));
         setLocalVersion((n) => n + 1);
         // Khách vừa nhập một lá số rồi đăng nhập: mở luôn lá số đó.
-        if (charts.length === 1) router.push(`/chart/${charts[0].id}`);
+        if (charts.length === 1) router.push(`/chart/${charts[0].id}/tong-quan`);
         else void reloadCharts();
       })
       .catch(() => setMigrationStatus({ kind: "error" }))
@@ -66,7 +66,7 @@ export function HomeShell({ userEmail, userId }: Props) {
     startCreate(async () => {
       const result = await createChart(input);
       if ("id" in result) {
-        router.push(`/chart/${result.id}`);
+        router.push(`/chart/${result.id}/tong-quan`);
       } else {
         alert(result.error ?? "Chưa an được lá số lúc này. Bạn có thể thử lại sau ít phút.");
       }
@@ -77,12 +77,12 @@ export function HomeShell({ userEmail, userId }: Props) {
     <>
       {migrationStatus.kind === "done" && migrationStatus.imported > 0 && (
         <div role="status" style={{ background: "var(--paper-raised)", borderBottom: "1px solid var(--rule-soft)", color: "var(--ink-soft)", padding: "10px 16px", textAlign: "center", fontSize: 14 }}>
-          Đã đưa {migrationStatus.imported} lá số từ trình duyệt này vào tài khoản.
+          Đã đưa {migrationStatus.imported} hồ sơ từ trình duyệt này vào tài khoản.
         </div>
       )}
       {migrationStatus.kind === "error" && (
         <div role="alert" style={{ background: "var(--paper-raised)", borderBottom: "1px solid var(--rule-soft)", color: "var(--crimson)", padding: "10px 16px", textAlign: "center", fontSize: 14 }}>
-          Chưa đưa được lá số từ trình duyệt vào tài khoản. Lá số vẫn còn trong trình duyệt này.{" "}
+          Chưa đưa được hồ sơ từ trình duyệt vào tài khoản. Hồ sơ vẫn còn trong trình duyệt này.{" "}
           <button type="button" onClick={migrate} style={{ minHeight: 44, padding: "0 8px", border: "none", background: "none", color: "var(--accent)", textDecoration: "underline", font: "inherit", cursor: "pointer" }}>Thử lại</button>
         </div>
       )}

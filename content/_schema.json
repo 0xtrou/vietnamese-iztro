@@ -817,5 +817,60 @@
         "type": "text"
       }
     ]
+  },
+  "tuvi_bo_mon": {
+    "primaryKey": [
+      "key"
+    ],
+    "columns": [
+      {
+        "name": "key",
+        "type": "text"
+      },
+      {
+        "name": "discipline",
+        "type": "text"
+      },
+      {
+        "name": "kind",
+        "type": "text"
+      },
+      {
+        "name": "title",
+        "type": "text"
+      },
+      {
+        "name": "essence",
+        "type": "text"
+      },
+      {
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "name": "light_side",
+        "type": "text"
+      },
+      {
+        "name": "shadow_side",
+        "type": "text"
+      },
+      {
+        "name": "notes",
+        "type": "json"
+      },
+      {
+        "name": "citations",
+        "type": "json"
+      },
+      {
+        "name": "authored_by",
+        "type": "text"
+      },
+      {
+        "name": "last_authored_at",
+        "type": "text"
+      }
+    ]
   }
 }

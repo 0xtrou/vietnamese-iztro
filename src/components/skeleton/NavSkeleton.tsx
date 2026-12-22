@@ -7,36 +7,27 @@
  * Dùng chung class CSS của AppNav (nav-d-only, nav-m-only, nav-hide-md, rb-*) nên đổi breakpoint cùng lúc với bản thật.
  */
 import { Suspense, useEffect, type CSSProperties, type ReactNode } from "react";
+import { FEATURES } from "../nav/features";
 import { InstantNav } from "../nav/InstantNav";
-import { IconChevronDown, IconList, IconLogo, IconMap, IconScale, IconSliders } from "../nav/icons";
+import { IconChevronDown, IconHome, IconList, IconLogo, IconMap, IconScale, IconSliders } from "../nav/icons";
 import { Skel } from "./Skel";
 
-type Tab = "map" | "vanhan" | "canxuong" | "overview" | "palace";
-
-const READINGS: { label: string; chevron: boolean }[] = [
-  { label: "Khung lá số", chevron: false },
-  { label: "Luận giải chung", chevron: true },
-  { label: "Cung", chevron: true },
-  { label: "Sao", chevron: true },
-  { label: "Vận hạn", chevron: true },
-  { label: "Cân xương", chevron: false },
-];
+type Tab = "home" | "map" | "vanhan" | "canxuong" | "overview" | "palace";
 
 const staticBtn: CSSProperties = { pointerEvents: "none", textDecoration: "none" };
 
 function Readings() {
   return (
     <div className="rb-wrap">
-      <div className="rb-row" role="group" aria-label="Luận giải">
-        <span className="rb-btn" style={staticBtn}><span>Lá số</span></span>
-        <span aria-hidden="true" className="rb-sep" />
-        <span className="rb-title">Luận giải</span>
-        {READINGS.map((r) => (
-          <span key={r.label} className="rb-btn" style={staticBtn}>
-            <span>{r.label}</span>
-            {r.chevron && <IconChevronDown size={12} />}
+      <div className="rb-row" role="group" aria-label="Bộ môn">
+        <span className="rb-btn" style={staticBtn}><IconHome /><span>Tổng quan</span></span>
+        {FEATURES.map((x) => (
+          <span key={x.key} className="rb-btn" style={staticBtn}>
+            {x.icon}<span>{x.label}</span>
+            <IconChevronDown size={12} />
           </span>
         ))}
+        <span className="rb-btn rb-end" style={staticBtn}><IconSliders /><span>Cài đặt</span><IconChevronDown size={12} /></span>
       </div>
     </div>
   );
@@ -49,12 +40,12 @@ function TabBar({ active }: { active?: Tab }) {
     return () => document.body.classList.remove("has-tabbar");
   }, []);
   const items: { key: Tab; label: string; icon: ReactNode }[] = [
+    { key: "home", label: "Tổng quan", icon: <IconHome size={22} /> },
     { key: "map", label: "Lá số", icon: <IconMap /> },
     { key: "vanhan", label: "Vận hạn", icon: <IconList /> },
     { key: "canxuong", label: "Cân xương", icon: <IconScale /> },
-    { key: "overview", label: "Cài đặt", icon: <IconSliders size={22} /> },
   ];
-  const on = (k: Tab) => (k === "overview" ? false : active === k || (k === "map" && active === "palace"));
+  const on = (k: Tab) => active === k || (k === "map" && active === "palace");
   return (
     <nav
       className="nav-m-only"
@@ -105,7 +96,7 @@ function NavSkeletonBody({ withReadings = false, active }: { withReadings?: bool
         <div className="nav-d-only nav-d-row" style={{ height: 60, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12 }}>
           <span style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--ink)", whiteSpace: "nowrap", flexShrink: 0 }}>
             <IconLogo />
-            <span className="nav-hide-md" style={{ fontFamily: "var(--serif)", fontSize: 19, fontWeight: 500 }}>Tử Vi</span>
+            <span className="nav-hide-md" style={{ fontFamily: "var(--serif)", fontSize: 19, fontWeight: 500 }}>Story</span>
           </span>
           {withReadings && (
             <>
@@ -124,7 +115,7 @@ function NavSkeletonBody({ withReadings = false, active }: { withReadings?: bool
           ) : (
             <span style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--ink)", flex: 1, minWidth: 0 }}>
               <IconLogo size={24} />
-              <span style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500, whiteSpace: "nowrap" }}>Tử Vi</span>
+              <span style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500, whiteSpace: "nowrap" }}>Story</span>
             </span>
           )}
           <Skel w={44} h={44} r={999} style={{ flexShrink: 0 }} />

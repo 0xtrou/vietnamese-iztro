@@ -16,9 +16,9 @@ import { JournalSettings } from "./JournalSettings";
 export type SettingsPage = Extract<AppNavTab, "lens" | "info" | "connect" | "journal">;
 
 const TITLE: Record<SettingsPage, { title: string; sub: string }> = {
-  lens: { title: "Cách luận", sub: "Tầng luận và khung luận riêng cho lá số này, áp dụng cho mọi luận giải của nó." },
-  info: { title: "Thông tin lá số", sub: "Thông tin sinh, cách an sao và ai được xem lá số." },
-  connect: { title: "Kết nối", sub: "Agent đọc và sửa lá số này qua MCP." },
+  lens: { title: "Cách luận", sub: "Tầng luận và khung luận riêng cho hồ sơ này, áp dụng cho mọi luận giải của nó." },
+  info: { title: "Thông tin hồ sơ", sub: "Thông tin sinh dùng chung cho mọi bộ môn, cách an sao và ai được xem hồ sơ." },
+  connect: { title: "Kết nối", sub: "Agent đọc và sửa hồ sơ này qua MCP." },
   journal: { title: "Nhật ký", sub: "Ghi lại điều bạn quan sát được ở mình, rồi đọc lại sau vài tháng." },
 };
 

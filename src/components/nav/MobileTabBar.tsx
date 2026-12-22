@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { IconInfo, IconList, IconMap, IconPlug, IconScale } from "./icons";
+import { IconHome, IconList, IconMap, IconScale } from "./icons";
 import type { AppNavTab } from "./AppNav";
 
-export function MobileTabBar({ chartId, active, isOwner }: { chartId: string; active?: AppNavTab; isOwner?: boolean }) {
+export function MobileTabBar({ chartId, active }: { chartId: string; active?: AppNavTab }) {
   // Chừa chỗ cho tab bar cố định ở đáy trang.
   useEffect(() => {
     document.body.classList.add("has-tabbar");
@@ -13,17 +13,12 @@ export function MobileTabBar({ chartId, active, isOwner }: { chartId: string; ac
   }, []);
 
   const items: { key: AppNavTab; href: string; label: string; icon: React.ReactNode }[] = [
+    { key: "home", href: `/chart/${chartId}/tong-quan`, label: "Tổng quan", icon: <IconHome size={22} /> },
     { key: "map", href: `/chart/${chartId}`, label: "Lá số", icon: <IconMap /> },
     { key: "vanhan", href: `/chart/${chartId}/van-han`, label: "Vận hạn", icon: <IconList /> },
     { key: "canxuong", href: `/chart/${chartId}/can-xuong`, label: "Cân xương", icon: <IconScale /> },
   ];
-  if (isOwner) {
-    items.push(
-      { key: "info", href: `/chart/${chartId}/thong-tin`, label: "Thông tin", icon: <IconInfo /> },
-      { key: "connect", href: `/chart/${chartId}/ket-noi`, label: "Kết nối", icon: <IconPlug /> },
-    );
-  }
-  const isActive = (k: AppNavTab) => active === k || (k === "map" && active === "palace");
+  const isActive = (k: AppNavTab) => active === k || (k === "map" && active === "palace") || (k === "home" && active === "journal");
 
   const cell = (on: boolean): React.CSSProperties => ({
     flex: 1,
@@ -49,7 +44,7 @@ export function MobileTabBar({ chartId, active, isOwner }: { chartId: string; ac
   return (
     <nav
       className="nav-m-only"
-      aria-label="Trang của lá số"
+      aria-label="Trang của hồ sơ"
       style={{
         position: "fixed",
         left: 0,

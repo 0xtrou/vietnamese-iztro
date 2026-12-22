@@ -4,7 +4,7 @@ Hướng dẫn cho Claude Code khi làm việc trong project này.
 
 ## Project là gì
 
-**tuvi** — ứng dụng web Next.js 14 hiển thị lá số Tử Vi Đẩu Số tiếng Việt với khung **phản chiếu, không phải bói**.
+**Story** (repo `vietnamese-iztro`, Worker `tuvi`) — ứng dụng web Next.js 14 hiển thị lá số Tử Vi Đẩu Số tiếng Việt với khung **phản chiếu, không phải bói**.
 
 Triết lý cốt lõi: tách rigorous calendar math (iztro library) khỏi diễn giải hành vi (archetypes như MBTI, không phải tiên đoán). Frame là "phản chiếu, không phải bói" — không phán sự kiện, không tuổi thọ, không định mệnh; được nói XU HƯỚNG phía trước theo nhân quả và nhiều nhánh khả năng, có mốc vận hạn; gợi mở bằng quan sát trần thuật, không đặt câu hỏi cuối bài.
 
@@ -14,7 +14,9 @@ Triết lý cốt lõi: tách rigorous calendar math (iztro library) khỏi di�
 - iztro 2.5.4 với locale `vi-VN`
 - Tailwind CSS (config có nhưng dùng inline styles + CSS vars chính)
 - localStorage persistence cho journal + prefs (charts của user đăng nhập lưu D1)
-- **Base path**: app ở https://opensource.solo.engineer/iztro — `basePath: "/iztro"` trong `next.config.js`. `<Link>` / `router.push` / `redirect()` tự thêm; còn `fetch("/api/…")`, `<a>`/`<img>`/`<form action>` thô, callbackURL của Better Auth, icon/manifest metadata thì bọc `withBase()` (`src/lib/base-path.ts`). URL tuyệt đối (canonical, JSON-LD, sitemap) dùng `SITE_URL` ở đó.
+- **Base path**: app ở https://opensource.solo.engineer/story — `basePath: "/story"` trong `next.config.js`. `<Link>` / `router.push` / `redirect()` tự thêm; còn `fetch("/api/…")`, `<a>`/`<img>`/`<form action>` thô, callbackURL của Better Auth, icon/manifest metadata thì bọc `withBase()` (`src/lib/base-path.ts`). URL tuyệt đối (canonical, JSON-LD, sitemap) dùng `SITE_URL` ở đó.
+- **Năm bộ môn, một hồ sơ** (ADR 0013, 0015, 0016): Tử Vi, Hoàng Đạo, Thần số học, Cân xương, Cao Ly. Danh sách ở `src/components/nav/features.tsx`; phép tính ở `src/lib/{hoang-dao,than-so,cao-ly,birth-moment}.ts`; màn hình ở `src/components/bo-mon/`; lời đọc ở D1 `tuvi_bo_mon` (`content/bo_mon.jsonl`). `hoang-dao.ts` chỉ chạy ở server. MCP: `get_discipline`.
+- **Địa chỉ cũ `/iztro`** vẫn phục vụ link cũ và agent đã kết nối: `src/lib/legacy-base.ts` (ADR 0014). Mục đã lưu gọi là "hồ sơ", "lá số" chỉ còn là lá số Tử Vi / Hoàng Đạo (ADR 0013).
 - **Hosting**: Cloudflare Workers qua `@opennextjs/cloudflare` (1.15.x — bản cuối hỗ trợ Next 14). Config: `wrangler.jsonc`, `open-next.config.ts`.
 - **DB**: Cloudflare D1 (binding `DB`, truy cập qua `getDB()` ở `src/lib/db/d1.ts`). Schema `migrations/0001_init.sql`; knowledge seed `migrations/0002_knowledge.sql` là GENERATED (`npm run db:seedgen`, xem `scripts/d1-seedgen/`). Không còn Supabase runtime.
 - **Auth**: Better Auth (`src/lib/auth/`) — passkey + OTP email (Resend) + Google (tuỳ chọn), rate limit lưu D1.
@@ -132,7 +134,7 @@ Phi hóa colors: Lộc xanh lá (`#3B6D11`), Quyền xanh dương (`#185FA5`), K
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000/iztro (basePath /iztro — xem DEPLOYMENT.md)
+npm run dev      # http://localhost:3000/story (basePath /story — xem DEPLOYMENT.md)
 npm run build    # production build
 npx tsc --noEmit # type check
 npm run db:migrate:local   # apply D1 migrations local (trước npm run dev)

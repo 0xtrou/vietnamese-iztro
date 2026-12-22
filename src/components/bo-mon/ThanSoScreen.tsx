@@ -1,0 +1,270 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { BoMonLibrary } from "@/lib/server/bo-mon-db";
+import { LINES, addTally, lineState, personalMonth, personalYear, type Peak, type Tally, type ThanSo } from "@/lib/than-so";
+import type { StoryFacts } from "@/lib/story-facts";
+import { NumberArt } from "@/components/story/Volumes";
+import { BoMonPage, Method, Sides, type BoMonProps } from "./BoMonPage";
+
+const upper = (s: string) => s[0].toUpperCase() + s.slice(1);
+const ages = ({ from, to }: Peak) => (to === null ? `Từ ${from} tuổi` : from === 0 ? `Tới ${to} tuổi` : `${from} đến ${to} tuổi`);
+
+export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonProps & {
+  facts: Pick<StoryFacts, "solar" | "number" | "steps">;
+  profile: ThanSo;
+  today: { year: number; month: number };
+  library: BoMonLibrary;
+}) {
+  const [d, m, y] = facts.solar;
+  const { birth, name, names, debts } = profile;
+  const [year, setYear] = useState(today.year);
+  const [month, setMonth] = useState(today.month);
+  const yearsRef = useRef<HTMLDivElement>(null);
+  const monthsRef = useRef<HTMLDivElement>(null);
+  // Màn hẹp: dải năm, tháng cuộn sẵn tới ô đang chọn.
+  useEffect(() => {
+    for (const { current: strip } of [yearsRef, monthsRef]) {
+      const on = strip?.querySelector<HTMLElement>("[aria-pressed=true]");
+      if (strip && on) strip.scrollLeft += on.getBoundingClientRect().left - strip.getBoundingClientRect().left - (strip.clientWidth - on.offsetWidth) / 2;
+    }
+  }, []);
+  const so = (n: number) => library[`so/${n}`];
+  const note = (n: number, k: string) => so(n)?.notes?.[k];
+  const chiSo = (id: string) => library[`chi_so/${id}`];
+  const life = so(facts.number);
+  const yearNumber = personalYear(d, m, year);
+  const monthNumber = personalMonth(yearNumber, month);
+  const nam = library[`nam/${yearNumber}`];
+  const age = today.year - y;
+  const isNow = ({ from, to }: Peak) => age >= from && (to === null || age < to);
+
+  /** Một chỉ số: số lớn, tên và cách tính, lời đọc. */
+  const row = (id: string, n: ReactNode, reading: ReactNode) => {
+    const c = chiSo(id);
+    return (
+      <li key={id} id={`so-${id.replace(/_/g, "-")}`}>
+        <strong>{n}</strong>
+        <div><h3>{c?.title}</h3><p className="cx-dim">{c && upper(c.essence)}. {c?.description}</p></div>
+        <div className="ts-say">{reading}</div>
+      </li>
+    );
+  };
+  const read = (n: number, k: string) => <p><b>Số {n}.</b> {note(n, k)}</p>;
+  const head = (id: string) => <><h3>{chiSo(id)?.title}</h3><p className="cx-dim">{chiSo(id)?.description}</p></>;
+
+  const tiles: [string, string, ReactNode][] = [
+    ["duong_doi", "duong-doi", facts.number],
+    ["nam", "nam-thang", personalYear(d, m, today.year)],
+    ...(name && names ? [
+      ["su_menh", "so-su-menh", name.number], ["linh_hon", "so-linh-hon", name.vowel],
+      ["nhan_cach", "so-nhan-cach", names.personality], ["truong_thanh", "so-truong-thanh", names.maturity],
+    ] as [string, string, ReactNode][] : []),
+    ["thai_do", "so-thai-do", birth.attitude], ["nang_luc", "so-nang-luc", birth.day],
+    ...(names ? [["vuot_kho", "so-vuot-kho", names.balance], ["tu_duy", "so-tu-duy", names.mind]] as [string, string, ReactNode][] : []),
+  ];
+
+  return (
+    <BoMonPage {...page} volume="thanso" openId="so-ngay-sinh"
+      title={`Số đường đời ${facts.number}`}
+      art={<NumberArt facts={facts} />}
+      lead={life && `Số ${facts.number}: ${life.essence}.`}>
+      <section id="tong-hop" className="cx-section">
+        <h2>Các con số của hồ sơ</h2>
+        <ul className="ts-tiles">
+          {tiles.map(([id, href, n]) => (
+            <li key={id}><a className="ts-tile" href={`#${href}`}><strong>{n}</strong><b>{id === "nam" ? `Năm ${today.year}` : chiSo(id)?.title}</b><span>{chiSo(id)?.essence}</span></a></li>
+          ))}
+        </ul>
+        {!name && <p className="bm-gap">Tên trong hồ sơ không có chữ cái Latinh nào, nên các số tính từ họ tên chưa có.</p>}
+      </section>
+
+      <section id="duong-doi" className="cx-section">
+        <h2>Đường đời</h2>
+        {life && (
+          <>
+            <div className="cx-read">
+              <div>{head("duong_doi")}</div>
+              <div className="bm-text"><p className="cx-lead">{life.description}</p><p>{life.notes?.birth}</p></div>
+            </div>
+            <Sides light={life.light_side!} shadow={life.shadow_side!} />
+          </>
+        )}
+      </section>
+
+      <section id="nam-thang" className="cx-section">
+        <h2>Năm và tháng cá nhân</h2>
+        <div ref={yearsRef} className="ts-strip" role="group" aria-label="Chọn năm">
+          {Array.from({ length: 9 }, (_, i) => today.year - 2 + i).map((yy) => (
+            <button key={yy} type="button" aria-pressed={yy === year} onClick={() => setYear(yy)}><strong>{personalYear(d, m, yy)}</strong><span>{yy}</span></button>
+          ))}
+        </div>
+        {nam && (
+          <div aria-live="polite">
+            <div className="cx-read">
+              <div><h3>{year}: năm số {yearNumber}</h3><p className="cx-dim">{upper(nam.essence)}</p></div>
+              <div className="bm-text"><p className="cx-lead">{nam.description}</p></div>
+            </div>
+            <div className="ts-three">
+              <div><h3>Công việc</h3><p>{nam.notes?.work}</p></div>
+              <div><h3>Tình cảm</h3><p>{nam.notes?.bond}</p></div>
+              <div><h3>Tiền bạc</h3><p>{nam.notes?.money}</p></div>
+            </div>
+            <Sides light={nam.light_side!} shadow={nam.shadow_side!} />
+          </div>
+        )}
+        <div ref={monthsRef} className="ts-strip ts-months" role="group" aria-label={`Chọn tháng của năm ${year}`}>
+          {Array.from({ length: 12 }, (_, i) => i + 1).map((mm) => (
+            <button key={mm} type="button" aria-pressed={mm === month} onClick={() => setMonth(mm)}><strong>{personalMonth(yearNumber, mm)}</strong><span>Tháng {mm}</span></button>
+          ))}
+        </div>
+        <p className="ts-month" aria-live="polite"><b>Tháng {month}/{year}, số {monthNumber}.</b> {library[`nam/${monthNumber}`]?.notes?.month}</p>
+      </section>
+
+      <section id="kim-tu-thap" className="cx-section">
+        <h2>Chu kỳ và kim tự tháp</h2>
+        <div className="ts-intro">{head("chu_ky")}</div>
+        <ol className="ts-three">
+          {birth.cycles.map((c, i) => (
+            <li key={i} data-on={isNow(c) || undefined}>
+              <p className="cx-dim">{ages(c)}{isNow(c) && ", đang ở đây"}</p>
+              <h3>{["Gieo", "Lớn lên", "Gặt"][i]}: số {c.number}</h3>
+              <p>{note(c.number, "cycle")}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="ts-pyramid">
+          <Pyramid solar={facts.solar} birth={birth} now={birth.peaks.findIndex(isNow)} />
+          <div className="ts-intro">{head("kim_tu_thap")}</div>
+        </div>
+        <ol className="bm-rows">
+          {birth.peaks.map((p, i) => {
+            const t = library[`thu_thach/${birth.challenges[i]}`];
+            return (
+              <li key={i} data-on={isNow(p) || undefined}>
+                <div><h3>Đỉnh {i + 1}</h3><p className="cx-dim ts-flush">{ages(p)}{isNow(p) && ", đang ở đây"}</p></div>
+                {read(p.number, "peak")}
+                {t && <p><b>Thử thách {birth.challenges[i]}, {t.essence}.</b> {birth.challenges.indexOf(birth.challenges[i]) === i ? t.description : "Vẫn là bài học đã gặp ở đỉnh trước."}</p>}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <section id="su-menh" className="cx-section">
+        <h2>Sứ mệnh</h2>
+        {name && names ? (
+          <>
+            <div className="bm-words" role="img" aria-label={name.words.map((w) => `${w.word} ${w.number}`).join(", ")}>
+              {name.words.map((w, i) => (
+                <div key={i} className="bm-word">
+                  <div>{w.letters.map((l, j) => <span key={j} data-vowel={l.vowel || undefined}><b>{l.char}</b><i>{l.value}</i></span>)}</div>
+                  <strong>{w.number}</strong>
+                </div>
+              ))}
+            </div>
+            <p className="cx-dim">Ô đậm là nguyên âm.</p>
+            <ul className="ts-rows">
+              {row("su_menh", name.number, <><p className="cx-lead">Số {name.number}: {so(name.number)?.essence}.</p><p>{note(name.number, "name")}</p>{name.masters.map((n) => <p key={n}>Trong tên có chữ tự ra số {n}, nên đọc thêm số {n}: {so(n)?.essence}.</p>)}</>)}
+              {row("linh_hon", name.vowel, <><p className="cx-lead">Số {name.vowel}: {so(name.vowel)?.essence}.</p><p>{note(name.vowel, "vowel")}</p></>)}
+              {row("nhan_cach", names.personality, read(names.personality, "person"))}
+              {row("truong_thanh", names.maturity, read(names.maturity, "mature"))}
+              {row("tuong_quan", `${names.bridges.name} · ${names.bridges.vowel}`, ([["sứ mệnh", names.bridges.name], ["linh hồn", names.bridges.vowel]] as const).map(([k, n]) => {
+                const b = library[`cau/${n}`];
+                return b && <p key={k}><b>Đường đời với {k}: {n}, {b.essence}.</b> {b.description}</p>;
+              }))}
+              {row("thu_thach", [names.challenges.name, names.challenges.vowel, names.challenges.consonant].filter((n) => n !== null).join("\u00a0· "), ([["Sứ mệnh", names.challenges.name], ["Linh hồn", names.challenges.vowel], ["Nhân cách", names.challenges.consonant]] as const).map(([k, n]) => {
+                const t = n !== null && library[`thu_thach/${n}`];
+                return t && <p key={k}><b>{k}: {n}, {t.essence}.</b> {t.description}</p>;
+              }))}
+              {row("so_thieu", names.missing.join("\u00a0· ") || "Đủ", names.missing.length ? names.missing.map((n) => <p key={n}>{note(n, "missing")}</p>) : <p>Họ tên có đủ các số từ 1 đến 9.</p>)}
+              {row("dam_me", names.passion.join("\u00a0· "), names.passion.map((n) => <p key={n}>{note(n, "passion")}</p>))}
+              {row("no", debts.join("\u00a0· ") || "Không", debts.length ? debts.map((n) => <p key={n}><b>Số {n}, {library[`no/${n}`]?.essence}.</b> {library[`no/${n}`]?.description}</p>) : <p>Năm số chính không đi qua số nào trong bốn số này.</p>)}
+            </ul>
+          </>
+        ) : <p className="bm-gap">Phần này tính từ họ tên. Tên trong hồ sơ chưa có chữ cái Latinh nào.</p>}
+      </section>
+
+      <section id="nang-luc" className="cx-section">
+        <h2>Năng lực</h2>
+        <div className="ts-charts">
+          <Chart title="Ngày sinh" tally={profile.birthTally} />
+          {names && <Chart title={`Tên gọi ${upper(names.given.word.toLowerCase())}`} tally={names.given.tally} />}
+          {names && <Chart title="Tổng hợp" tally={addTally(profile.birthTally, names.given.tally)} />}
+          <div className="ts-intro">{head("bieu_do")}{names && <p className="cx-dim">{chiSo("bieu_do_ten")?.description}</p>}</div>
+        </div>
+        <Lines tally={profile.birthTally} full={names && addTally(profile.birthTally, names.given.tally)} library={library} />
+        <ul className="ts-counts">
+          {profile.birthTally.map((n, i) => n > 0 && <li key={i}><strong>{String(i + 1).repeat(n)}</strong><p>{note(i + 1, n === 1 ? "one" : n === 2 ? "two" : "many")}</p></li>)}
+        </ul>
+        <ul className="ts-rows">
+          {row("thai_do", birth.attitude, read(birth.attitude, "attitude"))}
+          {row("nang_luc", birth.day, read(birth.day, "day"))}
+          {names && row("vuot_kho", names.balance, read(names.balance, "balance"))}
+          {names && row("tu_duy", names.mind, read(names.mind, "mind"))}
+          {names && row("tiep_can", `${names.given.vowel} · ${names.given.name} · ${names.given.consonant}`, ([["Động lực", names.given.vowel], ["Năng lực", names.given.name], ["Thái độ", names.given.consonant]] as const).map(([k, n]) => note(n, "approach") && <p key={k}><b>{k}, số {n}:</b> {note(n, "approach")}.</p>))}
+        </ul>
+      </section>
+
+      <Method>
+        <p>Phép tính theo cách Hans Decoz công bố ở <a href="https://www.worldnumerology.com/">World Numerology</a>. Số đường đời, tuổi của các đỉnh, biểu đồ ngày sinh và các trục theo lối của David A. Phillips, <cite>The Complete Book of Numerology</cite> (1992). Bảng chữ cái và nghĩa gốc của các con số theo L. Dow Balliett, <cite>The Philosophy of Numbers</cite> (1908), <a href="https://archive.org/details/philosophyofnumb00ball">bản số hoá ở Internet Archive</a>. Lời đọc do Story viết bằng tiếng Việt.</p>
+        <p>Chữ cái mang số theo thứ tự: A đến I là 1 đến 9, J đến R là 1 đến 9, S đến Z là 1 đến 8. Tên Việt bỏ dấu trước khi tính, Đ tính như D. Y được tính là nguyên âm vì trong tiếng Việt Y luôn đọc như I.</p>
+        <p>Người Việt viết tên gọi ở cuối, nên số tư duy và số của tên gọi lấy chữ cuối cùng. Trang nào lấy chữ đầu tiên thì cho kết quả khác.</p>
+        <p>Các sách không thống nhất về chỗ dừng khi rút gọn. Ở đây số đường đời giữ 10, 11 và 22; các số khác giữ 11 và 22; năm, tháng, thử thách, số trưởng thành, số cân bằng và số của tên gọi rút về một chữ số. Thử thách của họ tên và cách tách ba số của tên gọi là lối dùng phổ biến hiện nay, Story chưa tìm được sách gốc.</p>
+        <p>Đây là một cách nhìn lại mình, không phải phép đo tính cách.</p>
+      </Method>
+    </BoMonPage>
+  );
+}
+
+/** Tháng, ngày, năm sinh ở đáy; bốn đỉnh ở trên, bốn thử thách ở dưới. */
+function Pyramid({ solar: [d, m, y], birth, now }: { solar: StoryFacts["solar"]; birth: ThanSo["birth"]; now: number }) {
+  const base = birth.cycles.map((c, i) => [70 + i * 110, 190, c.number, [`Tháng ${m}`, `Ngày ${d}`, `${y}`][i]] as const);
+  const peaks = [[125, 122], [235, 122], [180, 64], [180, 14]] as const;
+  const lows = [[125, 262], [235, 262], [180, 316], [180, 366]] as const;
+  const dot = ([x, cy]: readonly [number, number], n: number, key: string, on?: boolean) => (
+    <g key={key} data-on={on || undefined}><circle cx={x} cy={cy + 6} r="21" /><text x={x} y={cy + 7} dy="0.35em">{n}</text></g>
+  );
+  return (
+    <svg className="ts-art" viewBox="0 -10 360 412" role="img"
+      aria-label={`Bốn đỉnh ${birth.peaks.map((p) => p.number).join(", ")}; bốn thử thách ${birth.challenges.join(", ")}`}>
+      <path d="M70 196 125 128 180 196 235 128 290 196M125 128 180 70 235 128M70 196C70 80 120 20 180 20S290 80 290 196" />
+      <path className="ts-low" d="M70 196 125 268 180 196 235 268 290 196M125 268 180 322 235 268M70 196C70 312 120 372 180 372S290 312 290 196" />
+      {base.map(([x, cy, n, label], i) => <g key={i} className="ts-base"><circle cx={x} cy={cy + 6} r="25" /><text x={x} y={cy + 7} dy="0.35em">{n}</text><title>{label}</title></g>)}
+      {birth.peaks.map((p, i) => dot(peaks[i], p.number, `p${i}`, i === now))}
+      <g className="ts-low">{birth.challenges.map((n, i) => dot(lows[i], n, `c${i}`))}</g>
+    </svg>
+  );
+}
+
+/** Chín ô theo lối Phillips: hàng trên 3 6 9, hàng dưới 1 4 7. */
+function Chart({ title, tally }: { title: string; tally: Tally }) {
+  return (
+    <figure className="ts-chart">
+      <div role="img" aria-label={`${title}: ${tally.flatMap((n, i) => (n ? [String(i + 1).repeat(n)] : [])).join(", ")}`}>
+        {[3, 6, 9, 2, 5, 8, 1, 4, 7].map((n) => <span key={n} data-empty={!tally[n - 1] || undefined} data-long={tally[n - 1] > 3 || undefined}>{String(n).repeat(tally[n - 1] || 1)}</span>)}
+      </div>
+      <figcaption>{title}</figcaption>
+    </figure>
+  );
+}
+
+function Lines({ tally, full, library }: { tally: Tally; full: Tally | null; library: BoMonLibrary }) {
+  const list = LINES.map((line) => ({ line, state: lineState(tally, line), t: library[`truc/${line}`] })).filter((x) => x.t && x.state !== "part");
+  const added = full ? LINES.filter((line) => lineState(tally, line) !== "full" && lineState(full, line) === "full") : [];
+  return (
+    <>
+      <ul className="bm-rows">
+        {list.map(({ line, state, t }) => (
+          <li key={line}>
+            <div><h3>{t.title}</h3><p className="cx-dim ts-flush">{[...line].join(", ")}: {state === "full" ? "đủ cả ba" : "trống cả ba"}</p></div>
+            <p>{state === "full" ? t.light_side : t.shadow_side}</p>
+            <p className="cx-dim">{t.description}</p>
+          </li>
+        ))}
+      </ul>
+      {!list.length && <p className="bm-gap">Trong ngày sinh không có trục nào đủ cả ba số hoặc trống cả ba số.</p>}
+      {added.length > 0 && <p className="bm-gap">Cộng thêm tên gọi thì đủ thêm {added.map((l) => library[`truc/${l}`]?.title.toLowerCase()).filter(Boolean).join(", ")}.</p>}
+    </>
+  );
+}

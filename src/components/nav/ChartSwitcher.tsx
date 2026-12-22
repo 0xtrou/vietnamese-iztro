@@ -36,7 +36,7 @@ export function ChartSwitcher({
     <div ref={ref} style={{ position: "relative", minWidth: 0, display: "flex" }}>
       <button
         type="button"
-        aria-label="Đổi lá số"
+        aria-label="Đổi hồ sơ"
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={toggle}
@@ -68,7 +68,7 @@ export function ChartSwitcher({
       {open && (
         <MenuPanel width={300}>
           {charts === null && (
-            <SkelRegion label="Đang tải danh sách lá số">
+            <SkelRegion label="Đang tải danh sách hồ sơ">
               {[0, 1].map((i) => (
                 <div key={i} style={{ ...menuItemStyle, minHeight: 48, cursor: "default" }}>
                   <Skel w="55%" h={14} />
@@ -78,12 +78,12 @@ export function ChartSwitcher({
             </SkelRegion>
           )}
           {charts?.length === 0 && (
-            <div style={{ ...menuItemStyle, color: "var(--ink-soft)", cursor: "default" }}>Bạn chưa có lá số nào.</div>
+            <div style={{ ...menuItemStyle, color: "var(--ink-soft)", cursor: "default" }}>Bạn chưa có hồ sơ nào.</div>
           )}
           {charts?.map((c) => (
             <Link
               key={c.id}
-              href={`/chart/${c.id}`}
+              href={`/chart/${c.id}/tong-quan`}
               role="menuitem"
               className="nav-item"
               aria-current={c.id === chart.id ? "true" : undefined}
@@ -110,7 +110,7 @@ export function ChartSwitcher({
               }}
             >
               <IconPlus />
-              {charts && charts.length === 0 ? "Tạo lá số đầu tiên" : "Tạo lá số mới"}
+              {charts && charts.length === 0 ? "Tạo hồ sơ đầu tiên" : "Tạo hồ sơ mới"}
             </Link>
           </div>
         </MenuPanel>

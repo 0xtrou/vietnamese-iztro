@@ -3,7 +3,7 @@ import { DocPage, DocSection as Section } from "@/components/DocPage";
 
 export const metadata: Metadata = {
   title: "Chính sách bảo mật",
-  description: "Tử Vi Đẩu Số Việt thu thập và lưu trữ dữ liệu thế nào.",
+  description: "Story thu thập và lưu trữ dữ liệu thế nào.",
 };
 
 export default function PrivacyPage() {
@@ -11,7 +11,7 @@ export default function PrivacyPage() {
     <DocPage title="Chính sách bảo mật" updated={new Date().toISOString().slice(0, 10)}>
       <Section title="1. Phạm vi">
         <p>
-          Chính sách này áp dụng cho trang web <strong>opensource.solo.engineer/iztro</strong> và các dịch vụ liên quan
+          Chính sách này áp dụng cho trang web <strong>opensource.solo.engineer/story</strong> và các dịch vụ liên quan
           (gọi chung là “Dịch vụ”). Truy cập Dịch vụ đồng nghĩa với việc bạn chấp nhận các điều khoản dưới đây.
         </p>
       </Section>
@@ -20,8 +20,8 @@ export default function PrivacyPage() {
         <ul>
           <li><strong>Tài khoản</strong>: địa chỉ thư điện tử (qua đường dẫn xác thực một lần hoặc đăng nhập Google). Không lưu mật khẩu.</li>
           <li><strong>Hồ sơ tài khoản Google</strong>: tên, ảnh đại diện do Google trả về (nếu đăng nhập bằng Google).</li>
-          <li><strong>Lá số</strong>: tên, giới tính, ngày sinh, giờ sinh, loại lịch và nơi sinh tuỳ chọn; được lưu trong cơ sở dữ liệu.</li>
-          <li><strong>Luận giải sâu</strong>: nội dung đã tạo, thời điểm tạo và định danh lá số được lưu để bạn mở lại nhanh.</li>
+          <li><strong>Hồ sơ</strong>: tên, giới tính, ngày sinh, giờ sinh, loại lịch và nơi sinh tuỳ chọn; được lưu trong cơ sở dữ liệu.</li>
+          <li><strong>Luận giải sâu</strong>: nội dung đã tạo, thời điểm tạo và định danh hồ sơ được lưu để bạn mở lại nhanh.</li>
           <li><strong>Nhật ký kiểm tra</strong>: thời điểm + phạm vi của mỗi yêu cầu luận giải sâu (giúp phát hiện lạm dụng).</li>
           <li><strong>Cookie</strong>: cookie phiên đăng nhập (Better Auth), được cấu hình để mã trên trang không đọc được trực tiếp.</li>
           <li>
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
       <Section title="3. Bên thứ ba có quyền tiếp cận dữ liệu">
         <ul>
           <li>
-            <strong>Cloudflare</strong> (Workers + D1): chạy ứng dụng và lưu tài khoản, lá số, dữ liệu luận giải đã lưu và nhật ký kiểm tra.
+            <strong>Cloudflare</strong> (Workers + D1): chạy ứng dụng và lưu tài khoản, hồ sơ, dữ liệu luận giải đã lưu và nhật ký kiểm tra.
           </li>
           <li>
             <strong>Máy chủ luận giải sâu</strong> (llm.solo.engineer): khi bạn yêu cầu luận giải chi tiết,
@@ -54,9 +54,9 @@ export default function PrivacyPage() {
             <strong>Resend</strong>: gửi thư đăng nhập (chỉ địa chỉ thư điện tử). <strong>Google</strong>: nếu bạn đăng nhập bằng Google.
           </li>
           <li>
-            <strong>Agent bên ngoài (MCP)</strong>: chỉ ứng dụng bạn đồng ý (OAuth) hoặc token bạn tạo mới truy cập được lá số trong tài khoản,
-            trừ những lá số bạn ẩn khỏi agent. Quyền mặc định là đọc; quyền tạo, sửa chỉ có khi bạn cho phép, mọi thay đổi được ghi lịch sử và khôi phục được.
-            Agent không xoá được lá số, không đổi chế độ công khai. Nhật ký quan sát không bao giờ được chia sẻ.
+            <strong>Agent bên ngoài (MCP)</strong>: chỉ ứng dụng bạn đồng ý (OAuth) hoặc token bạn tạo mới truy cập được hồ sơ trong tài khoản,
+            trừ những hồ sơ bạn ẩn khỏi agent. Quyền mặc định là đọc; quyền tạo, sửa chỉ có khi bạn cho phép, mọi thay đổi được ghi lịch sử và khôi phục được.
+            Agent không xoá được hồ sơ, không đổi chế độ công khai. Nhật ký quan sát không bao giờ được chia sẻ.
           </li>
         </ul>
         <p>
@@ -66,10 +66,10 @@ export default function PrivacyPage() {
 
       <Section title="4. Quyền của bạn">
         <ul>
-          <li><strong>Xem và xoá lá số</strong>: thực hiện bất cứ lúc nào từ trang chính sau khi đăng nhập.</li>
-          <li><strong>Nhật ký quan sát</strong>: sửa, xoá hoặc tải về ngay ở trang Nhật ký của lá số. Xoá lá số thì nhật ký của lá số đó trên thiết bị bạn đang dùng cũng bị xoá; bản trên thiết bị khác vẫn còn ở thiết bị đó.</li>
-          <li><strong>Xoá tài khoản</strong>: liên hệ qua thư điện tử bên dưới; chúng tôi xoá địa chỉ thư, lá số, luận giải đã lưu, nhật ký kiểm tra và dữ liệu đo lường PostHog (hồ sơ người dùng, sự kiện, bản ghi phiên) gắn với tài khoản trong 7 ngày.</li>
-          <li><strong>Xuất dữ liệu</strong>: yêu cầu xuất dữ liệu các lá số bạn sở hữu; chúng tôi phản hồi trong 7 ngày.</li>
+          <li><strong>Xem và xoá hồ sơ</strong>: thực hiện bất cứ lúc nào từ trang chính sau khi đăng nhập.</li>
+          <li><strong>Nhật ký quan sát</strong>: sửa, xoá hoặc tải về ngay ở trang Nhật ký của hồ sơ. Xoá hồ sơ thì nhật ký của hồ sơ đó trên thiết bị bạn đang dùng cũng bị xoá; bản trên thiết bị khác vẫn còn ở thiết bị đó.</li>
+          <li><strong>Xoá tài khoản</strong>: liên hệ qua thư điện tử bên dưới; chúng tôi xoá địa chỉ thư, hồ sơ, luận giải đã lưu, nhật ký kiểm tra và dữ liệu đo lường PostHog (hồ sơ người dùng, sự kiện, bản ghi phiên) gắn với tài khoản trong 7 ngày.</li>
+          <li><strong>Xuất dữ liệu</strong>: yêu cầu xuất dữ liệu các hồ sơ bạn sở hữu; chúng tôi phản hồi trong 7 ngày.</li>
           <li><strong>Ngưng nhận thư</strong>: hệ thống chỉ gửi thư đăng nhập, không gửi thư quảng cáo.</li>
         </ul>
       </Section>
@@ -77,7 +77,7 @@ export default function PrivacyPage() {
       <Section title="5. Bảo mật dữ liệu">
         <ul>
           <li>Mã hóa kết nối toàn trang (HTTPS qua Cloudflare).</li>
-          <li>Kiểm tra quyền ở máy chủ cho mọi thao tác — chỉ chủ lá số sửa, xoá hay đọc luận giải đã lưu của lá số đó.</li>
+          <li>Kiểm tra quyền ở máy chủ cho mọi thao tác — chỉ chủ hồ sơ sửa, xoá hay đọc luận giải đã lưu của hồ sơ đó.</li>
           <li>Các khoá vận hành nhạy cảm được lưu phía máy chủ, không lộ ra trình duyệt.</li>
           <li>Cookie phiên được thiết lập để hạn chế truy cập từ mã trên trang và chỉ gửi qua kết nối an toàn.</li>
         </ul>

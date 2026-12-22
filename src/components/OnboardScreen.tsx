@@ -10,6 +10,7 @@ import {
   deleteChart,
   SavedChart,
 } from "@/lib/iztro-service";
+import { storyFacts } from "@/lib/story-facts";
 import { clearJournal } from "@/lib/local-store";
 import { deleteChart as deleteDbChart, hideChart as hideDbChart, type ChartRow } from "@/lib/actions/chart";
 import { AppNav } from "./nav/AppNav";
@@ -18,6 +19,8 @@ import { chartable, EMPTY_DRAFT, readDraft } from "./landing/birth-draft";
 import { LandingIntro } from "./landing/LandingIntro";
 import { LandingNav } from "./landing/LandingNav";
 import { LandingSections } from "./landing/LandingSections";
+import { Volumes } from "./story/Volumes";
+import type { FeatureKey } from "./nav/features";
 import { ChartGrid, MienLegend, PalaceReading } from "./landing/LiveChart";
 import { Skel, SkelRegion } from "./skeleton/Skel";
 
@@ -75,11 +78,17 @@ export function OnboardScreen({ onSubmit, onPickLocal, dbCharts, listFailed, onR
   if (typed) lastTyped.current = typed;
   const chartKey = typed ?? lastTyped.current ?? "example";
   const example = chartKey === "example";
-  const astrolabe = useMemo(() => computeAstrolabe(example ? EXAMPLE : JSON.parse(chartKey)), [chartKey, example]);
+  const birth = useMemo<BirthInput>(() => (example ? EXAMPLE : JSON.parse(chartKey)), [chartKey, example]);
+  const astrolabe = useMemo(() => computeAstrolabe(birth), [birth]);
+  const facts = useMemo(() => storyFacts(astrolabe, birth), [astrolabe, birth]);
+  const [volume, setVolume] = useState<FeatureKey>("tuvi");
 
-  function startForm() {
+  function scrollTo(el: Element | null | undefined) {
     const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    makerRef.current?.querySelector("form")?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    el?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  }
+  function startForm() {
+    scrollTo(makerRef.current?.querySelector("form"));
     makerRef.current?.querySelector<HTMLElement>("input")?.focus({ preventScroll: true });
   }
   useEffect(() => { if (showForm) startForm(); }, [showForm]);
@@ -117,13 +126,25 @@ export function OnboardScreen({ onSubmit, onPickLocal, dbCharts, listFailed, onR
 
   if (!signedIn) {
     return (
-      <div className="home">
+      <div className="home land">
         <LandingNav onStart={startForm} />
         <main>
-          <LandingIntro onStart={startForm} />
-          {maker}
+          <LandingIntro>
+            <div className="land-stage" ref={makerRef}>
+              <BirthForm bar draft={draft} onChange={setDraft} onSubmit={() => scrollTo(document.getElementById("cau-chuyen"))} />
+              <p className="land-sample" aria-live="polite">
+                <span>{example ? "Đang kể bằng ngày sinh ví dụ: nam, 16/8/1995, giờ Dần" : "Đang kể bằng ngày sinh của bạn"}</span>
+                <span>Tính ngay trong trình duyệt, chưa cần tài khoản</span>
+              </p>
+              <Volumes facts={facts} open={volume} onOpen={setVolume} />
+            </div>
+          </LandingIntro>
           {localList && <div className="home-section">{localList}</div>}
-          <LandingSections astrolabe={astrolabe} chartKey={chartKey} example={example} picked={picked} onPick={setPicked} onStart={startForm} />
+          <LandingSections
+            birth={birth} astrolabe={astrolabe} facts={facts} chartKey={chartKey} example={example} picked={picked} onPick={setPicked} onStart={startForm}
+            onVolume={(key) => { setVolume(key); scrollTo(makerRef.current); }}
+            name={draft.name} onName={(name) => setDraft({ ...draft, name })} onSave={() => onSubmit(input)} submitting={submitting}
+          />
         </main>
       </div>
     );
@@ -135,10 +156,10 @@ export function OnboardScreen({ onSubmit, onPickLocal, dbCharts, listFailed, onR
       <AppNav />
       <main className="home-account">
         <div className="home-account-head">
-          <h1>{empty ? "Lá số đầu tiên của bạn" : "Lá số của bạn"}</h1>
+          <h1>{empty ? "Hồ sơ đầu tiên của bạn" : "Hồ sơ của bạn"}</h1>
           {!empty && dbCharts && (
             <button type="button" className="home-cta t-press" aria-expanded={showForm} onClick={() => setShowForm(!showForm)}>
-              {showForm ? "Đóng" : "Tạo lá số mới"}
+              {showForm ? "Đóng" : "Tạo hồ sơ mới"}
             </button>
           )}
         </div>
@@ -146,19 +167,19 @@ export function OnboardScreen({ onSubmit, onPickLocal, dbCharts, listFailed, onR
 
         {listFailed && (
           <div className="home-failed" role="alert">
-            <p>Chưa tải được danh sách lá số. Lá số của bạn vẫn còn trong tài khoản.</p>
+            <p>Chưa tải được danh sách hồ sơ. Hồ sơ của bạn vẫn còn trong tài khoản.</p>
             <button type="button" className="home-cta t-press" onClick={onRetryList}>Tải lại danh sách</button>
           </div>
         )}
 
         {!dbCharts && !listFailed && (
-          <SkelRegion label="Đang tải danh sách lá số">
+          <SkelRegion label="Đang tải danh sách hồ sơ">
             {Array.from({ length: skelRows }, (_, i) => <div key={i} className="home-row"><Skel w="min(60%, 260px)" h={20} /></div>)}
           </SkelRegion>
         )}
 
         {dbCharts && dbCharts.length > 0 && (
-          <section className="home-list" aria-label="Lá số trong tài khoản">
+          <section className="home-list" aria-label="Hồ sơ trong tài khoản">
             {dbCharts.map((c) => {
               const name = c.name || c.input.name;
               return (
@@ -166,7 +187,7 @@ export function OnboardScreen({ onSubmit, onPickLocal, dbCharts, listFailed, onR
                   key={c.id}
                   input={c.input}
                   name={name}
-                  open={<Link href={`/chart/${c.id}`}>{name}</Link>}
+                  open={<Link href={`/chart/${c.id}/tong-quan`}>{name}</Link>}
                   onHide={async () => { const r = await hideDbChart(c.id); return "error" in r ? r.error : null; }}
                   onRemove={async () => (await deleteDbChart(c.id))?.error ?? null}
                   onRemoved={() => { clearJournal(c.id); onDbDeleted?.(c.id); }}
@@ -218,11 +239,11 @@ function Row({ input, name, open, onHide, onRemove, onRemoved }: {
             {error && <span className="home-error" role="alert">{error}</span>}
           </div>
           {onHide && (
-            <button type="button" className="home-row-act" aria-label={`Ẩn lá số ${name}`} disabled={closed}
-              onClick={() => run(`Ẩn lá số "${name}"? Lá số biến mất khỏi danh sách và link chia sẻ, dữ liệu vẫn giữ.`, onHide)}>Ẩn</button>
+            <button type="button" className="home-row-act" aria-label={`Ẩn hồ sơ ${name}`} disabled={closed}
+              onClick={() => run(`Ẩn hồ sơ "${name}"? Hồ sơ biến mất khỏi danh sách và link chia sẻ, dữ liệu vẫn giữ.`, onHide)}>Ẩn</button>
           )}
-          <button type="button" className="home-row-act" aria-label={`Xoá lá số ${name}`} disabled={closed}
-            onClick={() => run(`Xoá lá số "${name}"? Không khôi phục được.`, onRemove)}>Xoá</button>
+          <button type="button" className="home-row-act" aria-label={`Xoá hồ sơ ${name}`} disabled={closed}
+            onClick={() => run(`Xoá hồ sơ "${name}"? Không khôi phục được.`, onRemove)}>Xoá</button>
         </div>
       </div>
     </div>

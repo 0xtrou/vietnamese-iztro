@@ -124,7 +124,7 @@ export function SignInForm({ googleEnabled, next = "/", notice }: { googleEnable
       <AppNav />
       <main className="pg pg-split">
         <div>
-          <h1>Lưu lá số <em style={{ color: "var(--accent)" }}>của bạn</em></h1>
+          <h1>Lưu hồ sơ <em style={{ color: "var(--accent)" }}>của bạn</em></h1>
           <p>Không dùng mật khẩu. Đăng nhập bằng passkey hoặc mã gửi qua email.</p>
           <p className="pg-dim">Lần đầu đăng nhập bằng email sẽ tạo tài khoản. Bằng việc tiếp tục, bạn đồng ý với <Link href="/terms" style={{ color: "var(--accent)" }}>điều khoản</Link> và <Link href="/privacy" style={{ color: "var(--accent)" }}>chính sách bảo mật</Link>.</p>
         </div>

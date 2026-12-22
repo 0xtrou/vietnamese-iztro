@@ -1,16 +1,15 @@
-import { StartLink } from "./LandingNav";
+import type { ReactNode } from "react";
 import "./landing.css";
 
-/** Mở đầu trang chủ cho khách. KHÔNG import iztro: khung chờ dùng lại nên HTML từ máy chủ có sẵn chữ thật. */
-export function LandingIntro({ onStart }: { onStart?: () => void }) {
+/** Màn đầu trang chủ cho khách: lời giới thiệu, rồi ô ngày sinh và kệ năm tập (`children`). KHÔNG import iztro: khung chờ dùng lại nên HTML từ máy chủ có sẵn chữ thật. */
+export function LandingIntro({ children }: { children?: ReactNode }) {
   return (
-    <div className="home-intro">
-      <h1><span>Lá số Tử Vi để hiểu mình,</span> <span>không để đoán số</span></h1>
-      <p>Nhập ngày giờ sinh, lá số hiện ra ngay. Bấm vào một cung để đọc phần đời sống mà cung ấy nói tới.</p>
-      <div className="home-intro-act">
-        <StartLink onStart={onStart} />
-        <a href="#luan-giai" className="home-ghost">Xem cách luận giải</a>
+    <div className="land-hero">
+      <div className="land-title">
+        <h1><span>Câu chuyện về bạn,</span> <span>kể theo năm cách</span></h1>
+        <p>Story đọc ngày sinh của bạn qua lá số Tử Vi, lá số Hoàng Đạo, Thần số học, Cân xương và Cao Ly Đầu Hình.</p>
       </div>
+      {children}
     </div>
   );
 }

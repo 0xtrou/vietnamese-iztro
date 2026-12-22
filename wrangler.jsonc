@@ -5,11 +5,16 @@
   "compatibility_date": "2025-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "keep_names": false,
-  // App ở https://opensource.solo.engineer/iztro (next.config.js basePath). Worker index của host giữ
-  // opensource.solo.engineer/*; route cụ thể hơn dưới đây thắng (dùng `iztro*`: route không có `*` không khớp `/iztro?query`). Ba route .well-known cuối cho client OAuth/MCP
-  // tìm metadata theo kiểu chèn path (RFC 8414 / 9728) — worker.ts viết lại về /iztro/.well-known/….
+  // App ở https://opensource.solo.engineer/story (next.config.js basePath). Worker index của host giữ
+  // opensource.solo.engineer/*; route cụ thể hơn dưới đây thắng (dùng `story*`: route không có `*` không khớp `/story?query`).
+  // Các route .well-known cho client OAuth/MCP tìm metadata theo kiểu chèn path (RFC 8414 / 9728).
+  // `iztro*` là địa chỉ cũ: giữ lại cho link cũ và agent đã kết nối (src/lib/legacy-base.ts).
   "workers_dev": false,
   "routes": [
+    { "pattern": "opensource.solo.engineer/story*", "zone_name": "solo.engineer" },
+    { "pattern": "opensource.solo.engineer/.well-known/oauth-authorization-server/story*", "zone_name": "solo.engineer" },
+    { "pattern": "opensource.solo.engineer/.well-known/openid-configuration/story*", "zone_name": "solo.engineer" },
+    { "pattern": "opensource.solo.engineer/.well-known/oauth-protected-resource/story*", "zone_name": "solo.engineer" },
     { "pattern": "opensource.solo.engineer/iztro*", "zone_name": "solo.engineer" },
     { "pattern": "opensource.solo.engineer/.well-known/oauth-authorization-server/iztro*", "zone_name": "solo.engineer" },
     { "pattern": "opensource.solo.engineer/.well-known/openid-configuration/iztro*", "zone_name": "solo.engineer" },

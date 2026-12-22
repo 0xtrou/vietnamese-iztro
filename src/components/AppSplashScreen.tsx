@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { withBase } from "@/lib/base-path";
+import "./story/volumes.css";
 
 const SPLASH_DURATION_MS = 2000;
 const SPLASH_EXIT_MS = 360;
@@ -43,10 +44,10 @@ export function AppSplashScreen() {
       <div className="app-splash__card">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="app-splash__logo" src={withBase("/logo.svg")} alt="" width={86} height={86} />
-        <div className="app-splash__rule" />
-        <div className="app-splash__title">Tử Vi Đẩu Số Việt</div>
-        <div className="app-splash__caption">Dùng Tử Vi để hiểu vạn vật</div>
+        <div className="app-splash__title">Story</div>
+        <div className="app-splash__caption">Câu chuyện về bạn</div>
       </div>
+      <div className="app-splash__shelf">{["tuvi", "hoangdao", "thanso", "canxuong", "caoly"].map((k) => <i key={k} data-vol={k} />)}</div>
     </div>
   );
 }

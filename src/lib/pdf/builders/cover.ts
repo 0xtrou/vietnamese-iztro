@@ -73,7 +73,7 @@ export function buildCoverPage(
       margin: [0, 0, 0, 4],
     },
     {
-      text: "Dùng Tử Vi để hiểu vạn vật",
+      text: "Story, câu chuyện về bạn",
       alignment: "center",
       style: "mutedItalic",
       margin: [0, 0, 0, 32],
@@ -84,7 +84,7 @@ export function buildCoverPage(
       margin: [0, 0, 0, 0],
     },
     {
-      text: "opensource.solo.engineer/iztro",
+      text: "opensource.solo.engineer/story",
       alignment: "center",
       style: "footer",
       margin: [0, 80, 0, 0],

@@ -1,6 +1,6 @@
 /**
  * Định nghĩa + thực thi tool MCP cấp tài khoản.
- *  - Đọc (scope charts:read): list_charts, get_chart, get_palace, get_period, get_timeline, get_can_xuong,
+ *  - Đọc (scope charts:read): list_charts, get_chart, get_palace, get_period, get_timeline, get_can_xuong, get_discipline,
  *    get_lens, list_chart_history, list_saved_readings, get_saved_reading, lookup_knowledge, search_knowledge.
  *  - Ghi (scope charts:write): create_chart, update_chart (mỗi lần ghi tạo một phiên bản trong lịch sử, chủ khôi phục
  *    được ở trang Kết nối của lá số), set_lens (cách luận — tùy chọn đọc, không phải dữ liệu lá số, không tạo phiên bản).
@@ -18,6 +18,8 @@ import type { CanXuongResult } from "@/lib/can-xuong";
 import type { CanXuongReading } from "@/lib/can-xuong-interpretation";
 import { CAN_XUONG_CA } from "@/lib/can-xuong-ca";
 import { loadCanXuongReading } from "@/lib/server/can-xuong-db";
+import { DISCIPLINES, exportDiscipline } from "@/lib/server/bo-mon-export";
+import type { Discipline } from "@/lib/server/bo-mon-db";
 import { exportTimeline, TIMELINE_MAX_SPAN } from "@/lib/server/timeline-export";
 import { KNOWLEDGE_KINDS, lookupKnowledge, renderSearch, searchKnowledge, type KnowledgeKind, type SearchDoc } from "./knowledge-lookup";
 import { SCOPE_READ, SCOPE_WRITE } from "./oauth";
@@ -139,6 +141,22 @@ export const TOOLS = [
     annotations: READ_ONLY,
   },
   {
+    name: "get_discipline",
+    title: "Hoàng Đạo, Thần số học, Cao Ly",
+    description:
+      "Kết quả và phần đọc của một bộ môn khác cho cùng hồ sơ (JSON). hoangdao: mười hành tinh ở cung nào, tư thế, đi lùi, giao điểm Bắc, góc chiếu và hình ghép, và nếu chủ đã nhập giờ đồng hồ cùng nơi sinh thì cả cung Mọc, mười hai nhà. thanso: đường đời, sứ mệnh, linh hồn, nhân cách, trưởng thành, năm và tháng cá nhân, chu kỳ, kim tự tháp, biểu đồ ngày sinh, số thiếu, số nợ. caoly: can năm sinh của nam gặp chi năm sinh của nữ, cần partner_year là năm sinh ÂM LỊCH của người kia. Lăng kính để tự quan sát, không phải lời đoán.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        ...chartIdProp,
+        discipline: { type: "string", enum: DISCIPLINES },
+        partner_year: { type: "integer", minimum: 1900, maximum: 2100, description: "Năm sinh âm lịch của người kia (bắt buộc với caoly)." },
+      },
+      required: ["chart_id", "discipline"], additionalProperties: false,
+    },
+    annotations: READ_ONLY,
+  },
+  {
     name: "get_lens",
     title: "Cách luận của lá số",
     description:
@@ -178,7 +196,7 @@ export const TOOLS = [
   {
     name: "lookup_knowledge",
     title: "Tra cứu kiến thức",
-    description: "Tra kho kiến thức: sao, cung, Tứ Hóa, độ sáng, chi, cách cục, trang_sinh (12 sao vòng Tràng Sinh hoặc bộ tam hợp: tra theo tên sao, id bộ như quan_tu_duong, hoặc tên bộ), than_cu (Thân cư 6 cung: Mệnh, Phúc Đức, Quan Lộc, Thiên Di, Tài Bạch, Phu Thê), lai_nhan (Lai Nhân cung, đủ 12 cung: tra theo tên cung), can_xuong (51 mức cân lượng từ 2 lượng 1 chỉ đến 7 lượng 1 chỉ: bài ca nam, bài ca nữ, luận giải; tra theo \"4 lượng 1 chỉ\" hoặc \"4.1\"). Bỏ trống `name` để liệt kê các mục.",
+    description: "Tra kho kiến thức: sao, cung, Tứ Hóa, độ sáng, chi, cách cục, trang_sinh (12 sao vòng Tràng Sinh hoặc bộ tam hợp: tra theo tên sao, id bộ như quan_tu_duong, hoặc tên bộ), than_cu (Thân cư 6 cung: Mệnh, Phúc Đức, Quan Lộc, Thiên Di, Tài Bạch, Phu Thê), lai_nhan (Lai Nhân cung, đủ 12 cung: tra theo tên cung), can_xuong (51 mức cân lượng từ 2 lượng 1 chỉ đến 7 lượng 1 chỉ: bài ca nam, bài ca nữ, luận giải; tra theo \"4 lượng 1 chỉ\" hoặc \"4.1\"), hoang_dao (hành tinh, 12 cung, nguyên tố, 12 nhà, góc chiếu: tra theo tên như \"Sao Kim\", \"Bọ Cạp\", \"Nhà 7\"), than_so (\"Số 1\" đến \"Số 9\", \"Số 11\", \"Số 22\"), cao_ly (năm lời cổ như \"Đạt Đạo\"). Bỏ trống `name` để liệt kê các mục.",
     inputSchema: {
       type: "object",
       properties: {
@@ -193,7 +211,7 @@ export const TOOLS = [
     name: "search_knowledge",
     title: "Tìm toàn văn",
     description:
-      "Tìm theo NỘI DUNG trong kho kiến thức (sao, cung, Tứ Hóa, độ sáng, chi, cách cục, Tràng Sinh, Thân cư, Lai Nhân cung, bài ca và luận giải Cân xương) — không cần biết tên mục. Không phân biệt hoa thường; từ gõ có dấu so đúng dấu, không dấu so bỏ dấu; nhiều từ (mọi từ phải có), xếp hạng: khớp tên > nguyên cụm > rải rác; trả trích đoạn + cách đọc đủ (lookup_knowledge). Truyền chart_id để tìm thêm trong luận giải AI đã lưu của lá số đó. Vd: \"cô độc\", \"bạo phát bạo tàn\", \"tu tâm buông bỏ\".",
+      "Tìm theo NỘI DUNG trong kho kiến thức (sao, cung, Tứ Hóa, độ sáng, chi, cách cục, Tràng Sinh, Thân cư, Lai Nhân cung, bài ca và luận giải Cân xương, Hoàng Đạo, Thần số học, Cao Ly) — không cần biết tên mục. Không phân biệt hoa thường; từ gõ có dấu so đúng dấu, không dấu so bỏ dấu; nhiều từ (mọi từ phải có), xếp hạng: khớp tên > nguyên cụm > rải rác; trả trích đoạn + cách đọc đủ (lookup_knowledge). Truyền chart_id để tìm thêm trong luận giải AI đã lưu của lá số đó. Vd: \"cô độc\", \"bạo phát bạo tàn\", \"tu tâm buông bỏ\".",
     inputSchema: {
       type: "object",
       properties: {
@@ -442,6 +460,15 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
         const ca = c.chart.input.gender === "female" ? row?.caNu : row?.ca;
         if (format === "json") return text(pretty({ result, ca: row ? { weight: row.weight, band: row.band, ca } : null, poem, interpretation }));
         return text(canXuongMarkdown(c.chart.name, result, row?.band, ca, poem, interpretation));
+      }
+      case "get_discipline": {
+        const discipline = args.discipline as Discipline;
+        if (!DISCIPLINES.includes(discipline)) throw new ToolArgError("discipline không hợp lệ");
+        const year = args.partner_year;
+        if (year !== undefined && (typeof year !== "number" || !Number.isInteger(year) || year < 1900 || year > 2100)) throw new ToolArgError("partner_year phải là năm từ 1900 đến 2100");
+        if (discipline === "caoly" && year === undefined) throw new ToolArgError("caoly cần partner_year: năm sinh âm lịch của người kia");
+        const c = await requireChart(ctx, args);
+        return text(pretty(await exportDiscipline(c.chart.input, c.chart.name, discipline, year as number | undefined)));
       }
       case "list_chart_history": {
         const c = await requireChart(ctx, args);

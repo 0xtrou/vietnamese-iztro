@@ -11,7 +11,7 @@ export type StatusCode = 401 | 403 | 404 | 500;
 const DEFAULTS: Record<StatusCode, { title: string; message: string }> = {
   401: { title: "Cần đăng nhập", message: "Trang này chỉ dành cho tài khoản đã đăng nhập." },
   403: { title: "Bạn không có quyền xem trang này", message: "Trang thuộc về tài khoản khác, hoặc bạn đang đăng nhập bằng tài khoản khác." },
-  404: { title: "Không tìm thấy trang", message: "Đường dẫn không tồn tại, đã bị xoá, hoặc lá số đang ở chế độ riêng tư." },
+  404: { title: "Không tìm thấy trang", message: "Đường dẫn không tồn tại, đã bị xoá, hoặc hồ sơ đang ở chế độ riêng tư." },
   500: { title: "Có lỗi xảy ra", message: "Hệ thống chưa xử lý được yêu cầu. Thử lại sau ít phút." },
 };
 

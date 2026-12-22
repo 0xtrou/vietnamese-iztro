@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 import { SITE_URL } from "@/lib/base-path";
 
-// Phục vụ ở /iztro/robots.txt (robots.txt gốc của host do worker index quản lý) — đường dẫn đều có tiền tố /iztro.
-const P = "/iztro";
+// Phục vụ ở /story/robots.txt (robots.txt gốc của host do worker index quản lý) — đường dẫn đều có tiền tố /story.
+const P = "/story";
 
 export default function robots(): MetadataRoute.Robots {
   return {

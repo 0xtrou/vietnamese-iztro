@@ -6,8 +6,8 @@ const KNOWLEDGE_VERSION = /export const KNOWLEDGE_VERSION\s*=\s*"([^"]+)"/.exec(
   fs.readFileSync(path.join(__dirname, "src/lib/server/knowledge-db.ts"), "utf8"),
 )?.[1];
 
-// App sống dưới https://opensource.solo.engineer/iztro (Worker route opensource.solo.engineer/iztro*). Xem src/lib/base-path.ts.
-const BASE_PATH = "/iztro";
+// App sống dưới https://opensource.solo.engineer/story (Worker route opensource.solo.engineer/story*). Xem src/lib/base-path.ts.
+const BASE_PATH = "/story";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

@@ -133,11 +133,13 @@ export function StepButton({
 
 export function DetailBar({
   backHref,
+  backLabel = "Lá số",
   trail,
   period,
   right,
 }: {
   backHref: string;
+  backLabel?: string;
   /** Các mục đường dẫn sau "← Lá số". */
   trail: ReactNode[];
   period?: PeriodInfo;
@@ -179,7 +181,7 @@ export function DetailBar({
               fontWeight: 500,
             }}
           >
-            ← Lá số
+            ← {backLabel}
           </Link>
           {trail.map((t, i) => (
             <span key={i} style={{ display: "contents" }}>

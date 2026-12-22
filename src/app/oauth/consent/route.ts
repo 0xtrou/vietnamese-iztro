@@ -1,7 +1,7 @@
 import { getSessionUser } from "@/lib/auth/session";
 import { originOf } from "@/lib/server/mcp/http";
 import { CHALLENGE_RE, redirectWith } from "@/lib/server/mcp/authorize";
-import { getClient, isValidResource, issueCode, parseScope, redirectMatches, scopeString, SCOPE_READ, SCOPE_WRITE } from "@/lib/server/mcp/oauth";
+import { getClient, isValidResource, issueCode, legacyOrigin, parseScope, redirectMatches, scopeString, SCOPE_READ, SCOPE_WRITE } from "@/lib/server/mcp/oauth";
 
 export const dynamic = "force-dynamic";
 
@@ -47,5 +47,5 @@ export async function POST(req: Request) {
   const code = await issueCode({
     clientId: client.client_id, userId: user.id, scope: scopeString(granted), redirectUri, codeChallenge: challenge, resource,
   });
-  return see(redirectWith(redirectUri, { code, state, iss: origin }));
+  return see(redirectWith(redirectUri, { code, state, iss: legacyOrigin(resource, origin) ?? origin }));
 }

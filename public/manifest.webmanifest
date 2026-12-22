@@ -1,10 +1,10 @@
 {
-  "name": "Tử Vi Đẩu Số Việt — Đọc lá số theo bản chất + bài học",
-  "short_name": "Tử Vi Việt",
-  "description": "Tra cứu lá số Tử Vi Đẩu Số tiếng Việt — khung Bản chất × Bài học. Gợi ý quan sát, không phải bói.",
-  "id": "/iztro/",
-  "start_url": "/iztro/",
-  "scope": "/iztro/",
+  "name": "Story, câu chuyện về bạn",
+  "short_name": "Story",
+  "description": "Câu chuyện về bạn, kể qua lá số Tử Vi, Cân xương và các bộ môn khác. Gợi ý quan sát, không phải bói.",
+  "id": "/story/",
+  "start_url": "/story/",
+  "scope": "/story/",
   "display": "standalone",
   "orientation": "portrait",
   "lang": "vi-VN",
@@ -13,79 +13,79 @@
   "categories": ["lifestyle", "education"],
   "icons": [
     {
-      "src": "/iztro/icon-72.png",
+      "src": "/story/icon-72.png",
       "sizes": "72x72",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/iztro/icon-96.png",
+      "src": "/story/icon-96.png",
       "sizes": "96x96",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/iztro/icon-128.png",
+      "src": "/story/icon-128.png",
       "sizes": "128x128",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/iztro/icon-144.png",
+      "src": "/story/icon-144.png",
       "sizes": "144x144",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/iztro/icon-152.png",
+      "src": "/story/icon-152.png",
       "sizes": "152x152",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/iztro/icon-180.png",
+      "src": "/story/icon-180.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/iztro/apple-touch-icon.png",
+      "src": "/story/apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/iztro/icon-192.png",
+      "src": "/story/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/iztro/icon-384.png",
+      "src": "/story/icon-384.png",
       "sizes": "384x384",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/iztro/icon-512.png",
+      "src": "/story/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/iztro/icon-192-maskable.png",
+      "src": "/story/icon-192-maskable.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/iztro/icon-512-maskable.png",
+      "src": "/story/icon-512-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/iztro/logo.svg",
+      "src": "/story/logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

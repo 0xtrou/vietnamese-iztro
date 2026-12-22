@@ -5,9 +5,10 @@ import { IconLogo } from "@/components/nav/icons";
 import { ThemeButton } from "@/components/nav/ThemeButton";
 
 const LINKS = [
-  ["#luan-giai", "Luận giải"],
-  ["#tinh-nang", "Tính năng"],
-  ["#truong-phai", "Trường phái"],
+  ["#cau-chuyen", "Câu chuyện"],
+  ["#tu-vi", "Lá số Tử Vi"],
+  ["#cach-doc", "Cách đọc"],
+  ["#tinh-nang", "Trong mỗi tập"],
   ["#quyen-rieng-tu", "Quyền riêng tư"],
   ["#cau-hoi", "Câu hỏi"],
 ];
@@ -17,7 +18,7 @@ export function LandingNav({ onStart }: { onStart?: () => void }) {
   return (
     <header className="home-nav">
       <div>
-        <Link href="/" className="home-brand" aria-label="Tử Vi, trang chủ"><IconLogo size={30} /><span>Tử Vi</span></Link>
+        <Link href="/" className="home-brand" aria-label="Story, trang chủ"><IconLogo size={30} /><span>Story</span></Link>
         <nav aria-label="Các phần của trang">
           {LINKS.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
         </nav>

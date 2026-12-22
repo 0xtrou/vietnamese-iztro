@@ -8,7 +8,7 @@ import { VanHanShell } from "./VanHanShellLazy";
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
   const chart = await getChart(params.id);
-  if (!chart) return { title: "Lá số không tồn tại" };
+  if (!chart) return { title: "Hồ sơ không tồn tại" };
   return withChartGeoMetadata(chart, `/chart/${chart.id}/van-han`, {
     title: `Vận hạn · ${chart.name}`,
     description: `Đại hạn, Lưu niên, Tiểu hạn trong lá số Tử Vi của ${chart.name}`,

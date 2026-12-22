@@ -8,7 +8,7 @@ import Link from "next/link";
  * luận giải vận hạn (LLM — PeriodSynthesisCard, logic giữ nguyên) và lối sang Luận giải chung / Cân xương.
  * Kỳ đang chọn đồng bộ lên URL (?periodKind=&refYear=) để chia sẻ được và để mở đúng kỳ trên Lá số.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Astrolabe, BirthInput, MUTAGEN_LABELS, PeriodKind, resolvePeriod, resolvePhiHoa } from "@/lib/iztro-service";
 import { AppNav } from "./nav/AppNav";
 import { TimePath } from "./map/TimePath";
@@ -40,7 +40,11 @@ export function VanHanScreen({
   const period = useMemo(() => resolvePeriod(astrolabe, periodKind, refDate), [astrolabe, periodKind, refDate]);
 
   // Đồng bộ kỳ lên URL (không thêm lịch sử).
+  // Lúc vừa mở thì không ghi: replaceState chen vào server action đang chạy làm Next tải lại trang, menu đang mở bị đóng.
+  const inUrl = useRef(`${periodKind}|${refYear}`);
   useEffect(() => {
+    if (inUrl.current === `${periodKind}|${refYear}`) return;
+    inUrl.current = `${periodKind}|${refYear}`;
     const url = `/chart/${chartId}/van-han?periodKind=${periodKind}&refYear=${refYear}${window.location.hash}`;
     window.history.replaceState(null, "", withBase(url));
   }, [chartId, periodKind, refYear]);

@@ -4,7 +4,7 @@ import { StatusPage } from "@/components/StatusPage";
 import { ChartSettingsShell } from "@/components/chart-settings/ChartSettingsShellLazy";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Thông tin lá số", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Thông tin hồ sơ", robots: { index: false, follow: false } };
 
 export default async function Page({ params }: { params: { id: string } }) {
   const { chart, forbidden } = await requireChartOwner(params.id, `/chart/${params.id}/thong-tin`);
@@ -12,10 +12,10 @@ export default async function Page({ params }: { params: { id: string } }) {
     return (
       <StatusPage
         code={403}
-        message="Chỉ chủ lá số mới mở được trang này. Bạn vẫn xem được lá số công khai."
+        message="Chỉ chủ hồ sơ mới mở được trang này. Bạn vẫn xem được hồ sơ công khai."
         actions={[
-          { label: "Xem lá số", href: `/chart/${chart.id}`, primary: true },
-          { label: "Lá số của tôi", href: "/" },
+          { label: "Xem hồ sơ", href: `/chart/${chart.id}/tong-quan`, primary: true },
+          { label: "Hồ sơ của tôi", href: "/" },
         ]}
       />
     );

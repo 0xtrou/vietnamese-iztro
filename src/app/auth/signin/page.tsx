@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Đăng nhập", robots: { index: fal
 const NOTICE: Record<string, string> = {
   auth: "Cần đăng nhập để mở trang này.",
   expired: "Phiên đăng nhập đã hết hạn. Đăng nhập lại để tiếp tục.",
-  save: "Lá số bạn vừa nhập đang được giữ trong trình duyệt này. Đăng nhập xong là lá số vào tài khoản.",
+  save: "Hồ sơ bạn vừa nhập đang được giữ trong trình duyệt này. Đăng nhập xong là hồ sơ vào tài khoản.",
   callback: "Đăng nhập chưa hoàn tất. Thử lại hoặc chọn cách khác.",
 };
 
