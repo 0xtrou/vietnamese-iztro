@@ -1,10 +1,12 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { LlmBlockSkeleton } from "@/components/skeleton/LlmBlockSkeleton";
 import { useBookSlot } from "./BookShell";
 import { useBookPrefs } from "./useBookPrefs";
 
-/** Trang mở đầu của một bài chưa luận: tên bài, vài dòng giới thiệu và nút bắt đầu; cùng khổ giấy với BookReader. */
+/** Trang mở đầu của một bài chưa luận: tên bài, vài dòng giới thiệu và nút bắt đầu; cùng khổ giấy với BookReader.
+ * Trong BookStack thì là một khối gọn nằm ngay chỗ của chương. */
 export function BookOpening({
   eyebrow,
   title,
@@ -32,6 +34,32 @@ export function BookOpening({
   const [prefs] = useBookPrefs();
   const slot = useBookSlot();
   const { prev, next } = slot?.chapter ?? {};
+  const body: ReactNode = (
+    <>
+      <div className="book-opening-body">
+        {error ? (
+          <p role="alert" className="book-opening-error">{error}</p>
+        ) : probing || loading ? (
+          <LlmBlockSkeleton lines={3} label={loading ? "Đang luận giải" : "Đang kiểm tra bản luận đã lưu"} />
+        ) : (
+          <p>{note}</p>
+        )}
+      </div>
+      {probing && !loading && !error ? null : (
+        <button type="button" className={`btn ${slot?.stacked ? "btn-ghost" : "btn-accent"} book-opening-start`} disabled={loading} onClick={onStart}>
+          {loading ? <><span className="spinner" /> Đang luận, thường mất 30–60 giây</> : error ? "Luận lại" : action}
+        </button>
+      )}
+    </>
+  );
+  if (slot?.stacked) {
+    return (
+      <div data-mute className="book-stack-empty">
+        <header className="book-stack-head"><h2 className="book-title">{title}</h2></header>
+        {body}
+      </div>
+    );
+  }
   return (
     <div className="book" data-theme={prefs.theme}>
       <div className="book-sheet book-opening">
@@ -41,20 +69,7 @@ export function BookOpening({
           {meta ? <div className="book-meta">{meta}</div> : null}
           <div className="book-ornament" aria-hidden />
         </header>
-        <div className="book-opening-body">
-          {error ? (
-            <p role="alert" className="book-opening-error">{error}</p>
-          ) : probing || loading ? (
-            <LlmBlockSkeleton lines={3} label={loading ? "Đang luận giải" : "Đang kiểm tra bản luận đã lưu"} />
-          ) : (
-            <p>{note}</p>
-          )}
-        </div>
-        {probing && !loading && !error ? null : (
-          <button type="button" className="btn btn-accent book-opening-start" disabled={loading} onClick={onStart}>
-            {loading ? <><span className="spinner" /> Đang luận, thường mất 30–60 giây</> : error ? "Luận lại" : action}
-          </button>
-        )}
+        {body}
       </div>
       {slot?.screen && (prev || next) ? (
         <div className="book-footer">

@@ -1,6 +1,6 @@
 # 0002. Trang luận giải: khung đọc sách rộng, toàn màn hình trên điện thoại
 
-Ngày: 2026-12-22
+Ngày: 2026-12-22. Phần màn rộng thay bởi [0010](0010-doc-cuon-man-rong-lat-trang-dien-thoai.md).
 
 **Bối cảnh.** Khung sách cũ hẹp và khó đọc.
 

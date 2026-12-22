@@ -939,8 +939,13 @@ export function palaceDataSections(pack: PalaceKnowledgePack): PalaceDataSection
     title: "Tam phương tứ chính",
     node: (
       <div className="book-data-grid">
-        {pack.related.map((r, i) => (
-          <RelatedPalaceCard key={i} slot={r} />
+        {/* Từng cặp: trong khung lật trang mỗi cặp là một khối không bị cắt đôi. */}
+        {[0, 2].map((k) => (
+          <div key={k} className="book-data-pair">
+            {pack.related.slice(k, k + 2).map((r, i) => (
+              <RelatedPalaceCard key={i} slot={r} />
+            ))}
+          </div>
         ))}
       </div>
     ),

@@ -2,7 +2,7 @@
 
 /**
  * Bố cục trang luận giải dạng sách: sidebar trái CHỈ có chế độ xem (Đọc / Dữ kiện) và MỤC LỤC (bắt buộc),
- * nội dung bên phải. Tuỳ chỉnh đọc (cỡ chữ, nền, kiểu trang, nghe) nằm ở thanh mảnh trên trang sách (BookReader).
+ * nội dung bên phải. Tuỳ chỉnh đọc (cỡ chữ, nền, nghe) nằm ở thanh mảnh trên trang sách (BookReader).
  *
  * Mục lục: BookReader / BookAppendix đang hiển thị đưa danh sách mục của nó vào "khe" (slot) qua portal.
  * Trang nhiều chương (Luận giải chung) dùng `toc` để xếp danh sách chương và đặt khe ngay dưới chương đang mở.
@@ -23,6 +23,8 @@ interface SlotCtx {
   /** Khe đặt tuỳ chỉnh đọc trong ngăn trái (chỉ có khi `screen`). */
   tools: HTMLElement | null;
   chapter?: BookChapterNav;
+  /** Đang nằm trong BookStack: chỉ vẽ nội dung chương, thanh công cụ và tờ giấy là của khung ngoài. */
+  stacked?: boolean;
 }
 
 /** Sang chương trước / sau khi lật quá trang đầu / cuối (trang nhiều chương). */
@@ -52,6 +54,12 @@ export function useBookSlot(): SlotCtx | null {
 export function BookSlotActive({ active, children }: { active: boolean; children: ReactNode }) {
   const ctx = useContext(BookSlotContext)!;
   return <BookSlotContext.Provider value={{ ...ctx, active: ctx.active && active }}>{children}</BookSlotContext.Provider>;
+}
+
+/** Các chương bên trong xếp nối tiếp trên cùng một tờ giấy (trang nhiều chương, màn rộng). */
+export function BookStack({ children }: { children: ReactNode }) {
+  const ctx = useContext(BookSlotContext)!;
+  return <BookSlotContext.Provider value={{ ...ctx, stacked: true }}>{children}</BookSlotContext.Provider>;
 }
 
 export function BookTocItem({

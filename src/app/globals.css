@@ -766,15 +766,14 @@ html, body {
 @media (max-width: 640px) { .book-sheet { padding: 26px 20px 20px; border-radius: 4px; } }
 .book-viewport { position: relative; outline: none; }
 .book { --book-page-h: clamp(420px, calc(100vh - 385px), 820px); }
-.book-viewport-paged { overflow: hidden; height: var(--book-page-h); }
+.book-viewport-paged { overflow: hidden; }
 .book-viewport-paged .book-content { height: 100%; column-fill: auto; column-rule: 1px solid var(--rule-soft); }
-.book-viewport:not(.book-viewport-paged) .book-content { max-width: 40em; margin: 0 auto; }
 
 /* Hiệu ứng lật trang (curl.ts): bản sao tờ giấy phủ đúng lên trang sách rồi bóc từ góc dưới lên. */
 .book-curl { position: absolute; inset: -1px; z-index: 2; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .book-curl > .book-sheet { position: absolute; inset: 0; max-width: none; margin: 0; background: var(--book-bg); box-shadow: none; will-change: clip-path; }
 .book-curl > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.book-full .book-curl, .book-shell[data-screen] .book-curl { inset: 0; }
+.book-shell[data-screen] .book-curl { inset: 0; }
 .book-curl-paper { fill: var(--book-bg); }
 
 /* Trang mở đầu của bài chưa luận (BookOpening): cao bằng trang đọc, chữ ở giữa như trang tên sách. */
@@ -794,13 +793,13 @@ html, body {
   text-align: justify; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word;
 }
 .book-content p { margin: 0 0 0.85em; text-indent: 1.4em; orphans: 2; widows: 2; }
-.book-content h2, .book-content h3, .book-content h4 {
+.book-content > h2, .book-content > h3, .book-content > h4 {
   font-family: var(--serif); font-weight: 600; color: var(--ink); text-align: left;
   font-size: 1.18em; margin: 1.6em 0 0.6em; letter-spacing: 0.01em; break-after: avoid;
 }
 .book-content h2 + p, .book-content h3 + p, .book-content h4 + p, .book-chapter + p { text-indent: 0; }
 .book-content > h2:first-of-type, .book-content > h3:first-of-type { margin-top: 0.4em; }
-.book-content h3:first-of-type + p::first-letter {
+.book-content:not(.book-flow) > h3:first-of-type + p::first-letter {
   float: left; font-size: 3.3em; line-height: 0.9; padding: 0.06em 0.1em 0 0; color: var(--accent); font-weight: 600;
 }
 .book-content strong { font-weight: 600; color: var(--ink); }
@@ -840,17 +839,27 @@ html, body {
 .book-progress { flex: 1; height: 2px; background: var(--rule-soft); border-radius: 2px; overflow: hidden; }
 .book-progress > span { display: block; height: 100%; background: var(--ink-faint); transition: width 0.3s ease; }
 
-/* Phụ lục (tab Dữ kiện) */
-.book-appendix-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: -0.4em 0 2em; font-family: var(--sans); font-size: 13px; }
-.book-appendix-toc a { color: var(--ink-soft); text-decoration: none; display: inline-flex; gap: 6px; align-items: baseline; }
-.book-appendix-toc a:hover { color: var(--accent); }
-.book-appendix-section { margin-bottom: 2.4em; }
-.book-appendix-heading {
-  font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--ink); margin: 0 0 14px;
-  padding-bottom: 8px; border-bottom: 1px solid var(--rule-soft); display: flex; gap: 12px; align-items: baseline;
+/* Phụ lục (tab Dữ kiện), và mục của bài luận trên màn rộng: cùng một kiểu tiêu đề đánh số I, II, III. */
+.book-appendix-section { margin-bottom: 43px; }
+.book-content .book-appendix-heading, .book-flow [data-num] {
+  font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.4; letter-spacing: 0; color: var(--ink); margin: 0 0 14px; text-align: left;
+  padding-bottom: 8px; border-bottom: 1px solid var(--rule-soft); display: flex; gap: 12px; align-items: baseline; break-after: avoid;
 }
-.book-appendix-num { font-family: var(--serif); color: var(--accent); font-size: 0.8em; min-width: 1.6em; }
-.book-appendix-body { font-size: 14px; }
+.book-flow [data-num]:not(:first-child) { margin-top: 43px; }
+.book-appendix-num, .book-flow [data-num]::before { content: attr(data-num); font-family: var(--serif); color: var(--accent); font-size: 0.8em; min-width: 1.6em; }
+
+/* Màn rộng: bài luận là một trang cuộn như phụ lục, đoạn văn không thụt đầu dòng. */
+.book-flow { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.book-flow p { text-indent: 0; }
+.book-flow :is(h1, h2, h3, h4), .book-stack-chapter { scroll-margin-top: 76px; }
+.book-stack-chapter { padding-top: 40px; }
+.book-stack-chapter + .book-stack-chapter { margin-top: 56px; border-top: 1px solid var(--rule); }
+.book-stack-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+.book-stack-head .book-title { font-size: 32px; font-weight: 500; line-height: 1.25; margin: 0; text-align: left; }
+.book-stack-head > .btn { flex-shrink: 0; }
+.book-stack-empty .book-opening-body { max-width: 44em; margin-bottom: 20px; }
+.book-stack-empty .book-opening-body p { text-align: left; }
+.book-stack-empty .book-opening-start { color: var(--accent); }
 
 /* Bố cục sách: sidebar trái (chế độ xem + mục lục) + nội dung (BookShell) */
 .book-shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 32px; align-items: start; }
@@ -885,16 +894,19 @@ html, body {
 }
 .book-toc-item:hover:not(:disabled) { background: var(--paper-deep); color: var(--ink); }
 .book-toc-item[data-active="true"] { border-left-color: var(--accent); color: var(--ink); font-weight: 600; background: var(--paper-raised); }
-.book-toc-num { font-family: var(--sans); font-size: 11px; color: var(--ink-faint); min-width: 1.4em; font-weight: 500; }
+.book-toc-num { font-family: var(--sans); font-size: 11px; color: var(--ink-faint); min-width: 22px; flex-shrink: 0; font-weight: 500; }
+.book-toc-item[data-depth="1"] { padding-left: 34px; font-size: 14px; }
 .book-toc-nested { margin: 2px 0 8px 14px; border-left: 1px solid var(--rule-soft); }
 .book-toc-nested .book-toc-item { font-size: 13.5px; font-family: var(--sans); padding: 6px 10px; }
 .book-toc-nested:has(.book-toc-slot:empty) { display: none; }
 .book-toc-empty { font-size: 12.5px; color: var(--ink-faint); padding: 4px 12px; line-height: 1.5; }
 .book-main { min-width: 0; }
-.book-chapter-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
 
-/* Thanh mảnh trên trang sách: Aa · Nghe · Luận lại */
-.book-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 auto 10px; font-family: var(--sans); }
+/* Thanh mảnh trên trang sách: Aa · Nghe · Luận lại; ở lại mép trên khi cuộn. */
+.book-bar {
+  position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 auto 12px; padding: 7px;
+  font-family: var(--sans); background: var(--book-bg); border: 1px solid var(--rule-soft); border-radius: 6px;
+}
 .book-listen { display: inline-flex; align-items: center; gap: 4px; }
 .book-bar-actions { margin-left: auto; display: inline-flex; gap: 6px; }
 .book-bar-btn {
@@ -929,9 +941,12 @@ html, body {
 
 /* Phụ lục dữ kiện dạng sách: rộng hết cột nội dung, chữ đọc như sách */
 .book-appendix-intro { font-family: var(--serif); font-size: 17px; line-height: 1.7; color: var(--ink-soft); font-style: italic; text-align: center; max-width: 720px; margin: -0.6em auto 2.2em; }
-.book-appendix-body { font-size: 15px; line-height: 1.7; color: var(--ink-soft); zoom: 1.12; }
-.book-appendix-section { scroll-margin-top: 16px; }
+.book-appendix-body { font-size: 15px; line-height: 1.7; color: var(--ink-soft); zoom: var(--book-zoom, 1.12); text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.book-appendix-body p { text-indent: 0; }
+.book-appendix-section, .book-appendix-body [id] { scroll-margin-top: 76px !important; }
+.book-shell[data-screen] :is(.book-appendix-section, .book-appendix-body [id]) { scroll-margin-top: 4px !important; } /* màn hẹp không có thanh dính */
 .book-data-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.book-data-pair { display: contents; }
 @media (max-width: 900px) { .book-data-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Sách dùng một font chữ sách (Newsreader, --serif) cho mọi chữ trong trang sách và mục lục, kể cả component cũ
@@ -947,24 +962,12 @@ html, body {
   display: flex; flex-direction: column; box-sizing: border-box; height: 100dvh;
   padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
 }
-.book-full .book-bar, .book-full .book-footer { max-width: 1320px; width: 100%; margin-left: auto; margin-right: auto; flex-shrink: 0; }
+/* Cuộn trong trang sách: khung cuộn rộng hết màn hình (cuộn ở đâu cũng được), nội dung giữ khổ 1040px. */
+.book-full .book-bar { position: static; max-width: 1040px; width: 100%; box-sizing: border-box; flex-shrink: 0; }
 .book-full .book-sheet {
-  flex: 1; min-height: 0; width: 100%; max-width: 1320px; margin: 0 auto; box-sizing: border-box;
-  border: none; box-shadow: none; border-radius: 0; background: transparent; padding: 18px 28px 8px;
-  display: flex; flex-direction: column;
+  flex: 1; min-height: 0; width: 100%; box-sizing: border-box; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  border: none; box-shadow: none; border-radius: 0; padding: 18px max(28px, calc((100% - 1040px) / 2)) 28px;
 }
-.book-full .book-viewport-paged { height: auto; flex: 1; min-height: 0; }
-.book-full .book-viewport:not(.book-viewport-paged) { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-@media (max-width: 640px) { .book-full .book-sheet { padding: 12px 18px 6px; } }
-/* Phụ lục dữ kiện toàn màn hình: cuộn trong trang sách (mục cao, không lật trang). */
-.book-full.book-appendix .book-sheet {
-  display: block; overflow-y: auto; -webkit-overflow-scrolling: touch; max-width: none;
-  /* Khung cuộn rộng hết màn hình (cuộn ở đâu cũng được), nội dung giữ khổ phụ lục 1040px (bảng, lưới dữ kiện). */
-  padding: 18px max(28px, calc((100% - 1040px) / 2)) 28px;
-}
-.book-full.book-appendix .book-bar { max-width: 1040px; }
-@media (max-width: 640px) { .book-full.book-appendix .book-sheet { padding: 12px 18px 20px; } }
-.book-full:fullscreen { padding-top: max(10px, env(safe-area-inset-top)); }
 
 /* Màn hẹp: đọc toàn màn hình kiểu Barefoot (BookShell `screen`): thanh trên 52px, trang chữ, thanh dưới 56px, ngăn trái chứa mọi menu. */
 .book-shell[data-screen] {
@@ -1036,10 +1039,18 @@ body:has(.book-shell[data-screen]) { overflow: hidden; }
   border: none; border-radius: 0; box-shadow: none; padding: 24px 22px 12px;
 }
 .book-shell[data-screen] .book-viewport { flex: 1; min-height: 0; }
-.book-shell[data-screen] .book-viewport-paged { height: auto; touch-action: pan-y pinch-zoom; }
+.book-shell[data-screen] .book-viewport-paged { touch-action: pan-y pinch-zoom; }
 .book-shell[data-screen] .book-viewport:not(.book-viewport-paged), .book-shell[data-screen] .book-opening { overflow-y: auto; }
-.book-shell[data-screen] .book-appendix .book-sheet { display: block; overflow-y: auto; }
-.book-shell[data-screen] .book-appendix .book-bar, .book-shell[data-screen] .book-chapter-nav { display: none; }
+/* Phụ lục trong khung lật trang: thẻ và hàng sao không bị cắt đôi nếu vừa một trang.
+ * Safari không ngắt trang được bên trong flex / grid, nên các cột thẻ xếp thành khối thường. Bỏ khung bao ngoài cùng vì sẽ đứt ở mép trang. */
+.book-viewport-paged .book-appendix-body > section { border: none !important; padding: 0 !important; background: none !important; }
+.book-viewport-paged .book-appendix-body :is([style*="flex-direction: column"], [style*="auto-fi"]) { display: block !important; }
+.book-viewport-paged .book-appendix-body :is([style*="flex-direction: column"], [style*="auto-fi"]) > * + * { margin-top: 10px !important; }
+.book-viewport-paged .book-appendix-body [style*="flex-direction: column"] > span { display: block; }
+.book-viewport-paged .book-appendix-body [style*="flex-direction: column"] > span + span { margin-top: 2px !important; }
+.book-viewport-paged .book-appendix-body :is([id^="sao-"], [style*="border-radius"]) { break-inside: avoid; }
+.book-viewport-paged .book-data-grid { display: block; }
+.book-viewport-paged .book-data-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; break-inside: avoid; margin-bottom: 10px; }
 .book-shell[data-screen] .book-footer {
   flex-shrink: 0; height: calc(56px + env(safe-area-inset-bottom)); box-sizing: border-box; margin: 0; padding: 0 8px env(safe-area-inset-bottom); background: var(--paper); border-top: 1px solid var(--rule-soft);
 }
