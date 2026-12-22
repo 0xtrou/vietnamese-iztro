@@ -13,3 +13,4 @@ Quyết định về nội dung Tử Vi (đối chiếu Thái Thứ Lang) nằm 
 | [0006](0006-bang-moi-truoc-code.md) | Bảng kiến thức mới phải có trong D1 trước khi deploy code | Áp dụng từ 2026-12-22 |
 | [0007](0007-test-theo-pham-vi.md) | Test theo phạm vi khi làm, full test khi release | Áp dụng từ 2026-12-22 |
 | [0008](0008-khung-trang-chung.md) | Một khung trang chung, rộng 1440px | Phát hành 2026-12-22 |
+| [0009](0009-can-xuong-cho-nu.md) | Phần đọc Cân xương cho nữ nằm ở bảng riêng | Phát hành 2026-12-22 |

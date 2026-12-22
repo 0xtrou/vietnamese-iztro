@@ -11,11 +11,14 @@ import type { BirthInput, PeriodInfo } from "@/lib/iztro-service";
 
 export const BRANCH_RING = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
 
+/** "1988-3-2" → "2/3/1988". */
+export const viDate = (iso: string) => iso.split("-").map(Number).reverse().join("/");
+
 /** Thông tin lá số cho <AppNav chart=…/>. */
 export function chartNavInfo(chartId: string, input: BirthInput) {
   const parts = [
     input.gender === "male" ? "Nam" : "Nữ",
-    `${input.calendar === "solar" ? "DL" : "AL"} ${input.date}`,
+    `${input.calendar === "solar" ? "DL" : "AL"} ${viDate(input.date)}`,
   ];
   return { id: chartId, name: input.name, subtitle: parts.join(" · ") };
 }
@@ -151,7 +154,7 @@ export function DetailBar({
         style={{
           maxWidth: 1440,
           margin: "0 auto",
-          padding: "8px clamp(14px, 4vw, 24px)",
+          padding: "8px var(--page-x)",
           display: "flex",
           alignItems: "center",
           gap: 10,

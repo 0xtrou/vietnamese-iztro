@@ -9,7 +9,7 @@ export function ClientLoading() {
   return (
     <SkelRegion label="Đang tải" style={{ minHeight: "100vh", background: "var(--paper)", color: "var(--ink)" }}>
       <NavSkeleton />
-      <main style={{ maxWidth: 1440, margin: "0 auto", boxSizing: "border-box", padding: "20px clamp(16px, 3vw, 32px) 56px" }}>
+      <main style={{ maxWidth: 1440, margin: "0 auto", boxSizing: "border-box", padding: "20px var(--page-x) 56px" }}>
         <div style={{ marginBottom: 14 }}><Skel w={160} h={32} r={6} /></div>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }} aria-hidden="true">
           <Skel h={56} r={10} />

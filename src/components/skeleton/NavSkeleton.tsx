@@ -29,7 +29,7 @@ function Readings() {
     <div className="rb-wrap">
       <div className="rb-row" role="group" aria-label="Luận giải">
         <span className="rb-btn" style={staticBtn}><span>Lá số</span></span>
-        <span aria-hidden="true" style={{ width: 1, height: 24, background: "var(--rule)", flexShrink: 0, margin: "0 4px" }} />
+        <span aria-hidden="true" className="rb-sep" />
         <span className="rb-title">Luận giải</span>
         {READINGS.map((r) => (
           <span key={r.label} className="rb-btn" style={staticBtn}>
@@ -102,7 +102,7 @@ function NavSkeletonBody({ withReadings = false, active }: { withReadings?: bool
         aria-hidden="true"
         style={{ position: "relative", zIndex: 50, background: "var(--paper)", borderBottom: "1px solid var(--line)", fontFamily: "var(--sans)" }}
       >
-        <div className="nav-d-only nav-d-row" style={{ height: 60, boxSizing: "border-box", padding: "0 24px", display: "flex", alignItems: "center", gap: 12 }}>
+        <div className="nav-d-only nav-d-row" style={{ height: 60, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12 }}>
           <span style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--ink)", whiteSpace: "nowrap", flexShrink: 0 }}>
             <IconLogo />
             <span className="nav-hide-md" style={{ fontFamily: "var(--serif)", fontSize: 19, fontWeight: 500 }}>Tử Vi</span>
@@ -114,12 +114,11 @@ function NavSkeletonBody({ withReadings = false, active }: { withReadings?: bool
             </>
           )}
           <div style={{ flexGrow: 1 }} />
-          <Skel w={200} h={40} r={999} style={{ flexShrink: 0 }} />
           <Skel w={40} h={40} r={8} style={{ flexShrink: 0 }} />
-          <Skel w={105} h={40} r={8} style={{ flexShrink: 0 }} />
+          <Skel w={40} h={40} r={999} style={{ flexShrink: 0 }} />
         </div>
 
-        <div className="nav-m-only" style={{ height: 56, boxSizing: "border-box", padding: "0 12px", alignItems: "center", gap: 8 }}>
+        <div className="nav-m-only" style={{ height: 56, boxSizing: "border-box", padding: "0 var(--page-x)", alignItems: "center", gap: 8 }}>
           {withReadings ? (
             <div style={{ flex: 1, minWidth: 0, display: "flex" }}><Skel w={113} h={44} r={8} /></div>
           ) : (
@@ -128,8 +127,7 @@ function NavSkeletonBody({ withReadings = false, active }: { withReadings?: bool
               <span style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500, whiteSpace: "nowrap" }}>Tử Vi</span>
             </span>
           )}
-          <Skel w={132} h={44} r={999} style={{ flexShrink: 0 }} />
-          <Skel w={105} h={44} r={8} style={{ flexShrink: 0 }} />
+          <Skel w={44} h={44} r={999} style={{ flexShrink: 0 }} />
         </div>
       </header>
       {withReadings && <Readings />}

@@ -7,7 +7,7 @@
 @media (prefers-color-scheme: dark) { .theme-auto .pg { --ink-faint: #A79F90; --ink-3: #A79F90; --tabs-bar-bg: #26211C; --tabs-pill-bg: #3F392F; } }
 
 /* :where: khối sách và markdown nằm trong trang vẫn giữ kiểu chữ riêng. */
-.pg { box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: clamp(28px, 4vw, 52px) clamp(16px, 3vw, 32px) 88px; color: var(--ink); font: 400 15px/1.6 var(--sans); }
+.pg { box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: clamp(28px, 4vw, 52px) var(--page-x) 88px; color: var(--ink); font: 400 15px/1.6 var(--sans); }
 :where(.pg) :is(h1, h2, h3) { margin: 0; font-family: var(--serif); font-weight: 500; text-wrap: balance; }
 :where(.pg) h1 { font-size: 42px; line-height: 1.12; letter-spacing: -0.015em; overflow-wrap: anywhere; }
 :where(.pg) h2 { font-size: 23px; line-height: 1.25; }

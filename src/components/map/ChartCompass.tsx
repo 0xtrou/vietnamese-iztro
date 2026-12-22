@@ -16,6 +16,7 @@ import {
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
 import { ChartCenterInfoCard } from "@/components/ChartCenterInfoCard";
 import { HOA_VAR } from "@/lib/mien";
+import { viDate } from "@/components/detail/DetailBar";
 import { ChartComboTotal } from "@/components/cach-cuc/ChartComboTotal";
 import { calculateCanXuongFromBirthInput } from "@/lib/can-xuong";
 import { CAN_XUONG_CA } from "@/lib/can-xuong-ca";
@@ -118,7 +119,7 @@ export function CompassFull({ astrolabe, input, period, phiHoa, onOverview }: Co
                 {input.name}
               </div>
               <div style={{ fontSize: 11.5, color: "var(--ink-soft)", marginTop: 2, lineHeight: 1.45 }}>
-                {input.calendar === "solar" ? "DL" : "AL"} {input.date}
+                {input.calendar === "solar" ? "DL" : "AL"} {viDate(input.date)}
                 {" · "}{TIME_BRANCHES[input.timeIndex]?.label ?? "Chưa rõ giờ sinh"}
                 {" · "}{input.gender === "male" ? "Nam" : "Nữ"}
                 {input.birthPlace && ` · ${input.birthPlace}`}

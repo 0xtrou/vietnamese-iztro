@@ -97,7 +97,7 @@ describe("seed + schema + index", () => {
   });
 
   it("PROMPT_VERSION đã bump p6.7", () => {
-    expect(PROMPT_VERSION).toBe("p7.27-lai-nhan");
+    expect(PROMPT_VERSION).toBe("p7.28-can-xuong-nu");
   });
 });
 

@@ -25,8 +25,6 @@ import {
   hasStarReading,
 } from "./readings-match";
 
-const COUNTER_W = 28;
-
 type GroupKey = "domain" | "palace" | "star" | "period";
 const DOMAINS: OverviewDomain[] = ["spiritual", "social", "career-family", "legacy", "menh-tai-quan", "menh-tat-than", "body"];
 
@@ -112,15 +110,15 @@ export function ReadingsBar({
       </span>
     ) : null;
 
-  // Bộ đếm có chiều rộng cố định (COUNTER_W) — placeholder shimmer lúc chưa có dữ liệu → số hiện ra không làm nút nhảy.
-  const counter = (n: number, total?: number | null) =>
-    !isOwner ? null : showStatus ? (
-      <span style={{ display: "inline-block", minWidth: COUNTER_W, textAlign: "center", fontSize: 11, color: n > 0 ? "var(--hoa-loc)" : "var(--ink-faint)", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
-        {total ? `${n}/${total}` : n}
-      </span>
+  // Bộ đếm chiếm đúng số ký tự của nó; khối chờ cùng chiều rộng → số hiện ra không làm nút nhảy.
+  const counter = (n: number, total?: number | null) => {
+    const label = total ? `${n}/${total}` : String(n);
+    return !isOwner ? null : showStatus ? (
+      <span className="rb-count" data-on={n > 0 ? "1" : undefined}>{label}</span>
     ) : (
-      <Skel w={COUNTER_W} h={11} r={4} style={{ flexShrink: 0 }} />
+      <Skel w={label.length * 7} h={12} r={4} style={{ flexShrink: 0 }} />
     );
+  };
 
   const domainDone = DOMAINS.filter((d) => hasDomainReading(list, f, d)).length;
   const palaceDone = astrolabe
@@ -156,7 +154,7 @@ export function ReadingsBar({
     <div ref={wrapRef} className="rb-wrap" data-open={open ? "1" : undefined}>
       <nav className="rb-row" aria-label="Lá số">
         {linkBtn(base, "Lá số", undefined, active === "map")}
-        <span aria-hidden="true" style={{ width: 1, height: 24, background: "var(--rule)", flexShrink: 0, margin: "0 4px" }} />
+        <span aria-hidden="true" className="rb-sep" />
         <span className="rb-title">Luận giải</span>
         {linkBtn(`${base}/overview?periodKind=natal#khung-la-so`, "Khung lá số", done(hasFrameReading(list, f), false), active === "overview")}
         {groupBtn("domain", "Luận giải chung", counter(domainDone, DOMAINS.length))}

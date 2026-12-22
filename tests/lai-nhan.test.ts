@@ -55,6 +55,22 @@ describe("kho bài ca và Lai Nhân + khối đưa vào prompt", () => {
       expect(JSON.stringify([p.lines_han_viet, p.lines_vi, p.summary_vi])).not.toMatch(/[\u4e00-\u9fff]/);
     }
   });
+  it("51 bài đọc cho nữ: đủ mức, đúng độ dài, mở từ chính mức của mình, không lộ chữ Hán", () => {
+    const nu = rows("can_xuong_nu") as Array<Record<"observation_text" | "light_side" | "shadow_side" | "observation_hint", string> & { total_chi: number; themes: string[] }>;
+    expect(nu.map((r) => r.total_chi)).toEqual(Array.from({ length: 51 }, (_, i) => i + 21));
+    const range = { observation_text: [500, 1200], light_side: [150, 600], shadow_side: [150, 600], observation_hint: [80, 300] } as const;
+    for (const r of nu) {
+      for (const [k, [min, max]] of Object.entries(range)) {
+        const v = r[k as keyof typeof range];
+        expect(v.length, `${r.total_chi}.${k}`).toBeGreaterThanOrEqual(min);
+        expect(v.length, `${r.total_chi}.${k}`).toBeLessThanOrEqual(max);
+        expect(v, `${r.total_chi}.${k}`).not.toMatch(/[\u4e00-\u9fff]|\?\s*$/);
+      }
+      expect(r.themes.length).toBeGreaterThanOrEqual(3);
+      const [l, c] = [Math.floor(r.total_chi / 10), r.total_chi % 10];
+      expect(r.observation_text, String(r.total_chi)).toContain(c ? `${l} lượng ${c}` : `${l} lượng`);
+    }
+  });
   it("Lai Nhân đủ 12 cung, trùng tên cung của lá số", () => {
     expect(laiNhan.map((r) => r.key).sort()).toEqual(a.palaces.map((p) => String(p.name)).sort());
   });
