@@ -1,3 +1,4 @@
+import { loadCanXuongReading } from "@/lib/server/can-xuong-db";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -177,7 +178,7 @@ describe("tool vận hạn + cân xương", () => {
   });
   it("get_can_xuong: trọng lượng 4 phần + tổng, bài ca, luận giải đã duyệt", async () => {
     const sql = readFileSync(resolve(__dirname, "../migrations/0002_knowledge.sql"), "utf8");
-    for (const t of ["tuvi_can_xuong_interpretations", "tuvi_can_xuong_poems"]) {
+    for (const t of ["tuvi_can_xuong_interpretations", "tuvi_can_xuong_poems", "tuvi_can_xuong_nu"]) {
       const start = sql.indexOf(`DROP TABLE IF EXISTS ${t};`);
       const end = sql.indexOf("DROP TABLE IF EXISTS", start + 10);
       db.db.exec(sql.slice(start, end < 0 ? undefined : end));
@@ -197,6 +198,15 @@ describe("tool vận hạn + cân xương", () => {
     expect(md).toContain("**Khi thuận.**");
     // Lưu ý không lặp ý "không phải kết luận ... số phận"
     expect(md.split("## Lưu ý")[1].match(/không phải kết luận/g)).toHaveLength(1);
+    // Lá số nữ đọc bản viết theo bài ca nữ; thiếu bản nữ thì không mượn bản của nam.
+    const nu = { name: "x", gender: "female", calendar: "solar", date: "1988-3-2", timeIndex: 7 } as const;
+    const r = await loadCanXuongReading(nu);
+    expect(r.poem!.gender).toBe("female");
+    expect(r.interpretation).toMatchObject({ total_chi: r.result.totalChi, content_version: "can-xuong-nu-v1" });
+    expect(r.interpretation!.band_label_vi).toBeTruthy();
+    expect((await loadCanXuongReading({ ...nu, gender: "male" })).interpretation!.content_version).toBe("can-xuong-vi-v1");
+    db.db.exec("DROP TABLE tuvi_can_xuong_nu");
+    expect((await loadCanXuongReading(nu)).interpretation).toBeNull();
   });
   it("get_can_xuong không có bảng luận giải → vẫn trả kết quả tính + tóm tắt", async () => {
     const r = await call(await principal(), "get_can_xuong", { chart_id: A });
@@ -265,6 +275,8 @@ describe("search_knowledge (toàn văn)", () => {
       const t = await look("can_xuong", q);
       expect(t).toContain("Bài ca nam");
       expect(t).toContain("Bài ca nữ");
+      expect(t).toContain("Quan sát (nam)");
+      expect(t).toContain("Quan sát (nữ)");
     }
     for (const q of ["Quan Lộc", "Lai Nhân tại Quan Lộc", "lai nhân cung ở quan lộc"]) expect(await look("lai_nhan", q)).toContain("Lai Nhân cung ở Quan Lộc");
     expect(await look("lai_nhan", "")).toContain("(12)");

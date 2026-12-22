@@ -12,4 +12,4 @@ Ngày: 2026-12-22. Thay quy tắc "không hiện bài ca" ở `docs/can-xuong-vo
 **Hệ quả.**
 - Bản dịch nghĩa do dự án tự viết. Việc gán tác giả cho Viên Thiên Cương là theo truyền tụng.
 - Các bản chép có chỗ khác nhau (nam 3 lượng 6 và 3 lượng 9 bị đổi chỗ ở vài nơi); chỗ khác đáng kể nằm ở `variant_note`.
-- Phần luận giải hiện đại vẫn viết theo lời ca phổ biến, vốn là bài nam. Trang nữ có ghi chú điều này. Muốn khớp hẳn phải viết thêm 51 bản cho nữ.
+- Phần luận giải hiện đại vẫn viết theo lời ca phổ biến, vốn là bài nam. Trang nữ có ghi chú điều này. Muốn khớp hẳn phải viết thêm 51 bản cho nữ. (Đã làm ở [0009](0009-can-xuong-cho-nu.md).)

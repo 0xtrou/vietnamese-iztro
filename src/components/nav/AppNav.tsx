@@ -111,7 +111,7 @@ export function AppNav({ chart, active, isOwner, input, subBar, drawer }: AppNav
         }}
       >
         {/* Desktop */}
-        <div className="nav-d-only nav-d-row" style={{ height: 60, boxSizing: "border-box", padding: "0 24px", display: "flex", alignItems: "center", gap: 12 }}>
+        <div className="nav-d-only nav-d-row" style={{ height: 60, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12 }}>
           <Link href="/" aria-label="Trang chủ" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", color: "var(--ink)", whiteSpace: "nowrap", flexShrink: 0 }}>
             <IconLogo />
             <span className="nav-hide-md" style={{ fontFamily: "var(--serif)", fontSize: 19, fontWeight: 500 }}>Tử Vi</span>
@@ -129,7 +129,7 @@ export function AppNav({ chart, active, isOwner, input, subBar, drawer }: AppNav
         </div>
 
         {/* Mobile */}
-        <div className="nav-m-only" style={{ height: 56, boxSizing: "border-box", padding: "0 12px", alignItems: "center", gap: 8 }}>
+        <div className="nav-m-only" style={{ height: 56, boxSizing: "border-box", padding: "0 var(--page-x)", alignItems: "center", gap: 8 }}>
           {chart ? (
             <div style={{ flex: 1, minWidth: 0, display: "flex" }}>
               <ChartSwitcher chart={chart} compact />

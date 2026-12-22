@@ -782,5 +782,40 @@
         "type": "text"
       }
     ]
+  },
+  "tuvi_can_xuong_nu": {
+    "primaryKey": [
+      "total_chi"
+    ],
+    "columns": [
+      {
+        "name": "total_chi",
+        "type": "integer"
+      },
+      {
+        "name": "themes",
+        "type": "json"
+      },
+      {
+        "name": "observation_text",
+        "type": "text"
+      },
+      {
+        "name": "light_side",
+        "type": "text"
+      },
+      {
+        "name": "shadow_side",
+        "type": "text"
+      },
+      {
+        "name": "observation_hint",
+        "type": "text"
+      },
+      {
+        "name": "content_version",
+        "type": "text"
+      }
+    ]
   }
 }

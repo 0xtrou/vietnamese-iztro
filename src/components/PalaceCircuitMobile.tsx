@@ -391,8 +391,8 @@ export default function PalaceCircuitMobile({
         display: "flex",
         flexDirection: "column",
         background: "var(--paper)",
-        marginLeft: "calc(-1 * clamp(14px, 4vw, 24px))",
-        marginRight: "calc(-1 * clamp(14px, 4vw, 24px))",
+        marginLeft: "calc(-1 * var(--page-x))",
+        marginRight: "calc(-1 * var(--page-x))",
       }}
     >
       {/* Thanh tab (không sticky) */}

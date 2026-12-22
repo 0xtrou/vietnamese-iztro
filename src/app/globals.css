@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 :root {
+  /* Lề trang chung; --nav-x: mép trong của thanh chạy hết màn hình, thẳng hàng với khung 1440px. */
+  --page-x: clamp(16px, 3vw, 32px);
+  --nav-x: max(var(--page-x), calc(50% - 720px + var(--page-x)));
   --paper: #F5EFE3;
   --paper-deep: #E8DFC9;
   --ink: #2A2520;
@@ -336,17 +339,17 @@ html, body {
 /* Screen container — replaces inline padding for <main> elements */
 .screen-main {
   margin: 0 auto;
-  padding: clamp(20px, 4vw, 32px) clamp(14px, 4vw, 24px) 80px;
+  padding: clamp(20px, 4vw, 32px) var(--page-x) 80px;
 }
 
 /* 4×4 chart grid — fixed min-width so on mobile it scrolls horizontally */
 .chart-grid-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  margin-left: calc(-1 * clamp(14px, 4vw, 24px));
-  margin-right: calc(-1 * clamp(14px, 4vw, 24px));
-  padding-left: clamp(14px, 4vw, 24px);
-  padding-right: clamp(14px, 4vw, 24px);
+  margin-left: calc(-1 * var(--page-x));
+  margin-right: calc(-1 * var(--page-x));
+  padding-left: var(--page-x);
+  padding-right: var(--page-x);
   position: relative;
 }
 .chart-grid-scroll::after {
@@ -592,6 +595,7 @@ html, body {
 
 /* ===== AppNav + RightDrawer ===== */
 .nav-m-only { display: none !important; }
+.nav-d-row { padding: 0 var(--nav-x); }
 .nav-item:hover { background: var(--paper-deep) !important; }
 .nav-item:focus-visible, header button:focus-visible, header a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Thanh "Lưu" dính đáy trang Thông tin lá số (trên tab bar ở điện thoại). */
@@ -607,29 +611,38 @@ html, body {
   .settings-savebar { bottom: calc(56px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 1100px) { .nav-tab { padding: 0 10px !important; } }
-@media (max-width: 900px) { .nav-d-row { gap: 8px !important; padding-left: 16px !important; padding-right: 16px !important; } }
+@media (max-width: 900px) { .nav-d-row { gap: 8px !important; } }
 @media (max-width: 900px) { .nav-hide-900 { display: none !important; } }
 
 /* ===== ReadingsBar (thanh "Luận giải") ===== */
-.rb-wrap { position: relative; z-index: 45; background: var(--paper-deep); border-bottom: 1px solid var(--line); font-family: var(--sans); color: var(--ink); }
-.rb-row { display: flex; align-items: center; gap: 6px; padding: 6px 24px; overflow-x: auto; scrollbar-width: none; }
+/* --rb-hang: mục đầu / cuối thò ra đúng phần đệm của nút, để CHỮ thẳng hàng với logo và ảnh đại diện ở thanh trên. */
+.rb-wrap { --rb-hang: 12px; position: relative; z-index: 45; background: var(--paper-deep); border-bottom: 1px solid var(--line); font-family: var(--sans); color: var(--ink); }
+.rb-row { display: flex; align-items: center; gap: 4px; padding: 6px calc(var(--nav-x) - var(--rb-hang)); overflow-x: auto; scrollbar-width: none; }
 .rb-row::-webkit-scrollbar { display: none; }
-.rb-title { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); margin-right: 6px; white-space: nowrap; flex-shrink: 0; }
-.rb-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 0; border: 1px solid transparent; background: transparent; color: var(--ink); font: 500 14px var(--sans); white-space: nowrap; cursor: pointer; flex-shrink: 0; }
-.rb-btn:hover, .rb-btn[data-open="1"] { background: var(--paper-raised); border-color: var(--line); }
-.rb-btn[data-active="1"] { background: var(--paper-raised); border-color: var(--line); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+.rb-sep { width: 1px; height: 20px; background: var(--rule); flex-shrink: 0; margin: 0 12px 0 8px; }
+.rb-title { font-size: 14px; color: var(--ink-soft); margin-right: 4px; white-space: nowrap; flex-shrink: 0; }
+.rb-btn { position: relative; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 8px; border: none; background: transparent; color: var(--ink); font: 500 14px var(--sans); white-space: nowrap; cursor: pointer; flex-shrink: 0; }
+.rb-btn:hover, .rb-btn[data-open="1"] { background: var(--paper-raised); }
+.rb-btn[data-active="1"] { font-weight: 600; }
+.rb-btn[data-active="1"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -6px; height: 2px; background: var(--accent); }
+.rb-count { font-size: 12px; font-weight: 400; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.rb-count[data-on="1"] { color: var(--hoa-loc); }
 .rb-spacer { flex: 1 0 12px; }
-.rb-lens { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--ink); font: 500 13px var(--sans); white-space: nowrap; flex-shrink: 0; text-decoration: none; box-sizing: border-box; }
+.rb-lens { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-right: 4px; padding: 0 12px 0 10px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--ink); font: 500 13px var(--sans); white-space: nowrap; flex-shrink: 0; text-decoration: none; box-sizing: border-box; }
 .rb-lens[data-active="1"] { box-shadow: inset 0 0 0 1px var(--accent); }
 /* Màn vừa: hàng không đủ chỗ → gọn lại, Cách luận lên đầu (luôn thấy), phần còn lại cuộn ngang. */
-@media (max-width: 1279px) {
+@media (max-width: 1359px) {
+  .rb-wrap { --rb-hang: 0px; }
+  .rb-sep { margin: 0 4px; }
   .rb-title { display: none; }
+  .rb-row { padding-right: calc(var(--nav-x) - 9px); }
   .rb-row .rb-btn { padding: 0 9px; }
+  .rb-row .rb-btn[data-active="1"]::after { left: 9px; right: 9px; }
   .rb-lens { order: -1; }
 }
 .rb-btn:focus-visible, .rb-item:focus-visible, .rb-step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .rb-backdrop { display: none; }
-.rb-panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper-raised); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0,0,0,0.14); padding: 16px 24px 20px; max-height: min(70vh, 620px); overflow-y: auto; }
+.rb-panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper-raised); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0,0,0,0.14); padding: 16px var(--nav-x) 20px; max-height: min(70vh, 620px); overflow-y: auto; }
 .rb-sheet-head { display: none; }
 .rb-panel h3 { margin: 0 0 8px; font: 600 12px var(--sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-faint); }
 .rb-panel h3 span { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: 4px; }
@@ -646,7 +659,8 @@ html, body {
 .rb-note { margin: 0; font-size: 13px; color: var(--ink-soft); }
 @media (max-width: 767px) {
   .rb-wrap[data-open="1"] { z-index: 110; }
-  .rb-row { padding: 4px 12px; gap: 4px; }
+  .rb-row { padding: 4px var(--page-x); }
+  .rb-row .rb-btn[data-active="1"]::after { bottom: -4px; }
   /* Điện thoại: Cách luận lên đầu hàng (hàng cuộn ngang); Thông tin / Kết nối đã có ở tab bar đáy. */
   .rb-lens { order: -1; min-height: 40px; }
   .rb-spacer, .rb-desk { display: none !important; }
@@ -1004,10 +1018,11 @@ body:has(.book-shell[data-screen]) { overflow: hidden; }
 .nav-drawer .rb-wrap { background: transparent; border: none; }
 .nav-drawer .rb-row { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: visible; }
 .nav-drawer .rb-row > .rb-btn:first-child, .nav-drawer .rb-row > [aria-hidden] { display: none !important; }
-.nav-drawer .rb-title { display: block; margin: 18px 0 4px; padding: 0 12px; font: 600 10.5px var(--sans); letter-spacing: 0.14em; }
+.nav-drawer .rb-title { display: block; text-transform: uppercase; color: var(--ink-faint); margin: 18px 0 4px; padding: 0 12px; font: 600 10.5px var(--sans); letter-spacing: 0.14em; }
 .nav-drawer .rb-btn { min-height: 44px; padding: 0 12px; gap: 10px; border: none; border-radius: 8px; font: 400 15px var(--serif); text-decoration: none; }
 .nav-drawer .rb-btn > span:first-child { flex: 1; text-align: left; }
-.nav-drawer .rb-btn[data-active="1"] { font-weight: 600; box-shadow: none; }
+.nav-drawer .rb-btn[data-active="1"] { font-weight: 600; background: var(--paper-raised); }
+.nav-drawer .rb-btn::after { display: none; }
 .nav-drawer-value { font-size: 13.5px; color: var(--ink-soft); }
 .nav-drawer .rb-panel { position: fixed; left: 0; right: 0; top: auto; bottom: 0; z-index: 101; max-height: 80vh; border-radius: 16px 16px 0 0; }
 .nav-drawer .rb-backdrop { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); z-index: 100; }

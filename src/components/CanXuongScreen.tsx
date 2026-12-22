@@ -78,9 +78,6 @@ export function CanXuongScreen({ chartId, input, isOwner = false, result, poem, 
                   {interpretation.themes.map((t) => <li key={t}>{t}</li>)}
                 </ul>
               )}
-              {interpretation && female && (
-                <p className="cx-dim">Phần này viết theo lời ca phổ biến của mức {result.totalWeight}, vốn là bài nam, nên có chỗ khác bài nữ ở trên.</p>
-              )}
             </div>
             <p className="cx-lead">{interpretation?.observation_text ?? result.summary}</p>
           </div>

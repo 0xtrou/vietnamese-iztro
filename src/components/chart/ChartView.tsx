@@ -13,6 +13,7 @@
  */
 
 import { useMemo } from "react";
+import { viDate } from "@/components/detail/DetailBar";
 import {
   resolvePhiHoa,
   resolveOutgoingPhiHoa,
@@ -491,7 +492,7 @@ function CenterCard({
           {input.name}
         </div>
         <div style={{ fontSize: compact ? 10 : 12, color: "var(--ink-3)", marginTop: 2 }}>
-          {input.calendar === "solar" ? "DL" : "AL"} {input.date}
+          {input.calendar === "solar" ? "DL" : "AL"} {viDate(input.date)}
           {" · "}{TIME_BRANCHES[input.timeIndex]?.label ?? "Chưa rõ giờ sinh"}
           {" · "}{input.gender === "male" ? "Nam" : "Nữ"}
           {input.birthPlace && ` · ${input.birthPlace}`}

@@ -29,6 +29,7 @@ const TEXT_FIELDS = {
   trang_sinh: ["title", "essence", "description", "light_side", "shadow_side"],
   than_cu: ["title", "essence", "description", "light_side", "shadow_side"],
   lai_nhan: ["title", "essence", "description", "light_side", "shadow_side"],
+  can_xuong_nu: ["observation_text", "light_side", "shadow_side", "observation_hint"],
   can_xuong_interpretations: ["observation_text", "light_side", "shadow_side", "observation_hint", "safety_note", "band_label_vi"],
 }[table];
 if (!TEXT_FIELDS) throw new Error(`Không biết bảng: ${table}`);

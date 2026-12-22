@@ -75,21 +75,24 @@ async function canXuongEntries(): Promise<Entry[]> {
       return results.map((r) => parseJsonColumns<T>(r, KNOWLEDGE_JSON_COLUMNS[table]));
     } catch { return []; /* bảng chưa có */ }
   };
-  const [levels, poems] = await Promise.all([
+  const [levels, nuReadings, poems] = await Promise.all([
     all<CanXuongPublicInterpretation>("select total_chi, weight_label_vi, band_label_vi, themes, observation_text, light_side, shadow_side, observation_hint from tuvi_can_xuong_interpretations where approved_at is not null order by total_chi", "tuvi_can_xuong_interpretations"),
+    all<Pick<CanXuongPublicInterpretation, "total_chi" | "themes" | "observation_text" | "light_side" | "shadow_side" | "observation_hint">>("select total_chi, themes, observation_text, light_side, shadow_side, observation_hint from tuvi_can_xuong_nu", "tuvi_can_xuong_nu"),
     all<CanXuongPoem>("select total_chi, gender, lines_han_viet, lines_vi, summary_vi, variant_note from tuvi_can_xuong_poems", "tuvi_can_xuong_poems"),
   ]);
   return levels.map((r) => {
     const poem = (gender: CanXuongPoem["gender"]) => poems.find((p) => p.total_chi === r.total_chi && p.gender === gender);
     const [nam, nu] = [poem("male"), poem("female")];
+    const docNu = nuReadings.find((x) => x.total_chi === r.total_chi);
     return {
       kind: "can_xuong", title: `Cân xương ${r.weight_label_vi}`, listName: r.weight_label_vi,
       keys: [r.weight_label_vi, `${Math.floor(r.total_chi / 10)}.${r.total_chi % 10}`, `Cân xương ${r.weight_label_vi}`],
       fields: {
-        "Nhóm": r.band_label_vi, "Chủ đề": r.themes,
+        "Nhóm": r.band_label_vi, "Chủ đề nam": r.themes, "Chủ đề nữ": docNu?.themes,
         "Bài ca nam": nam?.lines_han_viet.join(" / "), "Nghĩa bài nam": nam?.lines_vi.join(" / "), "Dị bản bài nam": nam?.variant_note,
         "Bài ca nữ": nu?.lines_han_viet.join(" / "), "Nghĩa bài nữ": nu?.lines_vi.join(" / "), "Dị bản bài nữ": nu?.variant_note,
-        "Quan sát": r.observation_text, "Thuận": r.light_side, "Nghịch": r.shadow_side, "Gợi ý quan sát": r.observation_hint,
+        "Quan sát (nam)": r.observation_text, "Thuận (nam)": r.light_side, "Nghịch (nam)": r.shadow_side, "Gợi ý quan sát (nam)": r.observation_hint,
+        "Quan sát (nữ)": docNu?.observation_text, "Thuận (nữ)": docNu?.light_side, "Nghịch (nữ)": docNu?.shadow_side, "Gợi ý quan sát (nữ)": docNu?.observation_hint,
         "Lưu ý": "Bài ca là lời cổ dân gian, không phải kết luận số phận.",
       },
     };

@@ -939,7 +939,7 @@ function formatCanXuong({ result, poem, interpretation: i }: CanXuongReading): s
     "(Lớp tham chiếu phụ, không thuộc lá số. Dùng tối đa 1-2 câu, gọi tên 'Cân xương' và số cân lượng, KHÔNG gắn chip. Bài ca là lời cổ: chỉ lấy tâm thế, KHÔNG nhắc lại hay diễn ý các câu phán về giàu nghèo, thọ yểu, hôn nhân, con cái, sang hèn. KHÔNG so nặng nhẹ với người khác. Trái với lá số thì theo lá số.)",
     `Tổng cân lượng: ${result.totalWeight} (${result.parts.map((p) => `${p.value} ${p.weight}`).join(" · ")})`,
     ...(poem ? [`Bài ca ${poem.gender === "female" ? "nữ" : "nam"} (nghĩa): ${poem.lines_vi.join(" / ")}`] : []),
-    ...(i ? [`Quan sát (viết theo lời ca phổ biến của mức này, vốn là bài nam): ${i.observation_text}`, `Thuận: ${i.light_side}`, `Nghịch: ${i.shadow_side}`] : []),
+    ...(i ? [`Quan sát: ${i.observation_text}`, `Thuận: ${i.light_side}`, `Nghịch: ${i.shadow_side}`] : []),
     "",
   ];
 }

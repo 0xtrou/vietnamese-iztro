@@ -21,7 +21,8 @@ const PUBLIC_COLUMNS = [
   "content_version",
 ].join(", ");
 
-async function loadCanXuongInterpretation(totalChi: number, tableVersion: string): Promise<CanXuongPublicInterpretation | null> {
+/** Bài nữ có phần đọc riêng (tuvi_can_xuong_nu), nhóm cân lượng vẫn lấy ở bảng chung. Thiếu bản nữ → null, không trả bản viết theo bài nam. */
+async function loadCanXuongInterpretation(totalChi: number, tableVersion: string, gender: CanXuongPoem["gender"]): Promise<CanXuongPublicInterpretation | null> {
   try {
     const row = await getDB()
       .prepare(
@@ -31,6 +32,14 @@ async function loadCanXuongInterpretation(totalChi: number, tableVersion: string
       .bind(totalChi, tableVersion)
       .first<Record<string, unknown>>();
     if (!row) return null;
+    if (gender === "female") {
+      const nu = await getDB()
+        .prepare("select themes, observation_text, light_side, shadow_side, observation_hint, content_version from tuvi_can_xuong_nu where total_chi = ?1")
+        .bind(totalChi)
+        .first<Record<string, unknown>>();
+      if (!nu) return null;
+      Object.assign(row, nu);
+    }
     return parseJsonColumns<CanXuongPublicInterpretation>(row, ["themes"]);
   } catch (error) {
     console.warn(`[can-xuong-db] unexpected load failure: ${error instanceof Error ? error.message : String(error)}`);
@@ -55,7 +64,7 @@ async function loadCanXuongPoem(totalChi: number, gender: CanXuongPoem["gender"]
 export async function loadCanXuongReading(input: BirthInput): Promise<CanXuongReading> {
   const result = calculateCanXuongFromBirthInput(input);
   const [interpretation, poem] = await Promise.all([
-    loadCanXuongInterpretation(result.totalChi, result.version),
+    loadCanXuongInterpretation(result.totalChi, result.version, input.gender),
     loadCanXuongPoem(result.totalChi, input.gender),
   ]);
   return { result, poem, interpretation };

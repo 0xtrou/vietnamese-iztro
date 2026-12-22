@@ -51,7 +51,7 @@ export function AccountMenu({ infoHref, compact }: { infoHref?: string; compact?
   const initial = label.trim().charAt(0).toUpperCase();
 
   return (
-    <div ref={ref} style={{ position: "relative", flexShrink: 0 }}>
+    <div ref={ref} style={{ position: "relative", display: "flex", flexShrink: 0 }}>
       <button
         type="button"
         aria-label="Tài khoản"

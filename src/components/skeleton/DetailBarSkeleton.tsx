@@ -25,7 +25,7 @@ function DetailBarSkeletonBody({ crumbW = 120, chip = true, steps = false }: { c
         style={{
           maxWidth: 1440,
           margin: "0 auto",
-          padding: "8px clamp(14px, 4vw, 24px)",
+          padding: "8px var(--page-x)",
           display: "flex",
           alignItems: "center",
           gap: 10,
