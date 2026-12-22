@@ -60,19 +60,16 @@ export async function createChart(input: BirthInput): Promise<{ id: string } | {
 
 /**
  * List current user's charts (newest first). Returns [] if not signed in.
+ * Ném lỗi khi đọc không được: trả [] sẽ làm người dùng tưởng lá số đã mất.
  */
 export async function listMyCharts(): Promise<ChartRow[]> {
   const user = await getSessionUser();
   if (!user) return [];
-  try {
-    const { results } = await getDB()
-      .prepare("select * from charts where user_id = ?1 and hidden_at is null order by created_at desc")
-      .bind(user.id)
-      .all<ChartDbRow>();
-    return results.map(toChartRow);
-  } catch {
-    return [];
-  }
+  const { results } = await getDB()
+    .prepare("select * from charts where user_id = ?1 and hidden_at is null order by created_at desc")
+    .bind(user.id)
+    .all<ChartDbRow>();
+  return results.map(toChartRow);
 }
 
 /**

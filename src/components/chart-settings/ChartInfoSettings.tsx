@@ -21,7 +21,7 @@ interface OptionDef {
   choices: { value: ChartOptions[keyof ChartOptions]; label: string }[];
 }
 
-const OPTION_DEFS = [
+export const OPTION_DEFS = [
   {
     key: "yearDivide",
     label: "Năm sinh can chi bắt đầu từ",

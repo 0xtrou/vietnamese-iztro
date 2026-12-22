@@ -4,10 +4,10 @@ export function Footer() {
     <footer
       style={{
         borderTop: "1px solid var(--line)",
-        padding: "20px 24px",
+        padding: "8px 24px",
         marginTop: 60,
-        fontSize: 12,
-        color: "var(--ink-3)",
+        fontSize: 13,
+        color: "var(--ink-2)",
         fontFamily: "var(--sans)",
         display: "flex",
         flexWrap: "wrap",
@@ -18,13 +18,13 @@ export function Footer() {
     >
       <span>© {new Date().getFullYear()} Tử Vi Đẩu Số Việt</span>
       <span style={{ opacity: 0.4 }}>·</span>
-      <Link href="/privacy" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Chính sách bảo mật</Link>
+      <Link href="/privacy" style={{ color: "var(--ink-2)", textDecoration: "none", padding: "12px 0" }}>Chính sách bảo mật</Link>
       <span style={{ opacity: 0.4 }}>·</span>
-      <Link href="/terms" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Điều khoản sử dụng</Link>
+      <Link href="/terms" style={{ color: "var(--ink-2)", textDecoration: "none", padding: "12px 0" }}>Điều khoản sử dụng</Link>
       <span style={{ opacity: 0.4 }}>·</span>
-      <Link href="/science" style={{ color: "var(--ink-3)", textDecoration: "none" }}>Khung luận tỉnh táo</Link>
+      <Link href="/science" style={{ color: "var(--ink-2)", textDecoration: "none", padding: "12px 0" }}>Khung luận tỉnh táo</Link>
       <span style={{ opacity: 0.4 }}>·</span>
-      <a href="https://x.com/_solo_engineer" target="_blank" rel="noopener noreferrer" style={{ color: "var(--ink-3)", textDecoration: "none" }}>X @_solo_engineer</a>
+      <a href="https://x.com/_solo_engineer" target="_blank" rel="noopener noreferrer" style={{ color: "var(--ink-2)", textDecoration: "none", padding: "12px 0" }}>X @_solo_engineer</a>
     </footer>
   );
 }
