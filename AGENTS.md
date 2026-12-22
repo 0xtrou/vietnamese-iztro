@@ -4,7 +4,7 @@ Hướng dẫn cho agent khi làm việc trong repo này. File này lấy nền 
 
 ## Project overview
 
-**tuvi-app** là ứng dụng web Next.js 14 cho lá số Tử Vi Đẩu Số tiếng Việt.
+**Story** (tên cũ tuvi-app) là ứng dụng web Next.js 14 cho lá số Tử Vi Đẩu Số tiếng Việt.
 
 Triết lý sản phẩm: **phản chiếu, không phải bói**. `iztro` xử lý calendar math và astrolabe math. App dùng dữ liệu đó để tạo ngôn ngữ phản chiếu hành vi, không tiên đoán số phận.
 
@@ -408,7 +408,7 @@ Production is deployed from this desktop to server alias `omniroute`.
 
 Current production facts, verified 2026-05-07:
 
-- Public URL: `https://opensource.solo.engineer/iztro`
+- Public URL: `https://opensource.solo.engineer/story`
 - PM2 process: `tuvi-app`
 - PM2 deploy config: `ecosystem.config.js`
 - PM2 deploy environment: `production`
@@ -466,9 +466,9 @@ curl -s -o /dev/null -w "manifest HTTP %{http_code}\n" http://127.0.0.1:3000/man
 curl -s -o /dev/null -w "sw HTTP %{http_code}\n" http://127.0.0.1:3000/sw.js
 '
 
-curl -s -o /dev/null -w "public HTTP %{http_code}\n" https://opensource.solo.engineer/iztro/
-curl -s -o /dev/null -w "public manifest HTTP %{http_code}\n" https://opensource.solo.engineer/iztro/manifest.webmanifest
-curl -s -o /dev/null -w "public sw HTTP %{http_code}\n" https://opensource.solo.engineer/iztro/sw.js
+curl -s -o /dev/null -w "public HTTP %{http_code}\n" https://opensource.solo.engineer/story/
+curl -s -o /dev/null -w "public manifest HTTP %{http_code}\n" https://opensource.solo.engineer/story/manifest.webmanifest
+curl -s -o /dev/null -w "public sw HTTP %{http_code}\n" https://opensource.solo.engineer/story/sw.js
 ```
 
 Staging deploy was tested with:

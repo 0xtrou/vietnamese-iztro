@@ -11,7 +11,7 @@ import { OverviewShell } from "./OverviewShellLazy";
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
   const chart = await getChart(params.id);
-  if (!chart) return { title: "Lá số không tồn tại" };
+  if (!chart) return { title: "Hồ sơ không tồn tại" };
   return withChartGeoMetadata(chart, `/chart/${chart.id}/overview`, { title: `Luận giải chung — ${chart.name}` });
 }
 

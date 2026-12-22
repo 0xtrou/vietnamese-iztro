@@ -4,12 +4,14 @@ import { cloneElement, useEffect, useId, useRef, useState, type FormEvent, type 
 import { TIME_BRANCHES, type BirthInput } from "@/lib/iztro-service";
 import { readDraft, type BirthDraft, type DraftErrors } from "./birth-draft";
 
-export function BirthForm({ draft, onChange, onSubmit, signedIn, submitting }: {
+/** `bar`: một hàng ở đầu trang chủ, chưa hỏi tên; tên được hỏi lúc lưu. */
+export function BirthForm({ draft, onChange, onSubmit, signedIn, submitting, bar }: {
   draft: BirthDraft;
   onChange: (d: BirthDraft) => void;
   onSubmit: (input: BirthInput) => void;
   signedIn?: boolean;
   submitting?: boolean;
+  bar?: boolean;
 }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<DraftErrors>({});
@@ -30,6 +32,7 @@ export function BirthForm({ draft, onChange, onSubmit, signedIn, submitting }: {
     e.preventDefault();
     if (submitting) return;
     const { input, errors: found } = readDraft(draft);
+    if (bar) delete found.name;
     setErrors(found);
     if (Object.keys(found).length) setFailed((n) => n + 1);
     else onSubmit(input);
@@ -41,7 +44,7 @@ export function BirthForm({ draft, onChange, onSubmit, signedIn, submitting }: {
   }
 
   return (
-    <form ref={formRef} id="birth-form" onSubmit={submit} noValidate className="home-form">
+    <form ref={formRef} id="birth-form" onSubmit={submit} noValidate className={bar ? "land-bar" : "home-form"}>
       <div role="group" aria-label="Ngày sinh">
         <div className="home-date">
           <Field label="Ngày" error={errors.date} errorId="birth-date-error">
@@ -87,9 +90,11 @@ export function BirthForm({ draft, onChange, onSubmit, signedIn, submitting }: {
         </label>
       )}
 
-      <Field label="Họ và tên" error={errors.name}>
-        <input className="input" autoComplete="name" value={draft.name} onChange={(e) => set("name", e.target.value, "name")} />
-      </Field>
+      {!bar && (
+        <Field label="Họ và tên" error={errors.name}>
+          <input className="input" autoComplete="name" value={draft.name} onChange={(e) => set("name", e.target.value, "name")} />
+        </Field>
+      )}
 
       {signedIn && (
         <Field label="Nơi sinh (tuỳ chọn)">
@@ -98,16 +103,12 @@ export function BirthForm({ draft, onChange, onSubmit, signedIn, submitting }: {
       )}
 
       <button type="submit" className="home-cta t-press t-loading-btn" data-state={submitting ? "loading" : "idle"} aria-busy={submitting || undefined}>
-        <span className="t-loading-btn-label">Lưu lá số</span>
+        <span className="t-loading-btn-label">{bar ? "Mở câu chuyện" : "Lưu hồ sơ"}</span>
         <span className="t-loading-btn-icon t-loading-btn-spin" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M10 2.5a7.5 7.5 0 1 1-7.5 7.5" /></svg>
         </span>
       </button>
-      <p className="home-note">
-        {signedIn
-          ? "Lá số mới ở chế độ riêng tư. Bạn có thể bật Công khai trong phần Thông tin để chia sẻ."
-          : "Bước lưu cần đăng nhập. Thông tin bạn vừa nhập được giữ trong trình duyệt này, đăng nhập xong là có lá số."}
-      </p>
+      {!bar && <p className="home-note">Hồ sơ mới ở chế độ riêng tư. Bạn bật Công khai trong Cài đặt khi muốn chia sẻ.</p>}
     </form>
   );
 }

@@ -181,7 +181,7 @@ export function PalaceScreen({
                     textAlign: "center",
                   }}
                 >
-                  Luận giải cung chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ dữ kiện ở tab Dữ kiện.
+                  Luận giải cung chỉ dành cho chủ hồ sơ. Bạn vẫn xem được toàn bộ dữ kiện ở tab Dữ kiện.
                   <SignInHint />
                 </div>
               )}

@@ -1,13 +1,13 @@
-# Vietnamese iztro · Tử Vi Đẩu Số
+# Story · câu chuyện về bạn
 
-**Lập lá số Tử Vi Đẩu Số bằng tiếng Việt, và đọc nó như một khung để tự quan sát, không phải để bói.**
+**Một hồ sơ ngày sinh, kể qua năm bộ môn bằng tiếng Việt: lá số Tử Vi, lá số Hoàng Đạo, Thần số học, Cân xương và Cao Ly Đầu Hình. Đọc để tự quan sát, không phải để bói.**
 
-[![Live](https://img.shields.io/badge/live-opensource.solo.engineer/iztro-3b2618?style=flat-square)](https://opensource.solo.engineer/iztro)
+[![Live](https://img.shields.io/badge/live-opensource.solo.engineer/story-3b2618?style=flat-square)](https://opensource.solo.engineer/story)
 [![License: MIT](https://img.shields.io/badge/license-MIT-4f7330?style=flat-square)](LICENSE)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20D1-f38020?style=flat-square)](https://developers.cloudflare.com/workers/)
 [![Next.js 14](https://img.shields.io/badge/Next.js-14-000?style=flat-square)](https://nextjs.org)
 
-Dùng thử: **<https://opensource.solo.engineer/iztro>** · X: [@_solo_engineer](https://x.com/_solo_engineer)
+Dùng thử: **<https://opensource.solo.engineer/story>** · X: [@_solo_engineer](https://x.com/_solo_engineer)
 
 ## Ý tưởng
 
@@ -23,7 +23,13 @@ App tách hai việc khác nhau:
 
 ## Tính năng
 
-**Lá số**
+**Năm bộ môn, một hồ sơ** (nguồn và cách tính: [ADR 0016](docs/adr/0016-ba-bo-mon-moi.md))
+- Hoàng Đạo theo Sepharial (1920): mười hành tinh theo cung và tư thế, góc chiếu, hình ghép, giao điểm Mặt Trăng; có giờ phút và nơi sinh thì thêm cung Mọc, mười hai nhà và bốn mặt đời sống.
+- Thần số học theo Decoz, Phillips và Balliett: đường đời, năm và tháng cá nhân, kim tự tháp, sứ mệnh, linh hồn, nhân cách, biểu đồ ngày sinh, số thiếu, số nợ.
+- Cao Ly Đầu Hình: ghép can và chi của hai năm sinh, không xếp hạng.
+- Cân xương: bài ca cho nam và cho nữ, kèm lời đọc hôm nay.
+
+**Lá số Tử Vi**
 - Lập lá số theo dương lịch hoặc âm lịch (có tháng nhuận), 12 giờ địa chi, kiểm tra đầu vào.
 - Lá số 12 cung kiểu cổ điển: sao chính kèm độ sáng, phụ tinh, can chi, tuổi đại hạn từng cung.
 - Tứ Hóa phi tinh theo 4 phạm vi: Bản Mệnh, Đại Hạn, Lưu Niên, Tiểu Hạn. Mỗi lần chỉ hiện một giai đoạn cho dễ học.
@@ -60,7 +66,7 @@ Cần Node 20 trở lên.
 npm install
 cp .env.example .dev.vars        # điền LLM_API_KEY, BETTER_AUTH_SECRET…
 npm run db:migrate:local         # tạo schema D1 local + nạp kho tri thức
-npm run dev                      # http://localhost:3000/iztro
+npm run dev                      # http://localhost:3000/story
 ```
 
 - Thiếu `RESEND_API_KEY` thì link đăng nhập được in ra console.
@@ -81,7 +87,7 @@ Trước khi deploy, sửa `wrangler.jsonc` cho đúng tài khoản của bạn:
 npm run db:migrate:remote
 npx wrangler secret put LLM_API_KEY
 npx wrangler secret put BETTER_AUTH_SECRET    # openssl rand -base64 32
-npx wrangler secret put BETTER_AUTH_URL       # https://<domain của bạn>/iztro (gồm basePath)
+npx wrangler secret put BETTER_AUTH_URL       # https://<domain của bạn>
 npx wrangler secret put RESEND_API_KEY
 npx wrangler secret put EMAIL_FROM
 npm run deploy
@@ -124,4 +130,6 @@ Phép tính lá số dùng thư viện [iztro](https://github.com/SylarLong/iztr
 ## Tham khảo
 
 - [iztro](https://github.com/SylarLong/iztro): thư viện an sao Tử Vi Đẩu Số
+- [astronomy-engine](https://github.com/cosinekitty/astronomy): vị trí hành tinh, giấy phép MIT
+- [GeoNames](https://www.geonames.org/): toạ độ tỉnh thành, CC BY 4.0
 - Forer, B. R. (1949). *The fallacy of personal validation: A classroom demonstration of gullibility*

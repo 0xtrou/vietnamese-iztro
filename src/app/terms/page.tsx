@@ -3,7 +3,7 @@ import { DocPage, DocSection as Section } from "@/components/DocPage";
 
 export const metadata: Metadata = {
   title: "Điều khoản sử dụng",
-  description: "Điều khoản sử dụng dịch vụ Tử Vi Đẩu Số Việt.",
+  description: "Điều khoản sử dụng dịch vụ Story.",
 };
 
 export default function TermsPage() {
@@ -11,7 +11,7 @@ export default function TermsPage() {
     <DocPage title="Điều khoản sử dụng" updated={new Date().toISOString().slice(0, 10)}>
       <Section title="1. Bản chất của dịch vụ">
         <p>
-          <strong>Tử Vi Đẩu Số Việt</strong> là công cụ tham khảo dùng <strong>gợi ý quan sát</strong> dựa trên
+          <strong>Story</strong> là công cụ tham khảo dùng <strong>gợi ý quan sát</strong> dựa trên
           cấu trúc Tử Vi Đẩu Số. Dịch vụ không phải bói toán, không tiên đoán tương lai và không cam kết
           kết quả về tài chính, tình duyên, sức khoẻ hay sự nghiệp.
         </p>
@@ -25,7 +25,7 @@ export default function TermsPage() {
         <ul>
           <li><strong>Khám phá bản thân</strong>: dùng như công cụ gợi ý quan sát để tự nhìn nhận, không phải lời tiên tri.</li>
           <li><strong>Học hỏi</strong>: tham khảo cấu trúc Tử Vi truyền thống và cách tiếp cận hiện đại.</li>
-          <li><strong>Chia sẻ</strong>: gửi đường dẫn lá số cho bạn bè / người thân (chỉ chủ lá số xem được luận giải chi tiết).</li>
+          <li><strong>Chia sẻ</strong>: gửi đường dẫn hồ sơ cho bạn bè / người thân (chỉ chủ hồ sơ xem được luận giải chi tiết).</li>
         </ul>
         <p>
           Dịch vụ không thay thế tư vấn y tế, tài chính, pháp lý hoặc tâm lý chuyên nghiệp. Khi vấn đề có rủi ro
@@ -44,7 +44,7 @@ export default function TermsPage() {
 
       <Section title="4. Quyền sở hữu nội dung">
         <ul>
-          <li><strong>Lá số</strong> bạn tạo: thuộc về bạn. Có thể xoá bất cứ lúc nào.</li>
+          <li><strong>Hồ sơ</strong> bạn tạo: thuộc về bạn. Có thể xoá bất cứ lúc nào.</li>
           <li><strong>Luận giải sâu</strong>: nội dung được tạo dành riêng cho bạn nhưng có thể được lưu lại để dùng lại nhanh trên nhiều thiết bị.</li>
           <li><strong>Mã nguồn</strong>: nguồn mở tại github.com/0xtrou/vietnamese-iztro (giấy phép sử dụng có trong kho mã).</li>
           <li><strong>Biểu trưng và nhận diện thương hiệu</strong>: thuộc về tác giả — không được dùng lại cho mục đích thương mại nếu chưa được phép.</li>
@@ -61,9 +61,9 @@ export default function TermsPage() {
         </ul>
       </Section>
 
-      <Section title="6. Luận giải sâu chỉ dành cho chủ lá số">
+      <Section title="6. Luận giải sâu chỉ dành cho chủ hồ sơ">
         <p>
-          Phần luận giải chi tiết do hệ thống sinh ra chỉ dành cho <strong>chủ lá số</strong>. Người khác xem
+          Phần luận giải chi tiết do hệ thống sinh ra chỉ dành cho <strong>chủ hồ sơ</strong>. Người khác xem
           qua đường dẫn chia sẻ vẫn thấy được toàn bộ lá số, sao, cung, độ sáng, phi hóa và nội dung tĩnh —
           nhưng không thể tự kích hoạt luận giải sâu. Đây là biện pháp tránh lạm dụng chi phí.
         </p>

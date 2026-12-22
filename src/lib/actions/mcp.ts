@@ -31,7 +31,7 @@ export interface AgentChartInfo {
 
 /** Kết nối agent cấp TÀI KHOẢN (tab Tài khoản → Kết nối agent). */
 export interface AccountMcp {
-  /** URL đầy đủ, vd https://opensource.solo.engineer/iztro/mcp — chung cho cả tài khoản. */
+  /** URL đầy đủ, vd https://opensource.solo.engineer/story/mcp — chung cho cả tài khoản. */
   endpoint: string;
   tokens: McpGrantInfo[];
   clients: McpGrantInfo[];
@@ -48,9 +48,9 @@ async function requireUser(): Promise<{ userId: string } | { error: string }> {
 async function requireOwner(chartId: string): Promise<{ userId: string } | { error: string }> {
   const u = await requireUser();
   if ("error" in u) return u;
-  if (!UUID_RE.test(chartId)) return { error: "Lá số không tồn tại" };
+  if (!UUID_RE.test(chartId)) return { error: "Hồ sơ không tồn tại" };
   const row = await getDB().prepare("select 1 as x from charts where id = ?1 and user_id = ?2").bind(chartId, u.userId).first();
-  return row ? u : { error: "Bạn không có quyền với lá số này" };
+  return row ? u : { error: "Bạn không có quyền với hồ sơ này" };
 }
 
 function siteOrigin(): string {
@@ -62,7 +62,7 @@ function siteOrigin(): string {
       return `${proto}://${host}${BASE_PATH}`;
     }
   } catch { /* ngoài request */ }
-  return process.env.BETTER_AUTH_URL ?? SITE_URL;
+  return SITE_URL;
 }
 
 const canWrite = (scope: unknown) => String(scope ?? "").split(" ").includes(SCOPE_WRITE);

@@ -37,7 +37,7 @@ function Shell({ children }: { children: ReactNode }) {
       <a href={withBase("/")} style={{ marginTop: 18, display: "inline-flex", alignItems: "center", gap: 8, color: "var(--ink-faint)", fontSize: 14, textDecoration: "none" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={withBase("/logo.svg")} alt="" width={16} height={16} />
-        Tử Vi Đẩu Số
+        Story
       </a>
     </main>
   );
@@ -149,14 +149,14 @@ export default async function AuthorizePage({ searchParams }: { searchParams: SP
           <IconLink />
           <span style={{ width: 14, borderTop: "2px dotted var(--rule)" }} />
         </span>
-        <Tile label="Tử Vi Đẩu Số">
+        <Tile label="Story">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={withBase("/logo.svg")} alt="" width={32} height={32} />
         </Tile>
       </div>
 
       <h1 style={{ fontFamily: "var(--serif)", fontSize: 25, lineHeight: 1.25, fontWeight: 500, margin: "0 0 8px", textAlign: "center", overflowWrap: "anywhere" }}>
-        <strong style={{ fontWeight: 600 }}>{client.client_name}</strong> muốn truy cập tài khoản Tử Vi của bạn
+        <strong style={{ fontWeight: 600 }}>{client.client_name}</strong> muốn truy cập tài khoản Story của bạn
       </h1>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 14, color: "var(--ink-soft)", minWidth: 0 }}>
         {verified && (
@@ -202,11 +202,11 @@ export default async function AuthorizePage({ searchParams }: { searchParams: SP
         <div style={{ borderBottom: "1px solid var(--line)" }}>
           <Perm
             icon={<IconEye />}
-            title="Xem lá số trong tài khoản"
+            title="Xem hồ sơ trong tài khoản"
             desc={
               total === 0
-                ? "Tài khoản chưa có lá số nào."
-                : `${visible} lá số: thông tin sinh, 12 cung, vận hạn và luận giải đã lưu.${hidden ? ` ${hidden} lá số bạn đã ẩn khỏi agent sẽ không được thấy.` : ""}`
+                ? "Tài khoản chưa có hồ sơ nào."
+                : `${visible} hồ sơ: thông tin sinh, 12 cung, vận hạn và luận giải đã lưu.${hidden ? ` ${hidden} hồ sơ bạn đã ẩn khỏi agent sẽ không được thấy.` : ""}`
             }
           />
         </div>
@@ -214,10 +214,10 @@ export default async function AuthorizePage({ searchParams }: { searchParams: SP
           <label style={{ display: "block", cursor: "pointer", borderBottom: "1px solid var(--line)" }}>
             <Perm
               icon={<IconPen />}
-              title="Tạo lá số mới và sửa thông tin sinh"
+              title="Tạo hồ sơ mới và sửa thông tin sinh"
               desc="Mỗi thay đổi lưu thành một phiên bản trong lịch sử, bạn khôi phục được bất cứ lúc nào."
               control={
-                <input type="checkbox" name="allow_write" value="1" defaultChecked aria-label="Cho phép tạo và sửa lá số" style={{ width: 20, height: 20, marginTop: 1, accentColor: "var(--accent)", flexShrink: 0, cursor: "pointer" }} />
+                <input type="checkbox" name="allow_write" value="1" defaultChecked aria-label="Cho phép tạo và sửa hồ sơ" style={{ width: 20, height: 20, marginTop: 1, accentColor: "var(--accent)", flexShrink: 0, cursor: "pointer" }} />
               }
             />
           </label>
@@ -227,7 +227,7 @@ export default async function AuthorizePage({ searchParams }: { searchParams: SP
         <Perm
           icon={<IconBan />}
           tone="muted"
-          title="Xoá lá số, đổi chế độ công khai, đọc nhật ký"
+          title="Xoá hồ sơ, đổi chế độ công khai, đọc nhật ký"
           desc="Agent cũng không thể tạo luận giải mới bằng hạn mức của bạn."
         />
 

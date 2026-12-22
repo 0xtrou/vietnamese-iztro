@@ -15,13 +15,13 @@ import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 import { Analytics } from "@/components/Analytics";
 import { SITE_URL, withBase } from "@/lib/base-path";
 
-const SITE_NAME = "Tử Vi Đẩu Số Việt";
-const TAGLINE = "Dùng Tử Vi để hiểu vạn vật";
+const SITE_NAME = "Story";
+const TAGLINE = "Câu chuyện về bạn";
 const DESCRIPTION =
-  "Ứng dụng tra cứu lá số Tử Vi Đẩu Số tiếng Việt — khung Bản chất × Bài học × ba tầng đọc (truyền thống / tâm lý / tâm linh). Dùng Tử Vi để hiểu vạn vật.";
+  "Story kể câu chuyện về bạn từ ngày giờ sinh. Đọc bằng tiếng Việt qua lá số Tử Vi, lá số Hoàng Đạo, Thần số học, Cân xương và Cao Ly Đầu Hình.";
 
 export const metadata: Metadata = {
-  // metadataBase có path /iztro: Next nối path này vào canonical / OG / twitter image tương đối.
+  // metadataBase có path /story: Next nối path này vào canonical / OG / twitter image tương đối.
   metadataBase: new URL(SITE_URL),
   title: {
     default: `${SITE_NAME} — ${TAGLINE}`,

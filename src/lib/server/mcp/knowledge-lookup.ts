@@ -1,5 +1,5 @@
 /**
- * lookup_knowledge — tra cứu kiến thức tĩnh (sao / cung / Tứ Hóa / độ sáng / chi / cách cục / vòng Tràng Sinh / Thân cư / Lai Nhân cung / Cân xương) từ D1.
+ * lookup_knowledge — tra cứu kiến thức tĩnh (sao / cung / Tứ Hóa / độ sáng / chi / cách cục / vòng Tràng Sinh / Thân cư / Lai Nhân cung / Cân xương / Hoàng Đạo / Thần số học / Cao Ly) từ D1.
  * search_knowledge — tìm toàn văn (không dấu, nhiều từ, xếp hạng, trích đoạn) trên cùng các mục đó. Chỉ đọc.
  * Kho nhỏ (vài trăm mục) và đã cache trong isolate → tìm trong bộ nhớ, không cần bảng FTS.
  */
@@ -7,10 +7,11 @@
 import { getDB, parseJsonColumns } from "@/lib/db/d1";
 import { KNOWLEDGE_JSON_COLUMNS } from "@/lib/db/knowledge-json-columns";
 import type { CanXuongPoem, CanXuongPublicInterpretation } from "@/lib/can-xuong-interpretation";
+import { loadBoMon, type Discipline } from "@/lib/server/bo-mon-db";
 import { loadKnowledgeDump } from "@/lib/server/knowledge-db";
 import { PALACE_GROUPS, TRANG_SINH_TRIADS, type PalaceGroupKey, type TrangSinhTriadKey } from "@/lib/trang-sinh";
 
-export const KNOWLEDGE_KINDS = ["star", "palace", "mutagen", "brightness", "branch", "cach_cuc", "trang_sinh", "than_cu", "lai_nhan", "can_xuong"] as const;
+export const KNOWLEDGE_KINDS = ["star", "palace", "mutagen", "brightness", "branch", "cach_cuc", "trang_sinh", "than_cu", "lai_nhan", "can_xuong", "hoang_dao", "than_so", "cao_ly"] as const;
 export type KnowledgeKind = (typeof KNOWLEDGE_KINDS)[number];
 
 export function fold(s: string): string {
@@ -99,6 +100,25 @@ async function canXuongEntries(): Promise<Entry[]> {
   });
 }
 
+const DISCIPLINE: Partial<Record<KnowledgeKind, Discipline>> = { hoang_dao: "hoangdao", than_so: "thanso", cao_ly: "caoly" };
+const NOTE_VI: Record<string, string> = {
+  sun: "Mặt Trời ở cung này", moon: "Mặt Trăng ở cung này", asc: "Cung Mọc là cung này",
+  color: "Màu", tone: "Nốt nhạc", birth: "Là số đường đời", name: "Là số sứ mệnh", vowel: "Là số linh hồn", old: "Nghĩa lời cổ",
+  person: "Là số nhân cách", mature: "Là số trưởng thành", attitude: "Là số thái độ", day: "Là số năng lực tự nhiên", mind: "Là số tư duy", balance: "Là số cân bằng",
+  approach: "Trong số tên gọi", cycle: "Trong chu kỳ đường đời", peak: "Ở đỉnh kim tự tháp", missing: "Khi thiếu trong họ tên", passion: "Khi trội trong họ tên",
+  one: "Có một lần trong ngày sinh", two: "Có hai lần", many: "Từ ba lần",
+  work: "Công việc", bond: "Tình cảm", money: "Tiền bạc", month: "Là tháng cá nhân", node: "Giao điểm Bắc ở cung này"
+};
+async function boMonEntries(kind: KnowledgeKind, discipline: Discipline): Promise<Entry[]> {
+  return Object.values(await loadBoMon(discipline)).map((r) => ({
+    kind, title: r.title, keys: [r.title, r.key], listName: r.title,
+    fields: {
+      "Bản chất": r.essence, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side,
+      ...Object.fromEntries(Object.entries(r.notes ?? {}).flatMap(([k, v]) => (NOTE_VI[k] ? [[NOTE_VI[k], v]] : []))),
+    },
+  }));
+}
+
 interface Entry {
   kind: KnowledgeKind;
   /** Tiêu đề khi in ra. */
@@ -120,6 +140,8 @@ async function entriesOf(kind: KnowledgeKind): Promise<Entry[]> {
     }));
   }
   if (kind === "can_xuong") return canXuongEntries();
+  const discipline = DISCIPLINE[kind];
+  if (discipline) return boMonEntries(kind, discipline);
   const dump = await loadKnowledgeDump();
   switch (kind) {
     case "star":

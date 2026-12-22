@@ -86,9 +86,9 @@ export function AccountMenu({ infoHref, compact }: { infoHref?: string; compact?
             <span style={{ overflowWrap: "anywhere", minWidth: 0, fontSize: 14, fontWeight: 500 }}>{user.name || "Tài khoản"}</span>
             <span style={{ overflowWrap: "anywhere", minWidth: 0, fontSize: 12, color: "var(--ink-faint)" }}>{user.email}</span>
           </div>
-          <Link href="/" role="menuitem" className="nav-item" style={menuItemStyle}>Lá số của tôi</Link>
+          <Link href="/" role="menuitem" className="nav-item" style={menuItemStyle}>Hồ sơ của tôi</Link>
           <Link href="/tai-khoan" role="menuitem" className="nav-item" style={menuItemStyle}>Tài khoản</Link>
-          {infoHref && <Link href={infoHref} role="menuitem" className="nav-item" style={menuItemStyle}>Thông tin lá số</Link>}
+          {infoHref && <Link href={infoHref} role="menuitem" className="nav-item" style={menuItemStyle}>Thông tin hồ sơ</Link>}
           <Link href="/tai-khoan/ket-noi" role="menuitem" className="nav-item" style={menuItemStyle}>Kết nối agent</Link>
           <Link href="/science" role="menuitem" className="nav-item" style={menuItemStyle}>Nguyên tắc phản chiếu</Link>
           <button type="button" role="menuitem" className="nav-item nav-m-only" style={menuItemStyle} onClick={cycle}>

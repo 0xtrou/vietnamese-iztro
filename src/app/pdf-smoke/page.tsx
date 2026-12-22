@@ -34,8 +34,8 @@ const SMOKE_BIRTH: BirthInput = {
 function buildSmokeDoc(): PdfDocDefinition {
   return {
     info: {
-      title: "Tử Vi — Kiểm tra tệp PDF",
-      author: "Tử Vi Đẩu Số Việt",
+      title: "Story — Kiểm tra tệp PDF",
+      author: "Story",
       subject: "Kiểm tra phông tiếng Việt cho tệp PDF",
     },
     content: [

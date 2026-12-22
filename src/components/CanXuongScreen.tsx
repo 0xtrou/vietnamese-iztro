@@ -20,11 +20,11 @@ export function CanXuongScreen({ chartId, input, isOwner = false, result, poem, 
         active="canxuong"
         isOwner={isOwner}
         input={input}
-        subBar={<DetailBar backHref={`/chart/${chartId}`} trail={[<Crumb key="c" strong>Cân xương</Crumb>]} />}
+        subBar={<DetailBar backHref={`/chart/${chartId}/tong-quan`} backLabel="Tổng quan" trail={[<Crumb key="c" strong>Cân xương</Crumb>]} />}
       />
 
       <main className="screen-main cx">
-        <section>
+        <section id="can-luong">
           <div className="cx-open">
             <h1>Cân xương được <span>{result.totalWeight}</span></h1>
             <p>
@@ -46,7 +46,7 @@ export function CanXuongScreen({ chartId, input, isOwner = false, result, poem, 
         </section>
 
         {poem && (
-          <section className="cx-section cx-poem">
+          <section id="bai-ca" className="cx-section cx-poem">
             <header>
               <h2>Bài ca {female ? "nữ" : "nam"}</h2>
               <p className="cx-dim">Mức {result.totalWeight}</p>
@@ -69,7 +69,7 @@ export function CanXuongScreen({ chartId, input, isOwner = false, result, poem, 
           </section>
         )}
 
-        <section className="cx-section">
+        <section id="doc-hom-nay" className="cx-section">
           <div className="cx-read">
             <div>
               <h2>Đọc cho hôm nay</h2>
@@ -92,7 +92,7 @@ export function CanXuongScreen({ chartId, input, isOwner = false, result, poem, 
           )}
         </section>
 
-        <section className="cx-section cx-method">
+        <section id="cach-tinh" className="cx-section cx-method">
           <h2>Cách tính</h2>
           <div>
             {result.caveats.map((c) => <p key={c}>{c}</p>)}

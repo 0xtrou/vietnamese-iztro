@@ -493,8 +493,8 @@ function buildDocShell(
 
   return {
     info: {
-      title: `Tử Vi Đẩu Số — ${docName} — ${titleSuffix}`,
-      author: "opensource.solo.engineer/iztro",
+      title: `Story — ${docName} — ${titleSuffix}`,
+      author: "opensource.solo.engineer/story",
       subject: subjectText,
     },
     pageSize: "A4",

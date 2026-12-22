@@ -43,5 +43,9 @@ export const KNOWLEDGE_JSON_COLUMNS: Record<string, readonly string[]> = {
   ],
   "tuvi_can_xuong_nu": [
     "themes"
+  ],
+  "tuvi_bo_mon": [
+    "notes",
+    "citations"
   ]
 };

@@ -2,6 +2,7 @@
  * iztro service — façade over the iztro library + period helpers + persistence.
  */
 
+import type { BirthMoment } from "./birth-moment";
 import "./viet-calendar";
 import { astro } from "iztro";
 import type { IFunctionalAstrolabe } from "iztro/lib/astro/FunctionalAstrolabe";
@@ -93,6 +94,8 @@ export interface BirthInput {
   isLeapMonth?: boolean;
   birthPlace?: string;
   options?: Partial<ChartOptions>;
+  /** Giờ đồng hồ và nơi sinh chính xác, chỉ dùng cho Hoàng Đạo. */
+  moment?: BirthMoment;
 }
 
 export interface ValidationResult {

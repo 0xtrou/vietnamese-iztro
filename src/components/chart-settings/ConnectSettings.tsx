@@ -24,13 +24,13 @@ const ACTOR_LABEL = (v: ChartVersion) =>
 
 function actionLabel(v: ChartVersion): string {
   switch (v.action) {
-    case "create": return "Tạo lá số";
+    case "create": return "Tạo hồ sơ";
     case "import": return "Nhập từ máy này";
     case "update": return "Sửa thông tin";
     case "visibility": return v.isPublic ? "Bật công khai" : "Chuyển riêng tư";
     case "restore": return `Khôi phục bản ${v.restoredFrom ?? "?"}`;
-    case "hide": return "Ẩn lá số";
-    case "unhide": return "Mở lại lá số";
+    case "hide": return "Ẩn hồ sơ";
+    case "unhide": return "Mở lại hồ sơ";
     default: return "Thay đổi";
   }
 }
@@ -139,7 +139,7 @@ function History({ chartId }: { chartId: string }) {
               </dl>
               {canRestore && (confirm === v.version ? (
                 <div className="pg-panel" style={{ background: "var(--accent-soft)" }}>
-                  <p>Đưa thông tin sinh về bản {v.version}? Bản hiện tại vẫn nằm trong lịch sử. Luận giải đã lưu của lá số sẽ bị xoá vì không còn khớp. Chế độ công khai giữ nguyên.</p>
+                  <p>Đưa thông tin sinh về bản {v.version}? Bản hiện tại vẫn nằm trong lịch sử. Luận giải đã lưu của hồ sơ sẽ bị xoá vì không còn khớp. Chế độ công khai giữ nguyên.</p>
                   <div className="pg-actions">
                     <SpinBtn disabled={busy} onClick={() => setConfirm(null)}>Huỷ</SpinBtn>
                     <SpinBtn className="btn btn-primary" loading={busy} onClick={() => restore(v.version)}>{busy ? "Đang khôi phục…" : "Khôi phục"}</SpinBtn>
@@ -191,14 +191,14 @@ export function ConnectSettings({ chartId }: { chartId: string }) {
 
   return (
     <>
-      <Section title="Quyền xem của agent" desc="Tắt để ẩn riêng lá số này khỏi mọi ứng dụng và token. Nhật ký quan sát không bao giờ được chia sẻ với agent.">
+      <Section title="Quyền xem của agent" desc="Tắt để ẩn riêng hồ sơ này khỏi mọi ứng dụng và token. Nhật ký quan sát không bao giờ được chia sẻ với agent.">
         <div className="pg-list">
           <div className="pg-item">
-            <span><b>Agent thấy lá số này</b><span className="pg-dim">{enabled === null ? (error ? "Chưa rõ" : "Đang tải…") : enabled ? "Đang bật" : "Đang tắt"}</span></span>
-            {enabled !== null && <Switch on={enabled} loading={saving} label="Cho agent thấy lá số này" onToggle={toggle} />}
+            <span><b>Agent thấy hồ sơ này</b><span className="pg-dim">{enabled === null ? (error ? "Chưa rõ" : "Đang tải…") : enabled ? "Đang bật" : "Đang tắt"}</span></span>
+            {enabled !== null && <Switch on={enabled} loading={saving} label="Cho agent thấy hồ sơ này" onToggle={toggle} />}
           </div>
           <Link href="/tai-khoan/ket-noi" className="pg-item">
-            <span><b>Địa chỉ MCP, ứng dụng và token</b><span className="pg-dim">Dùng chung cho mọi lá số, quản lý ở Tài khoản</span></span>
+            <span><b>Địa chỉ MCP, ứng dụng và token</b><span className="pg-dim">Dùng chung cho mọi hồ sơ, quản lý ở Tài khoản</span></span>
             <IconChevronDown size={18} />
           </Link>
         </div>

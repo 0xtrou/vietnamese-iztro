@@ -13,6 +13,7 @@ import {
   type Gender,
 } from "@/lib/iztro-service";
 import { Section, SpinBtn, Switch } from "@/components/agent/agent-ui";
+import { useScrollToHash } from "@/components/detail/anchors";
 import { clearJournal } from "@/lib/local-store";
 import { deleteChart, hideChart, setChartPublic, updateChart } from "@/lib/actions/chart";
 
@@ -145,6 +146,7 @@ export function ChartInfoSettings({
   input: BirthInput;
   isPublic: boolean | null;
 }) {
+  useScrollToHash();
   const router = useRouter();
   const [saved, setSaved] = useState(false);
   const [pending, startTransition] = useTransition();
@@ -195,18 +197,18 @@ export function ChartInfoSettings({
   }
 
   function handleDelete() {
-    if (!confirm(`Xoá lá số "${input.name}"? Không khôi phục được.`)) return;
+    if (!confirm(`Xoá hồ sơ "${input.name}"? Không khôi phục được.`)) return;
     setServerError(null);
     startTransition(async () => {
       // Thành công: deleteChart chuyển về trang chủ và trả undefined. Mất mạng thì ném lỗi, không tới dòng xoá nhật ký.
       const res = await deleteChart(chartId);
-      if (res && "error" in res) { setServerError(res.error ?? "Chưa xoá được lá số."); return; }
+      if (res && "error" in res) { setServerError(res.error ?? "Chưa xoá được hồ sơ."); return; }
       clearJournal(chartId);
     });
   }
 
   function handleHide() {
-    if (!confirm(`Ẩn lá số "${input.name}"? Lá số biến mất khỏi danh sách, trang lá số và link chia sẻ. Dữ liệu, lịch sử và luận giải vẫn giữ.`)) return;
+    if (!confirm(`Ẩn hồ sơ "${input.name}"? Hồ sơ biến mất khỏi danh sách, trang của hồ sơ và link chia sẻ. Dữ liệu, lịch sử và luận giải vẫn giữ.`)) return;
     setServerError(null);
     startTransition(async () => {
       const res = await hideChart(chartId);
@@ -218,7 +220,7 @@ export function ChartInfoSettings({
 
   return (
     <>
-      <Section title="Thông tin sinh" desc="Đủ ngày và giờ sinh thì mười hai cung mới an đúng chỗ.">
+      <Section title="Thông tin sinh" desc="Nhập một lần, mọi bộ môn cùng dùng. Cần đủ ngày và giờ sinh.">
         <Field label="Họ và tên" error={errors.name}>
           <input className="input" value={form.name} onChange={(e) => set("name", e.target.value)} />
         </Field>
@@ -263,8 +265,9 @@ export function ChartInfoSettings({
       </Section>
 
       <Section
+        id="cach-an-sao"
         title="Cách an sao"
-        desc="Các mốc tính khi lập lá số. Không chắc thì giữ mặc định."
+        desc="Các mốc tính khi lập lá số Tử Vi. Không chắc thì giữ mặc định."
         aside={<SpinBtn onClick={() => set("options", { ...DEFAULT_CHART_OPTIONS })}>Đặt lại mặc định</SpinBtn>}
       >
         {OPTION_DEFS.map((def) => (
@@ -297,18 +300,18 @@ export function ChartInfoSettings({
       </div>
 
       {pub !== null && (
-        <Section title="Chia sẻ">
+        <Section id="chia-se" title="Chia sẻ">
           <div className="pg-list">
             <div className="pg-item">
               <span>
                 <b>{pub ? "Công khai" : "Riêng tư"}</b>
                 <span className="pg-dim">
                   {pub
-                    ? "Ai có link đều xem được lá số và bản llm.md. Luận giải chi tiết vẫn chỉ bạn đọc."
-                    : "Chỉ bạn xem được lá số (và agent bạn cấp quyền ở trang Kết nối)."}
+                    ? "Ai có link đều xem được hồ sơ và bản llm.md. Luận giải chi tiết vẫn chỉ bạn đọc."
+                    : "Chỉ bạn xem được hồ sơ (và agent bạn cấp quyền ở trang Kết nối)."}
                 </span>
               </span>
-              <Switch on={pub} loading={pubPending} label="Công khai lá số" onToggle={togglePublic} />
+              <Switch on={pub} loading={pubPending} label="Công khai hồ sơ" onToggle={togglePublic} />
             </div>
           </div>
           {pubError && <p role="alert" className="pg-err">{pubError}</p>}
@@ -318,12 +321,12 @@ export function ChartInfoSettings({
       <Section title="Ẩn hoặc xoá">
         <div className="pg-list">
           <div className="pg-item">
-            <span><b>Ẩn lá số</b><span className="pg-dim">Ẩn khỏi danh sách, trang lá số, link chia sẻ và agent. Không xoá dữ liệu.</span></span>
-            <SpinBtn disabled={pending} onClick={handleHide}>Ẩn lá số</SpinBtn>
+            <span><b>Ẩn hồ sơ</b><span className="pg-dim">Ẩn khỏi danh sách, trang của hồ sơ, link chia sẻ và agent. Không xoá dữ liệu.</span></span>
+            <SpinBtn disabled={pending} onClick={handleHide}>Ẩn hồ sơ</SpinBtn>
           </div>
           <div className="pg-item">
-            <span><b>Xoá lá số</b><span className="pg-dim">Xoá vĩnh viễn lá số này cùng các luận giải đã tạo và nhật ký trên thiết bị này. Link chia sẻ sẽ không còn mở được.</span></span>
-            <SpinBtn className="btn btn-danger" disabled={pending} onClick={handleDelete}>Xoá lá số</SpinBtn>
+            <span><b>Xoá hồ sơ</b><span className="pg-dim">Xoá vĩnh viễn hồ sơ này cùng các luận giải đã tạo và nhật ký trên thiết bị này. Link chia sẻ sẽ không còn mở được.</span></span>
+            <SpinBtn className="btn btn-danger" disabled={pending} onClick={handleDelete}>Xoá hồ sơ</SpinBtn>
           </div>
         </div>
       </Section>

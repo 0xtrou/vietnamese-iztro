@@ -1,51 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <rect width="1200" height="630" fill="#0F0D0B"/>
-
-  <defs>
-    <radialGradient id="glow" cx="50%" cy="50%" r="60%">
-      <stop offset="0%" stop-color="#E68954" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#0F0D0B" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-
-  <!-- Logo on left -->
-  <g transform="translate(80 195) scale(0.94)">
+  <!-- Nguồn của og.png: mở /story/og.svg trong trình duyệt ở cỡ 1200x630 rồi chụp lại. -->
+  <style>@font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url(fonts/BeVietnamPro-Bold.ttf); }</style>
+  <rect width="1200" height="630" fill="#FFFEFC"/>
+  <text x="56" y="112" font-family="Be Vietnam Pro" font-size="74" font-weight="600" letter-spacing="-2.6" fill="#2A2420">Câu chuyện về bạn,</text>
+  <text x="56" y="198" font-family="Be Vietnam Pro" font-size="74" font-weight="600" letter-spacing="-2.6" fill="#2A2420">kể theo năm cách</text>
+  <svg x="1030" y="52" width="72" height="72" viewBox="0 0 256 256">
     <rect width="256" height="256" rx="56" fill="#1A1714"/>
-    <rect x="36" y="36" width="184" height="184" rx="20" fill="none" stroke="#3A2918" stroke-width="1"/>
-    <g stroke="#5A3A20" stroke-width="0.7" opacity="0.6" fill="none">
-      <circle cx="128" cy="128" r="84"/>
-      <circle cx="128" cy="128" r="62"/>
-    </g>
-    <g fill="#993C1D">
-      <circle cx="128" cy="38" r="2.6"/><circle cx="173" cy="50.06" r="2.6"/>
-      <circle cx="206" cy="83" r="2.6"/><circle cx="218" cy="128" r="2.6"/>
-      <circle cx="206" cy="173" r="2.6"/><circle cx="173" cy="205.94" r="2.6"/>
-      <circle cx="128" cy="218" r="2.6"/><circle cx="83" cy="205.94" r="2.6"/>
-      <circle cx="50" cy="173" r="2.6"/><circle cx="38" cy="128" r="2.6"/>
-      <circle cx="50" cy="83" r="2.6"/><circle cx="83" cy="50.06" r="2.6"/>
-    </g>
-    <g fill="#E68954">
-      <circle cx="128" cy="38" r="3.8"/><circle cx="218" cy="128" r="3.8"/>
-      <circle cx="128" cy="218" r="3.8"/><circle cx="38" cy="128" r="3.8"/>
-    </g>
-    <g transform="translate(128 128)">
+    <g transform="translate(128 128) scale(1.35)">
       <path d="M 0,-58 L 13,-13 L 58,0 L 13,13 L 0,58 L -13,13 L -58,0 L -13,-13 Z" fill="#E68954"/>
       <path d="M 0,-22 L 22,0 L 0,22 L -22,0 Z" fill="#F4A574"/>
       <circle r="4" fill="#1A1714"/>
     </g>
+  </svg>
+  <text x="1066" y="162" text-anchor="middle" font-family="Be Vietnam Pro" font-size="29" font-weight="600" fill="#2A2420">Story</text>
+  <g font-family="Be Vietnam Pro" font-size="21" font-weight="600">
+    <svg x="56" y="290" width="212" height="340"><rect width="212" height="360" rx="12" fill="#993C1D"/><image href="art/tuvi.webp" y="22" width="212" height="318"/><text x="18" y="38" fill="#FFF3E6">Lá số Tử Vi</text></svg>
+    <svg x="275" y="258" width="212" height="372"><rect width="212" height="392" rx="12" fill="#232F5C"/><image href="art/hoangdao.webp" y="54" width="212" height="318"/><text x="18" y="38" fill="#EDF0FC">Lá số Hoàng Đạo</text></svg>
+    <svg x="494" y="306" width="212" height="324"><rect width="212" height="344" rx="12" fill="#1F5E4C"/><image href="art/thanso.webp" y="6" width="212" height="318"/><text x="18" y="38" fill="#E9F5EC">Thần số học</text></svg>
+    <svg x="713" y="270" width="212" height="360"><rect width="212" height="380" rx="12" fill="#E2AC3F"/><image href="art/canxuong.webp" y="42" width="212" height="318"/><text x="18" y="38" fill="#2C2006">Cân xương</text></svg>
+    <svg x="932" y="294" width="212" height="336"><rect width="212" height="356" rx="12" fill="#E3A597"/><image href="art/caoly.webp" y="18" width="212" height="318"/><text x="18" y="38" fill="#3A1711">Cao Ly Đầu Hình</text></svg>
   </g>
-
-  <!-- Title (single text element, Helvetica handles Vietnamese natively) -->
-  <text x="420" y="270" font-family="Helvetica" font-size="78" font-weight="500" fill="#F0E8D8">Tử Vi Đẩu Số Việt</text>
-
-  <!-- Subtitle accent -->
-  <text x="420" y="335" font-family="Helvetica" font-size="30" font-style="italic" fill="#E68954">đọc lá số theo bản chất + bài học</text>
-
-  <!-- Captions -->
-  <text x="420" y="430" font-family="Helvetica" font-size="22" fill="#C5BBA8">12 cung × 3 tầng × 2 góc nhìn</text>
-  <text x="420" y="465" font-family="Helvetica" font-size="22" fill="#C5BBA8">Gợi ý quan sát, không phải bói.</text>
-
-  <!-- Bottom URL -->
-  <text x="80" y="585" font-family="Helvetica" font-size="18" fill="#8B8579" letter-spacing="2">IZTRO.SOLO.ENGINEER</text>
 </svg>

@@ -20,9 +20,9 @@ function metaLine(createdAt: string, lastUsedAt: string | null) {
 }
 
 /** Một mục của trang: tên + mô tả bên trái, phần làm việc bên phải (điện thoại: xếp dọc). */
-export function Section({ title, desc, aside, children }: { title: string; desc?: ReactNode; aside?: ReactNode; children: ReactNode }) {
+export function Section({ id, title, desc, aside, children }: { id?: string; title: string; desc?: ReactNode; aside?: ReactNode; children: ReactNode }) {
   return (
-    <section className="pg-row">
+    <section id={id} className="pg-row">
       <header>
         <h2>{title}</h2>
         {desc && <p>{desc}</p>}
@@ -95,16 +95,16 @@ export function TokenConsent({ busy, onCancel, onCreate }: { busy: boolean; onCa
       <div role="radiogroup" aria-label="Quyền của token" style={{ display: "grid", gap: 8 }}>
         <label className="pg-pick">
           <input type="radio" name="tok-scope" checked={!write} onChange={() => setWrite(false)} style={{ width: 18, height: 18, marginTop: 4, flexShrink: 0, accentColor: "var(--accent)" }} />
-          <span><b>Chỉ đọc</b>Xem lá số, vận hạn, luận giải đã lưu, lịch sử.</span>
+          <span><b>Chỉ đọc</b>Xem hồ sơ, vận hạn, luận giải đã lưu, lịch sử.</span>
         </label>
         <label className="pg-pick">
           <input type="radio" name="tok-scope" checked={write} onChange={() => setWrite(true)} style={{ width: 18, height: 18, marginTop: 4, flexShrink: 0, accentColor: "var(--accent)" }} />
-          <span><b>Đọc + tạo, sửa lá số</b>Mỗi lần sửa thành một phiên bản, khôi phục được ở mục Lịch sử.</span>
+          <span><b>Đọc + tạo, sửa hồ sơ</b>Mỗi lần sửa thành một phiên bản, khôi phục được ở mục Lịch sử.</span>
         </label>
       </div>
       <p className="pg-dim">
-        Token dùng được cho <strong>mọi lá số</strong> mà bạn không ẩn khỏi agent, không hết hạn cho tới khi bạn thu hồi.
-        Không token nào xoá được lá số, đổi chế độ công khai hay đọc nhật ký. Ai có token là có quyền này, đừng dán vào nơi công khai.
+        Token dùng được cho <strong>mọi hồ sơ</strong> mà bạn không ẩn khỏi agent, không hết hạn cho tới khi bạn thu hồi.
+        Không token nào xoá được hồ sơ, đổi chế độ công khai hay đọc nhật ký. Ai có token là có quyền này, đừng dán vào nơi công khai.
       </p>
       <label style={{ display: "flex", gap: 12, alignItems: "flex-start", fontSize: 14, cursor: "pointer" }}>
         <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ width: 20, height: 20, marginTop: 1, accentColor: "var(--accent)", flexShrink: 0 }} />

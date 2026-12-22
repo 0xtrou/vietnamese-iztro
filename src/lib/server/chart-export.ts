@@ -910,6 +910,6 @@ function renderChartMarkdown(j: ChartExportJson, level: ExportLevel): string {
   const prose: ProseOpts = { layers: ["truyenthong"], seen: new Set() };
   for (const p of j.palaces) L.push(renderPalace(p, level, 3, prose));
 
-  L.push("---", "", "Nguồn: Tử Vi Đẩu Số Việt (iztro + kiến thức biên soạn). Dữ liệu tính tự động; phần diễn giải là gợi ý quan sát, không phải tiên đoán.");
+  L.push("---", "", "Nguồn: Story (iztro + kiến thức biên soạn). Dữ liệu tính tự động; phần diễn giải là gợi ý quan sát, không phải tiên đoán.");
   return L.join("\n");
 }

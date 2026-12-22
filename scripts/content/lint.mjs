@@ -29,6 +29,7 @@ const TEXT_FIELDS = {
   trang_sinh: ["title", "essence", "description", "light_side", "shadow_side"],
   than_cu: ["title", "essence", "description", "light_side", "shadow_side"],
   lai_nhan: ["title", "essence", "description", "light_side", "shadow_side"],
+  bo_mon: ["essence", "description", "light_side", "shadow_side"],
   can_xuong_nu: ["observation_text", "light_side", "shadow_side", "observation_hint"],
   can_xuong_interpretations: ["observation_text", "light_side", "shadow_side", "observation_hint", "safety_note", "band_label_vi"],
 }[table];
@@ -58,8 +59,9 @@ const out = [];
 const openers = new Map();
 rows.forEach((r, i) => {
   const id = r.name ?? r.key ?? r.branch ?? r.total_chi ?? [r.source_palace, r.target_palace, r.mutagen_key].join("/");
-  for (const f of TEXT_FIELDS) {
-    const v = r[f];
+  const texts = table === "bo_mon" ? { ...r, ...r.notes } : r;
+  for (const f of [...TEXT_FIELDS, ...(table === "bo_mon" ? Object.keys(r.notes ?? {}) : [])]) {
+    const v = texts[f];
     if (typeof v !== "string" || !v) continue;
     for (const [re, msg] of ERRORS) if (re.test(v)) { errors++; out.push(`ERROR ${id}.${f}: ${msg} — "${v.match(re)?.[0]}"`); }
     for (const [re, limit, msg] of WARNS) { const n = (v.match(re) || []).length; if (n > limit) { warns++; out.push(`WARN  ${id}.${f}: ${msg} (${n})`); } }

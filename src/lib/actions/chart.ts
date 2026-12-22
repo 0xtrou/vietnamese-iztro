@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { getDB } from "@/lib/db/d1";
 import { getSessionUser } from "@/lib/auth/session";
 import type { BirthInput } from "@/lib/iztro-service";
+import { parseBirthMoment, type BirthMoment } from "@/lib/birth-moment";
 import { validateBirthInput } from "@/lib/birth-validate";
 import {
   createChartFor, listVersions, restoreVersion, setChartHiddenFor, setChartPublicFor, updateChartFor, type ChartVersion,
@@ -42,7 +43,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
  */
 export async function createChart(input: BirthInput): Promise<{ id: string } | { error: string }> {
   const user = await getSessionUser();
-  if (!user) return { error: "Bạn cần đăng nhập để tạo lá số" };
+  if (!user) return { error: "Bạn cần đăng nhập để tạo hồ sơ" };
 
   let id: string;
   try {
@@ -97,8 +98,8 @@ export async function getChart(id: string): Promise<ChartRow | null> {
  */
 export async function updateChart(id: string, input: BirthInput): Promise<{ ok: true } | { error: string }> {
   const user = await getSessionUser();
-  if (!user) return { error: "Bạn cần đăng nhập để sửa lá số" };
-  if (!UUID_RE.test(id)) return { error: "Lá số không tồn tại" };
+  if (!user) return { error: "Bạn cần đăng nhập để sửa hồ sơ" };
+  if (!UUID_RE.test(id)) return { error: "Hồ sơ không tồn tại" };
   const v = validateBirthInput(input);
   if (!v.ok) return { error: Object.values(v.errors)[0] ?? "Thông tin chưa hợp lệ" };
 
@@ -115,6 +116,23 @@ export async function updateChart(id: string, input: BirthInput): Promise<{ ok: 
   return { ok: true };
 }
 
+/** Lưu giờ đồng hồ và nơi sinh cho Hoàng Đạo (null = bỏ). Không đổi lá số Tử Vi nên giữ luận giải đã lưu. Owner-only. */
+export async function setBirthMoment(id: string, raw: BirthMoment | null): Promise<{ ok: true } | { error: string }> {
+  const moment = raw === null ? undefined : parseBirthMoment(raw);
+  if (typeof moment === "string") return { error: moment };
+  const [user, chart] = await Promise.all([getSessionUser(), getChart(id)]);
+  if (!user || chart?.user_id !== user.id) return { error: "Bạn không có quyền sửa hồ sơ này" };
+  try {
+    const r = await updateChartFor(user.id, id, { ...chart.input, moment }, { kind: "web" }, { keepReadings: true });
+    if ("error" in r) return r;
+  } catch (error) {
+    console.warn("[chart/moment] update failed", error);
+    return { error: "Chưa lưu được giờ sinh. Bạn có thể thử lại sau ít phút." };
+  }
+  revalidatePath(`/chart/${id}`, "layout");
+  return { ok: true };
+}
+
 /**
  * Bật/tắt công khai. Owner-only. Công khai = ai có link đều xem lá số, đọc bản llm.md và đọc qua MCP
  * không cần token (luận giải đã lưu vẫn chỉ chủ đọc). Lá số mới mặc định riêng tư.
@@ -122,7 +140,7 @@ export async function updateChart(id: string, input: BirthInput): Promise<{ ok: 
 export async function setChartPublic(id: string, isPublic: boolean): Promise<{ ok: true } | { error: string }> {
   const user = await getSessionUser();
   if (!user) return { error: "Bạn cần đăng nhập" };
-  if (!UUID_RE.test(id)) return { error: "Lá số không tồn tại" };
+  if (!UUID_RE.test(id)) return { error: "Hồ sơ không tồn tại" };
   try {
     const r = await setChartPublicFor(user.id, id, isPublic, { kind: "web" });
     if ("error" in r) return r;
@@ -140,13 +158,13 @@ export async function setChartPublic(id: string, isPublic: boolean): Promise<{ o
 export async function hideChart(id: string): Promise<{ ok: true } | { error: string }> {
   const user = await getSessionUser();
   if (!user) return { error: "Bạn cần đăng nhập" };
-  if (!UUID_RE.test(id)) return { error: "Lá số không tồn tại" };
+  if (!UUID_RE.test(id)) return { error: "Hồ sơ không tồn tại" };
   try {
     const r = await setChartHiddenFor(user.id, id, true, { kind: "web" });
     if ("error" in r) return r;
   } catch (error) {
     console.warn("[chart/hide] failed", error);
-    return { error: "Chưa ẩn được lá số. Bạn có thể thử lại sau ít phút." };
+    return { error: "Chưa ẩn được hồ sơ. Bạn có thể thử lại sau ít phút." };
   }
   revalidatePath("/");
   revalidatePath(`/chart/${id}`, "layout");
@@ -158,12 +176,12 @@ export async function hideChart(id: string): Promise<{ ok: true } | { error: str
  */
 export async function deleteChart(id: string) {
   const user = await getSessionUser();
-  if (!user) return { error: "Bạn cần đăng nhập để xoá lá số" };
+  if (!user) return { error: "Bạn cần đăng nhập để xoá hồ sơ" };
   try {
     await getDB().prepare("delete from charts where id = ?1 and user_id = ?2").bind(id, user.id).run();
   } catch (error) {
     console.warn("[chart/delete] delete failed", error);
-    return { error: "Chưa xoá được lá số. Bạn có thể thử lại sau ít phút." };
+    return { error: "Chưa xoá được hồ sơ. Bạn có thể thử lại sau ít phút." };
   }
   revalidatePath("/");
   redirect("/");
@@ -192,7 +210,7 @@ export async function importLocalCharts(
          values (?1, ?2, ?3, ?4, 0, ?5, ?5)
          on conflict (id) do nothing`,
       )
-      .bind(id, user.id, c.input.name?.trim() || "Lá số", JSON.stringify(c.input), createdAt);
+      .bind(id, user.id, c.input.name?.trim() || "Hồ sơ", JSON.stringify(c.input), createdAt);
     // Phiên bản 1 chỉ khi lá số vừa được chèn (chưa có lịch sử) — on conflict do nothing thì bỏ qua.
     const v1 = db
       .prepare(
@@ -220,7 +238,7 @@ export async function getChartVersions(id: string): Promise<{ versions: ChartVer
   if (!user) return { error: "Bạn cần đăng nhập" };
   try {
     const versions = await listVersions(user.id, id, 100);
-    if (!versions) return { error: "Bạn không có quyền với lá số này" };
+    if (!versions) return { error: "Bạn không có quyền với hồ sơ này" };
     return { versions };
   } catch (error) {
     console.warn("[chart/versions] failed", error);

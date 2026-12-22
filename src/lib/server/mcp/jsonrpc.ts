@@ -3,10 +3,10 @@
 import { callTool, isToolName, toolsFor, type ToolContext } from "./tools";
 
 export const SUPPORTED_PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"] as const;
-export const SERVER_INFO = { name: "tuvi", title: "Tử Vi Đẩu Số", version: "2.0.0" };
+export const SERVER_INFO = { name: "tuvi", title: "Story", version: "2.0.0" };
 
 export const INSTRUCTIONS =
-  "Máy chủ lá số Tử Vi Đẩu Số của MỘT tài khoản. Bắt đầu bằng list_charts để lấy chart_id; get_chart / get_palace / get_period để đào sâu, get_timeline cho dòng Đại hạn / Lưu niên / Tiểu hạn nhiều năm, get_can_xuong cho Cân xương (lăng kính dân gian, kèm bài ca theo giới tính), lookup_knowledge để tra khái niệm theo tên (kind=can_xuong tra bài ca nam / nữ của từng mức cân lượng, kind=lai_nhan tra Lai Nhân cung theo tên cung), search_knowledge để tìm theo nội dung. get_lens cho biết cách luận (khung + tầng) chủ đang chọn cho lá số; đọc theo cách luận đó (get_palace layer=lens). " +
+  "Story: máy chủ lá số Tử Vi Đẩu Số của MỘT tài khoản. Trong ứng dụng, mỗi chart_id là một hồ sơ (một người). Bắt đầu bằng list_charts để lấy chart_id; get_chart / get_palace / get_period để đào sâu, get_timeline cho dòng Đại hạn / Lưu niên / Tiểu hạn nhiều năm, get_can_xuong cho Cân xương (lăng kính dân gian, kèm bài ca theo giới tính), get_discipline cho lá số Hoàng Đạo, Thần số học và Cao Ly Đầu Hình của cùng hồ sơ, lookup_knowledge để tra khái niệm theo tên (kind=can_xuong tra bài ca nam / nữ của từng mức cân lượng, kind=lai_nhan tra Lai Nhân cung theo tên cung, kind=hoang_dao / than_so / cao_ly tra ba bộ môn kia), search_knowledge để tìm theo nội dung. get_lens cho biết cách luận (khung + tầng) chủ đang chọn cho lá số; đọc theo cách luận đó (get_palace layer=lens). " +
   "Khung đọc: phản chiếu, không phải bói — mô tả khuôn mẫu hành vi để tự quan sát, không dự đoán sự kiện, không khẳng định bản chất con người, kết bằng một quan sát trần thuật (không kết bằng câu hỏi). " +
   "Nếu kết nối có quyền ghi: create_chart / update_chart tạo hoặc sửa lá số (mỗi lần sửa là một phiên bản, chủ khôi phục được); set_lens đổi cách luận; hide_chart ẩn lá số (khỏi web và list_charts, không xoá), list_hidden_charts / unhide_chart xem và mở lại lá số đã ẩn. Không có thao tác xoá, không gọi LLM. Xác nhận với người dùng trước khi sửa, ẩn hoặc mở lại lá số.";
 

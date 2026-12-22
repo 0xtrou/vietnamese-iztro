@@ -10,6 +10,7 @@
 
 import { getDB, nowIso } from "@/lib/db/d1";
 import type { BirthInput, ChartOptions } from "@/lib/iztro-service";
+import { parseBirthMoment } from "@/lib/birth-moment";
 import { validateBirthInput } from "@/lib/birth-validate";
 
 export type Actor = { kind: "web" } | { kind: "token" | "oauth"; name: string };
@@ -95,6 +96,11 @@ export function sanitizeBirthInput(raw: unknown): { ok: true; input: BirthInput 
     }
     if (Object.keys(options).length) input.options = options;
   }
+  if (r.moment !== undefined && r.moment !== null) {
+    const moment = parseBirthMoment(r.moment);
+    if (typeof moment === "string") return { ok: false, error: moment };
+    input.moment = moment;
+  }
   const v = validateBirthInput(input);
   if (!v.ok) return { ok: false, error: Object.values(v.errors)[0] ?? "Thông tin chưa hợp lệ" };
   return { ok: true, input };
@@ -127,7 +133,7 @@ export async function createChartFor(
 }
 
 /**
- * Sửa thông tin sinh / tuỳ chọn. Luận giải LLM đã cache không còn đúng → xoá.
+ * Sửa thông tin sinh / tuỳ chọn. Luận giải LLM đã cache không còn đúng → xoá, trừ khi `keepReadings` (thay đổi không đụng tới lá số).
  * `expectedVersion` (tuỳ chọn): chống ghi đè khi phiên bản hiện tại đã khác.
  */
 export async function updateChartFor(
@@ -135,7 +141,7 @@ export async function updateChartFor(
   chartId: string,
   input: BirthInput,
   actor: Actor,
-  opts: { expectedVersion?: number; action?: VersionAction; restoredFrom?: number } = {},
+  opts: { expectedVersion?: number; action?: VersionAction; restoredFrom?: number; keepReadings?: boolean } = {},
 ): Promise<{ ok: true; version: number } | { error: string }> {
   if (!UUID_RE.test(chartId)) return { error: "Lá số không tồn tại" };
   const db = getDB();
@@ -148,9 +154,11 @@ export async function updateChartFor(
     db
       .prepare("update charts set name = ?1, input = ?2, updated_at = ?5 where id = ?3 and user_id = ?4")
       .bind(name, JSON.stringify({ ...input, name }), chartId, userId, nowIso()),
-    db
-      .prepare("delete from llm_cache where chart_id = ?1 and exists (select 1 from charts where id = ?1 and user_id = ?2)")
-      .bind(chartId, userId),
+    ...(opts.keepReadings ? [] : [
+      db
+        .prepare("delete from llm_cache where chart_id = ?1 and exists (select 1 from charts where id = ?1 and user_id = ?2)")
+        .bind(chartId, userId),
+    ]),
     versionInsert(db, { chartId, userId, action: opts.action ?? "update", actor, restoredFrom: opts.restoredFrom }),
   ]);
   if (!res.meta?.changes) return { error: "Bạn không có quyền sửa lá số này" };

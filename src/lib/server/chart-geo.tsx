@@ -30,7 +30,7 @@ function jsonLd(chart: ChartRow, path: string, description: string) {
     dateModified: chart.updated_at,
     isAccessibleForFree: true,
     encoding: [{ "@type": "MediaObject", encodingFormat: "text/markdown", contentUrl: `${SITE_URL}${chartLlmPath(chart.id)}` }],
-    isPartOf: { "@type": "WebSite", name: "Tử Vi Đẩu Số Việt", url: SITE_URL },
+    isPartOf: { "@type": "WebSite", name: "Story", url: SITE_URL },
   };
 }
 

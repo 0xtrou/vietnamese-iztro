@@ -526,7 +526,7 @@ export function AccountScreen({ initial, tab }: { initial: AccountOverview; tab:
         {tab === "connect" && (
           <>
             <p style={{ maxWidth: "62ch", marginBottom: 28, fontSize: 17, color: "var(--ink-soft)" }}>
-              Cho Claude, ChatGPT hay agent khác đọc (và nếu bạn cho phép, tạo hoặc sửa) lá số qua MCP. Không agent nào xoá được lá số hay đọc nhật ký.
+              Cho Claude, ChatGPT hay agent khác đọc (và nếu bạn cho phép, tạo hoặc sửa) hồ sơ qua MCP. Không agent nào xoá được hồ sơ hay đọc nhật ký.
             </p>
             <AccountAgentConnect />
           </>

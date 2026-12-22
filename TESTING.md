@@ -33,7 +33,7 @@ These exercise the live API. Need:
 
 ### Get session cookie
 
-DevTools → Application → Cookies → `https://opensource.solo.engineer/iztro` → copy `sb-<project>-auth-token` value.
+DevTools → Application → Cookies → `https://opensource.solo.engineer/story` → copy `sb-<project>-auth-token` value.
 
 ```bash
 export COOKIE='sb-hsdcwzbcqiaxzrcvqgcm-auth-token=...'
@@ -47,7 +47,7 @@ export OTHER_CHART_ID='someone-elses-chart-uuid'
 curl -s -o /tmp/r.json -w "%{http_code}\n" -X POST \
   -H "Content-Type: application/json" \
   -d "{\"scope\":\"palace\",\"cacheKey\":\"manual\",\"payload\":{\"chartId\":\"$CHART_ID\",\"layer\":\"tamly\",\"frame\":\"nature\",\"palaceName\":\"Mệnh\"}}" \
-  https://opensource.solo.engineer/iztro/api/interpret
+  https://opensource.solo.engineer/story/api/interpret
 # Expect: 401 + "Bạn cần đăng nhập"
 cat /tmp/r.json
 ```
@@ -59,7 +59,7 @@ curl -s -o /tmp/r.json -w "%{http_code}\n" -X POST \
   -H "Cookie: $COOKIE" \
   -H "Content-Type: application/json" \
   -d "{\"scope\":\"palace\",\"cacheKey\":\"manual\",\"payload\":{\"chartId\":\"$OTHER_CHART_ID\",\"layer\":\"tamly\",\"frame\":\"nature\",\"palaceName\":\"Mệnh\"}}" \
-  https://opensource.solo.engineer/iztro/api/interpret
+  https://opensource.solo.engineer/story/api/interpret
 # Expect: 403
 cat /tmp/r.json
 ```
@@ -73,7 +73,7 @@ curl -sN -X POST \
   -H "Content-Type: application/json" \
   -D /tmp/headers.txt \
   -d "{\"scope\":\"palace\",\"cacheKey\":\"$KEY\",\"payload\":{\"chartId\":\"$CHART_ID\",\"layer\":\"tamly\",\"frame\":\"nature\",\"palaceName\":\"Mệnh\",\"palaceBranch\":\"Dần\",\"heavenlyStem\":\"Giáp\",\"majorStars\":[],\"minorStars\":[],\"adjectiveStars\":[],\"detectedPatterns\":[],\"phiHoaSummary\":[],\"natalAnchor\":{\"soulBranch\":\"Dần\",\"bodyBranch\":\"Dần\"},\"birth\":{\"name\":\"X\",\"gender\":\"Nam\",\"dateLabel\":\"DL 1995-01-01\",\"timeLabel\":\"Tý\"},\"periodLabel\":\"Bản Mệnh\"}}" \
-  https://opensource.solo.engineer/iztro/api/interpret 2>&1 | head -20
+  https://opensource.solo.engineer/story/api/interpret 2>&1 | head -20
 grep -i "x-cache" /tmp/headers.txt   # Expect: X-Cache: MISS
 ```
 
@@ -85,7 +85,7 @@ curl -sN -X POST \
   -H "Content-Type: application/json" \
   -D /tmp/headers.txt \
   -d "{\"scope\":\"palace\",\"cacheKey\":\"$KEY\",\"payload\":{...same as above...}}" \
-  https://opensource.solo.engineer/iztro/api/interpret > /tmp/sse.txt
+  https://opensource.solo.engineer/story/api/interpret > /tmp/sse.txt
 grep -i "x-cache" /tmp/headers.txt   # Expect: X-Cache: HIT
 wc -l /tmp/sse.txt                    # Should be many lines (cached text replayed)
 ```
@@ -98,7 +98,7 @@ curl -sN -X POST \
   -H "Content-Type: application/json" \
   -D /tmp/headers.txt \
   -d "{\"scope\":\"palace\",\"cacheKey\":\"$KEY\",\"force\":true,\"payload\":{...}}" \
-  https://opensource.solo.engineer/iztro/api/interpret
+  https://opensource.solo.engineer/story/api/interpret
 grep -i "x-cache" /tmp/headers.txt   # Expect: X-Cache: MISS (forced)
 ```
 
@@ -112,7 +112,7 @@ for i in $(seq 1 35); do
   STATUS=$(curl -s -o /tmp/r.json -w "%{http_code}" -X POST \
     -H "Cookie: $COOKIE" -H "Content-Type: application/json" \
     -d "{\"scope\":\"palace\",\"cacheKey\":\"$KEY\",\"payload\":{\"chartId\":\"$CHART_ID\",...}}" \
-    https://opensource.solo.engineer/iztro/api/interpret)
+    https://opensource.solo.engineer/story/api/interpret)
   echo "$i: $STATUS"
   if [ "$STATUS" = "429" ]; then cat /tmp/r.json; break; fi
 done

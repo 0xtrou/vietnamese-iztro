@@ -7,17 +7,17 @@ export type SettingsSkeletonPage = "lens" | "info" | "connect" | "journal";
 const PAGE: Record<SettingsSkeletonPage, { title: string; sub: string; rows: [string, number[]][] }> = {
   lens: {
     title: "Cách luận",
-    sub: "Tầng luận và khung luận riêng cho lá số này, áp dụng cho mọi luận giải của nó.",
+    sub: "Tầng luận và khung luận riêng cho hồ sơ này, áp dụng cho mọi luận giải của nó.",
     rows: [["Tầng luận", [104, 104, 104]], ["Khung luận", [150]], ["Đang chọn", [80]]],
   },
   info: {
-    title: "Thông tin lá số",
-    sub: "Thông tin sinh, cách an sao và ai được xem lá số.",
+    title: "Thông tin hồ sơ",
+    sub: "Thông tin sinh dùng chung cho mọi bộ môn, cách an sao và ai được xem hồ sơ.",
     rows: [["Thông tin sinh", [74, 74, 74, 74]], ["Cách an sao", [96, 96, 96, 96, 96]]],
   },
   connect: {
     title: "Kết nối",
-    sub: "Agent đọc và sửa lá số này qua MCP.",
+    sub: "Agent đọc và sửa hồ sơ này qua MCP.",
     rows: [["Quyền xem của agent", [150]], ["Lịch sử thay đổi", [150]]],
   },
   journal: {

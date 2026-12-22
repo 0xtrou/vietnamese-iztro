@@ -260,7 +260,7 @@ function OverviewBook({
         <>
           {!isOwner ? (
             <div style={{ padding: "14px 16px", border: "1px solid var(--rule-soft)", borderRadius: 14, background: "var(--paper-raised)", fontSize: 13, color: "var(--ink-soft)", textAlign: "center" }}>
-              Luận giải chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ dữ kiện ở mục Dữ kiện.
+              Luận giải chỉ dành cho chủ hồ sơ. Bạn vẫn xem được toàn bộ dữ kiện ở mục Dữ kiện.
               <SignInHint />
             </div>
           ) : narrow ? (
@@ -757,7 +757,7 @@ function DomainPhase2({
           lineHeight: 1.6,
         }}
       >
-        Luận giải khía cạnh chỉ dành cho chủ lá số.
+        Luận giải khía cạnh chỉ dành cho chủ hồ sơ.
         <SignInHint />
       </div>
     );
@@ -1006,7 +1006,7 @@ function ChartFrameSynthesis({
           fontStyle: "italic",
         }}
       >
-        Luận giải khung lá số chỉ dành cho chủ lá số.
+        Luận giải khung lá số chỉ dành cho chủ hồ sơ.
         <SignInHint />
       </div>
     );

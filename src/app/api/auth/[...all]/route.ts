@@ -4,7 +4,7 @@ import { BASE_PATH } from "@/lib/base-path";
 export const dynamic = "force-dynamic";
 
 /**
- * Router của Better Auth khớp theo basePath đầy đủ (/iztro/api/auth, xem src/lib/auth/server.ts), nhưng request tới
+ * Router của Better Auth khớp theo basePath đầy đủ (/story/api/auth, xem src/lib/auth/server.ts), nhưng request tới
  * route handler có thể đã bị Next/OpenNext bỏ basePath (/api/auth/…) → thêm lại cho khớp.
  */
 function withAppBase(request: Request): Request {

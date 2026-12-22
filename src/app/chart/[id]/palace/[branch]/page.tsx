@@ -11,7 +11,7 @@ import { PalaceShell } from "./PalaceShellLazy";
 
 export async function generateMetadata({ params }: { params: { id: string, branch: string } }): Promise<Metadata> {
   const chart = await getChart(params.id);
-  if (!chart) return { title: "Lá số không tồn tại" };
+  if (!chart) return { title: "Hồ sơ không tồn tại" };
   return withChartGeoMetadata(chart, `/chart/${chart.id}/palace/${params.branch}`, { title: `Cung ${decodeURIComponent(params.branch)} — ${chart.name}` });
 }
 

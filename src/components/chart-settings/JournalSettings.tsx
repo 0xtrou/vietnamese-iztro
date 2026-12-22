@@ -23,7 +23,7 @@ type Draft = { palace: string; answer: string };
 const readDraft = (chartId: string): Draft | null => { try { return JSON.parse(sessionStorage.getItem(draftKey(chartId)) ?? "null"); } catch { return null; } };
 const keepDraft = (chartId: string, d: Draft) => { try { sessionStorage.setItem(draftKey(chartId), JSON.stringify(d)); } catch { /* không có nháp cũng được */ } };
 
-const place = (e: JournalEntry) => (e.palace ? `Cung ${e.palace}` : "Cả lá số");
+const place = (e: JournalEntry) => (e.palace ? `Cung ${e.palace}` : "Ghi chung");
 
 export function JournalSettings({ chartId, chartName }: { chartId: string; chartName: string }) {
   const search = useSearchParams();
@@ -89,7 +89,7 @@ export function JournalSettings({ chartId, chartName }: { chartId: string; chart
             <label className="pg-field">
               <span>Ghi về</span>
               <select className="select" value={palace} onChange={(e) => { write({ palace: e.target.value, answer }); setHint(0); }}>
-                <option value="">Cả lá số</option>
+                <option value="">Ghi chung</option>
                 {PALACES.map((p) => <option key={p} value={p}>Cung {p}</option>)}
               </select>
             </label>
@@ -121,13 +121,13 @@ export function JournalSettings({ chartId, chartName }: { chartId: string; chart
           desc={entries.length ? `${entries.length} ghi chép, mới nhất ở trên.` : undefined}
           aside={entries.length > 0 && <button type="button" className="btn btn-ghost" onClick={download}>Tải về dạng chữ</button>}
         >
-          {entries.length === 0 && <p className="pg-dim">Chưa có ghi chép nào cho lá số này.</p>}
+          {entries.length === 0 && <p className="pg-dim">Chưa có ghi chép nào cho hồ sơ này.</p>}
           {used.length > 1 && (
             <label className="pg-field">
               <span>Lọc theo</span>
               <select className="select" value={filter} onChange={(e) => setFilter(e.target.value)}>
                 <option value="*">Tất cả</option>
-                {used.map((p) => <option key={p} value={p}>{p ? `Cung ${p}` : "Cả lá số"}</option>)}
+                {used.map((p) => <option key={p} value={p}>{p ? `Cung ${p}` : "Ghi chung"}</option>)}
               </select>
             </label>
           )}

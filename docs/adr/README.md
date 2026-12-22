@@ -17,3 +17,7 @@ Quyết định về nội dung Tử Vi (đối chiếu Thái Thứ Lang) nằm 
 | [0010](0010-doc-cuon-man-rong-lat-trang-dien-thoai.md) | Màn rộng đọc cuộn, điện thoại đọc sách lật trang | Phát hành 2026-12-22 |
 | [0011](0011-sao-luu-va-lop-van.md) | Sao lưu theo Tân Biên và chỗ các lớp vận gặp nhau | Phát hành 2026-12-22 |
 | [0012](0012-nhat-ky-quan-sat.md) | Nhật ký quan sát chỉ nằm trên thiết bị | Phát hành 2026-12-22 |
+| [0013](0013-nav-bo-mon-va-ho-so.md) | Nav theo bộ môn, một hồ sơ cho mọi bộ môn | Phát hành 2026-12-22 |
+| [0014](0014-story-va-dia-chi-moi.md) | Đổi tên thành Story, địa chỉ /story | Phát hành 2026-12-22 |
+| [0015](0015-nam-tap-sach.md) | Trang giới thiệu và Tổng quan dùng chung "năm tập sách" | Phát hành 2026-12-22 |
+| [0016](0016-ba-bo-mon-moi.md) | Hoàng Đạo, Thần số học, Cao Ly Đầu Hình: nguồn và các chỗ tự chọn | Phát hành 2026-12-22 |
