@@ -4,6 +4,7 @@
  * Đường dẫn của trang cung ("← Lá số / Nhóm … / Cung · Can Chi" + chip giai đoạn + nút cung trước / sau).
  * Dùng chung cho PalaceScreen và khung chờ khi chuyển trang (InstantNav), nên hai bên hiện giống hệt nhau.
  */
+import Link from "next/link";
 import type { Astrolabe, PeriodInfo } from "@/lib/iztro-service";
 import { MIEN_LABEL, mienOf } from "@/lib/mien";
 import { BRANCH_RING, Crumb, DetailBar, StepButton, periodQuery } from "./DetailBar";
@@ -13,11 +14,14 @@ export function PalaceDetailBar({
   chartId,
   branch,
   period,
+  stepsOnly,
 }: {
   astrolabe: Astrolabe;
   chartId: string;
   branch: string;
   period: PeriodInfo;
+  /** Chỉ hai nút cung trước / sau kèm tên (ngăn trái của khung đọc sách). */
+  stepsOnly?: boolean;
 }) {
   const palace = astrolabe.palaces.find((p) => p.earthlyBranch === branch);
   const q = periodQuery(period);
@@ -27,6 +31,15 @@ export function PalaceDetailBar({
   const nextBranch = bi >= 0 ? BRANCH_RING[(bi + 1) % 12] : null;
   const palaceHref = (b: string) => `/chart/${chartId}/palace/${encodeURIComponent(b)}${q}`;
   const nameAt = (b: string) => astrolabe.palaces.find((p) => p.earthlyBranch === b)?.name ?? b;
+
+  if (stepsOnly) {
+    return prevBranch && nextBranch ? (
+      <div className="nav-drawer-steps">
+        <Link href={palaceHref(prevBranch)} aria-label={`Cung trước: ${nameAt(prevBranch)}`}><span aria-hidden>‹</span>{nameAt(prevBranch)}</Link>
+        <Link href={palaceHref(nextBranch)} aria-label={`Cung sau: ${nameAt(nextBranch)}`}>{nameAt(nextBranch)}<span aria-hidden>›</span></Link>
+      </div>
+    ) : null;
+  }
 
   return (
     <DetailBar

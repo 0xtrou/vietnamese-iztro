@@ -149,7 +149,7 @@ export function DetailBar({
     >
       <div
         style={{
-          maxWidth: 1120,
+          maxWidth: 1440,
           margin: "0 auto",
           padding: "8px clamp(14px, 4vw, 24px)",
           display: "flex",

@@ -12,7 +12,6 @@ import {
 import type { MutagenKey } from "@/lib/iztro-service";
 import { useKnowledge } from "@/lib/knowledge-context";
 import { Skel, SkelRegion } from "@/components/skeleton/Skel";
-import { LlmBlockSkeleton } from "@/components/skeleton/LlmBlockSkeleton";
 import { useSettings } from "@/lib/settings-context";
 import {
   buildDomainKnowledgePack,
@@ -27,7 +26,8 @@ import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
 import { buildCacheKey } from "@/lib/llm-cache";
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
-import { BookReader, BookAppendix, BookAppendixSection, BookShell, BookTocItem, BookSlotActive, useReadingTab } from "./book";
+import { BookReader, BookAppendix, BookAppendixSection, BookOpening, BookShell, BookTocItem, BookSlotActive, BOOK_NARROW, useReadingTab } from "./book";
+import { useMedia } from "./map/use-layout-mode";
 import { ChartCenterInfoCard } from "./ChartCenterInfoCard";
 import { AppNav } from "./nav/AppNav";
 import { Crumb, DetailBar, chartNavInfo, periodQuery } from "./detail/DetailBar";
@@ -109,59 +109,40 @@ export function OverviewScreen({
   const { frame, layer } = useSettings();
   const { status: knowledgeStatus, index } = useKnowledge();
 
+  const narrow = useMedia(BOOK_NARROW); // màn hẹp: đọc toàn màn hình, menu của web nằm trong ngăn trái
+  const nav = (
+    <AppNav
+      chart={chartNavInfo(chartId, input)}
+      active="overview"
+      isOwner={isOwner}
+      input={input}
+      drawer={narrow}
+      subBar={narrow ? undefined :
+        <DetailBar
+          backHref={`/chart/${chartId}${periodQuery(period)}`}
+          period={period}
+          trail={[<Crumb key="o" strong>Luận giải chung</Crumb>]}
+        />
+      }
+    />
+  );
+
   return (
-    <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppNav
-        chart={chartNavInfo(chartId, input)}
-        active="overview"
-        isOwner={isOwner}
-        input={input}
-        subBar={
-          <DetailBar
-            backHref={`/chart/${chartId}${periodQuery(period)}`}
-            period={period}
-            trail={[<Crumb key="o" strong>Luận giải chung</Crumb>]}
-          />
-        }
-      />
+    <div className="book-screen" style={{ minHeight: "100vh", background: "var(--paper)" }}>
+      {narrow ? null : nav}
 
-      <main className="screen-main" style={{ maxWidth: 1120 }}>
-        <div style={{ minWidth: 0 }}>
-          <div
-            style={{
-              padding: "16px 20px",
-              background: "var(--paper-raised)",
-              border: "1px solid var(--rule-soft)",
-              borderRadius: 14,
-              marginBottom: 18,
-            }}
-          >
-            <div className="label-eyebrow" style={{ marginBottom: 6 }}>
-              Luận giải chung · {period.label}
-            </div>
-            <h1
-              className="h2-screen"
-              style={{ fontFamily: "var(--serif)", fontWeight: 500, margin: 0 }}
-            >
-              Bảy bài luận —{" "}
-              <span style={{ color: "var(--accent)" }}>
-                {index?.layerFrameByCombo.get(`${frame}|${layer}`)?.vi_label ?? layer}
-              </span>
-            </h1>
-          </div>
-
-          <OverviewBook
-            astrolabe={astrolabe}
-            chartId={chartId}
-            layer={layer}
-            frame={frame}
-            period={period}
-            isOwner={isOwner}
-            knowledgeStatus={knowledgeStatus}
-            index={index}
-          />
-        </div>
-
+      <main className="screen-main" style={{ maxWidth: 1440 }}>
+        <OverviewBook
+          nav={narrow ? nav : undefined}
+          astrolabe={astrolabe}
+          chartId={chartId}
+          layer={layer}
+          frame={frame}
+          period={period}
+          isOwner={isOwner}
+          knowledgeStatus={knowledgeStatus}
+          index={index}
+        />
       </main>
     </div>
   );
@@ -182,6 +163,7 @@ function chapterFromHash(): ChapterKey | null {
 }
 
 function OverviewBook({
+  nav,
   astrolabe,
   chartId,
   layer,
@@ -191,6 +173,8 @@ function OverviewBook({
   knowledgeStatus,
   index,
 }: {
+  /** Menu của web, có khi màn hẹp (đọc toàn màn hình). */
+  nav?: ReactNode;
   astrolabe: Astrolabe;
   chartId: string;
   layer: Layer;
@@ -223,6 +207,7 @@ function OverviewBook({
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
   const centerInfo = buildChartCenterInfo(astrolabe);
+  const lens = index?.layerFrameByCombo.get(`${frame}|${layer}`)?.vi_label ?? layer;
 
   // Mục lục nhiều chương: danh sách chương; chương đang mở hiện các mục con ngay bên dưới.
   const chapterToc = (slot: ReactNode) => (
@@ -240,7 +225,16 @@ function OverviewBook({
   );
 
   return (
-    <BookShell tab={tab} onTab={setTab} toc={tab === "doc" ? chapterToc : undefined}>
+    <BookShell
+      tab={tab}
+      onTab={setTab}
+      toc={tab === "doc" ? chapterToc : undefined}
+      chapter={{
+        prev: ci > 0 ? () => goChapter(chapters[ci - 1].key) : undefined,
+        next: ci < chapters.length - 1 ? () => goChapter(chapters[ci + 1].key) : undefined,
+      }}
+      screen={nav ? { heading: tab === "doc" ? chapters[ci].label : "Phụ lục dữ kiện", nav } : undefined}
+    >
       {tab === "doc" && (
         <>
           {!isOwner ? (
@@ -253,9 +247,9 @@ function OverviewBook({
               <div key={`${c.key}-${frame}-${layer}`} id={c.key === "khung" ? "khung-la-so" : `khia-canh-${c.key}`} hidden={c.key !== chapter}>
                 <BookSlotActive active={c.key === chapter}>
                   {c.key === "khung" ? (
-                    <ChartFrameSynthesis chartId={chartId} layer={layer} frame={frame} period={period} isOwner={isOwner} />
+                    <ChartFrameSynthesis lens={lens} chartId={chartId} layer={layer} frame={frame} period={period} isOwner={isOwner} />
                   ) : (
-                    <DomainPhase2 chartId={chartId} domain={c.key} layer={layer} frame={frame} period={period} isOwner={isOwner} />
+                    <DomainPhase2 lens={lens} chartId={chartId} domain={c.key} layer={layer} frame={frame} period={period} isOwner={isOwner} />
                   )}
                 </BookSlotActive>
               </div>
@@ -589,6 +583,7 @@ function PalaceMini({ pack }: { pack: PalaceKnowledgePack }) {
 // Phase 2 — LLM synthesis stream
 
 function DomainPhase2({
+  lens,
   chartId,
   domain,
   layer,
@@ -596,6 +591,8 @@ function DomainPhase2({
   period,
   isOwner,
 }: {
+  /** Tên cách luận đang chọn, vd "Truyền thống". */
+  lens?: string;
   chartId: string;
   domain: OverviewDomain;
   layer: Layer;
@@ -749,7 +746,7 @@ function DomainPhase2({
   if (started && !error) {
     return (
       <BookReader
-        eyebrow={`Luận giải khía cạnh${fromCache && done ? " · đã lưu" : ""}`}
+        eyebrow={`Luận giải khía cạnh · ${lens}${fromCache && done ? " · đã lưu" : ""}`}
         title={DOMAIN_LABELS[domain]}
         text={text}
         done={done}
@@ -769,112 +766,16 @@ function DomainPhase2({
   }
 
   return (
-    <div>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          marginBottom: 8,
-          gap: 8,
-          flexWrap: "wrap",
-        }}
-      >
-        <div
-          style={{
-            fontSize: 10,
-            textTransform: "uppercase",
-            letterSpacing: 0.8,
-            color: "var(--ink-faint)",
-            fontWeight: 600,
-          }}
-        >
-          Luận giải khía cạnh
-          {fromCache && done && (
-            <span
-              style={{
-                marginLeft: 8,
-                fontSize: 10,
-                color: "var(--ink-faint)",
-                textTransform: "none",
-                letterSpacing: 0,
-              }}
-              title="Đã lưu, tải lại nhanh"
-            >
-              ↩ đã lưu
-            </span>
-          )}
-        </div>
-        {!started && !loading && !probing && (
-          <button
-            onClick={() => fetchAndStream()}
-            className="btn btn-accent"
-            style={{ padding: "6px 14px", fontSize: 12 }}
-          >
-            Luận giải khía cạnh
-          </button>
-        )}
-        {probing && !started && <Skel w={150} h={30} r={8} />}
-        {loading && !started && (
-          <button type="button" disabled className="btn btn-accent" style={{ padding: "6px 14px", fontSize: 12 }}>
-            <span className="spinner" /> Đang luận giải…
-          </button>
-        )}
-        {(done || error) && (
-          <button
-            onClick={() => fetchAndStream(true)}
-            className="btn btn-ghost"
-            style={{ padding: "4px 10px", fontSize: 12 }}
-          >
-            Luận lại
-          </button>
-        )}
-        {started && !done && !error && (
-          <button type="button" disabled className="btn btn-ghost" style={{ padding: "4px 10px", fontSize: 12 }}>
-            <span className="spinner" /> Đang luận…
-          </button>
-        )}
-      </div>
-      {probing && !started ? (
-        <LlmBlockSkeleton lines={3} label="Đang kiểm tra bản luận đã lưu" />
-      ) : loading && !started ? (
-        <>
-          <LlmBlockSkeleton lines={3} label="Đang luận giải" />
-          <div className="synth-loading-row">
-          <span className="synth-spinner" />
-          <span>Đang luận giải khía cạnh… (thường mất 30-60 giây)</span>
-          </div>
-        </>
-      ) : !started ? (
-        <div
-          style={{
-            padding: "16px 14px",
-            border: "1px dashed var(--rule)",
-            borderRadius: 8,
-            background: "var(--paper-deep)",
-            fontSize: 12,
-            color: "var(--ink-faint)",
-            lineHeight: 1.55,
-            fontStyle: "italic",
-            textAlign: "center",
-          }}
-        >
-          Bạn có thể bấm &quot;Luận giải khía cạnh&quot; để xem bức tranh đan xen giữa các cung trong khía cạnh này.
-        </div>
-      ) : error ? (
-        <div
-          style={{
-            color: "var(--crimson)",
-            fontSize: 13,
-            padding: "10px 12px",
-            border: "1px solid var(--crimson)",
-            borderRadius: 8,
-          }}
-        >
-          {error}
-        </div>
-      ) : null}
-    </div>
+    <BookOpening
+      eyebrow={`Luận giải khía cạnh · ${lens}`}
+      title={DOMAIN_LABELS[domain]}
+      note="Bức tranh đan xen giữa các cung trong khía cạnh này. Đây là gợi ý quan sát, không phải tiên đoán."
+      action="Luận giải khía cạnh"
+      probing={probing}
+      loading={loading}
+      error={error}
+      onStart={() => fetchAndStream(error !== null)}
+    />
   );
 }
 
@@ -947,12 +848,15 @@ function KhungLaSoCard({
 }
 
 function ChartFrameSynthesis({
+  lens,
   chartId,
   layer,
   frame,
   period,
   isOwner,
 }: {
+  /** Tên cách luận đang chọn, vd "Truyền thống". */
+  lens?: string;
   chartId: string;
   layer: Layer;
   frame: Frame;
@@ -1091,7 +995,7 @@ function ChartFrameSynthesis({
   if (started && !error) {
     return (
       <BookReader
-        eyebrow={`Luận giải khung lá số${fromCache && done ? " · đã lưu" : ""}`}
+        eyebrow={`Luận giải khung lá số · ${lens}${fromCache && done ? " · đã lưu" : ""}`}
         title={"Khung lá số"}
         text={text}
         done={done}
@@ -1111,103 +1015,16 @@ function ChartFrameSynthesis({
   }
 
   return (
-    <div>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          marginBottom: 8,
-          gap: 8,
-          flexWrap: "wrap",
-        }}
-      >
-        <div className="label-eyebrow">
-          Luận giải khung lá số
-          {fromCache && done && (
-            <span
-              style={{
-                marginLeft: 8,
-                fontSize: 10,
-                color: "var(--ink-faint)",
-                textTransform: "none",
-                letterSpacing: 0,
-              }}
-            >
-              ↩ đã lưu
-            </span>
-          )}
-        </div>
-        {!started && !loading && !probing && (
-          <button
-            onClick={() => fetchAndStream()}
-            className="btn btn-accent"
-            style={{ padding: "6px 14px", fontSize: 12 }}
-          >
-            Luận giải khung lá số
-          </button>
-        )}
-        {probing && !started && <Skel w={150} h={30} r={8} />}
-        {loading && !started && (
-          <button type="button" disabled className="btn btn-accent" style={{ padding: "6px 14px", fontSize: 12 }}>
-            <span className="spinner" /> Đang luận giải…
-          </button>
-        )}
-        {(done || error) && (
-          <button
-            onClick={() => fetchAndStream(true)}
-            className="btn btn-ghost"
-            style={{ padding: "4px 10px", fontSize: 12 }}
-          >
-            Luận lại
-          </button>
-        )}
-        {started && !done && !error && (
-          <button type="button" disabled className="btn btn-ghost" style={{ padding: "4px 10px", fontSize: 12 }}>
-            <span className="spinner" /> Đang luận…
-          </button>
-        )}
-      </div>
-      {probing && !started ? (
-        <LlmBlockSkeleton lines={3} label="Đang kiểm tra bản luận đã lưu" />
-      ) : loading && !started ? (
-        <>
-          <LlmBlockSkeleton lines={3} label="Đang luận giải" />
-          <div className="synth-loading-row">
-          <span className="synth-spinner" />
-          <span>Đang luận giải khung lá số… (thường mất 30-60 giây)</span>
-          </div>
-        </>
-      ) : !started ? (
-        <div
-          style={{
-            padding: "16px 14px",
-            border: "1px dashed var(--rule)",
-            borderRadius: 8,
-            background: "var(--paper)",
-            fontSize: 12,
-            color: "var(--ink-faint)",
-            lineHeight: 1.55,
-            fontStyle: "italic",
-            textAlign: "center",
-          }}
-        >
-          Bạn có thể bấm &quot;Luận giải khung lá số&quot; để xem cấu trúc lá số (Mệnh × Cục × Thân × Mệnh chủ × Thân chủ).
-        </div>
-      ) : error ? (
-        <div
-          style={{
-            color: "var(--crimson)",
-            fontSize: 13,
-            padding: "10px 12px",
-            border: "1px solid var(--crimson)",
-            borderRadius: 8,
-          }}
-        >
-          {error}
-        </div>
-      ) : null}
-    </div>
+    <BookOpening
+      eyebrow={`Luận giải khung lá số · ${lens}`}
+      title="Khung lá số"
+      note="Cấu trúc lá số: Mệnh, Cục, Thân, Mệnh chủ và Thân chủ. Đây là gợi ý quan sát, không phải tiên đoán."
+      action="Luận giải khung lá số"
+      probing={probing}
+      loading={loading}
+      error={error}
+      onStart={() => fetchAndStream(error !== null)}
+    />
   );
 }
 

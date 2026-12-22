@@ -30,6 +30,8 @@ type SectionEl = ReactElement<SectionProps>;
 interface AppendixProps {
   eyebrow?: string;
   title: string;
+  /** Dòng phụ dưới tiêu đề. */
+  meta?: string;
   /** Đoạn mở đầu dưới tiêu đề (vd tóm lược cung). */
   intro?: ReactNode;
   children: ReactNode;
@@ -41,7 +43,7 @@ export function BookAppendix(props: AppendixProps) {
   return <AppendixInner {...props} />;
 }
 
-function AppendixInner({ eyebrow, title, intro, children }: AppendixProps) {
+function AppendixInner({ eyebrow, title, meta, intro, children }: AppendixProps) {
   const [prefs] = useBookPrefs();
   const slot = useBookSlot()!;
   const rootRef = useRef<HTMLDivElement>(null);
@@ -122,6 +124,7 @@ function AppendixInner({ eyebrow, title, intro, children }: AppendixProps) {
           <header className="book-chapter">
             {eyebrow ? <div className="book-eyebrow">{eyebrow}</div> : null}
             <h1 className="book-title">{title}</h1>
+            {meta ? <div className="book-meta">{meta}</div> : null}
             <div className="book-ornament" aria-hidden />
           </header>
           {intro ? <div className="book-appendix-intro">{intro}</div> : null}

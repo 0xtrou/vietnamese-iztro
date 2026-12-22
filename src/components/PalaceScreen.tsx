@@ -10,7 +10,6 @@ import {
 } from "@/lib/iztro-service";
 import { useKnowledge } from "@/lib/knowledge-context";
 import { Skel, SkelRegion } from "@/components/skeleton/Skel";
-import { LlmBlockSkeleton } from "@/components/skeleton/LlmBlockSkeleton";
 import { useSettings } from "@/lib/settings-context";
 import { buildPalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
 import { palaceDataSections } from "./PalaceCircuit";
@@ -18,7 +17,6 @@ import { Markdown as InlineMd } from "./Markdown";
 import { AppNav } from "./nav/AppNav";
 import { chartNavInfo } from "./detail/DetailBar";
 import { PalaceDetailBar } from "./detail/PalaceDetailBar";
-import { MIEN_LABEL, MIEN_VAR, mienOf } from "@/lib/mien";
 import { Markdown } from "./Markdown";
 import { useScrollToHash } from "./detail/anchors";
 import type { Frame, Layer } from "@/lib/interpretation/types";
@@ -28,7 +26,8 @@ import { TrangSinhBlock } from "./trang-sinh";
 import { CachCucBlock } from "./cach-cuc";
 import { ThanCuBlock, thanCuLabel } from "./than";
 import { bodyPalaceOf } from "@/lib/than-cung";
-import { BookAppendix, BookAppendixSection, BookReader, BookShell, useReadingTab } from "./book";
+import { BookAppendix, BookAppendixSection, BookOpening, BookReader, BookShell, BOOK_NARROW, useReadingTab } from "./book";
+import { useMedia } from "./map/use-layout-mode";
 import { withBase } from "@/lib/base-path";
 
 interface PalaceProps {
@@ -56,6 +55,7 @@ export function PalaceScreen({
 
   const { status: knowledgeStatus, index } = useKnowledge();
   const { frame, layer } = useSettings();
+  const narrow = useMedia(BOOK_NARROW); // màn hẹp: đọc toàn màn hình, menu của web nằm trong ngăn trái
 
   const pack = useMemo(() => {
     if (!palace || !index) return null;
@@ -71,61 +71,39 @@ export function PalaceScreen({
     return (
       <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
         <AppNav chart={navChart} active="palace" isOwner={isOwner} input={input} />
-        <main className="screen-main" style={{ maxWidth: 1120 }}>
+        <main className="screen-main" style={{ maxWidth: 1440 }}>
           <p style={{ color: "var(--ink-faint)" }}>Không tìm thấy cung tại chi {branch}.</p>
         </main>
       </div>
     );
   }
 
-  const mien = mienOf(palace.name);
   const bodyInfo = bodyPalaceOf(astrolabe);
   const isBodyPalace = !!bodyInfo && bodyInfo.branch === branch;
+  // Dòng phụ dưới tên cung (nhóm, can chi, giai đoạn đã có ở đường dẫn phía trên).
+  const meta = [
+    `${palace.heavenlyStem} ${palace.earthlyBranch}`,
+    palace.decadal?.range && `Đại hạn ${palace.decadal.range[0]}–${palace.decadal.range[1]}`,
+    isBodyPalace && thanCuLabel(palace.name),
+    period.kind !== "natal" && period.label,
+  ].filter(Boolean).join(" · ");
+
+  const nav = (
+    <AppNav
+      chart={navChart}
+      active="palace"
+      isOwner={isOwner}
+      input={input}
+      drawer={narrow}
+      subBar={<PalaceDetailBar astrolabe={astrolabe} chartId={chartId} branch={branch} period={period} stepsOnly={narrow} />}
+    />
+  );
 
   return (
-    <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
-      <AppNav
-        chart={navChart}
-        active="palace"
-        isOwner={isOwner}
-        input={input}
-        subBar={<PalaceDetailBar astrolabe={astrolabe} chartId={chartId} branch={branch} period={period} />}
-      />
-      <main className="screen-main" style={{ maxWidth: 1120 }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <header
-            style={{
-              background: mien ? MIEN_VAR[mien] : "var(--paper-deep)",
-              border: "1px solid var(--rule-soft)",
-              borderRadius: 14,
-              padding: "16px 20px",
-              minWidth: 0,
-            }}
-          >
-            <div className="label-eyebrow" style={{ marginBottom: 6 }}>
-              {mien ? `Nhóm ${MIEN_LABEL[mien]}` : "Cung"} · {period.label}
-            </div>
-            <h1
-              className="h1-screen"
-              style={{ fontFamily: "var(--serif)", fontWeight: 500, overflowWrap: "anywhere" }}
-            >
-              Cung {palace.name}
-              {isBodyPalace && (
-                <span
-                  role="img"
-                  aria-label="Cung Thân"
-                  style={{ marginLeft: 12, verticalAlign: "middle", fontFamily: "var(--sans)", fontSize: 13, fontWeight: 700, padding: "2px 10px", borderRadius: 999, background: "var(--accent)", color: "var(--paper)", whiteSpace: "nowrap" }}
-                >
-                  {thanCuLabel(palace.name)}
-                </span>
-              )}
-            </h1>
-            <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--ink-soft)" }}>
-              {palace.heavenlyStem} {palace.earthlyBranch}
-              {palace.decadal?.range ? ` · Đại hạn ${palace.decadal.range[0]}–${palace.decadal.range[1]}` : ""}
-            </p>
-          </header>
-          <BookShell tab={tab} onTab={setTab}>
+    <div className="book-screen" style={{ minHeight: "100vh", background: "var(--paper)" }}>
+      {narrow ? null : nav}
+      <main className="screen-main" style={{ maxWidth: 1440 }}>
+          <BookShell tab={tab} onTab={setTab} screen={narrow ? { heading: `Cung ${palace.name}`, nav } : undefined}>
           {tab === "du-kien" && (
             <>
               {knowledgeStatus === "error" && (
@@ -144,6 +122,7 @@ export function PalaceScreen({
               {(knowledgeStatus === "loading" || knowledgeStatus === "idle") && <SkeletonCircuit />}
               <BookAppendix
                 eyebrow={`Phụ lục · ${period.label}`}
+                meta={meta}
                 title={`Dữ kiện cung ${palace.name}`}
                 intro={
                   pack && (pack.palaceInfo || pack.natalPalaceName !== pack.palaceName) ? (
@@ -204,11 +183,12 @@ export function PalaceScreen({
               )}
               {isOwner && !pack && (knowledgeStatus === "loading" || knowledgeStatus === "idle") && (
                 <SkelRegion label="Đang tải khối luận giải cung">
-                  <Skel h={170} r={14} />
+                  <Skel h={560} r={6} />
                 </SkelRegion>
               )}
               {isOwner && index && pack && (
                 <SynthesisPanel
+                  meta={meta}
                   pack={pack}
                   frame={frame}
                   layer={layer}
@@ -220,7 +200,6 @@ export function PalaceScreen({
             </>
           )}
           </BookShell>
-        </div>
       </main>
     </div>
   );
@@ -242,6 +221,7 @@ function SkeletonCircuit() {
 // Phase 2 synthesis panel — inline trong sidebar (button-triggered)
 
 function SynthesisPanel({
+  meta,
   pack,
   frame,
   layer,
@@ -249,6 +229,7 @@ function SynthesisPanel({
   period,
   index,
 }: {
+  meta: string;
   pack: ReturnType<typeof buildPalaceKnowledgePack>;
   frame: Frame;
   layer: Layer;
@@ -375,6 +356,7 @@ function SynthesisPanel({
         <BookReader
           eyebrow={`Luận giải cung · ${frameRow?.vi_label ?? frame} · ${layerRow?.vi_label ?? layer}${fromCache && done ? " · đã lưu" : ""}`}
           title={`Cung ${pack.palaceName}`}
+          meta={meta}
           text={text}
           done={done}
           actions={
@@ -394,119 +376,22 @@ function SynthesisPanel({
   }
 
   return (
-    <div
-      id="luan-giai-cung"
-      style={{
-        background: "var(--paper-raised)",
-        border: "1px solid var(--rule-soft)",
-        borderRadius: 14,
-        padding: "14px 16px",
-        display: "flex",
-        flexDirection: "column",
-        gap: 10,
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          alignItems: "baseline",
-          justifyContent: "space-between",
-          gap: 8,
-          flexWrap: "wrap",
-        }}
-      >
-        <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          <div className="label-eyebrow">
-            Luận giải cung
-            {fromCache && done && (
-              <span
-                style={{
-                  marginLeft: 8,
-                  fontSize: 10,
-                  color: "var(--ink-faint)",
-                  textTransform: "none",
-                  letterSpacing: 0,
-                }}
-              >
-                ↩ đã lưu
-              </span>
-            )}
-          </div>
-          <div style={{ fontSize: 11, color: "var(--ink-faint)" }}>
-            {frameRow?.vi_label ?? frame} · {layerRow?.vi_label ?? layer}
-          </div>
-        </div>
-        {(done || error) && (
-          <button
-            onClick={() => fetchAndStream(true)}
-            className="btn btn-ghost"
-            style={{ padding: "4px 10px", fontSize: 12 }}
-          >
-            Luận lại
-          </button>
-        )}
-        {started && !done && !error && (
-          <button type="button" disabled className="btn btn-ghost" style={{ padding: "4px 10px", fontSize: 12 }}>
-            <span className="spinner" /> Đang luận…
-          </button>
-        )}
-      </div>
-
-      {probing && !started ? (
-        <LlmBlockSkeleton lines={4} label="Đang kiểm tra bản luận đã lưu" />
-      ) : loading && !started ? (
-        <>
-          <button type="button" disabled className="btn btn-accent" style={{ width: "100%", justifyContent: "center", minHeight: 42 }}>
-            <span className="spinner" /> Luận chi tiết cung này
-          </button>
-          <>
-            <LlmBlockSkeleton lines={4} label="Đang luận giải" />
-            <div className="synth-loading-row">
-            <span className="synth-spinner" />
-            <span>Đang luận giải cung… (thường mất 30-60 giây)</span>
-            </div>
-          </>
-        </>
-      ) : !started ? (
-        <>
-          <button
-            onClick={() => fetchAndStream()}
-            className="btn btn-accent"
-            style={{ width: "100%", justifyContent: "center", minHeight: 42 }}
-          >
-            Luận chi tiết cung này
-          </button>
-          <div
-            style={{
-              padding: "12px 14px",
-              border: "1px dashed var(--rule)",
-              borderRadius: 8,
-              background: "var(--paper-deep)",
-              fontSize: 12,
-              color: "var(--ink-faint)",
-              lineHeight: 1.55,
-              fontStyle: "italic",
-            }}
-          >
-            {frame === "nature"
-              ? "Luận giải cung theo bản chất sẵn có — bộ sao, môi trường phù hợp và hướng phát triển. Đây là gợi ý quan sát, không phải tiên đoán."
-              : "Luận giải cung theo khung bài học nghiệp — nhận diện bài học, chỗ lệch và hướng tự quan sát. Đây là gợi ý quan sát, không phải tiên đoán."}
-          </div>
-        </>
-      ) : error ? (
-        <div
-          style={{
-            color: "var(--crimson)",
-            fontSize: 13,
-            padding: "10px 12px",
-            border: "1px solid var(--crimson)",
-            borderRadius: 8,
-          }}
-        >
-          {error}
-        </div>
-      ) : null}
+    <div id="luan-giai-cung">
+      <BookOpening
+        eyebrow={`Luận giải cung · ${frameRow?.vi_label ?? frame} · ${layerRow?.vi_label ?? layer}`}
+        title={`Cung ${pack.palaceName}`}
+        meta={meta}
+        note={
+          frame === "nature"
+            ? "Luận giải cung theo bản chất sẵn có: bộ sao, môi trường phù hợp và hướng phát triển. Đây là gợi ý quan sát, không phải tiên đoán."
+            : "Luận giải cung theo khung bài học nghiệp: nhận diện bài học, chỗ lệch và hướng tự quan sát. Đây là gợi ý quan sát, không phải tiên đoán."
+        }
+        action="Luận chi tiết cung này"
+        probing={probing}
+        loading={loading}
+        error={error}
+        onStart={() => fetchAndStream(error !== null)}
+      />
     </div>
   );
 }
-

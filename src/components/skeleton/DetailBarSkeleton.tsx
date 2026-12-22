@@ -23,7 +23,7 @@ function DetailBarSkeletonBody({ crumbW = 120, chip = true, steps = false }: { c
     <div style={{ borderBottom: "1px solid var(--rule-soft)", background: "var(--paper)" }}>
       <div
         style={{
-          maxWidth: 1120,
+          maxWidth: 1440,
           margin: "0 auto",
           padding: "8px clamp(14px, 4vw, 24px)",
           display: "flex",

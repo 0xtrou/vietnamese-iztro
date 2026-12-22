@@ -1,8 +1,8 @@
 import { Skel } from "./Skel";
 
 /**
- * Skeleton bố cục sách (BookShell): mục lục hai phần bên trái 232px + trang sách tối đa 760px.
- * Khớp CSS .book-shell / .book-side / .book-sheet ở globals.css; ≤900px một cột, mục lục thu thành nút bấm.
+ * Skeleton bố cục sách (BookShell): mục lục hai phần bên trái 232px + trang sách rộng hết cột, hai cột chữ khi đủ chỗ.
+ * Khớp CSS .book-shell / .book-side / .book-sheet ở globals.css; ≤900px đọc toàn màn hình, thanh trên 52px.
  */
 export function BookSkeleton({ tocItems = 8 }: { tocItems?: number }) {
   return (
@@ -13,19 +13,20 @@ export function BookSkeleton({ tocItems = 8 }: { tocItems?: number }) {
         .skb-toggle { display: none; }
         .skb-part { padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; }
         .skb-item { padding: 8px 12px; display: flex; gap: 10px; align-items: center; }
-        .skb-sheet { max-width: 760px; margin: 0 auto; width: 100%; box-sizing: border-box; background: var(--paper-raised); border: 1px solid var(--rule-soft); border-radius: 6px; box-shadow: 0 1px 0 var(--rule-soft), 0 10px 30px var(--shadow); padding: 44px 56px 28px; }
-        .skb-sec { margin-top: 30px; }
+        .skb-sheet { width: 100%; height: calc(clamp(420px, 100vh - 385px, 820px) + 70px); overflow: hidden; column-gap: 80px; column-fill: auto; box-sizing: border-box; background: var(--paper-raised); border: 1px solid var(--rule-soft); border-radius: 6px; box-shadow: 0 1px 0 var(--rule-soft), 0 10px 30px var(--shadow); padding: 40px 64px 28px; margin-top: 44px; }
+        @media (min-width: 1180px) { .skb-sheet { column-count: 2; } }
+        .skb-sec { margin-top: 30px; break-inside: avoid; }
         .skb-sec-head { display: flex; gap: 12px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--rule-soft); margin-bottom: 14px; }
         @media (max-width: 900px) {
-          .skb-shell { grid-template-columns: 1fr; gap: 12px; }
-          .skb-side > :not(.skb-toggle) { display: none; }
-          .skb-toggle { display: flex; justify-content: space-between; align-items: center; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--rule-soft); border-radius: 10px; background: var(--paper-raised); }
+          .skb-shell { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; align-items: stretch; gap: 0; background: var(--paper-raised); }
+          .skb-side > :not(.skb-toggle) { display: none !important; }
+          .skb-toggle { display: flex; align-items: center; justify-content: center; height: 52px; box-sizing: border-box; border-bottom: 1px solid var(--rule-soft); background: var(--paper); }
+          .skb-sheet { margin: 0; height: auto; border: none; border-radius: 0; box-shadow: none; padding: 24px 22px; }
         }
-        @media (max-width: 640px) { .skb-sheet { padding: 28px 20px 20px; border-radius: 4px; } }
       ` }} />
       <div className="skb-shell">
         <aside className="skb-side" aria-hidden="true">
-          <div className="skb-toggle"><Skel w={90} h={13} /><Skel w={10} h={10} r={2} /></div>
+          <div className="skb-toggle"><Skel w={110} h={14} /></div>
           <div style={{ padding: "0 12px 4px" }}><Skel w={60} h={10} /></div>
           <div className="skb-part"><Skel w={46} h={10} /><Skel w={90} h={16} r={4} /></div>
           <div style={{ display: "flex", flexDirection: "column", gap: 1, marginTop: 4 }}>

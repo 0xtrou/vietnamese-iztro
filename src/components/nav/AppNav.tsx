@@ -9,6 +9,7 @@ import Link from "next/link";
  * - isOwner: chủ lá số → thêm mục "Thông tin" (sửa lá số) và "Kết nối" (MCP) trên nav
  * - input: BirthInput của lá số
  * Không còn drawer: Cách luận / Thông tin / Kết nối là trang riêng (/chart/<id>/cach-luan|thong-tin|ket-noi).
+ * - drawer: dựng thành danh sách dọc để đặt trong ngăn trái của khung đọc sách (điện thoại), thay cho thanh trên + tab bar
  * - subBar: dải phụ dưới thanh trên (đường dẫn + chuyển cung ở trang chi tiết)
  */
 import { useEffect, type ReactNode } from "react";
@@ -31,9 +32,10 @@ export interface AppNavProps {
   isOwner?: boolean;
   input?: BirthInput;
   subBar?: ReactNode;
+  drawer?: boolean;
 }
 
-export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
+export function AppNav({ chart, active, isOwner, input, subBar, drawer }: AppNavProps) {
   const { frame, layer } = useSettings();
   useBindChartLens(chart?.id, !!isOwner);
 
@@ -63,6 +65,39 @@ export function AppNav({ chart, active, isOwner, input, subBar }: AppNavProps) {
       )}
     </>
   );
+
+  if (drawer && chart) {
+    const row = (tab: AppNavTab, href: string, label: string, value?: string) => (
+      <Link href={href} className="rb-btn" aria-current={active === tab ? "page" : undefined} data-active={active === tab ? "1" : undefined}>
+        <span>{label}</span>
+        {value ? <span className="nav-drawer-value">{value}</span> : null}
+      </Link>
+    );
+    return (
+      <div className="nav-drawer">
+        <div className="nav-drawer-chart">
+          <ChartSwitcher chart={chart} compact />
+          <AccountMenu infoHref={canOwner ? `${base}/thong-tin` : undefined} compact />
+        </div>
+        {subBar}
+        <ReadingsBar
+          chartId={chart.id}
+          isOwner={isOwner}
+          input={input}
+          active={active}
+          trailing={
+            <>
+              <span className="rb-title">Lá số</span>
+              {row("map", base, "Xem lá số")}
+              {row("lens", lensHref, "Cách luận", lensLabel)}
+              {canOwner ? row("info", `${base}/thong-tin`, "Thông tin") : null}
+              {canOwner ? row("connect", `${base}/ket-noi`, "Kết nối") : null}
+            </>
+          }
+        />
+      </div>
+    );
+  }
 
   return (
     <>
