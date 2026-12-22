@@ -216,9 +216,10 @@ describe("tool vận hạn + cân xương", () => {
     const get = async (args: Record<string, unknown>) => call(p, "get_discipline", { chart_id: A, ...args });
     const bare = JSON.parse((await get({ discipline: "thanso" })).content[0].text);
     expect(bare.numbers.duong_doi).toBeGreaterThan(1);
+    expect(bare.nineYearCycle.sameNumberYears.every((yy: number) => (yy - bare.personalYear.year) % 9 === 0)).toBe(true);
     const sql = readFileSync(resolve(__dirname, "../migrations/0002_knowledge.sql"), "utf8");
     db.exec(sql.slice(sql.indexOf("DROP TABLE IF EXISTS tuvi_bo_mon;")).split("DROP TABLE IF EXISTS").slice(0, 2).join("DROP TABLE IF EXISTS"));
-    expect(db.get("select count(*) as n from tuvi_bo_mon")?.n).toBe(137);
+    expect(db.get("select count(*) as n from tuvi_bo_mon")?.n).toBe(1233);
     const sky = JSON.parse((await get({ discipline: "hoangdao" })).content[0].text);
     expect(sky.planets).toHaveLength(10);
     expect(sky.houses).toBeNull();

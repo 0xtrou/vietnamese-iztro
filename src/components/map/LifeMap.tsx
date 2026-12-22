@@ -65,7 +65,7 @@ export interface LifeMapProps {
 }
 
 export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, selected, onSelect, onOpen, onOverview, compact, pinned }: LifeMapProps) {
-  const chartId = /^\/chart\/([^/]+)/.exec(usePathname() ?? "")?.[1] ?? null;
+  const chartId = /^\/dashboard\/chart\/([^/]+)/.exec(usePathname() ?? "")?.[1] ?? null;
   const cachState = useCachCuc(astrolabe, period);
   const cachByBranch = useMemo(() => {
     const m = new Map<string, ReturnType<typeof cachLinesOf>>();
@@ -78,7 +78,7 @@ export function LifeMap({ cells, astrolabe, input, period, periodKind, phiHoa, s
     return m;
   }, [cachState]);
   const comboQuery = periodQuery(period);
-  const comboHref = useCallback((b: string) => `/chart/${chartId}/palace/${encodeURIComponent(b)}${comboQuery}`, [chartId, comboQuery]);
+  const comboHref = useCallback((b: string) => `/dashboard/chart/${chartId}/palace/${encodeURIComponent(b)}${comboQuery}`, [chartId, comboQuery]);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const refs = useRef<Record<string, HTMLDivElement | null>>({});
   const [boxes, setBoxes] = useState<Record<string, Box>>({});

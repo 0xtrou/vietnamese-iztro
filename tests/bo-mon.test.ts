@@ -1,8 +1,10 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { birthInstant, parseBirthMoment, vietnamOffset } from "@/lib/birth-moment";
+import { COMBO_KINDS, numberKeys, pairOfYears, skyKeys } from "@/lib/bo-mon-keys";
 import { caoLyScene, yearBranch, yearStem } from "@/lib/cao-ly";
 import { dignity, figures, hoangDao, placidusCusps, skyAt, type HoangDao } from "@/lib/hoang-dao";
-import { addTally, birthNumbers, birthTally, karmicDebts, LINES, lifePath, lineState, nameNumber, nameNumbers, personalMonth, personalYear, reduceNumber } from "@/lib/than-so";
+import { addTally, birthNumbers, birthTally, karmicDebts, LINES, lifePath, lineState, nameNumber, nameNumbers, nineYearRounds, peakAt, personalMonth, personalYear, reduceNumber, thanSo } from "@/lib/than-so";
 
 describe("thần số học: ví dụ in trong Balliett (1908)", () => {
   it("số họ tên và nguyên âm", () => {
@@ -52,6 +54,16 @@ describe("thần số học: các module", () => {
   it("năm và tháng cá nhân đi hết vòng chín", () => {
     expect([2026, 2027, 2035].map((yy) => personalYear(d, m, yy))).toEqual([7, 8, 7]);
     expect([1, 2, 12].map((mm) => personalMonth(7, mm))).toEqual([8, 9, 1]);
+  });
+
+  it("vòng chín năm: đủ mọi năm, đổi chu kỳ đúng ở năm số 1", () => {
+    const rounds = nineYearRounds(d, m, y);
+    expect(rounds.flat()).toEqual(Array.from({ length: rounds.flat().length }, (_, i) => y + i));
+    expect(rounds.flat().length).toBeGreaterThan(81);
+    expect(nineYearRounds(1, 1, 1920, 2026).flat()).toContain(2026);
+    expect(rounds.slice(1).every((r) => r.length === 9 && personalYear(d, m, r[0]) === 1)).toBe(true);
+    const { cycles } = birthNumbers(d, m, y);
+    expect(rounds.every((r) => new Set(r.map((yy) => peakAt(cycles, yy - y))).size === 1)).toBe(true);
   });
 
   it("các số từ họ tên", () => {
@@ -179,5 +191,44 @@ describe("giờ và nơi sinh", () => {
     const ok = { clock: "06:15", place: " Hà Nội ", lat: 21, lon: 105, extra: 1 };
     expect(parseBirthMoment(ok)).toEqual({ clock: "06:15", place: "Hà Nội", lat: 21, lon: 105 });
     for (const bad of [null, { ...ok, clock: "24:00" }, { ...ok, lat: 80 }, { ...ok, lon: "105" }, { ...ok, place: "" }, { ...ok, offset: 20 }]) expect(typeof parseBirthMoment(bad)).toBe("string");
+  });
+});
+
+describe("thư viện: mọi tổ hợp đều có bài đọc", () => {
+  const rows = readFileSync("content/bo_mon.jsonl", "utf8").trim().split("\n").map((l) => JSON.parse(l) as { key: string; kind: string });
+  const have = new Set(rows.map((r) => r.key));
+  const lacking = (volume: string, keys: Iterable<string>) => [...new Set(keys)].filter((k) => !have.has(`${volume}/${k}`));
+
+  it("khoá không trùng, kind ghép nào cũng có mục", () => {
+    expect(have.size).toBe(rows.length);
+    expect(COMBO_KINDS.filter((k) => !rows.some((r) => r.kind === k))).toEqual([]);
+  });
+
+  it("cao ly: 120 cặp", () => {
+    expect(lacking("caoly", Array.from({ length: 120 }, (_, i) => pairOfYears(i % 10, Math.floor(i / 10))))).toEqual([]);
+  });
+
+  it("thần số học: ngày sinh 1930 đến 2030, cách bốn ngày", () => {
+    const names = ["Nguyễn Văn An", "Trần Thị Bích Ngọc", "Lê Hoàng Phúc", "Đỗ Quỳnh Như", "Vũ Đức Huy", "Phan Kim", "Ai", "Hoàng Xuân Thịnh Vượng", "Lý Ý", "Bùi Sơn Tùng"];
+    const keys = new Set<string>();
+    let i = 0;
+    for (let t = Date.UTC(1930, 0, 1); t < Date.UTC(2031, 0, 1); t += 4 * 86_400_000) {
+      const at = new Date(t);
+      const solar: [number, number, number] = [at.getUTCDate(), at.getUTCMonth() + 1, at.getUTCFullYear()];
+      const { number, steps } = lifePath(...solar);
+      for (const k of numberKeys(solar[0], number, steps, thanSo(solar, names[i++ % names.length]), [1, 2, 3, 4, 5, 6, 7, 8, 9])) keys.add(k);
+    }
+    expect(lacking("thanso", keys)).toEqual([]);
+  });
+
+  it("hoàng đạo: 600 bầu trời, có và không có giờ sinh", () => {
+    const keys = new Set<string>();
+    for (let i = 0; i < 600; i++) {
+      const at = new Date(Date.UTC(1930, 0, 1) + i * 61.37 * 86_400_000);
+      for (const place of [undefined, { lat: 21.02, lon: 105.84 }]) for (const k of skyKeys({ ...skyAt(at, place), offset: 420 })) keys.add(k);
+    }
+    expect(lacking("hoangdao", keys)).toEqual([]);
+    const grid = [...Array(144)].map((_, i) => `nhat_nguyet/${i % 12}-${Math.floor(i / 12)}`);
+    expect(lacking("hoangdao", grid)).toEqual([]);
   });
 });

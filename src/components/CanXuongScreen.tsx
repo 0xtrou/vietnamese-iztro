@@ -20,7 +20,7 @@ export function CanXuongScreen({ chartId, input, isOwner = false, result, poem, 
         active="canxuong"
         isOwner={isOwner}
         input={input}
-        subBar={<DetailBar backHref={`/chart/${chartId}/tong-quan`} backLabel="Tổng quan" trail={[<Crumb key="c" strong>Cân xương</Crumb>]} />}
+        subBar={<DetailBar backHref={`/dashboard/chart/${chartId}/tong-quan`} backLabel="Tổng quan" trail={[<Crumb key="c" strong>Cân xương</Crumb>]} />}
       />
 
       <main className="screen-main cx">

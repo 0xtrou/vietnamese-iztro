@@ -207,7 +207,7 @@ export function PalaceScreen({
                 />
               )}
               {isOwner && !narrow && (
-                <Link href={`/chart/${chartId}/nhat-ky?cung=${encodeURIComponent(pack?.natalPalaceName ?? palace.name)}`} className="btn btn-ghost" style={{ display: "inline-flex", marginTop: 20, textDecoration: "none" }}>
+                <Link href={`/dashboard/chart/${chartId}/nhat-ky?cung=${encodeURIComponent(pack?.natalPalaceName ?? palace.name)}`} className="btn btn-ghost" style={{ display: "inline-flex", marginTop: 20, textDecoration: "none" }}>
                   Ghi điều bạn quan sát về cung này
                 </Link>
               )}

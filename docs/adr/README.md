@@ -21,3 +21,4 @@ Quyết định về nội dung Tử Vi (đối chiếu Thái Thứ Lang) nằm 
 | [0014](0014-story-va-dia-chi-moi.md) | Đổi tên thành Story, địa chỉ /story | Phát hành 2026-12-22 |
 | [0015](0015-nam-tap-sach.md) | Trang giới thiệu và Tổng quan dùng chung "năm tập sách" | Phát hành 2026-12-22 |
 | [0016](0016-ba-bo-mon-moi.md) | Hoàng Đạo, Thần số học, Cao Ly Đầu Hình: nguồn và các chỗ tự chọn | Phát hành 2026-12-22 |
+| [0017](0017-dashboard.md) | Trang giới thiệu ở /story, ứng dụng ở /story/dashboard | Phát hành 2026-12-22 |

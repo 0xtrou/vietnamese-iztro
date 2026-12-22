@@ -24,7 +24,7 @@ const SHELL_ASSETS = [
 const NETWORK_ONLY_PATTERNS = [
   /^\/story\/api\//,     // LLM, knowledge, interpret endpoints
   /^\/story\/auth\//,    // auth routes
-  /^\/story\/chart\//,   // Private chart pages (contain birth data)
+  /^\/story\/(dashboard\/)?(chart|tai-khoan)(\/|$)/, // Private chart + account pages (birth data)
   /^\/story\/(mcp|oauth)(\/|$)/, // MCP + OAuth
 ];
 

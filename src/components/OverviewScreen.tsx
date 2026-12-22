@@ -120,7 +120,7 @@ export function OverviewScreen({
       drawer={narrow}
       subBar={narrow ? undefined :
         <DetailBar
-          backHref={`/chart/${chartId}${periodQuery(period)}`}
+          backHref={`/dashboard/chart/${chartId}${periodQuery(period)}`}
           period={period}
           trail={[<Crumb key="o" strong>Luận giải chung</Crumb>]}
         />

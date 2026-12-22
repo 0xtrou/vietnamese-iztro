@@ -4,7 +4,7 @@ import { chartNavInfo } from "@/components/detail/DetailBar";
 
 /**
  * Khung chung cho các trang riêng của lá số (thay drawer cũ):
- *   /chart/<id>/cach-luan · /chart/<id>/thong-tin (chủ) · /chart/<id>/ket-noi (chủ) · /chart/<id>/nhat-ky (chủ)
+ *   /dashboard/chart/<id>/cach-luan · /dashboard/chart/<id>/thong-tin (chủ) · /dashboard/chart/<id>/ket-noi (chủ) · /dashboard/chart/<id>/nhat-ky (chủ)
  */
 import type { ChartRow } from "@/lib/actions/chart";
 import { AppNav, type AppNavTab } from "@/components/nav/AppNav";

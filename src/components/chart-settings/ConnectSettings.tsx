@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Trang "Kết nối" của lá số (/chart/<id>/ket-noi) — phần agent RIÊNG lá số này:
+ * Trang "Kết nối" của lá số (/dashboard/chart/<id>/ket-noi) — phần agent RIÊNG lá số này:
  *  1. Công tắc agent thấy lá số này
  *  2. Lối tắt sang Tài khoản → Kết nối agent (địa chỉ MCP, ứng dụng, token — cấp tài khoản)
  *  3. Lịch sử thay đổi của lá số — xem ai sửa gì, khôi phục phiên bản cũ
@@ -197,7 +197,7 @@ export function ConnectSettings({ chartId }: { chartId: string }) {
             <span><b>Agent thấy hồ sơ này</b><span className="pg-dim">{enabled === null ? (error ? "Chưa rõ" : "Đang tải…") : enabled ? "Đang bật" : "Đang tắt"}</span></span>
             {enabled !== null && <Switch on={enabled} loading={saving} label="Cho agent thấy hồ sơ này" onToggle={toggle} />}
           </div>
-          <Link href="/tai-khoan/ket-noi" className="pg-item">
+          <Link href="/dashboard/tai-khoan/ket-noi" className="pg-item">
             <span><b>Địa chỉ MCP, ứng dụng và token</b><span className="pg-dim">Dùng chung cho mọi hồ sơ, quản lý ở Tài khoản</span></span>
             <IconChevronDown size={18} />
           </Link>

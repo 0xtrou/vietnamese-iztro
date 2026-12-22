@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 /**
- * Trang Tài khoản (/tai-khoan): hồ sơ · đăng nhập (passkey, email OTP, Google) · mã chống lừa đảo · phiên đăng nhập.
+ * Trang Tài khoản (/dashboard/tai-khoan): hồ sơ · đăng nhập (passkey, email OTP, Google) · mã chống lừa đảo · phiên đăng nhập.
  * Không có mật khẩu.
  */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
@@ -446,11 +446,11 @@ function Sessions({ currentId }: { currentId: string | null }) {
 export type AccountTab = "profile" | "signin" | "security" | "devices" | "connect";
 
 export const ACCOUNT_TABS: { key: AccountTab; href: string; label: string }[] = [
-  { key: "profile", href: "/tai-khoan", label: "Hồ sơ" },
-  { key: "signin", href: "/tai-khoan/dang-nhap", label: "Đăng nhập" },
-  { key: "security", href: "/tai-khoan/bao-mat", label: "Bảo mật" },
-  { key: "devices", href: "/tai-khoan/thiet-bi", label: "Thiết bị" },
-  { key: "connect", href: "/tai-khoan/ket-noi", label: "Kết nối agent" },
+  { key: "profile", href: "/dashboard/tai-khoan", label: "Hồ sơ" },
+  { key: "signin", href: "/dashboard/tai-khoan/dang-nhap", label: "Đăng nhập" },
+  { key: "security", href: "/dashboard/tai-khoan/bao-mat", label: "Bảo mật" },
+  { key: "devices", href: "/dashboard/tai-khoan/thiet-bi", label: "Thiết bị" },
+  { key: "connect", href: "/dashboard/tai-khoan/ket-noi", label: "Kết nối agent" },
 ];
 
 function Tabs({ active }: { active: AccountTab }) {

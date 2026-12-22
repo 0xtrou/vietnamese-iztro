@@ -9,11 +9,12 @@ import Link from "next/link";
  * - isOwner: chủ hồ sơ → thêm "Nhật ký" và các mục sửa hồ sơ, kết nối trong Cài đặt
  * - input: BirthInput của lá số
  * Hàng dưới: Tổng quan, các bộ môn, Cài đặt (ReadingsBar + features.tsx, ADR 0013).
- * Không còn drawer: Cách luận / Nhật ký / Thông tin / Kết nối là trang riêng (/chart/<id>/cach-luan|nhat-ky|thong-tin|ket-noi).
+ * Không còn drawer: Cách luận / Nhật ký / Thông tin / Kết nối là trang riêng (/dashboard/chart/<id>/cach-luan|nhat-ky|thong-tin|ket-noi).
  * - drawer: dựng thành danh sách dọc để đặt trong ngăn trái của khung đọc sách (điện thoại), thay cho thanh trên + tab bar
  * - subBar: dải phụ dưới thanh trên (đường dẫn + chuyển cung ở trang chi tiết)
  */
 import { useEffect, type ReactNode } from "react";
+import { authClient } from "@/lib/auth/client";
 import { rememberNav } from "@/lib/nav-cache";
 import type { BirthInput } from "@/lib/iztro-service";
 import { useBindChartLens } from "@/lib/settings-context";
@@ -38,6 +39,8 @@ export interface AppNavProps {
 export function AppNav({ chart, active, isOwner, input, subBar, drawer }: AppNavProps) {
   useBindChartLens(chart?.id, !!isOwner);
 
+  // Khách xem hồ sơ công khai thì logo về trang giới thiệu, không đẩy sang đăng nhập.
+  const home = authClient.useSession().data?.user ? "/dashboard" : "/";
   const canOwner = !!(isOwner && chart && input);
 
   // Nhớ lá số đang xem để khung chờ của trang kế tiếp vẽ ngay header + đường dẫn thật (InstantNav).
@@ -49,7 +52,7 @@ export function AppNav({ chart, active, isOwner, input, subBar, drawer }: AppNav
       <div className="nav-drawer">
         <div className="nav-drawer-chart">
           <ChartSwitcher chart={chart} compact />
-          <AccountMenu infoHref={canOwner ? `/chart/${chart?.id}/thong-tin` : undefined} compact />
+          <AccountMenu infoHref={canOwner ? `/dashboard/chart/${chart?.id}/thong-tin` : undefined} compact />
         </div>
         {subBar}
         <ReadingsBar chartId={chart.id} isOwner={isOwner} input={input} active={active} drawer />
@@ -70,7 +73,7 @@ export function AppNav({ chart, active, isOwner, input, subBar, drawer }: AppNav
       >
         {/* Desktop */}
         <div className="nav-d-only nav-d-row" style={{ height: 60, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 12 }}>
-          <Link href="/" aria-label="Trang chủ" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", color: "var(--ink)", whiteSpace: "nowrap", flexShrink: 0 }}>
+          <Link href={home} aria-label="Trang chủ" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", color: "var(--ink)", whiteSpace: "nowrap", flexShrink: 0 }}>
             <IconLogo />
             <span className="nav-hide-md" style={{ fontFamily: "var(--serif)", fontSize: 19, fontWeight: 500 }}>Story</span>
           </Link>
@@ -83,7 +86,7 @@ export function AppNav({ chart, active, isOwner, input, subBar, drawer }: AppNav
           )}
           <div style={{ flexGrow: 1 }} />
           <ThemeButton />
-          <AccountMenu infoHref={canOwner ? `/chart/${chart?.id}/thong-tin` : undefined} />
+          <AccountMenu infoHref={canOwner ? `/dashboard/chart/${chart?.id}/thong-tin` : undefined} />
         </div>
 
         {/* Mobile */}
@@ -93,12 +96,12 @@ export function AppNav({ chart, active, isOwner, input, subBar, drawer }: AppNav
               <ChartSwitcher chart={chart} compact />
             </div>
           ) : (
-            <Link href="/" aria-label="Trang chủ" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", color: "var(--ink)", flex: 1, minWidth: 0 }}>
+            <Link href={home} aria-label="Trang chủ" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", color: "var(--ink)", flex: 1, minWidth: 0 }}>
               <IconLogo size={24} />
               <span style={{ fontFamily: "var(--serif)", fontSize: 18, fontWeight: 500, whiteSpace: "nowrap" }}>Story</span>
             </Link>
           )}
-          <AccountMenu infoHref={canOwner ? `/chart/${chart?.id}/thong-tin` : undefined} compact />
+          <AccountMenu infoHref={canOwner ? `/dashboard/chart/${chart?.id}/thong-tin` : undefined} compact />
         </div>
       </header>
       {chart && <ReadingsBar chartId={chart.id} isOwner={isOwner} input={input} active={active} />}

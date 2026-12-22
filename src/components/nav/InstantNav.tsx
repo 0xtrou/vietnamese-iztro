@@ -33,9 +33,9 @@ const SECTION_TAB: Record<string, AppNavTab> = {
   "nhat-ky": "journal",
 };
 
-/** Phân tích URL /chart/<id>/<section>/<branch>; null nếu không phải trang lá số. */
+/** Phân tích URL /dashboard/chart/<id>/<section>/<branch>; null nếu không phải trang lá số. */
 export function parseChartPath(pathname: string | null): { chartId: string; section: string; branch: string | null } | null {
-  const m = /^\/chart\/([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?\/?$/.exec(pathname ?? "");
+  const m = /^\/dashboard\/chart\/([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?\/?$/.exec(pathname ?? "");
   if (!m) return null;
   return { chartId: m[1], section: m[2] ?? "", branch: m[3] ? decodeURIComponent(m[3]) : null };
 }
@@ -73,10 +73,10 @@ export function InstantNav({ fallback = null }: { fallback?: React.ReactNode }) 
     subBar = <PalaceDetailBar astrolabe={astrolabe} chartId={chartId} branch={branch} period={period} />;
   } else if (section === "overview") {
     subBar = (
-      <DetailBar backHref={`/chart/${chartId}${periodQuery(period)}`} period={period} trail={[<Crumb key="o" strong>Luận giải chung</Crumb>]} />
+      <DetailBar backHref={`/dashboard/chart/${chartId}${periodQuery(period)}`} period={period} trail={[<Crumb key="o" strong>Luận giải chung</Crumb>]} />
     );
   } else if (feature) {
-    subBar = <DetailBar backHref={`/chart/${chartId}/tong-quan`} backLabel="Tổng quan" trail={[<Crumb key="c" strong>{feature.label}</Crumb>]} />;
+    subBar = <DetailBar backHref={`/dashboard/chart/${chartId}/tong-quan`} backLabel="Tổng quan" trail={[<Crumb key="c" strong>{feature.label}</Crumb>]} />;
   }
 
   return (

@@ -3,7 +3,7 @@
   "short_name": "Story",
   "description": "Câu chuyện về bạn, kể qua lá số Tử Vi, Cân xương và các bộ môn khác. Gợi ý quan sát, không phải bói.",
   "id": "/story/",
-  "start_url": "/story/",
+  "start_url": "/story/dashboard",
   "scope": "/story/",
   "display": "standalone",
   "orientation": "portrait",

@@ -140,7 +140,7 @@ export async function listAgentCharts(userId: string): Promise<AgentChart[]> {
   return results.map(toAgentChart).filter((c): c is AgentChart => c !== null);
 }
 
-/** Lá số công khai theo id (cho /chart/<id>/llm.md) — không cần đăng nhập, riêng tư hoặc đã ẩn trả null. */
+/** Lá số công khai theo id (cho /dashboard/chart/<id>/llm.md) — không cần đăng nhập, riêng tư hoặc đã ẩn trả null. */
 export async function loadPublicChart(chartId: string): Promise<ChartRow | null> {
   if (typeof chartId !== "string" || !UUID_RE.test(chartId)) return null;
   const row = await getDB()

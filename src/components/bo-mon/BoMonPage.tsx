@@ -6,6 +6,7 @@ import { useScrollToHash } from "@/components/detail/anchors";
 import { Crumb, DetailBar, chartNavInfo } from "@/components/detail/DetailBar";
 import { AppNav } from "@/components/nav/AppNav";
 import { FEATURES, type FeatureKey } from "@/components/nav/features";
+import type { BoMonEntry } from "@/lib/server/bo-mon-db";
 import { VolumeArt } from "@/components/story/Volumes";
 import "../can-xuong.css";
 import "./bo-mon.css";
@@ -31,7 +32,7 @@ export function BoMonPage({ chartId, input, isOwner, volume, title, lead, art, t
   return (
     <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
       <AppNav chart={chartNavInfo(chartId, input)} active={volume} isOwner={isOwner} input={input}
-        subBar={<DetailBar backHref={`/chart/${chartId}/tong-quan`} backLabel="Tổng quan" trail={[<Crumb key="c" strong>{label}</Crumb>]} />} />
+        subBar={<DetailBar backHref={`/dashboard/chart/${chartId}/tong-quan`} backLabel="Tổng quan" trail={[<Crumb key="c" strong>{label}</Crumb>]} />} />
       {/* ph-no-capture: mọi dữ kiện đều suy ra từ ngày sinh và họ tên. */}
       <main className="screen-main cx bm ph-no-capture">
         <section id={openId} className="bm-open" data-vol={volume}>
@@ -48,6 +49,20 @@ export function BoMonPage({ chartId, input, isOwner, volume, title, lead, art, t
         {children}
       </main>
     </div>
+  );
+}
+
+/** Một mục trong thư viện: lời đọc, còn lúc thuận và lúc nghịch thì mở ra xem. */
+export function Reading({ entry, lead }: { entry: BoMonEntry; lead?: boolean }) {
+  return (
+    <>
+      <p className={lead ? "cx-lead" : undefined}>{entry.description}</p>
+      <details className="bm-more">
+        <summary>Khi thuận, khi nghịch</summary>
+        <p><b>Khi thuận.</b> {entry.light_side}</p>
+        <p><b>Khi nghịch.</b> {entry.shadow_side}</p>
+      </details>
+    </>
   );
 }
 

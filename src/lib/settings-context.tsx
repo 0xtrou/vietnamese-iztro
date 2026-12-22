@@ -3,7 +3,7 @@
 /**
  * Cách luận (frame + layer) — RIÊNG CHO TỪNG LÁ SỐ.
  *
- * Lá số đang mở lấy từ URL (/chart/<id>…); AppNav gọi useBindChartLens(chartId, isOwner) để biết có phải chủ. Khi đổi:
+ * Lá số đang mở lấy từ URL (/dashboard/chart/<id>…); AppNav gọi useBindChartLens(chartId, isOwner) để biết có phải chủ. Khi đổi:
  *  - luôn lưu localStorage theo lá số (key: tuvi-app:lens:<chartId>) để hiện ngay;
  *  - chủ lá số: lưu thêm D1 (chart_lens) để đồng bộ mọi thiết bị, và lần mở sau lấy từ D1.
  * Ngoài lá số (trang chủ…) dùng mặc định. Áp dụng cho mọi LLM request trong lá số.
@@ -82,7 +82,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   // Lá số lấy thẳng từ URL (client-side routing: đổi lá số không remount provider) → ngay lần render đầu
   // của trang mới đã đúng cách luận của lá số đó, không chạy LLM với cách luận của lá số trước.
   const pathname = usePathname();
-  const chartId = /^\/chart\/([0-9a-f-]{36})(\/|$)/i.exec(pathname ?? "")?.[1] ?? null;
+  const chartId = /^\/dashboard\/chart\/([0-9a-f-]{36})(\/|$)/i.exec(pathname ?? "")?.[1] ?? null;
   const [overrides, setOverrides] = useState<Record<string, Settings>>({});
   const owners = useRef<Record<string, boolean>>({});
   const fetched = useRef<Set<string>>(new Set());

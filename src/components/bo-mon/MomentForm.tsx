@@ -84,7 +84,7 @@ export function MomentForm({ chartId, input, offset }: { chartId: string; input:
           </>}
           {another && (
             <p className="cx-dim">
-              Hồ sơ đang ghi giờ {TIME_BRANCHES[input.timeIndex].label}, còn {clock} thuộc giờ {TIME_BRANCHES[index].label}. Nếu khung giờ trong hồ sơ chưa đúng, sửa ở trang <Link href={`/chart/${chartId}/thong-tin`}>Thông tin hồ sơ</Link>.
+              Hồ sơ đang ghi giờ {TIME_BRANCHES[input.timeIndex].label}, còn {clock} thuộc giờ {TIME_BRANCHES[index].label}. Nếu khung giờ trong hồ sơ chưa đúng, sửa ở trang <Link href={`/dashboard/chart/${chartId}/thong-tin`}>Thông tin hồ sơ</Link>.
             </p>
           )}
           <div>

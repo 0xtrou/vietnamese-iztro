@@ -188,7 +188,7 @@ button.home-cell { cursor: pointer; }
 }
 @media (max-width: 640px) {
   .home-nav > div { height: 60px; gap: 8px; }
-  .home-nav .home-cta { display: none; }
+  .home-nav a.home-cta[href="#birth-form"] { display: none; }
   .home-window { --rim: 5px; border-radius: 14px; }
   .home-window-bar { padding: 10px 14px; }
   .home-window .home-grid { padding: 8px; gap: 2px; grid-template-rows: repeat(4, 84px); }

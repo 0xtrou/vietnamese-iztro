@@ -83,7 +83,7 @@ export function ChartSwitcher({
           {charts?.map((c) => (
             <Link
               key={c.id}
-              href={`/chart/${c.id}/tong-quan`}
+              href={`/dashboard/chart/${c.id}/tong-quan`}
               role="menuitem"
               className="nav-item"
               aria-current={c.id === chart.id ? "true" : undefined}
@@ -101,7 +101,7 @@ export function ChartSwitcher({
           <MenuDivider />
           <div style={{ padding: "6px 8px 4px" }}>
             <Link
-              href="/"
+              href="/dashboard"
               role="menuitem"
               data-cta
               style={{

@@ -1,5 +1,5 @@
 /**
- * Skeleton trang Lá số (/chart/[id], ChartScreen). Khớp bố cục thật để khi lá số hiện ra không nhảy layout:
+ * Skeleton trang Lá số (/dashboard/chart/[id], ChartScreen). Khớp bố cục thật để khi lá số hiện ra không nhảy layout:
  * tiêu đề + nút PDF, lưới 4×4 (ô giữa 2×2), chú giải; <=640px ô gọn 88px + card "Khung lá số" + thanh cung đang chọn
  * ở đáy (76px, PalaceBar). Không còn khối Luận cung dưới lá số (bấm ô cung → nút "Xem luận giải cung").
  * Chiều cao hàng lưới là số đo của lá số điển hình (ô thật cao theo nội dung nên có thể lệch vài chục px).

@@ -156,7 +156,7 @@ export function ChartScreen({
             {customOptions && (
               isOwner ? (
                 <Link
-                  href={`/chart/${chartId}/thong-tin`}
+                  href={`/dashboard/chart/${chartId}/thong-tin`}
                   title="Lá số này dùng cách an sao khác mặc định. Bấm để mở thông tin lá số."
                   style={{ minHeight: phone ? 44 : 28, fontSize: 11, color: "var(--ink-soft)", border: "1px solid var(--rule)", borderRadius: 999, padding: "0 10px", background: "transparent", whiteSpace: "nowrap", fontFamily: "var(--sans)", textDecoration: "none", display: "inline-flex", alignItems: "center", boxSizing: "border-box" }}
                 >
@@ -171,7 +171,7 @@ export function ChartScreen({
             {periodKind !== "natal" && (
               <span style={{ display: "inline-flex", alignItems: "center", gap: 10, fontSize: 13, color: "var(--ink-soft)" }}>
                 Đang xem <strong style={{ color: "var(--ink)" }}>{period.label}</strong>
-                <Link href={`/chart/${chartId}`} style={{ color: "var(--accent)", whiteSpace: "nowrap" }}>Về Bản Mệnh</Link>
+                <Link href={`/dashboard/chart/${chartId}`} style={{ color: "var(--accent)", whiteSpace: "nowrap" }}>Về Bản Mệnh</Link>
               </span>
             )}
           </div>

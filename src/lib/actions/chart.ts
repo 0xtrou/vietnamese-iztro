@@ -39,7 +39,7 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
 /**
  * Create chart in DB. Requires signed-in user.
- * Returns chart id; caller can redirect to /chart/[id].
+ * Returns chart id; caller can redirect to /dashboard/chart/[id].
  */
 export async function createChart(input: BirthInput): Promise<{ id: string } | { error: string }> {
   const user = await getSessionUser();
@@ -55,7 +55,7 @@ export async function createChart(input: BirthInput): Promise<{ id: string } | {
     return { error: "Chưa an được lá số. Bạn có thể thử lại sau ít phút." };
   }
 
-  revalidatePath("/");
+  revalidatePath("/dashboard");
   return { id };
 }
 
@@ -111,8 +111,8 @@ export async function updateChart(id: string, input: BirthInput): Promise<{ ok: 
     return { error: "Chưa lưu được thay đổi. Bạn có thể thử lại sau ít phút." };
   }
 
-  revalidatePath("/");
-  revalidatePath(`/chart/${id}`, "layout");
+  revalidatePath("/dashboard");
+  revalidatePath(`/dashboard/chart/${id}`, "layout");
   return { ok: true };
 }
 
@@ -129,7 +129,7 @@ export async function setBirthMoment(id: string, raw: BirthMoment | null): Promi
     console.warn("[chart/moment] update failed", error);
     return { error: "Chưa lưu được giờ sinh. Bạn có thể thử lại sau ít phút." };
   }
-  revalidatePath(`/chart/${id}`, "layout");
+  revalidatePath(`/dashboard/chart/${id}`, "layout");
   return { ok: true };
 }
 
@@ -148,7 +148,7 @@ export async function setChartPublic(id: string, isPublic: boolean): Promise<{ o
     console.warn("[chart/public] update failed", error);
     return { error: "Chưa đổi được chế độ chia sẻ. Bạn có thể thử lại sau ít phút." };
   }
-  revalidatePath(`/chart/${id}`, "layout");
+  revalidatePath(`/dashboard/chart/${id}`, "layout");
   return { ok: true };
 }
 
@@ -166,8 +166,8 @@ export async function hideChart(id: string): Promise<{ ok: true } | { error: str
     console.warn("[chart/hide] failed", error);
     return { error: "Chưa ẩn được hồ sơ. Bạn có thể thử lại sau ít phút." };
   }
-  revalidatePath("/");
-  revalidatePath(`/chart/${id}`, "layout");
+  revalidatePath("/dashboard");
+  revalidatePath(`/dashboard/chart/${id}`, "layout");
   return { ok: true };
 }
 
@@ -183,8 +183,8 @@ export async function deleteChart(id: string) {
     console.warn("[chart/delete] delete failed", error);
     return { error: "Chưa xoá được hồ sơ. Bạn có thể thử lại sau ít phút." };
   }
-  revalidatePath("/");
-  redirect("/");
+  revalidatePath("/dashboard");
+  redirect("/dashboard");
 }
 
 /**
@@ -253,8 +253,8 @@ export async function restoreChartVersion(id: string, version: number): Promise<
   try {
     const r = await restoreVersion(user.id, id, version, { kind: "web" });
     if ("error" in r) return r;
-    revalidatePath("/");
-    revalidatePath(`/chart/${id}`, "layout");
+    revalidatePath("/dashboard");
+    revalidatePath(`/dashboard/chart/${id}`, "layout");
     return r;
   } catch (error) {
     console.warn("[chart/restore] failed", error);

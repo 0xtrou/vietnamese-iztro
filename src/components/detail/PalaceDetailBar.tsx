@@ -29,7 +29,7 @@ export function PalaceDetailBar({
   const bi = BRANCH_RING.indexOf(branch);
   const prevBranch = bi >= 0 ? BRANCH_RING[(bi + 11) % 12] : null;
   const nextBranch = bi >= 0 ? BRANCH_RING[(bi + 1) % 12] : null;
-  const palaceHref = (b: string) => `/chart/${chartId}/palace/${encodeURIComponent(b)}${q}`;
+  const palaceHref = (b: string) => `/dashboard/chart/${chartId}/palace/${encodeURIComponent(b)}${q}`;
   const nameAt = (b: string) => astrolabe.palaces.find((p) => p.earthlyBranch === b)?.name ?? b;
 
   if (stepsOnly) {
@@ -43,7 +43,7 @@ export function PalaceDetailBar({
 
   return (
     <DetailBar
-      backHref={`/chart/${chartId}${q}`}
+      backHref={`/dashboard/chart/${chartId}${q}`}
       period={period}
       trail={[
         mien ? <Crumb key="m">Nhóm {MIEN_LABEL[mien]}</Crumb> : null,

@@ -13,10 +13,10 @@ export function MobileTabBar({ chartId, active }: { chartId: string; active?: Ap
   }, []);
 
   const items: { key: AppNavTab; href: string; label: string; icon: React.ReactNode }[] = [
-    { key: "home", href: `/chart/${chartId}/tong-quan`, label: "Tổng quan", icon: <IconHome size={22} /> },
-    { key: "map", href: `/chart/${chartId}`, label: "Lá số", icon: <IconMap /> },
-    { key: "vanhan", href: `/chart/${chartId}/van-han`, label: "Vận hạn", icon: <IconList /> },
-    { key: "canxuong", href: `/chart/${chartId}/can-xuong`, label: "Cân xương", icon: <IconScale /> },
+    { key: "home", href: `/dashboard/chart/${chartId}/tong-quan`, label: "Tổng quan", icon: <IconHome size={22} /> },
+    { key: "map", href: `/dashboard/chart/${chartId}`, label: "Lá số", icon: <IconMap /> },
+    { key: "vanhan", href: `/dashboard/chart/${chartId}/van-han`, label: "Vận hạn", icon: <IconList /> },
+    { key: "canxuong", href: `/dashboard/chart/${chartId}/can-xuong`, label: "Cân xương", icon: <IconScale /> },
   ];
   const isActive = (k: AppNavTab) => active === k || (k === "map" && active === "palace") || (k === "home" && active === "journal");
 

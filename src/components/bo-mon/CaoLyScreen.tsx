@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { pairOfYears } from "@/lib/bo-mon-keys";
 import { BRANCH_PAIRS, STEM_PAIRS, caoLyScene, yearBranch, yearStem } from "@/lib/cao-ly";
 import type { BoMonLibrary } from "@/lib/server/bo-mon-db";
 import { BRANCHES, STEMS } from "@/lib/story-facts";
 import { PairArt, YearStep } from "@/components/story/Volumes";
-import { BoMonPage, Method, Sides, type BoMonProps } from "./BoMonPage";
+import { BoMonPage, Method, Reading, Sides, type BoMonProps } from "./BoMonPage";
 
 /** Tên cổ của năm ô, để bảng vẫn đọc được khi thư viện chưa tải được. */
 const SCENES = ["Phú Quý", "Bần Tiện", "Vinh Hiển", "Đạt Đạo", "Biệt Ly"];
@@ -22,6 +23,8 @@ export function CaoLyScreen({ lunarYear, others, library, ...page }: BoMonProps 
   const [stem, branch] = [yearStem(man), yearBranch(woman)];
   const scene = caoLyScene(stem, branch);
   const read = library[`canh/${scene}`];
+  const pair = library[pairOfYears(stem, branch)];
+  const people = [[`Người nam, can ${STEMS[stem]}`, library[`can/${stem}`]], [`Người nữ, chi ${BRANCHES[branch]}`, library[`chi/${branch}`]]] as const;
   return (
     <BoMonPage {...page} volume="caoly" openId="ghep-tuoi"
       title={`Can ${STEMS[stem]} gặp chi ${BRANCHES[branch]}`}
@@ -45,6 +48,22 @@ export function CaoLyScreen({ lunarYear, others, library, ...page }: BoMonProps 
         </div>
         {read && <Sides light={read.light_side!} shadow={read.shadow_side!} />}
       </section>
+
+      {pair && (
+        <section id="hai-nguoi" className="cx-section" aria-live="polite">
+          <div className="cx-read">
+            <div>
+              <h2>{pair.essence[0].toUpperCase() + pair.essence.slice(1)}</h2>
+              <p className="cx-dim">Riêng cho can {STEMS[stem]} gặp chi {BRANCHES[branch]}.</p>
+            </div>
+            <p className="cx-lead">{pair.description}</p>
+          </div>
+          <Sides light={pair.light_side!} shadow={pair.shadow_side!} />
+          <div className="bm-pair">
+            {people.map(([who, r]) => r && <div key={who}><p className="cx-dim">{who}</p><h3>{r.essence[0].toUpperCase() + r.essence.slice(1)}</h3><Reading entry={r} /></div>)}
+          </div>
+        </section>
+      )}
 
       <section id="bang-can-chi" className="cx-section">
         <h2>Bảng can chi</h2>
@@ -70,7 +89,7 @@ export function CaoLyScreen({ lunarYear, others, library, ...page }: BoMonProps 
         <p>Năm sinh tính theo âm lịch: người sinh trước Tết thuộc năm cũ. Mười can gộp thành năm cặp, mười hai chi gộp thành sáu cặp, mỗi ô ứng với một trong năm lời cổ.</p>
         <p>Bảng này lưu truyền trong dân gian. Story đối chiếu bốn bản chép trên mạng, <a href="https://lasotuvi.com.vn/cach-xem-vo-chong-co-hop-tuoi-khong.html">trong đó có bản này</a>, và cả bốn cho cùng kết quả. Có sách in mang tên <cite>Cao Ly Đầu Hình</cite> của Đoàn Văn Đâu, nhưng Story chưa đối chiếu được với sách ấy.</p>
         <p>Bảng cổ nói về hôn nhân nam nữ nên cách tính cần một can của nam và một chi của nữ.</p>
-        <p>Lời cổ được giữ như tư liệu. Phần đọc hôm nay do Story viết, để hai người có một chuyện mà nói với nhau. Kết quả không nói hai người có nên lấy nhau hay ở được với nhau bao lâu.</p>
+        <p>Lời cổ được giữ như tư liệu. Phần đọc hôm nay, gồm cả 120 cặp can và chi, do Story viết, để hai người có một chuyện mà nói với nhau. Kết quả không nói hai người có nên lấy nhau hay ở được với nhau bao lâu.</p>
       </Method>
     </BoMonPage>
   );
