@@ -207,7 +207,7 @@ const INSIDE: Record<FeatureKey, [source: string, items: [string, string][]]> = 
   thanso: ["Phép tính của Hans Decoz, nghĩa số của L. Dow Balliett và Cheiro", [
     ["Đường đời", "Con số chính, cộng từ ngày, tháng, năm dương lịch"],
     ["Năm và tháng cá nhân", "Chín năm và mười hai tháng, bấm vào để đọc"],
-    ["Chu kỳ chín năm", "Cả đời trên một bảng, chọn năm nào đọc năm ấy"],
+    ["Chu kỳ vận số", "Đường lên xuống qua từng năm, chọn năm nào đọc năm ấy"],
     ["Kim tự tháp và ba chặng", "Bốn đỉnh, bốn thử thách theo tuổi"],
     ["Sứ mệnh, linh hồn, nhân cách", "Ba con số tính từ họ tên khai sinh"],
     ["Hai con số lớn gặp nhau", "Đường đời và sứ mệnh đọc chung trong một người"],

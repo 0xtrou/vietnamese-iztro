@@ -4,7 +4,7 @@ import { birthInstant, parseBirthMoment, vietnamOffset } from "@/lib/birth-momen
 import { COMBO_KINDS, numberKeys, pairOfYears, skyKeys } from "@/lib/bo-mon-keys";
 import { caoLyScene, yearBranch, yearStem } from "@/lib/cao-ly";
 import { dignity, figures, hoangDao, placidusCusps, skyAt, type HoangDao } from "@/lib/hoang-dao";
-import { addTally, birthNumbers, birthTally, karmicDebts, LINES, lifePath, lineState, nameNumber, nameNumbers, nineYearRounds, peakAt, personalMonth, personalYear, reduceNumber, thanSo } from "@/lib/than-so";
+import { addTally, birthNumbers, birthTally, karmicDebts, LINES, lifePath, lineState, nameNumber, nameNumbers, nineYearRounds, peakAt, waveLevel, personalMonth, personalYear, reduceNumber, thanSo } from "@/lib/than-so";
 
 describe("thần số học: ví dụ in trong Balliett (1908)", () => {
   it("số họ tên và nguyên âm", () => {
@@ -64,6 +64,11 @@ describe("thần số học: các module", () => {
     expect(rounds.slice(1).every((r) => r.length === 9 && personalYear(d, m, r[0]) === 1)).toBe(true);
     const { cycles } = birthNumbers(d, m, y);
     expect(rounds.every((r) => new Set(r.map((yy) => peakAt(cycles, yy - y))).size === 1)).toBe(true);
+  });
+
+  it("chu kỳ vận số: vòng sau nối liền vòng trước và cao hơn", () => {
+    expect(waveLevel(1, 3)).toBe(waveLevel(9, 2));
+    expect(Math.min(...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => waveLevel(n, 0)))).toBe(waveLevel(4, 0));
   });
 
   it("các số từ họ tên", () => {

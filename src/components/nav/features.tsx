@@ -48,7 +48,7 @@ export const FEATURES: { key: FeatureKey; label: string; icon: ReactNode; desc: 
     items: [
       ["tong-hop", <IconFrame key="i" />, "Các con số"],
       ["duong-doi", <IconNumber key="i" />, "Đường đời"],
-      ["chu-ky", <IconFrame key="i" />, "Chu kỳ chín năm"],
+      ["chu-ky", <IconFrame key="i" />, "Chu kỳ vận số"],
       ["nam-thang", <IconClock key="i" />, "Năm và tháng cá nhân"],
       ["kim-tu-thap", <IconStar key="i" />, "Ba chặng và kim tự tháp"],
       ["su-menh", <IconUser key="i" />, "Sứ mệnh"],
