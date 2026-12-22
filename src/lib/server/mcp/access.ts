@@ -135,8 +135,9 @@ export async function loadAgentChart(userId: string, chartId: string): Promise<A
   return row ? toAgentChart(row) : null;
 }
 
-export async function listAgentCharts(userId: string): Promise<AgentChart[]> {
-  const { results } = await getDB().prepare(`${VISIBLE_SQL} order by c.updated_at desc limit 200`).bind(userId).all<ChartRawRow>();
+/** Hồ sơ có `input` hỏng bị loại ngay trong SQL để số dòng trả về đúng với phân trang. */
+export async function listAgentCharts(userId: string, { limit, offset }: { limit: number; offset: number }): Promise<AgentChart[]> {
+  const { results } = await getDB().prepare(`${VISIBLE_SQL} and json_valid(c.input) order by c.updated_at desc, c.id limit ?2 offset ?3`).bind(userId, limit, offset).all<ChartRawRow>();
   return results.map(toAgentChart).filter((c): c is AgentChart => c !== null);
 }
 

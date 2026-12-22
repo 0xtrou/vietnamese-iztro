@@ -1,14 +1,15 @@
 /** JSON-RPC 2.0 + MCP Streamable HTTP (spec 2025-06-18), stateless, không SDK. */
 
+import { SERVER_INFO } from "./meta";
 import { callTool, isToolName, toolsFor, type ToolContext } from "./tools";
 
 export const SUPPORTED_PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"] as const;
-export const SERVER_INFO = { name: "tuvi", title: "Story", version: "2.0.0" };
-
 export const INSTRUCTIONS =
-  "Story: máy chủ lá số Tử Vi Đẩu Số của MỘT tài khoản. Trong ứng dụng, mỗi chart_id là một hồ sơ (một người). Bắt đầu bằng list_charts để lấy chart_id; get_chart / get_palace / get_period để đào sâu, get_timeline cho dòng Đại hạn / Lưu niên / Tiểu hạn nhiều năm, get_can_xuong cho Cân xương (lăng kính dân gian, kèm bài ca theo giới tính), get_discipline cho lá số Hoàng Đạo, Thần số học và Cao Ly Đầu Hình của cùng hồ sơ, lookup_knowledge để tra khái niệm theo tên (kind=can_xuong tra bài ca nam / nữ của từng mức cân lượng, kind=lai_nhan tra Lai Nhân cung theo tên cung, kind=hoang_dao / than_so / cao_ly tra ba bộ môn kia), search_knowledge để tìm theo nội dung. get_lens cho biết cách luận (khung + tầng) chủ đang chọn cho lá số; đọc theo cách luận đó (get_palace layer=lens). " +
+  "Story: máy chủ lá số Tử Vi Đẩu Số của MỘT tài khoản. Trong ứng dụng, mỗi chart_id là một hồ sơ (một người). Bắt đầu bằng list_charts để lấy chart_id; get_chart / get_palace / get_period để đào sâu, get_timeline cho dòng Đại hạn / Lưu niên / Tiểu hạn nhiều năm, get_can_xuong cho Cân xương (lăng kính dân gian, kèm bài ca theo giới tính), get_discipline cho lá số Hoàng Đạo, Thần số học và Cao Ly Đầu Hình của cùng hồ sơ, lookup_knowledge để tra khái niệm theo tên (kind=can_xuong tra bài ca nam / nữ của từng mức cân lượng, kind=lai_nhan tra Lai Nhân cung theo tên cung, kind=hoang_dao / than_so / cao_ly tra ba bộ môn kia), search_knowledge để tìm theo nội dung. " +
+  "TRƯỚC khi luận phần nào, đọc skill của phần đó bằng get_skill (tu-vi, van-han, hoang-dao, than-so, can-xuong, cao-ly). Mỗi phản hồi của tool có khối cuối {\"story\": …}: server và library là phiên bản máy chủ và thư viện, chart là phiên bản hồ sơ (gửi lại làm expected_version khi sửa), skills là bài nên đọc, page.hasMore = true nghĩa là danh sách còn trang sau (gọi lại với offset = page.nextOffset). Khối này dành cho agent, không đọc cho người dùng. " +
+  "get_lens cho biết cách luận (khung + tầng) chủ đang chọn cho lá số; đọc theo cách luận đó (get_palace layer=lens). " +
   "Khung đọc: phản chiếu, không phải bói — mô tả khuôn mẫu hành vi để tự quan sát, không dự đoán sự kiện, không khẳng định bản chất con người, kết bằng một quan sát trần thuật (không kết bằng câu hỏi). " +
-  "Nếu kết nối có quyền ghi: create_chart / update_chart tạo hoặc sửa lá số (mỗi lần sửa là một phiên bản, chủ khôi phục được); set_lens đổi cách luận; hide_chart ẩn lá số (khỏi web và list_charts, không xoá), list_hidden_charts / unhide_chart xem và mở lại lá số đã ẩn. Không có thao tác xoá, không gọi LLM. Xác nhận với người dùng trước khi sửa, ẩn hoặc mở lại lá số.";
+  "Nếu kết nối có quyền ghi: create_chart / update_chart tạo hoặc sửa lá số (mỗi lần sửa là một phiên bản, chủ khôi phục được; moment là giờ đồng hồ và nơi sinh cho Hoàng Đạo); set_lens đổi cách luận; hide_chart ẩn lá số (khỏi web và list_charts, không xoá), list_hidden_charts / unhide_chart xem và mở lại lá số đã ẩn. Không có thao tác xoá, không gọi LLM. Xác nhận với người dùng trước khi sửa, ẩn hoặc mở lại lá số.";
 
 export interface JsonRpcResponse {
   jsonrpc: "2.0";
@@ -17,8 +18,8 @@ export interface JsonRpcResponse {
   error?: { code: number; message: string; data?: unknown };
 }
 
-const err = (id: JsonRpcResponse["id"], code: number, message: string): JsonRpcResponse => ({ jsonrpc: "2.0", id, error: { code, message } });
-const ok = (id: JsonRpcResponse["id"], result: unknown): JsonRpcResponse => ({ jsonrpc: "2.0", id, result });
+const err = (id: JsonRpcResponse["id"], code: number, message: string): JsonRpcResponse => ({ jsonrpc: "2.0", id, error: { code, message, data: { server: SERVER_INFO.version } } });
+const ok = (id: JsonRpcResponse["id"], result: object): JsonRpcResponse => ({ jsonrpc: "2.0", id, result: { ...result, _meta: { "engineer.solo.story/server": SERVER_INFO.version } } });
 
 /** null = không có phản hồi (notification / response từ client → HTTP 202). */
 export async function handleMessage(msg: unknown, ctx: ToolContext): Promise<JsonRpcResponse | null> {

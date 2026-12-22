@@ -23,16 +23,17 @@ export function tokens(s: string): string[] {
   return fold(s).split(/[^a-z0-9]+/).filter(Boolean);
 }
 
-function pick<T>(rows: T[], name: string, keys: (r: T) => string[]): T[] {
+/** Trùng đúng tên thì lấy hết; không có thì tên chứa truy vấn, rồi tới tên có đủ mọi từ. */
+function pick<T>(rows: T[], name: string, keys: (r: T) => string[]): { rows: T[]; exact: boolean } {
   const q = fold(name);
   const exact = rows.filter((r) => keys(r).some((k) => fold(k) === q));
-  if (exact.length) return exact;
+  if (exact.length) return { rows: exact, exact: true };
   const sub = rows.filter((r) => keys(r).some((k) => fold(k).includes(q)));
-  if (sub.length) return sub.slice(0, 5);
+  if (sub.length) return { rows: sub, exact: false };
   // Dự phòng: mọi từ của truy vấn đều có trong tên (không cần đúng thứ tự / liền nhau), vd "phu tuong" → "Phủ Tướng triều viên".
   const qt = tokens(name);
-  if (!qt.length) return [];
-  return rows.filter((r) => keys(r).some((k) => { const kt = tokens(k); return qt.every((t) => kt.includes(t)); })).slice(0, 5);
+  if (!qt.length) return { rows: [], exact: false };
+  return { rows: rows.filter((r) => keys(r).some((k) => { const kt = tokens(k); return qt.every((t) => kt.includes(t)); })), exact: false };
 }
 
 function md(title: string, fields: Record<string, unknown>): string {
@@ -112,6 +113,7 @@ const NOTE_VI: Record<string, string> = {
 async function boMonEntries(kind: KnowledgeKind, discipline: Discipline): Promise<Entry[]> {
   return Object.values(await loadBoMon(discipline)).map((r) => ({
     kind, title: r.title, keys: [r.title, r.key], listName: r.title,
+    source: r.citations?.map((c) => [c.year ? `${c.book} (${c.year})` : c.book, c.chapter, c.url].filter(Boolean).join(", ")).join("; ") || "Story viết, không trích từ sách nào",
     fields: {
       "Bản chất": r.essence, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side,
       ...Object.fromEntries(Object.entries(r.notes ?? {}).flatMap(([k, v]) => (NOTE_VI[k] ? [[NOTE_VI[k], v]] : []))),
@@ -130,6 +132,8 @@ interface Entry {
   /** Tên đưa vào gợi ý lookup_knowledge (mặc định keys[0]). */
   refName?: string;
   fields: Record<string, unknown>;
+  /** Sách nguồn, chỉ in khi tra; không đưa vào chỉ mục tìm. */
+  source?: string;
 }
 
 async function entriesOf(kind: KnowledgeKind): Promise<Entry[]> {
@@ -205,16 +209,17 @@ async function entriesOf(kind: KnowledgeKind): Promise<Entry[]> {
   return [];
 }
 
-/** Trả markdown. `name` rỗng → liệt kê tên các mục của loại đó. */
-export async function lookupKnowledge(kind: KnowledgeKind, name: string): Promise<string> {
+/** Trả markdown. `name` rỗng → liệt kê tên các mục của loại đó. `paginate` cắt một trang, nhận số mục mặc định. */
+export async function lookupKnowledge(kind: KnowledgeKind, name: string, paginate: <T>(rows: T[], limit: number) => T[] = (rows, limit) => rows.slice(0, limit)): Promise<string> {
   const entries = await entriesOf(kind);
   const q = name.trim();
-  if (!q) return `Các mục "${kind}" có trong kho kiến thức (${entries.length}):\n${entries.map((e) => `- ${e.listName}`).join("\n")}`;
+  if (!q) return `Các mục "${kind}" có trong kho kiến thức (${entries.length}):\n${paginate(entries, 100).map((e) => `- ${e.listName}`).join("\n")}`;
   // Thân cư: chấp nhận "Thân cư Quan Lộc".
   const qq = kind === "than_cu" ? q.replace(/^\s*thân\s*cư\s*/i, "") : kind === "lai_nhan" ? q.replace(/^lai\s*nhân(\s*cung)?(\s*(tại|ở))?\s*/i, "") : q;
-  const out = pick(entries, qq, (e) => e.keys).map((e) => md(e.title, e.fields));
-  if (!out.length) return `Không tìm thấy "${q}" trong "${kind}". Gọi lại với name rỗng để xem danh sách, hoặc dùng search_knowledge để tìm theo nội dung.`;
-  return out.join("\n\n");
+  const found = pick(entries, qq, (e) => e.keys);
+  const out = paginate(found.rows, found.exact ? 20 : 5).map((e) => md(e.title, { ...e.fields, "Nguồn": e.source }));
+  if (!found.rows.length) return `Không tìm thấy "${q}" trong "${kind}". Gọi lại với name rỗng để xem danh sách, hoặc dùng search_knowledge để tìm theo nội dung.`;
+  return out.join("\n\n") || `Hết kết quả: "${q}" có ${found.rows.length} mục.`;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -426,11 +431,12 @@ export async function searchKnowledge(query: string, opts: { kinds?: readonly Kn
   return rank(items, query, opts.limit);
 }
 
-export function renderSearch(query: string, hits: SearchHit[], scopeNote: string): string {
+export function renderSearch(query: string, hits: SearchHit[], scopeNote: string, offset = 0): string {
+  if (!hits.length && offset) return `Hết kết quả cho "${query}" (${scopeNote}).`;
   if (!hits.length) return `Không có kết quả cho "${query}" (${scopeNote}). Thử ít từ hơn, bỏ dấu, hoặc từ đồng nghĩa.`;
   const lines = [`# Kết quả tìm "${query}" (${hits.length}, ${scopeNote})`, ""];
   hits.forEach((h, i) => {
-    lines.push(`${i + 1}. **${h.title}** · ${h.kind} · điểm ${h.score}`, `   - ${h.field}: ${h.snippet}`, `   - Đọc đủ: ${h.ref}`);
+    lines.push(`${offset + i + 1}. **${h.title}** · ${h.kind} · điểm ${h.score}`, `   - ${h.field}: ${h.snippet}`, `   - Đọc đủ: ${h.ref}`);
   });
   return lines.join("\n");
 }

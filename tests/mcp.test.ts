@@ -50,6 +50,9 @@ async function call(p: Principal, name: string, args: Record<string, unknown> = 
   return r!.result as { content: { text: string }[]; isError?: boolean };
 }
 
+/** Khối `story` cuối phản hồi. */
+const story = (r: { content: { text: string }[] }) => JSON.parse(r.content[r.content.length - 1].text).story;
+
 beforeEach(() => {
   db = new FakeD1();
   clearChartExportCache();
@@ -244,10 +247,160 @@ describe("tool vận hạn + cân xương", () => {
     expect(sanitizeBirthInput({ ...input, moment: { ...moment, lat: 89 } }).ok).toBe(false);
   });
 
+  it("agent lưu giờ và nơi sinh: tỉnh thành tự có toạ độ, giữ luận giải; nơi lạ phải đủ toạ độ", async () => {
+    const p = await principal("charts:read charts:write");
+    db.db.prepare("insert into llm_cache (cache_key, chart_id, scope, prompt_version, text) values ('k1', ?, 'palace', 'v1', 'x')").run(A);
+    const r = await call(p, "update_chart", { chart_id: A, moment: { clock: "09:20", place: "ho chi minh" } });
+    expect(r.isError).toBeUndefined();
+    expect(JSON.parse(String(db.get("select input from charts where id = ?", A)?.input)).moment).toEqual({ clock: "09:20", place: "TP. Hồ Chí Minh", lat: 10.82, lon: 106.63 });
+    expect(db.get("select count(*) as n from llm_cache where chart_id = ?", A)?.n).toBe(1);
+    expect(story(r).chart).toEqual({ id: A, version: 2 });
+    const [chart] = JSON.parse((await call(p, "list_charts")).content[0].text).filter((c: { id: string }) => c.id === A);
+    expect(chart.moment.clock).toBe("09:20");
+    expect(chart.momentNote).toBeUndefined(); // 09:20 đúng khung timeIndex 5
+    expect((await call(p, "update_chart", { chart_id: A, moment: { clock: "20:00", place: "Hà Nội" } })).content[0].text).toContain("momentNote");
+    expect((await call(p, "update_chart", { chart_id: A, moment: { clock: "09:20", place: "Tokyo" } })).isError).toBe(true);
+    expect((await call(p, "update_chart", { chart_id: A, moment: { clock: "09:20", place: "Tokyo", lat: 35.68, lon: 139.69, offset: 9 } })).isError).toBeUndefined();
+  });
+
   it("get_can_xuong không có bảng luận giải → vẫn trả kết quả tính + tóm tắt", async () => {
     const r = await call(await principal(), "get_can_xuong", { chart_id: A });
     expect(r.isError).toBeUndefined();
     expect(r.content[0].text).toContain("## Tóm tắt");
+  });
+});
+
+describe("phiên bản, skill, phân trang (ADR 0018)", () => {
+  const seedKnowledge = () => db.db.exec(readFileSync(resolve(__dirname, "../migrations/0002_knowledge.sql"), "utf8"));
+  const addCharts = (n: number) => {
+    for (let i = 0; i < n; i++) db.db.prepare("insert into charts (id, user_id, name, input, is_public) values (?, 'owner', 'Thêm', ?, 0)").run(crypto.randomUUID(), INPUT);
+  };
+
+  it("mọi tool, kể cả khi lỗi, trả phiên bản và skill có thật; phản hồi JSON-RPC nào cũng có bản máy chủ", async () => {
+    seedKnowledge();
+    const p = await principal("charts:read charts:write");
+    const send = (msg: Record<string, unknown>) => handleMessage({ jsonrpc: "2.0", id: 1, ...msg }, { principal: p });
+    const { tools } = (await send({ method: "tools/list" }))!.result as { tools: { name: string }[] };
+    for (const { name } of tools) {
+      for (const args of [{}, { chart_id: A, branch: "Mệnh", discipline: "thanso", kind: "star", query: "Tử Vi", layer: "tamly", name: "Tử Vi" }]) {
+        const r = await call(p, name, args);
+        const s = story(r);
+        expect(s.server, name).toMatch(/^\d+\.\d+\.\d+$/);
+        expect(s.library, name).toMatch(/^\d{4}-\d\d-\d\d\.[0-9a-f]{8}$/);
+        expect(s.skills.length, name).toBeGreaterThan(0);
+        for (const k of s.skills) expect((await call(p, "get_skill", { id: k.id })).content[0].text).toContain(`bản ${k.version}`);
+      }
+    }
+    for (const msg of [{ method: "initialize" }, { method: "ping" }, { method: "tools/list" }]) {
+      expect((await send(msg))!.result).toMatchObject({ _meta: { "engineer.solo.story/server": expect.any(String) } });
+    }
+    expect((await send({ method: "la" }))!.error).toMatchObject({ data: { server: expect.any(String) } });
+  });
+
+  it("chart trong story là phiên bản sau khi ghi", async () => {
+    const p = await principal("charts:read charts:write");
+    expect(story(await call(p, "get_lens", { chart_id: A })).chart).toEqual({ id: A, version: 1 });
+    expect(story(await call(p, "update_chart", { chart_id: A, name: "Mới" })).chart.version).toBe(2);
+    expect(story(await call(p, "hide_chart", { chart_id: A })).chart.version).toBe(3);
+    expect(story(await call(p, "unhide_chart", { chart_id: A })).chart.version).toBe(4);
+    expect(story(await call(p, "get_chart", { chart_id: OTHERS })).chart).toBeUndefined();
+  });
+
+  it("skill: đủ sáu bài, theo đúng phần đang đọc, không kết bằng câu hỏi", async () => {
+    const p = await principal();
+    const list = (await call(p, "get_skill")).content[0].text;
+    for (const id of ["tu-vi", "van-han", "hoang-dao", "than-so", "can-xuong", "cao-ly"]) {
+      expect(list).toContain(`**${id}**`);
+      const body = (await call(p, "get_skill", { id })).content[0].text;
+      expect(body).toContain("không phải bói");
+      expect(body).not.toContain("?");
+    }
+    expect((await call(p, "get_skill", { id: "la" })).isError).toBe(true);
+    const ids = async (name: string, args: Record<string, unknown>) => story(await call(p, name, args)).skills.map((s: { id: string }) => s.id);
+    expect(await ids("get_discipline", { chart_id: A, discipline: "thanso" })).toEqual(["than-so"]);
+    expect(await ids("lookup_knowledge", { kind: "cao_ly" })).toEqual(["cao-ly"]);
+    expect(await ids("get_timeline", { chart_id: A })).toContain("van-han");
+  });
+
+  it("list_charts: đi hết các trang không lặp không sót, số truy vấn không tăng theo số hồ sơ", async () => {
+    const p = await principal();
+    const count = async () => {
+      const spy = vi.spyOn(db, "prepare");
+      await call(p, "list_charts", { limit: 100 });
+      const n = spy.mock.calls.length;
+      spy.mockRestore();
+      return n;
+    };
+    await count(); // nạp cache trước khi đếm
+    const few = await count();
+    addCharts(5); // cộng A, B = 7
+    expect(await count()).toBe(few);
+    const seen: string[] = [];
+    let offset: number | undefined = 0;
+    const sizes: number[] = [];
+    while (offset !== undefined) {
+      const r = await call(p, "list_charts", { limit: 3, offset });
+      const rows = JSON.parse(r.content[0].text) as { id: string }[];
+      seen.push(...rows.map((c) => c.id));
+      sizes.push(rows.length);
+      const { page } = story(r);
+      expect(page.hasMore).toBe(page.nextOffset !== undefined);
+      offset = page.nextOffset;
+    }
+    expect(sizes).toEqual([3, 3, 1]);
+    expect(new Set(seen).size).toBe(7);
+    // Vừa khít trang thì không báo còn trang sau.
+    expect(story(await call(p, "list_charts", { limit: 7 })).page).toEqual({ offset: 0, limit: 7, hasMore: false });
+    for (const bad of [{ limit: 0 }, { limit: 101 }, { limit: 1.5 }, { offset: -1 }]) expect((await call(p, "list_charts", bad)).isError).toBe(true);
+  });
+
+  it("lịch sử, lá số ẩn, luận giải đã lưu, tra cứu và tìm kiếm đều phân trang", async () => {
+    seedKnowledge();
+    const p = await principal("charts:read charts:write");
+    for (const name of ["a", "b", "c"]) await call(p, "update_chart", { chart_id: A, name });
+    const add = db.db.prepare("insert into llm_cache (cache_key, chart_id, scope, prompt_version, text) values (?, ?, 'palace', 'v1', 'x')");
+    for (const k of ["k1", "k2", "k3"]) add.run(k, A);
+    const versions = await call(p, "list_chart_history", { chart_id: A, limit: 3, offset: 3 });
+    expect(JSON.parse(versions.content[0].text).map((v: { version: number }) => v.version)).toEqual([1]);
+    expect(story(await call(p, "list_chart_history", { chart_id: A, limit: 3 })).page.nextOffset).toBe(3);
+    expect(story(await call(p, "list_saved_readings", { chart_id: A, limit: 2 })).page).toEqual({ offset: 0, limit: 2, hasMore: true, nextOffset: 2 });
+    expect(JSON.parse((await call(p, "list_saved_readings", { chart_id: A, limit: 2, offset: 2 })).content[0].text)).toHaveLength(1);
+    for (const id of [A, B]) await call(p, "hide_chart", { chart_id: id });
+    expect(story(await call(p, "list_hidden_charts", { limit: 1 })).page.nextOffset).toBe(1);
+    const names = await call(p, "lookup_knowledge", { kind: "hoang_dao", offset: 500 });
+    expect(names.content[0].text.match(/^- /gm)).toHaveLength(76);
+    expect(story(names).page.hasMore).toBe(false);
+    expect(story(await call(p, "lookup_knowledge", { kind: "hoang_dao", name: "sao kim ở" })).page.hasMore).toBe(true);
+    const one = (await call(p, "search_knowledge", { query: "bọ cạp", limit: 2 }));
+    const two = (await call(p, "search_knowledge", { query: "bọ cạp", limit: 2, offset: story(one).page.nextOffset }));
+    expect(story(one).skills.map((s: { id: string }) => s.id)).toEqual(["hoang-dao"]);
+    expect(two.content[0].text).toMatch(/^3\. /m);
+    expect(two.content[0].text).not.toContain(one.content[0].text.match(/^1\. .*$/m)![0].slice(3));
+  });
+
+  it("đủ 40 nhóm của ba bộ môn mới: tra được theo tên, kèm nguồn, và tìm được theo nội dung", async () => {
+    seedKnowledge();
+    const p = await principal();
+    const kindOf: Record<string, string> = { hoangdao: "hoang_dao", thanso: "than_so", caoly: "cao_ly" };
+    const groups = db.db.prepare("select discipline, kind, min(title) as title from tuvi_bo_mon group by discipline, kind").all() as { discipline: string; kind: string; title: string }[];
+    expect(groups).toHaveLength(40);
+    for (const g of groups) {
+      const r = (await call(p, "lookup_knowledge", { kind: kindOf[g.discipline], name: g.title })).content[0].text;
+      expect(r, `${g.discipline}/${g.kind}`).toContain(`## ${g.title}`);
+      expect(r).toContain("- Nguồn: ");
+      const s = (await call(p, "search_knowledge", { query: g.title, kinds: [kindOf[g.discipline]] })).content[0].text;
+      expect(s, `${g.discipline}/${g.kind}`).toContain(`**${g.title}**`);
+    }
+    // Tên nào cũng gọi được qua lookup_knowledge (tối đa 80 ký tự) và không trùng trong một bộ môn.
+    expect(db.get("select count(*) as n from tuvi_bo_mon where length(title) > 80")?.n).toBe(0);
+    expect(db.get("select count(*) - count(distinct discipline || title) as n from tuvi_bo_mon")?.n).toBe(0);
+    expect((await call(p, "lookup_knowledge", { kind: "hoang_dao", name: "Mặt Trời Bọ Cạp, Mặt Trăng Song Ngư" })).content[0].text).toContain("Alan Leo, Astrology for All (1899)");
+  });
+
+  it("Chu kỳ vận số: wave là mười một năm liền nhau quanh năm nay", async () => {
+    const { nineYearCycle: c, personalYear } = JSON.parse((await call(await principal(), "get_discipline", { chart_id: A, discipline: "thanso" })).content[0].text);
+    expect(c.wave.map((w: { year: number }) => w.year - personalYear.year)).toEqual([-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5]);
+    expect(c.wave[5]).toMatchObject({ number: personalYear.number, round: c.round });
   });
 });
 

@@ -248,15 +248,15 @@ export async function setChartHiddenFor(
 }
 
 /** Lá số đã ẩn của user (mới ẩn trước). `agentOnly`: bỏ lá số chủ đã tắt với agent. */
-export async function listHiddenChartsFor(userId: string, opts: { agentOnly?: boolean } = {}): Promise<HiddenChart[]> {
+export async function listHiddenChartsFor(userId: string, opts: { agentOnly?: boolean; limit?: number; offset?: number } = {}): Promise<HiddenChart[]> {
   const { results } = await getDB()
     .prepare(
       `select c.id, c.name, c.input, c.is_public, c.hidden_at,
               (select max(v.version) from chart_versions v where v.chart_id = c.id) as version
-         from charts c where c.user_id = ?1 and c.hidden_at is not null${opts.agentOnly ? ` and ${AGENT_ENABLED_SQL}` : ""}
-        order by c.hidden_at desc limit 200`,
+         from charts c where c.user_id = ?1 and c.hidden_at is not null and json_valid(c.input)${opts.agentOnly ? ` and ${AGENT_ENABLED_SQL}` : ""}
+        order by c.hidden_at desc, c.id limit ?2 offset ?3`,
     )
-    .bind(userId)
+    .bind(userId, opts.limit ?? 200, opts.offset ?? 0)
     .all<{ id: string; name: string; input: string; is_public: number; hidden_at: string; version: number | null }>();
   return results.flatMap((r) => {
     try {
@@ -294,7 +294,7 @@ function toVersion(r: VersionRow): ChartVersion {
 }
 
 /** Lịch sử của một lá số (mới nhất trước). Chỉ chủ. */
-export async function listVersions(userId: string, chartId: string, limit = 50): Promise<ChartVersion[] | null> {
+export async function listVersions(userId: string, chartId: string, limit = 50, offset = 0): Promise<ChartVersion[] | null> {
   if (!UUID_RE.test(chartId)) return null;
   const db = getDB();
   const owned = await db.prepare("select 1 as x from charts where id = ?1 and user_id = ?2").bind(chartId, userId).first();
@@ -302,9 +302,9 @@ export async function listVersions(userId: string, chartId: string, limit = 50):
   const { results } = await db
     .prepare(
       `select version, action, name, input, is_public, actor_kind, actor_name, restored_from, created_at
-         from chart_versions where chart_id = ?1 order by version desc limit ?2`,
+         from chart_versions where chart_id = ?1 order by version desc limit ?2 offset ?3`,
     )
-    .bind(chartId, Math.min(Math.max(limit, 1), 200))
+    .bind(chartId, Math.min(Math.max(limit, 1), 200), offset)
     .all<VersionRow>();
   return results.map(toVersion);
 }

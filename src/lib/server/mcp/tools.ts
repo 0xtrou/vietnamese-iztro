@@ -1,18 +1,21 @@
 /**
  * Định nghĩa + thực thi tool MCP cấp tài khoản.
  *  - Đọc (scope charts:read): list_charts, get_chart, get_palace, get_period, get_timeline, get_can_xuong, get_discipline,
- *    get_lens, list_chart_history, list_saved_readings, get_saved_reading, lookup_knowledge, search_knowledge.
+ *    get_lens, list_chart_history, list_saved_readings, get_saved_reading, lookup_knowledge, search_knowledge, get_skill.
  *  - Ghi (scope charts:write): create_chart, update_chart (mỗi lần ghi tạo một phiên bản trong lịch sử, chủ khôi phục
  *    được ở trang Kết nối của lá số), set_lens (cách luận — tùy chọn đọc, không phải dữ liệu lá số, không tạo phiên bản).
  *    KHÔNG có tool xoá, không đổi chế độ công khai, KHÔNG gọi LLM.
+ *  - Mọi phản hồi có khối cuối `{"story": …}`: phiên bản, trang (với danh sách) và skill nên đọc (meta.ts, ADR 0018).
  */
 
+import { PROVINCES } from "@/lib/birth-moment";
+import { birthTimeIndex } from "@/lib/birth-validate";
 import { getDB } from "@/lib/db/d1";
 import { exportChart, exportPalace, exportPeriod, PERIOD_KINDS, BRANCHES, type LayerKey } from "@/lib/server/chart-export";
 import { FRAMES, LAYERS, getLensFor, lensLine, lensOptions, setLensFor } from "@/lib/server/chart-lens-store";
 import type { Frame, Layer } from "@/lib/interpretation/types";
 import { TIME_BRANCHES, type PeriodKind } from "@/lib/iztro-service";
-import { type Actor, createChartFor, listHiddenChartsFor, listVersions, sanitizeBirthInput, setChartHiddenFor, updateChartFor } from "@/lib/server/chart-store";
+import { type Actor, createChartFor, currentVersion, listHiddenChartsFor, listVersions, sanitizeBirthInput, setChartHiddenFor, updateChartFor } from "@/lib/server/chart-store";
 import { listAgentCharts, loadAgentChart, type AgentChart, type Principal } from "./access";
 import type { CanXuongResult } from "@/lib/can-xuong";
 import type { CanXuongReading } from "@/lib/can-xuong-interpretation";
@@ -21,8 +24,10 @@ import { loadCanXuongReading } from "@/lib/server/can-xuong-db";
 import { DISCIPLINES, exportDiscipline } from "@/lib/server/bo-mon-export";
 import type { Discipline } from "@/lib/server/bo-mon-db";
 import { exportTimeline, TIMELINE_MAX_SPAN } from "@/lib/server/timeline-export";
-import { KNOWLEDGE_KINDS, lookupKnowledge, renderSearch, searchKnowledge, type KnowledgeKind, type SearchDoc } from "./knowledge-lookup";
+import { KNOWLEDGE_KINDS, fold, lookupKnowledge, renderSearch, searchKnowledge, type KnowledgeKind, type SearchDoc } from "./knowledge-lookup";
+import { skillOfKind, storyMeta, type Trace } from "./meta";
 import { SCOPE_READ, SCOPE_WRITE } from "./oauth";
+import { SKILL_IDS, renderSkill, renderSkillList, type SkillId } from "./skills";
 
 export interface ToolContext {
   principal: Principal;
@@ -57,6 +62,17 @@ const birthProps = {
   },
   isLeapMonth: { type: "boolean", description: "Tháng nhuận (chỉ khi calendar=lunar)." },
   birthPlace: { type: "string", maxLength: 120, description: "Nơi sinh (tuỳ chọn, chỉ để ghi nhớ)." },
+  moment: {
+    type: "object", additionalProperties: false, required: ["clock", "place"],
+    description: "Giờ đồng hồ và nơi sinh, để Hoàng Đạo có cung Mọc và mười hai nhà. Không đổi lá số Tử Vi (vẫn theo timeIndex). Sinh ở Việt Nam: chỉ cần clock và place là tên tỉnh thành trước 2025. Sinh nơi khác: thêm lat, lon, offset. Hỏi người dùng, đừng đoán.",
+    properties: {
+      clock: { type: "string", pattern: "^([01]\\d|2[0-3]):[0-5]\\d$", description: "Giờ trên đồng hồ nơi sinh, HH:MM." },
+      place: { type: "string", maxLength: 120, description: "Tỉnh thành ở Việt Nam (vd \"Hà Nội\") hoặc tên nơi sinh ở nước khác." },
+      lat: { type: "number", minimum: -66, maximum: 66 },
+      lon: { type: "number", minimum: -180, maximum: 180 },
+      offset: { type: "number", minimum: -14, maximum: 14, description: "Lệch so với UTC lúc sinh, giờ (vd 9 với Tokyo)." },
+    },
+  },
   options: {
     type: "object", additionalProperties: false,
     description: "Tuỳ chọn an sao (bỏ trống = mặc định phái Việt).",
@@ -70,6 +86,11 @@ const birthProps = {
   },
 } as const;
 
+const pageProps = (limit: number, max = 100) => ({
+  limit: { type: "integer", minimum: 1, maximum: max, default: limit, description: "Số mục mỗi trang." },
+  offset: { type: "integer", minimum: 0, default: 0, description: "Bỏ qua bao nhiêu mục đầu. Còn trang sau thì story.page.hasMore = true, gọi lại với story.page.nextOffset." },
+});
+
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
 const WRITE = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false } as const;
 
@@ -77,8 +98,8 @@ export const TOOLS = [
   {
     name: "list_charts",
     title: "Danh sách lá số",
-    description: "Các lá số trong tài khoản mà chủ cho agent thấy: id, tên, thông tin sinh, phiên bản hiện tại. Gọi đầu tiên để lấy chart_id.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    description: "Các lá số trong tài khoản mà chủ cho agent thấy: id, tên, thông tin sinh, phiên bản hiện tại. Gọi đầu tiên để lấy chart_id. Có phân trang.",
+    inputSchema: { type: "object", properties: pageProps(50), additionalProperties: false },
     annotations: READ_ONLY,
   },
   {
@@ -144,7 +165,7 @@ export const TOOLS = [
     name: "get_discipline",
     title: "Hoàng Đạo, Thần số học, Cao Ly",
     description:
-      "Kết quả và phần đọc của một bộ môn khác cho cùng hồ sơ (JSON). hoangdao: mười hành tinh ở cung nào, tư thế, đi lùi, giao điểm Bắc, góc chiếu và hình ghép, và nếu chủ đã nhập giờ đồng hồ cùng nơi sinh thì cả cung Mọc, mười hai nhà. thanso: đường đời, sứ mệnh, linh hồn, nhân cách, trưởng thành, năm và tháng cá nhân, chu kỳ, kim tự tháp, biểu đồ ngày sinh, số thiếu, số nợ. caoly: can năm sinh của nam gặp chi năm sinh của nữ, cần partner_year là năm sinh ÂM LỊCH của người kia. Lăng kính để tự quan sát, không phải lời đoán.",
+      "Kết quả và phần đọc của một bộ môn khác cho cùng hồ sơ (JSON). hoangdao: mười hành tinh ở cung nào, tư thế, đi lùi, giao điểm Bắc, góc chiếu và hình ghép, và nếu chủ đã nhập giờ đồng hồ cùng nơi sinh thì cả cung Mọc, mười hai nhà. thanso: đường đời, sứ mệnh, linh hồn, nhân cách, trưởng thành, năm và tháng cá nhân, chu kỳ, kim tự tháp, biểu đồ ngày sinh, số thiếu, số nợ, và Chu kỳ vận số (nineYearCycle: vòng, chặng, lời đọc năm nay, wave là đường sóng mười một năm). caoly: can năm sinh của nam gặp chi năm sinh của nữ, cần partner_year là năm sinh ÂM LỊCH của người kia. Lăng kính để tự quan sát, không phải lời đoán.",
     inputSchema: {
       type: "object",
       properties: {
@@ -167,20 +188,21 @@ export const TOOLS = [
   {
     name: "list_chart_history",
     title: "Lịch sử thay đổi",
-    description: "Các phiên bản của một lá số (mới nhất trước): ai sửa (web / token / ứng dụng), lúc nào, thông tin sinh ở mỗi phiên bản.",
-    inputSchema: { type: "object", properties: chartIdProp, required: ["chart_id"], additionalProperties: false },
+    description: "Các phiên bản của một lá số (mới nhất trước): ai sửa (web / token / ứng dụng), lúc nào, thông tin sinh ở mỗi phiên bản. Có phân trang.",
+    inputSchema: { type: "object", properties: { ...chartIdProp, ...pageProps(50) }, required: ["chart_id"], additionalProperties: false },
     annotations: READ_ONLY,
   },
   {
     name: "list_saved_readings",
     title: "Luận giải đã lưu",
-    description: "Danh sách luận giải AI đã lưu của một lá số. Lọc được theo khung / tầng (truyền \"lens\" để lấy đúng cách luận đang chọn).",
+    description: "Danh sách luận giải AI đã lưu của một lá số. Lọc được theo khung / tầng (truyền \"lens\" để lấy đúng cách luận đang chọn). Có phân trang.",
     inputSchema: {
       type: "object",
       properties: {
         ...chartIdProp,
         frame: { type: "string", enum: ["lens", ...FRAMES], description: "Chỉ bài thuộc khung này (lens = khung đang chọn)." },
         layer: { type: "string", enum: ["lens", ...LAYERS], description: "Chỉ bài thuộc tầng này (lens = tầng đang chọn)." },
+        ...pageProps(50),
       },
       required: ["chart_id"], additionalProperties: false,
     },
@@ -201,7 +223,9 @@ export const TOOLS = [
       type: "object",
       properties: {
         kind: { type: "string", enum: KNOWLEDGE_KINDS },
-        name: { type: "string", description: "Tên cần tra (không phân biệt dấu/hoa thường)." },
+        name: { type: "string", maxLength: 80, description: "Tên cần tra (không phân biệt dấu/hoa thường). Bỏ trống = danh sách tên, có phân trang." },
+        limit: { type: "integer", minimum: 1, maximum: 200, description: "Số mục mỗi trang. Mặc định 100 khi xem danh sách; khi tra tên là 20 nếu trùng đúng tên, 5 nếu gần đúng." },
+        offset: pageProps(1).offset,
       },
       required: ["kind"], additionalProperties: false,
     },
@@ -218,10 +242,18 @@ export const TOOLS = [
         query: { type: "string", minLength: 1, maxLength: 120, description: "Từ / cụm từ cần tìm (có dấu hay không đều được)." },
         kinds: { type: "array", items: { type: "string", enum: KNOWLEDGE_KINDS }, description: "Chỉ tìm trong các loại này (bỏ trống = tất cả)." },
         chart_id: { type: "string", description: "Tuỳ chọn: tìm thêm trong luận giải đã lưu của lá số này." },
-        limit: { type: "integer", minimum: 1, maximum: 30, default: 10, description: "Số kết quả tối đa." },
+        ...pageProps(10, 30),
       },
       required: ["query"], additionalProperties: false,
     },
+    annotations: READ_ONLY,
+  },
+  {
+    name: "get_skill",
+    title: "Hướng dẫn cách đọc",
+    description:
+      "Skill = bài hướng dẫn cách đọc từng phần: thứ tự gọi tool, cách ghép dữ kiện, điều không được nói. Đọc bài tương ứng TRƯỚC khi luận cho người dùng; mỗi phản hồi khác chỉ ra skill liên quan ở story.skills. Bỏ trống id để xem danh sách. Đã đọc rồi thì chỉ cần đọc lại khi version tăng.",
+    inputSchema: { type: "object", properties: { id: { type: "string", enum: SKILL_IDS } }, additionalProperties: false },
     annotations: READ_ONLY,
   },
   {
@@ -235,7 +267,7 @@ export const TOOLS = [
     name: "update_chart",
     title: "Sửa lá số",
     description:
-      "Sửa thông tin sinh / tuỳ chọn an sao của một lá số. Chỉ gửi field cần đổi; field khác giữ nguyên. Cần quyền ghi. Mỗi lần sửa tạo phiên bản mới (khôi phục được) và xoá luận giải AI đã lưu của lá số. Không đổi được chế độ công khai, không xoá được lá số.",
+      "Sửa thông tin sinh / tuỳ chọn an sao của một lá số. Chỉ gửi field cần đổi; field khác giữ nguyên. Cần quyền ghi. Mỗi lần sửa tạo phiên bản mới (khôi phục được) và xoá luận giải AI đã lưu của lá số, trừ khi chỉ đổi moment. Không đổi được chế độ công khai, không xoá được lá số.",
     inputSchema: {
       type: "object",
       properties: {
@@ -267,8 +299,8 @@ export const TOOLS = [
     name: "list_hidden_charts",
     title: "Lá số đã ẩn",
     description:
-      "Các lá số chủ đã ẩn (khỏi web và khỏi list_charts / get_*): id, tên, thông tin sinh, lúc ẩn. Lá số ẩn không đọc được cho đến khi unhide_chart. Chỉ gọi khi người dùng hỏi tới lá số đã ẩn.",
-    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      "Các lá số chủ đã ẩn (khỏi web và khỏi list_charts / get_*): id, tên, thông tin sinh, lúc ẩn. Lá số ẩn không đọc được cho đến khi unhide_chart. Chỉ gọi khi người dùng hỏi tới lá số đã ẩn. Có phân trang.",
+    inputSchema: { type: "object", properties: pageProps(50), additionalProperties: false },
     annotations: READ_ONLY,
   },
   {
@@ -324,10 +356,39 @@ export function toolsFor(principal: Principal) {
   return TOOLS.filter((t) => canWrite || !WRITE_TOOLS.includes(t.name));
 }
 
-async function requireChart(ctx: ToolContext, args: Record<string, unknown>): Promise<AgentChart> {
+type RunContext = ToolContext & { trace: Trace };
+
+function pageArgs(a: Record<string, unknown>, fallback: number, max = 100) {
+  const { limit = fallback, offset = 0 } = a;
+  if (typeof limit !== "number" || !Number.isInteger(limit) || limit < 1 || limit > max) throw new ToolArgError(`limit không hợp lệ (1–${max})`);
+  if (typeof offset !== "number" || !Number.isSafeInteger(offset) || offset < 0) throw new ToolArgError("offset phải là số nguyên từ 0");
+  // shortcut: phân trang theo vị trí, dữ liệu đổi giữa hai lần gọi thì có thể lặp hoặc sót một mục; đổi sang khoá khi danh sách dài.
+  return { limit, offset };
+}
+
+/** `rows` bắt đầu từ offset và được lấy dư một dòng (limit + 1): có dòng dư là còn trang sau, không cần đếm. */
+function paged<T>(rows: T[], { limit, offset }: { limit: number; offset: number }, trace: Trace): T[] {
+  const hasMore = rows.length > limit;
+  trace.page = { offset, limit, hasMore, ...(hasMore && { nextOffset: offset + limit }) };
+  return rows.slice(0, limit);
+}
+
+/** Sinh ở Việt Nam thì lấy toạ độ theo tên tỉnh thành, để agent không phải đoán. */
+function resolveMoment(raw: unknown): unknown {
+  if (typeof raw !== "object" || raw === null) throw new ToolArgError("moment phải là object");
+  const m = raw as Record<string, unknown>;
+  if (m.lat !== undefined && m.lon !== undefined && m.offset !== undefined) return m;
+  const plain = (s: string) => fold(s).replace(/^(tp\.?|thanh pho|tinh)\s+/, "");
+  const home = typeof m.place === "string" ? PROVINCES.find(([n]) => plain(n) === plain(m.place as string)) : undefined;
+  if (!home) throw new ToolArgError("Không có tỉnh thành này. Sinh ở Việt Nam: dùng tên tỉnh thành trước 2025 (vd Hà Nội). Sinh nơi khác: gửi đủ lat, lon và offset.");
+  return { clock: m.clock, place: home[0], lat: home[1], lon: home[2] };
+}
+
+async function requireChart(ctx: RunContext, args: Record<string, unknown>): Promise<AgentChart> {
   if (typeof args.chart_id !== "string" || !args.chart_id) throw new ToolArgError("Thiếu chart_id. Gọi list_charts để lấy.");
   const c = await loadAgentChart(ctx.principal.userId, args.chart_id);
   if (!c) throw new ToolArgError(NOT_FOUND);
+  ctx.trace.chart = { id: c.chart.id, version: c.version };
   return c;
 }
 
@@ -344,6 +405,8 @@ function birthSummary(c: AgentChart) {
     time: TIME_BRANCHES[i.timeIndex]?.label,
     ...(i.isLeapMonth ? { isLeapMonth: true } : {}),
     ...(i.birthPlace ? { birthPlace: i.birthPlace } : {}),
+    ...(i.moment ? { moment: i.moment } : {}),
+    ...(i.moment && birthTimeIndex(i.moment.clock) !== i.timeIndex ? { momentNote: "Giờ đồng hồ thuộc khung giờ khác với timeIndex: Tử Vi theo timeIndex, Hoàng Đạo theo giờ đồng hồ. Hỏi người dùng xem bên nào đúng." } : {}),
     ...(i.options && Object.keys(i.options).length ? { options: i.options } : {}),
     isPublic: c.chart.is_public,
     updatedAt: c.chart.updated_at,
@@ -394,10 +457,17 @@ function canXuongMarkdown(
   return md.join("\n");
 }
 
-const BIRTH_KEYS = ["name", "gender", "calendar", "date", "timeIndex", "isLeapMonth", "birthPlace", "options"] as const;
+const BIRTH_KEYS = ["name", "gender", "calendar", "date", "timeIndex", "isLeapMonth", "birthPlace", "moment", "options"] as const;
 
 export async function callTool(name: string, args: Record<string, unknown>, ctx: ToolContext): Promise<ToolResult> {
-  const { principal } = ctx;
+  const trace: Trace = {};
+  const r = await runTool(name, args, { ...ctx, trace });
+  // Khối riêng: khối đầu vẫn là JSON / markdown nguyên vẹn như trước.
+  return { ...r, content: [...r.content, { type: "text", text: JSON.stringify({ story: await storyMeta(name, args, trace) }) }] };
+}
+
+async function runTool(name: string, args: Record<string, unknown>, ctx: RunContext): Promise<ToolResult> {
+  const { principal, trace } = ctx;
   if (!principal.scopes.includes(SCOPE_READ)) return fail("Token không có quyền đọc.");
   if (WRITE_TOOLS.includes(name as ToolName) && !principal.scopes.includes(SCOPE_WRITE)) {
     return fail("Kết nối này chỉ có quyền đọc. Chủ tài khoản cần cấp lại quyền tạo/sửa lá số.");
@@ -406,8 +476,9 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
   try {
     switch (name) {
       case "list_charts": {
-        const charts = await listAgentCharts(principal.userId);
-        if (!charts.length) return text("Tài khoản chưa có lá số nào mà agent được thấy.");
+        const p = pageArgs(args, 50);
+        const charts = paged(await listAgentCharts(principal.userId, { limit: p.limit + 1, offset: p.offset }), p, trace);
+        if (!charts.length && !p.offset) return text("Tài khoản chưa có lá số nào mà agent được thấy.");
         return text(pretty(charts.map(birthSummary)));
       }
       case "get_chart": {
@@ -472,7 +543,8 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
       }
       case "list_chart_history": {
         const c = await requireChart(ctx, args);
-        const versions = (await listVersions(principal.userId, c.chart.id, 50)) ?? [];
+        const p = pageArgs(args, 50);
+        const versions = paged((await listVersions(principal.userId, c.chart.id, p.limit + 1, p.offset)) ?? [], p, trace);
         return text(pretty(versions.map((v) => ({
           version: v.version, action: v.action, at: v.createdAt,
           by: v.actorKind === "web" ? "web" : `${v.actorKind}:${v.actorName ?? ""}`,
@@ -482,6 +554,7 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
       }
       case "list_saved_readings": {
         const c = await requireChart(ctx, args);
+        const p = pageArgs(args, 50);
         if (args.frame !== undefined && args.frame !== "lens" && !FRAMES.includes(args.frame as Frame)) throw new ToolArgError("frame không hợp lệ");
         if (args.layer !== undefined && args.layer !== "lens" && !LAYERS.includes(args.layer as Layer)) throw new ToolArgError("layer không hợp lệ");
         const lens = args.frame === "lens" || args.layer === "lens" ? await getLensFor(principal.userId, c.chart.id) : null;
@@ -491,11 +564,11 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
           .prepare(
             `select cache_key, scope, layer, frame, branch, domain, period_key, prompt_version, created_at, length(text) as chars
                from llm_cache where chart_id = ?1 and (?2 is null or frame = ?2) and (?3 is null or layer = ?3)
-              order by created_at desc limit 300`,
+              order by created_at desc, cache_key limit ?4 offset ?5`,
           )
-          .bind(c.chart.id, frame ?? null, layer ?? null)
+          .bind(c.chart.id, frame ?? null, layer ?? null, p.limit + 1, p.offset)
           .all<Record<string, unknown>>();
-        return text(pretty(results.map(({ cache_key, ...rest }) => ({ id: cache_key, ...rest }))));
+        return text(pretty(paged(results, p, trace).map(({ cache_key, ...rest }) => ({ id: cache_key, ...rest }))));
       }
       case "get_lens": {
         const c = await requireChart(ctx, args);
@@ -534,15 +607,23 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
         if (!KNOWLEDGE_KINDS.includes(kind)) throw new ToolArgError("kind không hợp lệ");
         const n = args.name === undefined ? "" : args.name;
         if (typeof n !== "string" || n.length > 80) throw new ToolArgError("name không hợp lệ");
-        return text(await lookupKnowledge(kind, n));
+        return text(await lookupKnowledge(kind, n, (rows, fallback) => {
+          const p = pageArgs(args, fallback, 200);
+          return paged(rows.slice(p.offset, p.offset + p.limit + 1), p, trace);
+        }));
+      }
+      case "get_skill": {
+        if (args.id === undefined) return text(renderSkillList());
+        if (!SKILL_IDS.includes(args.id as SkillId)) throw new ToolArgError(`id phải là ${SKILL_IDS.join(" / ")}`);
+        trace.skills = [args.id as SkillId];
+        return text(renderSkill(args.id as SkillId));
       }
       case "search_knowledge": {
         const q = args.query;
         if (typeof q !== "string" || !q.trim() || q.length > 120) throw new ToolArgError("Thiếu query (tối đa 120 ký tự).");
         const kinds = args.kinds === undefined ? [...KNOWLEDGE_KINDS] : args.kinds;
         if (!Array.isArray(kinds) || !kinds.every((k) => KNOWLEDGE_KINDS.includes(k as KnowledgeKind))) throw new ToolArgError("kinds không hợp lệ");
-        const limit = args.limit === undefined ? 10 : args.limit;
-        if (typeof limit !== "number" || !Number.isInteger(limit) || limit < 1 || limit > 30) throw new ToolArgError("limit không hợp lệ (1–30)");
+        const p = pageArgs(args, 10, 30);
         const docs: SearchDoc[] = [];
         let note = `kho kiến thức${args.kinds === undefined ? "" : `: ${kinds.join(", ")}`}`;
         if (args.chart_id !== undefined) {
@@ -557,15 +638,18 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
           }
           note += ` + ${results.length} luận giải đã lưu của ${c.chart.name}`;
         }
-        const hits = await searchKnowledge(q, { kinds: kinds as KnowledgeKind[], extra: docs, limit });
-        return text(renderSearch(q.trim(), hits, note));
+        const hits = await searchKnowledge(q, { kinds: kinds as KnowledgeKind[], extra: docs, limit: p.offset + p.limit + 1 });
+        const shown = paged(hits.slice(p.offset), p, trace);
+        if (shown.length) trace.skills = [...new Set(shown.map((h) => skillOfKind(h.kind)))];
+        return text(renderSearch(q.trim(), shown, note, p.offset));
       }
       case "create_chart": {
-        const s = sanitizeBirthInput(args);
+        const s = sanitizeBirthInput(args.moment === undefined ? args : { ...args, moment: resolveMoment(args.moment) });
         if (!s.ok) throw new ToolArgError(s.error);
         const r = await createChartFor(principal.userId, s.input, actor);
         if ("error" in r) return fail(r.error);
         const c = await loadAgentChart(principal.userId, r.id);
+        trace.chart = { id: r.id, version: c?.version ?? 1 };
         return text(`Đã tạo lá số (riêng tư, phiên bản 1).\n${pretty(c ? birthSummary(c) : { id: r.id })}`);
       }
       case "update_chart": {
@@ -573,7 +657,7 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
         const changed = BIRTH_KEYS.filter((k) => args[k] !== undefined);
         if (!changed.length) throw new ToolArgError("Không có field nào để sửa.");
         const merged: Record<string, unknown> = { ...c.chart.input, name: c.chart.name };
-        for (const k of changed) merged[k] = args[k];
+        for (const k of changed) merged[k] = k === "moment" ? resolveMoment(args[k]) : args[k];
         if (args.options !== undefined && args.options !== null && typeof args.options === "object") {
           merged.options = { ...(c.chart.input.options ?? {}), ...(args.options as object) };
         }
@@ -581,14 +665,16 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
         if (!s.ok) throw new ToolArgError(s.error);
         const expected = args.expected_version;
         if (expected !== undefined && (typeof expected !== "number" || !Number.isInteger(expected))) throw new ToolArgError("expected_version phải là số nguyên");
-        const r = await updateChartFor(principal.userId, c.chart.id, s.input, actor, { expectedVersion: expected as number | undefined });
+        const r = await updateChartFor(principal.userId, c.chart.id, s.input, actor, { expectedVersion: expected as number | undefined, keepReadings: changed.every((k) => k === "moment") });
         if ("error" in r) return fail(r.error);
+        trace.chart = { id: c.chart.id, version: r.version };
         const after = await loadAgentChart(principal.userId, c.chart.id);
         return text(`Đã sửa ${changed.join(", ")} → phiên bản ${r.version}. Chủ có thể khôi phục bản trước ở trang Kết nối của lá số.\n${pretty(after ? birthSummary(after) : { id: c.chart.id })}`);
       }
       case "list_hidden_charts": {
-        const hidden = await listHiddenChartsFor(principal.userId, { agentOnly: true });
-        if (!hidden.length) return text("Không có lá số nào đang ẩn.");
+        const p = pageArgs(args, 50);
+        const hidden = paged(await listHiddenChartsFor(principal.userId, { agentOnly: true, limit: p.limit + 1, offset: p.offset }), p, trace);
+        if (!hidden.length && !p.offset) return text("Không có lá số nào đang ẩn.");
         return text(pretty(hidden.map((h) => ({
           id: h.id, name: h.name, version: h.version, hiddenAt: h.hiddenAt,
           gender: h.input.gender, calendar: h.input.calendar, date: h.input.date, timeIndex: h.input.timeIndex,
@@ -598,6 +684,7 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
         const c = await requireChart(ctx, args);
         const r = await setChartHiddenFor(principal.userId, c.chart.id, true, actor, { agentOnly: true });
         if ("error" in r) return fail(NOT_FOUND);
+        trace.chart = { id: c.chart.id, version: await currentVersion(c.chart.id) };
         return text(`Đã ẩn lá số "${c.chart.name}" (${c.chart.id}). Lá số không còn hiện trên web và trong list_charts; dữ liệu và lịch sử giữ nguyên. Mở lại bằng unhide_chart.`);
       }
       case "unhide_chart": {
@@ -605,6 +692,7 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
         const r = await setChartHiddenFor(principal.userId, args.chart_id, false, actor, { agentOnly: true });
         if ("error" in r) return fail("Không tìm thấy lá số này. Gọi list_hidden_charts để xem các lá số đang ẩn.");
         const c = await loadAgentChart(principal.userId, args.chart_id);
+        if (c) trace.chart = { id: c.chart.id, version: c.version };
         return text(`${r.changed ? "Đã mở lại" : "Lá số đang hiện sẵn, không cần mở lại"}: ${pretty(c ? birthSummary(c) : { id: args.chart_id })}`);
       }
       default:
