@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { BoMonLibrary } from "@/lib/server/bo-mon-db";
-import { LINES, addTally, lineState, nineYearRounds, peakAt, personalMonth, personalYear, type Peak, type Tally, type ThanSo } from "@/lib/than-so";
+import { LINES, addTally, lineState, nineYearRounds, peakAt, waveLevel, personalMonth, personalYear, type Peak, type Tally, type ThanSo } from "@/lib/than-so";
 import type { StoryFacts } from "@/lib/story-facts";
 import { NumberArt } from "@/components/story/Volumes";
 import { compoundOf } from "@/lib/bo-mon-keys";
@@ -50,6 +50,8 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
   const stage = peakAt(birth.cycles, year - y);
   const peak = peakAt(birth.peaks, year - y);
   const inStage = library[`nam_chang/${yearNumber}-${stage + 1}`];
+  // Năm nay đứng giữa; chọn năm xa hơn thì dời khung tới năm ấy.
+  const middle = Math.abs(year - today.year) > 5 ? year : today.year;
   const sameYears = rounds.flat().filter((yy) => yy !== year && personalYear(d, m, yy) === yearNumber);
 
   /** Một chỉ số: số lớn, tên và cách tính, lời đọc. */
@@ -119,10 +121,12 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
       </section>
 
       <section id="chu-ky" className="cx-section">
-        <h2>Chu kỳ chín năm</h2>
-        <p className="bm-gap">Năm cá nhân đi từ 1 tới 9 rồi quay về 1. Mỗi hàng là một vòng. Chọn một năm để đọc nó ở đúng chặng đời ấy.</p>
+        <h2>Chu kỳ vận số</h2>
+        <p className="bm-gap">Năm cá nhân đi từ 1 tới 9 rồi mở vòng mới. Đoạn đi lên là lúc chuyện bên ngoài mở ra nhiều, đoạn đi xuống là lúc hợp để quay vào trong mà học và củng cố. Chọn một năm để đọc.</p>
+        <Wave life={rounds.flat()} middle={middle} level={(yy) => waveLevel(personalYear(d, m, yy), rounds.findIndex((r) => r.includes(yy)))} number={(yy) => personalYear(d, m, yy)} year={year} today={today.year} onPick={setYear} />
         <div className="ts-life">
           <div className="ts-rounds" role="group" aria-label="Chọn năm trong đời">
+            <h3>Cả đời, mỗi hàng một vòng chín năm</h3>
             {rounds.map((r, i) => {
               const s = peakAt(birth.cycles, r[0] - y);
               const opens = !i || s !== peakAt(birth.cycles, rounds[i - 1][0] - y);
@@ -293,9 +297,39 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
         <p>Chữ cái mang số theo thứ tự: A đến I là 1 đến 9, J đến R là 1 đến 9, S đến Z là 1 đến 8. Tên Việt bỏ dấu trước khi tính, Đ tính như D. Y được tính là nguyên âm vì trong tiếng Việt Y luôn đọc như I.</p>
         <p>Người Việt viết tên gọi ở cuối, nên số tư duy và số của tên gọi lấy chữ cuối cùng. Trang nào lấy chữ đầu tiên thì cho kết quả khác.</p>
         <p>Các sách không thống nhất về chỗ dừng khi rút gọn. Ở đây số đường đời giữ 10, 11 và 22; các số khác giữ 11 và 22; năm, tháng, thử thách, số trưởng thành, số cân bằng và số của tên gọi rút về một chữ số. Thử thách của họ tên và cách tách ba số của tên gọi là lối dùng phổ biến hiện nay, Story chưa tìm được sách gốc.</p>
+        <p>Dáng lên xuống của chu kỳ vận số theo cách các báo cáo thần số học hiện nay hay vẽ. Story chưa tìm được sách gốc cho dáng này, nên nó là hình gợi ý, không phải phép đo năm tốt hay năm xấu.</p>
         <p>Đây là một cách nhìn lại mình, không phải phép đo tính cách.</p>
       </Method>
     </BoMonPage>
+  );
+}
+
+/** Đường sóng mười một năm. Mỗi cột là một nút; đường vẽ bằng SVG kéo giãn theo khung, số và chấm là HTML nên không méo. */
+function Wave({ life, middle, level, number, year, today, onPick }: {
+  life: number[]; middle: number; level: (y: number) => number; number: (y: number) => number; year: number; today: number; onPick: (y: number) => void;
+}) {
+  const years = life.filter((yy) => Math.abs(yy - middle) <= 5);
+  const ls = years.map(level);
+  const [min, max] = [Math.min(...ls), Math.max(...ls)];
+  const top = (l: number) => 82 - ((l - min) / (max - min || 1)) * 58;
+  // Thêm một năm ở mỗi đầu để đường chạy ra tới mép khung.
+  const pts = life.filter((yy) => Math.abs(yy - middle) <= 6).map((yy) => [yy - years[0] + 0.5, top(level(yy))]);
+  const at = (i: number) => pts[Math.min(pts.length - 1, Math.max(0, i))];
+  // Catmull-Rom sang Bézier: đường đi qua đúng từng điểm.
+  const path = pts.slice(1).reduce((s, [x, y], i) => {
+    const [a, b, c] = [at(i - 1), at(i), at(i + 2)];
+    return `${s}C${b[0] + (x - a[0]) / 6} ${b[1] + (y - a[1]) / 6} ${x - (c[0] - b[0]) / 6} ${y - (c[1] - b[1]) / 6} ${x} ${y}`;
+  }, `M${pts[0].join(" ")}`);
+  return (
+    <div className="ts-wave" role="group" aria-label="Chu kỳ vận số, chọn năm" style={{ gridTemplateColumns: `repeat(${years.length}, minmax(0, 1fr))` }}>
+      <svg viewBox={`0 0 ${years.length} 100`} preserveAspectRatio="none" aria-hidden="true"><path d={path} /></svg>
+      {years.map((yy, i) => (
+        <button key={yy} type="button" style={{ gridColumn: i + 1 }} aria-pressed={yy === year} data-now={yy === today || undefined} aria-label={`${yy}, năm số ${number(yy)}${yy === today ? ", năm nay" : ""}`} onClick={() => onPick(yy)}>
+          <span><strong style={{ top: `${top(ls[i])}%` }}>{number(yy)}</strong><i style={{ top: `${top(ls[i])}%` }} /></span>
+          <b><span>{String(yy).slice(0, 2)}</span>{String(yy).slice(2)}</b>
+        </button>
+      ))}
+    </div>
   );
 }
 

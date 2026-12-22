@@ -117,6 +117,10 @@ export function nineYearRounds(day: number, month: number, year: number, today =
   return rounds;
 }
 
+/** Độ cao của năm số 1 đến 9 trên đường chu kỳ vận số, theo dáng các báo cáo hiện nay hay vẽ. Năm số 9 cao hơn năm số 1 đúng một bậc nên vòng sau nối liền và cao hơn vòng trước. */
+const WAVE = [3.6, 2.5, 1.5, 1.1, 1.5, 2.3, 1.5, 3, 4.6];
+export const waveLevel = (yearNumber: number, round: number) => WAVE[yearNumber - 1] + round;
+
 /** Số lần mỗi chữ số 1 đến 9 xuất hiện, chỉ số 0 là số 1. */
 export type Tally = number[];
 const tally = (ns: number[]): Tally => Array.from({ length: 9 }, (_, i) => ns.filter((n) => n === i + 1).length);

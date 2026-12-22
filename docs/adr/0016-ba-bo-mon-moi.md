@@ -32,7 +32,7 @@ Ngày: 2026-12-22.
 - Ngày sinh và số trước khi rút gọn (10 đến 52) theo Cheiro, *Cheiro's Book of Numbers*, [Internet Archive](https://archive.org/details/in.ernet.dli.2015.70770). Ghép hai số, năm với tháng và phần lớn số theo vai trò do Story viết từ nghĩa của từng số.
 - **Story tự chọn:** tên Việt bỏ dấu, Đ tính như D, Y tính là nguyên âm. "First name" trong sách là tên gọi, nên lấy chữ cuối của họ tên Việt.
 - Thử thách của họ tên (hiệu chữ đầu và chữ cuối) và ba số của tên gọi chỉ thấy trong báo cáo hiện đại, chưa tìm được sách gốc. Trang ghi rõ điều này.
-- **Chu kỳ chín năm:** bảng cả đời, mỗi hàng một vòng từ năm số 1 tới năm số 9, chỉ dùng phép tính năm cá nhân. Không vẽ đường cong lên xuống như một số báo cáo hiện nay vì không tìm được nguồn cho hình dạng của đường ấy. 27 lời đọc theo số năm và chặng đời do Story viết.
+- **Chu kỳ vận số:** đường sóng mười một năm và bảng cả đời, mỗi hàng một vòng từ năm số 1 tới năm số 9. Số của năm theo phép tính năm cá nhân. Dáng lên xuống (`waveLevel`) theo cách các báo cáo hiện nay hay vẽ, chủ dự án chọn; chưa tìm được sách gốc và trang ghi rõ điều đó. 27 lời đọc theo số năm và chặng đời do Story viết.
 - Bỏ "nhóm tính cách theo phần trăm" và "tỉ lệ ngành nghề": không có phép tính nào kiểm được.
 
 **Cao Ly Đầu Hình** (`src/lib/cao-ly.ts`).

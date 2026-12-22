@@ -111,11 +111,26 @@
 .ts-months strong { font-size: 24px; }
 .ts-month { display: grid; gap: 8px; max-width: 65ch; }
 
-/* Chu kỳ chín năm: mỗi hàng một vòng, cột là số của năm */
-.ts-life { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); margin-top: clamp(20px, 2.6vw, 32px); }
+/* Chu kỳ vận số: đường sóng 11 năm trên nền màu của tập */
+.ts-wave { position: relative; display: grid; overflow: hidden; margin-top: clamp(20px, 2.6vw, 32px); padding: 8px clamp(4px, 1.6vw, 24px) 10px; border-radius: 16px; background: var(--vol-thanso); color: var(--vol-thanso-ink); }
+.ts-wave svg { grid-area: 1 / 1 / 2 / -1; width: 100%; height: clamp(220px, 24vw, 320px); overflow: visible; pointer-events: none; }
+.ts-wave path { fill: none; stroke: #F3BE55; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ts-wave button { grid-row: 1; display: grid; justify-items: center; min-width: 0; padding: 0; border: 0; border-radius: 12px; background: none; color: inherit; cursor: pointer; transition: background-color 150ms ease; }
+.ts-wave button > span { position: relative; width: 100%; height: clamp(220px, 24vw, 320px); background: linear-gradient(color-mix(in srgb, currentColor 16%, transparent) 0 0) 50% / 1px 100% no-repeat; }
+.ts-wave strong, .ts-wave i { position: absolute; left: 50%; }
+.ts-wave strong { transform: translate(-50%, calc(-100% - 12px)); font: 500 clamp(19px, 1.9vw, 26px)/1 var(--serif); font-variant-numeric: lining-nums; }
+.ts-wave i { width: 11px; height: 11px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--vol-thanso-ink); }
+.ts-wave b { padding: 10px 0; font: 500 clamp(11.5px, 1.1vw, 15px)/1.2 var(--sans); font-variant-numeric: tabular-nums; }
+.ts-wave [data-now] b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.ts-wave [aria-pressed="true"] { background: color-mix(in srgb, currentColor 15%, transparent); }
+.ts-wave [aria-pressed="true"] i { width: 17px; height: 17px; background: #F3BE55; box-shadow: 0 0 0 3px var(--vol-thanso-ink); }
+.ts-wave button:focus-visible { outline: 2px solid var(--vol-thanso-ink); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .ts-wave button:not([aria-pressed="true"]):hover { background: color-mix(in srgb, currentColor 8%, transparent); } }
+
+/* Cả đời: mỗi hàng một vòng, cột là số của năm */
+.ts-life { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); margin-top: clamp(28px, 3.4vw, 44px); }
 .ts-rounds { display: grid; gap: 5px; align-content: start; }
 .ts-round > p { margin: 14px 0 8px; color: var(--ink-soft); font-size: 15px; }
-.ts-round:first-child > p { margin-top: 0; }
 .ts-round > p b { color: var(--ink); font: 500 19px var(--serif); }
 .ts-round > div { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; }
 .ts-round button { position: relative; display: grid; justify-items: center; gap: 3px; min-width: 0; min-height: 52px; padding: 7px 0 6px; border: 0; border-radius: 9px; background: color-mix(in srgb, var(--vol-thanso) var(--tint), var(--paper-raised)); color: var(--ink); font: 500 13px/1.2 var(--sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 150ms ease, scale 150ms cubic-bezier(0.22, 1, 0.36, 1); }
@@ -201,6 +216,7 @@
   .bm-houses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ts-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ts-life { grid-template-columns: minmax(0, 1fr); }
+  .ts-when { order: -1; }
   .ts-charts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ts-charts > .ts-intro { grid-column: 1 / -1; }
 }
@@ -212,6 +228,8 @@
   .ts-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ts-tile { padding: 16px; }
   .ts-rounds, .ts-round > div { gap: 3px; }
+  .ts-wave b { font-size: 14px; }
+  .ts-wave b > span { display: none; }
   .ts-round button { border-radius: 7px; font-size: 12px; }
   .ts-round i { top: 4px; right: 4px; }
   .ts-three, .ts-counts, .ts-pyramid { grid-template-columns: minmax(0, 1fr); }
@@ -225,4 +243,4 @@
   .bm-side .art-number strong { text-align: right; }
   .bm-who .vol-step { margin-right: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .bm-who > *, .ts-tile, .ts-strip > button, .ts-round button, .ts-same button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bm-who > *, .ts-tile, .ts-strip > button, .ts-round button, .ts-same button, .ts-wave button { transition: none; } }

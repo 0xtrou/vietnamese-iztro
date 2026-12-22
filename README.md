@@ -25,7 +25,7 @@ App tách hai việc khác nhau:
 
 **Năm bộ môn, một hồ sơ** (nguồn và cách tính: [ADR 0016](docs/adr/0016-ba-bo-mon-moi.md))
 - Hoàng Đạo theo Sepharial (1920), Heindel (1918) và Alan Leo (1899): mười hành tinh theo cung và tư thế, góc chiếu, hình ghép, giao điểm Mặt Trăng; có giờ phút và nơi sinh thì thêm cung Mọc, mười hai nhà và bốn mặt đời sống.
-- Thần số học theo Decoz, Balliett và Cheiro: đường đời, chu kỳ chín năm, năm và tháng cá nhân, kim tự tháp, sứ mệnh, linh hồn, nhân cách, biểu đồ ngày sinh, số thiếu, số nợ.
+- Thần số học theo Decoz, Balliett và Cheiro: đường đời, chu kỳ vận số chín năm, năm và tháng cá nhân, kim tự tháp, sứ mệnh, linh hồn, nhân cách, biểu đồ ngày sinh, số thiếu, số nợ.
 - Cao Ly Đầu Hình: ghép can và chi của hai năm sinh, không xếp hạng.
 - Cân xương: bài ca cho nam và cho nữ, kèm lời đọc hôm nay.
 
