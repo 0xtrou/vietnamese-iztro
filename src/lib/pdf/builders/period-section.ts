@@ -129,6 +129,24 @@ export function buildPeriodSection(
     });
   }
 
+  const { luuSao, meetings } = pack.layers;
+  if (luuSao.length > 0) {
+    out.push({ text: "Sao lưu của năm", style: "h2" });
+    out.push({
+      ul: luuSao.map((s) => ({ text: [{ text: `Lưu ${s.name}`, bold: true }, ` ở cung gốc ${s.palace} (chi ${s.branch})`] })),
+      style: "small",
+      margin: [0, 0, 0, 10],
+    });
+  }
+  if (meetings.length > 0) {
+    out.push({ text: "Các lớp vận gặp nhau", style: "h2" });
+    out.push({
+      ul: meetings.map((m) => ({ text: [{ text: `Cung gốc ${m.palace} (chi ${m.branch}): `, bold: true }, `${m.title}. ${m.detail}`] })),
+      style: "body",
+      margin: [0, 0, 0, 10],
+    });
+  }
+
   // LLM
   if (llmText) {
     out.push({ text: "Luận giải", style: "h2" });

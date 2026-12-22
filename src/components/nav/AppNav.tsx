@@ -6,9 +6,9 @@ import Link from "next/link";
  *   <AppNav chart={{ id, name, subtitle }} active="map" isOwner={isOwner} input={birthInput} subBar={<.../>} />
  * - chart: lá số đang xem (không có = trang chung như home / signin)
  * - active: tab đang mở
- * - isOwner: chủ lá số → thêm mục "Thông tin" (sửa lá số) và "Kết nối" (MCP) trên nav
+ * - isOwner: chủ lá số → thêm mục "Nhật ký", "Thông tin" (sửa lá số) và "Kết nối" (MCP) trên nav
  * - input: BirthInput của lá số
- * Không còn drawer: Cách luận / Thông tin / Kết nối là trang riêng (/chart/<id>/cach-luan|thong-tin|ket-noi).
+ * Không còn drawer: Cách luận / Nhật ký / Thông tin / Kết nối là trang riêng (/chart/<id>/cach-luan|nhat-ky|thong-tin|ket-noi).
  * - drawer: dựng thành danh sách dọc để đặt trong ngăn trái của khung đọc sách (điện thoại), thay cho thanh trên + tab bar
  * - subBar: dải phụ dưới thanh trên (đường dẫn + chuyển cung ở trang chi tiết)
  */
@@ -24,7 +24,7 @@ import { FRAME_NAME, LAYER_NAME } from "./lens-labels";
 import { MobileTabBar } from "./MobileTabBar";
 import { ThemeButton } from "./ThemeButton";
 
-export type AppNavTab = "map" | "overview" | "palace" | "canxuong" | "vanhan" | "lens" | "info" | "connect";
+export type AppNavTab = "map" | "overview" | "palace" | "canxuong" | "vanhan" | "lens" | "info" | "connect" | "journal";
 
 export interface AppNavProps {
   chart?: { id: string; name: string; subtitle?: string };
@@ -59,6 +59,8 @@ export function AppNav({ chart, active, isOwner, input, subBar, drawer }: AppNav
       </Link>
       {canOwner && (
         <>
+          {/* Không rb-desk: thanh tab đáy điện thoại đã đủ 5 mục, Nhật ký nằm ở hàng này trên mọi cỡ màn. */}
+          <Link href={`${base}/nhat-ky`} className="rb-btn" aria-current={active === "journal" ? "page" : undefined} data-active={active === "journal" ? "1" : undefined} style={{ textDecoration: "none" }}>Nhật ký</Link>
           <Link href={`${base}/thong-tin`} className="rb-btn rb-desk" aria-current={active === "info" ? "page" : undefined} data-active={active === "info" ? "1" : undefined} style={{ textDecoration: "none" }}>Thông tin</Link>
           <Link href={`${base}/ket-noi`} className="rb-btn rb-desk" aria-current={active === "connect" ? "page" : undefined} data-active={active === "connect" ? "1" : undefined} style={{ textDecoration: "none" }}>Kết nối</Link>
         </>
@@ -90,6 +92,7 @@ export function AppNav({ chart, active, isOwner, input, subBar, drawer }: AppNav
               <span className="rb-title">Lá số</span>
               {row("map", base, "Xem lá số")}
               {row("lens", lensHref, "Cách luận", lensLabel)}
+              {canOwner ? row("journal", `${base}/nhat-ky`, "Nhật ký") : null}
               {canOwner ? row("info", `${base}/thong-tin`, "Thông tin") : null}
               {canOwner ? row("connect", `${base}/ket-noi`, "Kết nối") : null}
             </>

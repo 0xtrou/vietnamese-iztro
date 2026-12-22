@@ -18,5 +18,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/tai-khoan", "/tai-khoan/:path*", "/chart/:id/thong-tin", "/chart/:id/ket-noi"],
+  matcher: ["/tai-khoan", "/tai-khoan/:path*", "/chart/:id/thong-tin", "/chart/:id/ket-noi", "/chart/:id/nhat-ky"],
 };

@@ -345,3 +345,11 @@ Hổ hàm kiếm (Mệnh hoặc Thân tại Dần, 1,3%); Lộc Tồn cư Tý Ng
 - Đắc vòng Thái Tuế (Tuế Hổ Phù), Đắc vòng Lộc Tồn (Lộc Tướng Ấn), Tứ Linh chầu (Long, Phượng, Hổ, Cái hội tam phương tứ chính): đắc cách, xét mọi cung.
 - Ô cung liệt kê mọi cách có chiều ở cả hai tầng; "Cách" mô tả tầng phụ chỉ ở trang cung.
 - (2026-12-01, bổ sung) Đắc cách thường ở Tật Ách gặp Tuần/Triệt án ngữ cũng thành **Đắc cách hạn chế** (bỏ ngoại lệ Tật Ách cho đắc cách); đắc cách lấy chính Tuần/Triệt làm điều kiện (Tuần, Triệt án ngữ Tật Ách: cứu giải) giữ nguyên là đắc cách. Chính tinh sáng gặp Tuần/Triệt ở Tật Ách vẫn không tính là phá cách (mục E).
+
+## M. Sao lưu và các lớp vận gặp nhau (2026-12-22)
+
+- **Chín sao lưu** theo Tân Biên, Phần 3 mục 4 (tr. 267-269): Thái Tuế, Tang Môn, Bạch Hổ, Thiên Khốc, Thiên Hư, Lộc Tồn, Kình Dương, Đà La, Thiên Mã. Bỏ các sao lưu khác của iztro (Khôi, Việt, Xương, Khúc, Loan, Hỷ, Niên Giải) vì sách không dùng.
+- **Sao lưu gặp sao cố định**, cùng trang sách: cùng tên thì nặng hơn (Tang, Hổ, Khốc, Hư, Kình, Đà); Kình, Đà lưu gặp Thất Sát là thế đáng ngại; Lộc lưu gặp Lộc Tồn, Thiên Mã thì hanh thông, gặp Không, Kiếp, Song Hao thì hao tán; Mã lưu gặp Mã, Lộc Tồn, Lưu Lộc Tồn thì thuận, gặp Tuần, Triệt thì bị chặn. Lời hiện ra là lời mô tả, không chép câu phán sự kiện của sách.
+- **Hóa của vận gặp Hóa có sẵn** (Bản Mệnh, Đại hạn) KHÔNG có trong Tân Biên. Đây là lối của dòng Phi tinh, app đã dùng cho phi hóa.
+- **Chưa có**: lưu đại hạn từng năm (Tân Biên tr. 21-22).
+- Test: `tests/period-layers.test.ts`, gồm thí dụ năm Mùi trong sách và phép kiểm 60 năm.

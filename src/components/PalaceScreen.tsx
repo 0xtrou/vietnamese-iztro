@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { SignInHint } from "./SignInHint";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { KNOWLEDGE_USER_ERROR, SYNTHESIS_USER_ERROR } from "@/lib/user-facing-errors";
@@ -204,6 +205,11 @@ export function PalaceScreen({
                   period={period}
                   index={index}
                 />
+              )}
+              {isOwner && !narrow && (
+                <Link href={`/chart/${chartId}/nhat-ky?cung=${encodeURIComponent(pack?.natalPalaceName ?? palace.name)}`} className="btn btn-ghost" style={{ display: "inline-flex", marginTop: 20, textDecoration: "none" }}>
+                  Ghi điều bạn quan sát về cung này
+                </Link>
               )}
             </>
           )}

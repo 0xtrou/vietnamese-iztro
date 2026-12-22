@@ -238,7 +238,7 @@ function FullBody({ cell, cach, combo, comboHref }: { cell: CellModel; cach: Cel
   const tsEssence = cell.changsheng ? index?.trangSinhStar.get(cell.changsheng)?.essence : undefined;
   const tsTip = cell.changsheng ? `Vòng Tràng Sinh: ${cell.changsheng}${tsEssence ? ` — ${tsEssence}` : ""}` : undefined;
   const y = cell.yearly;
-  const hasYearly = y && (y.suiqianStar || y.jiangqianStar || y.yearlyMutagens.length > 0 || y.extraStars.length > 0);
+  const hasYearly = y && (y.yearlyMutagens.length > 0 || y.luuSao.length > 0);
   const minorSplit = splitCat(cell.minor, (s) => s.name);
   const adjSplit = splitCat(cell.adjective, (n) => n);
   return (
@@ -283,22 +283,9 @@ function FullBody({ cell, cach, combo, comboHref }: { cell: CellModel; cach: Cel
               ))}
             </div>
           )}
-          {y.extraStars.length > 0 && (
-            <div>
-              {y.extraStars.map((s, i) => (
-                <span key={i}>
-                  {i > 0 && " · "}
-                  <span style={{ color: fadedStarColor(s.name), fontWeight: 500, whiteSpace: "nowrap" }}>{s.name}</span>
-                </span>
-              ))}
-            </div>
-          )}
-          {(y.suiqianStar || y.jiangqianStar) && (
-            <div>
-              {y.suiqianStar && <span style={{ marginRight: 8, whiteSpace: "nowrap" }}>Lưu <span style={{ color: fadedStarColor(y.suiqianStar) }}>{y.suiqianStar}</span></span>}
-              {y.jiangqianStar && <span style={{ whiteSpace: "nowrap" }}>Lưu <span style={{ color: fadedStarColor(y.jiangqianStar) }}>{y.jiangqianStar}</span></span>}
-            </div>
-          )}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0 8px" }}>
+            {y.luuSao.map((n) => <span key={n}>Lưu <span style={{ color: fadedStarColor(n), fontWeight: 500 }}>{n}</span></span>)}
+          </div>
         </div>
       )}
 

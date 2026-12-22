@@ -295,3 +295,33 @@ export function applyTtlAnSao(astrolabe: Astrolabe): Astrolabe {
   removeStarByName(astrolabe, "Phi Liêm", ["adjectiveStars"]);
   return astrolabe;
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Sao lưu động của năm xem hạn — Tân Biên, Phần 3 mục 4 (tr. 267–269): đúng 9 sao, an theo can chi của năm đó.
+// iztro an một bộ khác (Khôi, Việt, Xương, Khúc, Loan, Hỷ, Niên Giải) và thiếu Khốc, Hư → không dùng.
+// ---------------------------------------------------------------------------------------------------------------
+
+const LUU_LOC_TON: Record<string, string> = {
+  "Giáp": "Dần", "Ất": "Mão", "Bính": "Tỵ", "Đinh": "Ngọ", "Mậu": "Tỵ",
+  "Kỷ": "Ngọ", "Canh": "Thân", "Tân": "Dậu", "Nhâm": "Hợi", "Quý": "Tý",
+};
+/** Theo tam hợp chi năm: Thân Tý Thìn, Tỵ Dậu Sửu, Dần Ngọ Tuất, Hợi Mão Mùi. */
+const LUU_THIEN_MA = ["Dần", "Hợi", "Thân", "Tỵ"];
+
+/** Tên sao cố định và chi mà sao lưu cùng tên đóng trong năm can `stem` chi `branch`. */
+export function luuSao(stem: string, branch: string): { name: string; branch: string }[] {
+  const i = BRANCHES.indexOf(branch);
+  const locTon = LUU_LOC_TON[stem];
+  if (i < 0 || !locTon) return [];
+  return [
+    { name: "Thái Tuế", branch },
+    { name: "Tang Môn", branch: shiftBranch(branch, 2) },
+    { name: "Bạch Hổ", branch: shiftBranch(branch, 8) },
+    { name: "Thiên Khốc", branch: shiftBranch("Ngọ", -i) },
+    { name: "Thiên Hư", branch: shiftBranch("Ngọ", i) },
+    { name: "Lộc Tồn", branch: locTon },
+    { name: "Kình Dương", branch: shiftBranch(locTon, 1) },
+    { name: "Đà La", branch: shiftBranch(locTon, -1) },
+    { name: "Thiên Mã", branch: LUU_THIEN_MA[i % 4] },
+  ];
+}

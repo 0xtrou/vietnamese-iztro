@@ -68,7 +68,7 @@ const FEATURES: [string, [string, string][]][] = [
   ["Luận giải", [
     ["Bảy bài về cả lá số", "Từ nội tâm, xã hội, sự nghiệp đến trục Mệnh, Tài, Quan"],
     ["Từng cung, từng sao", "Mỗi bài viết cho đúng lá số của bạn"],
-    ["Vận hạn", "Đại hạn, Lưu niên và Tiểu hạn trên một dòng thời gian"],
+    ["Vận hạn", "Đại hạn, Lưu niên, Tiểu hạn; chỉ ra chỗ các lớp vận gặp nhau và chín sao lưu của năm"],
     ["Ba tầng, hai khung", "Truyền thống, Tâm lý, Tâm linh; đọc theo Bản chất hoặc Bài học"],
     ["Cân xương", "Cân lượng và lời ca theo ngày sinh âm lịch"],
   ]],
@@ -76,6 +76,7 @@ const FEATURES: [string, [string, string][]][] = [
     ["Đọc như sách", "Lật trang hoặc cuộn, năm cỡ chữ, ba màu nền"],
     ["Nghe đọc", "Dùng giọng tiếng Việt có sẵn trên máy bạn"],
     ["Tệp PDF", "Một trang lá số, hoặc bản luận giải đầy đủ nhiều trang"],
+    ["Nhật ký quan sát", "Ghi theo từng cung hoặc từng vận, chỉ nằm trên thiết bị của bạn"],
     ["Nối với Claude, ChatGPT", "Trợ lý đọc lá số trong phạm vi bạn cho phép"],
   ]],
 ];

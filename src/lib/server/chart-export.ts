@@ -37,6 +37,7 @@ import { compose } from "@/lib/interpretation/composer";
 import { DOMAIN_LABELS, gatherChartHighlights, gatherDomainContext, type OverviewDomain } from "@/lib/interpretation/overview";
 import { buildPalaceKnowledgePack, type PalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
 import { buildPeriodKnowledgePack, type PeriodKnowledgePack } from "@/lib/interpretation/period-pack";
+import { TONE_LABEL, type PeriodLayers } from "@/lib/interpretation/period-layers";
 import { buildKnowledgeIndex, type KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import { buildBodyPack, BODY_GUIDE, type BodyPack } from "@/lib/interpretation/than-pack";
 import { buildChartTrangSinhTriads, type ChartTrangSinhTriad } from "@/lib/interpretation/trang-sinh-pack";
@@ -117,7 +118,7 @@ export interface ExportPalace {
   cachSummary: CachSummary;
   questions: string[];
   /** Lưu sao của năm (chỉ khi Lưu Niên). */
-  yearly?: { suiqianStar: string | null; jiangqianStar: string | null; yearlyMutagens: { key: string; star: string }[]; extraStars: { name: string; type: string }[] };
+  yearly?: { yearlyMutagens: { key: string; star: string }[]; luuSao: string[] };
   /** Văn xuôi kiến thức (chỉ mức full). */
   knowledge?: PalaceKnowledgePack;
 }
@@ -138,6 +139,8 @@ export interface ExportPeriod {
   /** Hóa giai đoạn (Bản Mệnh = Hóa natal) và nơi đáp. */
   phiHoa: { key: string; star: string; branch: string | null; palace: string | null }[];
   shiftedPalaces: { branch: string; natalName: string; periodName: string; shifted: boolean }[];
+  /** Sao lưu của năm và chỗ các lớp vận gặp nhau (rỗng với Bản Mệnh). Tên cung là tên gốc. */
+  layers: PeriodLayers;
 }
 
 export type CachTypeKey = "ky_cach" | "phan_vi_ky_cach" | "pha_cach" | "dac_cach_bi_pha" | "dac_biet" | "cach";
@@ -393,6 +396,7 @@ function buildPeriodExport(astrolabe: Astrolabe, period: PeriodInfo): ExportPeri
     soulPalaceName: pk.periodMingPalaceName,
     phiHoa: phi.map((p) => ({ key: p.key, star: p.starName, branch: p.branch, palace: p.palaceName })),
     shiftedPalaces: pk.shiftedPalaces,
+    layers: pk.layers,
   };
 }
 
@@ -494,10 +498,8 @@ async function buildPalaces(
       ...(y
         ? {
             yearly: {
-              suiqianStar: y.suiqianStar,
-              jiangqianStar: y.jiangqianStar,
               yearlyMutagens: y.yearlyMutagens.map((m) => ({ key: mutagenLabel(m.key), star: m.starName })),
-              extraStars: y.extraStars,
+              luuSao: y.luuSao,
             },
           }
         : {}),
@@ -613,11 +615,7 @@ export function exportPeriod(chart: ChartRow, opts: ExportOptions): Promise<Peri
     lines.push("## Các cung trong giai đoạn", "");
     for (const p of palaces) {
       const ins = p.phiHoaIn.map((h) => `${h.key} (${h.star})`).join(", ");
-      const y = p.yearly;
-      const yy = y
-        ? ` · Thái Tuế: ${y.suiqianStar ?? "—"}${y.extraStars.length ? ` · Lưu: ${y.extraStars.map((s) => s.name).join(", ")}` : ""}`
-        : "";
-      lines.push(`- ${p.branch} · ${p.name}${p.name !== p.natalName ? ` (gốc: ${p.natalName})` : ""}${ins ? ` · Hóa rơi vào: ${ins}` : ""}${yy}`);
+      lines.push(`- ${p.branch} · ${p.name}${p.name !== p.natalName ? ` (gốc: ${p.natalName})` : ""}${ins ? ` · Hóa rơi vào: ${ins}` : ""}`);
     }
     return { json: { period: periodJson, frame, knowledge: pk }, markdown: lines.join("\n") };
   });
@@ -666,6 +664,11 @@ function renderPeriod(p: ExportPeriod): string {
   }
   const shifted = p.shiftedPalaces.filter((s) => s.shifted);
   if (shifted.length) lines.push(`- Cung đổi tên theo giai đoạn: ${shifted.map((s) => `${s.branch}: ${s.natalName} → ${s.periodName}`).join("; ")}`);
+  if (p.layers.luuSao.length) lines.push(`- Sao lưu của năm (cung gốc): ${p.layers.luuSao.map((s) => `Lưu ${s.name} ở ${s.palace} (${s.branch})`).join("; ")}`);
+  if (p.layers.meetings.length) {
+    lines.push("- Các lớp vận gặp nhau (cung gốc):");
+    for (const m of p.layers.meetings) lines.push(`  - ${m.palace} (${m.branch}), ${TONE_LABEL[m.tone].toLowerCase()}: ${m.title}. ${m.detail}`);
+  }
   return lines.join("\n");
 }
 
@@ -701,9 +704,8 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
     `- Phi hóa đi ra (can ${p.stem}): ${p.phiHoaOut.map((o) => `Hóa ${o.key} ${o.star} → ${o.isSelf ? "tự hóa (trong cung)" : `${o.targetPalace ?? "?"}${o.targetBranch ? ` (${o.targetBranch})` : ""}`}`).join("; ")}`,
   );
   if (p.phiHoaIn.length) L.push(`- Hóa giai đoạn đáp vào cung này: ${p.phiHoaIn.map((i) => `Hóa ${i.key} (${i.star})`).join(", ")}`);
-  if (p.yearly) {
-    L.push(`- Lưu niên: Thái Tuế ${p.yearly.suiqianStar ?? "—"}${p.yearly.yearlyMutagens.length ? ` · Hóa lưu: ${p.yearly.yearlyMutagens.map((m) => `Hóa ${m.key} (${m.star})`).join(", ")}` : ""}${p.yearly.extraStars.length ? ` · Lưu sao: ${p.yearly.extraStars.map((s) => s.name).join(", ")}` : ""}`);
-  }
+  if (p.yearly?.yearlyMutagens.length) L.push(`- Hóa lưu: ${p.yearly.yearlyMutagens.map((m) => `Hóa ${m.key} (${m.star})`).join(", ")}`);
+  if (p.yearly?.luuSao.length) L.push(`- Sao lưu: ${p.yearly.luuSao.map((n) => `Lưu ${n}`).join(", ")}`);
   L.push(`- Tam phương tứ chính: ${p.tamPhuongTuChinh.map((t) => `${t.role} ${t.palace} (${t.branch})`).join("; ")}`);
   const origin = originOf(p.name);
   // Nghĩa gốc + chiều đời sống là kiến thức chung của cung (như nhau ở mọi lá số): chỉ in ở mức full (get_palace, llm.md).

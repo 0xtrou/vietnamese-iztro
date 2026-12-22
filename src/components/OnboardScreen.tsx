@@ -10,6 +10,7 @@ import {
   deleteChart,
   SavedChart,
 } from "@/lib/iztro-service";
+import { clearJournal } from "@/lib/local-store";
 import { deleteChart as deleteDbChart, hideChart as hideDbChart, type ChartRow } from "@/lib/actions/chart";
 import { AppNav } from "./nav/AppNav";
 import { BirthForm } from "./landing/BirthForm";
@@ -168,7 +169,7 @@ export function OnboardScreen({ onSubmit, onPickLocal, dbCharts, listFailed, onR
                   open={<Link href={`/chart/${c.id}`}>{name}</Link>}
                   onHide={async () => { const r = await hideDbChart(c.id); return "error" in r ? r.error : null; }}
                   onRemove={async () => (await deleteDbChart(c.id))?.error ?? null}
-                  onRemoved={() => onDbDeleted?.(c.id)}
+                  onRemoved={() => { clearJournal(c.id); onDbDeleted?.(c.id); }}
                 />
               );
             })}

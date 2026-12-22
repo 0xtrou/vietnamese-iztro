@@ -90,7 +90,7 @@ export function ChartScreen({
   const phiHoa = useMemo(() => resolvePhiHoa(astrolabe, period), [astrolabe, period]);
   const trietTuan = useMemo(() => resolveTrietTuanPairs(astrolabe), [astrolabe]);
 
-  // Lưu stars cho yearly mode (Lưu Thái Tuế ring + Lưu Tướng Tiền ring + 4 Hóa lưu)
+  // Lưu stars cho yearly mode (9 sao lưu + 4 Hóa lưu)
   const yearlyExtras = useMemo(
     () => (periodKind === "yearly" ? resolveYearlyExtras(astrolabe, refDate) : null),
     [astrolabe, refDate, periodKind],

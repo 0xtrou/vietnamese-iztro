@@ -3,21 +3,23 @@
 import { chartNavInfo } from "@/components/detail/DetailBar";
 
 /**
- * Khung chung cho 3 trang thiết lập của lá số (thay drawer cũ):
- *   /chart/<id>/cach-luan · /chart/<id>/thong-tin (chủ) · /chart/<id>/ket-noi (chủ)
+ * Khung chung cho các trang riêng của lá số (thay drawer cũ):
+ *   /chart/<id>/cach-luan · /chart/<id>/thong-tin (chủ) · /chart/<id>/ket-noi (chủ) · /chart/<id>/nhat-ky (chủ)
  */
 import type { ChartRow } from "@/lib/actions/chart";
 import { AppNav, type AppNavTab } from "@/components/nav/AppNav";
 import { LensSettings } from "./LensSettings";
 import { ChartInfoSettings } from "./ChartInfoSettings";
 import { ConnectSettings } from "./ConnectSettings";
+import { JournalSettings } from "./JournalSettings";
 
-export type SettingsPage = Extract<AppNavTab, "lens" | "info" | "connect">;
+export type SettingsPage = Extract<AppNavTab, "lens" | "info" | "connect" | "journal">;
 
 const TITLE: Record<SettingsPage, { title: string; sub: string }> = {
   lens: { title: "Cách luận", sub: "Tầng luận và khung luận riêng cho lá số này, áp dụng cho mọi luận giải của nó." },
   info: { title: "Thông tin lá số", sub: "Thông tin sinh, cách an sao và ai được xem lá số." },
   connect: { title: "Kết nối", sub: "Agent đọc và sửa lá số này qua MCP." },
+  journal: { title: "Nhật ký", sub: "Ghi lại điều bạn quan sát được ở mình, rồi đọc lại sau vài tháng." },
 };
 
 export function ChartSettingsShell({ chart, isOwner, page }: { chart: ChartRow; isOwner: boolean; page: SettingsPage }) {
@@ -37,6 +39,7 @@ export function ChartSettingsShell({ chart, isOwner, page }: { chart: ChartRow; 
         </header>
         {page === "lens" && <LensSettings isOwner={isOwner} />}
         {page === "info" && <ChartInfoSettings chartId={chart.id} input={chart.input} isPublic={chart.is_public} />}
+        {page === "journal" && <JournalSettings chartId={chart.id} chartName={chart.input.name} />}
         {page === "connect" && <ConnectSettings chartId={chart.id} />}
       </main>
     </>

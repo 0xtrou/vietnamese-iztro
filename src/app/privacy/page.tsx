@@ -33,7 +33,7 @@ export default function PrivacyPage() {
         </ul>
         <p>
           <strong>Không lưu trong hồ sơ tài khoản</strong>: địa chỉ mạng cá nhân (IP), ngoài nhật ký kỹ thuật tạm thời của máy chủ;
-          nhật ký quan sát lưu trên thiết bị của bạn; dữ liệu thanh toán (chưa có thanh toán).
+          nhật ký quan sát (chỉ lưu trong trình duyệt trên thiết bị của bạn, không gửi lên máy chủ và không nằm trong bản ghi phiên); dữ liệu thanh toán (chưa có thanh toán).
         </p>
       </Section>
 
@@ -67,6 +67,7 @@ export default function PrivacyPage() {
       <Section title="4. Quyền của bạn">
         <ul>
           <li><strong>Xem và xoá lá số</strong>: thực hiện bất cứ lúc nào từ trang chính sau khi đăng nhập.</li>
+          <li><strong>Nhật ký quan sát</strong>: sửa, xoá hoặc tải về ngay ở trang Nhật ký của lá số. Xoá lá số thì nhật ký của lá số đó trên thiết bị bạn đang dùng cũng bị xoá; bản trên thiết bị khác vẫn còn ở thiết bị đó.</li>
           <li><strong>Xoá tài khoản</strong>: liên hệ qua thư điện tử bên dưới; chúng tôi xoá địa chỉ thư, lá số, luận giải đã lưu, nhật ký kiểm tra và dữ liệu đo lường PostHog (hồ sơ người dùng, sự kiện, bản ghi phiên) gắn với tài khoản trong 7 ngày.</li>
           <li><strong>Xuất dữ liệu</strong>: yêu cầu xuất dữ liệu các lá số bạn sở hữu; chúng tôi phản hồi trong 7 ngày.</li>
           <li><strong>Ngưng nhận thư</strong>: hệ thống chỉ gửi thư đăng nhập, không gửi thư quảng cáo.</li>

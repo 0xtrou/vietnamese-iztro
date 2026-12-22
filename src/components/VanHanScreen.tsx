@@ -17,6 +17,7 @@ import { useLayoutMode } from "./map/use-layout-mode";
 import { Section } from "@/components/agent/agent-ui";
 import { withBase } from "@/lib/base-path";
 import { HOA_VAR } from "@/lib/mien";
+import { TONE_LABEL, buildPeriodLayers } from "@/lib/interpretation/period-layers";
 
 export function VanHanScreen({
   astrolabe, input, chartId, isOwner, initialKind, initialYear,
@@ -56,6 +57,7 @@ export function VanHanScreen({
   const q = `periodKind=${periodKind}&refYear=${refYear}`;
 
   const hoa = resolvePhiHoa(astrolabe, period);
+  const layers = useMemo(() => buildPeriodLayers(astrolabe, period), [astrolabe, period]);
 
   return (
     <>
@@ -67,7 +69,10 @@ export function VanHanScreen({
             <h1>Vận hạn</h1>
             <p style={{ maxWidth: "62ch", fontSize: 17, color: "var(--ink-soft)" }}>Chọn một chặng để xem vận đang đi qua cung nào.</p>
           </div>
-          <Link href={`/chart/${chartId}?${q}`} className="btn btn-ghost" style={{ textDecoration: "none" }}>Xem trên lá số</Link>
+          <div className="pg-actions">
+            {periodKind !== "natal" && <a href="#bai-luan" className="btn btn-ghost" style={{ textDecoration: "none" }}>Tới bài luận</a>}
+            <Link href={`/chart/${chartId}?${q}`} className="btn btn-ghost" style={{ textDecoration: "none" }}>Xem trên lá số</Link>
+          </div>
         </header>
 
         <TimePath
@@ -105,7 +110,46 @@ export function VanHanScreen({
             </dl>
             {periodKind === "natal" && <p className="pg-dim">Chọn Đại hạn, Lưu niên hoặc Tiểu hạn để xem luận giải vận hạn.</p>}
           </Section>
-          {periodKind !== "natal" && <PeriodSynthesisCard chartId={chartId} period={period} periodKind={periodKind} refYear={refYear} />}
+          {periodKind !== "natal" && (
+            <Section
+              title="Các lớp vận gặp nhau"
+              desc="Chỗ vận này chạm vào Hóa hoặc sao đã có sẵn trên lá số. Từ đây trở xuống, cung gọi theo tên gốc của Bản Mệnh."
+            >
+              {layers.meetings.length ? (
+                <ul className="pg-list pg-meet">
+                  {layers.meetings.map((m) => (
+                    <li key={m.branch + m.title} className="pg-item">
+                      <span>
+                        <span><b>Cung {m.palace}</b> <span className="pg-badge" data-tone={m.tone}>{TONE_LABEL[m.tone]}</span></span>
+                        <span>{m.title}</span>
+                        <span className="pg-dim">{m.detail}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="pg-dim">Vận này không chạm vào Hóa hay sao cùng loại nào đã có sẵn. Các lớp vận đi tách nhau.</p>
+              )}
+            </Section>
+          )}
+          {layers.luuSao.length > 0 && (
+            <Section title={`Sao lưu năm ${refYear}`} desc="Chín sao đi động theo từng năm. Lưu Thái Tuế ở cung nào thì việc của cung đó được nhắc nhiều nhất trong năm.">
+              <dl className="pg-facts pg-facts-3">
+                {layers.luuSao.map((s) => (
+                  <div key={s.name}>
+                    <dt>Lưu {s.name}</dt>
+                    <dd>{s.palace}<small>tại {s.branch}</small></dd>
+                  </div>
+                ))}
+              </dl>
+            </Section>
+          )}
+          {periodKind !== "natal" && <div id="bai-luan" style={{ scrollMarginTop: 24, marginBottom: 34 }}><PeriodSynthesisCard chartId={chartId} period={period} periodKind={periodKind} refYear={refYear} /></div>}
+          {isOwner && periodKind !== "natal" && (
+            <Section title="Điều bạn quan sát" desc="Ghi lại lúc này, vài tháng sau đọc lại để so với bài luận.">
+              <Link href={`/chart/${chartId}/nhat-ky?van=${encodeURIComponent(period.label)}`} className="btn btn-ghost" style={{ textDecoration: "none", justifySelf: "start" }}>Ghi vào nhật ký</Link>
+            </Section>
+          )}
         </div></div>
       </main>
     </>

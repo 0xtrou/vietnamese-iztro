@@ -13,6 +13,7 @@ import {
   type Gender,
 } from "@/lib/iztro-service";
 import { Section, SpinBtn, Switch } from "@/components/agent/agent-ui";
+import { clearJournal } from "@/lib/local-store";
 import { deleteChart, hideChart, setChartPublic, updateChart } from "@/lib/actions/chart";
 
 interface OptionDef {
@@ -197,9 +198,10 @@ export function ChartInfoSettings({
     if (!confirm(`Xoá lá số "${input.name}"? Không khôi phục được.`)) return;
     setServerError(null);
     startTransition(async () => {
-      // deleteChart redirect về trang chủ khi thành công; chỉ trả về khi lỗi.
+      // Thành công: deleteChart chuyển về trang chủ và trả undefined. Mất mạng thì ném lỗi, không tới dòng xoá nhật ký.
       const res = await deleteChart(chartId);
-      if (res && "error" in res) setServerError(res.error ?? "Chưa xoá được lá số.");
+      if (res && "error" in res) { setServerError(res.error ?? "Chưa xoá được lá số."); return; }
+      clearJournal(chartId);
     });
   }
 
@@ -320,7 +322,7 @@ export function ChartInfoSettings({
             <SpinBtn disabled={pending} onClick={handleHide}>Ẩn lá số</SpinBtn>
           </div>
           <div className="pg-item">
-            <span><b>Xoá lá số</b><span className="pg-dim">Xoá vĩnh viễn lá số này cùng các luận giải đã tạo. Link chia sẻ sẽ không còn mở được.</span></span>
+            <span><b>Xoá lá số</b><span className="pg-dim">Xoá vĩnh viễn lá số này cùng các luận giải đã tạo và nhật ký trên thiết bị này. Link chia sẻ sẽ không còn mở được.</span></span>
             <SpinBtn className="btn btn-danger" disabled={pending} onClick={handleDelete}>Xoá lá số</SpinBtn>
           </div>
         </div>
