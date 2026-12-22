@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Trang "Nhật ký" của lá số (/chart/<id>/nhat-ky?cung=&van=). Dữ liệu CHỈ ở localStorage (lib/local-store.ts).
+ * Trang "Nhật ký" của lá số (/dashboard/chart/<id>/nhat-ky?cung=&van=). Dữ liệu CHỈ ở localStorage (lib/local-store.ts).
  * ph-no-capture: chữ người dùng viết không được vào bản ghi phiên (PostHog chỉ tự che ô nhập, không che chữ đã hiện).
  */
 import { useState } from "react";

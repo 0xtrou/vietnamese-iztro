@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { BoMonLibrary } from "@/lib/server/bo-mon-db";
-import { LINES, addTally, lineState, personalMonth, personalYear, type Peak, type Tally, type ThanSo } from "@/lib/than-so";
+import { LINES, addTally, lineState, nineYearRounds, peakAt, personalMonth, personalYear, type Peak, type Tally, type ThanSo } from "@/lib/than-so";
 import type { StoryFacts } from "@/lib/story-facts";
 import { NumberArt } from "@/components/story/Volumes";
-import { BoMonPage, Method, Sides, type BoMonProps } from "./BoMonPage";
+import { compoundOf } from "@/lib/bo-mon-keys";
+import { BoMonPage, Method, Reading, Sides, type BoMonProps } from "./BoMonPage";
 
 const upper = (s: string) => s[0].toUpperCase() + s.slice(1);
+const STAGES = ["Gieo", "Lớn lên", "Gặt"];
 const ages = ({ from, to }: Peak) => (to === null ? `Từ ${from} tuổi` : from === 0 ? `Tới ${to} tuổi` : `${from} đến ${to} tuổi`);
 
 export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonProps & {
@@ -18,7 +20,7 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
 }) {
   const [d, m, y] = facts.solar;
   const { birth, name, names, debts } = profile;
-  const [year, setYear] = useState(today.year);
+  const [year, setYear] = useState(Math.max(today.year, y));
   const [month, setMonth] = useState(today.month);
   const yearsRef = useRef<HTMLDivElement>(null);
   const monthsRef = useRef<HTMLDivElement>(null);
@@ -33,11 +35,22 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
   const note = (n: number, k: string) => so(n)?.notes?.[k];
   const chiSo = (id: string) => library[`chi_so/${id}`];
   const life = so(facts.number);
+  const road = library[`duong_doi/${facts.number}`];
+  const compound = compoundOf(facts.steps);
+  const whole = compound && library[`so_ghep/${compound}`];
+  const both = name && library[`ghep/${facts.number}-${name.number}`];
   const yearNumber = personalYear(d, m, year);
   const monthNumber = personalMonth(yearNumber, month);
   const nam = library[`nam/${yearNumber}`];
+  const inMonth = library[`nam_thang/${yearNumber}-${monthNumber}`];
   const age = today.year - y;
   const isNow = ({ from, to }: Peak) => age >= from && (to === null || age < to);
+  const rounds = nineYearRounds(d, m, y, today.year);
+  const round = rounds.findIndex((r) => r.includes(year));
+  const stage = peakAt(birth.cycles, year - y);
+  const peak = peakAt(birth.peaks, year - y);
+  const inStage = library[`nam_chang/${yearNumber}-${stage + 1}`];
+  const sameYears = rounds.flat().filter((yy) => yy !== year && personalYear(d, m, yy) === yearNumber);
 
   /** Một chỉ số: số lớn, tên và cách tính, lời đọc. */
   const row = (id: string, n: ReactNode, reading: ReactNode) => {
@@ -50,7 +63,12 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
       </li>
     );
   };
-  const read = (n: number, k: string) => <p><b>Số {n}.</b> {note(n, k)}</p>;
+  /** Lời đọc riêng của con số trong vai trò ấy; thư viện thiếu thì dùng ghi chú ngắn của con số. */
+  const read = (n: number, k: string, id: string) => {
+    if (!n) return <p>Tên này không có {id === "linh_hon" ? "nguyên âm" : "phụ âm"} nên không ra con số.</p>;
+    const r = library[`${id}/${n}`];
+    return r ? <><p className="cx-lead">{upper(r.essence)}.</p><Reading entry={r} /></> : <p><b>Số {n}.</b> {note(n, k)}</p>;
+  };
   const head = (id: string) => <><h3>{chiSo(id)?.title}</h3><p className="cx-dim">{chiSo(id)?.description}</p></>;
 
   const tiles: [string, string, ReactNode][] = [
@@ -85,17 +103,68 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
           <>
             <div className="cx-read">
               <div>{head("duong_doi")}</div>
-              <div className="bm-text"><p className="cx-lead">{life.description}</p><p>{life.notes?.birth}</p></div>
+              <div className="bm-text"><p className="cx-lead">{(road ?? life).description}</p><p>{life.notes?.birth}</p></div>
             </div>
-            <Sides light={life.light_side!} shadow={life.shadow_side!} />
+            <Sides light={(road ?? life).light_side!} shadow={(road ?? life).shadow_side!} />
+            {whole && (
+              <div className="bm-blend">
+                <div className="cx-read">
+                  <div><h3>Số ghép {compound}</h3><p className="cx-dim">Tổng các chữ số của ngày sinh trước khi rút gọn về {facts.number}. {upper(whole.essence)}.</p></div>
+                  <div className="bm-text"><Reading entry={whole} lead /></div>
+                </div>
+              </div>
+            )}
           </>
         )}
       </section>
 
+      <section id="chu-ky" className="cx-section">
+        <h2>Chu kỳ chín năm</h2>
+        <p className="bm-gap">Năm cá nhân đi từ 1 tới 9 rồi quay về 1. Mỗi hàng là một vòng. Chọn một năm để đọc nó ở đúng chặng đời ấy.</p>
+        <div className="ts-life">
+          <div className="ts-rounds" role="group" aria-label="Chọn năm trong đời">
+            {rounds.map((r, i) => {
+              const s = peakAt(birth.cycles, r[0] - y);
+              const opens = !i || s !== peakAt(birth.cycles, rounds[i - 1][0] - y);
+              return (
+                <div key={r[0]} className="ts-round" data-stage={s + 1}>
+                  {opens && <p><b>{STAGES[s]}</b>, số {birth.cycles[s].number}</p>}
+                  <div>
+                    {r.map((yy) => {
+                      const n = personalYear(d, m, yy);
+                      const turn = birth.peaks.findIndex((p) => p.from > 0 && p.from === yy - y);
+                      return (
+                        <button key={yy} type="button" style={{ gridColumn: n }} aria-pressed={yy === year} data-now={yy === today.year || undefined} onClick={() => setYear(yy)}
+                          aria-label={`${yy}, ${yy - y} tuổi, năm số ${n}${yy === today.year ? ", năm nay" : ""}${turn > 0 ? `, sang đỉnh ${turn + 1}` : ""}`}>
+                          <strong>{n}</strong><span>{yy}</span>{turn > 0 && <i aria-hidden="true" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+            <ul className="ts-key"><li data-now>Năm nay</li><li><i />Năm sang đỉnh mới</li></ul>
+          </div>
+          <div className="ts-when" aria-live="polite">
+            <p className="cx-dim">Vòng thứ {round + 1}, chặng {STAGES[stage].toLowerCase()}</p>
+            <h3>{year}, {year === y ? "năm sinh" : `${year - y} tuổi`}: năm số {yearNumber}</h3>
+            {inStage && <><p className="cx-lead">{upper(inStage.essence)}.</p><Reading key={inStage.key} entry={inStage} /></>}
+            <p>Đang ở đỉnh {peak + 1}, số {birth.peaks[peak].number}, cùng thử thách {birth.challenges[peak]}.</p>
+            {sameYears.length > 0 && (
+              <div>
+                <p className="cx-dim">Những năm khác cũng mang số {yearNumber}. Nhớ lại điều đã xảy ra ở các năm trước giúp thấy khuôn mẫu của riêng mình.</p>
+                <div className="ts-same">{sameYears.map((yy) => <button key={yy} type="button" onClick={() => setYear(yy)}>{yy}<span>{yy === y ? "năm sinh" : `${yy - y} tuổi`}</span></button>)}</div>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
       <section id="nam-thang" className="cx-section">
         <h2>Năm và tháng cá nhân</h2>
-        <div ref={yearsRef} className="ts-strip" role="group" aria-label="Chọn năm">
-          {Array.from({ length: 9 }, (_, i) => today.year - 2 + i).map((yy) => (
+        <div ref={yearsRef} className="ts-strip" role="group" aria-label="Chọn năm trong vòng">
+          {rounds[round].map((yy) => (
             <button key={yy} type="button" aria-pressed={yy === year} onClick={() => setYear(yy)}><strong>{personalYear(d, m, yy)}</strong><span>{yy}</span></button>
           ))}
         </div>
@@ -118,18 +187,21 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
             <button key={mm} type="button" aria-pressed={mm === month} onClick={() => setMonth(mm)}><strong>{personalMonth(yearNumber, mm)}</strong><span>Tháng {mm}</span></button>
           ))}
         </div>
-        <p className="ts-month" aria-live="polite"><b>Tháng {month}/{year}, số {monthNumber}.</b> {library[`nam/${monthNumber}`]?.notes?.month}</p>
+        <div className="ts-month" aria-live="polite">
+          <h3>Tháng {month}/{year}, số {monthNumber}{inMonth && `: ${inMonth.essence}`}</h3>
+          {inMonth ? <Reading key={inMonth.key} entry={inMonth} /> : <p>{library[`nam/${monthNumber}`]?.notes?.month}</p>}
+        </div>
       </section>
 
       <section id="kim-tu-thap" className="cx-section">
-        <h2>Chu kỳ và kim tự tháp</h2>
+        <h2>Ba chặng và kim tự tháp</h2>
         <div className="ts-intro">{head("chu_ky")}</div>
         <ol className="ts-three">
           {birth.cycles.map((c, i) => (
             <li key={i} data-on={isNow(c) || undefined}>
               <p className="cx-dim">{ages(c)}{isNow(c) && ", đang ở đây"}</p>
-              <h3>{["Gieo", "Lớn lên", "Gặt"][i]}: số {c.number}</h3>
-              <p>{note(c.number, "cycle")}</p>
+              <h3>{STAGES[i]}: số {c.number}</h3>
+              {library[`chu_ky/${i + 1}-${c.number}`] ? <Reading entry={library[`chu_ky/${i + 1}-${c.number}`]} /> : <p>{note(c.number, "cycle")}</p>}
             </li>
           ))}
         </ol>
@@ -143,7 +215,7 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
             return (
               <li key={i} data-on={isNow(p) || undefined}>
                 <div><h3>Đỉnh {i + 1}</h3><p className="cx-dim ts-flush">{ages(p)}{isNow(p) && ", đang ở đây"}</p></div>
-                {read(p.number, "peak")}
+                <p><b>Số {p.number}.</b> {note(p.number, "peak")}</p>
                 {t && <p><b>Thử thách {birth.challenges[i]}, {t.essence}.</b> {birth.challenges.indexOf(birth.challenges[i]) === i ? t.description : "Vẫn là bài học đã gặp ở đỉnh trước."}</p>}
               </li>
             );
@@ -164,11 +236,20 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
               ))}
             </div>
             <p className="cx-dim">Ô đậm là nguyên âm.</p>
+            {both && (
+              <div className="bm-blend">
+                <div className="cx-read">
+                  <div><h3>{upper(both.essence)}</h3><p className="cx-dim">Đường đời {facts.number} đi cùng sứ mệnh {name.number}.</p></div>
+                  <p className="cx-lead">{both.description}</p>
+                </div>
+                <Sides light={both.light_side!} shadow={both.shadow_side!} />
+              </div>
+            )}
             <ul className="ts-rows">
-              {row("su_menh", name.number, <><p className="cx-lead">Số {name.number}: {so(name.number)?.essence}.</p><p>{note(name.number, "name")}</p>{name.masters.map((n) => <p key={n}>Trong tên có chữ tự ra số {n}, nên đọc thêm số {n}: {so(n)?.essence}.</p>)}</>)}
-              {row("linh_hon", name.vowel, <><p className="cx-lead">Số {name.vowel}: {so(name.vowel)?.essence}.</p><p>{note(name.vowel, "vowel")}</p></>)}
-              {row("nhan_cach", names.personality, read(names.personality, "person"))}
-              {row("truong_thanh", names.maturity, read(names.maturity, "mature"))}
+              {row("su_menh", name.number, <>{read(name.number, "name", "su_menh")}{name.masters.map((n) => <p key={n}>Trong tên có chữ tự ra số {n}, nên đọc thêm số {n}: {so(n)?.essence}.</p>)}</>)}
+              {row("linh_hon", name.vowel, read(name.vowel, "vowel", "linh_hon"))}
+              {row("nhan_cach", names.personality, read(names.personality, "person", "nhan_cach"))}
+              {row("truong_thanh", names.maturity, read(names.maturity, "mature", "truong_thanh"))}
               {row("tuong_quan", `${names.bridges.name} · ${names.bridges.vowel}`, ([["sứ mệnh", names.bridges.name], ["linh hồn", names.bridges.vowel]] as const).map(([k, n]) => {
                 const b = library[`cau/${n}`];
                 return b && <p key={k}><b>Đường đời với {k}: {n}, {b.essence}.</b> {b.description}</p>;
@@ -177,8 +258,8 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
                 const t = n !== null && library[`thu_thach/${n}`];
                 return t && <p key={k}><b>{k}: {n}, {t.essence}.</b> {t.description}</p>;
               }))}
-              {row("so_thieu", names.missing.join("\u00a0· ") || "Đủ", names.missing.length ? names.missing.map((n) => <p key={n}>{note(n, "missing")}</p>) : <p>Họ tên có đủ các số từ 1 đến 9.</p>)}
-              {row("dam_me", names.passion.join("\u00a0· "), names.passion.map((n) => <p key={n}>{note(n, "passion")}</p>))}
+              {row("so_thieu", names.missing.join("\u00a0· ") || "Đủ", names.missing.length ? names.missing.map((n) => <div key={n}><p><b>Số {n}.</b> {!library[`so_thieu/${n}`] && note(n, "missing")}</p>{library[`so_thieu/${n}`] && <Reading entry={library[`so_thieu/${n}`]} />}</div>) : <p>Họ tên có đủ các số từ 1 đến 9.</p>)}
+              {row("dam_me", names.passion.join("\u00a0· "), names.passion.map((n) => <div key={n}>{read(n, "passion", "dam_me")}</div>))}
               {row("no", debts.join("\u00a0· ") || "Không", debts.length ? debts.map((n) => <p key={n}><b>Số {n}, {library[`no/${n}`]?.essence}.</b> {library[`no/${n}`]?.description}</p>) : <p>Năm số chính không đi qua số nào trong bốn số này.</p>)}
             </ul>
           </>
@@ -198,16 +279,17 @@ export function ThanSoScreen({ facts, profile, today, library, ...page }: BoMonP
           {profile.birthTally.map((n, i) => n > 0 && <li key={i}><strong>{String(i + 1).repeat(n)}</strong><p>{note(i + 1, n === 1 ? "one" : n === 2 ? "two" : "many")}</p></li>)}
         </ul>
         <ul className="ts-rows">
-          {row("thai_do", birth.attitude, read(birth.attitude, "attitude"))}
-          {row("nang_luc", birth.day, read(birth.day, "day"))}
-          {names && row("vuot_kho", names.balance, read(names.balance, "balance"))}
-          {names && row("tu_duy", names.mind, read(names.mind, "mind"))}
+          {row("thai_do", birth.attitude, read(birth.attitude, "attitude", "thai_do"))}
+          {row("nang_luc", birth.day, library[`ngay/${d}`] ? <><p className="cx-lead">Sinh ngày {d}: {library[`ngay/${d}`].essence}.</p><Reading entry={library[`ngay/${d}`]} /></> : read(birth.day, "day", "ngay"))}
+          {names && row("vuot_kho", names.balance, read(names.balance, "balance", "can_bang"))}
+          {names && row("tu_duy", names.mind, read(names.mind, "mind", "tu_duy"))}
           {names && row("tiep_can", `${names.given.vowel} · ${names.given.name} · ${names.given.consonant}`, ([["Động lực", names.given.vowel], ["Năng lực", names.given.name], ["Thái độ", names.given.consonant]] as const).map(([k, n]) => note(n, "approach") && <p key={k}><b>{k}, số {n}:</b> {note(n, "approach")}.</p>))}
         </ul>
       </section>
 
       <Method>
-        <p>Phép tính theo cách Hans Decoz công bố ở <a href="https://www.worldnumerology.com/">World Numerology</a>. Số đường đời, tuổi của các đỉnh, biểu đồ ngày sinh và các trục theo lối của David A. Phillips, <cite>The Complete Book of Numerology</cite> (1992). Bảng chữ cái và nghĩa gốc của các con số theo L. Dow Balliett, <cite>The Philosophy of Numbers</cite> (1908), <a href="https://archive.org/details/philosophyofnumb00ball">bản số hoá ở Internet Archive</a>. Lời đọc do Story viết bằng tiếng Việt.</p>
+        <p>Phép tính theo cách Hans Decoz công bố ở <a href="https://www.worldnumerology.com/">World Numerology</a>. Số đường đời, tuổi của các đỉnh, biểu đồ ngày sinh và các trục theo lối thường gắn với tên David A. Phillips. Story chưa đọc trực tiếp sách của ông, phép tính được kiểm bằng một báo cáo mẫu. Bảng chữ cái và nghĩa gốc của các con số theo L. Dow Balliett, <cite>The Philosophy of Numbers</cite> (1908), <a href="https://archive.org/details/philosophyofnumb00ball">bản số hoá ở Internet Archive</a>. Ngày sinh và số trước khi rút gọn đọc theo Cheiro, <cite>Cheiro's Book of Numbers</cite>, <a href="https://archive.org/details/in.ernet.dli.2015.70770">cùng thư viện</a>.</p>
+        <p>Các sách này nói về từng con số. Chỗ ghép hai số, ghép năm với tháng và đọc một số ở nhiều vai trò phần lớn do Story viết, dựa trên nghĩa của từng số.</p>
         <p>Chữ cái mang số theo thứ tự: A đến I là 1 đến 9, J đến R là 1 đến 9, S đến Z là 1 đến 8. Tên Việt bỏ dấu trước khi tính, Đ tính như D. Y được tính là nguyên âm vì trong tiếng Việt Y luôn đọc như I.</p>
         <p>Người Việt viết tên gọi ở cuối, nên số tư duy và số của tên gọi lấy chữ cuối cùng. Trang nào lấy chữ đầu tiên thì cho kết quả khác.</p>
         <p>Các sách không thống nhất về chỗ dừng khi rút gọn. Ở đây số đường đời giữ 10, 11 và 22; các số khác giữ 11 và 22; năm, tháng, thử thách, số trưởng thành, số cân bằng và số của tên gọi rút về một chữ số. Thử thách của họ tên và cách tách ba số của tên gọi là lối dùng phổ biến hiện nay, Story chưa tìm được sách gốc.</p>

@@ -99,6 +99,24 @@ export const personalYear = (day: number, month: number, year: number) => single
 /** Tháng cá nhân: năm cá nhân cộng số của tháng. */
 export const personalMonth = (yearNumber: number, month: number) => single(yearNumber + month);
 
+/** Chu kỳ (hay đỉnh) đang đi qua ở một tuổi. */
+export const peakAt = (peaks: Peak[], age: number) => peaks.findIndex(({ from, to }) => age >= from && (to === null || age < to));
+
+/**
+ * Các vòng chín năm từ năm sinh tới năm tròn 81 tuổi, hoặc tới `today` nếu người ấy lớn tuổi hơn. Vòng đầu thường khuyết vì năm sinh ít khi là năm số 1.
+ * Ranh giới của ba chu kỳ đường đời luôn rơi vào năm số 1, nên mỗi vòng nằm trọn trong một chu kỳ.
+ */
+export function nineYearRounds(day: number, month: number, year: number, today = 0): number[][] {
+  const rounds: number[][] = [];
+  for (let y = year, last = false; !last; y++) {
+    const n = personalYear(day, month, y);
+    if (n === 1 || !rounds.length) rounds.push([]);
+    rounds[rounds.length - 1].push(y);
+    last = n === 9 && y >= Math.max(year + 81, today);
+  }
+  return rounds;
+}
+
 /** Số lần mỗi chữ số 1 đến 9 xuất hiện, chỉ số 0 là số 1. */
 export type Tally = number[];
 const tally = (ns: number[]): Tally => Array.from({ length: 9 }, (_, i) => ns.filter((n) => n === i + 1).length);

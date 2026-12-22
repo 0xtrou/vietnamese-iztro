@@ -45,7 +45,7 @@ export function VanHanScreen({
   useEffect(() => {
     if (inUrl.current === `${periodKind}|${refYear}`) return;
     inUrl.current = `${periodKind}|${refYear}`;
-    const url = `/chart/${chartId}/van-han?periodKind=${periodKind}&refYear=${refYear}${window.location.hash}`;
+    const url = `/dashboard/chart/${chartId}/van-han?periodKind=${periodKind}&refYear=${refYear}${window.location.hash}`;
     window.history.replaceState(null, "", withBase(url));
   }, [chartId, periodKind, refYear]);
 
@@ -75,7 +75,7 @@ export function VanHanScreen({
           </div>
           <div className="pg-actions">
             {periodKind !== "natal" && <a href="#bai-luan" className="btn btn-ghost" style={{ textDecoration: "none" }}>Tới bài luận</a>}
-            <Link href={`/chart/${chartId}?${q}`} className="btn btn-ghost" style={{ textDecoration: "none" }}>Xem trên lá số</Link>
+            <Link href={`/dashboard/chart/${chartId}?${q}`} className="btn btn-ghost" style={{ textDecoration: "none" }}>Xem trên lá số</Link>
           </div>
         </header>
 
@@ -151,7 +151,7 @@ export function VanHanScreen({
           {periodKind !== "natal" && <div id="bai-luan" style={{ scrollMarginTop: 24, marginBottom: 34 }}><PeriodSynthesisCard chartId={chartId} period={period} periodKind={periodKind} refYear={refYear} /></div>}
           {isOwner && periodKind !== "natal" && (
             <Section title="Điều bạn quan sát" desc="Ghi lại lúc này, vài tháng sau đọc lại để so với bài luận.">
-              <Link href={`/chart/${chartId}/nhat-ky?van=${encodeURIComponent(period.label)}`} className="btn btn-ghost" style={{ textDecoration: "none", justifySelf: "start" }}>Ghi vào nhật ký</Link>
+              <Link href={`/dashboard/chart/${chartId}/nhat-ky?van=${encodeURIComponent(period.label)}`} className="btn btn-ghost" style={{ textDecoration: "none", justifySelf: "start" }}>Ghi vào nhật ký</Link>
             </Section>
           )}
         </div></div>

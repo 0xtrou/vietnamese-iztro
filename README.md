@@ -24,8 +24,8 @@ App tách hai việc khác nhau:
 ## Tính năng
 
 **Năm bộ môn, một hồ sơ** (nguồn và cách tính: [ADR 0016](docs/adr/0016-ba-bo-mon-moi.md))
-- Hoàng Đạo theo Sepharial (1920): mười hành tinh theo cung và tư thế, góc chiếu, hình ghép, giao điểm Mặt Trăng; có giờ phút và nơi sinh thì thêm cung Mọc, mười hai nhà và bốn mặt đời sống.
-- Thần số học theo Decoz, Phillips và Balliett: đường đời, năm và tháng cá nhân, kim tự tháp, sứ mệnh, linh hồn, nhân cách, biểu đồ ngày sinh, số thiếu, số nợ.
+- Hoàng Đạo theo Sepharial (1920), Heindel (1918) và Alan Leo (1899): mười hành tinh theo cung và tư thế, góc chiếu, hình ghép, giao điểm Mặt Trăng; có giờ phút và nơi sinh thì thêm cung Mọc, mười hai nhà và bốn mặt đời sống.
+- Thần số học theo Decoz, Balliett và Cheiro: đường đời, chu kỳ chín năm, năm và tháng cá nhân, kim tự tháp, sứ mệnh, linh hồn, nhân cách, biểu đồ ngày sinh, số thiếu, số nợ.
 - Cao Ly Đầu Hình: ghép can và chi của hai năm sinh, không xếp hạng.
 - Cân xương: bài ca cho nam và cho nữ, kèm lời đọc hôm nay.
 
@@ -48,7 +48,7 @@ App tách hai việc khác nhau:
 - Máy chủ **MCP** ở `/mcp`, xác thực bằng OAuth 2.1, cho Claude hay agent khác đọc và sửa lá số của bạn.
   - Quyền `charts:read` và `charts:write`. Không có quyền xoá.
   - Bật hoặc tắt riêng từng lá số trong Tài khoản → Kết nối agent.
-- `llms.txt` và `/chart/<id>/llm.md` cho agent đọc lá số dạng văn bản.
+- `llms.txt` và `/dashboard/chart/<id>/llm.md` cho agent đọc lá số dạng văn bản.
 
 ## Công nghệ
 
@@ -99,7 +99,7 @@ Chi tiết ở [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ```
 src/
-  app/            trang và route: /chart/[id]/…, /tai-khoan/…, /api/…, /mcp, /oauth/…
+  app/            trang và route: /dashboard/chart/[id]/…, /dashboard/tai-khoan/…, /api/…, /mcp, /oauth/…
   components/     màn hình lá số, cung, vận hạn, cách cục, sách, PDF, tài khoản
   lib/
     iztro-service.ts      façade: kiểm tra đầu vào, tính lá số, giai đoạn, phi hóa

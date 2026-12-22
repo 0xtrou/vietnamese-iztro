@@ -18,6 +18,6 @@ export default async function SignInPage({ searchParams }: { searchParams: { nex
   const next = safeNextPath(searchParams.next);
   // Đã đăng nhập thì quay lại luôn trang định tới.
   if (await getSessionUser()) redirect(next);
-  const key = searchParams.error ?? searchParams.reason ?? (next !== "/" ? "auth" : "");
+  const key = searchParams.error ?? searchParams.reason ?? (next !== "/dashboard" ? "auth" : "");
   return <SignInForm googleEnabled={isGoogleEnabled()} next={next} notice={NOTICE[key] ?? null} />;
 }

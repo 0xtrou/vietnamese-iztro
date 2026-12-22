@@ -3,8 +3,9 @@
 import Link from "next/link";
 import type { Figure, HoangDao, Planet } from "@/lib/hoang-dao";
 import type { BoMonLibrary } from "@/lib/server/bo-mon-db";
-import { SIGNS, signName } from "@/lib/story-facts";
-import { BoMonPage, Method, type BoMonProps } from "./BoMonPage";
+import { pairKey, signsOf as signIndexes, sunMoonKeys } from "@/lib/bo-mon-keys";
+import { SIGNS } from "@/lib/story-facts";
+import { BoMonPage, Method, Reading, Sides, type BoMonProps } from "./BoMonPage";
 import { MomentForm, gmt } from "./MomentForm";
 import { GLYPH, WheelArt } from "./WheelArt";
 
@@ -30,8 +31,8 @@ export function HoangDaoScreen({ sky, figures, rulers, library, ...page }: BoMon
   library: BoMonLibrary;
 }) {
   const exact = !!sky.cusps;
-  /** Chỉ biết khung giờ thì hành tinh đứng sát ranh giới có thể thuộc một trong hai cung. */
-  const signsOf = (key: Planet, lon: number) => (exact ? [SIGNS[signOf(lon)]] : signName(lon, key === "moon" ? 0.9 : 0.05).split(" hoặc "));
+  const signsOf = (key: Planet, lon: number) => signIndexes(sky, key, lon).map((i) => SIGNS[i]);
+  const sunMoon = sunMoonKeys(sky).map((k) => library[k]).filter(Boolean);
   const cung = (name: string) => library[`cung/${SIGNS.indexOf(name)}`];
   const at = Object.fromEntries(sky.planets.map((p) => [p.key, p])) as Record<Planet, HoangDao["planets"][number]>;
   const asc = sky.cusps && SIGNS[signOf(sky.cusps[0])];
@@ -77,6 +78,15 @@ export function HoangDaoScreen({ sky, figures, rulers, library, ...page }: BoMon
             </article>
           ))}
         </div>
+        {sunMoon.map((r) => (
+          <div key={r.key} className="bm-blend">
+            <div className="cx-read">
+              <div><h3>{upper(r.essence)}</h3><p className="cx-dim">{r.title}</p></div>
+              <p className="cx-lead">{r.description}</p>
+            </div>
+            <Sides light={r.light_side!} shadow={r.shadow_side!} />
+          </div>
+        ))}
         {asc && (
           <p className="bm-gap"><b>Sao chủ lá số.</b> Cung Mọc {asc} do {PLANET_NAME[rulerOf(1)]} làm chủ. Hành tinh này là {where(rulerOf(1)).split(", ").slice(1).join(", ")}, nên {library[`nha/${at[rulerOf(1)].house}`]?.essence} là nơi người này hay tìm thấy mình.</p>
         )}
@@ -88,22 +98,21 @@ export function HoangDaoScreen({ sky, figures, rulers, library, ...page }: BoMon
           {sky.planets.map(({ key, lon, house, retrograde, dignity }) => {
             const p = library[`hanh_tinh/${key}`];
             const signs = signsOf(key, lon);
-            const nha = house && library[`nha/${house}`];
+            const inside = house && library[`sao_nha/${key}/${house}`];
             // Chưa biết giờ mà hành tinh đứng sát ranh giới thì chưa chắc cung, nên không nói tư thế.
             const states = [signs.length === 1 && dignity, retrograde && "retrograde"].flatMap((k) => (k && library[`tu_the/${k}`]) || []);
             return (
               <li key={key}>
                 <div>
                   <h3><span aria-hidden="true">{GLYPH[key]}</span>{PLANET_NAME[key]}</h3>
-                  <p className="cx-dim">{signs.join(" hoặc ")}{exact && ` ${degree(lon)}, nhà ${house}`}{states.map((s) => `, ${s.title.toLowerCase()}`)}</p>
+                  <p className="cx-dim">{p && `${upper(p.essence)}. `}{signs.join(" hoặc ")}{exact && ` ${degree(lon)}, nhà ${house}`}{states.map((s) => `, ${s.title.toLowerCase()}`)}</p>
                 </div>
-                {p && (
-                  <p className="bm-say">
-                    {p.essence[0].toUpperCase() + p.essence.slice(1)}, theo lối {signs.map((s) => cung(s)?.essence).join("; hoặc ")}.
-                    {nha && ` Rõ nhất ở ${nha.essence}.`}
-                  </p>
-                )}
-                {p && <p className="cx-dim">{p.description}{states.map((s) => ` ${s.title}: ${s.essence}.`)}</p>}
+                <div className="bm-read">
+                  {signs.map((s) => ({ s, r: library[`sao_cung/${key}/${SIGNS.indexOf(s)}`] })).map(({ s, r }) => r && <div key={s}><h4>Ở {s}: {r.essence}</h4><Reading entry={r} /></div>)}
+                </div>
+                <div className="bm-read">
+                  {inside ? <div><h4>Ở nhà {house}: {inside.essence}</h4><Reading entry={inside} /></div> : p && <p className="cx-dim">{p.description}</p>}
+                </div>
               </li>
             );
           })}
@@ -225,11 +234,12 @@ export function HoangDaoScreen({ sky, figures, rulers, library, ...page }: BoMon
                   const g = library[`goc/${angle}`];
                   // Sao đi chậm hơn đặt giọng cho góc chiếu.
                   const slow = library[`hanh_tinh/${b}`];
+                  const pair = library[pairKey(a, b, angle)];
                   return (
                     <li key={a + b}>
                       <b>{PLANET_NAME[a]} và {PLANET_NAME[b]}</b>
                       <span className="cx-dim">{g?.title ?? "Góc"} {angle}°, lệch {off.toFixed(1).replace(".", ",")}°</span>
-                      {g && <p>{g.essence[0].toUpperCase() + g.essence.slice(1)}. {angle === 0 ? g.description : (angles[0] === 60 ? slow?.light_side : slow?.shadow_side)}</p>}
+                      {pair ? <><h4>{upper(pair.essence)}</h4><Reading entry={pair} /></> : g && <p>{g.essence[0].toUpperCase() + g.essence.slice(1)}. {angle === 0 ? g.description : (angles[0] === 60 ? slow?.light_side : slow?.shadow_side)}</p>}
                     </li>
                   );
                 })}
@@ -243,7 +253,9 @@ export function HoangDaoScreen({ sky, figures, rulers, library, ...page }: BoMon
       {page.isOwner && <MomentForm key={JSON.stringify(page.input.moment)} chartId={page.chartId} input={page.input} offset={sky.offset} />}
 
       <Method>
-        <p>Theo Sepharial, <cite>Astrology: How to Make and Read Your Own Horoscope</cite> (bản 1920), <a href="https://www.gutenberg.org/ebooks/46963">Project Gutenberg số 46963</a>. Phần đọc được viết lại bằng tiếng Việt từ sách này. Sách ra trước khi tìm thấy Sao Diêm Vương, nên lời đọc của sao này, của hai giao điểm và của các hình ghép là do Story viết theo cách hiểu phổ biến hiện nay.</p>
+        <p>Theo Sepharial, <cite>Astrology: How to Make and Read Your Own Horoscope</cite> (bản 1920), <a href="https://www.gutenberg.org/ebooks/46963">Project Gutenberg số 46963</a>. Nghĩa của từng cung, từng nhà, từng hành tinh và góc chiếu được viết lại bằng tiếng Việt từ sách này.</p>
+        <p>Hành tinh trong từng cung, từng nhà và từng cặp hành tinh theo Max Heindel và Augusta Foss Heindel, <cite>The Message of the Stars</cite> (1918), <a href="https://archive.org/details/messageofstarses00heiniala">bản số hoá ở Internet Archive</a>. Mặt Trời ghép với Mặt Trăng theo Alan Leo, <cite>Astrology for All</cite> (1899), <a href="https://archive.org/details/astrologyforall00leogoog">cùng thư viện</a>. Story lấy ý chính của sách, bỏ phần đoán bệnh tật và sự kiện, ví dụ đời thường là của Story.</p>
+        <p>Các sách này ra trước khi tìm thấy Sao Diêm Vương, nên lời đọc của sao này, của hai giao điểm và của các hình ghép là do Story viết theo cách hiểu phổ biến hiện nay.</p>
         <p>Vị trí nhìn từ tâm Trái Đất, trên hoàng đạo của ngày sinh, tính bằng Astronomy Engine và đã đối chiếu với dữ liệu NASA JPL Horizons, sai dưới 0,02 độ. Giao điểm là vị trí trung bình. Mười hai nhà chia theo Placidus như bảng trong sách. Bảng nhà và lá số mẫu in trong sách được dùng để kiểm lại phép tính.</p>
         <p>Sao chủ của từng cung và bốn tư thế theo Ptolemy, <cite>Tetrabiblos</cite>, <a href="https://www.gutenberg.org/ebooks/70850">bản dịch Ashmand ở Project Gutenberg</a>. Cách này chỉ dùng bảy hành tinh nhìn thấy bằng mắt, nên Bọ Cạp thuộc Sao Hỏa, Bảo Bình thuộc Sao Thổ, Song Ngư thuộc Sao Mộc.</p>
         <p>Hai hành tinh được kể là có góc nếu sai không quá 6° so với góc 0, 90, 120, 180 độ, 4° với góc 60 độ, 2° với góc 45 và 135 độ. Sách không ghi độ lệch, đây là lựa chọn của Story.</p>

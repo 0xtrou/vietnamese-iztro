@@ -105,7 +105,7 @@ export function ReadingsBar({
     if (astrolabe) setStarTotal(astrolabe.palaces.reduce((n, p) => n + p.majorStars.length + p.minorStars.length, 0));
   }, [astrolabe]);
 
-  const base = `/chart/${chartId}`;
+  const base = `/dashboard/chart/${chartId}`;
 
   // Hàng cuộn ngang (điện thoại, màn vừa): đưa mục đang mở vào tầm nhìn.
   useEffect(() => {

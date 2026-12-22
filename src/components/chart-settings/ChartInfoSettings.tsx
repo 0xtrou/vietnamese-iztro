@@ -136,7 +136,7 @@ export interface ChartTabApi {
   pending: boolean;
 }
 
-/** Trang "Thông tin" của lá số (/chart/<id>/thong-tin): sửa thông tin sinh, cách an sao, chia sẻ, xoá. Chủ lá số. */
+/** Trang "Thông tin" của lá số (/dashboard/chart/<id>/thong-tin): sửa thông tin sinh, cách an sao, chia sẻ, xoá. Chủ lá số. */
 export function ChartInfoSettings({
   chartId,
   input,
@@ -213,7 +213,7 @@ export function ChartInfoSettings({
     startTransition(async () => {
       const res = await hideChart(chartId);
       if ("error" in res) { setServerError(res.error); return; }
-      router.push("/");
+      router.push("/dashboard");
       router.refresh();
     });
   }

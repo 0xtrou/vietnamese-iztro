@@ -51,13 +51,15 @@ interface OnboardProps {
   /** Gọi sau khi xoá lá số DB xong (để cha cập nhật danh sách). */
   onDbDeleted?: (id: string) => void;
   signedIn?: boolean;
+  /** Trang giới thiệu ở /story. Không có thì là danh sách hồ sơ ở /dashboard. */
+  landing?: boolean;
   /** Disable submit while server action runs. */
   submitting?: boolean;
   /** Đổi giá trị để đọc lại lá số trong trình duyệt (sau khi đưa vào tài khoản). */
   localVersion?: number;
 }
 
-export function OnboardScreen({ onSubmit, onPickLocal, dbCharts, listFailed, onRetryList, onDbDeleted, signedIn, submitting, localVersion }: OnboardProps) {
+export function OnboardScreen({ onSubmit, onPickLocal, dbCharts, listFailed, onRetryList, onDbDeleted, signedIn, landing, submitting, localVersion }: OnboardProps) {
   const [draft, setDraft] = useState(EMPTY_DRAFT);
   const [picked, setPicked] = useState("Mệnh");
   const [savedCharts, setSavedCharts] = useState<SavedChart[]>([]);
@@ -124,10 +126,10 @@ export function OnboardScreen({ onSubmit, onPickLocal, dbCharts, listFailed, onR
     </section>
   );
 
-  if (!signedIn) {
+  if (landing) {
     return (
       <div className="home land">
-        <LandingNav onStart={startForm} />
+        <LandingNav onStart={startForm} signedIn={signedIn} />
         <main>
           <LandingIntro>
             <div className="land-stage" ref={makerRef}>
@@ -143,7 +145,7 @@ export function OnboardScreen({ onSubmit, onPickLocal, dbCharts, listFailed, onR
           <LandingSections
             birth={birth} astrolabe={astrolabe} facts={facts} chartKey={chartKey} example={example} picked={picked} onPick={setPicked} onStart={startForm}
             onVolume={(key) => { setVolume(key); scrollTo(makerRef.current); }}
-            name={draft.name} onName={(name) => setDraft({ ...draft, name })} onSave={() => onSubmit(input)} submitting={submitting}
+            name={draft.name} onName={(name) => setDraft({ ...draft, name })} onSave={() => onSubmit(input)} signedIn={signedIn} submitting={submitting}
           />
         </main>
       </div>
@@ -187,7 +189,7 @@ export function OnboardScreen({ onSubmit, onPickLocal, dbCharts, listFailed, onR
                   key={c.id}
                   input={c.input}
                   name={name}
-                  open={<Link href={`/chart/${c.id}/tong-quan`}>{name}</Link>}
+                  open={<Link href={`/dashboard/chart/${c.id}/tong-quan`}>{name}</Link>}
                   onHide={async () => { const r = await hideDbChart(c.id); return "error" in r ? r.error : null; }}
                   onRemove={async () => (await deleteDbChart(c.id))?.error ?? null}
                   onRemoved={() => { clearJournal(c.id); onDbDeleted?.(c.id); }}

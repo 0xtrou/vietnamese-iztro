@@ -13,8 +13,8 @@ const LINKS = [
   ["#cau-hoi", "Câu hỏi"],
 ];
 
-/** Thanh trên của trang giới thiệu, chỉ cho khách. Khung chờ dùng lại nên không import iztro. */
-export function LandingNav({ onStart }: { onStart?: () => void }) {
+/** Thanh trên của trang giới thiệu, cho cả khách lẫn người đã đăng nhập. Khung chờ dùng lại nên không import iztro. */
+export function LandingNav({ onStart, signedIn }: { onStart?: () => void; signedIn?: boolean }) {
   return (
     <header className="home-nav">
       <div>
@@ -24,8 +24,14 @@ export function LandingNav({ onStart }: { onStart?: () => void }) {
         </nav>
         <div className="home-nav-end">
           <ThemeButton />
-          <Link href="/auth/signin" className="home-signin">Đăng nhập</Link>
-          <StartLink onStart={onStart} />
+          {signedIn ? (
+            <Link href="/dashboard" className="home-cta t-press">Vào Story</Link>
+          ) : (
+            <>
+              <Link href="/auth/signin" className="home-signin">Đăng nhập</Link>
+              <StartLink onStart={onStart} />
+            </>
+          )}
         </div>
       </div>
     </header>

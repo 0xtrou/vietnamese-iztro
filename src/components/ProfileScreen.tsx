@@ -21,7 +21,7 @@ interface Props {
 
 /** Tổng quan của một hồ sơ (ADR 0013, 0015): kệ năm tập, dòng Đại hạn và nhật ký. */
 export function ProfileScreen({ chartId, input, isOwner, facts, decades }: Props) {
-  const base = `/chart/${chartId}`;
+  const base = `/dashboard/chart/${chartId}`;
   const [volume, setVolume] = useState<FeatureKey>("tuvi");
   const [notes, setNotes] = useState<{ count: number; last?: string } | null>(null);
   useEffect(() => {

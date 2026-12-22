@@ -10,11 +10,11 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: [`${P}/`, `${P}/llms.txt`, `${P}/chart/*/llm.md`],
+        allow: [`${P}/`, `${P}/llms.txt`, `${P}/dashboard/chart/*/llm.md`],
         // MCP + OAuth là giao thức máy; /api là endpoint nội bộ; còn lại là trang cần đăng nhập / cá nhân.
         disallow: [
-          `${P}/api/`, `${P}/mcp`, `${P}/oauth/`, `${P}/auth/`, `${P}/tai-khoan`,
-          `${P}/chart/*/thong-tin`, `${P}/chart/*/ket-noi`, `${P}/chart/*/nhat-ky`, `${P}/chart/*/cach-luan`,
+          `${P}/api/`, `${P}/mcp`, `${P}/oauth/`, `${P}/auth/`, `${P}/dashboard/tai-khoan`,
+          `${P}/dashboard/chart/*/thong-tin`, `${P}/dashboard/chart/*/ket-noi`, `${P}/dashboard/chart/*/nhat-ky`, `${P}/dashboard/chart/*/cach-luan`,
         ],
       },
     ],

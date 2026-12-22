@@ -14,18 +14,23 @@ const nextConfig = {
   reactStrictMode: true,
   basePath: BASE_PATH,
   env: { NEXT_PUBLIC_KNOWLEDGE_VERSION: KNOWLEDGE_VERSION ?? "", NEXT_PUBLIC_BASE_PATH: BASE_PATH },
+  async redirects() {
+    // Địa chỉ trước khi app chuyển vào /dashboard (ADR 0017). Để tạm (307) cho trình duyệt không nhớ, còn quay về bản cũ được.
+    // OpenNext không thay :path* khi phần ấy trống, nên /tai-khoan có dòng riêng.
+    return ["/tai-khoan", "/tai-khoan/:path+", "/chart/:path+"].map((p) => ({ source: p, destination: `/dashboard${p}`, permanent: false }));
+  },
   async headers() {
     // Trang cần đăng nhập / cá nhân / giao thức máy: chặn index ở tầng HTTP (cả với crawler bỏ qua robots.txt).
     const noindex = { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" };
     const PRIVATE = [
-      "/tai-khoan", "/tai-khoan/:path*", "/auth/:path*", "/api/:path*", "/mcp", "/oauth/:path*",
-      "/chart/:id/thong-tin", "/chart/:id/ket-noi", "/chart/:id/nhat-ky", "/chart/:id/cach-luan",
+      "/dashboard", "/dashboard/tai-khoan", "/dashboard/tai-khoan/:path*", "/auth/:path*", "/api/:path*", "/mcp", "/oauth/:path*",
+      "/dashboard/chart/:id/thong-tin", "/dashboard/chart/:id/ket-noi", "/dashboard/chart/:id/nhat-ky", "/dashboard/chart/:id/cach-luan",
     ];
     return [
       ...PRIVATE.map((source) => ({ source, headers: [noindex] })),
       {
         // Màn đồng ý OAuth + trang tài khoản không được nhúng vào iframe (chống clickjacking).
-        source: "/(oauth/.*|tai-khoan|tai-khoan/.*|auth/.*)",
+        source: "/(oauth/.*|dashboard/tai-khoan|dashboard/tai-khoan/.*|auth/.*)",
         headers: [
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },

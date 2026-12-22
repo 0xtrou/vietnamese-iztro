@@ -5,15 +5,15 @@ import "../story/volumes.css";
 import { NavSkeleton } from "./NavSkeleton";
 
 /**
- * Khớp OnboardScreen. Khách: tiêu đề thật (có sẵn trong HTML từ máy chủ), ô ngày sinh và kệ sách là khung chờ.
- * Đã đăng nhập: tiêu đề danh sách và hai dòng lá số.
- * `signedIn` đoán từ cookie phiên ở loading.tsx.
+ * Khớp OnboardScreen. Trang giới thiệu: tiêu đề thật (có sẵn trong HTML từ máy chủ), ô ngày sinh và kệ sách là khung chờ.
+ * Dashboard: tiêu đề danh sách và hai dòng lá số.
+ * `signedIn` chỉ đổi nút trên thanh của trang giới thiệu, đoán từ cookie phiên ở loading.tsx.
  */
-export function HomeSkeleton({ signedIn = false }: { signedIn?: boolean }) {
+export function HomeSkeleton({ landing, signedIn }: { landing?: boolean; signedIn?: boolean }) {
   return (
-    <div className={signedIn ? "home" : "home land"}>
-      {signedIn ? <NavSkeleton /> : <LandingNav />}
-      {signedIn ? (
+    <div className={landing ? "home land" : "home"}>
+      {landing ? <LandingNav signedIn={signedIn} /> : <NavSkeleton />}
+      {!landing ? (
         <main className="home-account">
           <div className="home-account-head"><h1>Hồ sơ của bạn</h1></div>
           <SkelRegion label="Đang tải danh sách hồ sơ">

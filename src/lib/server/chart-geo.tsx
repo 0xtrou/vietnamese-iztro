@@ -9,7 +9,7 @@ import { SITE_URL } from "@/lib/base-path";
  */
 
 export function chartLlmPath(id: string): string {
-  return `/chart/${id}/llm.md`;
+  return `/dashboard/chart/${id}/llm.md`;
 }
 
 /** Gộp alternates (markdown + canonical) vào metadata của trang con; lá số riêng tư → noindex. */
@@ -37,7 +37,7 @@ function jsonLd(chart: ChartRow, path: string, description: string) {
 
 /**
  * JSON-LD cho trang lá số public. Không render khối văn bản nhìn thấy trên trang (gây rối giao diện);
- * bản văn bản đầy đủ cho crawler/agent nằm ở /chart/<id>/llm.md (đã khai báo qua <link rel="alternate">).
+ * bản văn bản đầy đủ cho crawler/agent nằm ở /dashboard/chart/<id>/llm.md (đã khai báo qua <link rel="alternate">).
  */
 export async function ChartGeoBlock({
   chart, path, branch,

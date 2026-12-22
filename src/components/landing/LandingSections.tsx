@@ -28,6 +28,7 @@ interface Props {
   name: string;
   onName: (name: string) => void;
   onSave: () => void;
+  signedIn?: boolean;
   submitting?: boolean;
 }
 
@@ -49,7 +50,7 @@ export function LandingSections(props: Props) {
 }
 
 /** Năm tập nối thành một đoạn kể. Mỗi cụm tô màu là kết quả thật của tập cùng màu, bấm vào thì mở tập ấy. */
-function Passage({ birth, facts, astrolabe, example, onVolume, onStart, name, onName, onSave, submitting }: Props) {
+function Passage({ birth, facts, astrolabe, example, onVolume, onStart, name, onName, onSave, signedIn, submitting }: Props) {
   const { index } = useKnowledge();
   const [missing, setMissing] = useState(false);
   const stars = astrolabe.palaces.find((p) => p.name === "Mệnh")!.majorStars.map((s) => s.name);
@@ -80,7 +81,7 @@ function Passage({ birth, facts, astrolabe, example, onVolume, onStart, name, on
         </div>
       ) : (
         <form className="land-save" noValidate onSubmit={(e) => { e.preventDefault(); if (name.trim()) onSave(); else setMissing(true); }}>
-          <p>Lưu thành hồ sơ để đọc tiếp từng tập. Bước này cần đăng nhập, những gì bạn vừa nhập được giữ sẵn.</p>
+          <p>Lưu thành hồ sơ để đọc tiếp từng tập. {!signedIn && " Bước này cần đăng nhập, những gì bạn vừa nhập được giữ sẵn."}</p>
           <div className="home-field">
             <label htmlFor="story-name">Họ và tên</label>
             <input id="story-name" className="input" autoComplete="name" value={name} aria-invalid={missing || undefined} aria-describedby={missing ? "story-name-error" : undefined}
@@ -194,19 +195,22 @@ const INSIDE: Record<FeatureKey, [source: string, items: [string, string][]]> = 
     ["Từng cung, từng sao", "Mỗi bài viết cho đúng lá số của bạn"],
     ["Vận hạn", "Đại hạn, Lưu niên, Tiểu hạn và chỗ các lớp vận gặp nhau"],
   ]],
-  hoangdao: ["Theo Sepharial, Astrology: How to Make and Read Your Own Horoscope, 1920", [
+  hoangdao: ["Theo sách của Sepharial, vợ chồng Heindel và Alan Leo, 1899 đến 1920", [
     ["Mặt Trời, Mặt Trăng, cung Mọc", "Ba điểm mở đầu của một bản đồ sao, kèm sao chủ lá số"],
     ["Mười hành tinh", "Ở cung nào, nhà nào, đang mạnh, yếu hay đi lùi"],
+    ["Mặt Trời ghép Mặt Trăng", "Đủ 144 cách ghép, mỗi cách một bài đọc"],
     ["Mười hai nhà", "Mỗi nhà là một lĩnh vực của đời sống, có hành tinh làm chủ"],
     ["Góc chiếu và hình ghép", "Hai hành tinh nâng đỡ hay kéo căng nhau, tam giác lớn, chữ T"],
     ["Bốn mặt đời sống", "Tình cảm, công việc, tiền bạc, gia đình"],
     ["Hai giao điểm của Mặt Trăng", "Phía đã quen và phía nên tập"],
   ]],
-  thanso: ["Phép tính của Hans Decoz và David A. Phillips, nghĩa số của L. Dow Balliett", [
+  thanso: ["Phép tính của Hans Decoz, nghĩa số của L. Dow Balliett và Cheiro", [
     ["Đường đời", "Con số chính, cộng từ ngày, tháng, năm dương lịch"],
     ["Năm và tháng cá nhân", "Chín năm và mười hai tháng, bấm vào để đọc"],
-    ["Kim tự tháp và ba chu kỳ", "Bốn đỉnh, bốn thử thách theo tuổi"],
+    ["Chu kỳ chín năm", "Cả đời trên một bảng, chọn năm nào đọc năm ấy"],
+    ["Kim tự tháp và ba chặng", "Bốn đỉnh, bốn thử thách theo tuổi"],
     ["Sứ mệnh, linh hồn, nhân cách", "Ba con số tính từ họ tên khai sinh"],
+    ["Hai con số lớn gặp nhau", "Đường đời và sứ mệnh đọc chung trong một người"],
     ["Số thiếu, số trội, số nợ", "Những bài tập nằm trong cái tên"],
     ["Biểu đồ ngày sinh", "Chín ô, tám trục, thêm phần tên gọi bù vào"],
   ]],
@@ -218,7 +222,7 @@ const INSIDE: Record<FeatureKey, [source: string, items: [string, string][]]> = 
   caoly: ["Theo lối ghép can và chi của hai năm sinh", [
     ["Ghép tuổi hai người", "Can của người nam, chi của người nữ"],
     ["Lời cổ và cách đọc hôm nay", "Nói về cách hai người ở bên nhau, không xếp hạng"],
-    ["Bảng can chi đầy đủ", "10 can, 12 chi, xem được mọi ô"],
+    ["Bảng can chi đầy đủ", "10 can, 12 chi, mỗi cặp một bài đọc riêng"],
   ]],
 };
 const SHARED: [string, string][] = [

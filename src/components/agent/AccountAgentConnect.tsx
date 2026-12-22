@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Tab Tài khoản → Kết nối agent (/tai-khoan/ket-noi): mọi thứ về agent ở cấp TÀI KHOẢN.
+ * Tab Tài khoản → Kết nối agent (/dashboard/tai-khoan/ket-noi): mọi thứ về agent ở cấp TÀI KHOẢN.
  *  1. Địa chỉ MCP chung + cách thêm vào Claude / ChatGPT / app khác
  *  2. Ứng dụng đã kết nối (OAuth) — thu hồi
  *  3. Token thủ công — tạo qua bước xác nhận quyền, thu hồi
@@ -161,7 +161,7 @@ export function AccountAgentConnect() {
               <div key={c.id} className="pg-item">
                 <span>
                   <b>{c.name}</b>
-                  <Link href={`/chart/${c.id}/ket-noi`} style={{ color: "var(--accent)", fontSize: 14, justifySelf: "start" }}>Lịch sử thay đổi</Link>
+                  <Link href={`/dashboard/chart/${c.id}/ket-noi`} style={{ color: "var(--accent)", fontSize: 14, justifySelf: "start" }}>Lịch sử thay đổi</Link>
                 </span>
                 <Switch
                   on={c.enabled}

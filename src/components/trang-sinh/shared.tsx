@@ -25,7 +25,7 @@ export function triadRowOf(index: KnowledgeIndex | null, triad: TrangSinhTriadKe
 
 /** Link tới trang cung, giữ periodKind/refYear (query đã dựng bằng periodQuery). */
 export function palaceHrefOf(chartId: string, branch: string, query: string, hash?: string): string {
-  return `/chart/${chartId}/palace/${encodeURIComponent(branch)}${query}${hash ? `#${hash}` : ""}`;
+  return `/dashboard/chart/${chartId}/palace/${encodeURIComponent(branch)}${query}${hash ? `#${hash}` : ""}`;
 }
 
 /** Một bản đọc: tiêu đề + essence + description + thuận / nghịch. */

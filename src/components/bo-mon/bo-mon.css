@@ -50,7 +50,18 @@
 .bm-rows h3 { display: flex; align-items: baseline; gap: 10px; }
 .bm-rows h3 span { width: 24px; font: 400 21px/1 "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans Symbols", "DejaVu Sans", sans-serif; }
 .bm-rows h3 + p { padding-left: 34px; }
-.bm-say { font: 400 18px/1.55 var(--serif); }
+.bm h4 { margin: 0; font: 500 18px/1.4 var(--serif); text-wrap: pretty; }
+.bm-read { display: grid; gap: 18px; align-content: start; }
+.bm-read > div, .ts-say > div { display: grid; gap: 8px; align-content: start; }
+.bm-blend { margin-top: clamp(28px, 4vw, 56px); }
+.bm-more > summary { width: fit-content; min-height: 44px; display: flex; align-items: center; color: var(--accent); font-size: 15px; font-weight: 500; cursor: pointer; list-style: none; }
+.bm-more > summary::-webkit-details-marker { display: none; }
+.bm-more > summary::after { content: ""; width: 7px; height: 7px; margin-left: 9px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1); }
+.bm-more[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+.bm-more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.bm-more > p { max-width: 65ch; }
+.bm-more > p + p { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .bm-more > summary::after { transition: none; } }
 
 .bm-count { display: grid; gap: 10px; margin: 0 0 8px; }
 .bm-count > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; }
@@ -98,13 +109,42 @@
 .ts-strip > button[aria-pressed="true"] { background: var(--vol-thanso); color: var(--vol-thanso-ink); }
 .ts-strip strong { font: 500 30px/1 var(--serif); font-variant-numeric: lining-nums; }
 .ts-months strong { font-size: 24px; }
-.ts-month { max-width: 65ch; font: 400 19px/1.55 var(--serif); }
+.ts-month { display: grid; gap: 8px; max-width: 65ch; }
+
+/* Chu kỳ chín năm: mỗi hàng một vòng, cột là số của năm */
+.ts-life { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); margin-top: clamp(20px, 2.6vw, 32px); }
+.ts-rounds { display: grid; gap: 5px; align-content: start; }
+.ts-round > p { margin: 14px 0 8px; color: var(--ink-soft); font-size: 15px; }
+.ts-round:first-child > p { margin-top: 0; }
+.ts-round > p b { color: var(--ink); font: 500 19px var(--serif); }
+.ts-round > div { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 5px; }
+.ts-round button { position: relative; display: grid; justify-items: center; gap: 3px; min-width: 0; min-height: 52px; padding: 7px 0 6px; border: 0; border-radius: 9px; background: color-mix(in srgb, var(--vol-thanso) var(--tint), var(--paper-raised)); color: var(--ink); font: 500 13px/1.2 var(--sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 150ms ease, scale 150ms cubic-bezier(0.22, 1, 0.36, 1); }
+.ts-round[data-stage="1"] { --tint: 0%; }
+.ts-round[data-stage="2"] { --tint: 12%; }
+.ts-round[data-stage="3"] { --tint: 24%; }
+.ts-round button:active { scale: 0.96; }
+.ts-round button[aria-pressed="true"] { background: var(--vol-thanso); color: var(--vol-thanso-ink); }
+.ts-round strong { font: 500 20px/1 var(--serif); font-variant-numeric: lining-nums; }
+.ts-round button[data-now], .ts-key [data-now]::before { box-shadow: inset 0 0 0 2px var(--accent); }
+.ts-round i { position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.ts-round button[aria-pressed="true"] i { background: currentColor; }
+.ts-key { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 14px 0 0; padding: 0; list-style: none; color: var(--ink-soft); font-size: 14px; }
+.ts-key li { display: flex; align-items: center; gap: 8px; }
+.ts-key [data-now]::before { content: ""; width: 16px; height: 16px; border-radius: 4px; }
+.ts-key i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.ts-when { display: grid; gap: 14px; align-content: start; }
+.ts-when h3 { font-size: clamp(24px, 2.2vw, 30px); }
+.ts-same { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ts-same button { display: grid; justify-items: center; gap: 2px; min-height: 52px; padding: 7px 14px; border: 0; border-radius: 10px; background: var(--paper-raised); color: var(--ink); font: 500 16px/1.25 var(--sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 150ms ease; }
+.ts-same span { color: var(--ink-soft); font-size: 13px; font-weight: 400; }
+@media (hover: hover) and (pointer: fine) { :is(.ts-round button:not([aria-pressed="true"]), .ts-same button):hover { background: color-mix(in srgb, var(--vol-thanso) 34%, var(--paper-raised)); } }
+.bm :is(.ts-round, .ts-same) button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .ts-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: clamp(20px, 2.6vw, 32px) 0; padding: 0; list-style: none; }
 .ts-three > * { display: grid; gap: 8px; align-content: start; padding: clamp(18px, 2vw, 24px); border-radius: 14px; background: var(--paper-raised); }
 .ts-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ts-three > [data-on] { background: var(--vol-thanso); color: var(--vol-thanso-ink); }
-.ts-three > [data-on] .cx-dim { color: inherit; }
+.ts-three > [data-on] :is(.cx-dim, summary) { color: inherit; }
 .ts-intro { display: grid; gap: 8px; align-content: center; max-width: 60ch; margin-top: 16px; }
 .ts-pyramid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; margin-top: clamp(28px, 4vw, 56px); }
 .ts-art { width: 100%; height: auto; }
@@ -160,6 +200,7 @@
   .bm-side .vol-art > svg { position: static; height: auto; max-width: 560px; }
   .bm-houses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ts-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ts-life { grid-template-columns: minmax(0, 1fr); }
   .ts-charts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ts-charts > .ts-intro { grid-column: 1 / -1; }
 }
@@ -170,6 +211,9 @@
   .bm-cards, .bm-pair, .bm-houses, .bm-aspects ul, .bm-form { grid-template-columns: minmax(0, 1fr); }
   .ts-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ts-tile { padding: 16px; }
+  .ts-rounds, .ts-round > div { gap: 3px; }
+  .ts-round button { border-radius: 7px; font-size: 12px; }
+  .ts-round i { top: 4px; right: 4px; }
   .ts-three, .ts-counts, .ts-pyramid { grid-template-columns: minmax(0, 1fr); }
   .ts-rows > li { grid-template-columns: minmax(64px, max-content) minmax(0, 1fr); gap: 12px 18px; }
   .ts-rows > li > strong { max-width: 130px; }
@@ -181,4 +225,4 @@
   .bm-side .art-number strong { text-align: right; }
   .bm-who .vol-step { margin-right: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .bm-who > *, .ts-tile, .ts-strip > button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bm-who > *, .ts-tile, .ts-strip > button, .ts-round button, .ts-same button { transition: none; } }

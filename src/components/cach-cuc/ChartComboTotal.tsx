@@ -10,12 +10,12 @@ import { comboOfChart, comboTotal } from "./combo";
 import { useCachCuc } from "./useCachCuc";
 
 export function ChartComboTotal({ astrolabe, period, size = "normal" }: { astrolabe: Astrolabe; period: PeriodInfo; size?: "normal" | "small" | "tiny" }) {
-  const chartId = /^\/chart\/([^/]+)/.exec(usePathname() ?? "")?.[1] ?? null;
+  const chartId = /^\/dashboard\/chart\/([^/]+)/.exec(usePathname() ?? "")?.[1] ?? null;
   const state = useCachCuc(astrolabe, period);
   const q = periodQuery(period);
   const total = useMemo(() => (state.status === "ready" ? comboOfChart(state.byBranch) : null), [state]);
   if (!chartId || !total || comboTotal(total) === 0) return null;
-  const hrefOf = (b: string) => `/chart/${chartId}/palace/${encodeURIComponent(b)}${q}`;
+  const hrefOf = (b: string) => `/dashboard/chart/${chartId}/palace/${encodeURIComponent(b)}${q}`;
   return (
     <div data-combo-total style={{ display: "flex", flexWrap: "wrap", gap: size === "tiny" ? 3 : 6, alignItems: "center", justifyContent: "inherit", minWidth: 0, maxWidth: "100%" }}>
       <ComboBadges combo={total} hrefOf={hrefOf} size={size} withPalace />
