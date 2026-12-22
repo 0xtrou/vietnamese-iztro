@@ -20,20 +20,21 @@ const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v
 function Shell({ children }: { children: ReactNode }) {
   return (
     <main
+      className="pg"
       style={{
-        minHeight: "calc(100dvh - 120px)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+        maxWidth: "none", minHeight: "calc(100dvh - 120px)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
         padding: "40px 16px", color: "var(--ink)", fontFamily: "var(--sans)", boxSizing: "border-box",
       }}
     >
       <div
         style={{
-          width: "100%", maxWidth: 440, background: "var(--paper-raised)", border: "1px solid var(--rule)", borderRadius: 16,
+          width: "100%", maxWidth: 480, background: "var(--paper-raised)", border: "1px solid var(--rule)", borderRadius: 16,
           padding: "28px 24px 22px", boxSizing: "border-box", boxShadow: "0 12px 32px rgba(0,0,0,0.08)",
         }}
       >
         {children}
       </div>
-      <a href={withBase("/")} style={{ marginTop: 18, display: "inline-flex", alignItems: "center", gap: 8, color: "var(--ink-faint)", fontSize: 12, textDecoration: "none" }}>
+      <a href={withBase("/")} style={{ marginTop: 18, display: "inline-flex", alignItems: "center", gap: 8, color: "var(--ink-faint)", fontSize: 14, textDecoration: "none" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={withBase("/logo.svg")} alt="" width={16} height={16} />
         Tử Vi Đẩu Số
@@ -70,23 +71,22 @@ function Perm({ icon, title, desc, tone = "ink", control }: { icon: ReactNode; t
     <div style={{ display: "flex", gap: 12, alignItems: "flex-start", padding: "10px 0" }}>
       <span style={{ color: tone === "muted" ? "var(--ink-faint)" : "var(--accent)", display: "inline-flex", marginTop: 1, flexShrink: 0 }}>{icon}</span>
       <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0, flexGrow: 1 }}>
-        <span style={{ fontSize: 14, fontWeight: 500, color: tone === "muted" ? "var(--ink-soft)" : "var(--ink)", overflowWrap: "anywhere" }}>{title}</span>
-        {desc && <span style={{ fontSize: 12.5, color: "var(--ink-faint)", lineHeight: 1.45, overflowWrap: "anywhere" }}>{desc}</span>}
+        <span style={{ fontSize: 15, fontWeight: 500, color: tone === "muted" ? "var(--ink-soft)" : "var(--ink)", overflowWrap: "anywhere" }}>{title}</span>
+        {desc && <span style={{ fontSize: 14, color: "var(--ink-faint)", lineHeight: 1.45, overflowWrap: "anywhere" }}>{desc}</span>}
       </span>
       {control}
     </div>
   );
 }
 
-const eyebrow = { fontSize: 11, letterSpacing: 1.1, textTransform: "uppercase", fontWeight: 600, color: "var(--ink-faint)", margin: "18px 0 2px" } as const;
-const btn = { flex: 1, minHeight: 46, borderRadius: 10, fontFamily: "var(--sans)", fontSize: 15, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" } as const;
+const groupTitle = { fontSize: 18, margin: "22px 0 2px" } as const;
 
 function ErrorCard({ title, message }: { title: string; message: string }) {
   return (
     <Shell>
       <h1 style={{ fontFamily: "var(--serif)", fontSize: 22, fontWeight: 500, margin: "0 0 8px" }}>{title}</h1>
       <p style={{ color: "var(--ink-soft)", margin: 0, fontSize: 14, lineHeight: 1.5 }}>{message}</p>
-      <p style={{ color: "var(--ink-faint)", margin: "14px 0 0", fontSize: 12.5, lineHeight: 1.5 }}>
+      <p style={{ color: "var(--ink-faint)", margin: "14px 0 0", fontSize: 14, lineHeight: 1.5 }}>
         Quay lại ứng dụng bạn đang dùng và thử kết nối lại. Nếu vẫn lỗi, gỡ connector rồi thêm lại.
       </p>
     </Shell>
@@ -155,10 +155,10 @@ export default async function AuthorizePage({ searchParams }: { searchParams: SP
         </Tile>
       </div>
 
-      <h1 style={{ fontFamily: "var(--serif)", fontSize: 22, lineHeight: 1.3, fontWeight: 500, margin: "0 0 8px", textAlign: "center", overflowWrap: "anywhere" }}>
+      <h1 style={{ fontFamily: "var(--serif)", fontSize: 25, lineHeight: 1.25, fontWeight: 500, margin: "0 0 8px", textAlign: "center", overflowWrap: "anywhere" }}>
         <strong style={{ fontWeight: 600 }}>{client.client_name}</strong> muốn truy cập tài khoản Tử Vi của bạn
       </h1>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 13, color: "var(--ink-soft)", minWidth: 0 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, fontSize: 14, color: "var(--ink-soft)", minWidth: 0 }}>
         {verified && (
           <span title={`Địa chỉ quay về thuộc ${dest.known}`} style={{ width: 18, height: 18, borderRadius: 999, background: "var(--accent)", color: "var(--paper)", display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
             <IconCheck />
@@ -168,7 +168,7 @@ export default async function AuthorizePage({ searchParams }: { searchParams: SP
       </div>
 
       {!verified && !dest.local && (
-        <div style={{ display: "flex", gap: 8, marginTop: 14, padding: "10px 12px", borderRadius: 10, background: "var(--accent-soft)", color: "var(--ink)", fontSize: 12.5, lineHeight: 1.45 }}>
+        <div style={{ display: "flex", gap: 8, marginTop: 14, padding: "10px 12px", borderRadius: 10, background: "var(--accent-soft)", color: "var(--ink)", fontSize: 14, lineHeight: 1.45 }}>
           <span style={{ color: "var(--accent)", display: "inline-flex", flexShrink: 0, marginTop: 1 }}><IconWarn /></span>
           <span>Tên ứng dụng do chính nó tự khai. Chỉ cho phép nếu bạn vừa thêm connector này và tin <strong>{dest.display}</strong>.</span>
         </div>
@@ -181,10 +181,10 @@ export default async function AuthorizePage({ searchParams }: { searchParams: SP
         </span>
         <span style={{ display: "flex", flexDirection: "column", minWidth: 0, flexGrow: 1 }}>
           {who && <span style={{ fontSize: 14, fontWeight: 500, overflowWrap: "anywhere" }}>{who}</span>}
-          <span style={{ fontSize: who ? 12.5 : 14, color: who ? "var(--ink-faint)" : "var(--ink)", overflowWrap: "anywhere" }}>{user.email}</span>
+          <span style={{ fontSize: 14, color: who ? "var(--ink-faint)" : "var(--ink)", overflowWrap: "anywhere" }}>{user.email}</span>
         </span>
         <form method="POST" action={withBase(`/auth/signout?next=${encodeURIComponent(signInHref(here))}`)} style={{ flexShrink: 0 }}>
-          <button type="submit" style={{ minHeight: 44, padding: "0 10px", border: "none", background: "transparent", color: "var(--accent)", fontFamily: "var(--sans)", fontSize: 13, fontWeight: 500, cursor: "pointer", whiteSpace: "nowrap" }}>
+          <button type="submit" style={{ minHeight: 44, padding: "0 10px", border: "none", background: "transparent", color: "var(--accent)", fontFamily: "var(--sans)", fontSize: 14, fontWeight: 500, cursor: "pointer", whiteSpace: "nowrap" }}>
             Đổi tài khoản
           </button>
         </form>
@@ -198,7 +198,7 @@ export default async function AuthorizePage({ searchParams }: { searchParams: SP
         <input type="hidden" name="resource" value={params.resource ?? ""} />
         <input type="hidden" name="scope" value={scopeString(params.scopes)} />
 
-        <div style={eyebrow}>Ứng dụng sẽ có thể</div>
+        <h2 style={groupTitle}>Ứng dụng sẽ có thể</h2>
         <div style={{ borderBottom: "1px solid var(--line)" }}>
           <Perm
             icon={<IconEye />}
@@ -223,24 +223,24 @@ export default async function AuthorizePage({ searchParams }: { searchParams: SP
           </label>
         )}
 
-        <div style={eyebrow}>Không bao giờ</div>
+        <h2 style={groupTitle}>Không bao giờ</h2>
         <Perm
           icon={<IconBan />}
           tone="muted"
           title="Xoá lá số, đổi chế độ công khai, đọc nhật ký"
-          desc="Agent cũng không thể dùng AI luận giải bằng hạn mức của bạn."
+          desc="Agent cũng không thể tạo luận giải mới bằng hạn mức của bạn."
         />
 
         <div style={{ display: "flex", gap: 10, marginTop: 18 }}>
-          <button type="submit" name="decision" value="deny" formNoValidate style={{ ...btn, border: "1px solid var(--rule)", background: "transparent", color: "var(--ink)" }}>
+          <button type="submit" name="decision" value="deny" formNoValidate className="btn btn-ghost" style={{ flex: 1 }}>
             Từ chối
           </button>
-          <button type="submit" name="decision" value="allow" style={{ ...btn, border: "none", background: "var(--ink)", color: "var(--paper)" }}>
+          <button type="submit" name="decision" value="allow" className="btn btn-primary" style={{ flex: 1 }}>
             Cho phép
           </button>
         </div>
 
-        <p style={{ color: "var(--ink-faint)", fontSize: 12, lineHeight: 1.5, margin: "14px 0 0", textAlign: "center" }}>
+        <p style={{ color: "var(--ink-faint)", fontSize: 14, lineHeight: 1.5, margin: "14px 0 0", textAlign: "center" }}>
           Sau khi chọn, bạn sẽ được chuyển về <span style={{ color: "var(--ink-soft)" }}>{dest.display}</span>. Thu hồi bất cứ lúc nào ở Tài khoản → Kết nối agent.
           {" "}<a href={withBase("/privacy")} style={{ color: "var(--ink-soft)" }}>Quyền riêng tư</a>
         </p>

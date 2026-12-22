@@ -13,7 +13,9 @@ import { getChartAgentVisibility, setMcpEnabled } from "@/lib/actions/mcp";
 import { getChartVersions, restoreChartVersion } from "@/lib/actions/chart";
 import type { ChartVersion } from "@/lib/server/chart-store";
 import { TIME_BRANCHES, type BirthInput } from "@/lib/iztro-service";
-import { Section, SpinBtn, Switch, clamp, fmtDate, ghostBtn, mono, small, solidBtn } from "@/components/agent/agent-ui";
+import { Accordion, Section, SpinBtn, Switch, fmtDate } from "@/components/agent/agent-ui";
+import { IconChevronDown } from "@/components/nav/icons";
+import { LlmBlockSkeleton } from "@/components/skeleton/LlmBlockSkeleton";
 
 // ---------------------------------------------------------------- lịch sử
 
@@ -98,81 +100,62 @@ function History({ chartId }: { chartId: string }) {
     }
   }
 
-  if (!versions) return <span style={small}>{error ?? "Đang tải…"}</span>;
-  if (versions.length === 0) return <span style={small}>Chưa có lịch sử.</span>;
+  if (!versions) return error ? <p role="alert" className="pg-err">{error}</p> : <LlmBlockSkeleton lines={3} label="Đang tải lịch sử" />;
+  if (versions.length === 0) return <p className="pg-dim">Chưa có lịch sử.</p>;
   const latest = versions[0];
   const shown = showAll ? versions : versions.slice(0, 6);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-      {error && <span style={{ fontSize: 13, color: "var(--crimson)" }}>{error}</span>}
-      {shown.map((v, i) => {
-        const prev = versions[versions.indexOf(v) + 1];
-        const changes = diff(prev, v);
-        const expanded = open === v.version;
-        const canRestore = i > 0 && !sameData(v, latest);
-        return (
-          <div key={v.version} style={{ borderRadius: 10, border: "1px solid var(--rule)", background: i === 0 ? "var(--paper-deep)" : "transparent" }}>
-            <button
-              type="button"
-              aria-expanded={expanded}
-              onClick={() => { setOpen(expanded ? null : v.version); setConfirm(null); }}
-              style={{ display: "flex", alignItems: "flex-start", gap: 10, width: "100%", minHeight: 44, padding: "8px 12px", border: "none", background: "transparent", color: "var(--ink)", fontFamily: "var(--sans)", textAlign: "left", cursor: "pointer" }}
-            >
-              <span style={{ ...mono, fontSize: 12, color: "var(--ink-faint)", minWidth: 26, paddingTop: 2, flexShrink: 0 }}>v{v.version}</span>
-              <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0, flexGrow: 1 }}>
-                <span style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "2px 8px" }}>
-                  <span style={{ fontSize: 14, fontWeight: 500 }}>{actionLabel(v)}</span>
-                  {i === 0 && <span style={{ fontSize: 11, color: "var(--accent)", fontWeight: 600, whiteSpace: "nowrap" }}>Hiện tại</span>}
+    <>
+      {error && <p role="alert" className="pg-err">{error}</p>}
+      <div className="pg-list">
+        {shown.map((v, i) => {
+          const changes = diff(versions[i + 1], v);
+          const expanded = open === v.version;
+          const canRestore = i > 0 && !sameData(v, latest);
+          return (
+            <Accordion
+              key={v.version}
+              open={expanded}
+              onToggle={() => { setOpen(expanded ? null : v.version); setConfirm(null); }}
+              head={
+                <span style={{ display: "grid", gap: 2 }}>
+                  <span style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "4px 10px" }}>
+                    <span style={{ fontWeight: 500 }}>{actionLabel(v)}</span>
+                    <span className="pg-dim">bản {v.version}</span>
+                    {i === 0 && <span className="pg-badge on">Hiện tại</span>}
+                  </span>
+                  <span className="pg-dim pg-wrap">{ACTOR_LABEL(v)} · {fmtDate(v.createdAt, true)}{changes.length > 0 ? ` · ${changes.map((c) => c.label).join(", ")}` : ""}</span>
                 </span>
-                <span style={{ ...clamp, ...small }}>{ACTOR_LABEL(v)} · {fmtDate(v.createdAt, true)}</span>
-                {!expanded && changes.length > 0 && (
-                  <span style={{ ...clamp, ...small, color: "var(--ink-soft)" }}>{changes.map((c) => c.label).join(", ")}</span>
-                )}
-              </span>
-            </button>
-            {expanded && (
-              <div style={{ display: "flex", flexDirection: "column", gap: 8, padding: "0 12px 12px 48px" }}>
-                {changes.length > 0 ? (
-                  <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                    {changes.map((c) => (
-                      <div key={c.label} style={{ ...clamp, fontSize: 12.5, lineHeight: 1.45 }}>
-                        <span style={{ color: "var(--ink-faint)" }}>{c.label}: </span>
-                        <span style={{ textDecoration: "line-through", color: "var(--ink-faint)" }}>{c.from}</span>
-                        {" → "}
-                        <span>{c.to}</span>
-                      </div>
-                    ))}
+              }
+            >
+              <dl style={{ display: "grid", gap: 6, margin: 0 }}>
+                {(changes.length > 0 ? changes : fieldsOf(v.name, v.input).slice(0, 5).map(([label, to]) => ({ label, to, from: null }))).map((c) => (
+                  <div key={c.label} style={{ display: "flex", flexWrap: "wrap", gap: "0 10px" }}>
+                    <dt style={{ color: "var(--ink-faint)", minWidth: 96 }}>{c.label}</dt>
+                    <dd className="pg-wrap" style={{ margin: 0 }}>{c.from !== null && <><del style={{ color: "var(--ink-faint)" }}>{c.from}</del>{" thành "}</>}{c.to}</dd>
                   </div>
-                ) : (
-                  <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                    {fieldsOf(v.name, v.input).slice(0, 5).map(([k, val]) => (
-                      <div key={k} style={{ ...clamp, fontSize: 12.5 }}><span style={{ color: "var(--ink-faint)" }}>{k}: </span>{val}</div>
-                    ))}
-                  </div>
-                )}
-                {canRestore && (confirm === v.version ? (
-                  <div style={{ display: "flex", flexDirection: "column", gap: 8, padding: 10, borderRadius: 8, background: "var(--accent-soft)" }}>
-                    <span style={{ fontSize: 12.5, lineHeight: 1.45 }}>
-                      Đưa thông tin sinh về bản v{v.version}? Bản hiện tại vẫn nằm trong lịch sử. Luận giải AI đã lưu của lá số sẽ bị xoá vì không còn khớp. Chế độ công khai giữ nguyên.
-                    </span>
-                    <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
-                      <SpinBtn style={ghostBtn} disabled={busy} onClick={() => setConfirm(null)}>Huỷ</SpinBtn>
-                      <SpinBtn style={solidBtn} loading={busy} onClick={() => restore(v.version)}>{busy ? "Đang khôi phục…" : "Khôi phục"}</SpinBtn>
-                    </div>
-                  </div>
-                ) : (
-                  <button type="button" style={{ ...ghostBtn, alignSelf: "flex-start" }} onClick={() => setConfirm(v.version)}>Khôi phục bản này</button>
                 ))}
-              </div>
-            )}
-          </div>
-        );
-      })}
+              </dl>
+              {canRestore && (confirm === v.version ? (
+                <div className="pg-panel" style={{ background: "var(--accent-soft)" }}>
+                  <p>Đưa thông tin sinh về bản {v.version}? Bản hiện tại vẫn nằm trong lịch sử. Luận giải đã lưu của lá số sẽ bị xoá vì không còn khớp. Chế độ công khai giữ nguyên.</p>
+                  <div className="pg-actions">
+                    <SpinBtn disabled={busy} onClick={() => setConfirm(null)}>Huỷ</SpinBtn>
+                    <SpinBtn className="btn btn-primary" loading={busy} onClick={() => restore(v.version)}>{busy ? "Đang khôi phục…" : "Khôi phục"}</SpinBtn>
+                  </div>
+                </div>
+              ) : (
+                <SpinBtn style={{ justifySelf: "start" }} onClick={() => setConfirm(v.version)}>Khôi phục bản này</SpinBtn>
+              ))}
+            </Accordion>
+          );
+        })}
+      </div>
       {versions.length > shown.length && (
-        <button type="button" style={{ ...ghostBtn, alignSelf: "flex-start" }} onClick={() => setShowAll(true)}>Xem thêm {versions.length - shown.length} bản</button>
+        <SpinBtn style={{ justifySelf: "start" }} onClick={() => setShowAll(true)}>Xem thêm {versions.length - shown.length} bản</SpinBtn>
       )}
-    </div>
+    </>
   );
 }
 
@@ -207,34 +190,24 @@ export function ConnectSettings({ chartId }: { chartId: string }) {
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", borderRadius: 10, border: "1px solid var(--rule)" }}>
-        <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0, flexGrow: 1 }}>
-          <span style={{ ...clamp, fontSize: 14, fontWeight: 500 }}>Agent thấy lá số này</span>
-          <span style={{ ...clamp, ...small }}>Tắt để ẩn riêng lá số này khỏi mọi ứng dụng và token</span>
-        </span>
-        {enabled === null ? (
-          <span style={small}>{error ?? "Đang tải…"}</span>
-        ) : (
-          <Switch on={enabled} loading={saving} label="Cho agent thấy lá số này" onToggle={toggle} />
-        )}
-      </div>
-      {error && enabled !== null && <div role="alert" style={{ fontSize: 13, color: "var(--crimson)" }}>{error}</div>}
+    <>
+      <Section title="Quyền xem của agent" desc="Tắt để ẩn riêng lá số này khỏi mọi ứng dụng và token. Nhật ký quan sát không bao giờ được chia sẻ với agent.">
+        <div className="pg-list">
+          <div className="pg-item">
+            <span><b>Agent thấy lá số này</b><span className="pg-dim">{enabled === null ? (error ? "Chưa rõ" : "Đang tải…") : enabled ? "Đang bật" : "Đang tắt"}</span></span>
+            {enabled !== null && <Switch on={enabled} loading={saving} label="Cho agent thấy lá số này" onToggle={toggle} />}
+          </div>
+          <Link href="/tai-khoan/ket-noi" className="pg-item">
+            <span><b>Địa chỉ MCP, ứng dụng và token</b><span className="pg-dim">Dùng chung cho mọi lá số, quản lý ở Tài khoản</span></span>
+            <IconChevronDown size={18} />
+          </Link>
+        </div>
+        {error && <p role="alert" className="pg-err">{error}</p>}
+      </Section>
 
-      <Link
-        href="/tai-khoan/ket-noi"
-        style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", borderRadius: 10, border: "1px solid var(--rule)", background: "var(--paper-raised)", color: "var(--ink)", textDecoration: "none" }}
-      >
-        <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0, flexGrow: 1 }}>
-          <span style={{ fontSize: 14, fontWeight: 500 }}>Địa chỉ MCP, ứng dụng và token</span>
-          <span style={{ ...clamp, ...small }}>Dùng chung cho mọi lá số · quản lý ở Tài khoản → Kết nối agent</span>
-        </span>
-        <span aria-hidden style={{ color: "var(--accent)", fontSize: 18 }}>→</span>
-      </Link>
-
-      <Section title="Lịch sử thay đổi lá số">
+      <Section title="Lịch sử thay đổi" desc="Mỗi lần sửa là một phiên bản. Mở một phiên bản để xem đã đổi gì và khôi phục.">
         <History chartId={chartId} />
       </Section>
-    </div>
+    </>
   );
 }

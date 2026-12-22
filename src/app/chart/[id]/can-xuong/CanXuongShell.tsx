@@ -2,27 +2,8 @@
 
 import { CanXuongScreen } from "@/components/CanXuongScreen";
 import type { ChartRow } from "@/lib/actions/chart";
-import type { CanXuongResult } from "@/lib/can-xuong";
-import type { CanXuongPublicInterpretation } from "@/lib/can-xuong-interpretation";
+import type { CanXuongReading } from "@/lib/can-xuong-interpretation";
 
-export function CanXuongShell({
-  chart,
-  result,
-  interpretation,
-  isOwner = false,
-}: {
-  chart: ChartRow;
-  result: CanXuongResult;
-  interpretation: CanXuongPublicInterpretation | null;
-  isOwner?: boolean;
-}) {
-  return (
-    <CanXuongScreen
-      chartId={chart.id}
-      input={chart.input}
-      isOwner={isOwner}
-      result={result}
-      interpretation={interpretation}
-    />
-  );
+export function CanXuongShell({ chart, reading, isOwner = false }: { chart: ChartRow; reading: CanXuongReading; isOwner?: boolean }) {
+  return <CanXuongScreen chartId={chart.id} input={chart.input} isOwner={isOwner} {...reading} />;
 }

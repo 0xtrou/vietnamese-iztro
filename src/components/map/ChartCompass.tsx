@@ -62,7 +62,7 @@ function CanXuongLaiNhan({ astrolabe, input }: { astrolabe: Astrolabe; input: Bi
     const row = CAN_XUONG_CA[r.totalChi];
     weight = row?.weight ?? r.formatted;
     band = row?.band ?? null;
-    ca = row?.ca ?? null;
+    ca = (input.gender === "female" ? row?.caNu : row?.ca) ?? null;
   } catch {
     /* ngày sinh ngoài bảng: bỏ qua */
   }

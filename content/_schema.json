@@ -703,5 +703,84 @@
         "type": "text"
       }
     ]
+  },
+  "tuvi_can_xuong_poems": {
+    "primaryKey": [
+      "total_chi",
+      "gender"
+    ],
+    "columns": [
+      {
+        "name": "total_chi",
+        "type": "integer"
+      },
+      {
+        "name": "gender",
+        "type": "text"
+      },
+      {
+        "name": "lines_han_viet",
+        "type": "json"
+      },
+      {
+        "name": "lines_vi",
+        "type": "json"
+      },
+      {
+        "name": "summary_vi",
+        "type": "text"
+      },
+      {
+        "name": "variant_note",
+        "type": "text"
+      },
+      {
+        "name": "citations",
+        "type": "json"
+      }
+    ]
+  },
+  "tuvi_lai_nhan": {
+    "primaryKey": [
+      "key"
+    ],
+    "columns": [
+      {
+        "name": "key",
+        "type": "text"
+      },
+      {
+        "name": "title",
+        "type": "text"
+      },
+      {
+        "name": "essence",
+        "type": "text"
+      },
+      {
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "name": "light_side",
+        "type": "text"
+      },
+      {
+        "name": "shadow_side",
+        "type": "text"
+      },
+      {
+        "name": "citations",
+        "type": "json"
+      },
+      {
+        "name": "authored_by",
+        "type": "text"
+      },
+      {
+        "name": "last_authored_at",
+        "type": "text"
+      }
+    ]
   }
 }

@@ -1,0 +1,15 @@
+# Sổ quyết định kiến trúc (ADR)
+
+Mỗi tệp ghi một quyết định: bối cảnh, quyết định, hệ quả. Đổi ý thì viết ADR mới và ghi "Thay bởi" ở bản cũ, không xoá.
+Quyết định về nội dung Tử Vi (đối chiếu Thái Thứ Lang) nằm ở [TTL-DECISIONS.md](../TTL-DECISIONS.md).
+
+| Số | Quyết định | Trạng thái |
+|---|---|---|
+| [0001](0001-trang-chu.md) | Trang chủ: nhập ngày sinh và xem lá số trước khi đăng nhập | Bố cục đầu đã live 2026-12-22; bản SaaS phát hành cùng ngày |
+| [0002](0002-khung-doc-sach.md) | Trang luận giải: khung đọc sách rộng, toàn màn hình trên điện thoại | Đã live 2026-12-22 |
+| [0003](0003-bai-ca-can-xuong.md) | Bài ca Cân xương theo giới tính nằm trong D1 và được hiện ra | Phát hành 2026-12-22 |
+| [0004](0004-lai-nhan-cung.md) | Thư viện Lai Nhân cung | Phát hành 2026-12-22 |
+| [0005](0005-lop-tham-chieu-trong-prompt.md) | Cân xương và Lai Nhân là lớp tham chiếu phụ trong luận giải | Phát hành 2026-12-22 |
+| [0006](0006-bang-moi-truoc-code.md) | Bảng kiến thức mới phải có trong D1 trước khi deploy code | Áp dụng từ 2026-12-22 |
+| [0007](0007-test-theo-pham-vi.md) | Test theo phạm vi khi làm, full test khi release | Áp dụng từ 2026-12-22 |
+| [0008](0008-khung-trang-chung.md) | Một khung trang chung, rộng 1440px | Phát hành 2026-12-22 |

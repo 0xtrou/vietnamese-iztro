@@ -35,35 +35,26 @@ export function StatusPage({
 }) {
   const d = DEFAULTS[code];
   const acts = actions ?? [{ label: "Về trang chủ", href: "/", primary: true }];
-  const btn = (primary?: boolean): React.CSSProperties => ({
-    minHeight: 44, padding: "0 18px", borderRadius: 10, display: "inline-flex", alignItems: "center", justifyContent: "center",
-    fontFamily: "var(--sans)", fontSize: 14, fontWeight: 500, textDecoration: "none", cursor: "pointer", whiteSpace: "nowrap",
-    border: primary ? "1px solid var(--ink)" : "1px solid var(--rule)", background: primary ? "var(--ink)" : "transparent",
-    color: primary ? "var(--paper)" : "var(--ink)",
-  });
+  const cls = (primary?: boolean) => `btn ${primary ? "btn-primary" : "btn-ghost"}`;
   return (
     <>
       {nav && <AppNav />}
-      <main
-        role="main"
-        style={{
-          minHeight: "60vh", maxWidth: 520, margin: "0 auto", padding: "64px 16px", boxSizing: "border-box",
-          display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 14, color: "var(--ink)", fontFamily: "var(--sans)",
-        }}
-      >
-        <span style={{ fontFamily: "ui-monospace, Menlo, monospace", fontSize: 13, color: "var(--accent)", letterSpacing: 1 }}>{code}</span>
-        <h1 style={{ margin: 0, fontFamily: "var(--serif)", fontSize: 30, fontWeight: 500, lineHeight: 1.2 }}>{title ?? d.title}</h1>
-        <p style={{ margin: 0, fontSize: 15, color: "var(--ink-soft)", lineHeight: 1.6 }}>{message ?? d.message}</p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8 }}>
-          {acts.map((a) =>
-            a.href ? (
-              <Link key={a.label} href={a.href} style={btn(a.primary)}>{a.label}</Link>
-            ) : (
-              <button key={a.label} type="button" onClick={a.onClick} style={btn(a.primary)}>{a.label}</button>
-            ),
-          )}
+      <main className="pg pg-split">
+        <div>
+          <h1>{title ?? d.title}</h1>
+          <p>{message ?? d.message}</p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8 }}>
+            {acts.map((a) =>
+              a.href ? (
+                <Link key={a.label} href={a.href} className={cls(a.primary)} style={{ textDecoration: "none" }}>{a.label}</Link>
+              ) : (
+                <button key={a.label} type="button" onClick={a.onClick} className={cls(a.primary)}>{a.label}</button>
+              ),
+            )}
+          </div>
+          {detail && <p className="pg-dim">{detail}</p>}
         </div>
-        {detail && <p style={{ margin: "12px 0 0", fontSize: 12, color: "var(--ink-faint)" }}>{detail}</p>}
+        <span className="pg-code">{code}</span>
       </main>
     </>
   );

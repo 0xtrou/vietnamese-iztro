@@ -49,6 +49,7 @@ import { PROMPT_VERSION } from "@/lib/llm-cache";
 import type { ChartRow } from "@/lib/actions/chart";
 import { decadeOfAge, timelineAge } from "@/lib/server/timeline-export";
 import { laiNhanCung } from "@/lib/lai-nhan";
+import { buildLaiNhanPack, type LaiNhanPack } from "@/lib/interpretation/lai-nhan-pack";
 
 export type ExportLevel = "overview" | "full";
 
@@ -267,7 +268,7 @@ export interface ChartExportJson {
   frame: (ChartCenterInfo & {
     fiveElementsClass: string; soulStar: string; bodyStar: string;
     /** Lai Nhân cung (tên cung natal, chi, can năm sinh) — cùng ô trung tâm với cân xương trên web. */
-    laiNhan: { name: string; branch: string; stem: string } | null;
+    laiNhan: LaiNhanPack | null;
   }) | null;
   period: ExportPeriod;
   trietTuan: { triet: string[]; tuan: string[] };
@@ -535,11 +536,11 @@ function buildBirth(chart: ChartRow, astrolabe: Astrolabe): ChartExportJson["bir
   };
 }
 
-function buildFrame(astrolabe: Astrolabe): ChartExportJson["frame"] {
+function buildFrame(astrolabe: Astrolabe, index: KnowledgeIndex | null): ChartExportJson["frame"] {
   const info = buildChartCenterInfo(astrolabe);
   if (!info) return null;
   const a = astrolabe as unknown as { fiveElementsClass?: string; soul?: string; body?: string };
-  return { ...info, fiveElementsClass: String(a.fiveElementsClass ?? ""), soulStar: String(a.soul ?? ""), bodyStar: String(a.body ?? ""), laiNhan: laiNhanCung(astrolabe) };
+  return { ...info, fiveElementsClass: String(a.fiveElementsClass ?? ""), soulStar: String(a.soul ?? ""), bodyStar: String(a.body ?? ""), laiNhan: buildLaiNhanPack(astrolabe, index) };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -570,7 +571,7 @@ export function exportChart(chart: ChartRow, opts: ExportOptions): Promise<Chart
       knowledgeVersion: KNOWLEDGE_VERSION,
       frameStatement: FRAME_STATEMENT,
       birth: buildBirth(chart, astrolabe),
-      frame: buildFrame(astrolabe),
+      frame: buildFrame(astrolabe, index),
       period: buildPeriodExport(astrolabe, period),
       trietTuan: { triet: tt.triet?.branches ?? [], tuan: tt.tuan?.branches ?? [] },
       highlights: gatherChartHighlights(astrolabe, period),
@@ -606,7 +607,7 @@ export function exportPeriod(chart: ChartRow, opts: ExportOptions): Promise<Peri
     const { astrolabe, period } = derive(chart, opts);
     const pk = buildPeriodKnowledgePack({ astrolabe, period });
     const periodJson = buildPeriodExport(astrolabe, period);
-    const frame = buildFrame(astrolabe);
+    const frame = buildFrame(astrolabe, null);
     const palaces = (await exportChart(chart, { ...opts, level: "overview" })).json.palaces;
     const lines: string[] = [`# ${chart.name} — ${periodJson.label}`, "", renderPeriod(periodJson), ""];
     lines.push("## Các cung trong giai đoạn", "");
@@ -758,6 +759,10 @@ function renderPalace(p: ExportPalace, level: ExportLevel, depth: number, prose:
       } else L.push(`- Xét thêm phần Thân bên cạnh vai trò vốn có của cung (xem mục Cung Thân của lá số).`);
       L.push("");
     }
+    if (p.isLaiNhan && k?.laiNhan?.reading && first(`lai-nhan:${k.laiNhan.name}`)) {
+      const r = k.laiNhan.reading;
+      L.push(`${h2} Cung này là Lai Nhân cung`, "", `- ${r.essence}`, `- Mô tả: ${r.description}`, `- Thuận: ${r.light_side}`, `- Nghịch: ${r.shadow_side}`, "");
+    }
     const starInfo = [...(k?.stars.major ?? []), ...(k?.stars.minor ?? []), ...(k?.stars.adjective ?? [])].filter((s) => s.info);
     if (starInfo.length) {
       L.push(`${h2} Sao trong cung`, "");
@@ -832,6 +837,7 @@ function renderChartMarkdown(j: ChartExportJson, level: ExportLevel): string {
     L.push(`- Mệnh chủ: ${f.menhChu} · Thân chủ: ${f.thanChu}`);
     L.push(`- Sao Mệnh: ${f.soulStar} · Sao Thân: ${f.bodyStar}`);
     if (f.laiNhan) L.push(`- Lai Nhân cung: ${f.laiNhan.name} (${f.laiNhan.branch}) — can ${f.laiNhan.stem} trùng can năm sinh. Phái Phi tinh đọc đây là \"vì đâu mà đến\": chủ đề đời này hay xoay quanh (tham chiếu, không phải lời phán)`);
+    if (f.laiNhan?.reading) L.push(`  - ${f.laiNhan.reading.essence} ${f.laiNhan.reading.description}`, `  - Thuận: ${f.laiNhan.reading.light_side}`, `  - Nghịch: ${f.laiNhan.reading.shadow_side}`);
     L.push("");
   }
   if (j.trietTuan.triet.length || j.trietTuan.tuan.length) {

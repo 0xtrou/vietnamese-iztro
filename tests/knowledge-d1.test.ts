@@ -10,7 +10,7 @@ vi.mock("@/lib/db/d1", async (orig) => ({
 }));
 
 import { loadKnowledgeDump } from "@/lib/server/knowledge-db";
-import { loadCanXuongInterpretation } from "@/lib/server/can-xuong-db";
+import { loadCanXuongReading } from "@/lib/server/can-xuong-db";
 
 beforeAll(() => {
   db = new FakeD1();
@@ -38,9 +38,13 @@ describe("knowledge seed on D1 (migrations/0002_knowledge.sql)", () => {
     expect(db.get("select count(*) as n from tuvi_cach_cuc")?.n).toBeGreaterThan(250);
   });
 
-  it("can xuong interpretation loads approved row", async () => {
-    const r = await loadCanXuongInterpretation(40, "yuan-tiangang-common-cn-v1");
-    expect(r?.total_chi).toBe(40);
-    expect(Array.isArray(r?.themes)).toBe(true);
+  it("can xuong: luận giải đã duyệt + bài ca theo giới tính", async () => {
+    for (const gender of ["male", "female"] as const) {
+      const r = await loadCanXuongReading({ name: "x", gender, calendar: "solar", date: "1990-5-15", timeIndex: 5 });
+      expect(r.interpretation?.total_chi).toBe(44);
+      expect(Array.isArray(r.interpretation?.themes)).toBe(true);
+      expect(r.poem).toMatchObject({ total_chi: 44, gender });
+      expect(r.poem?.lines_han_viet).toHaveLength(4);
+    }
   });
 });

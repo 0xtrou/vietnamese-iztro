@@ -8,6 +8,8 @@
  * KHÔNG lặp lại mô tả riêng lẻ — Phase 1 UI đã hiện ra rồi.
  */
 
+import { buildLaiNhanPack, formatLaiNhan } from "@/lib/interpretation/lai-nhan-pack";
+import type { CanXuongReading } from "@/lib/can-xuong-interpretation";
 import type { PalaceKnowledgePack } from "@/lib/interpretation/knowledge-pack";
 import type {
   DomainKnowledgePack,
@@ -612,6 +614,7 @@ export function buildPalaceSynthesisUserPrompt(
 
   // Cung Thân: chỉ khi cung này chứa Thân
   if (pack.than) lines.push(...formatBodyForPalace(pack.than));
+  if (pack.laiNhan) lines.push(...formatLaiNhan(pack.laiNhan, true));
 
   // Cách cục matched từ kho dữ liệu — chèn TRƯỚC citation rules để
   // LLM thấy sớm và refer theo tên trong luận giải.
@@ -785,6 +788,7 @@ export function buildOverviewSynthesisUserPrompt(
   if (pack.bodyPack) {
     lines.push(...(pack.domain === "body" ? formatBodyFull(pack.bodyPack) : formatBodyBrief(pack.bodyPack)));
   }
+  if (pack.laiNhan) lines.push(...formatLaiNhan(pack.laiNhan, false));
   if (pack.domain === "menh-tat-than") {
     lines.push(
       "═══ PHẠM VI BÀI ═══",
@@ -911,7 +915,7 @@ export function buildChartFrameSynthesisSystemPrompt(
   ];
   if (isClassical) lines.push(TRUYENTHONG_CLASSICAL_STYLE);
   lines.push("", buildDoiSongTask("LUẬN GIẢI KHUNG LÁ SỐ THEO ĐỜI SỐNG", "800-1200 từ", [
-    "Khung lá số gồm năm sinh, âm dương giới tính, Mệnh nạp âm, Cục, quan hệ Mệnh – Cục, Thân vị, Mệnh chủ, Thân chủ. Đừng giảng từng yếu tố (giao diện đã hiện). Nói nền của bản mệnh thành cách người này lập thân, cách làm và lối sống: Mệnh nạp âm gặp Cục sinh hay khắc ra sao, Thân cư Mệnh hay cư cung khác thì tiền vận và hậu vận cùng một gốc hay tách hai cung, Mệnh chủ và Thân chủ định khí gốc nào.",
+    "Khung lá số gồm năm sinh, âm dương giới tính, Mệnh nạp âm, Cục, quan hệ Mệnh – Cục, Thân vị, Mệnh chủ, Thân chủ. Đừng giảng từng yếu tố (giao diện đã hiện). Nói nền của bản mệnh thành cách người này lập thân, cách làm và lối sống: Mệnh nạp âm gặp Cục sinh hay khắc ra sao, Thân cư Mệnh hay cư cung khác thì tiền vận và hậu vận cùng một gốc hay tách hai cung, Mệnh chủ và Thân chủ định khí gốc nào. Nếu có khối LAI NHÂN CUNG và CÂN XƯƠNG thì mỗi khối góp 1-2 câu làm nền, không thay cho sao và cách cục.",
   ]), "");
   lines.push(
     ...buildDoiSongFormat({
@@ -928,12 +932,25 @@ export function buildChartFrameSynthesisSystemPrompt(
 
 const BRANCH_ORDER_ALL = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
 
+/** Cân xương → prompt: tham chiếu dân gian; lời thơ cổ có câu phán giàu nghèo / thọ yểu nên phải rào. */
+function formatCanXuong({ result, poem, interpretation: i }: CanXuongReading): string[] {
+  return [
+    "═══ CÂN XƯƠNG (THAM CHIẾU DÂN GIAN) ═══",
+    "(Lớp tham chiếu phụ, không thuộc lá số. Dùng tối đa 1-2 câu, gọi tên 'Cân xương' và số cân lượng, KHÔNG gắn chip. Bài ca là lời cổ: chỉ lấy tâm thế, KHÔNG nhắc lại hay diễn ý các câu phán về giàu nghèo, thọ yểu, hôn nhân, con cái, sang hèn. KHÔNG so nặng nhẹ với người khác. Trái với lá số thì theo lá số.)",
+    `Tổng cân lượng: ${result.totalWeight} (${result.parts.map((p) => `${p.value} ${p.weight}`).join(" · ")})`,
+    ...(poem ? [`Bài ca ${poem.gender === "female" ? "nữ" : "nam"} (nghĩa): ${poem.lines_vi.join(" / ")}`] : []),
+    ...(i ? [`Quan sát (viết theo lời ca phổ biến của mức này, vốn là bài nam): ${i.observation_text}`, `Thuận: ${i.light_side}`, `Nghịch: ${i.shadow_side}`] : []),
+    "",
+  ];
+}
+
 export function buildChartFrameSynthesisUserPrompt(
   centerInfo: ChartCenterInfo,
   astrolabe: Astrolabe,
   period: PeriodInfo,
   index: KnowledgeIndex | null = null,
   cachCucMatches: CachCucMatch[] = [],
+  canXuong: CanXuongReading | null = null,
 ): string {
   const lines: string[] = [];
   lines.push("# Luận giải khung lá số");
@@ -971,6 +988,10 @@ export function buildChartFrameSynthesisUserPrompt(
   const bodyPack = buildBodyPack(astrolabe, index, period);
   if (bodyPack) lines.push(...formatBodyBrief(bodyPack));
 
+  const laiNhan = buildLaiNhanPack(astrolabe, index);
+  if (laiNhan) lines.push(...formatLaiNhan(laiNhan, true));
+  if (canXuong) lines.push(...formatCanXuong(canXuong));
+
   lines.push(...buildComboLine(astrolabe, BRANCH_ORDER_ALL, cachCucMatches, "Toàn lá số"));
   lines.push(...buildTamKhongBlock(astrolabe, BRANCH_ORDER_ALL));
   lines.push(...buildSpecialPatternBlock(astrolabe, BRANCH_ORDER_ALL, []));
@@ -984,6 +1005,8 @@ export function buildChartFrameSynthesisUserPrompt(
     "Mệnh nạp âm, Cục và quan hệ Mệnh – Cục",
     `Mệnh chủ ${centerInfo.menhChu} và Thân chủ ${centerInfo.thanChu} (vị trí trong lá số nếu xuất hiện)`,
     `vị trí Thân ${centerInfo.thanCuMenh ? "(cư Mệnh)" : `(cư ${centerInfo.thanPalaceName})`}`,
+    ...(laiNhan ? [`Lai Nhân cung ở ${laiNhan.name}`] : []),
+    ...(canXuong ? [`Cân xương ${canXuong.result.totalWeight} (đúng một chỗ trong bài, 1-2 câu)`] : []),
     "Triệt, Tuần ở Mệnh hoặc cung tam hợp Mệnh nếu có",
     `mọi cách cục trong khối tóm tắt và mẫu cách ở trên, liên kết trong mục '${CACH_LINK_HEADING}'`,
     `sao lẻ ở Mệnh và cung an Thân (khối SAO LẺ), đọc trong mục '${SAO_LE_HEADING}'`,

@@ -12,6 +12,7 @@ import {
   type ChartOptions,
   type Gender,
 } from "@/lib/iztro-service";
+import { Section, SpinBtn, Switch } from "@/components/agent/agent-ui";
 import { deleteChart, hideChart, setChartPublic, updateChart } from "@/lib/actions/chart";
 
 interface OptionDef {
@@ -117,44 +118,16 @@ function fromForm(f: FormState, prev: BirthInput): BirthInput {
   };
 }
 
-const eyebrow: React.CSSProperties = { fontSize: 11, letterSpacing: 1.1, textTransform: "uppercase", fontWeight: 600, color: "var(--ink-faint)", whiteSpace: "nowrap" };
-
-function Section({ title, action, children }: { title: string; action?: React.ReactNode; children: React.ReactNode }) {
-  return (
-    <section style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, minHeight: 24 }}>
-        <span style={eyebrow}>{title}</span>
-        {action}
-      </div>
-      {children}
-    </section>
-  );
-}
-
 function Field({ label, hint, error, children }: { label: string; hint?: string; error?: string; children: React.ReactNode }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 6, minWidth: 0 }}>
-      <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "var(--ink-soft)", minWidth: 0 }}>
-        <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", minWidth: 0 }}>{label}</span>
-        {hint && (
-          <span
-            title={hint}
-            aria-label={hint}
-            role="img"
-            tabIndex={0}
-            style={{ width: 18, height: 18, borderRadius: 999, border: "1px solid var(--ink-faint)", color: "var(--ink-faint)", fontSize: 11, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0, cursor: "help" }}
-          >
-            ?
-          </span>
-        )}
-      </label>
+    <label className="pg-field">
+      <span>{label}</span>
       {children}
-      {error && <div style={{ fontSize: 13, color: "var(--crimson)" }}>{error}</div>}
-    </div>
+      {hint && <span className="pg-dim">{hint}</span>}
+      {error && <span role="alert" className="pg-err">{error}</span>}
+    </label>
   );
 }
-
-const linkBtn: React.CSSProperties = { background: "transparent", border: "none", color: "var(--accent)", cursor: "pointer", fontSize: 13, padding: 0, fontFamily: "inherit", whiteSpace: "nowrap" };
 
 export interface ChartTabApi {
   save: () => void;
@@ -241,25 +214,13 @@ export function ChartInfoSettings({
     });
   }
 
-  // Thanh lưu dính đáy trang (trên tab bar mobile).
-  const saveBar = (
-    <div className="settings-savebar">
-      <span style={{ fontSize: 12, color: saved ? "var(--hoa-loc)" : "var(--ink-faint)", flex: 1, minWidth: 0, lineHeight: 1.4 }}>
-        {saved ? "Đã lưu và an lại lá số." : "Đổi thông tin sẽ xoá luận giải đã lưu (lịch sử vẫn khôi phục được)."}
-      </span>
-      <button className="btn btn-accent" onClick={handleSave} disabled={pending} style={{ whiteSpace: "nowrap", flexShrink: 0, minHeight: 44 }}>
-        {pending ? "Đang lưu…" : "Lưu và an lại"}
-      </button>
-    </div>
-  );
-
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
-      <Section title="Thông tin sinh">
+    <>
+      <Section title="Thông tin sinh" desc="Đủ ngày và giờ sinh thì mười hai cung mới an đúng chỗ.">
         <Field label="Họ và tên" error={errors.name}>
           <input className="input" value={form.name} onChange={(e) => set("name", e.target.value)} />
         </Field>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <div className="pg-cols">
           <Field label="Giới tính">
             <select className="select" value={form.gender} onChange={(e) => set("gender", e.target.value as Gender)}>
               <option value="male">Nam</option>
@@ -273,38 +234,36 @@ export function ChartInfoSettings({
             </select>
           </Field>
         </div>
-        <Field label="Ngày sinh" error={errors.date}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
-            <input className="input" type="number" value={form.year} onChange={(e) => set("year", e.target.value)} placeholder="Năm" aria-label="Năm" />
-            <input className="input" type="number" value={form.month} onChange={(e) => set("month", e.target.value)} placeholder="Tháng" aria-label="Tháng" min={1} max={12} />
-            <input className="input" type="number" value={form.day} onChange={(e) => set("day", e.target.value)} placeholder="Ngày" aria-label="Ngày" min={1} max={31} />
-          </div>
-        </Field>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 16 }}>
+          <Field label="Ngày sinh"><input className="input" type="number" value={form.day} onChange={(e) => set("day", e.target.value)} min={1} max={31} /></Field>
+          <Field label="Tháng"><input className="input" type="number" value={form.month} onChange={(e) => set("month", e.target.value)} min={1} max={12} /></Field>
+          <Field label="Năm"><input className="input" type="number" value={form.year} onChange={(e) => set("year", e.target.value)} /></Field>
+        </div>
+        {errors.date && <p role="alert" className="pg-err">{errors.date}</p>}
         {form.calendar === "lunar" && (
-          <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14, minHeight: 32 }}>
-            <input type="checkbox" checked={form.isLeapMonth} onChange={(e) => set("isLeapMonth", e.target.checked)} />
+          <label style={{ display: "flex", alignItems: "center", gap: 10, minHeight: 44 }}>
+            <input type="checkbox" checked={form.isLeapMonth} onChange={(e) => set("isLeapMonth", e.target.checked)} style={{ width: 20, height: 20, accentColor: "var(--accent)" }} />
             Tháng nhuận
           </label>
         )}
-        <Field label="Giờ sinh" error={errors.time}>
-          <select className="select" value={form.timeIndex} onChange={(e) => set("timeIndex", Number(e.target.value))}>
-            {TIME_BRANCHES.map((b) => (
-              <option key={b.idx} value={b.idx}>Giờ {b.label}</option>
-            ))}
-          </select>
-        </Field>
-        <Field label="Nơi sinh (tuỳ chọn)">
-          <input className="input" value={form.birthPlace} onChange={(e) => set("birthPlace", e.target.value)} />
-        </Field>
+        <div className="pg-cols">
+          <Field label="Giờ sinh" error={errors.time}>
+            <select className="select" value={form.timeIndex} onChange={(e) => set("timeIndex", Number(e.target.value))}>
+              {TIME_BRANCHES.map((b) => (
+                <option key={b.idx} value={b.idx}>Giờ {b.label}</option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Nơi sinh (tuỳ chọn)">
+            <input className="input" value={form.birthPlace} onChange={(e) => set("birthPlace", e.target.value)} />
+          </Field>
+        </div>
       </Section>
 
       <Section
         title="Cách an sao"
-        action={
-          <button type="button" style={linkBtn} onClick={() => set("options", { ...DEFAULT_CHART_OPTIONS })}>
-            Đặt lại mặc định
-          </button>
-        }
+        desc="Các mốc tính khi lập lá số. Không chắc thì giữ mặc định."
+        aside={<SpinBtn onClick={() => set("options", { ...DEFAULT_CHART_OPTIONS })}>Đặt lại mặc định</SpinBtn>}
       >
         {OPTION_DEFS.map((def) => (
           <Field key={def.key} label={def.label} hint={def.hint}>
@@ -325,70 +284,47 @@ export function ChartInfoSettings({
             </select>
           </Field>
         ))}
-        <div style={{ fontSize: 12, color: "var(--ink-faint)", lineHeight: 1.5, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-          Lưu thay đổi sẽ an lại lá số. Các luận giải chi tiết đã tạo cho lá số này sẽ bị xoá vì không còn khớp.
-        </div>
       </Section>
 
-      {serverError && <div style={{ fontSize: 13, color: "var(--crimson)" }}>{serverError}</div>}
-      {saveBar}
+      {/* Thanh lưu dính đáy trang (trên tab bar mobile). */}
+      <div className="settings-savebar">
+        <span role="status" className={serverError ? "pg-err" : saved ? "pg-ok" : "pg-dim"} style={{ flex: 1, minWidth: 0 }}>
+          {serverError ?? (saved ? "Đã lưu và an lại lá số." : "Lưu thay đổi sẽ an lại lá số và xoá luận giải đã lưu (lịch sử vẫn khôi phục được).")}
+        </span>
+        <SpinBtn className="btn btn-accent" onClick={handleSave} loading={pending}>{pending ? "Đang lưu…" : "Lưu và an lại"}</SpinBtn>
+      </div>
 
       {pub !== null && (
         <Section title="Chia sẻ">
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "10px 12px", borderRadius: 10, border: "1px solid var(--rule)" }}>
-            <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
-              <span style={{ fontSize: 14, fontWeight: 500, whiteSpace: "nowrap" }}>{pub ? "Công khai" : "Riêng tư"}</span>
-              <span style={{ fontSize: 12, color: "var(--ink-faint)", lineHeight: 1.45 }}>
-                {pub
-                  ? "Ai có link đều xem được lá số và bản llm.md. Luận giải chi tiết vẫn chỉ bạn đọc."
-                  : "Chỉ bạn xem được lá số (và agent bạn cấp quyền ở trang Kết nối)."}
+          <div className="pg-list">
+            <div className="pg-item">
+              <span>
+                <b>{pub ? "Công khai" : "Riêng tư"}</b>
+                <span className="pg-dim">
+                  {pub
+                    ? "Ai có link đều xem được lá số và bản llm.md. Luận giải chi tiết vẫn chỉ bạn đọc."
+                    : "Chỉ bạn xem được lá số (và agent bạn cấp quyền ở trang Kết nối)."}
+                </span>
               </span>
-            </span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={pub}
-              aria-label="Công khai lá số"
-              disabled={pubPending}
-              onClick={togglePublic}
-              style={{ width: 46, height: 28, borderRadius: 999, border: "none", background: pub ? "var(--accent)" : "var(--rule)", position: "relative", flexShrink: 0, cursor: "pointer" }}
-            >
-              <span style={{ position: "absolute", top: 3, left: pub ? 21 : 3, width: 22, height: 22, borderRadius: 999, background: "#FFFFFF", transition: "left 120ms" }} />
-            </button>
+              <Switch on={pub} loading={pubPending} label="Công khai lá số" onToggle={togglePublic} />
+            </div>
           </div>
-          {pubError && <div style={{ fontSize: 13, color: "var(--crimson)" }}>{pubError}</div>}
+          {pubError && <p role="alert" className="pg-err">{pubError}</p>}
         </Section>
       )}
 
-      <Section title="Ẩn lá số">
-        <div style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.5, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-          Ẩn khỏi danh sách, trang lá số, link chia sẻ và agent. Không xoá dữ liệu.
+      <Section title="Ẩn hoặc xoá">
+        <div className="pg-list">
+          <div className="pg-item">
+            <span><b>Ẩn lá số</b><span className="pg-dim">Ẩn khỏi danh sách, trang lá số, link chia sẻ và agent. Không xoá dữ liệu.</span></span>
+            <SpinBtn disabled={pending} onClick={handleHide}>Ẩn lá số</SpinBtn>
+          </div>
+          <div className="pg-item">
+            <span><b>Xoá lá số</b><span className="pg-dim">Xoá vĩnh viễn lá số này cùng các luận giải đã tạo. Link chia sẻ sẽ không còn mở được.</span></span>
+            <SpinBtn className="btn btn-danger" disabled={pending} onClick={handleDelete}>Xoá lá số</SpinBtn>
+          </div>
         </div>
-        <button
-          type="button"
-          className="btn"
-          disabled={pending}
-          onClick={handleHide}
-          style={{ border: "1px solid var(--rule)", justifyContent: "center", minHeight: 44, whiteSpace: "nowrap" }}
-        >
-          Ẩn lá số
-        </button>
       </Section>
-
-      <Section title="Xoá lá số">
-        <div style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.5, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-          Xoá vĩnh viễn lá số này cùng các luận giải đã tạo. Link chia sẻ sẽ không còn mở được.
-        </div>
-        <button
-          type="button"
-          className="btn"
-          disabled={pending}
-          onClick={handleDelete}
-          style={{ color: "var(--crimson)", border: "1px solid var(--crimson)", justifyContent: "center", minHeight: 44, whiteSpace: "nowrap" }}
-        >
-          Xoá lá số
-        </button>
-      </Section>
-    </div>
+    </>
   );
 }

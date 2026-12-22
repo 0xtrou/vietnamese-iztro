@@ -18,7 +18,8 @@ import {
   setMcpEnabled,
   type AccountMcp,
 } from "@/lib/actions/mcp";
-import { CopyButton, GrantRow, Section, SpinBtn, Switch, TokenConsent, card, clamp, ghostBtn, mono, small } from "./agent-ui";
+import { LlmBlockSkeleton } from "@/components/skeleton/LlmBlockSkeleton";
+import { Accordion, CopyButton, GrantRow, Section, SpinBtn, Switch, TokenConsent } from "./agent-ui";
 
 export function AccountAgentConnect() {
   const [data, setData] = useState<AccountMcp | null>(null);
@@ -86,15 +87,13 @@ export function AccountAgentConnect() {
     }
   }
 
-  if (loading && !data) return <div style={{ ...small, fontSize: 13 }}>Đang tải…</div>;
+  if (loading && !data) return <Section title="Địa chỉ MCP"><LlmBlockSkeleton lines={3} label="Đang tải cài đặt kết nối" /></Section>;
 
   if (!data) {
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        <div style={{ fontSize: 14, fontWeight: 500 }}>Kết nối agent chưa dùng được</div>
-        <div style={small}>{error}</div>
-        <SpinBtn style={{ ...ghostBtn, alignSelf: "flex-start" }} loading={loading} onClick={load}>Thử lại</SpinBtn>
-      </div>
+      <Section title="Kết nối agent chưa dùng được" desc={error}>
+        <SpinBtn style={{ justifySelf: "start" }} loading={loading} onClick={load}>Thử lại</SpinBtn>
+      </Section>
     );
   }
 
@@ -102,82 +101,80 @@ export function AccountAgentConnect() {
   const visible = data.charts.filter((c) => c.enabled).length;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-      {actionError && <div role="alert" style={{ fontSize: 13, color: "var(--crimson)" }}>{actionError}</div>}
+    <>
+      {actionError && <p role="alert" className="pg-err" style={{ marginBottom: 20 }}>{actionError}</p>}
 
-      <Section title="Địa chỉ MCP">
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span title={data.endpoint} style={{ ...clamp, ...mono, flexGrow: 1, padding: "0 12px", minHeight: 44, display: "flex", alignItems: "center", borderRadius: 8, background: "var(--paper-deep)", border: "1px solid var(--rule)" }}>
-            {endpointShown}
-          </span>
-          <CopyButton text={data.endpoint} />
+      <Section title="Địa chỉ MCP" desc="Một địa chỉ cho mọi lá số trong tài khoản. Dán vào connector của Claude, ChatGPT… rồi đăng nhập để đồng ý.">
+        <div className="pg-list">
+          <div className="pg-item">
+            <span className="pg-mono">{endpointShown}</span>
+            <CopyButton text={data.endpoint} />
+          </div>
+          <Accordion open={guide} onToggle={() => setGuide(!guide)} head={<b style={{ fontWeight: 500 }}>Cách thêm vào ứng dụng</b>}>
+            <p><strong>Claude</strong>: Cài đặt → Connectors → Thêm connector tuỳ chỉnh → dán địa chỉ trên → Kết nối.</p>
+            <p><strong>ChatGPT</strong>: Cài đặt → Apps &amp; Connectors → Nâng cao → bật Developer mode → Tạo → dán địa chỉ, chọn xác thực OAuth.</p>
+            <p><strong>Claude Code, Cursor, VS Code…</strong>: thêm máy chủ HTTP với địa chỉ trên; app sẽ mở trang đồng ý. Hoặc dùng token thủ công ở dưới qua header <span className="pg-mono">Authorization: Bearer …</span></p>
+          </Accordion>
         </div>
-        <span style={small}>Một địa chỉ cho mọi lá số trong tài khoản. Dán vào connector của Claude, ChatGPT… rồi đăng nhập để đồng ý.</span>
-        <button type="button" aria-expanded={guide} onClick={() => setGuide(!guide)} style={{ ...ghostBtn, minHeight: 36, alignSelf: "flex-start", border: "none", padding: 0, color: "var(--accent)", fontWeight: 500 }}>
-          {guide ? "Ẩn hướng dẫn" : "Cách thêm vào ứng dụng"}
-        </button>
-        {guide && (
-          <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 6, fontSize: 13, lineHeight: 1.5, color: "var(--ink-soft)" }}>
-            <li><strong style={{ color: "var(--ink)" }}>Claude</strong>: Cài đặt → Connectors → Thêm connector tuỳ chỉnh → dán địa chỉ trên → Kết nối.</li>
-            <li><strong style={{ color: "var(--ink)" }}>ChatGPT</strong>: Cài đặt → Apps &amp; Connectors → Nâng cao → bật Developer mode → Tạo → dán địa chỉ, chọn xác thực OAuth.</li>
-            <li><strong style={{ color: "var(--ink)" }}>Claude Code, Cursor, VS Code…</strong>: thêm máy chủ HTTP với địa chỉ trên; app sẽ mở trang đồng ý. Hoặc dùng token thủ công ở dưới qua header <span style={mono}>Authorization: Bearer …</span></li>
-          </ul>
-        )}
       </Section>
 
-      <Section title="Ứng dụng đã kết nối">
-        {data.clients.length === 0 && <span style={small}>Chưa có ứng dụng nào.</span>}
-        {data.clients.map((c) => (
-          <GrantRow key={c.id} g={c} busy={busy} loading={pending === `client:${c.id}`} onRevoke={() => run(`client:${c.id}`, () => revokeMcpClient(c.id))} />
-        ))}
+      <Section title="Ứng dụng đã kết nối" desc="Những ứng dụng bạn đã đồng ý cho truy cập lá số.">
+        {data.clients.length === 0 ? <p className="pg-dim">Chưa có ứng dụng nào.</p> : (
+          <div className="pg-list">
+            {data.clients.map((c) => (
+              <GrantRow key={c.id} g={c} busy={busy} loading={pending === `client:${c.id}`} onRevoke={() => run(`client:${c.id}`, () => revokeMcpClient(c.id))} />
+            ))}
+          </div>
+        )}
       </Section>
 
       <Section
         title="Token thủ công"
-        aside={!creating && (
-          <button type="button" style={{ ...ghostBtn, minHeight: 32, padding: "0 10px", fontSize: 12.5 }} disabled={busy} onClick={() => { setCreating(true); setNewToken(null); }}>
-            Tạo token
-          </button>
-        )}
+        desc="Dành cho công cụ không mở được trang đồng ý."
+        aside={!creating && <SpinBtn disabled={busy} onClick={() => { setCreating(true); setNewToken(null); }}>Tạo token</SpinBtn>}
       >
         {creating && <TokenConsent busy={pending === "create"} onCancel={() => setCreating(false)} onCreate={makeToken} />}
         {newToken && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 8, padding: "10px 12px", borderRadius: 10, border: "1px solid var(--accent)", background: "var(--accent-soft)" }}>
-            <span style={{ fontSize: 12, fontWeight: 600 }}>Token mới · chỉ hiện một lần</span>
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span style={{ ...clamp, ...mono, flexGrow: 1 }}>{newToken}</span>
+          <div className="pg-panel" style={{ borderColor: "var(--accent)", background: "var(--accent-soft)" }}>
+            <b style={{ fontWeight: 500 }}>Token mới, chỉ hiện một lần</b>
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <span className="pg-mono pg-wrap" style={{ flexGrow: 1 }}>{newToken}</span>
               <CopyButton text={newToken} />
             </div>
-            <span style={small}>Gửi kèm header <span style={mono}>Authorization: Bearer {"<token>"}</span> tới {endpointShown}.</span>
+            <span className="pg-dim pg-wrap">Gửi kèm header <span className="pg-mono">Authorization: Bearer {"<token>"}</span> tới {endpointShown}.</span>
           </div>
         )}
-        {data.tokens.length === 0 && !newToken && !creating && <span style={small}>Chưa có token nào.</span>}
-        {data.tokens.map((t) => (
-          <GrantRow key={t.id} g={t} busy={busy} loading={pending === `token:${t.id}`} onRevoke={() => run(`token:${t.id}`, () => revokeMcpToken(t.id))} />
-        ))}
+        {data.tokens.length === 0 && !newToken && !creating && <p className="pg-dim">Chưa có token nào.</p>}
+        {data.tokens.length > 0 && (
+          <div className="pg-list">
+            {data.tokens.map((t) => (
+              <GrantRow key={t.id} g={t} busy={busy} loading={pending === `token:${t.id}`} onRevoke={() => run(`token:${t.id}`, () => revokeMcpToken(t.id))} />
+            ))}
+          </div>
+        )}
       </Section>
 
-      <Section title={`Lá số agent thấy · ${visible}/${data.charts.length}`}>
-        {data.charts.length === 0 && <span style={small}>Tài khoản chưa có lá số nào.</span>}
-        {data.charts.map((c) => (
-          <div key={c.id} style={card}>
-            <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0, flexGrow: 1 }}>
-              <span style={{ ...clamp, fontSize: 14, fontWeight: 500 }}>{c.name}</span>
-              <Link href={`/chart/${c.id}/ket-noi`} style={{ ...small, color: "var(--accent)", textDecoration: "none", alignSelf: "flex-start" }}>
-                Lịch sử thay đổi
-              </Link>
-            </span>
-            <Switch
-              on={c.enabled}
-              loading={pending === `chart:${c.id}`}
-              disabled={busy}
-              label={`Cho agent thấy lá số ${c.name}`}
-              onToggle={() => run(`chart:${c.id}`, () => setMcpEnabled(c.id, !c.enabled))}
-            />
+      <Section title="Lá số agent thấy" desc={`Đang bật ${visible} trên ${data.charts.length} lá số. Lá số tắt sẽ ẩn khỏi mọi ứng dụng và token (agent nhận "không tìm thấy").`}>
+        {data.charts.length === 0 ? <p className="pg-dim">Tài khoản chưa có lá số nào.</p> : (
+          <div className="pg-list">
+            {data.charts.map((c) => (
+              <div key={c.id} className="pg-item">
+                <span>
+                  <b>{c.name}</b>
+                  <Link href={`/chart/${c.id}/ket-noi`} style={{ color: "var(--accent)", fontSize: 14, justifySelf: "start" }}>Lịch sử thay đổi</Link>
+                </span>
+                <Switch
+                  on={c.enabled}
+                  loading={pending === `chart:${c.id}`}
+                  disabled={busy}
+                  label={`Cho agent thấy lá số ${c.name}`}
+                  onToggle={() => run(`chart:${c.id}`, () => setMcpEnabled(c.id, !c.enabled))}
+                />
+              </div>
+            ))}
           </div>
-        ))}
-        <span style={small}>Lá số tắt sẽ ẩn khỏi mọi ứng dụng và token (agent nhận "không tìm thấy").</span>
+        )}
       </Section>
-    </div>
+    </>
   );
 }

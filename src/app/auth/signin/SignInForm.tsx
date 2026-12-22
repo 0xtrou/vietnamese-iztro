@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
 import { AppNav } from "@/components/nav/AppNav";
+import { SpinBtn } from "@/components/agent/agent-ui";
 import { withBase } from "@/lib/base-path";
 
 type Step = "start" | "code";
@@ -118,122 +119,75 @@ export function SignInForm({ googleEnabled, next = "/", notice }: { googleEnable
     done();
   }
 
-  const primary: React.CSSProperties = { justifyContent: "center", padding: "12px 16px", fontSize: 14, fontWeight: 500, minHeight: 46 };
-
   return (
-    <div style={{ minHeight: "100vh", background: "var(--paper)" }}>
+    <>
       <AppNav />
-
-      <main className="screen-main" style={{ maxWidth: 420 }}>
-        <div style={{ marginBottom: 24 }}>
-          <div className="label-eyebrow" style={{ marginBottom: 8 }}>Đăng nhập</div>
-          <h1 className="h1-screen" style={{ fontFamily: "var(--serif)", fontWeight: 500 }}>
-            Lưu lá số <em style={{ fontStyle: "italic", color: "var(--accent)" }}>của bạn</em>
-          </h1>
-          <p style={{ marginTop: 12, fontSize: 14, color: "var(--ink-2)", lineHeight: 1.6 }}>
-            Không dùng mật khẩu. Đăng nhập bằng passkey hoặc mã gửi qua email.
-          </p>
+      <main className="pg pg-split">
+        <div>
+          <h1>Lưu lá số <em style={{ color: "var(--accent)" }}>của bạn</em></h1>
+          <p>Không dùng mật khẩu. Đăng nhập bằng passkey hoặc mã gửi qua email.</p>
+          <p className="pg-dim">Lần đầu đăng nhập bằng email sẽ tạo tài khoản. Bằng việc tiếp tục, bạn đồng ý với <Link href="/terms" style={{ color: "var(--accent)" }}>điều khoản</Link> và <Link href="/privacy" style={{ color: "var(--accent)" }}>chính sách bảo mật</Link>.</p>
         </div>
 
-        {notice && (
-          <div role="status" style={{ marginBottom: 18, padding: "10px 12px", borderRadius: 10, background: "var(--accent-soft)", fontSize: 13, lineHeight: 1.5 }}>
-            {notice}
-          </div>
-        )}
+        <div className="pg-panel">
+          {notice && <p role="status" style={{ padding: "12px 14px", borderRadius: 10, background: "var(--accent-soft)", fontSize: 14 }}>{notice}</p>}
 
-        {step === "start" ? (
-          <>
-            <div style={{ display: "grid", gap: 8 }}>
+          {step === "start" ? (
+            <>
               {passkeyOk && (
-                <button type="button" onClick={withPasskey} disabled={busy !== null} className="btn btn-primary" style={primary}>
-                  {busy === "passkey" && <span className="spinner" aria-hidden="true" />}
+                <SpinBtn className="btn btn-primary" onClick={withPasskey} disabled={busy !== null} loading={busy === "passkey"}>
                   {busy === "passkey" ? "Đang chờ passkey…" : "Đăng nhập bằng passkey"}
-                </button>
+                </SpinBtn>
               )}
               {googleEnabled && (
-                <button type="button" onClick={withGoogle} disabled={busy !== null} className="btn btn-ghost" style={primary}>
-                  {busy === "google" && <span className="spinner" aria-hidden="true" />}
+                <SpinBtn onClick={withGoogle} disabled={busy !== null} loading={busy === "google"}>
                   {busy === "google" ? "Đang chuyển…" : "Tiếp tục với Google"}
-                </button>
+                </SpinBtn>
               )}
-            </div>
+              {(passkeyOk || googleEnabled) && <div className="pg-or">hoặc nhận mã qua email</div>}
 
-            {(passkeyOk || googleEnabled) && (
-              <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "20px 0", color: "var(--ink-3)", fontSize: 11, textTransform: "uppercase", letterSpacing: 1 }}>
-                <div style={{ flex: 1, height: 1, background: "var(--rule-soft)" }} />
-                hoặc nhận mã qua email
-                <div style={{ flex: 1, height: 1, background: "var(--rule-soft)" }} />
-              </div>
-            )}
-
-            <form onSubmit={sendCode} style={{ display: "grid", gap: 12 }}>
+              <form onSubmit={sendCode} style={{ display: "grid", gap: 14 }}>
+                <label className="pg-field">
+                  <span>Email</span>
+                  <input type="email" className="input" placeholder="ban@vidu.com" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="username webauthn" maxLength={254} />
+                </label>
+                <SpinBtn type="submit" className="btn btn-accent" disabled={busy !== null || !email.trim()} loading={busy === "send"}>
+                  {busy === "send" ? "Đang gửi…" : "Gửi mã đăng nhập"}
+                </SpinBtn>
+              </form>
+            </>
+          ) : (
+            <form onSubmit={verify} style={{ display: "grid", gap: 14 }}>
+              <p>Đã gửi mã 6 số tới <strong className="pg-wrap">{email.trim()}</strong>. Mã hiệu lực 10 phút.</p>
               <input
-                type="email"
-                className="input"
-                placeholder="ban@vidu.com"
-                aria-label="Địa chỉ email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                autoComplete="username webauthn"
-                maxLength={254}
+                ref={codeRef}
+                className="input pg-mono"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                pattern="[0-9]{6}"
+                maxLength={6}
+                aria-label="Mã 6 số"
+                placeholder="••••••"
+                value={code}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                style={{ fontSize: 24, letterSpacing: 10, textAlign: "center", minHeight: 60 }}
               />
-              <button type="submit" disabled={busy !== null || !email.trim()} className="btn btn-accent" style={primary}>
-                {busy === "send" && <span className="spinner" aria-hidden="true" />}
-                {busy === "send" ? "Đang gửi…" : "Gửi mã đăng nhập"}
-              </button>
+              <SpinBtn type="submit" className="btn btn-accent" disabled={busy !== null || code.length !== 6} loading={busy === "verify"}>
+                {busy === "verify" ? "Đang kiểm tra…" : "Đăng nhập"}
+              </SpinBtn>
+              <div className="pg-cols" style={{ gap: 8, gridTemplateColumns: "1fr 1fr" }}>
+                <SpinBtn onClick={() => { setStep("start"); setError(null); }}>Đổi email</SpinBtn>
+                <SpinBtn disabled={cooldown > 0 || busy !== null} loading={busy === "send"} onClick={() => sendCode()}>
+                  {busy === "send" ? "Đang gửi…" : cooldown > 0 ? `Gửi lại sau ${cooldown}s` : "Gửi lại mã"}
+                </SpinBtn>
+              </div>
+              <p className="pg-dim">Nếu bạn đã đặt mã chống lừa đảo, thư thật từ chúng tôi luôn có mã đó ở đầu thư. Không thấy mã đó thì đừng nhập.</p>
             </form>
-          </>
-        ) : (
-          <form onSubmit={verify} style={{ display: "grid", gap: 12 }}>
-            <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: "var(--ink-2)" }}>
-              Đã gửi mã 6 số tới <strong style={{ color: "var(--ink)", overflowWrap: "anywhere" }}>{email.trim()}</strong>. Mã hiệu lực 10 phút.
-            </p>
-            <input
-              ref={codeRef}
-              className="input"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              pattern="[0-9]{6}"
-              maxLength={6}
-              aria-label="Mã 6 số"
-              placeholder="••••••"
-              value={code}
-              onChange={(e) => {
-                const v = e.target.value.replace(/\D/g, "").slice(0, 6);
-                setCode(v);
-              }}
-              style={{ fontSize: 24, letterSpacing: 10, textAlign: "center", fontFamily: "ui-monospace, Menlo, monospace", minHeight: 56 }}
-            />
-            <button type="submit" disabled={busy !== null || code.length !== 6} className="btn btn-accent" style={primary}>
-              {busy === "verify" && <span className="spinner" aria-hidden="true" />}
-              {busy === "verify" ? "Đang kiểm tra…" : "Đăng nhập"}
-            </button>
-            <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
-              <button type="button" className="btn btn-ghost" style={{ fontSize: 13, minHeight: 44 }} onClick={() => { setStep("start"); setError(null); }}>
-                Đổi email
-              </button>
-              <button type="button" className="btn btn-ghost" style={{ fontSize: 13, minHeight: 44 }} disabled={cooldown > 0 || busy !== null} onClick={() => sendCode()}>
-                {busy === "send" && <span className="spinner" aria-hidden="true" />}
-                {busy === "send" ? "Đang gửi…" : cooldown > 0 ? `Gửi lại sau ${cooldown}s` : "Gửi lại mã"}
-              </button>
-            </div>
-            <p style={{ margin: 0, fontSize: 12, color: "var(--ink-3)", lineHeight: 1.55 }}>
-              Nếu bạn đã đặt mã chống lừa đảo, thư thật từ chúng tôi luôn có mã đó ở đầu thư. Không thấy mã đó thì đừng nhập.
-            </p>
-          </form>
-        )}
+          )}
 
-        {error && (
-          <div role="alert" style={{ marginTop: 14, padding: "10px 12px", border: "1px solid var(--crimson)", borderRadius: 8, color: "var(--crimson)", fontSize: 13, lineHeight: 1.5 }}>
-            {error}
-          </div>
-        )}
-
-        <p style={{ marginTop: 24, fontSize: 11, color: "var(--ink-3)", lineHeight: 1.6, textAlign: "center" }}>
-          Lần đầu đăng nhập bằng email sẽ tạo tài khoản. Bằng việc tiếp tục, bạn đồng ý với <Link href="/terms" style={{ color: "inherit" }}>điều khoản</Link> và <Link href="/privacy" style={{ color: "inherit" }}>chính sách bảo mật</Link>.
-        </p>
+          {error && <p role="alert" className="pg-err">{error}</p>}
+        </div>
       </main>
-    </div>
+    </>
   );
 }

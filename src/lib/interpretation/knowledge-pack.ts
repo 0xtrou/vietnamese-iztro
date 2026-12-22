@@ -8,6 +8,7 @@
 
 import { buildBodyPack, type BodyPack } from "./than-pack";
 import { isBodyBranch } from "@/lib/than-cung";
+import { buildLaiNhanPack, type LaiNhanPack } from "./lai-nhan-pack";
 import type {
   Astrolabe,
   Palace,
@@ -170,6 +171,9 @@ export interface PalaceKnowledgePack {
 
   /* Cung Thân: chỉ có khi cung này là cung chứa Thân (null nếu không). */
   than: BodyPack | null;
+
+  /* Lai Nhân cung: chỉ có khi cung này (bản mệnh) là Lai Nhân cung. */
+  laiNhan: LaiNhanPack | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -470,6 +474,7 @@ export function buildPalaceKnowledgePack({
   addSlot("trine-3", trinePlus);
   addSlot("trine-9", trineMinus);
 
+  const laiNhan = buildLaiNhanPack(astrolabe, index);
   return {
     palaceName: palaceNameInScope,
     natalPalaceName: palace.name,
@@ -491,6 +496,7 @@ export function buildPalaceKnowledgePack({
     related,
     trangSinh: buildPalaceTrangSinhPack(astrolabe, palace, index),
     than: isBodyBranch(astrolabe, branch) ? buildBodyPack(astrolabe, index, period) : null,
+    laiNhan: laiNhan?.branch === branch ? laiNhan : null,
   };
 }
 

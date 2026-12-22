@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Newsreader, Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
+import "@/components/page.css";
 
 // Font tự host lúc build (next/font) — có subset tiếng Việt.
 const serif = Newsreader({ subsets: ["latin", "vietnamese"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-serif", display: "swap", adjustFontFallback: false });

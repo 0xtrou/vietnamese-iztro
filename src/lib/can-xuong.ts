@@ -148,8 +148,8 @@ export function calculateCanXuong(components: LunarBirthComponents): CanXuongRes
       { key: "hour", label: "Giờ sinh", value: `Giờ ${hourBranch}`, weightChi: hourWeight, weight: formatWeight(hourWeight) },
     ],
     caveats: [
-      "Cân xương dùng ngày giờ sinh âm lịch; nếu nhập dương lịch, hệ thống quy đổi sang âm lịch trước khi tính.",
-      "Một số truyền bản có cách xử lý tháng nhuận và giờ Tý khác nhau. Phiên bản này giữ quy tắc rõ ràng theo bảng metadata.",
+      "Cân xương dùng ngày giờ sinh âm lịch; ngày dương lịch được quy đổi sang âm lịch trước khi tính.",
+      "Một số truyền bản có cách xử lý tháng nhuận và giờ Tý khác nhau. Ở đây tháng nhuận tính theo tháng cùng số, giờ Tý lấy một mức cho cả đêm.",
       "Kết quả là lăng kính văn hóa dân gian, không phải kết luận số phận.",
     ],
   };

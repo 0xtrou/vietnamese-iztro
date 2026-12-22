@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Các card luận giải dưới bản đồ: Luận giải chung, Cân xương, Luận giải vận hạn (LLM).
+ * Card luận giải vận hạn (LLM) ở trang Vận hạn.
  * Chuyển nguyên từ ChartScreen cũ — KHÔNG đổi logic gọi /api/interpret, cache key, prompt.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -10,115 +10,8 @@ import type { PeriodInfo, PeriodKind } from "@/lib/iztro-service";
 import { SYNTHESIS_USER_ERROR } from "@/lib/user-facing-errors";
 import { BookReader } from "@/components/book";
 import { useSettings } from "@/lib/settings-context";
-import { Skel } from "@/components/skeleton/Skel";
 import { LlmBlockSkeleton } from "@/components/skeleton/LlmBlockSkeleton";
 import { withBase } from "@/lib/base-path";
-
-// ---------------------------------------------------------------------------
-// Overview link card — navigate sang /chart/[id]/overview
-// Cùng layout với PeriodSynthesisCard cho consistency UX.
-
-function NavigationLinkCard({
-  eyebrow,
-  title,
-  description,
-  actionLabel,
-  onOpen,
-}: {
-  eyebrow: string;
-  title: React.ReactNode;
-  description: React.ReactNode;
-  actionLabel: string;
-  onOpen: () => void;
-}) {
-  return (
-    <div
-      style={{
-        background: "var(--paper-deep)",
-        border: "1px solid var(--rule)",
-        borderRadius: 12,
-        padding: "14px 18px",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          alignItems: "baseline",
-          justifyContent: "space-between",
-          gap: 12,
-          flexWrap: "wrap",
-          marginBottom: 8,
-        }}
-      >
-        <div>
-          <div className="label-eyebrow">{eyebrow}</div>
-          <div style={{ fontFamily: "var(--serif)", fontSize: 17, marginTop: 2 }}>
-            {title}
-          </div>
-        </div>
-        <button
-          onClick={onOpen}
-          data-cta
-          className="btn btn-accent"
-          style={{ padding: "8px 16px", fontSize: 13 }}
-        >
-          {actionLabel}
-        </button>
-      </div>
-      <div
-        style={{
-          padding: "12px 14px",
-          border: "1px dashed var(--rule)",
-          borderRadius: 8,
-          background: "var(--paper)",
-          fontSize: 12,
-          color: "var(--ink-3)",
-          lineHeight: 1.55,
-          fontStyle: "italic",
-        }}
-      >
-        {description}
-      </div>
-    </div>
-  );
-}
-
-export function OverviewLinkCard({ label, onOpen }: { label: string; onOpen: () => void }) {
-  return (
-    <NavigationLinkCard
-      eyebrow="Luận giải chung"
-      title={<>Bốn khía cạnh · {label}</>}
-      actionLabel="Xem luận giải chung →"
-      onOpen={onOpen}
-      description={
-        <>
-          Bốn khía cạnh: Nội tâm · Xã hội · Sự nghiệp - Gia đình · Di sản, cùng khung lá số: nạp âm × Cục × Thân × Mệnh chủ × Thân chủ.
-        </>
-      }
-    />
-  );
-}
-
-export function CanXuongLinkCard({ preview, onOpen }: { preview?: { totalWeight: string }; onOpen: () => void }) {
-  return (
-    <NavigationLinkCard
-      eyebrow="Cân xương"
-      title={
-        <>
-          Cách luận dân gian
-          {preview && (
-            <span style={{ color: "var(--accent)", marginLeft: 8, whiteSpace: "nowrap" }}>
-              · {preview.totalWeight}
-            </span>
-          )}
-        </>
-      }
-      actionLabel="Mở Cân xương →"
-      onOpen={onOpen}
-      description="Một lối xem dân gian để tham khảo thêm khí vận và biểu tượng đời sống, không dùng để kết luận số phận."
-    />
-  );
-}
 
 // ---------------------------------------------------------------------------
 // Period synthesis card — đại hạn / lưu niên / tiểu hạn
@@ -281,113 +174,28 @@ export function PeriodSynthesisCard({
   }
 
   return (
-    <div
-      style={{
-        background: "var(--paper-deep)",
-        border: "1px solid var(--rule)",
-        borderRadius: 12,
-        padding: "14px 18px",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          alignItems: "baseline",
-          justifyContent: "space-between",
-          gap: 12,
-          flexWrap: "wrap",
-          marginBottom: started ? 12 : 8,
-        }}
-      >
-        <div>
-          <div className="label-eyebrow">
-            Luận giải
-            {fromCache && done && (
-              <span
-                style={{
-                  marginLeft: 8,
-                  fontSize: 10,
-                  color: "var(--ink-3)",
-                  textTransform: "none",
-                  letterSpacing: 0,
-                }}
-              >
-                ↩ đã lưu
-              </span>
+    <div className="pg-panel" style={{ padding: "clamp(20px, 3vw, 32px)" }}>
+      {probing || loading ? (
+        <>
+          <h2>{period.label}</h2>
+          <LlmBlockSkeleton lines={4} label={loading ? "Đang luận giải" : "Đang kiểm tra bản luận đã lưu"} />
+          {loading && (
+            <p className="pg-dim" style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <span className="spinner" aria-hidden="true" /> Đang luận giải {label.toLowerCase()}… (thường mất 30-60 giây)
+            </p>
+          )}
+        </>
+      ) : (
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "20px 40px" }}>
+          <div style={{ display: "grid", gap: 8, flex: "1 1 320px", maxWidth: "62ch" }}>
+            <h2>{error ? "Chưa mở được luận giải" : `Đọc luận giải ${label.toLowerCase()}`}</h2>
+            {error ? <p role="alert" className="pg-err">{error}</p> : (
+              <p style={{ color: "var(--ink-soft)" }}>Mệnh vận hạn an tại đâu, bốn Hóa của vận hạn nhập về cung nào, và vận hạn này tương tác với Bản Mệnh ra sao.</p>
             )}
           </div>
-          <div style={{ fontFamily: "var(--serif)", fontSize: 17, marginTop: 2 }}>
-            {period.label}
-          </div>
+          <button type="button" onClick={() => fetchAndStream(!!error)} className="btn btn-accent">{error ? "Luận lại" : "Luận giải vận hạn"}</button>
         </div>
-        {!started && !loading && !probing && (
-          <button
-            onClick={() => fetchAndStream()}
-            className="btn btn-accent"
-            style={{ padding: "8px 16px", fontSize: 13 }}
-          >
-            Luận giải vận hạn
-          </button>
-        )}
-        {probing && !started && <Skel w={140} h={34} r={8} />}
-        {loading && !started && (
-          <button type="button" disabled className="btn btn-accent" style={{ padding: "8px 16px", fontSize: 13 }}>
-            <span className="spinner" /> Luận giải vận hạn
-          </button>
-        )}
-        {(done || error) && (
-          <button
-            onClick={() => fetchAndStream(true)}
-            className="btn btn-ghost"
-            style={{ padding: "4px 10px", fontSize: 12 }}
-          >
-            Luận lại
-          </button>
-        )}
-        {started && !done && !error && (
-          <button type="button" disabled className="btn btn-ghost" style={{ padding: "4px 10px", fontSize: 12 }}>
-            <span className="spinner" /> Đang luận…
-          </button>
-        )}
-      </div>
-      {probing && !started ? (
-        <LlmBlockSkeleton lines={3} label="Đang kiểm tra bản luận đã lưu" />
-      ) : loading && !started ? (
-        <>
-          <LlmBlockSkeleton lines={3} label="Đang luận giải" />
-          <div className="synth-loading-row">
-          <span className="synth-spinner" />
-          <span>Đang luận giải {label.toLowerCase()}… (thường mất 30-60 giây)</span>
-          </div>
-        </>
-      ) : !started ? (
-        <div
-          style={{
-            padding: "12px 14px",
-            border: "1px dashed var(--rule)",
-            borderRadius: 8,
-            background: "var(--paper)",
-            fontSize: 12,
-            color: "var(--ink-3)",
-            lineHeight: 1.55,
-            fontStyle: "italic",
-          }}
-        >
-          Chọn để mở luận giải vận hạn {label.toLowerCase()}: Mệnh vận hạn an tại đâu, bốn Hóa của vận hạn nhập về cung nào, và vận hạn này tương tác với Bản Mệnh ra sao.
-        </div>
-      ) : error ? (
-        <div
-          style={{
-            color: "var(--crimson)",
-            fontSize: 13,
-            padding: "10px 12px",
-            border: "1px solid var(--crimson)",
-            borderRadius: 8,
-          }}
-        >
-          {error}
-        </div>
-      ) : null}
+      )}
     </div>
   );
 }

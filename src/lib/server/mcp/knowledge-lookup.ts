@@ -1,15 +1,16 @@
 /**
- * lookup_knowledge — tra cứu kiến thức tĩnh (sao / cung / Tứ Hóa / độ sáng / chi / cách cục / vòng Tràng Sinh / Thân cư) từ D1.
+ * lookup_knowledge — tra cứu kiến thức tĩnh (sao / cung / Tứ Hóa / độ sáng / chi / cách cục / vòng Tràng Sinh / Thân cư / Lai Nhân cung / Cân xương) từ D1.
  * search_knowledge — tìm toàn văn (không dấu, nhiều từ, xếp hạng, trích đoạn) trên cùng các mục đó. Chỉ đọc.
  * Kho nhỏ (vài trăm mục) và đã cache trong isolate → tìm trong bộ nhớ, không cần bảng FTS.
  */
 
 import { getDB, parseJsonColumns } from "@/lib/db/d1";
 import { KNOWLEDGE_JSON_COLUMNS } from "@/lib/db/knowledge-json-columns";
+import type { CanXuongPoem, CanXuongPublicInterpretation } from "@/lib/can-xuong-interpretation";
 import { loadKnowledgeDump } from "@/lib/server/knowledge-db";
 import { PALACE_GROUPS, TRANG_SINH_TRIADS, type PalaceGroupKey, type TrangSinhTriadKey } from "@/lib/trang-sinh";
 
-export const KNOWLEDGE_KINDS = ["star", "palace", "mutagen", "brightness", "branch", "cach_cuc", "trang_sinh", "than_cu"] as const;
+export const KNOWLEDGE_KINDS = ["star", "palace", "mutagen", "brightness", "branch", "cach_cuc", "trang_sinh", "than_cu", "lai_nhan", "can_xuong"] as const;
 export type KnowledgeKind = (typeof KNOWLEDGE_KINDS)[number];
 
 export function fold(s: string): string {
@@ -66,6 +67,35 @@ async function loadCachCuc(): Promise<CachCucRow[]> {
   return rows;
 }
 
+/** 51 mức cân lượng: luận giải đã duyệt + bài ca nam và bài ca nữ. Mỗi mức một mục. */
+async function canXuongEntries(): Promise<Entry[]> {
+  const all = async <T,>(sql: string, table: string): Promise<T[]> => {
+    try {
+      const { results } = await getDB().prepare(sql).all<Record<string, unknown>>();
+      return results.map((r) => parseJsonColumns<T>(r, KNOWLEDGE_JSON_COLUMNS[table]));
+    } catch { return []; /* bảng chưa có */ }
+  };
+  const [levels, poems] = await Promise.all([
+    all<CanXuongPublicInterpretation>("select total_chi, weight_label_vi, band_label_vi, themes, observation_text, light_side, shadow_side, observation_hint from tuvi_can_xuong_interpretations where approved_at is not null order by total_chi", "tuvi_can_xuong_interpretations"),
+    all<CanXuongPoem>("select total_chi, gender, lines_han_viet, lines_vi, summary_vi, variant_note from tuvi_can_xuong_poems", "tuvi_can_xuong_poems"),
+  ]);
+  return levels.map((r) => {
+    const poem = (gender: CanXuongPoem["gender"]) => poems.find((p) => p.total_chi === r.total_chi && p.gender === gender);
+    const [nam, nu] = [poem("male"), poem("female")];
+    return {
+      kind: "can_xuong", title: `Cân xương ${r.weight_label_vi}`, listName: r.weight_label_vi,
+      keys: [r.weight_label_vi, `${Math.floor(r.total_chi / 10)}.${r.total_chi % 10}`, `Cân xương ${r.weight_label_vi}`],
+      fields: {
+        "Nhóm": r.band_label_vi, "Chủ đề": r.themes,
+        "Bài ca nam": nam?.lines_han_viet.join(" / "), "Nghĩa bài nam": nam?.lines_vi.join(" / "), "Dị bản bài nam": nam?.variant_note,
+        "Bài ca nữ": nu?.lines_han_viet.join(" / "), "Nghĩa bài nữ": nu?.lines_vi.join(" / "), "Dị bản bài nữ": nu?.variant_note,
+        "Quan sát": r.observation_text, "Thuận": r.light_side, "Nghịch": r.shadow_side, "Gợi ý quan sát": r.observation_hint,
+        "Lưu ý": "Bài ca là lời cổ dân gian, không phải kết luận số phận.",
+      },
+    };
+  });
+}
+
 interface Entry {
   kind: KnowledgeKind;
   /** Tiêu đề khi in ra. */
@@ -86,6 +116,7 @@ async function entriesOf(kind: KnowledgeKind): Promise<Entry[]> {
       fields: { "Nhóm": [r.category, r.subcategory].filter(Boolean).join(" / "), "Hạng": r.tier === "kinh_dien" ? "Cách kinh điển" : "Phối hợp phụ", "Loại": CACH_TYPE_VI[r.cach_type ?? "cach"] ?? null, "Lý do xếp loại": r.ly_do_loai, "Sao cần có": r.required_stars, "Hình mẫu": r.archetype, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side, "Tóm tắt": r.outcome_summary },
     }));
   }
+  if (kind === "can_xuong") return canXuongEntries();
   const dump = await loadKnowledgeDump();
   switch (kind) {
     case "star":
@@ -140,6 +171,11 @@ async function entriesOf(kind: KnowledgeKind): Promise<Entry[]> {
         kind, title: `Thân cư ${r.key} — ${r.title}`, keys: [r.key, r.title], listName: `${r.key} — ${r.title}`,
         fields: { "Bản chất": r.essence, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side },
       }));
+    case "lai_nhan":
+      return (dump.laiNhan ?? []).map((r) => ({
+        kind, title: `Lai Nhân cung ở ${r.key}`, keys: [r.key, r.title], listName: r.key,
+        fields: { "Bản chất": r.essence, "Mô tả": r.description, "Thuận": r.light_side, "Nghịch": r.shadow_side },
+      }));
   }
   return [];
 }
@@ -150,7 +186,7 @@ export async function lookupKnowledge(kind: KnowledgeKind, name: string): Promis
   const q = name.trim();
   if (!q) return `Các mục "${kind}" có trong kho kiến thức (${entries.length}):\n${entries.map((e) => `- ${e.listName}`).join("\n")}`;
   // Thân cư: chấp nhận "Thân cư Quan Lộc".
-  const qq = kind === "than_cu" ? q.replace(/^\s*thân\s*cư\s*/i, "") : q;
+  const qq = kind === "than_cu" ? q.replace(/^\s*thân\s*cư\s*/i, "") : kind === "lai_nhan" ? q.replace(/^lai\s*nhân(\s*cung)?(\s*(tại|ở))?\s*/i, "") : q;
   const out = pick(entries, qq, (e) => e.keys).map((e) => md(e.title, e.fields));
   if (!out.length) return `Không tìm thấy "${q}" trong "${kind}". Gọi lại với name rỗng để xem danh sách, hoặc dùng search_knowledge để tìm theo nội dung.`;
   return out.join("\n\n");

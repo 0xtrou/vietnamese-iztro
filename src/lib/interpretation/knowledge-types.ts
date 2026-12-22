@@ -163,6 +163,9 @@ export interface ThanCuRow {
   last_authored_at?: string | null;
 }
 
+/** Lai Nhân cung (bảng tuvi_lai_nhan, content/lai_nhan.jsonl): cùng cột với Thân cư, key = tên cung natal, đủ 12 cung. */
+export type LaiNhanRow = ThanCuRow;
+
 /**
  * Full knowledge dump — fetch 1 lần per session, cache in-memory client side.
  * Lookups dùng Map (build từ array sau khi fetch).
@@ -182,6 +185,8 @@ export interface KnowledgeDump {
   trangSinh?: TrangSinhRow[];
   /** Thân cư: 6 dòng theo cung chứa Thân. */
   thanCu?: ThanCuRow[];
+  /** Lai Nhân cung: 12 dòng theo cung. */
+  laiNhan?: LaiNhanRow[];
   /** Schema version — bump khi migration thay đổi shape. */
   version: string;
 }
@@ -206,6 +211,8 @@ export interface KnowledgeIndex {
   trangSinhTriad: Map<string, TrangSinhRow>;
   /** key: tên cung natal chứa Thân */
   thanCu: Map<string, ThanCuRow>;
+  /** key: tên cung natal là Lai Nhân cung */
+  laiNhan: Map<string, LaiNhanRow>;
 }
 
 export function buildKnowledgeIndex(dump: KnowledgeDump): KnowledgeIndex {
@@ -245,6 +252,7 @@ export function buildKnowledgeIndex(dump: KnowledgeDump): KnowledgeIndex {
     trangSinhStar: new Map((dump.trangSinh ?? []).filter((r) => r.kind === "star").map((r) => [r.key, r])),
     trangSinhTriad: new Map((dump.trangSinh ?? []).filter((r) => r.kind === "triad").map((r) => [r.key, r])),
     thanCu: new Map((dump.thanCu ?? []).map((r) => [r.key, r])),
+    laiNhan: new Map((dump.laiNhan ?? []).map((r) => [r.key, r])),
   };
 }
 

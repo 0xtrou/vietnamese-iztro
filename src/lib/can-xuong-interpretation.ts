@@ -1,3 +1,5 @@
+import type { CanXuongResult } from "./can-xuong";
+
 export type CanXuongBand = "very_low" | "low" | "average" | "high" | "very_high";
 
 export interface CanXuongPublicInterpretation {
@@ -15,6 +17,24 @@ export interface CanXuongPublicInterpretation {
   safety_note: string;
   table_version: string;
   content_version: string;
+}
+
+/** Bài ca cổ bốn câu của một mức cân lượng; mỗi mức có bài nam và bài nữ. */
+export interface CanXuongPoem {
+  total_chi: number;
+  gender: "male" | "female";
+  lines_han_viet: string[];
+  lines_vi: string[];
+  summary_vi: string;
+  /** Dị bản đáng kể (bản chép khác câu / đổi chỗ), null khi các nguồn khớp. */
+  variant_note: string | null;
+}
+
+/** Mọi thứ cần để đọc Cân xương của một người (trang, MCP, prompt). */
+export interface CanXuongReading {
+  result: CanXuongResult;
+  poem: CanXuongPoem | null;
+  interpretation: CanXuongPublicInterpretation | null;
 }
 
 export interface CanXuongSeedInterpretation extends CanXuongPublicInterpretation {

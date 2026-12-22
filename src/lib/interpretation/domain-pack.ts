@@ -10,6 +10,7 @@ import { branchIndex } from "@/lib/iztro-service";
 import type { KnowledgeIndex } from "./knowledge-types";
 import { buildPalaceKnowledgePack, type PalaceKnowledgePack } from "./knowledge-pack";
 import { buildBodyPack, type BodyPack } from "./than-pack";
+import { buildLaiNhanPack, type LaiNhanPack } from "./lai-nhan-pack";
 import { buildChartTrangSinhTriads, type ChartTrangSinhTriad } from "./trang-sinh-pack";
 
 import type { OverviewDomain } from "./overview";
@@ -58,6 +59,8 @@ export interface DomainKnowledgePack {
   trangSinhTriads: ChartTrangSinhTriad[];
   /** Cung Thân của lá số (thân cư, sao, tam phương, văn xuôi than_cu). null nếu không xác định được. */
   bodyPack: BodyPack | null;
+  /** Lai Nhân cung của lá số. */
+  laiNhan: LaiNhanPack | null;
 }
 
 /**
@@ -119,6 +122,7 @@ export function buildDomainKnowledgePack({
 
   return { domain, palaces, internalFlows, trangSinhTriads: buildChartTrangSinhTriads(astrolabe, index),
     bodyPack: buildBodyPack(astrolabe, index, period),
+    laiNhan: buildLaiNhanPack(astrolabe, index),
   };
 }
 
