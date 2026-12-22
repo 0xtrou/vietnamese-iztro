@@ -15,8 +15,9 @@ import { AppNav } from "./nav/AppNav";
 import { BirthForm } from "./landing/BirthForm";
 import { chartable, EMPTY_DRAFT, readDraft } from "./landing/birth-draft";
 import { LandingIntro } from "./landing/LandingIntro";
+import { LandingNav } from "./landing/LandingNav";
 import { LandingSections } from "./landing/LandingSections";
-import { LiveChart } from "./landing/LiveChart";
+import { ChartGrid, MienLegend, PalaceReading } from "./landing/LiveChart";
 import { Skel, SkelRegion } from "./skeleton/Skel";
 
 // Gợi ý theo từng trình duyệt: số lá số lần trước, để skeleton có đúng số hàng (không nhảy layout).
@@ -77,16 +78,23 @@ export function OnboardScreen({ onSubmit, onPickLocal, dbCharts, listFailed, onR
 
   function startForm() {
     const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    makerRef.current?.querySelector("form")?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "nearest" });
+    makerRef.current?.querySelector("form")?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
     makerRef.current?.querySelector<HTMLElement>("input")?.focus({ preventScroll: true });
   }
   useEffect(() => { if (showForm) startForm(); }, [showForm]);
 
-  const maker = (intro: React.ReactNode) => (
-    <div className="home-hero" ref={makerRef}>
-      {intro}
+  // Một cửa sổ ba khung: ngày sinh, lá số, lời đọc của cung đang chọn.
+  const maker = (
+    <div className="home-window" ref={makerRef}>
+      <div className="home-window-bar">
+        <span className="ph-no-capture">{example ? "Lá số ví dụ: nam, 16/8/1995, giờ Dần" : "Lá số theo ngày giờ bạn nhập"}</span>
+        <MienLegend />
+      </div>
       <BirthForm draft={draft} onChange={setDraft} onSubmit={onSubmit} signedIn={signedIn} submitting={submitting} />
-      <LiveChart astrolabe={astrolabe} chartKey={chartKey} example={example} picked={picked} onPick={setPicked} />
+      <ChartGrid astrolabe={astrolabe} chartKey={chartKey} example={example} picked={picked} onPick={setPicked} />
+      <div className="home-reading ph-no-capture" aria-live="polite">
+        <PalaceReading key={picked} astrolabe={astrolabe} palaceName={picked} />
+      </div>
     </div>
   );
 
@@ -109,14 +117,10 @@ export function OnboardScreen({ onSubmit, onPickLocal, dbCharts, listFailed, onR
   if (!signedIn) {
     return (
       <div className="home">
-        <AppNav />
+        <LandingNav onStart={startForm} />
         <main>
-          {maker(
-            <div>
-              <LandingIntro />
-              <button type="button" className="home-cta home-jump t-press" onClick={startForm}>Nhập ngày giờ sinh</button>
-            </div>,
-          )}
+          <LandingIntro onStart={startForm} />
+          {maker}
           {localList && <div className="home-section">{localList}</div>}
           <LandingSections astrolabe={astrolabe} chartKey={chartKey} example={example} picked={picked} onPick={setPicked} onStart={startForm} />
         </main>
@@ -137,7 +141,7 @@ export function OnboardScreen({ onSubmit, onPickLocal, dbCharts, listFailed, onR
             </button>
           )}
         </div>
-        {(empty || showForm) && maker(null)}
+        {(empty || showForm) && maker}
 
         {listFailed && (
           <div className="home-failed" role="alert">

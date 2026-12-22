@@ -14,9 +14,10 @@ import type { Frame, Layer } from "@/lib/interpretation/types";
 import { TIME_BRANCHES, type PeriodKind } from "@/lib/iztro-service";
 import { type Actor, createChartFor, listHiddenChartsFor, listVersions, sanitizeBirthInput, setChartHiddenFor, updateChartFor } from "@/lib/server/chart-store";
 import { listAgentCharts, loadAgentChart, type AgentChart, type Principal } from "./access";
-import { calculateCanXuongFromBirthInput } from "@/lib/can-xuong";
+import type { CanXuongResult } from "@/lib/can-xuong";
+import type { CanXuongReading } from "@/lib/can-xuong-interpretation";
 import { CAN_XUONG_CA } from "@/lib/can-xuong-ca";
-import { loadCanXuongInterpretation } from "@/lib/server/can-xuong-db";
+import { loadCanXuongReading } from "@/lib/server/can-xuong-db";
 import { exportTimeline, TIMELINE_MAX_SPAN } from "@/lib/server/timeline-export";
 import { KNOWLEDGE_KINDS, lookupKnowledge, renderSearch, searchKnowledge, type KnowledgeKind, type SearchDoc } from "./knowledge-lookup";
 import { SCOPE_READ, SCOPE_WRITE } from "./oauth";
@@ -133,7 +134,7 @@ export const TOOLS = [
     name: "get_can_xuong",
     title: "Cân xương",
     description:
-      "Cân xương (Viên Thiên Cương) của một lá số: quy ngày giờ sinh ra âm lịch, trọng lượng năm / tháng / ngày / giờ, tổng lượng chỉ, bài ca cổ, và luận giải đã duyệt (nhóm, chủ đề, quan sát, khi thuận, khi nghịch, gợi ý quan sát). Lăng kính dân gian, không phải kết luận số phận.",
+      "Cân xương (Viên Thiên Cương) của một lá số: quy ngày giờ sinh ra âm lịch, trọng lượng năm / tháng / ngày / giờ, tổng lượng chỉ, bài ca cổ đủ bốn câu theo giới tính của lá số (nam / nữ, âm Hán-Việt kèm nghĩa), và luận giải đã duyệt (nhóm, chủ đề, quan sát, khi thuận, khi nghịch, gợi ý quan sát). Lăng kính dân gian, không phải kết luận số phận.",
     inputSchema: { type: "object", properties: { ...chartIdProp, format: periodProps.format }, required: ["chart_id"], additionalProperties: false },
     annotations: READ_ONLY,
   },
@@ -177,7 +178,7 @@ export const TOOLS = [
   {
     name: "lookup_knowledge",
     title: "Tra cứu kiến thức",
-    description: "Tra kho kiến thức: sao, cung, Tứ Hóa, độ sáng, chi, cách cục, trang_sinh (12 sao vòng Tràng Sinh hoặc bộ tam hợp: tra theo tên sao, id bộ như quan_tu_duong, hoặc tên bộ), than_cu (Thân cư 6 cung: Mệnh, Phúc Đức, Quan Lộc, Thiên Di, Tài Bạch, Phu Thê). Bỏ trống `name` để liệt kê các mục.",
+    description: "Tra kho kiến thức: sao, cung, Tứ Hóa, độ sáng, chi, cách cục, trang_sinh (12 sao vòng Tràng Sinh hoặc bộ tam hợp: tra theo tên sao, id bộ như quan_tu_duong, hoặc tên bộ), than_cu (Thân cư 6 cung: Mệnh, Phúc Đức, Quan Lộc, Thiên Di, Tài Bạch, Phu Thê), lai_nhan (Lai Nhân cung, đủ 12 cung: tra theo tên cung), can_xuong (51 mức cân lượng từ 2 lượng 1 chỉ đến 7 lượng 1 chỉ: bài ca nam, bài ca nữ, luận giải; tra theo \"4 lượng 1 chỉ\" hoặc \"4.1\"). Bỏ trống `name` để liệt kê các mục.",
     inputSchema: {
       type: "object",
       properties: {
@@ -192,7 +193,7 @@ export const TOOLS = [
     name: "search_knowledge",
     title: "Tìm toàn văn",
     description:
-      "Tìm theo NỘI DUNG trong kho kiến thức (sao, cung, Tứ Hóa, độ sáng, chi, cách cục, Tràng Sinh, Thân cư) — không cần biết tên mục. Không phân biệt hoa thường; từ gõ có dấu so đúng dấu, không dấu so bỏ dấu; nhiều từ (mọi từ phải có), xếp hạng: khớp tên > nguyên cụm > rải rác; trả trích đoạn + cách đọc đủ (lookup_knowledge). Truyền chart_id để tìm thêm trong luận giải AI đã lưu của lá số đó. Vd: \"cô độc\", \"bạo phát bạo tàn\", \"tu tâm buông bỏ\".",
+      "Tìm theo NỘI DUNG trong kho kiến thức (sao, cung, Tứ Hóa, độ sáng, chi, cách cục, Tràng Sinh, Thân cư, Lai Nhân cung, bài ca và luận giải Cân xương) — không cần biết tên mục. Không phân biệt hoa thường; từ gõ có dấu so đúng dấu, không dấu so bỏ dấu; nhiều từ (mọi từ phải có), xếp hạng: khớp tên > nguyên cụm > rải rác; trả trích đoạn + cách đọc đủ (lookup_knowledge). Truyền chart_id để tìm thêm trong luận giải AI đã lưu của lá số đó. Vd: \"cô độc\", \"bạo phát bạo tàn\", \"tu tâm buông bỏ\".",
     inputSchema: {
       type: "object",
       properties: {
@@ -333,9 +334,11 @@ function birthSummary(c: AgentChart) {
 
 function canXuongMarkdown(
   name: string,
-  r: ReturnType<typeof calculateCanXuongFromBirthInput>,
-  ca: (typeof CAN_XUONG_CA)[number] | null,
-  it: Awaited<ReturnType<typeof loadCanXuongInterpretation>>,
+  r: CanXuongResult,
+  band: string | undefined,
+  ca: string | undefined,
+  poem: CanXuongReading["poem"],
+  it: CanXuongReading["interpretation"],
 ): string {
   const l = r.lunar;
   const md = [
@@ -345,9 +348,16 @@ function canXuongMarkdown(
     "",
     `- Âm lịch: ngày ${l.day} tháng ${l.month}${l.isLeapMonth ? " nhuận" : ""} năm ${l.yearLabel} (${l.year}), giờ ${l.hourBranch}`,
     ...r.parts.map((p) => `- ${p.label}: ${p.value} = ${p.weight}`),
-    `- **Tổng: ${r.totalWeight}**${it ? ` · nhóm: ${it.band_label_vi}` : ca ? ` · nhóm: ${ca.band}` : ""}`,
+    `- **Tổng: ${r.totalWeight}**${it?.band_label_vi ?? band ? ` · nhóm: ${it?.band_label_vi ?? band}` : ""}`,
   ];
-  if (ca) md.push("", "## Bài ca", "", `> ${ca.ca}`);
+  if (poem) {
+    md.push(
+      "", `## Bài ca (${poem.gender === "female" ? "nữ" : "nam"})`, "",
+      ...poem.lines_han_viet.map((line, i) => `> ${line}${i < 3 ? "  " : ""}`), "",
+      "Nghĩa:", "", ...poem.lines_vi.map((line) => `- ${line}`),
+      ...(poem.variant_note ? ["", `Dị bản: ${poem.variant_note}`] : []),
+    );
+  } else if (ca) md.push("", "## Bài ca", "", `> ${ca}`);
   if (it) {
     md.push(
       "", "## Luận giải", "",
@@ -427,11 +437,11 @@ export async function callTool(name: string, args: Record<string, unknown>, ctx:
       case "get_can_xuong": {
         const { format } = periodArgs({ format: args.format });
         const c = await requireChart(ctx, args);
-        const result = calculateCanXuongFromBirthInput(c.chart.input);
-        const ca = CAN_XUONG_CA[result.totalChi] ?? null;
-        const interpretation = await loadCanXuongInterpretation(result.totalChi, result.version);
-        if (format === "json") return text(pretty({ result, ca, interpretation }));
-        return text(canXuongMarkdown(c.chart.name, result, ca, interpretation));
+        const { result, poem, interpretation } = await loadCanXuongReading(c.chart.input);
+        const row = CAN_XUONG_CA[result.totalChi];
+        const ca = c.chart.input.gender === "female" ? row?.caNu : row?.ca;
+        if (format === "json") return text(pretty({ result, ca: row ? { weight: row.weight, band: row.band, ca } : null, poem, interpretation }));
+        return text(canXuongMarkdown(c.chart.name, result, row?.band, ca, poem, interpretation));
       }
       case "list_chart_history": {
         const c = await requireChart(ctx, args);

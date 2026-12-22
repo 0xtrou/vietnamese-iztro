@@ -177,8 +177,11 @@ describe("tool vận hạn + cân xương", () => {
   });
   it("get_can_xuong: trọng lượng 4 phần + tổng, bài ca, luận giải đã duyệt", async () => {
     const sql = readFileSync(resolve(__dirname, "../migrations/0002_knowledge.sql"), "utf8");
-    const start = sql.indexOf("DROP TABLE IF EXISTS tuvi_can_xuong_interpretations;");
-    db.db.exec(sql.slice(start, sql.indexOf("DROP TABLE IF EXISTS", start + 10)));
+    for (const t of ["tuvi_can_xuong_interpretations", "tuvi_can_xuong_poems"]) {
+      const start = sql.indexOf(`DROP TABLE IF EXISTS ${t};`);
+      const end = sql.indexOf("DROP TABLE IF EXISTS", start + 10);
+      db.db.exec(sql.slice(start, end < 0 ? undefined : end));
+    }
     const p = await principal();
     const j = JSON.parse((await call(p, "get_can_xuong", { chart_id: A, format: "json" })).content[0].text);
     // 21/4 Canh Ngọ, giờ Tỵ: 9 + 9 + 10 + 16 = 44 chỉ.
@@ -186,9 +189,11 @@ describe("tool vận hạn + cân xương", () => {
     expect(j.result.totalWeight).toBe("4 lượng 4 chỉ");
     expect(j.ca.ca).toBeTruthy();
     expect(j.interpretation.total_chi).toBe(44);
+    expect(j.poem).toMatchObject({ total_chi: 44, gender: "male" });
+    expect(j.poem.lines_vi).toHaveLength(4);
     const md = (await call(p, "get_can_xuong", { chart_id: A })).content[0].text;
     expect(md).toContain("**Tổng: 4 lượng 4 chỉ**");
-    expect(md).toContain("## Bài ca");
+    expect(md).toContain("## Bài ca (nam)");
     expect(md).toContain("**Khi thuận.**");
     // Lưu ý không lặp ý "không phải kết luận ... số phận"
     expect(md.split("## Lưu ý")[1].match(/không phải kết luận/g)).toHaveLength(1);
@@ -252,6 +257,19 @@ describe("search_knowledge (toàn văn)", () => {
     expect(r).not.toContain("k2");
     expect((await call(await principal(), "search_knowledge", { query: "x", chart_id: OTHERS })).isError).toBe(true);
   });
+  it("tra được bài ca Cân xương (nam + nữ) và Lai Nhân cung", async () => {
+    seedKnowledge();
+    const p = await principal();
+    const look = async (kind: string, name: string) => (await call(p, "lookup_knowledge", { kind, name })).content[0].text;
+    for (const q of ["4 lượng 4 chỉ", "4.4"]) {
+      const t = await look("can_xuong", q);
+      expect(t).toContain("Bài ca nam");
+      expect(t).toContain("Bài ca nữ");
+    }
+    for (const q of ["Quan Lộc", "Lai Nhân tại Quan Lộc", "lai nhân cung ở quan lộc"]) expect(await look("lai_nhan", q)).toContain("Lai Nhân cung ở Quan Lộc");
+    expect(await look("lai_nhan", "")).toContain("(12)");
+    expect(await search({ query: "Lai Nhân Tật Ách" })).toContain("lookup_knowledge kind=lai_nhan");
+  });
   it("lookup_knowledge: tên không liền nhau vẫn tìm được (dự phòng theo từ)", async () => {
     seedKnowledge();
     const r = (await call(await principal(), "lookup_knowledge", { kind: "cach_cuc", name: "triều viên phủ tướng" })).content[0].text;
@@ -264,7 +282,7 @@ describe("Lai Nhân cung", () => {
     const lai = laiNhanCung(computeAstrolabe(JSON.parse(INPUT)))!;
     const p = await principal();
     const j = JSON.parse((await call(p, "get_chart", { chart_id: A, format: "json" })).content[0].text);
-    expect(j.frame.laiNhan).toEqual(lai);
+    expect(j.frame.laiNhan).toMatchObject(lai);
     expect(j.palaces.filter((x: { isLaiNhan?: boolean }) => x.isLaiNhan).map((x: { branch: string }) => x.branch)).toEqual([lai.branch]);
     const md = (await call(p, "get_chart", { chart_id: A })).content[0].text;
     expect(md).toContain(`- Lai Nhân cung: ${lai.name} (${lai.branch}) — can ${lai.stem} trùng can năm sinh`);

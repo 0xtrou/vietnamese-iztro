@@ -66,6 +66,8 @@ src/
 
 ## Decisions đã chốt — không reopen trừ khi user yêu cầu
 
+Quyết định từ 2026-12-22 trở đi nằm ở `docs/adr/` (đọc `README.md` ở đó trước).
+
 1. **Phi hóa hiển thị**: chỉ giai đoạn đang xem (active period only), KHÔNG overlay nhiều giai đoạn. Lý do: dễ học, tránh nhầm hóa natal vs hóa phi tinh.
 2. **Periods support**: Bản Mệnh / Đại Hạn / Lưu Niên / Tiểu Hạn. Cố tình SKIP lưu nguyệt/lưu nhật để tránh daily-horoscope thinking.
 3. **Interpretation depth**: visual markers + plain-language reading. Không full natal-vs-period interaction (đó là v2).

@@ -2,17 +2,18 @@
 
 /**
  * "Vận hạn" — thay PeriodSelector + DecadalTimeline, giữ đủ chức năng:
- * chip Bản mệnh / Đại hạn / Lưu niên / Tiểu hạn, chọn năm, dải 12 Đại hạn (tuổi · tên cung),
+ * tab Bản mệnh / Đại hạn / Lưu niên / Tiểu hạn, chọn năm, dải 12 Đại hạn (tuổi · tên cung),
  * marker năm đang xem + hôm nay, bấm một Đại hạn để chuyển sang Đại hạn đó.
  */
 import { useEffect, useMemo, useRef } from "react";
+import { SlidingTabs } from "@/components/landing/motion";
 import type { Astrolabe, BirthInput, PeriodInfo, PeriodKind } from "@/lib/iztro-service";
 
-const KINDS: { kind: PeriodKind; label: string }[] = [
-  { kind: "natal", label: "Bản mệnh" },
-  { kind: "decadal", label: "Đại hạn" },
-  { kind: "yearly", label: "Lưu niên" },
-  { kind: "ageYearly", label: "Tiểu hạn" },
+const KINDS: { value: PeriodKind; label: string }[] = [
+  { value: "natal", label: "Bản mệnh" },
+  { value: "decadal", label: "Đại hạn" },
+  { value: "yearly", label: "Lưu niên" },
+  { value: "ageYearly", label: "Tiểu hạn" },
 ];
 
 interface Props {
@@ -44,7 +45,6 @@ export function TimePath({ astrolabe, input, kind, year, period, onKindChange, o
   );
 
   const activeRange = kind === "decadal" ? period.ageRange : null;
-  const h = touch ? 44 : 36;
 
   const activeRef = useRef<HTMLButtonElement | null>(null);
   useEffect(() => {
@@ -55,54 +55,15 @@ export function TimePath({ astrolabe, input, kind, year, period, onKindChange, o
   const within = (age: number, r: [number, number]) => age >= r[0] && age <= r[1];
 
   return (
-    <section aria-label="Vận hạn" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 14px" }}>
-        <span style={{ fontSize: 11, letterSpacing: 1.4, textTransform: "uppercase", color: "var(--ink-soft)", fontWeight: 600, whiteSpace: "nowrap" }}>
-          Vận hạn
-        </span>
-        <div role="group" aria-label="Loại vận hạn" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-          {KINDS.map((o) => {
-            const on = kind === o.kind;
-            return (
-              <button
-                key={o.kind}
-                type="button"
-                aria-pressed={on}
-                onClick={() => onKindChange(o.kind)}
-                style={{
-                  minHeight: h, padding: "0 14px", borderRadius: 999, whiteSpace: "nowrap", cursor: "pointer",
-                  fontFamily: "var(--sans)", fontSize: 13, fontWeight: on ? 500 : 400,
-                  border: `1px solid ${on ? "var(--ink)" : "var(--rule)"}`,
-                  background: on ? "var(--ink)" : "transparent",
-                  color: on ? "var(--paper)" : "var(--ink-soft)",
-                }}
-              >
-                {o.label}
-              </button>
-            );
-          })}
-        </div>
+    <section aria-label="Vận hạn" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 20 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px 20px" }}>
+        <SlidingTabs id="van-han" label="Loại vận hạn" items={KINDS} value={kind} onChange={onKindChange} />
         {kind !== "natal" && (
-          <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "var(--ink-soft)", whiteSpace: "nowrap" }}>
+          <label style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 14 }}>
             Năm
-            <input
-              type="number"
-              value={year}
-              onChange={(e) => onYearChange(Number(e.target.value))}
-              style={{
-                width: 84, minHeight: h, boxSizing: "border-box", padding: "0 10px", borderRadius: 8,
-                fontFamily: "var(--sans)", fontSize: 14, background: "var(--paper)", color: "var(--ink)",
-                border: "1px solid var(--rule)",
-              }}
-            />
+            <input className="input" type="number" value={year} onChange={(e) => onYearChange(Number(e.target.value))} style={{ width: 104 }} />
           </label>
         )}
-      </div>
-
-      <div style={{ fontSize: 13, color: "var(--ink-soft)", lineHeight: 1.5 }}>
-        Đang xem <strong style={{ color: "var(--ink)" }}>{period.label}</strong>
-        {kind === "natal" ? ` · hôm nay ${thisYear}, ${todayAge} tuổi` : ` · năm ${focusYear}, ${focusAge} tuổi`}
-        {period.startBranch ? ` · Mệnh vận hạn tại ${period.startBranch}` : ""}
       </div>
 
       <div style={{ overflowX: touch ? "auto" : "visible", paddingBottom: touch ? 6 : 0, scrollSnapType: touch ? "x proximity" : undefined }}>
@@ -131,10 +92,10 @@ export function TimePath({ astrolabe, input, kind, year, period, onKindChange, o
                 aria-label={`Đại hạn ${d.range[0]} đến ${d.range[1]} tuổi, cung ${d.name}`}
                 onClick={() => onSelectDecadal(d.branch)}
                 style={{
-                  position: "relative", minHeight: touch ? 64 : 58, padding: "18px 4px 6px", minWidth: 0, scrollSnapAlign: "center",
+                  position: "relative", minHeight: 72, padding: "24px 4px 8px", minWidth: 0, scrollSnapAlign: "center",
                   display: "flex", flexDirection: "column", alignItems: "center", gap: 1, cursor: "pointer",
-                  background: active ? "var(--accent-soft)" : "transparent",
-                  border: `1px solid ${active ? "var(--accent)" : "transparent"}`, borderRadius: 8,
+                  background: active ? "var(--accent-soft)" : "transparent", transition: "background-color 200ms ease, border-color 200ms ease",
+                  border: `1px solid ${active ? "var(--accent)" : "transparent"}`, borderRadius: 10,
                   fontFamily: "var(--sans)", color: "var(--ink)",
                 }}
               >
@@ -146,14 +107,14 @@ export function TimePath({ astrolabe, input, kind, year, period, onKindChange, o
                 {hasFocus && kind !== "natal" && (
                   <span aria-hidden title={`Năm ${focusYear}`} style={{ position: "absolute", top: 3, left: `calc(6px + (100% - 12px) * ${frac})`, width: 14, height: 14, borderRadius: 999, background: "var(--accent)", border: "3px solid var(--paper)", boxShadow: "0 0 0 1px var(--accent)", transform: "translateX(-7px)", boxSizing: "border-box" }} />
                 )}
-                <span style={{ fontSize: 12, fontWeight: active ? 600 : 500, whiteSpace: "nowrap" }}>{d.range[0]}–{d.range[1]}</span>
-                <span style={{ fontSize: 11, color: "var(--ink-soft)", maxWidth: "100%", overflowWrap: "anywhere", textAlign: "center" }}>{d.name}</span>
+                <span style={{ fontFamily: "var(--serif)", fontSize: 17, fontWeight: 500, fontVariantNumeric: "lining-nums", whiteSpace: "nowrap" }}>{d.range[0]}–{d.range[1]}</span>
+                <span style={{ fontSize: 13, color: "var(--ink-soft)", maxWidth: "100%", overflowWrap: "anywhere", textAlign: "center" }}>{d.name}</span>
               </button>
             );
           })}
         </div>
       </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", fontSize: 11.5, color: "var(--ink-soft)" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 20px", fontSize: 14, color: "var(--ink-faint)" }}>
         <span style={{ whiteSpace: "nowrap" }}><span aria-hidden style={{ display: "inline-block", width: 2, height: 10, background: "var(--ink)", marginRight: 6 }} />Hôm nay</span>
         {kind !== "natal" && (
           <span style={{ whiteSpace: "nowrap" }}><span aria-hidden style={{ display: "inline-block", width: 9, height: 9, borderRadius: 999, background: "var(--accent)", marginRight: 6 }} />Năm đang xem</span>

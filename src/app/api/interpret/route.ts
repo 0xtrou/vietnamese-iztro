@@ -20,6 +20,7 @@ import {
   buildPeriodSynthesisUserPrompt,
 } from "@/lib/server/synthesis-prompt";
 import { buildPeriodKnowledgePack } from "@/lib/interpretation/period-pack";
+import { loadCanXuongReading } from "@/lib/server/can-xuong-db";
 import { loadKnowledgeDump } from "@/lib/server/knowledge-db";
 import {
   buildKnowledgeIndex,
@@ -405,7 +406,7 @@ export async function POST(req: NextRequest) {
       if (!centerInfo) throw new Error("Không xây dựng được khung lá số");
       systemPrompt = buildChartFrameSynthesisSystemPrompt(params.layer, params.frame, labels);
       const frameCachCuc = await findMatchingCachCucForOverview(astrolabe, astrolabe.palaces.map((pl) => pl.earthlyBranch));
-      userPrompt = buildChartFrameSynthesisUserPrompt(centerInfo, astrolabe, period, index, frameCachCuc);
+      userPrompt = buildChartFrameSynthesisUserPrompt(centerInfo, astrolabe, period, index, frameCachCuc, await loadCanXuongReading(chart.input));
       payloadForCache = { periodKey: `${params.periodKind}:${period.label}` };
     } else if (params.scope === "overview-synthesis") {
       if (!params.domain) throw new Error("Thiếu domain");

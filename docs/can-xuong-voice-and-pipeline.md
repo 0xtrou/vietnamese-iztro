@@ -227,6 +227,8 @@ Each entry preserves:
 
 `traditional_motif` is internal only. It must not be rendered directly in UI.
 
+Exception (2026-12-22, [ADR 0003](adr/0003-bai-ca-can-xuong.md)): the full poems live in their own table, `tuvi_can_xuong_poems`, and are shown by gender as labelled quoted old text.
+
 ### LLM output JSON contract
 
 ```json
@@ -415,7 +417,7 @@ Expose only user-facing columns through the server loader. The SQL view is a pro
 Do not select or send to browser:
 
 - `traditional_motif`
-- full raw poems
+- full raw poems (except `tuvi_can_xuong_poems`, see ADR 0003)
 - internal citation notes if not needed
 
 Fallback:

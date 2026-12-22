@@ -24,7 +24,8 @@ import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import { buildCacheKey } from "@/lib/llm-cache";
 import { TrangSinhBlock } from "./trang-sinh";
 import { CachCucBlock } from "./cach-cuc";
-import { ThanCuBlock, thanCuLabel } from "./than";
+import { LaiNhanBlock, ThanCuBlock, thanCuLabel } from "./than";
+import { laiNhanCung } from "@/lib/lai-nhan";
 import { bodyPalaceOf } from "@/lib/than-cung";
 import { BookAppendix, BookAppendixSection, BookOpening, BookReader, BookShell, BOOK_NARROW, useReadingTab } from "./book";
 import { useMedia } from "./map/use-layout-mode";
@@ -80,11 +81,13 @@ export function PalaceScreen({
 
   const bodyInfo = bodyPalaceOf(astrolabe);
   const isBodyPalace = !!bodyInfo && bodyInfo.branch === branch;
+  const isLaiNhan = laiNhanCung(astrolabe)?.branch === branch;
   // Dòng phụ dưới tên cung (nhóm, can chi, giai đoạn đã có ở đường dẫn phía trên).
   const meta = [
     `${palace.heavenlyStem} ${palace.earthlyBranch}`,
     palace.decadal?.range && `Đại hạn ${palace.decadal.range[0]}–${palace.decadal.range[1]}`,
     isBodyPalace && thanCuLabel(palace.name),
+    isLaiNhan && "Lai Nhân cung",
     period.kind !== "natal" && period.label,
   ].filter(Boolean).join(" · ");
 
@@ -143,6 +146,11 @@ export function PalaceScreen({
                 {knowledgeStatus !== "error" && isBodyPalace ? (
                   <BookAppendixSection id="cung-than" title="Cung Thân">
                     <ThanCuBlock astrolabe={astrolabe} branch={branch} />
+                  </BookAppendixSection>
+                ) : null}
+                {knowledgeStatus !== "error" && isLaiNhan ? (
+                  <BookAppendixSection id="lai-nhan-cung" title="Lai Nhân cung">
+                    <LaiNhanBlock astrolabe={astrolabe} />
                   </BookAppendixSection>
                 ) : null}
                 <BookAppendixSection id="cach-cuc-phu-luc" title="Cách cục">

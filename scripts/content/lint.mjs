@@ -28,6 +28,7 @@ const TEXT_FIELDS = {
   cach_cuc: ["vi_label", "description", "light_side", "shadow_side", "outcome_summary", "archetype", "ly_do_loai"],
   trang_sinh: ["title", "essence", "description", "light_side", "shadow_side"],
   than_cu: ["title", "essence", "description", "light_side", "shadow_side"],
+  lai_nhan: ["title", "essence", "description", "light_side", "shadow_side"],
   can_xuong_interpretations: ["observation_text", "light_side", "shadow_side", "observation_hint", "safety_note", "band_label_vi"],
 }[table];
 if (!TEXT_FIELDS) throw new Error(`Không biết bảng: ${table}`);

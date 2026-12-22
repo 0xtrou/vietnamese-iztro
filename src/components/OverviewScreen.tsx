@@ -33,7 +33,8 @@ import { AppNav } from "./nav/AppNav";
 import { Crumb, DetailBar, chartNavInfo, periodQuery } from "./detail/DetailBar";
 import { useScrollToHash } from "./detail/anchors";
 import { TrangSinhChart } from "./trang-sinh";
-import { ThanCuSummary } from "./than";
+import { laiNhanCung } from "@/lib/lai-nhan";
+import { LaiNhanBlock, ThanCuSummary } from "./than";
 import { MIEN_VAR, type Mien } from "@/lib/mien";
 import { KNOWLEDGE_USER_ERROR, SYNTHESIS_USER_ERROR } from "@/lib/user-facing-errors";
 import { withBase } from "@/lib/base-path";
@@ -277,6 +278,11 @@ function OverviewBook({
             {centerInfo ? (
               <BookAppendixSection id="phu-luc-khung" title="Khung lá số">
                 <ChartCenterInfoCard info={centerInfo} variant="wide" />
+              </BookAppendixSection>
+            ) : null}
+            {knowledgeStatus !== "error" && laiNhanCung(astrolabe) ? (
+              <BookAppendixSection id="phu-luc-lai-nhan" title="Lai Nhân cung">
+                <LaiNhanBlock astrolabe={astrolabe} />
               </BookAppendixSection>
             ) : null}
             <BookAppendixSection id="phu-luc-trang-sinh" title="Vòng Tràng Sinh toàn lá số">

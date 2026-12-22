@@ -1,4 +1,5 @@
 import { LandingIntro } from "../landing/LandingIntro";
+import { LandingNav } from "../landing/LandingNav";
 import { Skel, SkelRegion } from "./Skel";
 import { NavSkeleton } from "./NavSkeleton";
 
@@ -10,7 +11,7 @@ import { NavSkeleton } from "./NavSkeleton";
 export function HomeSkeleton({ signedIn = false }: { signedIn?: boolean }) {
   return (
     <div className="home">
-      <NavSkeleton />
+      {signedIn ? <NavSkeleton /> : <LandingNav />}
       {signedIn ? (
         <main className="home-account">
           <div className="home-account-head"><h1>Lá số của bạn</h1></div>
@@ -20,11 +21,13 @@ export function HomeSkeleton({ signedIn = false }: { signedIn?: boolean }) {
         </main>
       ) : (
         <main>
-          <div className="home-hero">
-            <LandingIntro />
+          <LandingIntro />
+          <div id="birth-form" className="home-window">
             <SkelRegion label="Đang chuẩn bị lá số" style={{ display: "contents" }}>
+              <div className="home-window-bar"><Skel w={220} h={16} /></div>
               <div className="home-form">{[0, 1, 2, 3].map((i) => <div key={i} className="home-field"><Skel w="100%" h={46} r={10} /></div>)}</div>
-              <div className="home-chart"><Skel w="100%" h="100%" r={12} style={{ minHeight: 340 }} /></div>
+              <div className="home-grid is-loading"><Skel w="100%" h="100%" r={12} /></div>
+              <div className="home-reading"><Skel w="60%" h={28} /><Skel w="100%" h={90} /></div>
             </SkelRegion>
           </div>
         </main>
