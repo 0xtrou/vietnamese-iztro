@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { curlShapes } from "@/components/book/curl";
 
@@ -23,5 +24,12 @@ describe("lật trang sách", () => {
     expect(has(0.05, 1000, 600)).toBe(false);
     expect(has(0.05, 0, 600) && has(0.05, 1000, 0)).toBe(true);
     expect(has(0.95, 0, 0)).toBe(true);
+  });
+
+  it("tờ giấy luôn có nền đục, để lúc lật không thấy chữ trang dưới xuyên qua", () => {
+    const css = readFileSync("src/app/globals.css", "utf8");
+    const rules = css.match(/[^{}]*\.book-sheet[^{}]*\{[^}]*\}/g) ?? [];
+    expect(rules.length).toBeGreaterThan(3);
+    expect(rules.filter((r) => /background:\s*(transparent|none)/.test(r))).toEqual([]);
   });
 });

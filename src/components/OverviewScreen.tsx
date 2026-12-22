@@ -26,12 +26,12 @@ import type { KnowledgeIndex } from "@/lib/interpretation/knowledge-types";
 import { elementOf, ELEMENT_VARS } from "@/lib/star-elements";
 import { buildCacheKey } from "@/lib/llm-cache";
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
-import { BookReader, BookAppendix, BookAppendixSection, BookOpening, BookShell, BookTocItem, BookSlotActive, BOOK_NARROW, useReadingTab } from "./book";
+import { BookReader, BookPages, BookStack, BookAppendix, BookAppendixSection, BookOpening, BookShell, BookTocItem, BookSlotActive, BOOK_NARROW, useReadingTab } from "./book";
 import { useMedia } from "./map/use-layout-mode";
 import { ChartCenterInfoCard } from "./ChartCenterInfoCard";
 import { AppNav } from "./nav/AppNav";
 import { Crumb, DetailBar, chartNavInfo, periodQuery } from "./detail/DetailBar";
-import { useScrollToHash } from "./detail/anchors";
+import { onHash, scrollAndHold, useScrollToHash } from "./detail/anchors";
 import { TrangSinhChart } from "./trang-sinh";
 import { laiNhanCung } from "@/lib/lai-nhan";
 import { LaiNhanBlock, ThanCuSummary } from "./than";
@@ -150,14 +150,15 @@ export function OverviewScreen({
 }
 
 // ---------------------------------------------------------------------------
-// Luận giải chung dạng sách: tab Đọc (mỗi bài một chương, chọn chương) + tab Dữ kiện (phụ lục).
-// Mọi chương đều được mount (chương khác chỉ ẩn) để bài đang viết không bị ngắt khi đổi chương.
+// Luận giải chung: tab Đọc (mỗi bài một chương) + tab Dữ kiện (phụ lục).
+// Màn rộng: các chương nối tiếp nhau trên một trang cuộn. Màn hẹp: mở từng chương; mọi chương đều được mount
+// (chương khác chỉ ẩn) để bài đang viết không bị ngắt khi đổi chương.
 
 type ChapterKey = "khung" | OverviewDomain;
 
-function chapterFromHash(): ChapterKey | null {
-  if (typeof window === "undefined") return null;
-  const h = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+const chapterId = (k: ChapterKey) => (k === "khung" ? "khung-la-so" : `khia-canh-${k}`);
+
+function chapterFromHash(h: string): ChapterKey | null {
   if (h === "khung-la-so") return "khung";
   const m = /^khia-canh-(.+)$/.exec(h);
   return m && (DOMAIN_ORDER as readonly string[]).includes(m[1]) ? (m[1] as OverviewDomain) : null;
@@ -186,16 +187,28 @@ function OverviewBook({
   index: KnowledgeIndex | null;
 }) {
   const [tab, setTab] = useReadingTab(isOwner ? "doc" : "du-kien", ["phu-luc", "trang-sinh"]);
-  const [chapter, setChapter] = useState<ChapterKey>("khung");
+  const [chapter, setChapter] = useState<ChapterKey>("khung"); // màn hẹp: chương đang mở; màn rộng: chương đang đọc khi cuộn
+  const narrow = !!nav;
   useEffect(() => {
-    const sync = () => {
-      const c = chapterFromHash();
-      if (c) { setChapter(c); setTab("doc"); }
+    let timer = 0;
+    let release: (() => void) | undefined;
+    const open = (h: string) => {
+      const c = chapterFromHash(h);
+      if (!c) return;
+      setTab("doc");
+      if (narrow) { setChapter(c); return; }
+      window.clearTimeout(timer);
+      release?.();
+      // Đợi tab Đọc hiện ra rồi mới có chương để cuộn tới.
+      timer = window.setTimeout(() => {
+        const el = document.getElementById(chapterId(c));
+        if (el) release = scrollAndHold(el);
+      }, 60);
     };
-    sync();
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
-  }, [setTab]);
+    open(decodeURIComponent(window.location.hash.slice(1)));
+    const off = onHash(open);
+    return () => { off(); window.clearTimeout(timer); release?.(); };
+  }, [setTab, narrow]);
   useScrollToHash(knowledgeStatus === "ready" && tab === "du-kien");
 
   const chapters: { key: ChapterKey; label: string }[] = [
@@ -204,8 +217,8 @@ function OverviewBook({
   ];
   const ci = chapters.findIndex((c) => c.key === chapter);
   const goChapter = (k: ChapterKey) => {
-    setChapter(k);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (narrow) setChapter(k);
+    else document.getElementById(chapterId(k))?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
   const centerInfo = buildChartCenterInfo(astrolabe);
   const lens = index?.layerFrameByCombo.get(`${frame}|${layer}`)?.vi_label ?? layer;
@@ -225,12 +238,19 @@ function OverviewBook({
     </div>
   );
 
+  const chapterBody = (k: ChapterKey) =>
+    k === "khung" ? (
+      <ChartFrameSynthesis lens={lens} chartId={chartId} layer={layer} frame={frame} period={period} isOwner={isOwner} />
+    ) : (
+      <DomainPhase2 lens={lens} chartId={chartId} domain={k} layer={layer} frame={frame} period={period} isOwner={isOwner} />
+    );
+
   return (
     <BookShell
       tab={tab}
       onTab={setTab}
       toc={tab === "doc" ? chapterToc : undefined}
-      chapter={{
+      chapter={tab === "du-kien" ? undefined : {
         prev: ci > 0 ? () => goChapter(chapters[ci - 1].key) : undefined,
         next: ci < chapters.length - 1 ? () => goChapter(chapters[ci + 1].key) : undefined,
       }}
@@ -243,27 +263,23 @@ function OverviewBook({
               Luận giải chỉ dành cho chủ lá số. Bạn vẫn xem được toàn bộ dữ kiện ở mục Dữ kiện.
               <SignInHint />
             </div>
-          ) : (
+          ) : narrow ? (
             chapters.map((c) => (
-              <div key={`${c.key}-${frame}-${layer}`} id={c.key === "khung" ? "khung-la-so" : `khia-canh-${c.key}`} hidden={c.key !== chapter}>
-                <BookSlotActive active={c.key === chapter}>
-                  {c.key === "khung" ? (
-                    <ChartFrameSynthesis lens={lens} chartId={chartId} layer={layer} frame={frame} period={period} isOwner={isOwner} />
-                  ) : (
-                    <DomainPhase2 lens={lens} chartId={chartId} domain={c.key} layer={layer} frame={frame} period={period} isOwner={isOwner} />
-                  )}
-                </BookSlotActive>
+              <div key={`${c.key}-${frame}-${layer}`} id={chapterId(c.key)} hidden={c.key !== chapter}>
+                <BookSlotActive active={c.key === chapter}>{chapterBody(c.key)}</BookSlotActive>
               </div>
             ))
+          ) : (
+            <BookPages eyebrow={`Luận giải · ${period.label}`} title="Luận giải chung" meta={lens} onChapter={(k) => setChapter(k as ChapterKey)}>
+              <BookStack>
+                {chapters.map((c) => (
+                  <section key={`${c.key}-${frame}-${layer}`} id={chapterId(c.key)} data-chapter={c.key} className="book-stack-chapter">
+                    {chapterBody(c.key)}
+                  </section>
+                ))}
+              </BookStack>
+            </BookPages>
           )}
-          <div className="book-chapter-nav">
-            <button type="button" className="btn btn-ghost" disabled={ci <= 0} onClick={() => goChapter(chapters[ci - 1].key)}>
-              ‹ {ci > 0 ? chapters[ci - 1].label : "Chương trước"}
-            </button>
-            <button type="button" className="btn btn-ghost" disabled={ci >= chapters.length - 1} onClick={() => goChapter(chapters[ci + 1].key)}>
-              {ci < chapters.length - 1 ? chapters[ci + 1].label : "Chương sau"} ›
-            </button>
-          </div>
         </>
       )}
 
@@ -775,7 +791,7 @@ function DomainPhase2({
     <BookOpening
       eyebrow={`Luận giải khía cạnh · ${lens}`}
       title={DOMAIN_LABELS[domain]}
-      note="Bức tranh đan xen giữa các cung trong khía cạnh này. Đây là gợi ý quan sát, không phải tiên đoán."
+      note={`${DOMAIN_DESCRIPTIONS[domain]} Đây là gợi ý quan sát, không phải tiên đoán.`}
       action="Luận giải khía cạnh"
       probing={probing}
       loading={loading}

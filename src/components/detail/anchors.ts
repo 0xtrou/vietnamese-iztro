@@ -20,6 +20,41 @@ export function starAnchorId(starName: string): string {
 }
 
 /**
+ * Gọi `cb` khi người đọc chuyển tới một khối trong trang: hash đổi, hoặc bấm link `#…` trong cùng trang
+ * (<Link> của Next dùng pushState nên không phát hashchange). Trả về hàm gỡ.
+ */
+export function onHash(cb: (id: string) => void): () => void {
+  const idOf = (hash: string) => decodeURIComponent(hash.slice(1));
+  const onChange = () => cb(idOf(window.location.hash));
+  const onClick = (e: MouseEvent) => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as Element).closest?.("a");
+    if (a?.hash && a.pathname === window.location.pathname) cb(idOf(a.hash));
+  };
+  window.addEventListener("hashchange", onChange);
+  document.addEventListener("click", onClick, true);
+  return () => {
+    window.removeEventListener("hashchange", onChange);
+    document.removeEventListener("click", onClick, true);
+  };
+}
+
+/** Cuộn tới `el` và giữ nó ở đó khi nội dung phía trên còn đang tải, tới khi người đọc tự thao tác hoặc hết 5 giây. */
+export function scrollAndHold(el: HTMLElement): () => void {
+  const ro = new ResizeObserver(() => el.scrollIntoView({ block: "start" }));
+  const events = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+  const stop = () => {
+    ro.disconnect();
+    window.clearTimeout(timer);
+    events.forEach((n) => window.removeEventListener(n, stop));
+  };
+  const timer = window.setTimeout(stop, 5000);
+  events.forEach((n) => window.addEventListener(n, stop, { passive: true }));
+  ro.observe(document.body);
+  return stop;
+}
+
+/**
  * Khi URL có hash, cuộn tới phần tử tương ứng sau khi render (nội dung client
  * render nên thăm dò tới ~4 giây cho tới khi phần tử xuất hiện).
  * Đọc lại hash ở mỗi lần thăm dò: với client-side routing, URL (kèm hash) có thể được cập nhật sau khi effect chạy.

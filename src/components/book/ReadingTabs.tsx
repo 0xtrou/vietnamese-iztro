@@ -6,6 +6,7 @@
  * Link có hash trỏ vào một khối dữ kiện (vd #cach-cuc) thì tự mở tab Dữ kiện để anchor vẫn chạy.
  */
 import { useEffect, useState } from "react";
+import { onHash } from "../detail/anchors";
 
 export type ReadingTab = "doc" | "du-kien";
 
@@ -13,14 +14,12 @@ export function useReadingTab(initial: ReadingTab, dataAnchors: string[]): [Read
   const [tab, setTab] = useState<ReadingTab>(initial);
   const key = dataAnchors.join("|");
   useEffect(() => {
-    const sync = () => {
-      const h = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    const open = (h: string) => {
       if (!h) return;
       if (dataAnchors.some((a) => h === a || h.startsWith(`${a}-`) || h.startsWith("sao-"))) setTab("du-kien");
     };
-    sync();
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
+    open(decodeURIComponent(window.location.hash.slice(1)));
+    return onHash(open);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   return [tab, setTab];

@@ -6,7 +6,7 @@
  * Dùng trong Markdown để biến `[Tật Ách×Liêm Trinh(L)+Kỵ]` từ noise đặc
  * thành 1 chip nhỏ + popover chi tiết khi hover/tap.
  *
- * Mobile: tap toggle popover. Desktop: hover.
+ * Mobile: chạm để mở, chạm ra ngoài để đóng. Desktop: hover.
  */
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -78,7 +78,7 @@ export function AnnotationChip({ ann }: { ann: Annotation }) {
       onMouseLeave={() => setOpen(false)}
       onClick={(e) => {
         e.stopPropagation();
-        setOpen((v) => !v);
+        setOpen(true); // không đảo trạng thái: chạm trên điện thoại đã mở bằng focus ngay trước click
       }}
       onFocus={() => setOpen(true)}
       onBlur={() => setOpen(false)}

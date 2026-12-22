@@ -1,25 +1,27 @@
 "use client";
 
-import { useCallback, useEffect, useState, type RefObject } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 /**
  * Đọc toàn màn hình cho khung sách (BookReader, BookAppendix): phủ kín màn hình bằng CSS (.book-full, chạy cả iPhone,
  * nơi Safari không cho Fullscreen API với phần tử thường), kèm Fullscreen API khi trình duyệt hỗ trợ (máy tính, Android)
- * để ẩn cả thanh địa chỉ. Khoá cuộn trang phía sau; thoát bằng nút Thoát / Esc / back; nội dung bị ẩn (`active` false) thì thoát.
+ * để ẩn cả thanh địa chỉ. Xin toàn màn hình cho cả trang, không riêng khung sách: chú giải và bảng giải thích được vẽ ở
+ * <body>, nằm ngoài phần tử toàn màn hình thì trình duyệt không hiện.
+ * Khoá cuộn trang phía sau; thoát bằng nút Thoát / Esc / back; nội dung bị ẩn (`active` false) thì thoát.
  */
-export function useBookFullscreen(rootRef: RefObject<HTMLElement>, active: boolean) {
+export function useBookFullscreen(active: boolean) {
   const [full, setFull] = useState(false);
 
   const enter = useCallback(() => {
     setFull(true);
-    const el = rootRef.current as (HTMLElement & { webkitRequestFullscreen?: () => void }) | null;
+    const el = document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => void };
     try {
-      if (el?.requestFullscreen) void el.requestFullscreen().catch(() => {});
-      else el?.webkitRequestFullscreen?.();
+      if (el.requestFullscreen) void el.requestFullscreen().catch(() => {});
+      else el.webkitRequestFullscreen?.();
     } catch {
       /* không hỗ trợ: giữ chế độ phủ bằng CSS */
     }
-  }, [rootRef]);
+  }, []);
 
   const exit = useCallback(() => {
     setFull(false);
