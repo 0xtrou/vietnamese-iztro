@@ -259,11 +259,7 @@ export function ChartView({
                   (() => {
                     const extras = yearlyExtras.get(branch);
                     if (!extras) return null;
-                    const hasContent =
-                      extras.suiqianStar ||
-                      extras.jiangqianStar ||
-                      extras.yearlyMutagens.length > 0;
-                    if (!hasContent) return null;
+                    if (!extras.yearlyMutagens.length && !extras.luuSao.length) return null;
                     return (
                       <div
                         style={{
@@ -297,28 +293,9 @@ export function ChartView({
                             ))}
                           </div>
                         )}
-                        {extras.extraStars.length > 0 && (
-                          <div style={{ marginBottom: 2, lineHeight: 1.5 }}>
-                            {extras.extraStars.map((s, i) => (
-                              <span key={i}>
-                                {i > 0 && <span style={{ color: "var(--ink-3)" }}> · </span>}
-                                <span style={{ color: fadedStarColor(s.name), fontWeight: 500 }}>
-                                  {s.name}
-                                </span>
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                        {extras.suiqianStar && (
-                          <span style={{ marginRight: 6 }}>
-                            Lưu <span style={{ color: fadedStarColor(extras.suiqianStar) }}>{extras.suiqianStar}</span>
-                          </span>
-                        )}
-                        {extras.jiangqianStar && (
-                          <span>
-                            Lưu <span style={{ color: fadedStarColor(extras.jiangqianStar) }}>{extras.jiangqianStar}</span>
-                          </span>
-                        )}
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: "0 6px" }}>
+                          {extras.luuSao.map((n) => <span key={n}>Lưu <span style={{ color: fadedStarColor(n), fontWeight: 500 }}>{n}</span></span>)}
+                        </div>
                       </div>
                     );
                   })()}

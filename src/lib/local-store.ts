@@ -13,12 +13,19 @@ export interface SavedChart {
   updatedAt: string;
 }
 
+/** Nhật ký quan sát: chỉ nằm trên thiết bị, không gửi lên máy chủ, không vào luận giải hay agent. */
 export interface JournalEntry {
   chartId: string;
-  palaceBranch: string;
+  /** Tên cung Bản Mệnh; "" = ghi chung cho cả lá số. */
+  palace: string;
+  /** Nhãn vận đang xem lúc ghi (vd "Lưu Niên 2026"). */
+  period?: string;
+  /** Câu gợi ý lúc ghi; "" = viết tự do. */
   prompt: string;
   answer: string;
+  /** Cũng là khoá của mục. */
   createdAt: string;
+  updatedAt?: string;
 }
 
 export interface Prefs {
@@ -59,25 +66,34 @@ export function deleteChart(id: string): void {
   const s = safeStorage(); if (!s) return;
   const charts = loadCharts().filter((c) => c.id !== id);
   s.setItem(STORAGE_KEY, JSON.stringify(charts));
-  const j = loadJournal().filter((e) => e.chartId !== id);
-  s.setItem(JOURNAL_KEY, JSON.stringify(j));
+  clearJournal(id);
 }
 
+/** Ném lỗi khi dữ liệu hỏng hoặc trình duyệt chặn bộ nhớ: người gọi phải báo, không được coi như nhật ký trống. */
 export function loadJournal(chartId?: string): JournalEntry[] {
-  const s = safeStorage(); if (!s) return [];
-  try {
-    const all: JournalEntry[] = JSON.parse(s.getItem(JOURNAL_KEY) || "[]");
-    return chartId ? all.filter((e) => e.chartId === chartId) : all;
-  } catch { return []; }
+  const all: unknown = JSON.parse(window.localStorage.getItem(JOURNAL_KEY) || "[]");
+  if (!Array.isArray(all)) throw new Error("journal: dữ liệu không đọc được");
+  return chartId ? all.filter((e) => e.chartId === chartId) : all;
 }
 
-export function saveJournalEntry(entry: Omit<JournalEntry, "createdAt">): JournalEntry {
-  const s = safeStorage();
-  const all = loadJournal();
-  const full: JournalEntry = { ...entry, createdAt: new Date().toISOString() };
-  all.unshift(full);
-  if (s) s.setItem(JOURNAL_KEY, JSON.stringify(all));
-  return full;
+const writeJournal = (all: JournalEntry[]) => window.localStorage.setItem(JOURNAL_KEY, JSON.stringify(all));
+
+export function saveJournalEntry(entry: Omit<JournalEntry, "createdAt" | "updatedAt">): void {
+  writeJournal([{ ...entry, createdAt: new Date().toISOString() }, ...loadJournal()]);
+}
+
+export function updateJournalEntry(chartId: string, createdAt: string, answer: string): void {
+  writeJournal(loadJournal().map((e) =>
+    e.chartId === chartId && e.createdAt === createdAt ? { ...e, answer, updatedAt: new Date().toISOString() } : e));
+}
+
+export function deleteJournalEntry(chartId: string, createdAt: string): void {
+  writeJournal(loadJournal().filter((e) => e.chartId !== chartId || e.createdAt !== createdAt));
+}
+
+/** Gọi sau khi lá số đã xoá hẳn. Không đọc được nhật ký thì để nguyên, không chặn việc xoá lá số. */
+export function clearJournal(chartId: string): void {
+  try { writeJournal(loadJournal().filter((e) => e.chartId !== chartId)); } catch { /* giữ nguyên */ }
 }
 
 export function loadPrefs(): Prefs {

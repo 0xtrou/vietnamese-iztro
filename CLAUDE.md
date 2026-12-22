@@ -45,14 +45,14 @@ src/
     AppHeader.tsx             # Header + theme cycle button (light/dark/auto)
     OnboardScreen.tsx         # Form + saved charts picker
     ChartScreen.tsx           # 12-palace 4×4 grid + period selector + phi hóa
-    PalaceScreen.tsx          # 3-layer narrative + LLM drawer + journal
+    PalaceScreen.tsx          # 3-layer narrative + LLM drawer
     OverviewScreen.tsx        # Luận giải chung — 4 khía cạnh × 3 tầng, parallel LLM streaming
     ScienceScreen.tsx         # 4 nguyên tắc + 3 lăng kính
   lib/
     iztro-service.ts          # Façade: validate, compute, periods, phi hóa, persistence
     star-elements.ts          # Star → ngũ hành (kim/mộc/thủy/hỏa/thổ) mapping
     archetypes.ts              # Legacy archetypes (still used khi composer fallback)
-    palace-questions.ts        # 12 cung × 3 câu hỏi base
+    palace-questions.ts        # 12 cung × 3 câu gợi ý cho trang Nhật ký
     interpretation/
       types.ts                # Layer, NarrativeBlock, ClusterMatch, etc.
       clusters.ts             # ~20 cụm sao + brightness-aware narratives × 3 layer
@@ -68,11 +68,11 @@ src/
 
 Quyết định từ 2026-12-22 trở đi nằm ở `docs/adr/` (đọc `README.md` ở đó trước).
 
-1. **Phi hóa hiển thị**: chỉ giai đoạn đang xem (active period only), KHÔNG overlay nhiều giai đoạn. Lý do: dễ học, tránh nhầm hóa natal vs hóa phi tinh.
+1. **Phi hóa hiển thị**: chỉ giai đoạn đang xem (active period only), KHÔNG overlay nhiều giai đoạn trên lá số. Lý do: dễ học, tránh nhầm hóa natal vs hóa phi tinh. Chỗ các lớp vận gặp nhau chỉ hiện ở trang Vận hạn và trong bài luận (ADR 0011).
 2. **Periods support**: Bản Mệnh / Đại Hạn / Lưu Niên / Tiểu Hạn. Cố tình SKIP lưu nguyệt/lưu nhật để tránh daily-horoscope thinking.
-3. **Interpretation depth**: visual markers + plain-language reading. Không full natal-vs-period interaction (đó là v2).
+3. **Interpretation depth**: visual markers + plain-language reading. Vận gặp Bản Mệnh tính ở `src/lib/interpretation/period-layers.ts` (ADR 0011).
 4. **Reading style**: 6 mục, đi từ cách cục, qua sao lẻ, ra đời sống (chốt lại 2026-12-01): "Liên kết cách cục" (nêu ĐỦ mọi cách đã khớp — đắc / phản vi kỳ / phá / đắc cách hạn chế / cách đặc biệt / cách — và nối chúng: trục chính, nâng, nén, phá, đảo chiều) · "Sao lẻ" (sao không thuộc cách nào, khối SAO LẺ, tô thêm / làm lệch bức tranh) · rồi 4 mục rút ra từ đó, mỗi mục 5-8 câu (vd Quan Lộc: "Cách làm nghề" · "Khi thuận" · "Khi nghịch" · "Xu hướng phía trước"). CĂN CỨ BẮT BUỘC: mỗi ý có chip dẫn `[Cung×Sao]`, `[Cung→Cung]+Hóa`… (render thành AnnotationChip) — đừng hạ xuống "tùy chọn" như e9df9ef từng làm. Giọng Tử Vi / Thái Thứ Lang (Tân Biên). Mục "Xu hướng phía trước" theo nhân quả, ít nhất 2 nhánh ("nếu cứ … thì dễ …; nếu … thì …"), mốc lấy từ vận hạn trong payload; KHÔNG "sẽ / chắc chắn / tất", KHÔNG phán sự kiện cụ thể (cưới, giàu, phá sản, ốm), KHÔNG tuổi thọ, KHÔNG định mệnh (xem docs/TTL-DECISIONS.md).
-5. **Storage + privacy**: charts + journal + prefs vẫn 100% localStorage. Khi user bấm "Đọc sâu hơn" trong PalaceScreen, app gửi cấu trúc lá số (palace + sao + brightness + period + detected patterns + birth info) lên `/api/interpret`, từ đó proxy lên LLM endpoint trong `.env.local`. **KHÔNG gửi journal entries**. Đây là update so với v1 ban đầu (vốn 100% offline) — boundary mới được document trong `INTERPRETATION.md`.
+5. **Storage + privacy**: charts + journal + prefs vẫn 100% localStorage. Khi user bấm "Đọc sâu hơn" trong PalaceScreen, app gửi cấu trúc lá số (palace + sao + brightness + period + detected patterns + birth info) lên `/api/interpret`, từ đó proxy lên LLM endpoint trong `.env.local`. **KHÔNG gửi journal entries** (trang `/chart/<id>/nhat-ky`, chỉ localStorage, ADR 0012). Đây là update so với v1 ban đầu (vốn 100% offline) — boundary mới được document trong `INTERPRETATION.md`.
 6. **Theme**: light/dark/auto cycle, persisted in localStorage. Cách luận thì theo từng lá số (xem trên).
 7. **Interpretation tiers**: 3 tầng đọc — Truyền thống / Tâm lý / Tâm linh — toggle qua tab. Default là Truyền thống (chốt 2026-12-01). Tầng Tâm linh dùng ngôn ngữ tâm linh Việt quen thuộc, gần Tử Vi (nhân quả, nghiệp duyên, phúc đức, tu tâm, gieo trồng, buông bỏ, duyên lành), mỗi đoạn một ý cụ thể, dễ hiểu — opt-in, không default. Đã bỏ hẳn khung cũ "Người Chứng Kiến / Tín hiệu vs Màn hình 3D" (test `tests/no-legacy-spiritual-terms.test.ts` giữ).
 8. **LLM frame**: system prompt encode nguyên tắc "phản chiếu, không phải bói" — KHÔNG phán sự kiện ("sẽ giàu/ốm/cưới năm X"), được nói xu hướng theo nhân quả + nhiều nhánh + mốc vận hạn; KHÔNG khẳng định bản chất linh hồn ("bạn LÀ Old Soul"). Kết bằng MỘT QUAN SÁT TRẦN THUẬT — KHÔNG kết bằng câu hỏi mở (chốt lại 2026-11; câu hỏi cuối phá nhịp đọc).
@@ -151,10 +151,8 @@ Server-side only. Never read trên client. LLM endpoint là OpenAI-compatible (c
 ## Pending v2 features (theo thứ tự ưu tiên)
 
 1. **Tự hóa visualization** — dùng `palace.selfMutaged` từ iztro
-2. **Natal-vs-period interaction** — hiển thị khi nào hóa giai đoạn trùng với cung quan trọng natal
-3. **Compare 2 charts side-by-side** — hữu ích cho coaching, đối chiếu vợ chồng
-4. **PDF export** — lá số + journal entries
-5. **Lưu nguyệt / lưu nhật** — chỉ thêm nếu user explicitly request, mặc định avoid
+2. **Compare 2 charts side-by-side** — hữu ích cho coaching, đối chiếu vợ chồng
+3. **Lưu nguyệt / lưu nhật** — chỉ thêm nếu user explicitly request, mặc định avoid
 
 ## Tone khi làm việc
 

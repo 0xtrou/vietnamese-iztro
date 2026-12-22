@@ -7,7 +7,7 @@ import { astro } from "iztro";
 import type { IFunctionalAstrolabe } from "iztro/lib/astro/FunctionalAstrolabe";
 import type { IFunctionalPalace } from "iztro/lib/astro/FunctionalPalace";
 import { applyKnownCorrections } from "./iztro-corrections";
-import { addVietStars, vietnamize } from "./viet-stars";
+import { addVietStars, luuSao, vietnamize } from "./viet-stars";
 import { applyVietThanChu } from "./viet-than-chu";
 
 export type Astrolabe = IFunctionalAstrolabe;
@@ -235,92 +235,30 @@ export function mutagenToKey(m: string): MutagenKey | null {
 
 export type PeriodKind = "natal" | "decadal" | "yearly" | "ageYearly";
 
-/**
- * Lưu stars per palace cho lưu niên — Lưu Thái Tuế ring (suiqian12) +
- * Lưu Tướng Tiền ring (jiangqian12) + 4 Hóa lưu attached to natal stars.
- *
- * Trả Map<branch, { suiqianStar, jiangqianStar, yearlyMutagens[] }>.
- * Chỉ có giá trị khi kind === "yearly".
- */
-/**
- * iztro vi-VN dùng tên rút gọn cho lưu sao trong yearly.stars[]
- * (vd "Lưu Lộc" thay "Lưu Lộc Tồn"). Bảng mapping về tên đầy đủ Hán-Việt.
- */
-const LUU_STAR_FULL_NAME: Record<string, string> = {
-  "Lưu Lộc":  "Lưu Lộc Tồn",
-  "Lưu Mã":   "Lưu Thiên Mã",
-  "Lưu Khôi": "Lưu Thiên Khôi",
-  "Lưu Việt": "Lưu Thiên Việt",
-  "Lưu Xương":"Lưu Văn Xương",
-  "Lưu Khúc": "Lưu Văn Khúc",
-  "Lưu Đà":   "Lưu Đà La",
-  "Lưu Dương":"Lưu Kình Dương",
-  "Lưu Loan": "Lưu Hồng Loan",
-  "Lưu Hỷ":   "Lưu Hỉ Thần",
-};
-
-export function expandLuuStarName(name: string): string {
-  return LUU_STAR_FULL_NAME[name] ?? name;
-}
-
 export interface YearlyExtras {
-  /** Lưu sao theo vòng Thái Tuế (1 sao per branch). */
-  suiqianStar: string | null;
-  /** Lưu sao theo vòng Tướng Tiền (1 sao per branch). */
-  jiangqianStar: string | null;
   /** 4 Hóa lưu — sao natal đang được Hóa lưu năm này (subset of cell stars). */
   yearlyMutagens: { key: MutagenKey; starName: string }[];
-  /** Lưu sao linh tinh per cung (Lưu Lộc, Lưu Mã, Lưu Hỷ, Lưu Loan, Lưu Khôi/Việt/Xương/Khúc/Đà/Dương). */
-  extraStars: { name: string; type: string }[];
+  /** Sao lưu của năm đóng tại cung này, tên không kèm chữ "Lưu" (luuSao() ở viet-stars.ts). */
+  luuSao: string[];
 }
 
+/** Hóa lưu + sao lưu của năm theo từng cung. Chỉ có nghĩa khi xem Lưu niên. */
 export function resolveYearlyExtras(
   astrolabe: Astrolabe,
   refDate: Date,
 ): Map<string, YearlyExtras> {
-  const result = new Map<string, YearlyExtras>();
-  const h = astrolabe.horoscope(refDate);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const yearly = h.yearly as any;
-  if (!yearly?.yearlyDecStar) return result;
-
-  const suiqian12: string[] = yearly.yearlyDecStar.suiqian12 ?? [];
-  const mutagenStars: string[] = yearly.mutagen ?? [];
-
-  // Per-palace mutagens: find which palace contains each mutagen star
-  const palaceMutagens = new Map<string, { key: MutagenKey; starName: string }[]>();
-  mutagenStars.forEach((starName, i) => {
-    if (!starName) return;
-    const target = astrolabe.palaces.find((p) =>
-      p.majorStars.some((s: { name: string }) => s.name === starName) ||
-      p.minorStars.some((s: { name: string }) => s.name === starName) ||
-      p.adjectiveStars.some((s: { name: string }) => s.name === starName),
-    );
-    if (!target) return;
-    const list = palaceMutagens.get(target.earthlyBranch) ?? [];
-    list.push({ key: MUTAGEN_ORDER[i], starName });
-    palaceMutagens.set(target.earthlyBranch, list);
-  });
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const yearlyStars: any[][] = yearly.stars ?? [];
-
-  astrolabe.palaces.forEach((p, i) => {
-    const extraStars = (yearlyStars[i] ?? [])
-      .filter((s) => s && typeof s.name === "string")
-      .map((s) => ({
-        name: expandLuuStarName(String(s.name)),
-        type: String(s.type ?? ""),
-      }));
-    result.set(p.earthlyBranch, {
-      suiqianStar: suiqian12[i] ?? null,
-      jiangqianStar: null, // TTL không có vòng Tướng Tiền (đã bỏ khỏi lá số gốc) → không hiện Lưu Tướng Tiền
-      yearlyMutagens: palaceMutagens.get(p.earthlyBranch) ?? [],
-      extraStars,
-    });
-  });
-
-  return result;
+  const { yearly } = astrolabe.horoscope(refDate);
+  const hoa = resolvePhiHoa(astrolabe, resolvePeriod(astrolabe, "yearly", refDate));
+  const luu = luuSao(yearly.heavenlyStem, yearly.earthlyBranch);
+  return new Map(
+    astrolabe.palaces.map(({ earthlyBranch: branch }) => [
+      branch as string,
+      {
+        yearlyMutagens: hoa.filter((h) => h.branch === branch).map(({ key, starName }) => ({ key, starName })),
+        luuSao: luu.filter((s) => s.branch === branch).map((s) => s.name),
+      },
+    ]),
+  );
 }
 
 export interface PeriodInfo {

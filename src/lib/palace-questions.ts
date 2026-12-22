@@ -1,5 +1,5 @@
 /**
- * Reflection prompts per palace name. Used in PalaceScreen for journaling.
+ * Reflection prompts per palace name. Used by the journal (chart-settings/JournalSettings).
  * Goal: point reader to the life-domain that palace represents — evidence-based
  * self-reflection, not horoscope predictions.
  */

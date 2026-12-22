@@ -260,7 +260,7 @@ export const CITATION_RULES = [
 
 export const ANTI_FABRICATION = [
   "═══ CHỐNG BỊA ═══",
-  "1. KHÔNG nhắc sao KHÔNG có trong BẢN ĐỒ SAO trên (ngoại lệ: 12 sao vòng Tràng Sinh chỉ nằm trong khối VÒNG TRÀNG SINH nếu có).",
+  "1. KHÔNG nhắc sao KHÔNG có trong BẢN ĐỒ SAO trên (ngoại lệ: 12 sao vòng Tràng Sinh chỉ nằm trong khối VÒNG TRÀNG SINH nếu có; sao lưu của năm chỉ nằm trong khối SAO LƯU nếu có).",
   "2. KHÔNG đặt tên cách cục cổ điển (Tử Phủ Vũ Tướng, ...) trừ khi đủ điều kiện:",
   "   Tử Phủ Vũ Tướng = Tử Vi TỌA THỦ Mệnh + Thiên Phủ, Vũ Khúc, Thiên Tướng trong tam phương tứ chính.",
   "   Sát Phá Liêm Tham chỉ là tên một bộ sao, không phải cách cục cổ điển.",

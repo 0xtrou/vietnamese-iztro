@@ -19,7 +19,7 @@ const nextConfig = {
     const noindex = { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" };
     const PRIVATE = [
       "/tai-khoan", "/tai-khoan/:path*", "/auth/:path*", "/api/:path*", "/mcp", "/oauth/:path*",
-      "/chart/:id/thong-tin", "/chart/:id/ket-noi", "/chart/:id/cach-luan",
+      "/chart/:id/thong-tin", "/chart/:id/ket-noi", "/chart/:id/nhat-ky", "/chart/:id/cach-luan",
     ];
     return [
       ...PRIVATE.map((source) => ({ source, headers: [noindex] })),

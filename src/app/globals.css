@@ -631,7 +631,7 @@ html, body {
 .rb-lens { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-right: 4px; padding: 0 12px 0 10px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--ink); font: 500 13px var(--sans); white-space: nowrap; flex-shrink: 0; text-decoration: none; box-sizing: border-box; }
 .rb-lens[data-active="1"] { box-shadow: inset 0 0 0 1px var(--accent); }
 /* Màn vừa: hàng không đủ chỗ → gọn lại, Cách luận lên đầu (luôn thấy), phần còn lại cuộn ngang. */
-@media (max-width: 1359px) {
+@media (max-width: 1399px) {
   .rb-wrap { --rb-hang: 0px; }
   .rb-sep { margin: 0 4px; }
   .rb-title { display: none; }
@@ -640,6 +640,8 @@ html, body {
   .rb-row .rb-btn[data-active="1"]::after { left: 9px; right: 9px; }
   .rb-lens { order: -1; }
 }
+/* Dưới 1400px bỏ bộ đếm để đủ chỗ cho mọi mục; trạng thái "Đã luận" vẫn có trong bảng mở ra. */
+@media (min-width: 768px) and (max-width: 1399px) { .rb-row .rb-btn > :is(.rb-count, .sk) { display: none; } }
 .rb-btn:focus-visible, .rb-item:focus-visible, .rb-step:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .rb-backdrop { display: none; }
 .rb-panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper-raised); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0,0,0,0.14); padding: 16px var(--nav-x) 20px; max-height: min(70vh, 620px); overflow-y: auto; }

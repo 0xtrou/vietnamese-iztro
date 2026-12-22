@@ -14,6 +14,7 @@ import {
 import type { ChartCenterInfo } from "@/lib/chart-center-info";
 import { buildPeriodBodyLink, type PeriodBodyLink } from "./than-pack";
 import { buildChartCenterInfo } from "@/lib/chart-center-info";
+import { buildPeriodLayers, type PeriodLayers } from "./period-layers";
 
 const BRANCH_ORDER = [
   "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ",
@@ -61,6 +62,9 @@ export interface PeriodKnowledgePack {
 
   /** Cung Thân gốc rơi vào cung nào của giai đoạn + Hóa giai đoạn có chạm cung Thân / tam phương. */
   bodyLink: PeriodBodyLink | null;
+
+  /** Sao lưu của năm + chỗ các lớp vận gặp nhau. */
+  layers: PeriodLayers;
 }
 
 interface BuildArgs {
@@ -142,5 +146,6 @@ export function buildPeriodKnowledgePack({
     shiftedPalaces,
     chartCenter: buildChartCenterInfo(astrolabe),
     bodyLink: buildPeriodBodyLink(astrolabe, period),
+    layers: buildPeriodLayers(astrolabe, period),
   };
 }

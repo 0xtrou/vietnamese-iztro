@@ -1,9 +1,9 @@
 import { Skel, SkelRegion } from "./Skel";
 import { NavSkeleton } from "./NavSkeleton";
 
-export type SettingsSkeletonPage = "lens" | "info" | "connect";
+export type SettingsSkeletonPage = "lens" | "info" | "connect" | "journal";
 
-/** Mỗi mục: tên bên trái, chiều cao các khối bên phải. Khớp ChartSettingsShell + LensSettings / ChartInfoSettings / ConnectSettings. */
+/** Mỗi mục: tên bên trái, chiều cao các khối bên phải. Khớp ChartSettingsShell + LensSettings / ChartInfoSettings / ConnectSettings / JournalSettings. */
 const PAGE: Record<SettingsSkeletonPage, { title: string; sub: string; rows: [string, number[]][] }> = {
   lens: {
     title: "Cách luận",
@@ -19,6 +19,11 @@ const PAGE: Record<SettingsSkeletonPage, { title: string; sub: string; rows: [st
     title: "Kết nối",
     sub: "Agent đọc và sửa lá số này qua MCP.",
     rows: [["Quyền xem của agent", [150]], ["Lịch sử thay đổi", [150]]],
+  },
+  journal: {
+    title: "Nhật ký",
+    sub: "Ghi lại điều bạn quan sát được ở mình, rồi đọc lại sau vài tháng.",
+    rows: [["Ghi mới", [74, 220]], ["Đã ghi", [150]]],
   },
 };
 

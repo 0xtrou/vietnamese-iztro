@@ -95,6 +95,13 @@ export function ReadingsBar({
 
   const base = `/chart/${chartId}`;
 
+  // Hàng cuộn ngang (điện thoại, màn vừa): đưa mục đang mở vào tầm nhìn.
+  useEffect(() => {
+    const row = wrapRef.current?.querySelector<HTMLElement>(".rb-row");
+    const cur = row?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (row && cur) row.scrollLeft = cur.offsetLeft + cur.offsetWidth + 16 - row.clientWidth;
+  }, [active]);
+
   // Mục trong bảng: sang trang khác thì GIỮ bảng mở (để spinner của mục còn thấy, trang tải xong sẽ thay hẳn);
   // chỉ đóng ngay khi nhảy neo (#) trong cùng trang.
   const onItemClick = (e: React.MouseEvent<HTMLElement>) => {

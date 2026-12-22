@@ -158,6 +158,9 @@ function birthDescriptor(chart: ChartRow) {
 // ─────────────────────────────────────────────────────────────────────────────
 import { PROMPT_VERSION } from "@/lib/llm-cache";
 
+/** Tăng riêng khi chỉ bài Vận hạn đổi dữ liệu, để bài cung / khía cạnh đã lưu của người dùng vẫn mở được. v2: sao lưu + các lớp vận gặp nhau. */
+const PERIOD_PROMPT_VERSION = `${PROMPT_VERSION}+van-han-2`;
+
 export function buildCacheKey(params: ValidatedParams, chartId: string, periodLabel: string): string {
   const periodKey = `${params.periodKind}:${periodLabel}`;
   if (params.scope === "palace") {
@@ -173,7 +176,7 @@ export function buildCacheKey(params: ValidatedParams, chartId: string, periodLa
     return [PROMPT_VERSION, chartId, "chart-frame-synthesis", params.frame, params.layer, "", "", periodKey].join("|");
   }
   if (params.scope === "period-synthesis") {
-    return [PROMPT_VERSION, chartId, "period-synthesis", params.frame, params.layer, "", "", periodKey].join("|");
+    return [PERIOD_PROMPT_VERSION, chartId, "period-synthesis", params.frame, params.layer, "", "", periodKey].join("|");
   }
   if (params.scope === "overview") {
     return [PROMPT_VERSION, chartId, "overview", params.frame, params.layer, "", params.domain ?? "", periodKey].join("|");

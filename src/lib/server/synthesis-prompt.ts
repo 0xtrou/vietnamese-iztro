@@ -1023,6 +1023,7 @@ export function buildChartFrameSynthesisUserPrompt(
 // Period synthesis — luận giải đại hạn / lưu niên / tiểu hạn
 
 import type { PeriodKnowledgePack } from "@/lib/interpretation/period-pack";
+import { TONE_LABEL } from "@/lib/interpretation/period-layers";
 import type { PeriodKind } from "@/lib/iztro-service";
 
 const PERIOD_KIND_LABEL: Record<PeriodKind, string> = {
@@ -1067,7 +1068,7 @@ export function buildPeriodSynthesisSystemPrompt(
   ];
   if (isClassical) lines.push(TRUYENTHONG_CLASSICAL_STYLE);
   lines.push("", buildDoiSongTask(`LUẬN GIẢI ${PERIOD_KIND_LABEL[kind].toUpperCase()} THEO ĐỜI SỐNG`, "800-1200 từ", [
-    `Dữ liệu là cấu trúc giai đoạn ${PERIOD_KIND_LABEL[kind]}: vị trí 12 cung dịch chuyển, 4 Hóa phi tinh giai đoạn, Mệnh giai đoạn. Nói giai đoạn này chủ đề đời sống nào nổi lên (nghề, tiền, nhà, gắn bó, sức bền…), vùng nào được Hóa phi tinh gọi tên, và bản mệnh gốc khoác vai gì trong giai đoạn. ${kind === "decadal" ? "Đại hạn 10 năm: lớp học chậm, chiều dày." : kind === "yearly" ? "Lưu niên 1 năm: chiều xao động ngắn hạn, nói thành chủ đề nổi lên, KHÔNG phán sự kiện." : kind === "ageYearly" ? "Tiểu hạn theo tuổi: nhanh và nông hơn Lưu niên, nói thành chủ đề nổi lên, KHÔNG phán sự kiện." : "Bản Mệnh: nền gốc cả đời."}`,
+    `Dữ liệu là cấu trúc giai đoạn ${PERIOD_KIND_LABEL[kind]}: vị trí 12 cung dịch chuyển, 4 Hóa phi tinh giai đoạn, Mệnh giai đoạn, sao lưu và chỗ các lớp vận gặp nhau (nếu có). Nói giai đoạn này chủ đề đời sống nào nổi lên (nghề, tiền, nhà, gắn bó, sức bền…), vùng nào được Hóa phi tinh gọi tên, và bản mệnh gốc khoác vai gì trong giai đoạn. ${kind === "decadal" ? "Đại hạn 10 năm: lớp học chậm, chiều dày." : kind === "yearly" ? "Lưu niên 1 năm: chiều xao động ngắn hạn, nói thành chủ đề nổi lên, KHÔNG phán sự kiện." : kind === "ageYearly" ? "Tiểu hạn theo tuổi: nhanh và nông hơn Lưu niên, nói thành chủ đề nổi lên, KHÔNG phán sự kiện." : "Bản Mệnh: nền gốc cả đời."}`,
     "Với luận vận hạn, mục 'Xu hướng phía trước' nối giai đoạn đang xem với Đại hạn kế tiếp trong khối VẬN HẠN (chủ đề nào có xu hướng nổi tiếp, nói theo xu hướng và nhiều nhánh).",
   ]), "");
   lines.push(
@@ -1076,12 +1077,36 @@ export function buildPeriodSynthesisSystemPrompt(
       frame,
       firstHeading: `Chủ đề nổi lên trong ${PERIOD_KIND_LABEL[kind]}`,
       firstHint: "Mệnh giai đoạn dời về cung nào và vùng đời sống nào nổi lên; Hóa phi tinh làm căn cứ một vế",
-      thuanHint: "giai đoạn này thuận ở đâu (Hóa Lộc / Quyền / Khoa của giai đoạn đáp vào cung nào, vùng nào được nâng)",
-      nghichHint: "giai đoạn này nghịch ở đâu (Hóa Kỵ đáp ở đâu, cung nào bị nén), nói như xu hướng",
+      thuanHint: "giai đoạn này thuận ở đâu (Hóa Lộc / Quyền / Khoa của giai đoạn đáp vào cung nào, vùng nào được nâng, các dòng Nâng trong khối CÁC LỚP VẬN GẶP NHAU)",
+      nghichHint: "giai đoạn này nghịch ở đâu (Hóa Kỵ đáp ở đâu, cung nào bị nén, các dòng Nén và Hai chiều trong khối CÁC LỚP VẬN GẶP NHAU), nói như xu hướng",
       trendHint: "nhân quả của giai đoạn với ít nhất 2 nhánh, điểm làm nghiêng, và mốc Đại hạn kế tiếp trong khối VẬN HẠN",
     }),
   );
   return lines.join("\n");
+}
+
+function buildPeriodLayersBlock({ layers, refYear, shiftedPalaces }: PeriodKnowledgePack): string[] {
+  const at = (x: { palace: string; branch: string }) => {
+    const now = shiftedPalaces.find((s) => s.branch === x.branch)?.periodName;
+    return `[${x.palace}|${x.branch}]${now && now !== x.palace ? ` (trong vận này là cung ${now})` : ""}`;
+  };
+  const lines: string[] = [];
+  if (layers.luuSao.length) {
+    lines.push(`═══ SAO LƯU NĂM ${refYear} ═══`);
+    lines.push("Chín sao đi động theo năm (Tân Biên), tính chất như sao cố định cùng tên nhưng chỉ có sức trong năm. Tên cung là tên gốc của Bản Mệnh.");
+    for (const s of layers.luuSao) lines.push(`Lưu ${s.name} tại ${at(s)}`);
+    lines.push("Lưu Thái Tuế ở cung nào thì việc của cung đó được nhắc nhiều nhất trong năm. Lưu Thiên Mã ở cung nào thì có đi lại, đổi thay liên quan cung đó.");
+    lines.push("Chip dẫn sao lưu: [Cung×Lưu Tên Sao], không ghi độ sáng. KHÔNG nhắc sao lưu nào ngoài chín sao này.", "");
+  }
+  lines.push("═══ CÁC LỚP VẬN GẶP NHAU ═══");
+  if (layers.meetings.length) {
+    lines.push("Chỗ vận đang xem chạm vào Hóa hoặc sao đã có sẵn trên lá số. Nâng / Nén là chiều nghiêng, không phải tốt / xấu; đọc như xu hướng.");
+    for (const m of layers.meetings) lines.push(`- (${TONE_LABEL[m.tone]}) ${at(m)}: ${m.title}. ${m.detail}`);
+  } else {
+    lines.push("Không có chỗ nào gặp nhau. KHÔNG tự suy ra Kỵ chồng Kỵ, Lộc chồng Lộc.");
+  }
+  lines.push("");
+  return lines;
 }
 
 export function buildPeriodSynthesisUserPrompt(
@@ -1155,6 +1180,8 @@ export function buildPeriodSynthesisUserPrompt(
     lines.push("");
   }
 
+  lines.push(...buildPeriodLayersBlock(pack));
+
   // Cách cục + sao lẻ tại cung Mệnh giai đoạn (cách của lá số gốc ở chi ấy)
   if (pack.periodMingBranch) {
     const mb = pack.periodMingBranch;
@@ -1175,6 +1202,8 @@ export function buildPeriodSynthesisUserPrompt(
     "vài cung dịch chuyển quan trọng và chính tinh tại các vùng đáp Hóa",
     `mọi cách cục tại cung Mệnh giai đoạn, liên kết trong mục '${CACH_LINK_HEADING}'`,
     `sao lẻ tại cung Mệnh giai đoạn (khối SAO LẺ), đọc trong mục '${SAO_LE_HEADING}'`,
+    "mọi dòng trong khối CÁC LỚP VẬN GẶP NHAU: đây là chỗ nặng ký nhất của vận, nêu đủ và nói rõ lớp nào gặp lớp nào",
+    ...(pack.layers.luuSao.length ? [`Lưu Thái Tuế và các sao lưu trong khối SAO LƯU, đọc trong mục '${SAO_LE_HEADING}'`] : []),
   ]));
   lines.push("");
   lines.push(ANTI_FABRICATION);

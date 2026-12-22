@@ -15,3 +15,5 @@ Quyết định về nội dung Tử Vi (đối chiếu Thái Thứ Lang) nằm 
 | [0008](0008-khung-trang-chung.md) | Một khung trang chung, rộng 1440px | Phát hành 2026-12-22 |
 | [0009](0009-can-xuong-cho-nu.md) | Phần đọc Cân xương cho nữ nằm ở bảng riêng | Phát hành 2026-12-22 |
 | [0010](0010-doc-cuon-man-rong-lat-trang-dien-thoai.md) | Màn rộng đọc cuộn, điện thoại đọc sách lật trang | Phát hành 2026-12-22 |
+| [0011](0011-sao-luu-va-lop-van.md) | Sao lưu theo Tân Biên và chỗ các lớp vận gặp nhau | Phát hành 2026-12-22 |
+| [0012](0012-nhat-ky-quan-sat.md) | Nhật ký quan sát chỉ nằm trên thiết bị | Phát hành 2026-12-22 |

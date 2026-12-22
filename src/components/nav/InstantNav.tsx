@@ -25,6 +25,7 @@ const SECTION_TAB: Record<string, AppNavTab> = {
   "cach-luan": "lens",
   "thong-tin": "info",
   "ket-noi": "connect",
+  "nhat-ky": "journal",
 };
 
 /** Phân tích URL /chart/<id>/<section>/<branch>; null nếu không phải trang lá số. */

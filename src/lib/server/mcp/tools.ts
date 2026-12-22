@@ -109,7 +109,7 @@ export const TOOLS = [
   {
     name: "get_period",
     title: "Vận hạn",
-    description: "Giai đoạn đang chọn của một lá số: tuổi (Đại hạn: khoảng tuổi; Lưu niên / Tiểu hạn: tuổi âm + Đại hạn đang chứa năm đó), can giai đoạn, Mệnh giai đoạn, phi hóa giai đoạn và nơi đáp, cung đổi tên, lưu sao của năm. Xem cả đời / nhiều năm một lượt: get_timeline.",
+    description: "Giai đoạn đang chọn của một lá số: tuổi (Đại hạn: khoảng tuổi; Lưu niên / Tiểu hạn: tuổi âm + Đại hạn đang chứa năm đó), can giai đoạn, Mệnh giai đoạn, phi hóa giai đoạn và nơi đáp, cung đổi tên, 9 sao lưu của năm, chỗ các lớp vận gặp nhau (Hóa của vận gặp Hóa Bản Mệnh / Đại hạn, sao lưu gặp sao cố định). Xem cả đời / nhiều năm một lượt: get_timeline.",
     inputSchema: { type: "object", properties: { ...chartIdProp, ...periodProps }, required: ["chart_id"], additionalProperties: false },
     annotations: READ_ONLY,
   },

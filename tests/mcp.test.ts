@@ -175,6 +175,9 @@ describe("tool vận hạn + cân xương", () => {
     const r = await call(await principal(), "get_period", { chart_id: A, periodKind: "yearly", refYear: 2020 });
     expect(r.content[0].text).toContain("- Tuổi âm: 31");
     expect(r.content[0].text).toContain("- Thuộc Đại hạn:");
+    // 2020 Canh Tý: đủ sao lưu + các lớp vận gặp nhau (Canh gặp Canh nên Lộc Tồn lưu trùng Lộc Tồn).
+    expect(r.content[0].text).toMatch(/Lưu Thái Tuế[^\n]*Tý/);
+    expect(r.content[0].text).toContain("Lưu Lộc Tồn gặp Lộc Tồn");
   });
   it("get_can_xuong: trọng lượng 4 phần + tổng, bài ca, luận giải đã duyệt", async () => {
     const sql = readFileSync(resolve(__dirname, "../migrations/0002_knowledge.sql"), "utf8");
